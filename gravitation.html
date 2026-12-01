@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>गुरुत्वाकर्षण | Gravitation — Class 9 Smart Class</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070d19;
+    --panel: #101a2e;
+    --card: #16233d;
+    --border: #243757;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --yellow: #facc15;
+    --green: #34d399;
+    --coral: #fb7185;
+    --purple: #a78bfa;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 18, 33, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .home-btn {
+    text-decoration: none; background: #1e293b; color: #fff;
+    padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .home-btn:hover { background: #334155; }
+  .ch-title { font-weight: 800; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--border); background: #16233d; color: #e2e8f0;
+    padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .tbtn:hover { background: #233554; }
+  .tbtn.active { background: var(--yellow); color: #0b1221; border-color: var(--yellow); }
+  .tbtn.teacher-on { background: rgba(52, 211, 153, 0.2); color: var(--green); border-color: var(--green); }
+
+  .pen-bar {
+    position: fixed; top: 68px; right: 16px; z-index: 60;
+    background: rgba(16, 26, 46, 0.96); border: 1px solid var(--yellow);
+    border-radius: 14px; padding: 8px 12px; display: none; align-items: center; gap: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .pen-bar.show { display: flex; }
+  .color-dot { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+  .color-dot.selected { border-color: #fff; transform: scale(1.15); }
+  #drawCanvas { position: fixed; inset: 0; z-index: 50; pointer-events: none; touch-action: none; }
+  #drawCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+
+  main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 18px 18px 94px; }
+  .slide { display: none; animation: fadeIn 0.25s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 16px;
+  }
+  .slide-heading h2 { font-size: clamp(1.4rem, 2.7vw, 2.1rem); font-weight: 800; color: #fff; line-height: 1.25; }
+  .slide-heading .en-sub { color: var(--cyan); font-size: clamp(0.95rem, 1.5vw, 1.12rem); font-weight: 700; }
+  .header-right-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .wb-badge {
+    background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.45);
+    color: #fda4af; padding: 8px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; max-width: 480px;
+  }
+  .lock-toggle {
+    display: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 0.88rem;
+    cursor: pointer; border: none; font-family: inherit;
+  }
+  .teacher-mode .lock-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .lock-toggle.is-unlocked { background: rgba(52, 211, 153, 0.2); color: var(--green); border: 1px solid var(--green); }
+  .lock-toggle.is-locked { background: rgba(251, 113, 133, 0.2); color: var(--coral); border: 1px solid var(--coral); }
+
+  .tv-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 18px; align-items: stretch; }
+  @media (max-width: 960px) { .tv-grid { grid-template-columns: 1fr; } }
+
+  .notes-col { display: flex; flex-direction: column; gap: 14px; }
+  .box {
+    background: var(--panel); border: 1px solid var(--border);
+    border-left: 5px solid var(--cyan); border-radius: 16px; padding: 15px 18px;
+  }
+  .box.formula { border-left-color: var(--yellow); background: rgba(250, 204, 21, 0.06); }
+  .box.example { border-left-color: var(--green); background: rgba(52, 211, 153, 0.06); }
+  .box.alert { border-left-color: var(--coral); background: rgba(251, 113, 133, 0.06); }
+  .box-tag { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; display: block; }
+  .box .box-tag { color: var(--cyan); }
+  .box.formula .box-tag { color: var(--yellow); }
+  .box.example .box-tag { color: var(--green); }
+  .box.alert .box-tag { color: var(--coral); }
+  .box p, .box li { font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.55; color: #f1f5f9; }
+  .box ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .big-formula { font-size: clamp(1.3rem, 2.2vw, 1.78rem); font-weight: 800; color: var(--yellow); margin: 6px 0; letter-spacing: 0.4px; }
+
+  .sim-card {
+    background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 18px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+  }
+  .sim-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sim-title { font-size: 1.06rem; font-weight: 800; color: var(--yellow); }
+  .sim-canvas {
+    width: 100%; height: 260px; background: #081020;
+    border: 1px solid var(--border); border-radius: 14px; display: block;
+  }
+  .controls {
+    display: flex; flex-direction: column; gap: 10px; background: #0b1426;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .ctrl-row label { font-size: 0.94rem; font-weight: 700; color: #cbd5e1; min-width: 155px; }
+  .ctrl-row input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--cyan); height: 8px; cursor: pointer; }
+  .val-pill {
+    background: #1e293b; color: var(--yellow); font-weight: 800;
+    padding: 4px 10px; border-radius: 8px; min-width: 82px; text-align: center; font-size: 0.92rem;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sbtn {
+    padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: #182642; color: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+  }
+  .sbtn:hover { background: #263b63; }
+  .sbtn.primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border: none; }
+  .sbtn.success { background: linear-gradient(135deg, #10b981, #059669); border: none; }
+  .sbtn.danger { background: linear-gradient(135deg, #f43f5e, #e11d48); border: none; }
+  .sbtn.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: none; }
+
+  .readout {
+    background: #0d1b31; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; display: flex; justify-content: space-around; align-items: center;
+    flex-wrap: wrap; gap: 10px; text-align: center;
+  }
+  .readout-item small { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+  .readout-item strong { font-size: 1.3rem; color: var(--cyan); }
+
+  /* Copy Box + Homework Grid */
+  .end-class-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px;
+  }
+  @media (max-width: 860px) { .end-class-grid { grid-template-columns: 1fr; } }
+  .copy-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.08));
+    border: 1.5px dashed var(--green); border-radius: 16px; padding: 14px 18px;
+  }
+  .copy-box .cb-title { color: var(--green); font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; }
+  .copy-box p { font-size: clamp(0.95rem, 1.3vw, 1.1rem); color: #e2e8f0; line-height: 1.55; }
+
+  .hw-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(167, 139, 250, 0.09));
+    border: 1.5px dashed var(--amber); border-radius: 16px; padding: 14px 18px;
+  }
+  .hw-box .hw-title { color: var(--yellow); font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; }
+  .hw-box ol { padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+  .hw-box li { font-size: clamp(0.94rem, 1.28vw, 1.08rem); color: #fef3c7; line-height: 1.5; }
+
+  /* Solved Numericals & NCERT Exercise Cards */
+  .section-toolbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 10px; margin-bottom: 14px; background: #0d1729; padding: 12px 16px;
+    border-radius: 14px; border: 1px solid var(--border);
+  }
+  .cards-stack { display: flex; flex-direction: column; gap: 14px; }
+  .qa-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-left: 5px solid var(--purple); border-radius: 16px; padding: 16px 20px;
+  }
+  .qa-card.num-type { border-left-color: var(--yellow); }
+  .qa-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  }
+  .qa-q { font-size: clamp(1.04rem, 1.45vw, 1.22rem); font-weight: 700; color: #fff; line-height: 1.5; flex: 1; min-width: 240px; }
+  .qa-tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 800; padding: 3px 9px;
+    border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: var(--cyan);
+    margin-bottom: 6px; margin-right: 6px;
+  }
+  .qa-sol {
+    display: none; margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+    background: #0a1324; border: 1px solid rgba(52, 211, 153, 0.4);
+    font-size: clamp(0.98rem, 1.35vw, 1.14rem); line-height: 1.65; color: #e2e8f0;
+  }
+  .qa-sol.open { display: block; }
+  .qa-sol .step { color: var(--cyan); font-weight: 700; }
+  .qa-sol .ans-final {
+    margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+    background: rgba(52, 211, 153, 0.14); color: var(--green); font-weight: 800; display: inline-block;
+  }
+
+  .locked-card {
+    background: var(--panel); border: 2px dashed #475569; border-radius: 22px;
+    padding: 56px 24px; text-align: center; max-width: 680px; margin: 40px auto;
+  }
+  .locked-card .lock-ico { font-size: 3.6rem; margin-bottom: 12px; }
+  .locked-card h3 { font-size: 1.6rem; color: var(--yellow); margin-bottom: 10px; }
+  .locked-card p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+
+  .quiz-wrap { display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0 auto; }
+  .q-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .q-text { font-size: 1.14rem; font-weight: 700; margin-bottom: 12px; color: #fff; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .opt-btn {
+    text-align: left; padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border);
+    background: #16233d; color: #e2e8f0; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .opt-btn:hover { background: #233554; }
+  .opt-btn.correct { background: rgba(52, 211, 153, 0.25); border-color: var(--green); color: #fff; }
+  .opt-btn.wrong { background: rgba(251, 113, 133, 0.25); border-color: var(--coral); color: #fff; }
+  .q-exp { margin-top: 10px; font-size: 0.95rem; color: var(--yellow); display: none; }
+  .score-bar {
+    background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 14px 20px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 1.15rem; font-weight: 800;
+  }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(11, 18, 33, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .nav-btn {
+    padding: 10px 18px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;
+    font-weight: 800; font-size: 0.96rem; cursor: pointer; font-family: inherit;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .slide-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .sp {
+    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: #16233d; color: #cbd5e1; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .sp.active { background: var(--cyan); color: #070d19; border-color: var(--cyan); }
+  .sp.locked-pill { opacity: 0.55; }
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.75);
+    display: none; place-items: center; padding: 16px;
+  }
+  .modal-bg.show { display: grid; }
+  .modal {
+    background: var(--panel); border: 1px solid var(--cyan); border-radius: 18px;
+    padding: 24px; width: 100%; max-width: 380px; text-align: center;
+  }
+  .modal h3 { color: var(--yellow); margin-bottom: 8px; }
+  .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .modal input {
+    width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: #070d19; color: #fff; font-size: 1.3rem; text-align: center;
+    letter-spacing: 6px; margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar">
+  <span style="font-size:0.85rem;font-weight:800;color:var(--yellow)">Pen:</span>
+  <div class="color-dot selected" style="background:#facc15" onclick="setPenColor('#facc15', this)"></div>
+  <div class="color-dot" style="background:#38bdf8" onclick="setPenColor('#38bdf8', this)"></div>
+  <div class="color-dot" style="background:#fb7185" onclick="setPenColor('#fb7185', this)"></div>
+  <div class="color-dot" style="background:#34d399" onclick="setPenColor('#34d399', this)"></div>
+  <button class="tbtn" onclick="clearDrawing()">🧹 Clear</button>
+  <button class="tbtn" onclick="togglePen()">✖</button>
+</div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:var(--green)">🪐 गुरुत्वाकर्षण (Gravitation) — Class 9 Physics</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Board Pen</button>
+    <button class="tbtn" id="unlockAllBtn" style="display:none;color:var(--green)" onclick="unlockAllSlides()">🔓 Unlock All</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Teacher Mode</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV Fullscreen</button>
+  </div>
+</div>
+
+<main>
+  <!-- CLASS 1: UNIVERSAL LAW OF GRAVITATION -->
+  <section class="slide active" data-slide="0" data-label="C1: सार्वत्रिक नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: गुरुत्वाकर्षण का सार्वत्रिक नियम (Universal Law)</h2>
+        <div class="en-sub">F = G·M·m / d² • Inverse Square Law • Value of G</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: G का मात्रक N·m²/kg² और दूरी 2 गुना/आधी करने का प्रभाव बोर्ड पर दिखाएं</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box">
+            <span class="box-tag">📘 सार्वत्रिक नियम (Universal Law)</span>
+            <p>विश्व का प्रत्येक पिंड हर दूसरे पिंड को एक बल से आकर्षित करता है जो उनके <strong>द्रव्यमानों के गुणनफल के समानुपाती</strong> और बीच की <strong>दूरी के वर्ग के व्युत्क्रमानुपाती</strong> होता है।</p>
+          </div>
+          <div class="box formula">
+            <span class="box-tag">📐 सूत्र और सार्वत्रिक स्थिरांक (G)</span>
+            <div class="big-formula">F = G × (M × m) / d²</div>
+            <p>• <strong>G = 6.67 × 10⁻¹¹ N·m²/kg²</strong> (हेनरी कैवेंडिश ने खोजा)<br>• G का मान पूरे ब्रह्मांड में हर जगह <strong>समान</strong> रहता है।</p>
+          </div>
+          <div class="box alert">
+            <span class="box-tag">🔥 व्युत्क्रम-वर्ग नियम (Exam Trick!)</span>
+            <ul>
+              <li>दूरी <strong>2 गुना (2d)</strong> → बल <strong>¼ (एक-चौथाई)</strong> रह जाता है!</li>
+              <li>दूरी <strong>आधी (d/2)</strong> → बल <strong>4 गुना</strong> बढ़ जाता है!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪐 Live Explorer: Mass, Distance &amp; Gravity Pull</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setGravPreset(5,5,2)">सामान्य (d=2)</button>
+              <button class="sbtn danger" onclick="setGravPreset(5,5,4)">दूरी 2× (d=4 → ¼F)</button>
+              <button class="sbtn success" onclick="setGravPreset(5,5,1)">दूरी आधी (d=1 → 4F)</button>
+            </div>
+          </div>
+          <canvas id="gravCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row">
+              <label>द्रव्यमान M₁:</label>
+              <input type="range" id="grM1" min="1" max="10" value="5" oninput="drawGravSim()">
+              <span class="val-pill" id="grM1Val">5×10⁶ kg</span>
+            </div>
+            <div class="ctrl-row">
+              <label>द्रव्यमान M₂:</label>
+              <input type="range" id="grM2" min="1" max="10" value="5" oninput="drawGravSim()">
+              <span class="val-pill" id="grM2Val">5×10⁶ kg</span>
+            </div>
+            <div class="ctrl-row">
+              <label>बीच की दूरी (d):</label>
+              <input type="range" id="grD" min="1" max="5" step="0.5" value="2" oninput="drawGravSim()">
+              <span class="val-pill" id="grDVal">2.0 m</span>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>गुरुत्वीय बल (F)</small><strong id="grF" style="color:var(--yellow)">416.9 N</strong></div>
+            <div class="readout-item"><small>नियम जाँच</small><strong style="color:var(--green);font-size:1.02rem;">F ∝ (M₁M₂) / d²</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box">
+          <div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div>
+          <p><strong>F = G·M·m / d²</strong> | जहाँ <strong>G = 6.67 × 10⁻¹¹ N·m²/kg²</strong>। गुरुत्वाकर्षण बल के कारण ही हम पृथ्वी से बंधे हैं, ग्रह सूर्य की परिक्रमा करते हैं और समुद्र में ज्वार-भाटा आता है।</p>
+        </div>
+        <div class="hw-box"><div class="hw-title">📚 Class 1 होमवर्क (Today's Homework)</div><ol><li>गुरुत्वाकर्षण के सार्वत्रिक नियम का महत्व (4 बिंदु) कॉपी में लिखें।</li>
+<li>यदि दोनों वस्तुओं का द्रव्यमान दोगुना और बीच की दूरी भी दोगुनी कर दी जाए, तो बल पर क्या असर होगा? (उत्तर: अपरिवर्तित रहेगा)</li>
+<li>सार्वत्रिक स्थिरांक G का मान और SI मात्रक याद करें।</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 2: FREE FALL, g & MASS VS WEIGHT -->
+  <section class="slide" data-slide="1" data-label="C2: मुक्त पतन-भार">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: मुक्त पतन, गुरुत्वीय त्वरण (g) और द्रव्यमान बनाम भार</h2>
+        <div class="en-sub">g = GM/R² = 9.8 m/s² • Feather &amp; Stone in Vacuum • Moon Weight = 1/6</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: g = 9.8 m/s² की गणना व द्रव्यमान बनाम भार तालिका बनवाएं</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula">
+            <span class="box-tag">🍎 गुरुत्वीय त्वरण (g)</span>
+            <div class="big-formula">g = GM / R² ≈ 9.8 m/s²</div>
+            <p>ध्यान दें: सूत्र में वस्तु का द्रव्यमान (m) नहीं है! इसलिए <strong>निर्वात (Vacuum)</strong> में भारी पत्थर और हल्का पंख <strong>एक साथ ज़मीन पर गिरते हैं</strong>।</p>
+          </div>
+          <div class="box">
+            <span class="box-tag">⚖️ द्रव्यमान (Mass) बनाम भार (Weight)</span>
+            <ul>
+              <li><strong>द्रव्यमान (m):</strong> हर ग्रह पर <strong>समान</strong> (मात्रक: kg)</li>
+              <li><strong>भार (W = mg):</strong> स्थान के साथ <strong>बदलता है</strong> (मात्रक: न्यूटन, N)</li>
+            </ul>
+          </div>
+          <div class="box example">
+            <span class="box-tag">🌙 चंद्रमा पर भार (Weight on Moon)</span>
+            <div class="big-formula" style="color:var(--green)">W_moon = (1/6) × W_earth</div>
+            <p>अगर पृथ्वी पर आपका भार 600 N है, तो चंद्रमा पर सिर्फ <strong>100 N</strong> होगा!</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪶 Live Lab: Feather vs Stone Drop &amp; Moon Weight</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="dropObjects(false)">💨 हवा में गिराएं</button>
+              <button class="sbtn success" onclick="dropObjects(true)">🌌 निर्वात (Vacuum) में गिराएं</button>
+            </div>
+          </div>
+          <canvas id="fallCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row">
+              <label>वस्तु का द्रव्यमान (m):</label>
+              <input type="range" id="wtMass" min="5" max="100" value="60" oninput="updateWeights()">
+              <span class="val-pill" id="wtMassVal">60 kg</span>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>पृथ्वी पर भार (g=9.8)</small><strong id="wtEarth" style="color:var(--cyan)">588 N</strong></div>
+            <div class="readout-item"><small>चंद्रमा पर भार (1/6)</small><strong id="wtMoon" style="color:var(--yellow)">98 N</strong></div>
+            <div class="readout-item"><small>अंतरिक्ष में (g=0)</small><strong style="color:var(--coral)">0 N</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box">
+          <div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div>
+          <p><strong>g = GM/R² = 9.8 m/s²</strong> (ध्रुवों पर अधिक, विषुवत वृत्त पर कम)। <strong>भार W = mg</strong>। चंद्रमा पर किसी वस्तु का भार पृथ्वी के भार का <strong>1/6 गुना</strong> होता है।</p>
+        </div>
+        <div class="hw-box"><div class="hw-title">📚 Class 2 होमवर्क (Today's Homework)</div><ol><li>पृथ्वी और चंद्रमा पर अपना खुद का भार (N में) निकालकर लाएं। (अपना वज़न kg × 9.8)</li>
+<li>g (गुरुत्वीय त्वरण) और G (सार्वत्रिक स्थिरांक) में 3 अंतर लिखें।</li>
+<li>यदि एक कागज़ की शीट और उसी कागज़ की मुड़ी हुई गेंद को हवा में गिराएं तो कौन पहले गिरेगा और क्यों?</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 3: THRUST, PRESSURE & ARCHIMEDES -->
+  <section class="slide" data-slide="2" data-label="C3: दाब-आर्किमिडीज">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: प्रणोद, दाब, उत्प्लावकता और आर्किमिडीज सिद्धांत</h2>
+        <div class="en-sub">Pressure = F / A (Pascal) • Buoyancy • Density Floating vs Sinking</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: दाब P=F/A, घनत्व ρ=m/V और तैरने की शर्त (ρ_obj &lt; ρ_water) लिखें</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula">
+            <span class="box-tag">📌 प्रणोद (Thrust) और दाब (Pressure)</span>
+            <div class="big-formula">दाब (P) = प्रणोद (F) / क्षेत्रफल (A)</div>
+            <p>• SI मात्रक: <strong>पास्कल (Pascal, Pa) = N/m²</strong><br>• क्षेत्रफल कम → दाब अधिक (कील, चाकू) | क्षेत्रफल अधिक → दाब कम (चौड़ी बैग पट्टी, ट्रक के बड़े टायर)।</p>
+          </div>
+          <div class="box">
+            <span class="box-tag">🚢 उत्प्लावकता व आर्किमिडीज सिद्धांत</span>
+            <p>तरल द्वारा वस्तु पर ऊपर की ओर लगाया गया बल <strong>उत्प्लावन बल (Buoyant Force)</strong> है। यह वस्तु द्वारा <strong>विस्थापित तरल के भार</strong> के बराबर होता है।</p>
+          </div>
+          <div class="box example">
+            <span class="box-tag">⚖️ तैरेगा या डूबेगा? (घनत्व ρ = m / V)</span>
+            <p>पानी का घनत्व = <strong>1.0 g/cm³</strong> (1000 kg/m³)<br>• <strong>ρ &lt; 1</strong> → तैरेगा (लकड़ी, बर्फ, कॉर्क) | <strong>ρ &gt; 1</strong> → डूबेगा (लोहा, पत्थर)</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">💧 Live Density Tank: Float vs Sink Simulator</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="setDens(0.4)">🪵 कॉर्क (0.4)</button>
+              <button class="sbtn primary" onclick="setDens(0.9)">🧊 बर्फ (0.9)</button>
+              <button class="sbtn danger" onclick="setDens(2.2)">🪨 पत्थर (2.2)</button>
+            </div>
+          </div>
+          <canvas id="densCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row">
+              <label>वस्तु का घनत्व (ρ):</label>
+              <input type="range" id="objDens" min="0.2" max="2.5" step="0.1" value="0.6" oninput="updateDensUI()">
+              <span class="val-pill" id="objDensVal">0.6 g/cm³</span>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>पानी का घनत्व</small><strong>1.0 g/cm³</strong></div>
+            <div class="readout-item"><small>परिणाम (Result)</small><strong id="densRes" style="color:var(--green);font-size:1.05rem;">✅ वस्तु तैरेगी (Floats!)</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box">
+          <div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div>
+          <p><strong>दाब P = F/A</strong> (मात्रक: पास्कल)। <strong>आर्किमिडीज सिद्धांत</strong> के उपयोग: जहाज़/पनडुब्बी के डिज़ाइन, <strong>लैक्टोमीटर</strong> (दूध की शुद्धता), और <strong>हाइड्रोमीटर</strong> में।</p>
+        </div>
+        <div class="hw-box"><div class="hw-title">📚 Class 3 होमवर्क (Today's Homework)</div><ol><li>आर्किमिडीज का सिद्धांत और उसके 3 उपयोग अपनी कॉपी में लिखें।</li>
+<li>लोहे की कील पानी में डूब जाती है पर लोहे का बड़ा जहाज़ तैरता है — क्यों? 3 पंक्तियों में कारण लिखें।</li>
+<li>ऊँट रेगिस्तान में आसानी से क्यों चल लेता है? दाब के सूत्र से समझाएं।</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 4: SOLVED NUMERICALS -->
+  <section class="slide" data-slide="3" data-label="C4: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: हल किए गए NCERT संख्यात्मक प्रश्न (Solved Numericals)</h2>
+        <div class="en-sub">Gravity, Free Fall, Moon Weight, Pressure &amp; Density Problems</div>
+      </div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(3)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+        <span style="font-weight:700;color:var(--yellow)">🧮 6 सबसे महत्वपूर्ण NCERT हल किए गए न्यूमेरिकल</span>
+        <div class="btn-row">
+          <button class="sbtn success" onclick="toggleAllSols('gravNums', true)">👁️ सभी हल दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('gravNums', false)">🙈 सभी छिपाएं</button>
+        </div>
+      </div>
+      <div class="cards-stack" id="gravNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q3 • Universal Law</span><br>
+              <strong>Q1.</strong> पृथ्वी (M = 6 × 10²⁴ kg, R = 6.4 × 10⁶ m) तथा उसकी सतह पर रखी 1 kg की वस्तु के बीच गुरुत्वीय बल का परिमाण ज्ञात कीजिए। (G = 6.67 × 10⁻¹¹ N·m²/kg²)
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>सूत्र (Formula):</span> F = (G × M × m) / R²<br>
+    F = (6.67 × 10⁻¹¹ × 6 × 10²⁴ × 1) / (6.4 × 10⁶)²<br>
+    F = (40.02 × 10¹³) / (40.96 × 10¹²) = 400.2 / 40.96<br>
+    <span class='ans-final'>✅ उत्तर: F = 9.8 N</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 10.2 • Free Fall</span><br>
+              <strong>Q2.</strong> एक कार किसी कगार से गिरकर 0.5 s में धरती पर आ गिरती है (g = 10 m/s²)। (i) धरती पर टकराते समय चाल, (ii) औसत चाल, और (iii) कगार की ऊँचाई ज्ञात करें।
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>दिया गया है:</span> u = 0, t = 0.5 s, g = 10 m/s²<br>
+    <span class='step'>(i) अंतिम चाल:</span> v = u + gt = 0 + 10 × 0.5 = <strong>5 m/s</strong><br>
+    <span class='step'>(ii) औसत चाल:</span> (u + v) / 2 = (0 + 5) / 2 = <strong>2.5 m/s</strong><br>
+    <span class='step'>(iii) ऊँचाई:</span> h = ½gt² = ½ × 10 × (0.5)² = 5 × 0.25 = <strong>1.25 m</strong><br>
+    <span class='ans-final'>✅ उत्तर: v = 5 m/s, औसत चाल = 2.5 m/s, ऊँचाई h = 1.25 m</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 10.3 • Vertical Throw</span><br>
+              <strong>Q3.</strong> एक वस्तु को ऊर्ध्वाधर ऊपर की ओर फेंका जाता है और वह 10 m की ऊँचाई तक पहुँचती है। (i) वस्तु का प्रारंभिक वेग और (ii) उच्चतम बिंदु तक पहुँचने में लगा समय ज्ञात करें। (g = 9.8 m/s²)
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>दिया गया है:</span> h = 10 m, v = 0 (उच्चतम बिंदु पर), a = −g = −9.8 m/s²<br>
+    <span class='step'>(i) v² − u² = 2ah:</span> 0 − u² = 2 × (−9.8) × 10 ⇒ u² = 196 ⇒ <strong>u = 14 m/s</strong><br>
+    <span class='step'>(ii) v = u + at:</span> 0 = 14 − 9.8t ⇒ t = 14 / 9.8 = <strong>1.43 s</strong><br>
+    <span class='ans-final'>✅ उत्तर: u = 14 m/s, समय t = 1.43 s</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 10.4 & 10.5 • Earth vs Moon</span><br>
+              <strong>Q4.</strong> एक वस्तु का द्रव्यमान 10 kg है। पृथ्वी पर तथा चंद्रमा पर इसका भार (Weight) कितना होगा? (g = 9.8 m/s²)
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>पृथ्वी पर भार:</span> W_e = m × g = 10 × 9.8 = <strong>98 N</strong><br>
+    <span class='step'>चंद्रमा पर भार:</span> W_m = (1/6) × W_e = 98 / 6 = <strong>16.33 N</strong><br>
+    (नोट: द्रव्यमान दोनों जगह 10 kg ही रहेगा!)<br>
+    <span class='ans-final'>✅ उत्तर: पृथ्वी पर = 98 N, चंद्रमा पर = 16.33 N</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 10.6 • Pressure</span><br>
+              <strong>Q5.</strong> 5 kg द्रव्यमान का लकड़ी का गुटका (40 cm × 20 cm × 10 cm) मेज़ पर रखा है। (a) 20 cm × 10 cm सतह और (b) 40 cm × 20 cm सतह पर लगने वाला दाब (Pressure) ज्ञात करें। (g = 9.8 m/s²)
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>प्रणोद (Thrust = भार):</span> F = m × g = 5 × 9.8 = <strong>49 N</strong><br>
+    <span class='step'>(a) क्षेत्रफल A₁:</span> 0.2 m × 0.1 m = 0.02 m² ⇒ P₁ = 49 / 0.02 = <strong>2450 Pa</strong><br>
+    <span class='step'>(b) क्षेत्रफल A₂:</span> 0.4 m × 0.2 m = 0.08 m² ⇒ P₂ = 49 / 0.08 = <strong>612.5 Pa</strong><br>
+    <span class='ans-final'>✅ उत्तर: (a) 2450 N/m² (अधिक दाब), (b) 612.5 N/m² (कम दाब)</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q22 • Floating or Sinking</span><br>
+              <strong>Q6.</strong> 500 g के एक मुहरबंद पैकेट का आयतन 350 cm³ है। क्या यह पैकेट पानी (घनत्व = 1 g/cm³) में तैरेगा या डूबेगा? पैकेट द्वारा विस्थापित पानी का द्रव्यमान कितना होगा?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>पैकेट का घनत्व:</span> ρ = द्रव्यमान / आयतन = 500 / 350 = <strong>1.43 g/cm³</strong><br>
+    चूँकि पैकेट का घनत्व (1.43) > पानी का घनत्व (1 g/cm³), अतः पैकेट <strong>डूब जाएगा</strong>।<br>
+    <span class='step'>विस्थापित पानी का द्रव्यमान:</span> आयतन × पानी का घनत्व = 350 cm³ × 1 g/cm³ = <strong>350 g</strong><br>
+    <span class='ans-final'>✅ उत्तर: पैकेट डूब जाएगा; विस्थापित जल = 350 g</span></div>
+        </div></div>
+      <div style="margin-top:16px;">
+        <div class="hw-box"><div class="hw-title">📚 Class 4 होमवर्क (Numerical Practice)</div><ol><li>ऊपर हल किए गए सभी 6 संख्यात्मक प्रश्नों को बिना देखे कॉपी में हल करें।</li>
+<li>अभ्यास सवाल: एक पत्थर को 19.6 m ऊँची मीनार की चोटी से छोड़ा जाता है। पृथ्वी पर पहुँचने से ठीक पहले उसका अंतिम वेग ज्ञात करें। (NCERT Ex Q14 — उत्तर: 19.6 m/s)</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 5: NCERT EXERCISE -->
+  <section class="slide" data-slide="4" data-label="C5: NCERT Ex">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: NCERT आधारित अभ्यास प्रश्न (NCERT Exercise &amp; Q&amp;A)</h2>
+        <div class="en-sub">Key Conceptual &amp; Reasoning Questions</div>
+      </div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(4)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+        <span style="font-weight:700;color:var(--cyan)">📘 गुरुत्वाकर्षण के प्रमुख NCERT प्रश्न-उत्तर</span>
+        <div class="btn-row">
+          <button class="sbtn success" onclick="toggleAllSols('gravEx', true)">👁️ सभी उत्तर दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('gravEx', false)">🙈 सभी छिपाएं</button>
+        </div>
+      </div>
+      <div class="cards-stack" id="gravEx">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q1 • Inverse Square</span><br>
+              <strong>Q1.</strong> यदि दो वस्तुओं के बीच की दूरी को आधा (d/2) कर दिया जाए, तो उनके बीच गुरुत्वाकर्षण बल किस प्रकार बदलेगा?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol">चूँकि F ∝ 1/d², दूरी आधी (d/2) करने पर F' = F / (1/2)² = <strong>4F</strong>। अतः गुरुत्वाकर्षण बल <strong>4 गुना</strong> बढ़ जाएगा।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise • Mass vs Weight</span><br>
+              <strong>Q2.</strong> द्रव्यमान (Mass) और भार (Weight) में 3 मुख्य अंतर लिखिए। चंद्रमा पर भार पृथ्वी का 1/6 क्यों होता है?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol">• <strong>द्रव्यमान (m):</strong> पदार्थ की मात्रा, अदिश राशि, मात्रक kg, हर स्थान पर <strong>समान</strong>।<br>
+    • <strong>भार (W = mg):</strong> पृथ्वी का आकर्षण बल, सदिश राशि, मात्रक न्यूटन (N), स्थान के साथ <strong>बदलता है</strong>।<br>
+    • चंद्रमा का द्रव्यमान व त्रिज्या कम होने से उसका गुरुत्वीय त्वरण पृथ्वी का 1/6 है, इसलिए भार भी 1/6 होता है।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise • Poles vs Equator</span><br>
+              <strong>Q3.</strong> अमित ध्रुवों (Poles) पर कुछ ग्राम सोना खरीदता है और विषुवत वृत्त (Equator) पर अपने मित्र को दे देता है। क्या मित्र को उसका भार बराबर मिलेगा?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><strong>नहीं!</strong> पृथ्वी ध्रुवों पर थोड़ी चपटी है (त्रिज्या कम), इसलिए ध्रुवों पर <strong>g का मान अधिक</strong> और विषुवत वृत्त पर <strong>g का मान कम</strong> होता है। अतः विषुवत वृत्त पर सोने का भार (W = mg) थोड़ा <strong>कम</strong> मिलेगा।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Intext • Pressure</span><br>
+              <strong>Q4.</strong> स्कूल बैग की पट्टियाँ चौड़ी क्यों बनाई जाती हैं और चाकू की धार पतली क्यों होती है?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol">सूत्र <strong>दाब (P) = बल (F) / क्षेत्रफल (A)</strong> के अनुसार:<br>
+    • चौड़ी पट्टी से क्षेत्रफल (A) बढ़ता है → कंधे पर <strong>दाब कम</strong> लगता है।<br>
+    • पतली धार से क्षेत्रफल (A) बहुत कम होता है → कम बल से <strong>अधिक दाब</strong> बनता है और सब्ज़ी आसानी से कट जाती है।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Intext • Archimedes</span><br>
+              <strong>Q5.</strong> आर्किमिडीज का सिद्धांत (Archimedes' Principle) लिखिए। पानी की सतह पर रखने पर लोहे की कील डूब जाती है पर कॉर्क तैरता है, क्यों?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><strong>आर्किमिडीज सिद्धांत:</strong> जब किसी वस्तु को किसी तरल में पूर्णतः या आंशिक रूप से डुबोया जाता है, तो उस पर ऊपर की ओर एक उत्प्लावन बल लगता है जो वस्तु द्वारा विस्थापित तरल के भार के बराबर होता है।<br>
+    <strong>कारण:</strong> लोहे की कील का घनत्व पानी से अधिक है (अतः डूबती है), जबकि कॉर्क का घनत्व पानी से कम है (अतः तैरता है)।</div>
+        </div></div>
+      <div style="margin-top:16px;">
+        <div class="hw-box"><div class="hw-title">📚 Class 5 होमवर्क (Chapter Completion)</div><ol><li>सभी NCERT प्रश्न-उत्तर फेयर कॉपी में लिखें और याद करें।</li>
+<li>चैप्टर के सभी 6 प्रमुख सूत्र (F, g, W, P, ρ, आपेक्षिक घनत्व) एक बॉक्स में लिखकर लाएं।</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 6: QUIZ -->
+  <section class="slide" data-slide="5" data-label="Quiz">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: त्वरित अभ्यास क्विज़ (Gravitation Quick Quiz)</h2>
+        <div class="en-sub">NCERT / Bihar Board Exam MCQs</div>
+      </div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(5)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>सर चैप्टर पूरा होने पर अनलॉक करेंगे।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="gravQuiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">⬅️ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">अगला ➡️</button>
+</div>
+
+<div class="modal-bg" id="pinModal">
+  <div class="modal">
+    <h3>👨‍🏫 Teacher Mode Unlock</h3>
+    <p>Day-Lock कंट्रोल करने के लिए 4-digit PIN डालें (Default: <strong>1234</strong>)</p>
+    <input type="password" id="pinInput" maxlength="6" placeholder="••••">
+    <div id="pinErr" style="color:var(--coral);font-size:0.9rem;margin-bottom:10px;min-height:18px;"></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="sbtn primary" onclick="checkPin()">Unlock</button>
+      <button class="sbtn" onclick="closePinModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'class9_grav_locks_v1';
+  
+  const TEACHER_PIN = "1234";
+  const TOTAL_SLIDES = document.querySelectorAll('.slide').length;
+  let currentSlide = 0;
+  let isTeacher = false;
+
+  let unlockedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (!unlockedMap || unlockedMap.length !== TOTAL_SLIDES) {
+    unlockedMap = Array.from({length: TOTAL_SLIDES}, (_, i) => i < 2);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedMap));
+  }
+
+  function buildPills() {
+    const wrap = document.getElementById('slidePills');
+    wrap.innerHTML = '';
+    const slides = document.querySelectorAll('.slide');
+    for (let i = 0; i < TOTAL_SLIDES; i++) {
+      const btn = document.createElement('button');
+      const locked = !unlockedMap[i];
+      const lbl = slides[i].dataset.label || (i + 1);
+      btn.className = 'sp' + (i === currentSlide ? ' active' : '') + (locked && !isTeacher ? ' locked-pill' : '');
+      btn.textContent = (locked && !isTeacher ? '🔒 ' : '') + lbl;
+      btn.onclick = () => goSlide(i);
+      wrap.appendChild(btn);
+    }
+  }
+
+  function renderSlides() {
+    const slides = document.querySelectorAll('.slide');
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === currentSlide);
+      const bodyEl = s.querySelector('.slide-body');
+      const lockEl = s.querySelector('.locked-card');
+      const toggleBtn = s.querySelector('.lock-toggle');
+      const unlocked = unlockedMap[idx];
+
+      if (toggleBtn) {
+        toggleBtn.className = 'lock-toggle ' + (unlocked ? 'is-unlocked' : 'is-locked');
+        toggleBtn.textContent = unlocked ? '🔓 Students ke liye Khula (Lock)' : '🔒 Locked (Students ke liye Kholein)';
+      }
+      if (!isTeacher && !unlocked) {
+        if (bodyEl) bodyEl.style.display = 'none';
+        if (lockEl) lockEl.style.display = 'block';
+      } else {
+        if (bodyEl) bodyEl.style.display = 'block';
+        if (lockEl) lockEl.style.display = 'none';
+      }
+    });
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === TOTAL_SLIDES - 1;
+    buildPills();
+    if (typeof onSlideChange === 'function') onSlideChange(currentSlide);
+  }
+
+  function goSlide(idx) {
+    if (idx < 0 || idx >= TOTAL_SLIDES) return;
+    currentSlide = idx;
+    clearDrawing();
+    renderSlides();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleSlideLock(idx) {
+    unlockedMap[idx] = !unlockedMap[idx];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedMap));
+    renderSlides();
+  }
+
+  function unlockAllSlides() {
+    unlockedMap = unlockedMap.map(() => true);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedMap));
+    renderSlides();
+  }
+
+  function openTeacherModal() {
+    if (isTeacher) {
+      isTeacher = false;
+      document.body.classList.remove('teacher-mode');
+      const tb = document.getElementById('teacherBtn');
+      tb.classList.remove('teacher-on');
+      tb.textContent = '🔐 Teacher Mode';
+      document.getElementById('unlockAllBtn').style.display = 'none';
+      renderSlides();
+      return;
+    }
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinModal').classList.add('show');
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+  }
+
+  function closePinModal() { document.getElementById('pinModal').classList.remove('show'); }
+
+  function checkPin() {
+    const val = document.getElementById('pinInput').value.trim();
+    if (val === TEACHER_PIN) {
+      isTeacher = true;
+      document.body.classList.add('teacher-mode');
+      const tb = document.getElementById('teacherBtn');
+      tb.classList.add('teacher-on');
+      tb.textContent = '👨‍🏫 Teacher ON (Exit)';
+      document.getElementById('unlockAllBtn').style.display = 'inline-block';
+      closePinModal();
+      renderSlides();
+    } else {
+      document.getElementById('pinErr').textContent = '❌ Galat PIN! Default PIN 1234 hai.';
+    }
+  }
+
+  document.getElementById('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPin(); });
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen().catch(()=>{});
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('pinModal').classList.contains('show')) return;
+    if (e.key === 'ArrowRight') goSlide(currentSlide + 1);
+    if (e.key === 'ArrowLeft') goSlide(currentSlide - 1);
+  });
+
+  // Solution toggle helpers for Numericals & NCERT Exercise
+  function toggleSol(btn) {
+    const sol = btn.closest('.qa-card').querySelector('.qa-sol');
+    const isOpen = sol.classList.toggle('open');
+    btn.textContent = isOpen ? '🙈 हल छिपाएं (Hide)' : '👁️ हल देखें (Solution)';
+  }
+  function toggleAllSols(containerId, show) {
+    const wrap = document.getElementById(containerId);
+    wrap.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const btn = card.querySelector('.sol-btn');
+      sol.classList.toggle('open', show);
+      if (btn) btn.textContent = show ? '🙈 हल छिपाएं (Hide)' : '👁️ हल देखें (Solution)';
+    });
+  }
+
+  // Smart Board Pen Overlay
+  const drawCanvas = document.getElementById('drawCanvas');
+  const dctx = drawCanvas.getContext('2d');
+  let penActive = false, isDrawing = false, penColor = '#facc15', penSize = 4;
+  function resizeDrawCanvas() { drawCanvas.width = window.innerWidth; drawCanvas.height = window.innerHeight; }
+  resizeDrawCanvas();
+  window.addEventListener('resize', resizeDrawCanvas);
+  function togglePen() {
+    penActive = !penActive;
+    document.getElementById('penBtn').classList.toggle('active', penActive);
+    document.getElementById('penBar').classList.toggle('show', penActive);
+    drawCanvas.classList.toggle('drawing', penActive);
+  }
+  function setPenColor(c, el) {
+    penColor = c; penSize = 4;
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+    if (el) el.classList.add('selected');
+  }
+  function clearDrawing() { dctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); }
+  drawCanvas.addEventListener('pointerdown', (e) => {
+    if (!penActive) return;
+    isDrawing = true; dctx.beginPath(); dctx.moveTo(e.clientX, e.clientY);
+  });
+  drawCanvas.addEventListener('pointermove', (e) => {
+    if (!penActive || !isDrawing) return;
+    dctx.strokeStyle = penColor; dctx.lineWidth = penSize; dctx.lineCap = 'round'; dctx.lineJoin = 'round';
+    dctx.lineTo(e.clientX, e.clientY); dctx.stroke();
+  });
+  window.addEventListener('pointerup', () => { isDrawing = false; });
+
+  function buildQuiz(containerId, questions) {
+    const wrap = document.getElementById(containerId);
+    let score = 0;
+    wrap.innerHTML = `<div class="score-bar"><span>🎯 NCERT / Bihar Board Practice Quiz</span><span id="${containerId}-score" style="color:var(--yellow)">Score: 0 / ${questions.length}</span></div>`;
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-text">Q${qi+1}. ${q.q}</div><div class="opts"></div><div class="q-exp"></div>`;
+      const optsEl = card.querySelector('.opts');
+      const expEl = card.querySelector('.q-exp');
+      let done = false;
+      q.opts.forEach((opt, oi) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (done) return;
+          done = true;
+          if (oi === q.ans) { b.classList.add('correct'); score++; }
+          else { b.classList.add('wrong'); optsEl.children[q.ans].classList.add('correct'); }
+          expEl.style.display = 'block';
+          expEl.textContent = '💡 ' + q.exp;
+          document.getElementById(`${containerId}-score`).textContent = `Score: ${score} / ${questions.length}`;
+        };
+        optsEl.appendChild(b);
+      });
+      wrap.appendChild(card);
+    });
+  }
+
+
+  // SIM 1: UNIVERSAL GRAVITY
+  function setGravPreset(m1, m2, d) {
+    document.getElementById('grM1').value = m1;
+    document.getElementById('grM2').value = m2;
+    document.getElementById('grD').value = d;
+    drawGravSim();
+  }
+  function drawGravSim() {
+    const m1 = +document.getElementById('grM1').value;
+    const m2 = +document.getElementById('grM2').value;
+    const d = +document.getElementById('grD').value;
+    document.getElementById('grM1Val').textContent = m1 + '×10⁶ kg';
+    document.getElementById('grM2Val').textContent = m2 + '×10⁶ kg';
+    document.getElementById('grDVal').textContent = d.toFixed(1) + ' m';
+    const F = (66.7 * m1 * m2) / (d * d);
+    document.getElementById('grF').textContent = F.toFixed(1) + ' N';
+
+    const c = document.getElementById('gravCanvas');
+    const ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 260;
+    ctx.clearRect(0,0,c.width,c.height);
+    const cy = c.height / 2, mid = c.width / 2;
+    const gap = 36 + d * 42;
+    const x1 = mid - gap, x2 = mid + gap;
+    const r1 = 16 + m1 * 2.5, r2 = 16 + m2 * 2.5;
+
+    // Distance line
+    ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(x1, cy+58); ctx.lineTo(x2, cy+58); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('दूरी d = ' + d.toFixed(1) + ' m', mid - 38, cy + 78);
+
+    // Pull arrows
+    const alen = Math.min(gap - 24, 15 + Math.sqrt(F) * 2.4);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x1 + r1, cy); ctx.lineTo(x1 + r1 + alen, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2 - r2, cy); ctx.lineTo(x2 - r2 - alen, cy); ctx.stroke();
+
+    // Spheres
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x1, cy, r1, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(x2, cy, r2, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#070d19'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('M₁', x1 - 9, cy + 5); ctx.fillText('M₂', x2 - 9, cy + 5);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 15px sans-serif';
+    ctx.fillText('आकर्षण बल F = ' + F.toFixed(1) + ' N', mid - 80, 30);
+  }
+
+  // SIM 2: FEATHER VS STONE DROP & WEIGHTS
+  let fallRun = false, isVac = false, stoneY = 44, feathY = 44, sVel = 0, fVel = 0;
+  function dropObjects(vac) {
+    isVac = vac; stoneY = 44; feathY = 44; sVel = 0; fVel = 0; fallRun = true;
+  }
+  function updateWeights() {
+    const m = +document.getElementById('wtMass').value;
+    document.getElementById('wtMassVal').textContent = m + ' kg';
+    const we = m * 9.8;
+    document.getElementById('wtEarth').textContent = we.toFixed(1) + ' N';
+    document.getElementById('wtMoon').textContent = (we / 6).toFixed(1) + ' N';
+  }
+  function animateFall() {
+    if (currentSlide === 1) {
+      const c = document.getElementById('fallCanvas');
+      const ctx = c.getContext('2d');
+      c.width = c.clientWidth || 560; c.height = c.clientHeight || 260;
+      ctx.clearRect(0,0,c.width,c.height);
+      const groundY = c.height - 30;
+
+      if (fallRun) {
+        sVel += 0.35;
+        fVel += isVac ? 0.35 : 0.06;
+        stoneY = Math.min(groundY - 18, stoneY + sVel);
+        feathY = Math.min(groundY - 18, feathY + fVel);
+        if (stoneY >= groundY - 18 && feathY >= groundY - 18) fallRun = false;
+      }
+
+      ctx.fillStyle = isVac ? 'rgba(167,139,250,0.12)' : 'rgba(56,189,248,0.1)';
+      ctx.fillRect(24, 14, c.width - 48, groundY - 14);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(24, groundY); ctx.lineTo(c.width - 24, groundY); ctx.stroke();
+
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(isVac ? '🌌 निर्वात (Vacuum): पत्थर और पंख एक साथ गिरते हैं! (g सबके लिए समान)' : '💨 हवा (Air): वायु प्रतिरोध के कारण पंख धीरे गिरता है', 34, 34);
+
+      ctx.font = '32px sans-serif';
+      ctx.fillText('🪨', c.width * 0.32, stoneY);
+      ctx.fillText('🪶', c.width * 0.62, feathY);
+    }
+    requestAnimationFrame(animateFall);
+  }
+
+  // SIM 3: DENSITY TANK
+  let blockY = 80;
+  function setDens(val) { document.getElementById('objDens').value = val; updateDensUI(); }
+  function updateDensUI() {
+    const rho = +document.getElementById('objDens').value;
+    document.getElementById('objDensVal').textContent = rho.toFixed(1) + ' g/cm³';
+    const res = document.getElementById('densRes');
+    if (rho <= 1.0) { res.textContent = '✅ तैरेगा (ρ ≤ 1.0 → उत्प्लावन बल पर्याप्त)'; res.style.color = '#34d399'; }
+    else { res.textContent = '⬇️ डूब जाएगा (ρ > 1.0 → भार > उत्प्लावन बल)'; res.style.color = '#fb7185'; }
+  }
+  function animateDens() {
+    if (currentSlide === 2) {
+      const rho = +document.getElementById('objDens').value;
+      const c = document.getElementById('densCanvas');
+      const ctx = c.getContext('2d');
+      c.width = c.clientWidth || 560; c.height = c.clientHeight || 260;
+      ctx.clearRect(0,0,c.width,c.height);
+
+      const waterTop = 64, tankBot = c.height - 16, boxH = 54;
+      const targetY = rho <= 1.0 ? (waterTop - boxH * (1 - rho)) : (tankBot - boxH);
+      blockY += (targetY - blockY) * 0.1;
+
+      // Water
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.32)';
+      ctx.fillRect(36, waterTop, c.width - 72, tankBot - waterTop);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.strokeRect(36, 20, c.width - 72, tankBot - 20);
+
+      // Block
+      const bx = c.width/2 - 42;
+      ctx.fillStyle = rho <= 1.0 ? '#eab308' : '#64748b';
+      ctx.fillRect(bx, blockY, 84, boxH);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(bx, blockY, 84, boxH);
+      ctx.fillStyle = '#070d19'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('ρ=' + rho.toFixed(1), bx + 20, blockY + 32);
+
+      // Vectors
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('↑ उत्प्लावन बल (Buoyancy)', bx + 98, blockY + 18);
+      ctx.fillStyle = '#fb7185';
+      ctx.fillText('↓ भार (Weight = mg)', bx + 98, blockY + 42);
+    }
+    requestAnimationFrame(animateDens);
+  }
+
+  const gravQuizData = [
+    { q: "सार्वत्रिक गुरुत्वीय स्थिरांक (G) का मान कितना होता है?", opts: ["9.8 m/s²", "6.67 × 10⁻¹¹ N·m²/kg²", "6.67 × 10¹¹ N·m²/kg²", "3 × 10⁸ m/s"], ans: 1, exp: "G = 6.67 × 10⁻¹¹ N·m²/kg² होता है।" },
+    { q: "पृथ्वी पर 60 N भार वाली वस्तु का चंद्रमा पर भार कितना होगा?", opts: ["60 N", "360 N", "10 N", "6 N"], ans: 2, exp: "चंद्रमा पर भार = (1/6) × पृथ्वी का भार = 60 / 6 = 10 N।" },
+    { q: "दाब (Pressure) का SI मात्रक क्या होता है?", opts: ["न्यूटन (N)", "जूल (J)", "पास्कल (Pa)", "वाट (W)"], ans: 2, exp: "दाब P = F/A, इसका SI मात्रक N/m² या पास्कल (Pa) है।" },
+    { q: "यदि दो वस्तुओं के बीच की दूरी दोगुनी कर दी जाए, तो गुरुत्वाकर्षण बल कितना हो जाएगा?", opts: ["दोगुना", "आधा", "एक-चौथाई (¼)", "चार गुना"], ans: 2, exp: "F ∝ 1/d² ⇒ दूरी 2× करने पर बल 1/(2)² = 1/4 रह जाता है।" },
+    { q: "दूध की शुद्धता मापने के लिए किस यंत्र (आर्किमिडीज सिद्धांत पर आधारित) का उपयोग होता है?", opts: ["बैरोमीटर", "लैक्टोमीटर", "ओडोमीटर", "थर्मामीटर"], ans: 1, exp: "लैक्टोमीटर (Lactometer) आर्किमिडीज के सिद्धांत पर दूध की शुद्धता मापता है।" }
+  ];
+
+  function onSlideChange(idx) {
+    if (idx === 0) setTimeout(drawGravSim, 40);
+  }
+
+  renderSlides();
+  drawGravSim();
+  updateWeights();
+  updateDensUI();
+  buildQuiz('gravQuiz', gravQuizData);
+  animateFall();
+  animateDens();
+</script>
+</body>
+</html>

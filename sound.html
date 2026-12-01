@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ध्वनि | Sound — Class 9 Smart Class</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070d19;
+    --panel: #101a2e;
+    --card: #16233d;
+    --border: #243757;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --yellow: #facc15;
+    --green: #34d399;
+    --coral: #fb7185;
+    --purple: #a78bfa;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 18, 33, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .home-btn {
+    text-decoration: none; background: #1e293b; color: #fff;
+    padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .home-btn:hover { background: #334155; }
+  .ch-title { font-weight: 800; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--border); background: #16233d; color: #e2e8f0;
+    padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .tbtn:hover { background: #233554; }
+  .tbtn.active { background: var(--yellow); color: #0b1221; border-color: var(--yellow); }
+  .tbtn.teacher-on { background: rgba(52, 211, 153, 0.2); color: var(--green); border-color: var(--green); }
+
+  .pen-bar {
+    position: fixed; top: 68px; right: 16px; z-index: 60;
+    background: rgba(16, 26, 46, 0.96); border: 1px solid var(--yellow);
+    border-radius: 14px; padding: 8px 12px; display: none; align-items: center; gap: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .pen-bar.show { display: flex; }
+  .color-dot { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+  .color-dot.selected { border-color: #fff; transform: scale(1.15); }
+  #drawCanvas { position: fixed; inset: 0; z-index: 50; pointer-events: none; touch-action: none; }
+  #drawCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+
+  main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 18px 18px 94px; }
+  .slide { display: none; animation: fadeIn 0.25s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 16px;
+  }
+  .slide-heading h2 { font-size: clamp(1.4rem, 2.7vw, 2.1rem); font-weight: 800; color: #fff; line-height: 1.25; }
+  .slide-heading .en-sub { color: var(--cyan); font-size: clamp(0.95rem, 1.5vw, 1.12rem); font-weight: 700; }
+  .header-right-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .wb-badge {
+    background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.45);
+    color: #fda4af; padding: 8px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; max-width: 480px;
+  }
+  .lock-toggle {
+    display: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 0.88rem;
+    cursor: pointer; border: none; font-family: inherit;
+  }
+  .teacher-mode .lock-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .lock-toggle.is-unlocked { background: rgba(52, 211, 153, 0.2); color: var(--green); border: 1px solid var(--green); }
+  .lock-toggle.is-locked { background: rgba(251, 113, 133, 0.2); color: var(--coral); border: 1px solid var(--coral); }
+
+  .tv-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 18px; align-items: stretch; }
+  @media (max-width: 960px) { .tv-grid { grid-template-columns: 1fr; } }
+
+  .notes-col { display: flex; flex-direction: column; gap: 14px; }
+  .box {
+    background: var(--panel); border: 1px solid var(--border);
+    border-left: 5px solid var(--cyan); border-radius: 16px; padding: 15px 18px;
+  }
+  .box.formula { border-left-color: var(--yellow); background: rgba(250, 204, 21, 0.06); }
+  .box.example { border-left-color: var(--green); background: rgba(52, 211, 153, 0.06); }
+  .box.alert { border-left-color: var(--coral); background: rgba(251, 113, 133, 0.06); }
+  .box-tag { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; display: block; }
+  .box .box-tag { color: var(--cyan); }
+  .box.formula .box-tag { color: var(--yellow); }
+  .box.example .box-tag { color: var(--green); }
+  .box.alert .box-tag { color: var(--coral); }
+  .box p, .box li { font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.55; color: #f1f5f9; }
+  .box ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .big-formula { font-size: clamp(1.3rem, 2.2vw, 1.78rem); font-weight: 800; color: var(--yellow); margin: 6px 0; letter-spacing: 0.4px; }
+
+  .sim-card {
+    background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 18px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+  }
+  .sim-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sim-title { font-size: 1.06rem; font-weight: 800; color: var(--yellow); }
+  .sim-canvas {
+    width: 100%; height: 260px; background: #081020;
+    border: 1px solid var(--border); border-radius: 14px; display: block;
+  }
+  .controls {
+    display: flex; flex-direction: column; gap: 10px; background: #0b1426;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .ctrl-row label { font-size: 0.94rem; font-weight: 700; color: #cbd5e1; min-width: 155px; }
+  .ctrl-row input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--cyan); height: 8px; cursor: pointer; }
+  .val-pill {
+    background: #1e293b; color: var(--yellow); font-weight: 800;
+    padding: 4px 10px; border-radius: 8px; min-width: 82px; text-align: center; font-size: 0.92rem;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sbtn {
+    padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: #182642; color: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+  }
+  .sbtn:hover { background: #263b63; }
+  .sbtn.primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border: none; }
+  .sbtn.success { background: linear-gradient(135deg, #10b981, #059669); border: none; }
+  .sbtn.danger { background: linear-gradient(135deg, #f43f5e, #e11d48); border: none; }
+  .sbtn.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: none; }
+
+  .readout {
+    background: #0d1b31; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; display: flex; justify-content: space-around; align-items: center;
+    flex-wrap: wrap; gap: 10px; text-align: center;
+  }
+  .readout-item small { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+  .readout-item strong { font-size: 1.3rem; color: var(--cyan); }
+
+  /* Copy Box + Homework Grid */
+  .end-class-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px;
+  }
+  @media (max-width: 860px) { .end-class-grid { grid-template-columns: 1fr; } }
+  .copy-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.08));
+    border: 1.5px dashed var(--green); border-radius: 16px; padding: 14px 18px;
+  }
+  .copy-box .cb-title { color: var(--green); font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; }
+  .copy-box p { font-size: clamp(0.95rem, 1.3vw, 1.1rem); color: #e2e8f0; line-height: 1.55; }
+
+  .hw-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(167, 139, 250, 0.09));
+    border: 1.5px dashed var(--amber); border-radius: 16px; padding: 14px 18px;
+  }
+  .hw-box .hw-title { color: var(--yellow); font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; }
+  .hw-box ol { padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+  .hw-box li { font-size: clamp(0.94rem, 1.28vw, 1.08rem); color: #fef3c7; line-height: 1.5; }
+
+  /* Solved Numericals & NCERT Exercise Cards */
+  .section-toolbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 10px; margin-bottom: 14px; background: #0d1729; padding: 12px 16px;
+    border-radius: 14px; border: 1px solid var(--border);
+  }
+  .cards-stack { display: flex; flex-direction: column; gap: 14px; }
+  .qa-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-left: 5px solid var(--purple); border-radius: 16px; padding: 16px 20px;
+  }
+  .qa-card.num-type { border-left-color: var(--yellow); }
+  .qa-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  }
+  .qa-q { font-size: clamp(1.04rem, 1.45vw, 1.22rem); font-weight: 700; color: #fff; line-height: 1.5; flex: 1; min-width: 240px; }
+  .qa-tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 800; padding: 3px 9px;
+    border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: var(--cyan);
+    margin-bottom: 6px; margin-right: 6px;
+  }
+  .qa-sol {
+    display: none; margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+    background: #0a1324; border: 1px solid rgba(52, 211, 153, 0.4);
+    font-size: clamp(0.98rem, 1.35vw, 1.14rem); line-height: 1.65; color: #e2e8f0;
+  }
+  .qa-sol.open { display: block; }
+  .qa-sol .step { color: var(--cyan); font-weight: 700; }
+  .qa-sol .ans-final {
+    margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+    background: rgba(52, 211, 153, 0.14); color: var(--green); font-weight: 800; display: inline-block;
+  }
+
+  .locked-card {
+    background: var(--panel); border: 2px dashed #475569; border-radius: 22px;
+    padding: 56px 24px; text-align: center; max-width: 680px; margin: 40px auto;
+  }
+  .locked-card .lock-ico { font-size: 3.6rem; margin-bottom: 12px; }
+  .locked-card h3 { font-size: 1.6rem; color: var(--yellow); margin-bottom: 10px; }
+  .locked-card p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+
+  .quiz-wrap { display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0 auto; }
+  .q-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .q-text { font-size: 1.14rem; font-weight: 700; margin-bottom: 12px; color: #fff; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .opt-btn {
+    text-align: left; padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border);
+    background: #16233d; color: #e2e8f0; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .opt-btn:hover { background: #233554; }
+  .opt-btn.correct { background: rgba(52, 211, 153, 0.25); border-color: var(--green); color: #fff; }
+  .opt-btn.wrong { background: rgba(251, 113, 133, 0.25); border-color: var(--coral); color: #fff; }
+  .q-exp { margin-top: 10px; font-size: 0.95rem; color: var(--yellow); display: none; }
+  .score-bar {
+    background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 14px 20px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 1.15rem; font-weight: 800;
+  }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(11, 18, 33, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .nav-btn {
+    padding: 10px 18px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;
+    font-weight: 800; font-size: 0.96rem; cursor: pointer; font-family: inherit;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .slide-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .sp {
+    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: #16233d; color: #cbd5e1; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .sp.active { background: var(--cyan); color: #070d19; border-color: var(--cyan); }
+  .sp.locked-pill { opacity: 0.55; }
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.75);
+    display: none; place-items: center; padding: 16px;
+  }
+  .modal-bg.show { display: grid; }
+  .modal {
+    background: var(--panel); border: 1px solid var(--cyan); border-radius: 18px;
+    padding: 24px; width: 100%; max-width: 380px; text-align: center;
+  }
+  .modal h3 { color: var(--yellow); margin-bottom: 8px; }
+  .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .modal input {
+    width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: #070d19; color: #fff; font-size: 1.3rem; text-align: center;
+    letter-spacing: 6px; margin-bottom: 14px;
+  }
+
+  .ear-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .ear-pill { padding: 8px 13px; border-radius: 10px; border: 1px solid var(--purple); background: rgba(167, 139, 250, 0.12); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
+  .ear-pill.active { background: var(--purple); color: #070d19; }
+  .ear-info { margin-top: 10px; background: #0b1426; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.98rem; color: #e2e8f0; line-height: 1.5; }
+  .range-bar { display: grid; grid-template-columns: 1fr 1.2fr 1fr; border-radius: 12px; overflow: hidden; margin-top: 8px; text-align: center; font-size: 0.85rem; font-weight: 800; }
+  .rb1 { background: rgba(56, 189, 248, 0.25); padding: 10px 6px; color: var(--cyan); }
+  .rb2 { background: rgba(52, 211, 153, 0.28); padding: 10px 6px; color: var(--green); }
+  .rb3 { background: rgba(251, 113, 133, 0.25); padding: 10px 6px; color: var(--coral); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar">
+  <span style="font-size:0.85rem;font-weight:800;color:var(--yellow)">Pen:</span>
+  <div class="color-dot selected" style="background:#facc15" onclick="setPenColor('#facc15', this)"></div>
+  <div class="color-dot" style="background:#38bdf8" onclick="setPenColor('#38bdf8', this)"></div>
+  <div class="color-dot" style="background:#fb7185" onclick="setPenColor('#fb7185', this)"></div>
+  <div class="color-dot" style="background:#34d399" onclick="setPenColor('#34d399', this)"></div>
+  <button class="tbtn" onclick="clearDrawing()">🧹 Clear</button>
+  <button class="tbtn" onclick="togglePen()">✖</button>
+</div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:var(--purple)">🔊 ध्वनि (Sound) — Class 9 Physics</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Board Pen</button>
+    <button class="tbtn" id="unlockAllBtn" style="display:none;color:var(--green)" onclick="unlockAllSlides()">🔓 Unlock All</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Teacher Mode</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV Fullscreen</button>
+  </div>
+</div>
+
+<main>
+  <!-- CLASS 1 -->
+  <section class="slide active" data-slide="0" data-label="C1: उत्पत्ति-संचरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: ध्वनि की उत्पत्ति और संचरण (Production &amp; Propagation)</h2>
+        <div class="en-sub">Vibration • Longitudinal Wave • Compression &amp; Rarefaction</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: अनुदैर्ध्य (Longitudinal) और अनुप्रस्थ तरंग का अंतर लिखें</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">📘 ध्वनि की उत्पत्ति</span><p>ध्वनि वस्तु के <strong>कंपन (Vibration)</strong> से उत्पन्न होती है।</p></div>
+          <div class="box formula"><span class="box-tag">〰️ अनुदैर्ध्य तरंग (Longitudinal Wave)</span><p>माध्यम के कण अपनी जगह <strong>आगे-पीछे दोलन</strong> करते हैं।<br>• <strong style="color:var(--coral)">संपीड़न (C):</strong> उच्च दाब | <strong style="color:var(--cyan)">विरलन (R):</strong> निम्न दाब</p></div>
+          <div class="box alert"><span class="box-tag">🌌 Vacuum Alert</span><p>ध्वनि <strong>निर्वात (Vacuum / चंद्रमा)</strong> में नहीं चल सकती!</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔬 Live Animation: Air Particles (संपीड़न और विरलन)</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setMedium(true)">💨 हवा (Air)</button>
+              <button class="sbtn danger" onclick="setMedium(false)">🌌 निर्वात (Vacuum)</button>
+            </div>
+          </div>
+          <canvas id="propCanvas" class="sim-canvas"></canvas>
+          <div class="readout"><div class="readout-item"><small>लाल कण को देखें</small><strong id="propStatus" style="font-size:1.05rem;color:var(--green)">कण केवल अपनी जगह आगे-पीछे हिलता है!</strong></div></div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>ध्वनि <strong>कंपन</strong> से उत्पन्न होती है और <strong>अनुदैर्ध्य यांत्रिक तरंग</strong> है। यह <strong>संपीड़न (C)</strong> व <strong>विरलन (R)</strong> के रूप में चलती है।</p></div>
+        <div class="hw-box"><div class="hw-title">📚 Class 1 होमवर्क (Today's Homework)</div><ol><li>संपीड़न (Compression) और विरलन (Rarefaction) को चित्र सहित समझाएं।</li>
+<li>ध्वनि तरंगों को यांत्रिक तरंगें क्यों कहते हैं? 2 पंक्तियों में लिखें।</li>
+<li>अनुदैर्ध्य और अनुप्रस्थ तरंग में 2 अंतर लिखें।</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 2 -->
+  <section class="slide" data-slide="1" data-label="C2: तारत्व-प्रबलता">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: तारत्व, प्रबलता और तरंग समीकरण (Pitch, Loudness &amp; v = λν)</h2>
+        <div class="en-sub">Frequency (ν), Amplitude (A), Wavelength (λ) • Live TV Speaker Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: v = λν तथा T = 1/ν पर 2 न्यूमेरिकल हल कराएं</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">🎵 तारत्व (Pitch) → आवृत्ति (ν)</span><p>अधिक आवृत्ति = पतली आवाज़ (कोयल) | कम आवृत्ति = भारी आवाज़ (शेर)।</p></div>
+          <div class="box example"><span class="box-tag">📢 प्रबलता (Loudness) → आयाम (A)</span><p>तेज़ या धीमी आवाज़ आयाम पर निर्भर करती है। मात्रक = <strong>डेसीबल (dB)</strong>।</p></div>
+          <div class="box formula"><span class="box-tag">📐 तरंग समीकरण</span><div class="big-formula">v = λ × ν  |  ν = 1 / T</div><p>आवृत्ति का SI मात्रक = <strong>हर्ट्ज़ (Hz)</strong>।</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔊 Live TV Speaker Audio &amp; Wave Lab</span>
+            <div class="btn-row">
+              <button class="sbtn success" id="audioBtn" onclick="toggleSoundWave()">🔊 आवाज़ चलाएं</button>
+              <button class="sbtn" onclick="setWavePreset(200, 0.5)">🦁 200Hz</button>
+              <button class="sbtn" onclick="setWavePreset(820, 0.5)">🐦 820Hz</button>
+            </div>
+          </div>
+          <canvas id="waveCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>आवृत्ति (Frequency):</label><input type="range" id="wFreq" min="150" max="1100" value="440" oninput="updateWaveAudio()"><span class="val-pill" id="wFreqVal">440 Hz</span></div>
+            <div class="ctrl-row"><label>आयाम (Amplitude):</label><input type="range" id="wAmp" min="10" max="100" value="55" oninput="updateWaveAudio()"><span class="val-pill" id="wAmpVal">55%</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>तारत्व</small><strong id="pitchLbl" style="color:var(--cyan);font-size:1.08rem;">मध्यम</strong></div>
+            <div class="readout-item"><small>प्रबलता</small><strong id="loudLbl" style="color:var(--yellow);font-size:1.08rem;">सामान्य</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>तारत्व</strong> आवृत्ति (Hz) पर और <strong>प्रबलता</strong> आयाम पर निर्भर करती है। तरंग समीकरण: <strong>v = λν</strong>।</p></div>
+        <div class="hw-box"><div class="hw-title">📚 Class 2 होमवर्क (Today's Homework)</div><ol><li>तरंगदैर्ध्य (λ), आवृत्ति (ν), आवर्तकाल (T) और आयाम (A) की परिभाषा व SI मात्रक लिखें।</li>
+<li>यदि कोई तरंग 10 s में 500 कंपन करती है, तो उसकी आवृत्ति और आवर्तकाल ज्ञात करें। (उत्तर: 50 Hz, 0.02 s)</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 3 -->
+  <section class="slide" data-slide="2" data-label="C3: ध्वनि की चाल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: विभिन्न माध्यमों में ध्वनि की चाल (Speed of Sound)</h2>
+        <div class="en-sub">Solid &gt; Liquid &gt; Gas • Effect of Temperature</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: ठोस, द्रव, गैस में चाल का क्रम और बिजली-गर्जन का कारण लिखें</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula"><span class="box-tag">🚀 चाल का क्रम</span><div class="big-formula">ठोस &gt; द्रव &gt; गैस</div><p>• स्टील: <strong>5960 m/s</strong> | जल: <strong>1498 m/s</strong> | वायु (22°C): <strong>344 m/s</strong></p></div>
+          <div class="box"><span class="box-tag">🌡️ तापमान का प्रभाव</span><p>तापमान बढ़ने पर ध्वनि की चाल <strong>बढ़ती है</strong>।</p></div>
+          <div class="box example"><span class="box-tag">⚡ बिजली पहले, गर्जन बाद में</span><p>प्रकाश (3×10⁸ m/s) ध्वनि (344 m/s) से ~9 लाख गुना तेज़ है।</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">🏁 Live Race: Steel vs Water vs Air</span><button class="sbtn success" onclick="startRace()">🏁 रेस शुरू करें</button></div>
+          <canvas id="raceCanvas" class="sim-canvas"></canvas>
+          <div class="readout">
+            <div class="readout-item"><small>1st</small><strong style="color:var(--green)">स्टील (5960)</strong></div>
+            <div class="readout-item"><small>2nd</small><strong style="color:var(--cyan)">पानी (1498)</strong></div>
+            <div class="readout-item"><small>3rd</small><strong style="color:var(--coral)">हवा (344)</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>ध्वनि की चाल सबसे अधिक <strong>ठोस</strong> में और सबसे कम <strong>गैस</strong> में होती है। 22°C पर वायु में चाल = <strong>344 m/s</strong>।</p></div>
+        <div class="hw-box"><div class="hw-title">📚 Class 3 होमवर्क (Today's Homework)</div><ol><li>गर्मी के दिनों में सर्दी की तुलना में ध्वनि अधिक तेज़ क्यों चलती है? कारण लिखें।</li>
+<li>एक रेल की पटरी पर कान लगाने से दूर आती ट्रेन की आवाज़ पहले क्यों सुनाई देती है?</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 4 -->
+  <section class="slide" data-slide="3" data-label="C4: प्रतिध्वनि">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: परावर्तन, प्रतिध्वनि (Echo) और अनुरणन</h2>
+        <div class="en-sub">2d = v × t • Minimum Distance 17.2 m • Reverberation</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: 2d = v × t से d = 17.2 m निकालकर दिखाएं</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">🏔️ प्रतिध्वनि (Echo)</span><p>पहाड़ी/दीवार से टकराकर ध्वनि का वापस सुनाई देना। मस्तिष्क में संवेदना = <strong>0.1 सेकंड</strong>।</p></div>
+          <div class="box formula"><span class="box-tag">📐 न्यूनतम दूरी</span><div class="big-formula">2d = v × t ⇒ d = 17.2 m</div></div>
+          <div class="box alert"><span class="box-tag">🏛️ अनुरणन (Reverberation)</span><p>बार-बार परावर्तन से गूँज। इसे फाइबर बोर्ड, मोटे पर्दों व गद्देदार सीटों से कम करते हैं।</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">🏔️ Interactive 17.2 m Echo Simulator (with Sound)</span><button class="sbtn primary" onclick="emitEcho()">🗣️ "हेलो!" बोलें</button></div>
+          <canvas id="echoCanvas" class="sim-canvas"></canvas>
+          <div class="controls"><div class="ctrl-row"><label>दीवार की दूरी (d):</label><input type="range" id="echoDist" min="5" max="40" step="0.2" value="20" oninput="drawEchoStatic()"><span class="val-pill" id="echoDistVal">20.0 m</span></div></div>
+          <div class="readout">
+            <div class="readout-item"><small>समय (2d/344)</small><strong id="echoTime" style="color:var(--cyan)">0.116 s</strong></div>
+            <div class="readout-item"><small>परिणाम</small><strong id="echoRes" style="color:var(--green);font-size:1.05rem;">✅ स्पष्ट Echo!</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>स्पष्ट Echo के लिए समय अंतराल ≥ <strong>0.1 s</strong> और दूरी ≥ <strong>17.2 m</strong> होनी चाहिए।</p></div>
+        <div class="hw-box"><div class="hw-title">📚 Class 4 होमवर्क (Today's Homework)</div><ol><li>22°C पर स्पष्ट प्रतिध्वनि सुनने के लिए न्यूनतम दूरी 17.2 m कैसे आती है? गणना करके लिखें।</li>
+<li>सिनेमा हॉल की छतें वक्राकार (Curved) क्यों बनाई जाती हैं? और स्टेथोस्कोप किस सिद्धांत पर काम करता है?</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 5 -->
+  <section class="slide" data-slide="4" data-label="C5: SONAR-कर्ण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: श्रव्यता परिसर, SONAR और मानव कर्ण</h2>
+        <div class="en-sub">20 Hz – 20 kHz • Ultrasound • SONAR &amp; Human Ear</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Work: SONAR का पूरा नाम और गहराई d = (v × t)/2 हल करें</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">👂 आवृत्ति परिसर</span><div class="range-bar"><div class="rb1">अवश्रव्य<br>&lt; 20 Hz</div><div class="rb2">श्रव्य (मानव)<br>20 Hz – 20 kHz</div><div class="rb3">पराध्वनि<br>&gt; 20 kHz</div></div></div>
+          <div class="box formula"><span class="box-tag">🚢 SONAR</span><div class="big-formula">d = (v × t) / 2</div><p><strong>Sound Navigation And Ranging</strong> (पराध्वनि आधारित)</p></div>
+          <div class="box example">
+            <span class="box-tag">👂 मानव कर्ण (Click to Explore)</span>
+            <div class="ear-pills">
+              <button class="ear-pill active" onclick="showEar('pinna', this)">कर्ण पल्लव</button>
+              <button class="ear-pill" onclick="showEar('drum', this)">कर्ण पटह</button>
+              <button class="ear-pill" onclick="showEar('bones', this)">3 हड्डियाँ</button>
+              <button class="ear-pill" onclick="showEar('cochlea', this)">कर्णावर्त</button>
+            </div>
+            <div class="ear-info" id="earInfo"><strong>कर्ण पल्लव (Pinna):</strong> यह बाहरी कान है जो ध्वनि तरंगों को इकट्ठा करके श्रवण नलिका में भेजता है।</div>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">🚢 Live SONAR Ocean Depth Simulator</span><button class="sbtn primary" onclick="fireSonar()">📡 SONAR भेजें</button></div>
+          <canvas id="sonarCanvas" class="sim-canvas"></canvas>
+          <div class="controls"><div class="ctrl-row"><label>गहराई (d):</label><input type="range" id="sonarDepth" min="300" max="3000" step="150" value="1500" oninput="drawSonarStatic()"><span class="val-pill" id="sonarDepthVal">1500 m</span></div></div>
+          <div class="readout">
+            <div class="readout-item"><small>समय (t)</small><strong id="sonarTime" style="color:var(--yellow)">2.00 s</strong></div>
+            <div class="readout-item"><small>सूत्र जाँच</small><strong id="sonarCheck" style="color:var(--green);font-size:1.02rem;">d = 1500 m</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>मानव श्रव्य सीमा = <strong>20 Hz – 20 kHz</strong>। <strong>SONAR</strong> पराध्वनि तरंगों द्वारा समुद्र की गहराई मापता है: <strong>d = (v × t)/2</strong>।</p></div>
+        <div class="hw-box"><div class="hw-title">📚 Class 5 होमवर्क (Today's Homework)</div><ol><li>अवश्रव्य (Infrasonic), श्रव्य (Audible) और पराध्वनि (Ultrasonic) की परिभाषा व 2-2 उदाहरण लिखें।</li>
+<li>मानव कान का नामांकित चित्र (Pinna, Eardrum, 3 हड्डियाँ, Cochlea) अपनी कॉपी में बनाएं।</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 6: SOLVED NUMERICALS -->
+  <section class="slide" data-slide="5" data-label="C6: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: हल किए गए NCERT संख्यात्मक प्रश्न (Solved Numericals)</h2>
+        <div class="en-sub">Wave Equation, Echo Distance, SONAR Depth &amp; Audible Check</div>
+      </div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(5)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+        <span style="font-weight:700;color:var(--yellow)">🧮 5 प्रमुख NCERT हल किए गए ध्वनि संख्यात्मक प्रश्न</span>
+        <div class="btn-row">
+          <button class="sbtn success" onclick="toggleAllSols('soundNums', true)">👁️ सभी हल दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('soundNums', false)">🙈 सभी छिपाएं</button>
+        </div>
+      </div>
+      <div class="cards-stack" id="soundNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 12.1 • Wave Equation</span><br>
+              <strong>Q1.</strong> किसी ध्वनि तरंग की आवृत्ति 2 kHz और तरंगदैर्ध्य 35 cm है। यह 1.5 km की दूरी तय करने में कितना समय लेगी?<br><em>(Sound wave: ν = 2 kHz, λ = 35 cm. Time to travel 1.5 km?)</em>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>दिया गया है:</span> ν = 2 kHz = 2000 Hz, λ = 35 cm = <strong>0.35 m</strong>, दूरी d = 1.5 km = <strong>1500 m</strong><br>
+    <span class='step'>Step 1 (चाल v):</span> v = λ × ν = 0.35 × 2000 = <strong>700 m/s</strong><br>
+    <span class='step'>Step 2 (समय t):</span> t = d / v = 1500 / 700 = <strong>2.14 s</strong><br>
+    <span class='ans-final'>✅ उत्तर: समय t = 2.14 सेकंड</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 12.2 • Echo Distance</span><br>
+              <strong>Q2.</strong> एक मनुष्य किसी खड़ी चट्टान के पास ताली बजाता है और 5 s के बाद प्रतिध्वनि (Echo) सुनता है। यदि ध्वनि की चाल 346 m/s हो, तो चट्टान की दूरी कितनी है?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>दिया गया है:</span> v = 346 m/s, कुल समय t = 5 s<br>
+    <span class='step'>सूत्र (2d = v × t):</span> d = (v × t) / 2 = (346 × 5) / 2 = 1730 / 2<br>
+    <span class='ans-final'>✅ उत्तर: चट्टान की दूरी d = 865 मीटर</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Example 12.3 • SONAR Depth</span><br>
+              <strong>Q3.</strong> एक जहाज़ पराध्वनि (Ultrasound) उत्सर्जित करता है जो समुद्र तल से परावर्तित होकर 3.42 s बाद संसूचित होती है। यदि समुद्री जल में चाल 1531 m/s हो, तो समुद्र तल की दूरी (गहराई) ज्ञात करें।
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>दिया गया है:</span> v = 1531 m/s, t = 3.42 s<br>
+    <span class='step'>सूत्र:</span> d = (v × t) / 2 = (1531 × 3.42) / 2 = 5236.02 / 2<br>
+    <span class='ans-final'>✅ उत्तर: गहराई d = 2618 m (≈ 2.62 km)</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q7 • Audible Check</span><br>
+              <strong>Q4.</strong> किसी ध्वनि तरंग की चाल 339 m/s और तरंगदैर्ध्य 1.5 cm है। इसकी आवृत्ति ज्ञात कीजिए। क्या यह मनुष्य के लिए श्रव्य (Audible) होगी?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>दिया गया है:</span> v = 339 m/s, λ = 1.5 cm = <strong>0.015 m</strong><br>
+    <span class='step'>सूत्र (ν = v / λ):</span> ν = 339 / 0.015 = <strong>22,600 Hz (22.6 kHz)</strong><br>
+    चूँकि 22,600 Hz > 20,000 Hz (मानव श्रव्य सीमा से अधिक),<br>
+    <span class='ans-final'>✅ उत्तर: आवृत्ति = 22,600 Hz → यह पराध्वनि है, मनुष्य को सुनाई नहीं देगी!</span></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q11 • Wavelength Range</span><br>
+              <strong>Q5.</strong> मानव कान के श्रव्य परिसर (20 Hz से 20 kHz) के संगत वायु में ध्वनि तरंगों की तरंगदैर्ध्य (λ) ज्ञात कीजिए। (वायु में चाल v = 344 m/s)
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><span class='step'>20 Hz के लिए:</span> λ₁ = v / ν₁ = 344 / 20 = <strong>17.2 m</strong><br>
+    <span class='step'>20,000 Hz के लिए:</span> λ₂ = v / ν₂ = 344 / 20,000 = <strong>0.0172 m (1.72 cm)</strong><br>
+    <span class='ans-final'>✅ उत्तर: तरंगदैर्ध्य सीमा = 17.2 m से 1.72 cm तक</span></div>
+        </div></div>
+      <div style="margin-top:16px;">
+        <div class="hw-box"><div class="hw-title">📚 Class 6 होमवर्क (Numerical Practice)</div><ol><li>ऊपर हल किए गए सभी 5 प्रश्नों को बिना देखे फेयर कॉपी में हल करें।</li>
+<li>अतिरिक्त अभ्यास: एक पनडुब्बी से भेजा गया SONAR संकेत चट्टान से टकराकर 1.02 s बाद लौटता है (v = 1531 m/s)। चट्टान की दूरी ज्ञात करें। (उत्तर: 780.8 m)</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 7: NCERT EXERCISE -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Ex">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: NCERT आधारित अभ्यास प्रश्न (NCERT Exercise &amp; Q&amp;A)</h2>
+        <div class="en-sub">Important Subjective Questions &amp; Model Answers</div>
+      </div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>Teacher Mode (PIN: 1234) से अनलॉक करें।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+        <span style="font-weight:700;color:var(--cyan)">📘 ध्वनि अध्याय के प्रमुख NCERT प्रश्न-उत्तर</span>
+        <div class="btn-row">
+          <button class="sbtn success" onclick="toggleAllSols('soundEx', true)">👁️ सभी उत्तर दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('soundEx', false)">🙈 सभी छिपाएं</button>
+        </div>
+      </div>
+      <div class="cards-stack" id="soundEx">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q1 • Propagation</span><br>
+              <strong>Q1.</strong> ध्वनि तरंगों की प्रकृति अनुदैर्ध्य (Longitudinal) क्यों होती है? चंद्रमा पर अंतरिक्ष यात्री एक-दूसरे की आवाज़ सीधे क्यों नहीं सुन सकते?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol">• क्योंकि ध्वनि संचरण के समय माध्यम के कण तरंग के आगे बढ़ने की <strong>दिशा के समानांतर (आगे-पीछे)</strong> कंपन करते हैं।<br>
+    • चंद्रमा पर वायुमंडल (माध्यम) नहीं है, वहाँ <strong>निर्वात (Vacuum)</strong> है और ध्वनि निर्वात में नहीं चल सकती।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q3 • Flash & Thunder</span><br>
+              <strong>Q2.</strong> तड़ित (बिजली) की चमक तथा गर्जन साथ-साथ उत्पन्न होते हैं, लेकिन चमक दिखाई देने के कुछ सेकंड बाद गर्जन सुनाई देती है — क्यों?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol">वायु में <strong>प्रकाश की चाल (3 × 10⁸ m/s)</strong> ध्वनि की चाल (<strong>344 m/s</strong>) से अत्यधिक तेज़ होती है। इसलिए चमक हम तक लगभग तुरंत पहुँच जाती है, जबकि आवाज़ को आने में समय लगता है।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q8 • Reverberation</span><br>
+              <strong>Q3.</strong> अनुरणन (Reverberation) क्या है? बड़े सिनेमा हॉल या ऑडिटोरियम में इसे कैसे कम किया जाता है?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol">किसी बड़े हॉल में दीवारों व छत से ध्वनि के <strong>बार-बार परावर्तन</strong> के कारण ध्वनि का काफी देर तक गूँजते रहना अनुरणन कहलाता है।<br>
+    <strong>उपाय:</strong> छत व दीवारों पर ध्वनि अवशोषक पदार्थ (संपीड़ित फाइबर बोर्ड, खुरदरा प्लास्टर, भारी पर्दे) और गद्देदार कुर्सियाँ लगाई जाती हैं।</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q15 • Ultrasound Uses</span><br>
+              <strong>Q4.</strong> पराध्वनि (Ultrasound) के कोई 4 महत्वपूर्ण उपयोग लिखिए। चमगादड़ रात में अपना शिकार कैसे पकड़ता है?
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें (Solution)</button>
+          </div>
+          <div class="qa-sol"><strong>4 उपयोग:</strong> (1) SONAR द्वारा समुद्र की गहराई मापना, (2) धातु के ब्लॉकों में दरारों का पता लगाना, (3) चिकित्सा में अल्ट्रासाउंड/इकोकार्डियोग्राफी (ECG) व गुर्दे की पथरी तोड़ना, (4) बारीक पुर्जों की सफाई।<br>
+    <strong>चमगादड़:</strong> उच्च आवृत्ति की पराध्वनि छोड़ता है जो कीट/बाधा से टकराकर लौटती है और वह दूरी व दिशा पहचान लेता है।</div>
+        </div></div>
+      <div style="margin-top:16px;">
+        <div class="hw-box"><div class="hw-title">📚 Class 7 होमवर्क (Chapter Completion)</div><ol><li>NCERT अभ्यास के सभी प्रश्न-उत्तर अपनी फेयर कॉपी में लिखकर याद करें।</li>
+<li>ध्वनि चैप्टर के क्विज़ टेस्ट की तैयारी करके आएं।</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 8: QUIZ -->
+  <section class="slide" data-slide="7" data-label="Quiz">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: त्वरित अभ्यास क्विज़ (Sound Quick Quiz)</h2>
+        <div class="en-sub">NCERT / Bihar Board Exam MCQs</div>
+      </div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>सर चैप्टर पूरा होने पर अनलॉक करेंगे।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="soundQuiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">⬅️ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">अगला ➡️</button>
+</div>
+
+<div class="modal-bg" id="pinModal">
+  <div class="modal">
+    <h3>👨‍🏫 Teacher Mode Unlock</h3>
+    <p>Day-Lock कंट्रोल करने के लिए 4-digit PIN डालें (Default: <strong>1234</strong>)</p>
+    <input type="password" id="pinInput" maxlength="6" placeholder="••••">
+    <div id="pinErr" style="color:var(--coral);font-size:0.9rem;margin-bottom:10px;min-height:18px;"></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="sbtn primary" onclick="checkPin()">Unlock</button>
+      <button class="sbtn" onclick="closePinModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'class9_sound_locks_v2';
+  
+  const TEACHER_PIN = "1234";
+  const TOTAL_SLIDES = document.querySelectorAll('.slide').length;
+  let currentSlide = 0;
+  let isTeacher = false;
+
+  let unlockedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (!unlockedMap || unlockedMap.length !== TOTAL_SLIDES) {
+    unlockedMap = Array.from({length: TOTAL_SLIDES}, (_, i) => i < 2);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedMap));
+  }
+
+  function buildPills() {
+    const wrap = document.getElementById('slidePills');
+    wrap.innerHTML = '';
+    const slides = document.querySelectorAll('.slide');
+    for (let i = 0; i < TOTAL_SLIDES; i++) {
+      const btn = document.createElement('button');
+      const locked = !unlockedMap[i];
+      const lbl = slides[i].dataset.label || (i + 1);
+      btn.className = 'sp' + (i === currentSlide ? ' active' : '') + (locked && !isTeacher ? ' locked-pill' : '');
+      btn.textContent = (locked && !isTeacher ? '🔒 ' : '') + lbl;
+      btn.onclick = () => goSlide(i);
+      wrap.appendChild(btn);
+    }
+  }
+
+  function renderSlides() {
+    const slides = document.querySelectorAll('.slide');
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === currentSlide);
+      const bodyEl = s.querySelector('.slide-body');
+      const lockEl = s.querySelector('.locked-card');
+      const toggleBtn = s.querySelector('.lock-toggle');
+      const unlocked = unlockedMap[idx];
+
+      if (toggleBtn) {
+        toggleBtn.className = 'lock-toggle ' + (unlocked ? 'is-unlocked' : 'is-locked');
+        toggleBtn.textContent = unlocked ? '🔓 Students ke liye Khula (Lock)' : '🔒 Locked (Students ke liye Kholein)';
+      }
+      if (!isTeacher && !unlocked) {
+        if (bodyEl) bodyEl.style.display = 'none';
+        if (lockEl) lockEl.style.display = 'block';
+      } else {
+        if (bodyEl) bodyEl.style.display = 'block';
+        if (lockEl) lockEl.style.display = 'none';
+      }
+    });
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === TOTAL_SLIDES - 1;
+    buildPills();
+    if (typeof onSlideChange === 'function') onSlideChange(currentSlide);
+  }
+
+  function goSlide(idx) {
+    if (idx < 0 || idx >= TOTAL_SLIDES) return;
+    currentSlide = idx;
+    clearDrawing();
+    renderSlides();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleSlideLock(idx) {
+    unlockedMap[idx] = !unlockedMap[idx];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedMap));
+    renderSlides();
+  }
+
+  function unlockAllSlides() {
+    unlockedMap = unlockedMap.map(() => true);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedMap));
+    renderSlides();
+  }
+
+  function openTeacherModal() {
+    if (isTeacher) {
+      isTeacher = false;
+      document.body.classList.remove('teacher-mode');
+      const tb = document.getElementById('teacherBtn');
+      tb.classList.remove('teacher-on');
+      tb.textContent = '🔐 Teacher Mode';
+      document.getElementById('unlockAllBtn').style.display = 'none';
+      renderSlides();
+      return;
+    }
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinModal').classList.add('show');
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+  }
+
+  function closePinModal() { document.getElementById('pinModal').classList.remove('show'); }
+
+  function checkPin() {
+    const val = document.getElementById('pinInput').value.trim();
+    if (val === TEACHER_PIN) {
+      isTeacher = true;
+      document.body.classList.add('teacher-mode');
+      const tb = document.getElementById('teacherBtn');
+      tb.classList.add('teacher-on');
+      tb.textContent = '👨‍🏫 Teacher ON (Exit)';
+      document.getElementById('unlockAllBtn').style.display = 'inline-block';
+      closePinModal();
+      renderSlides();
+    } else {
+      document.getElementById('pinErr').textContent = '❌ Galat PIN! Default PIN 1234 hai.';
+    }
+  }
+
+  document.getElementById('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPin(); });
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen().catch(()=>{});
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('pinModal').classList.contains('show')) return;
+    if (e.key === 'ArrowRight') goSlide(currentSlide + 1);
+    if (e.key === 'ArrowLeft') goSlide(currentSlide - 1);
+  });
+
+  // Solution toggle helpers for Numericals & NCERT Exercise
+  function toggleSol(btn) {
+    const sol = btn.closest('.qa-card').querySelector('.qa-sol');
+    const isOpen = sol.classList.toggle('open');
+    btn.textContent = isOpen ? '🙈 हल छिपाएं (Hide)' : '👁️ हल देखें (Solution)';
+  }
+  function toggleAllSols(containerId, show) {
+    const wrap = document.getElementById(containerId);
+    wrap.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const btn = card.querySelector('.sol-btn');
+      sol.classList.toggle('open', show);
+      if (btn) btn.textContent = show ? '🙈 हल छिपाएं (Hide)' : '👁️ हल देखें (Solution)';
+    });
+  }
+
+  // Smart Board Pen Overlay
+  const drawCanvas = document.getElementById('drawCanvas');
+  const dctx = drawCanvas.getContext('2d');
+  let penActive = false, isDrawing = false, penColor = '#facc15', penSize = 4;
+  function resizeDrawCanvas() { drawCanvas.width = window.innerWidth; drawCanvas.height = window.innerHeight; }
+  resizeDrawCanvas();
+  window.addEventListener('resize', resizeDrawCanvas);
+  function togglePen() {
+    penActive = !penActive;
+    document.getElementById('penBtn').classList.toggle('active', penActive);
+    document.getElementById('penBar').classList.toggle('show', penActive);
+    drawCanvas.classList.toggle('drawing', penActive);
+  }
+  function setPenColor(c, el) {
+    penColor = c; penSize = 4;
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+    if (el) el.classList.add('selected');
+  }
+  function clearDrawing() { dctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); }
+  drawCanvas.addEventListener('pointerdown', (e) => {
+    if (!penActive) return;
+    isDrawing = true; dctx.beginPath(); dctx.moveTo(e.clientX, e.clientY);
+  });
+  drawCanvas.addEventListener('pointermove', (e) => {
+    if (!penActive || !isDrawing) return;
+    dctx.strokeStyle = penColor; dctx.lineWidth = penSize; dctx.lineCap = 'round'; dctx.lineJoin = 'round';
+    dctx.lineTo(e.clientX, e.clientY); dctx.stroke();
+  });
+  window.addEventListener('pointerup', () => { isDrawing = false; });
+
+  function buildQuiz(containerId, questions) {
+    const wrap = document.getElementById(containerId);
+    let score = 0;
+    wrap.innerHTML = `<div class="score-bar"><span>🎯 NCERT / Bihar Board Practice Quiz</span><span id="${containerId}-score" style="color:var(--yellow)">Score: 0 / ${questions.length}</span></div>`;
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-text">Q${qi+1}. ${q.q}</div><div class="opts"></div><div class="q-exp"></div>`;
+      const optsEl = card.querySelector('.opts');
+      const expEl = card.querySelector('.q-exp');
+      let done = false;
+      q.opts.forEach((opt, oi) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (done) return;
+          done = true;
+          if (oi === q.ans) { b.classList.add('correct'); score++; }
+          else { b.classList.add('wrong'); optsEl.children[q.ans].classList.add('correct'); }
+          expEl.style.display = 'block';
+          expEl.textContent = '💡 ' + q.exp;
+          document.getElementById(`${containerId}-score`).textContent = `Score: ${score} / ${questions.length}`;
+        };
+        optsEl.appendChild(b);
+      });
+      wrap.appendChild(card);
+    });
+  }
+
+
+  let hasAir=true, propT=0;
+  function setMedium(air) {
+    hasAir=air;
+    document.getElementById('propStatus').textContent=air?'कण केवल अपनी जगह आगे-पीछे हिलता है!':'❌ निर्वात (Vacuum) में ध्वनि नहीं चल सकती!';
+    document.getElementById('propStatus').style.color=air?'#34d399':'#fb7185';
+  }
+  function animateProp() {
+    if (currentSlide===0) {
+      propT+=0.08; const c=document.getElementById('propCanvas'), ctx=c.getContext('2d');
+      c.width=c.clientWidth||560; c.height=c.clientHeight||260; ctx.clearRect(0,0,c.width,c.height);
+      const cs=Math.sin(propT)*7;
+      ctx.fillStyle='#a78bfa'; ctx.fillRect(14,75,22,110);
+      ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.moveTo(36,75); ctx.lineTo(54+cs,52); ctx.lineTo(54+cs,208); ctx.lineTo(36,185); ctx.fill();
+      if (!hasAir) { ctx.fillStyle='#fb7185'; ctx.font='bold 20px sans-serif'; ctx.fillText('🌌 VACUUM — कोई माध्यम नहीं!',Math.max(70,c.width/2-140),c.height/2); }
+      else {
+        for (let r=0;r<7;r++) for (let col=0;col<30;col++) {
+          const bx=76+(col/29)*(c.width-96), y=58+r*24, ph=col*0.45-propT, dx=Math.sin(ph)*11, isRed=(r===3&&col===14);
+          ctx.fillStyle=isRed?'#fb7185':(Math.cos(ph)>0.4?'#facc15':'#38bdf8');
+          ctx.beginPath(); ctx.arc(bx+dx,y,isRed?6.5:3.5,0,Math.PI*2); ctx.fill();
+        }
+      }
+    }
+    requestAnimationFrame(animateProp);
+  }
+
+  let audioCtx=null, osc=null, gainNode=null, soundPlaying=false, wavePhase=0;
+  function ensureAudio() { if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }
+  function toggleSoundWave() {
+    const btn=document.getElementById('audioBtn');
+    if (!soundPlaying) {
+      ensureAudio(); osc=audioCtx.createOscillator(); gainNode=audioCtx.createGain();
+      osc.type='sine'; osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+      soundPlaying=true; updateWaveAudio(); osc.start();
+      btn.textContent='🔇 आवाज़ बंद करें'; btn.className='sbtn danger';
+    } else stopSoundWave();
+  }
+  function stopSoundWave() {
+    if (osc) { try{osc.stop();osc.disconnect();}catch(e){} osc=null; }
+    soundPlaying=false;
+    const btn=document.getElementById('audioBtn');
+    if (btn) { btn.textContent='🔊 आवाज़ चलाएं'; btn.className='sbtn success'; }
+  }
+  function setWavePreset(f,aR) { document.getElementById('wFreq').value=f; document.getElementById('wAmp').value=Math.round(aR*100); updateWaveAudio(); }
+  function updateWaveAudio() {
+    const f=+document.getElementById('wFreq').value, a=+document.getElementById('wAmp').value;
+    document.getElementById('wFreqVal').textContent=f+' Hz'; document.getElementById('wAmpVal').textContent=a+'%';
+    document.getElementById('pitchLbl').textContent=f<320?'निम्न तारत्व (भारी)':(f>680?'उच्च तारत्व (पतली)':'मध्यम');
+    document.getElementById('loudLbl').textContent=a<35?'धीमी':(a>75?'तेज़':'सामान्य');
+    if (soundPlaying && osc && gainNode) {
+      osc.frequency.setTargetAtTime(f,audioCtx.currentTime,0.03);
+      gainNode.gain.setTargetAtTime((a/100)*0.25,audioCtx.currentTime,0.03);
+    }
+  }
+  function animateWave() {
+    if (currentSlide===1) {
+      wavePhase+=0.12; const c=document.getElementById('waveCanvas'), ctx=c.getContext('2d');
+      c.width=c.clientWidth||560; c.height=c.clientHeight||260; ctx.clearRect(0,0,c.width,c.height);
+      const midY=c.height/2, f=+document.getElementById('wFreq').value, a=+document.getElementById('wAmp').value;
+      const ampPx=(a/100)*(c.height*0.4), cyc=1.5+((f-150)/950)*8.5;
+      ctx.strokeStyle='#334155'; ctx.beginPath(); ctx.moveTo(0,midY); ctx.lineTo(c.width,midY); ctx.stroke();
+      ctx.strokeStyle=soundPlaying?'#34d399':'#a78bfa'; ctx.lineWidth=4; ctx.beginPath();
+      for (let x=0;x<=c.width;x++) { const y=midY-Math.sin((x/c.width)*cyc*Math.PI*2-wavePhase)*ampPx; if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+      ctx.stroke();
+    }
+    requestAnimationFrame(animateWave);
+  }
+
+  let raceRunning=false, racePos=[0,0,0];
+  function startRace() { racePos=[0,0,0]; raceRunning=true; }
+  function animateRace() {
+    if (currentSlide===2) {
+      const c=document.getElementById('raceCanvas'), ctx=c.getContext('2d');
+      c.width=c.clientWidth||560; c.height=c.clientHeight||260; ctx.clearRect(0,0,c.width,c.height);
+      const trs=[{name:'🔩 स्टील (5960 m/s)',sp:12,col:'#34d399'},{name:'💧 पानी (1498 m/s)',sp:3.1,col:'#38bdf8'},{name:'💨 हवा (344 m/s)',sp:0.9,col:'#fb7185'}];
+      const maxX=Math.max(120,c.width-70);
+      if (raceRunning) { let done=true; trs.forEach((t,i)=>{ if(racePos[i]<maxX) { racePos[i]=Math.min(maxX,racePos[i]+t.sp); done=false; } }); if(done) raceRunning=false; }
+      trs.forEach((t,i)=>{ const y=52+i*74; ctx.fillStyle='#131f36'; ctx.fillRect(20,y,c.width-40,42); ctx.fillStyle=t.col; ctx.fillRect(20,y,Math.max(12,racePos[i]),42); ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.fillText(t.name,28,y-8); });
+    }
+    requestAnimationFrame(animateRace);
+  }
+
+  let echoActive=false, echoProgress=0, echoReturning=false;
+  function playBeep(delay,vol) { try{ ensureAudio(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.frequency.value=660; g.gain.setValueAtTime(vol,audioCtx.currentTime+delay); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+delay+0.12); o.connect(g); g.connect(audioCtx.destination); o.start(audioCtx.currentTime+delay); o.stop(audioCtx.currentTime+delay+0.13); }catch(e){} }
+  function emitEcho() { const d=+document.getElementById('echoDist').value, t=(2*d)/344; echoActive=true; echoProgress=0; echoReturning=false; playBeep(0,0.25); if(d>=17.2) playBeep(Math.max(0.22,t*2),0.14); }
+  function drawEchoStatic() {
+    const d=+document.getElementById('echoDist').value, t=(2*d)/344;
+    document.getElementById('echoDistVal').textContent=d.toFixed(1)+' m'; document.getElementById('echoTime').textContent=t.toFixed(3)+' s';
+    const r=document.getElementById('echoRes');
+    r.textContent=d>=17.2?'✅ स्पष्ट Echo सुनाई देगी!':'❌ Echo नहीं बनेगी! (d < 17.2 m)';
+    r.style.color=d>=17.2?'#34d399':'#fb7185'; renderEchoCanvas();
+  }
+  function renderEchoCanvas() {
+    const c=document.getElementById('echoCanvas'), ctx=c.getContext('2d');
+    c.width=c.clientWidth||560; c.height=c.clientHeight||260; ctx.clearRect(0,0,c.width,c.height);
+    const d=+document.getElementById('echoDist').value, px=64, wx=110+(d/40)*(c.width-165), midY=c.height/2+12;
+    const minX=110+(17.2/40)*(c.width-165);
+    ctx.strokeStyle='rgba(250,204,21,0.55)'; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(minX,24); ctx.lineTo(minX,c.height-20); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#facc15'; ctx.font='bold 12px sans-serif'; ctx.fillText('17.2 m सीमा',minX-30,18);
+    ctx.font='36px sans-serif'; ctx.fillText('🗣️',px-20,midY+12);
+    ctx.fillStyle=d>=17.2?'#34d399':'#fb7185'; ctx.fillRect(wx,42,22,c.height-68);
+    if (echoActive) {
+      const x=!echoReturning?px+20+echoProgress*(wx-px-24):wx-echoProgress*(wx-px-24);
+      ctx.strokeStyle=!echoReturning?'#38bdf8':'#facc15'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.arc(x,midY,18,!echoReturning?-0.9:Math.PI-0.9,!echoReturning?0.9:Math.PI+0.9); ctx.stroke();
+    }
+  }
+  function tickEcho() { if(echoActive){ echoProgress+=0.032; if(echoProgress>=1){ if(!echoReturning){echoReturning=true;echoProgress=0;}else echoActive=false; } renderEchoCanvas(); } requestAnimationFrame(tickEcho); }
+
+  let sonarActive=false, sonarProg=0, sonarBack=false;
+  function fireSonar() { sonarActive=true; sonarProg=0; sonarBack=false; playBeep(0,0.15); }
+  function drawSonarStatic() {
+    const d=+document.getElementById('sonarDepth').value, t=(2*d)/1500;
+    document.getElementById('sonarDepthVal').textContent=d+' m'; document.getElementById('sonarTime').textContent=t.toFixed(2)+' s';
+    document.getElementById('sonarCheck').textContent=`d = (1500 × ${t.toFixed(2)})/2 = ${d} m`; renderSonarCanvas();
+  }
+  function renderSonarCanvas() {
+    const c=document.getElementById('sonarCanvas'), ctx=c.getContext('2d');
+    c.width=c.clientWidth||560; c.height=c.clientHeight||260; ctx.clearRect(0,0,c.width,c.height);
+    const d=+document.getElementById('sonarDepth').value, wy=58, by=105+(d/3000)*(c.height-130);
+    ctx.fillStyle='#0369a1'; ctx.fillRect(0,wy,c.width,c.height-wy);
+    ctx.fillStyle='#78350f'; ctx.fillRect(0,by,c.width,c.height-by);
+    const sx=c.width/2; ctx.fillStyle='#f1f5f9'; ctx.fillRect(sx-40,wy-12,80,18); ctx.fillStyle='#fb7185'; ctx.fillRect(sx-14,wy-28,28,16);
+    if (sonarActive) {
+      const py=!sonarBack?wy+10+sonarProg*(by-wy-14):by-sonarProg*(by-wy-14);
+      ctx.strokeStyle=!sonarBack?'#facc15':'#34d399'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(sx,py,20,0,Math.PI); ctx.stroke();
+    }
+  }
+  function tickSonar() { if(sonarActive){ sonarProg+=0.025; if(sonarProg>=1){ if(!sonarBack){sonarBack=true;sonarProg=0;}else{sonarActive=false;playBeep(0,0.12);} } renderSonarCanvas(); } requestAnimationFrame(tickSonar); }
+
+  const earData={
+    pinna:'<strong>कर्ण पल्लव (Pinna):</strong> बाहरी कान जो वातावरण से ध्वनि तरंगों को इकट्ठा करके श्रवण नलिका में भेजता है।',
+    drum:'<strong>कर्ण पटह (Eardrum):</strong> पतली झिल्ली जो संपीड़न व विरलन से अंदर-बाहर कंपन करती है।',
+    bones:'<strong>मध्य कर्ण की 3 हड्डियाँ:</strong> मुग्दरक, निहाई, वलयक — कंपनों के आयाम को कई गुना बढ़ा देती हैं।',
+    cochlea:'<strong>कर्णावर्त (Cochlea):</strong> दाब परिवर्तनों को विद्युत संकेतों में बदलकर मस्तिष्क को भेजता है।'
+  };
+  function showEar(p,b) { document.querySelectorAll('.ear-pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('earInfo').innerHTML=earData[p]; }
+
+  const soundQuizData=[
+    {q:"ध्वनि तरंगें किस प्रकार की तरंगें होती हैं?",opts:["अनुप्रस्थ","अनुदैर्ध्य (Longitudinal)","विद्युत-चुंबकीय","कोई नहीं"],ans:1,exp:"कण तरंग की दिशा के समानांतर कंपन करते हैं।"},
+    {q:"किस माध्यम में ध्वनि की चाल सबसे अधिक होती है?",opts:["हवा","पानी","स्टील (Steel)","निर्वात"],ans:2,exp:"स्टील (ठोस) में 5960 m/s।"},
+    {q:"ध्वनि का तारत्व (Pitch) किस पर निर्भर करता है?",opts:["आयाम","आवृत्ति (Frequency)","वेग","तरंगदैर्ध्य"],ans:1,exp:"अधिक आवृत्ति = उच्च तारत्व (पतली आवाज़)।"},
+    {q:"स्पष्ट Echo सुनने के लिए न्यूनतम दूरी कितनी होनी चाहिए?",opts:["10 m","17.2 m","34.4 m","100 m"],ans:1,exp:"22°C पर d = (344 × 0.1)/2 = 17.2 m।"},
+    {q:"मानव कान का श्रव्यता परिसर क्या है?",opts:["0–20 Hz","20 Hz – 20,000 Hz",">20 kHz","100–1000 Hz"],ans:1,exp:"मानव कान 20 Hz से 20 kHz तक सुन सकता है।"}
+  ];
+
+  function onSlideChange(idx) { if(idx!==1) stopSoundWave(); if(idx===3) setTimeout(drawEchoStatic,40); if(idx===4) setTimeout(drawSonarStatic,40); }
+  renderSlides(); updateWaveAudio(); drawEchoStatic(); drawSonarStatic();
+  buildQuiz('soundQuiz',soundQuizData); animateProp(); animateWave(); animateRace(); tickEcho(); tickSonar();
+</script>
+</body>
+</html>
