@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>बल तथा गति के नियम | Force &amp; Laws of Motion — Class 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:#f97316">🚀 बल तथा गति के नियम (Force &amp; Laws)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- CLASS 1 -->
+  <section class="slide active" data-slide="0" data-label="C1: बल-जड़त्व">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 1: संतुलित-असंतुलित बल और न्यूटन का प्रथम नियम</h2><div class="en-sub">Balanced vs Unbalanced Force • Law of Inertia</div></div>
+      <div class="header-right-tools"><div class="wb-badge">✍️ Board: जड़त्व के 3 प्रकार के उदाहरण</div><button class="lock-toggle" onclick="toggleSlideLock(0)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">🪢 संतुलित बनाम असंतुलित बल</span><ul><li><strong>संतुलित:</strong> F_net = 0 (गति नहीं बदलती)</li><li><strong>असंतुलित:</strong> F_net ≠ 0 (त्वरण उत्पन्न होता है)</li></ul></div>
+          <div class="box formula"><span class="box-tag">📜 न्यूटन का प्रथम नियम</span><p>हर वस्तु अपनी विराम या एकसमान गति की अवस्था में बनी रहती है जब तक कोई <strong>बाहरी असंतुलित बल</strong> न लगे।</p></div>
+          <div class="box example"><span class="box-tag">🧱 जड़त्व व द्रव्यमान</span><p><strong>द्रव्यमान ही जड़त्व की माप है।</strong> भारी वस्तु का जड़त्व अधिक होता है।</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪢 Tug-of-War Force Lab</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setTug(50,50)">संतुलित</button>
+              <button class="sbtn success" onclick="setTug(30,80)">दाएँ →</button>
+              <button class="sbtn danger" onclick="setTug(90,40)">← बाएँ</button>
+            </div>
+          </div>
+          <canvas id="tugCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>बायाँ बल:</label><input type="range" id="tugL" min="0" max="100" value="50" oninput="resetTugPos()"><span class="val-pill" id="tugLVal">50 N</span></div>
+            <div class="ctrl-row"><label>दायाँ बल:</label><input type="range" id="tugR" min="0" max="100" value="50" oninput="resetTugPos()"><span class="val-pill" id="tugRVal">50 N</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>Net Force</small><strong id="tugNet">0 N</strong></div>
+            <div class="readout-item"><small>स्थिति</small><strong id="tugState" style="color:var(--yellow);font-size:1rem;">संतुलित</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>न्यूटन का प्रथम नियम</strong> जड़त्व (Inertia) को समझाता है। किसी वस्तु का <strong>द्रव्यमान</strong> उसके जड़त्व की माप होता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>संतुलित और असंतुलित बल में 2 अंतर उदाहरण सहित लिखें।<div class="en-block">Write 2 differences between balanced and unbalanced forces with examples.</div></li><li>पेड़ की शाखा हिलाने पर पके फल क्यों गिरते हैं? जड़त्व से समझाएं।<div class="en-block">Why do ripe fruits fall when a tree branch is shaken? Explain using inertia.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 2 -->
+  <section class="slide" data-slide="1" data-label="C2: संवेग-F=ma">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 2: संवेग और न्यूटन का द्वितीय नियम (p = mv &amp; F = ma)</h2><div class="en-sub">Rate of Change of Momentum • Cricket Catch</div></div>
+      <div class="header-right-tools"><div class="wb-badge">✍️ Board: F ∝ m(v−u)/t से F = ma सिद्ध करें</div><button class="lock-toggle" onclick="toggleSlideLock(1)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">⚡ संवेग (Momentum)</span><div class="big-formula" style="color:var(--cyan)">p = m × v (kg·m/s)</div></div>
+          <div class="box formula"><span class="box-tag">📐 न्यूटन का द्वितीय नियम</span><div class="big-formula">F = m × a (न्यूटन, N)</div><p>संवेग परिवर्तन की दर लगाए गए बल के समानुपाती होती है।</p></div>
+          <div class="box alert"><span class="box-tag">🏏 क्रिकेट कैच ट्रिक</span><p>हाथ पीछे खींचने से समय (t) बढ़ता है → हाथ पर बल घटता है।</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">🛒 Newton's 2nd Law (F = ma) Lab</span><div class="btn-row"><button class="sbtn success" onclick="startFma()">▶ Push</button><button class="sbtn" onclick="resetFma()">↺ Reset</button></div></div>
+          <canvas id="fmaCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>बल (F):</label><input type="range" id="fmaF" min="10" max="100" value="40" oninput="resetFma()"><span class="val-pill" id="fmaFVal">40 N</span></div>
+            <div class="ctrl-row"><label>द्रव्यमान (m):</label><input type="range" id="fmaM" min="2" max="20" value="10" oninput="resetFma()"><span class="val-pill" id="fmaMVal">10 kg</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>त्वरण (F/m)</small><strong id="fmaA" style="color:var(--yellow)">4.0 m/s²</strong></div>
+            <div class="readout-item"><small>संवेग (mv)</small><strong id="fmaP" style="color:var(--green)">0 kg·m/s</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>संवेग p = mv</strong> (kg·m/s)। <strong>F = ma = (mv − mu)/t</strong>। SI मात्रक = <strong>न्यूटन (N)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>न्यूटन के द्वितीय नियम से F = ma का डेरिवेशन कॉपी में लिखें।<div class="en-block">Derive F = ma from Newton's second law of motion in your notebook.</div></li><li>10 kg वस्तु पर 50 N बल लगे तो त्वरण कितना होगा? (उत्तर: 5 m/s²)<div class="en-block">Find the acceleration produced when a 50 N force acts on a 10 kg mass. (Ans: 5 m/s²)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 3 -->
+  <section class="slide" data-slide="2" data-label="C3: 3rd नियम">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 3: न्यूटन का तृतीय नियम व संवेग संरक्षण</h2><div class="en-sub">Action = −Reaction • Gun Recoil &amp; Rocket</div></div>
+      <div class="header-right-tools"><div class="wb-badge">✍️ Board: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</div><button class="lock-toggle" onclick="toggleSlideLock(2)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box"><span class="box-tag">🔄 न्यूटन का तृतीय नियम</span><p><strong>प्रत्येक क्रिया के बराबर व विपरीत प्रतिक्रिया</strong> होती है (दो अलग वस्तुओं पर)। उदाहरण: रॉकेट, नाव से कूदना, बंदूक का झटका।</p></div>
+          <div class="box formula"><span class="box-tag">⚖️ संवेग संरक्षण का नियम</span><div class="big-formula">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</div><p>बाहरी बल न होने पर कुल संवेग सदैव संरक्षित रहता है।</p></div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">💥 Gun Recoil Momentum Lab</span><div class="btn-row"><button class="sbtn danger" onclick="fireGun()">💥 Fire</button><button class="sbtn" onclick="resetGun()">↺ Reset</button></div></div>
+          <canvas id="gunCanvas" class="sim-canvas"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>गोली (m₁):</label><input type="range" id="gM1" min="10" max="100" step="10" value="20" oninput="resetGun()"><span class="val-pill" id="gM1Val">20 g</span></div>
+            <div class="ctrl-row"><label>वेग (v₁):</label><input type="range" id="gV1" min="50" max="300" step="25" value="150" oninput="resetGun()"><span class="val-pill" id="gV1Val">150 m/s</span></div>
+            <div class="ctrl-row"><label>बंदूक (m₂):</label><input type="range" id="gM2" min="1" max="5" step="0.5" value="2" oninput="resetGun()"><span class="val-pill" id="gM2Val">2.0 kg</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>Recoil (v₂)</small><strong id="gunRec" style="color:var(--coral)">−1.50 m/s</strong></div>
+            <div class="readout-item"><small>कुल संवेग</small><strong style="color:var(--green)">0.00 kg·m/s</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>तृतीय नियम:</strong> क्रिया = −प्रतिक्रिया। <strong>संवेग संरक्षण:</strong> टक्कर से पहले कुल संवेग = टक्कर के बाद कुल संवेग।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>न्यूटन के तृतीय नियम के 4 दैनिक उदाहरण लिखें।<div class="en-block">Write 4 daily-life examples of Newton's 3rd Law of Motion.</div></li><li>4 kg बंदूक से 40 g गोली 200 m/s से दागी गई। बंदूक का पीछे वेग निकालें। (उत्तर: −2 m/s)<div class="en-block">A 40 g bullet is fired at 200 m/s from a 4 kg gun. Find recoil velocity. (Ans: −2 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 4: NUMERICALS -->
+  <section class="slide" data-slide="3" data-label="C4: Numericals">
+    <div class="slide-header"><div class="slide-heading"><h2>Class 4: हल किए गए NCERT संख्यात्मक प्रश्न</h2><div class="en-sub">Bilingual F = ma, Momentum &amp; Recoil Problems</div></div><div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(3)"></button></div></div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 बल व गति नियम — NCERT न्यूमेरिकल</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('forceNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('forceNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('forceNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="forceNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.1 • F = ma</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> एक 5 kg द्रव्यमान वाली वस्तु पर 2 s के लिए नियत बल लगता है जिससे उसका वेग 3 m/s से 7 m/s हो जाता है। बल (F) और यदि बल 5 s तक लगे तो अंतिम वेग ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A constant force acts on an object of mass 5 kg for 2 s, increasing its velocity from 3 m/s to 7 m/s. Find the force applied and the final velocity if it acts for 5 s.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(i) बल:</span> F = m(v−u)/t = 5×(7−3)/2 = <strong>10 N</strong><br><span class='step'>(ii) 5 s बाद वेग:</span> a = 10/5 = 2 m/s² ⇒ v = 3 + 2×5 = <strong>13 m/s</strong><br><span class='ans-final'>✅ उत्तर: F = 10 N, v = 13 m/s</span>
+            <div class="en-block"><strong>English Solution:</strong><br>(i) F = m(v−u)/t = 5×4/2 = <strong>10 N</strong>.<br>(ii) a = F/m = 2 m/s² ⇒ v = 3 + (2×5) = <strong>13 m/s</strong>.</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.2 • Comparison</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> किसमें अधिक बल लगेगा: 2 kg वस्तु को 5 m/s² से त्वरित करने में या 4 kg वस्तु को 2 m/s² से?
+              <div class="en-block"><strong>EN:</strong> Which would require a greater force — accelerating a 2 kg mass at 5 m/s² or a 4 kg mass at 2 m/s²?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            F₁ = 2 × 5 = <strong>10 N</strong> | F₂ = 4 × 2 = <strong>8 N</strong><br><span class='ans-final'>✅ उत्तर: 2 kg वस्तु को 5 m/s² से त्वरित करने में अधिक बल (10 N) लगेगा।</span>
+            <div class="en-block"><strong>English Solution:</strong><br>F₁ = 2 × 5 = 10 N; F₂ = 4 × 2 = 8 N. Thus, accelerating <strong>2 kg at 5 m/s²</strong> requires greater force.</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise • Car Braking</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> 1200 kg की कार 90 km/h से चल रही है। ब्रेक लगाने पर 4 s में वेग 18 km/h हो जाता है। त्वरण, संवेग परिवर्तन व बल ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A 1200 kg car moving at 90 km/h slows down to 18 km/h in 4 s. Find acceleration, change in momentum, and braking force.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            u = 25 m/s, v = 5 m/s, t = 4 s<br>a = (5−25)/4 = <strong>−5 m/s²</strong> | Δp = 1200×(−20) = <strong>−24,000 kg·m/s</strong> | F = <strong>−6000 N</strong><br><span class='ans-final'>✅ उत्तर: a = −5 m/s², Δp = −24,000 kg·m/s, F = −6000 N</span>
+            <div class="en-block"><strong>English Solution:</strong><br>u = 25 m/s, v = 5 m/s, t = 4 s.<br>a = <strong>−5 m/s²</strong>, Δp = <strong>−24,000 kg·m/s</strong>, F = ma = <strong>−6000 N</strong>.</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.6 • Gun Recoil</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> 2 kg की पिस्तौल से 20 g की गोली 150 m/s के वेग से छोड़ी जाती है। पिस्तौल के पीछे हटने का वेग (Recoil Velocity) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A bullet of mass 20 g is horizontally fired with a velocity of 150 m/s from a pistol of mass 2 kg. What is the recoil velocity of the pistol?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            m₁ = 0.02 kg, v₁ = 150 m/s, m₂ = 2 kg<br>v₂ = −(m₁v₁)/m₂ = −(0.02 × 150)/2<br><span class='ans-final'>✅ उत्तर: v₂ = −1.5 m/s</span>
+            <div class="en-block"><strong>English Solution:</strong><br>By conservation of momentum: v₂ = −(0.02 × 150)/2 = <strong>−1.5 m/s</strong> (negative sign shows backward recoil).</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex Q5 • Hill Truck</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक ट्रक विराम से पहाड़ी से नीचे 20 s में 400 m लुढ़कता है। द्रव्यमान 7 टन (7000 kg) हो, तो त्वरण और बल ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A truck starts from rest and rolls down a hill covering 400 m in 20 s. Find its acceleration and the force acting on it if its mass is 7 tonnes (7000 kg).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            400 = 0 + ½×a×400 ⇒ <strong>a = 2 m/s²</strong><br>F = m × a = 7000 × 2<br><span class='ans-final'>✅ उत्तर: a = 2 m/s², F = 14,000 N</span>
+            <div class="en-block"><strong>English Solution:</strong><br>From s = ut + ½at² ⇒ 400 = 200a ⇒ <strong>a = 2 m/s²</strong>.<br>F = ma = 7000 × 2 = <strong>14,000 N</strong>.</div>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;">
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Numerical Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 5 प्रश्नों का अभ्यास बिना देखे करें।<div class="en-block">Practice all 5 solved numericals above without looking.</div></li><li>1 kg पत्थर 20 m/s से बर्फ पर 50 m चलकर रुकता है। घर्षण बल ज्ञात करें। (उत्तर: −4 N)<div class="en-block">A 1 kg stone thrown at 20 m/s stops after 50 m on ice. Find friction force. (Ans: −4 N)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 5: NCERT EX -->
+  <section class="slide" data-slide="4" data-label="C5: NCERT Ex">
+    <div class="slide-header"><div class="slide-heading"><h2>Class 5: NCERT आधारित अभ्यास प्रश्न</h2><div class="en-sub">Bilingual Conceptual &amp; Reasoning Q&amp;A</div></div><div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(4)"></button></div></div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 बल व गति नियम — NCERT प्रश्न-उत्तर</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('forceEx', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('forceEx', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('forceEx', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="forceEx">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Intext • Inertia</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> जड़त्व (Inertia) क्या है? इनमें किसका जड़त्व अधिक है: (a) रबर की गेंद या पत्थर? (b) साइकिल या रेलगाड़ी?
+              <div class="en-block"><strong>EN:</strong> What is inertia? Which has more inertia: (a) a rubber ball or a stone of the same size? (b) a bicycle or a train?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>जड़त्व:</strong> अवस्था परिवर्तन का विरोध करने का गुण। द्रव्यमान जड़त्व की माप है।<br>(a) <strong>पत्थर</strong> | (b) <strong>रेलगाड़ी</strong>।
+            <div class="en-block"><strong>English Solution:</strong><br><strong>Inertia:</strong> Natural tendency of an object to resist change in its state of rest or motion. Mass measures inertia.<br>(a) <strong>Stone</strong> | (b) <strong>Train</strong>.</div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise Q2 • Bus Luggage</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> बस की छत पर रखे सामान को रस्सी से क्यों बाँधा जाता है?
+              <div class="en-block"><strong>EN:</strong> Why is it advised to tie any luggage kept on the roof of a bus with a rope?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>जड़त्व के कारण:</strong> अचानक ब्रेक लगने या चलने पर सामान गति/विराम के जड़त्व से आगे या पीछे गिर सकता है।
+            <div class="en-block"><strong>English Solution:</strong><br>Due to <strong>inertia of motion/rest</strong>, sudden braking or acceleration can throw untied luggage forward or backward off the roof.</div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise • Cricket Catch</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> क्रिकेट का खिलाड़ी तेज़ गेंद कैच करते समय हाथ पीछे क्यों खींचता है?
+              <div class="en-block"><strong>EN:</strong> Why does a cricket fielder pull his hands backwards while catching a fast-moving ball?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            हाथ पीछे खींचने से <strong>समय (t) बढ़ता है</strong>, जिससे F = Δp/t के अनुसार हाथ पर लगने वाला <strong>बल (चोट) कम</strong> हो जाता है।
+            <div class="en-block"><strong>English Solution:</strong><br>Pulling hands back <strong>increases time (t)</strong> to stop the ball, reducing the rate of change of momentum (F = Δp/t) and hence reducing impact force.</div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Exercise • Fireman Hose</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> अग्निशमन कर्मचारी को तेज़ पानी फेंकने वाले पाइप को पकड़ने में कठिनाई क्यों होती है?
+              <div class="en-block"><strong>EN:</strong> Explain why it is difficult for a fireman to hold a hose which ejects large amounts of water at high velocity.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>न्यूटन के तृतीय नियम</strong> से तेज़ पानी आगे निकलने (क्रिया) पर पाइप पर <strong>पीछे की ओर प्रतिक्रिया बल</strong> लगता है।
+            <div class="en-block"><strong>English Solution:</strong><br>By <strong>Newton's 3rd law</strong>, high-speed water ejected forward (action) exerts an equal and opposite <strong>backward reaction force</strong> on the hose.</div>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;">
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी NCERT प्रश्न-उत्तर फेयर कॉपी में लिखकर याद करें।<div class="en-block">Write and memorize all NCERT Exercise answers in your notebook.</div></li><li>न्यूटन के तीनों नियमों का तुलनात्मक चार्ट बनाएं।<div class="en-block">Prepare a 1-page summary chart comparing all three Laws of Motion.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS 6: QUIZ -->
+  <section class="slide" data-slide="5" data-label="Quiz">
+    <div class="slide-header"><div class="slide-heading"><h2>Class 6: त्वरित अभ्यास क्विज़ (Force Quiz)</h2><div class="en-sub">NCERT / Bihar Board MCQs</div></div><div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(5)"></button></div></div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>चैप्टर पूरा होने पर खुलेगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="forceQuiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class9_force_locks_v3';</script>
+<script src="smartclass.js"></script>
+<script>
+  let tugOffset=0;
+  function setTug(l,r) { document.getElementById('tugL').value=l; document.getElementById('tugR').value=r; resetTugPos(); }
+  function resetTugPos() { tugOffset=0; }
+  function animateTug() {
+    if (window.currentSlide===0) {
+      const l=+document.getElementById('tugL').value, r=+document.getElementById('tugR').value, net=r-l;
+      document.getElementById('tugLVal').textContent=l+' N'; document.getElementById('tugRVal').textContent=r+' N';
+      document.getElementById('tugNet').textContent=Math.abs(net)+' N '+(net>0?'(→)':(net<0?'(←)':''));
+      const st=document.getElementById('tugState');
+      if (net===0) { st.textContent='संतुलित (कोई गति नहीं)'; st.style.color='#facc15'; }
+      else { st.textContent=net>0?'दायाँ बल अधिक →':'← बायाँ बल अधिक'; st.style.color='#34d399'; tugOffset=Math.max(-120,Math.min(120,tugOffset+net*0.04)); }
+      const c=document.getElementById('tugCanvas'), ctx=c.getContext('2d');
+      c.width=c.clientWidth||560; c.height=c.clientHeight||245; ctx.clearRect(0,0,c.width,c.height);
+      const midX=c.width/2, y=c.height/2+10, kx=midX+tugOffset;
+      ctx.strokeStyle='rgba(250,204,21,0.4)'; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(midX,26); ctx.lineTo(midX,c.height-18); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle='#d97706'; ctx.lineWidth=8; ctx.beginPath(); ctx.moveTo(kx-150,y); ctx.lineTo(kx+150,y); ctx.stroke();
+      ctx.fillStyle='#fb7185'; ctx.fillRect(kx-7,y-14,14,28);
+      ctx.fillStyle='#38bdf8'; ctx.fillRect(kx-176,y-22,32,44); ctx.fillStyle='#34d399'; ctx.fillRect(kx+144,y-22,32,44);
+    }
+    requestAnimationFrame(animateTug);
+  }
+
+  let fmaRun=false, fmaX=36, fmaV=0;
+  function resetFma() {
+    fmaRun=false; fmaX=36; fmaV=0;
+    const F=+document.getElementById('fmaF').value, m=+document.getElementById('fmaM').value;
+    document.getElementById('fmaFVal').textContent=F+' N'; document.getElementById('fmaMVal').textContent=m+' kg';
+    document.getElementById('fmaA').textContent=(F/m).toFixed(2)+' m/s²'; document.getElementById('fmaP').textContent='0 kg·m/s';
+    drawFma();
+  }
+  function startFma() { fmaX=36; fmaV=0; fmaRun=true; }
+  function drawFma() {
+    const F=+document.getElementById('fmaF').value, m=+document.getElementById('fmaM').value;
+    const c=document.getElementById('fmaCanvas'), ctx=c.getContext('2d');
+    c.width=c.clientWidth||560; c.height=c.clientHeight||245; ctx.clearRect(0,0,c.width,c.height);
+    const gy=c.height-42, sz=42+m*2;
+    ctx.strokeStyle='#334155'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(14,gy); ctx.lineTo(c.width-14,gy); ctx.stroke();
+    ctx.fillStyle='#f97316'; ctx.fillRect(fmaX,gy-sz-12,sz,sz); ctx.fillStyle='#fff'; ctx.font='bold 13px sans-serif'; ctx.fillText(m+'kg',fmaX+sz/2-14,gy-sz/2-6);
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(Math.max(8,fmaX-24-F*0.5),gy-sz/2-10); ctx.lineTo(fmaX-4,gy-sz/2-10); ctx.stroke();
+  }
+  function tickFma() {
+    if (window.currentSlide===1 && fmaRun) {
+      const F=+document.getElementById('fmaF').value, m=+document.getElementById('fmaM').value;
+      fmaV+=(F/m)*0.03; fmaX+=fmaV*0.8; document.getElementById('fmaP').textContent=(m*fmaV).toFixed(0)+' kg·m/s';
+      if (fmaX>500) fmaRun=false; drawFma();
+    }
+    requestAnimationFrame(tickFma);
+  }
+
+  let gunFired=false, gunX=170, bulX=232;
+  function resetGun() {
+    gunFired=false; gunX=170; bulX=232;
+    const m1=+document.getElementById('gM1').value, v1=+document.getElementById('gV1').value, m2=+document.getElementById('gM2').value;
+    document.getElementById('gM1Val').textContent=m1+' g'; document.getElementById('gV1Val').textContent=v1+' m/s'; document.getElementById('gM2Val').textContent=m2.toFixed(1)+' kg';
+    document.getElementById('gunRec').textContent=(-((m1/1000)*v1)/m2).toFixed(2)+' m/s';
+    drawGun();
+  }
+  function fireGun() { resetGun(); gunFired=true; }
+  function drawGun() {
+    const c=document.getElementById('gunCanvas'), ctx=c.getContext('2d');
+    c.width=c.clientWidth||560; c.height=c.clientHeight||245; ctx.clearRect(0,0,c.width,c.height);
+    const y=c.height/2;
+    ctx.fillStyle='#64748b'; ctx.fillRect(gunX,y-14,68,20); ctx.fillRect(gunX+6,y+4,20,30);
+    ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(bulX,y-5,7,0,Math.PI*2); ctx.fill();
+  }
+  function tickGun() {
+    if (window.currentSlide===2 && gunFired) {
+      const m1=+document.getElementById('gM1').value, v1=+document.getElementById('gV1').value, m2=+document.getElementById('gM2').value;
+      bulX+=v1*0.06; gunX=Math.max(20,gunX+(-((m1/1000)*v1)/m2)*1.4);
+      if (bulX>560) gunFired=false; drawGun();
+    }
+    requestAnimationFrame(tickGun);
+  }
+
+  const forceQuizData=[
+    {q:"किसी वस्तु का जड़त्व किस पर निर्भर करता है?",opts:["वेग पर","द्रव्यमान (Mass) पर","त्वरण पर","आकार पर"],ans:1,exp:"द्रव्यमान ही जड़त्व की माप है।"},
+    {q:"संवेग (Momentum) का SI मात्रक क्या होता है?",opts:["kg·m/s²","kg·m/s","N·m","m/s²"],ans:1,exp:"p = m × v ⇒ kg·m/s।"},
+    {q:"F = ma न्यूटन के किस नियम से मिलता है?",opts:["प्रथम","द्वितीय","तृतीय","गुरुत्वाकर्षण"],ans:1,exp:"द्वितीय नियम (F = Δp/t) से F = ma।"},
+    {q:"रॉकेट का ऊपर उड़ना किस सिद्धांत पर आधारित है?",opts:["ऊर्जा संरक्षण","संवेग संरक्षण / तृतीय नियम","आर्किमिडीज","ओम का नियम"],ans:1,exp:"क्रिया-प्रतिक्रिया व संवेग संरक्षण।"},
+    {q:"4 kg वस्तु पर 20 N बल लगे, तो त्वरण कितना होगा?",opts:["2 m/s²","4 m/s²","5 m/s²","80 m/s²"],ans:2,exp:"a = F/m = 20/4 = 5 m/s²।"}
+  ];
+
+  window.onSlideChange = function(idx) { if(idx===1) setTimeout(resetFma,40); if(idx===2) setTimeout(resetGun,40); };
+  resetFma(); resetGun(); buildQuiz('forceQuiz',forceQuizData); animateTug(); tickFma(); tickGun();
+</script>
+</body>
+</html>
