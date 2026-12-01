@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance, Students &amp; Stars — Smart Class Portal</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<!-- SheetJS for direct Excel (.xlsx/.xls) & CSV parsing on mobile/desktop -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<style>
+  .att-wrap { max-width: 1220px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
+  .ctx-bar {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .ctx-field label { display: block; font-size: 0.74rem; font-weight: 800; color: var(--cyan); margin-bottom: 4px; text-transform: uppercase; }
+  .ctx-field select, .ctx-field input {
+    width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--sub-bg); color: var(--text); font-weight: 700; font-size: 0.9rem; font-family: inherit;
+  }
+
+  .main-tabs {
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .mtab {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-weight: 800; font-size: 0.88rem;
+    cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
+  }
+  .mtab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: transparent; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.2s ease; }
+
+  .panel-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: 1.05rem; font-weight: 800; color: var(--yellow); margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Attendance Grid */
+  .att-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--sub-bg); border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px; text-align: center;
+  }
+  .stat-box small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+  .stat-box strong { font-size: 1.3rem; }
+
+  .att-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px;
+  }
+  .att-tile {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1.5px solid var(--green);
+    border-radius: 12px; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    cursor: pointer; user-select: none; transition: all 0.14s;
+  }
+  .att-tile.absent {
+    background: rgba(244, 63, 94, 0.14);
+    border-color: var(--coral);
+  }
+  .att-tile .st-main { min-width: 0; }
+  .att-tile .st-name { font-weight: 800; font-size: 0.94rem; color: var(--text); }
+  .att-tile .st-sub { font-size: 0.76rem; color: var(--muted); }
+  .att-badge {
+    padding: 4px 9px; border-radius: 8px; font-weight: 800; font-size: 0.78rem; flex-shrink: 0;
+    background: var(--green); color: #fff;
+  }
+  .att-tile.absent .att-badge { background: var(--coral); }
+
+  /* Student Directory Cards */
+  .student-list { display: flex; flex-direction: column; gap: 10px; }
+  .st-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--cyan);
+    border-radius: 13px; padding: 12px 14px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .st-meta-line { font-size: 0.84rem; color: var(--text-soft); margin-top: 3px; line-height: 1.45; }
+  .cat-pill {
+    display: inline-block; padding: 2px 7px; border-radius: 999px;
+    background: rgba(167, 139, 250, 0.18); color: var(--purple);
+    font-size: 0.72rem; font-weight: 800; margin-left: 5px;
+  }
+  .note-item {
+    background: var(--sub-bg); border: 1px solid var(--border); border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.9rem;
+  }
+  .note-item.Concern { border-left-color: var(--coral); }
+  .note-item.Note { border-left-color: var(--cyan); }
+
+  /* Preview Table for Excel/CSV Import */
+  .preview-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+  .preview-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .preview-tbl th, .preview-tbl td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .preview-tbl th { background: var(--sub-bg); color: var(--cyan); font-weight: 800; }
+
+  .map-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px;
+    margin: 10px 0; background: var(--sub-bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .map-grid label { display: block; font-size: 0.74rem; font-weight: 800; color: var(--yellow); margin-bottom: 3px; }
+  .map-grid select { width: 100%; padding: 6px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 0.82rem; }
+
+  .sec-row {
+    display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center;
+    margin-bottom: 8px;
+  }
+  .sec-row strong { color: var(--cyan); font-size: 0.92rem; }
+  .sec-row input {
+    padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--sub-bg); color: var(--text); font-weight: 700; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Portal</a>
+    <span class="ch-title" style="color:var(--cyan)">📋 Attendance, Students &amp; Stars</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="sync-pill offline" id="syncStatusPill" onclick="SmartDB.pushQueue(false)" title="Click to Sync Pending Changes">📱 Local Only</button>
+    <button class="tbtn" onclick="SmartDB.pullFromCloud(false)" title="Pull latest data from Google Sheet">🔄 Pull</button>
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+  </div>
+</div>
+
+<div class="att-wrap">
+  <!-- GLOBAL SESSION / CLASS / SECTION SELECTOR -->
+  <div class="ctx-bar">
+    <div class="ctx-field">
+      <label>📅 सत्र (Session)</label>
+      <select id="ctxSession" onchange="onContextChange()"></select>
+    </div>
+    <div class="ctx-field">
+      <label>🏫 कक्षा (Class)</label>
+      <select id="ctxClass" onchange="populateSections();onContextChange()"></select>
+    </div>
+    <div class="ctx-field">
+      <label>🔤 सेक्शन (Section)</label>
+      <select id="ctxSection" onchange="onContextChange()"></select>
+    </div>
+    <div class="ctx-field">
+      <label>📆 तारीख (Date)</label>
+      <input type="date" id="ctxDate" onchange="renderAttendanceTab()">
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION TABS -->
+  <div class="main-tabs">
+    <button class="mtab active" onclick="switchTab('att', this)">📋 30-Sec Attendance</button>
+    <button class="mtab" onclick="switchTab('students', this)">👨‍🎓 Students &amp; Notes</button>
+    <button class="mtab" onclick="switchTab('stars', this)">🏆 Stars &amp; Prize Board</button>
+    <button class="mtab" onclick="switchTab('config', this)">⚙️ Sessions, Sections &amp; Cloud</button>
+  </div>
+
+  <!-- ==================== TAB 1: ATTENDANCE ==================== -->
+  <div id="pane_att" class="tab-pane active">
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>✅ दैनिक उपस्थिति (Daily Attendance)</span>
+        <div class="btn-row">
+          <button class="sbtn success" onclick="markAll(true)">✅ All Present</button>
+          <button class="sbtn danger" onclick="markAll(false)">❌ All Absent</button>
+          <button class="sbtn primary" onclick="saveCurrentAttendance()">💾 Save Attendance</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div class="m-label"><span>📖 आज पढ़ाया गया टॉपिक (Topic Taught Today — No-Excuse Record)</span></div>
+        <input type="text" id="attTopic" class="m-input" style="margin-bottom:0" placeholder="उदा: Work, Power & Energy — Kinetic Energy Derivation + Numericals">
+      </div>
+
+      <div class="att-stats">
+        <div class="stat-box"><small>कुल छात्र (Total)</small><strong id="stTotal" style="color:var(--cyan)">0</strong></div>
+        <div class="stat-box"><small>उपस्थित (Present)</small><strong id="stPresent" style="color:var(--green)">0</strong></div>
+        <div class="stat-box"><small>अनुपस्थित (Absent)</small><strong id="stAbsent" style="color:var(--coral)">0</strong></div>
+      </div>
+
+      <div class="att-grid" id="attGrid"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>📜 उपस्थिति इतिहास व अनुपस्थिति प्रूफ (Attendance Log &amp; Proof)</span>
+        <input type="text" id="attHistoryFilter" class="m-input" style="max-width:250px;margin-bottom:0;padding:6px 10px;font-size:0.84rem;" placeholder="🔍 Roll No से अनुपस्थिति जांचें..." oninput="renderAttendanceHistory()">
+      </div>
+      <div id="attHistoryList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: STUDENTS & NOTES ==================== -->
+  <div id="pane_students" class="tab-pane">
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>👨‍🎓 छात्र सूची व पेरेंट्स रिकॉर्ड (Students Directory)</span>
+        <div class="btn-row">
+          <button class="sbtn primary" onclick="openSingleStudentModal()">➕ Single Add</button>
+          <button class="sbtn amber" onclick="openBulkModal()">📋 Bulk Paste</button>
+          <button class="sbtn success" onclick="openFileUploadModal()">📂 Excel / CSV Upload</button>
+        </div>
+      </div>
+      <input type="text" id="stSearch" class="m-input" placeholder="🔍 नाम, रोल नंबर, पिता का नाम, कैटेगरी या मोबाइल खोजें..." oninput="renderStudentsTab()">
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
+        🔒 <strong>Privacy Rule:</strong> पेरेंट्स मोबाइल नंबर और <strong>⚠️ Concern</strong> नोट्स सिर्फ यहाँ (Admin/Mobile) दिखेंगे, स्मार्ट टीवी के Star Drawer में कभी नहीं।
+      </div>
+      <div class="student-list" id="studentList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: STARS & LEADERBOARD ==================== -->
+  <div id="pane_stars" class="tab-pane">
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>🏆 स्टार लीडरबोर्ड (Chapter Topper &amp; Session Overall Score)</span>
+        <div class="btn-row">
+          <select id="starChapterFilter" class="sd-sel" style="width:auto;min-width:210px;" onchange="renderStarsTab()">
+            <option value="ALL">🌟 पूरे सेशन का कुल स्कोर (Session Total)</option>
+            <option value="Class 9 - Motion (गति)">📘 Motion (गति)</option>
+            <option value="Class 9 - Force & Laws (बल व नियम)">📘 Force &amp; Laws (बल व नियम)</option>
+            <option value="Class 9 - Gravitation (गुरुत्वाकर्षण)">📘 Gravitation (गुरुत्वाकर्षण)</option>
+            <option value="Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)">📘 Work, Power &amp; Energy</option>
+            <option value="Class 9 - Sound (ध्वनि)">📘 Sound (ध्वनि)</option>
+          </select>
+          <button class="sbtn amber" onclick="showAttendancePodium()">📺 TV Prize Podium</button>
+        </div>
+      </div>
+      <div id="starsLeaderboard"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title"><span>📜 हाल के स्टार्स (Recent Stars Log)</span></div>
+      <div id="starsRecentLog"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SESSIONS, SECTIONS & CLOUD ==================== -->
+  <div id="pane_config" class="tab-pane">
+    <div class="panel-card">
+      <div class="panel-title"><span>☁️ Google Sheets क्लाउड सिंक (Apps Script Connection)</span></div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">
+        अपना Google Apps Script Web App URL यहाँ पेस्ट करें। इसके बाद Google Sheet में सीधे जोड़े गए छात्र और वेबसाइट की अटेंडेंस/स्टार्स दोनों तरफ सिंक होंगे।
+      </p>
+      <input type="url" id="cfgCloudUrl" class="m-input" placeholder="https://script.google.com/macros/s/....../exec">
+      <div class="btn-row">
+        <button class="sbtn success" onclick="saveCloudUrlFromCfg()">💾 Save URL</button>
+        <button class="sbtn primary" onclick="testCloudPing()">📡 Test Connection</button>
+        <button class="sbtn amber" onclick="SmartDB.pullFromCloud(false)">🔄 Pull from Google Sheet</button>
+        <button class="sbtn" onclick="SmartDB.pushQueue(false)">☁️ Push Pending Queue</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title"><span>📅 सेशन व डायनामिक सेक्शन सेटअप (No-Code Future Ready)</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <input type="text" id="newSessionInp" class="m-input" style="max-width:220px;margin-bottom:0;" placeholder="नया सेशन (उदा: 2028-29)">
+        <button class="sbtn primary" onclick="addNewSession()">➕ Add Session</button>
+      </div>
+      <div style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">
+        हर क्लास के सेक्शंस कॉमा (<code>,</code>) से अलग करके लिखें। अगले सेशन में Class 10 को <code>A, B</code> करना हो तो बस यहाँ बदल कर Save दबा दें:
+      </div>
+      <div id="sectionsEditor"></div>
+      <button class="sbtn success" style="margin-top:8px;" onclick="saveSectionsConfig()">💾 Save Sections Config</button>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title"><span>🎓 सेशन प्रमोशन टूल (Promote Class to Next Session)</span></div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+        अप्रैल में नया सेशन शुरू होने पर पुरानी क्लास के सभी छात्रों (रोल नंबर, माता-पिता नाम, कैटेगरी व मोबाइल सहित) को एक क्लिक में नई क्लास व नए सेशन में कॉपी करें।
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px;">
+        <div><label class="m-label">From Session</label><select id="proFromSess" class="sd-sel"></select></div>
+        <div><label class="m-label">From Class</label><select id="proFromCls" class="sd-sel"></select></div>
+        <div><label class="m-label">From Section</label><input id="proFromSec" class="m-input" style="margin-bottom:0" value="A"></div>
+        <div><label class="m-label">To Session</label><select id="proToSess" class="sd-sel"></select></div>
+        <div><label class="m-label">To Class</label><select id="proToCls" class="sd-sel"></select></div>
+        <div><label class="m-label">To Section</label><input id="proToSec" class="m-input" style="margin-bottom:0" value="A"></div>
+      </div>
+      <button class="sbtn amber" onclick="promoteStudents()">🚀 Promote Students</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SINGLE ADD / EDIT STUDENT ==================== -->
+<div class="modal-bg" id="singleStModal">
+  <div class="modal">
+    <h3 id="stModalTitle">➕ नया छात्र जोड़ें (Add Student)</h3>
+    <p class="sub" id="stModalCtx"></p>
+    <div class="m-label"><span>Roll No *</span></div>
+    <input type="text" id="fRoll" class="m-input" placeholder="उदा: 1">
+    <div class="m-label"><span>छात्र का नाम (Student Name) *</span></div>
+    <input type="text" id="fName" class="m-input" placeholder="उदा: अमन कुमार">
+    <div class="m-label"><span>पिता का नाम (Father's Name)</span></div>
+    <input type="text" id="fFather" class="m-input" placeholder="उदा: राजेश कुमार">
+    <div class="m-label"><span>माता का नाम (Mother's Name)</span></div>
+    <input type="text" id="fMother" class="m-input" placeholder="उदा: सुनीता देवी">
+    <div class="m-label"><span>कैटेगरी (Category)</span></div>
+    <input type="text" id="fCat" class="m-input" placeholder="उदा: GEN / BC / EBC / SC / ST">
+    <div class="m-label"><span>मोबाइल नंबर (Parent Mobile)</span></div>
+    <input type="tel" id="fPhone" class="m-input" placeholder="10 अंकों का मोबाइल नंबर">
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="sbtn" onclick="closeModal('singleStModal')">Cancel</button>
+      <button class="sbtn success" onclick="saveSingleStudent()">💾 Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: BULK PASTE STUDENTS ==================== -->
+<div class="modal-bg" id="bulkStModal">
+  <div class="modal wide">
+    <h3>📋 बल्क पेस्ट (Bulk Add Students)</h3>
+    <p class="sub">हर लाइन में एक छात्र डालें (कॉमा या टैब से अलग):<br><code>Roll, Name, Father Name, Mother Name, Category, Mobile</code></p>
+    <textarea id="bulkText" class="m-textarea" style="min-height:170px;" placeholder="1, अमन कुमार, राजेश सिंह, सुनीता देवी, BC, 9876543210&#10;2, प्रिया कुमारी, मोहन प्रसाद, गीता देवी, EBC, 9801020304"></textarea>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="sbtn" onclick="closeModal('bulkStModal')">Cancel</button>
+      <button class="sbtn success" onclick="importBulkText()">💾 सभी छात्र जोड़ें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: EXCEL / CSV FILE AUTO-DETECT UPLOAD ==================== -->
+<div class="modal-bg" id="fileUploadModal">
+  <div class="modal wide">
+    <h3>📂 Excel / CSV फाइल से ऑटो-इम्पोर्ट (Auto Column Detection)</h3>
+    <p class="sub">
+      अपनी <strong>.xlsx, .xls या .csv</strong> फाइल चुनें। सिस्टम ऑटोमेटिक कॉलम पहचान लेगा:<br>
+      (Col A = Roll No, Col B = Student Name, Col C = Father's Name, Col D = Mother's Name, Col E = Category, Col F = Mobile — या हेडर नाम से ऑटो-डिटेक्ट)
+    </p>
+    <input type="file" id="rosterFileInp" accept=".xlsx,.xls,.csv" class="m-input" onchange="handleRosterFile(this)">
+    <div id="fileDetectArea" style="display:none;">
+      <div style="font-size:0.86rem;font-weight:700;color:var(--green);margin-bottom:6px;" id="fileStatusMsg"></div>
+      <label style="font-size:0.84rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;cursor:pointer;">
+        <input type="checkbox" id="skipHeaderChk" checked onchange="renderImportPreview()"> पहली पंक्ति हेडर (Header Row) है — इसे छोड़ें
+      </label>
+      <div class="map-grid">
+        <div><label>Roll No *</label><select id="mapRoll" onchange="renderImportPreview()"></select></div>
+        <div><label>Student Name *</label><select id="mapName" onchange="renderImportPreview()"></select></div>
+        <div><label>Father's Name</label><select id="mapFather" onchange="renderImportPreview()"></select></div>
+        <div><label>Mother's Name</label><select id="mapMother" onchange="renderImportPreview()"></select></div>
+        <div><label>Category</label><select id="mapCat" onchange="renderImportPreview()"></select></div>
+        <div><label>Mobile No</label><select id="mapPhone" onchange="renderImportPreview()"></select></div>
+      </div>
+      <div class="preview-wrap" id="importPreviewTbl"></div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:12px;">
+        <button class="sbtn" onclick="closeModal('fileUploadModal')">Cancel</button>
+        <button class="sbtn success" onclick="confirmFileImport()">✅ सभी छात्रों को इम्पोर्ट व Sync करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: STUDENT AUTO-DATED NOTES (APPRECIATION / CONCERN) ==================== -->
+<div class="modal-bg" id="studentNoteModal">
+  <div class="modal wide">
+    <h3 id="snTitle">📝 Student Notes &amp; Appreciation Log</h3>
+    <p class="sub" id="snSub"></p>
+    <input type="hidden" id="snRoll">
+    <input type="hidden" id="snName">
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px;">
+      <select id="snType" class="sd-sel">
+        <option value="Appreciation">🌟 Appreciation / Prize</option>
+        <option value="Concern">⚠️ Concern / Warning (Private)</option>
+        <option value="Note">📌 General Note</option>
+      </select>
+      <input type="text" id="snQuickTag" class="m-input" style="margin-bottom:0;" placeholder="जल्दी चुनें या नीचे लिखें..." list="quickTagsList">
+      <datalist id="quickTagsList">
+        <option value="विज्ञान मॉडल / प्रोजेक्ट में उत्कृष्ट प्रदर्शन">
+        <option value="ड्राइंग / कला में बहुत अच्छा प्रदर्शन">
+        <option value="खेलकूद (Sports) में पुरस्कार जीता">
+        <option value="क्लास में सबसे अच्छा उत्तर दिया">
+        <option value="होमवर्क अधूरा था — सुधार की सलाह दी गई">
+        <option value="क्लास अनुशासन हेतु चेतावनी दी गई">
+      </datalist>
+    </div>
+    <textarea id="snRemark" class="m-textarea" placeholder="छात्र के बारे में नोट लिखें (तारीख व समय अपने आप दर्ज हो जाएगा)..."></textarea>
+    <div class="btn-row" style="justify-content:flex-end;margin-bottom:14px;">
+      <button class="sbtn success" onclick="saveStudentNote()">💾 तारीख़ के साथ सेव करें</button>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:10px;">
+      <strong style="color:var(--cyan);font-size:0.9rem;display:block;margin-bottom:8px;">📜 छात्र का पूरा इतिहास (Auto-Dated History)</strong>
+      <div id="snHistory"></div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:10px;">
+      <button class="sbtn" onclick="closeModal('studentNoteModal')">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<script>const STORAGE_KEY = 'sc_attendance_page';</script>
+<script src="smartclass.js"></script>
+<script>
+  // ====== INIT CONTEXT DROPDOWNS ======
+  let curAbsentSet = new Set();
+
+  function initPage() {
+    const cfg = SmartDB.getConfig();
+    const sSel = document.getElementById('ctxSession');
+    const cSel = document.getElementById('ctxClass');
+    sSel.innerHTML = (cfg.sessions || ['2026-27']).map(s => `<option value="${s}">${s}</option>`).join('');
+    sSel.value = localStorage.getItem('sc_last_sess') || cfg.activeSession || '2026-27';
+
+    const classes = Object.keys(cfg.sections || { '9': ['A', 'B', 'C'] });
+    cSel.innerHTML = classes.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+    cSel.value = localStorage.getItem('sc_last_cls') || classes[0];
+
+    populateSections();
+    document.getElementById('ctxDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('cfgCloudUrl').value = SmartDB.getUrl();
+    renderConfigEditor();
+    onContextChange();
+  }
+
+  function populateSections() {
+    const cfg = SmartDB.getConfig();
+    const cls = document.getElementById('ctxClass').value;
+    const secs = (cfg.sections && cfg.sections[cls]) ? cfg.sections[cls] : ['A'];
+    const secSel = document.getElementById('ctxSection');
+    secSel.innerHTML = secs.map(s => `<option value="${s}">Section ${s}</option>`).join('');
+    const saved = localStorage.getItem('sc_last_sec');
+    if (saved && secs.includes(saved)) secSel.value = saved;
+  }
+
+  function getCtx() {
+    return {
+      Session: document.getElementById('ctxSession').value,
+      Class: document.getElementById('ctxClass').value,
+      Section: document.getElementById('ctxSection').value,
+      Date: document.getElementById('ctxDate').value
+    };
+  }
+
+  function getSectionStudents() {
+    const { Session, Class, Section } = getCtx();
+    return SmartDB.getStudents().filter(s =>
+      s.Session === Session && String(s.Class) === String(Class) && String(s.Section) === String(Section)
+    );
+  }
+
+  function onContextChange() {
+    const { Session, Class, Section } = getCtx();
+    localStorage.setItem('sc_last_sess', Session);
+    localStorage.setItem('sc_last_cls', Class);
+    localStorage.setItem('sc_last_sec', Section);
+    renderAttendanceTab();
+    renderStudentsTab();
+    renderStarsTab();
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.mtab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane_' + id).classList.add('active');
+    if (id === 'att') renderAttendanceTab();
+    if (id === 'students') renderStudentsTab();
+    if (id === 'stars') renderStarsTab();
+    if (id === 'config') renderConfigEditor();
+  }
+
+  // ====== TAB 1: 30-SECOND ATTENDANCE ======
+  function renderAttendanceTab() {
+    const ctx = getCtx();
+    const students = getSectionStudents();
+    const rec = SmartDB.getAttendance().find(r =>
+      r.Date === ctx.Date && r.Session === ctx.Session && String(r.Class) === String(ctx.Class) && String(r.Section) === String(ctx.Section)
+    );
+    document.getElementById('attTopic').value = rec ? (rec.Topic_Taught || '') : '';
+    curAbsentSet = new Set(rec ? String(rec.Absent_Rolls || '').split(',').map(x => x.trim()).filter(Boolean) : []);
+    drawAttendanceGrid(students);
+    renderAttendanceHistory();
+  }
+
+  function drawAttendanceGrid(students) {
+    const grid = document.getElementById('attGrid');
+    if (students.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);">
+        इस सेक्शन में अभी कोई छात्र नहीं जुड़ा है। <strong>"👨‍🎓 Students &amp; Notes"</strong> टैब में जाकर Single, Bulk या Excel/CSV अपलोड करें।
+      </div>`;
+      updateAttCounts(0, 0);
+      return;
+    }
+    grid.innerHTML = students.map(s => {
+      const r = String(s.Roll_No).trim();
+      const isAbs = curAbsentSet.has(r);
+      return `<div class="att-tile${isAbs ? ' absent' : ''}" onclick="toggleStudentAtt('${r}')">
+        <div class="st-main">
+          <div class="st-name">Roll ${r}. ${s.Name}</div>
+          <div class="st-sub">${s.Father_Name ? 'पिता: ' + s.Father_Name : ''}</div>
+        </div>
+        <span class="att-badge">${isAbs ? 'ABSENT' : 'PRESENT'}</span>
+      </div>`;
+    }).join('');
+    updateAttCounts(students.length, curAbsentSet.size);
+  }
+
+  function updateAttCounts(total, abs) {
+    const validAbs = Math.min(total, abs);
+    document.getElementById('stTotal').textContent = total;
+    document.getElementById('stPresent').textContent = Math.max(0, total - validAbs);
+    document.getElementById('stAbsent').textContent = validAbs;
+  }
+
+  function toggleStudentAtt(roll) {
+    if (curAbsentSet.has(roll)) curAbsentSet.delete(roll); else curAbsentSet.add(roll);
+    drawAttendanceGrid(getSectionStudents());
+  }
+
+  function markAll(present) {
+    const students = getSectionStudents();
+    if (present) curAbsentSet = new Set();
+    else curAbsentSet = new Set(students.map(s => String(s.Roll_No).trim()));
+    drawAttendanceGrid(students);
+  }
+
+  function saveCurrentAttendance() {
+    const ctx = getCtx();
+    const students = getSectionStudents();
+    if (students.length === 0) return alert('पहले इस सेक्शन में छात्र जोड़ें।');
+    const validRolls = new Set(students.map(s => String(s.Roll_No).trim()));
+    const absArr = Array.from(curAbsentSet).filter(r => validRolls.has(r));
+    const rec = {
+      Date: ctx.Date,
+      Session: ctx.Session,
+      Class: ctx.Class,
+      Section: ctx.Section,
+      Topic_Taught: document.getElementById('attTopic').value.trim(),
+      Absent_Rolls: absArr.join(', '),
+      Present_Count: students.length - absArr.length,
+      Total_Count: students.length
+    };
+    SmartDB.saveAttendanceRecord(rec);
+    showShabashBanner(`✅ Attendance Saved! (${rec.Present_Count}/${rec.Total_Count} Present)`, `Class ${ctx.Class}-${ctx.Section} • ${ctx.Date}`);
+    renderAttendanceHistory();
+  }
+
+  function renderAttendanceHistory() {
+    const ctx = getCtx();
+    const rollQ = (document.getElementById('attHistoryFilter').value || '').trim();
+    const logs = SmartDB.getAttendance().filter(r =>
+      r.Session === ctx.Session && String(r.Class) === String(ctx.Class) && String(r.Section) === String(ctx.Section)
+    ).sort((a, b) => String(b.Date).localeCompare(String(a.Date)));
+
+    const el = document.getElementById('attHistoryList');
+    if (logs.length === 0) {
+      el.innerHTML = '<div style="color:var(--muted);font-size:0.88rem;">अभी इस सेक्शन की कोई उपस्थिति दर्ज नहीं है।</div>';
+      return;
+    }
+
+    if (rollQ) {
+      const missed = logs.filter(r => String(r.Absent_Rolls || '').split(',').map(x => x.trim()).includes(rollQ));
+      el.innerHTML = `<div style="padding:10px 12px;border-radius:10px;background:var(--sub-bg);border:1px solid var(--coral);margin-bottom:8px;">
+        <strong style="color:var(--coral);">🔍 Roll ${rollQ} अनुपस्थिति रिपोर्ट:</strong> कुल ${logs.length} क्लास में से <strong>${missed.length} दिन अनुपस्थित</strong> रहा।
+      </div>` + missed.map(m => `
+        <div class="note-item Concern">
+          <strong>📅 ${m.Date}</strong> — ❌ Absent | 📖 टॉपिक पढ़ाया गया: <strong>${m.Topic_Taught || 'दर्ज नहीं'}</strong>
+        </div>`).join('');
+      return;
+    }
+
+    el.innerHTML = logs.slice(0, 20).map(r => `
+      <div class="note-item Note" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div>
+          <strong>📅 ${r.Date}</strong> • 📖 ${r.Topic_Taught || 'No topic entered'}<br>
+          <span style="font-size:0.8rem;color:var(--muted);">अनुपस्थित रोल नं: ${r.Absent_Rolls || 'कोई नहीं (100% Present!)'}</span>
+        </div>
+        <strong style="color:var(--green);">${r.Present_Count} / ${r.Total_Count} Present</strong>
+      </div>`).join('');
+  }
+
+  // ====== TAB 2: STUDENTS, PARENTS, WHATSAPP & AUTO-DATED NOTES ======
+  function renderStudentsTab() {
+    const q = (document.getElementById('stSearch').value || '').toLowerCase().trim();
+    const ctx = getCtx();
+    const allNotes = SmartDB.getNotes();
+    const students = getSectionStudents().filter(s =>
+      !q ||
+      String(s.Roll_No).toLowerCase().includes(q) ||
+      (s.Name || '').toLowerCase().includes(q) ||
+      (s.Father_Name || '').toLowerCase().includes(q) ||
+      (s.Mother_Name || '').toLowerCase().includes(q) ||
+      (s.Category || '').toLowerCase().includes(q) ||
+      (s.Phone || '').toLowerCase().includes(q)
+    );
+
+    const list = document.getElementById('studentList');
+    if (students.length === 0) {
+      list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);">कोई छात्र नहीं मिला। ऊपर Single Add, Bulk Paste या Excel/CSV Upload से जोड़ें।</div>';
+      return;
+    }
+
+    list.innerHTML = students.map(s => {
+      const r = String(s.Roll_No).trim();
+      const stNotes = allNotes.filter(n => n.Session === ctx.Session && String(n.Class) === String(ctx.Class) && String(n.Section) === String(ctx.Section) && String(n.Roll_No).trim() === r);
+      const cleanPhone = String(s.Phone || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.length === 10 ? ('91' + cleanPhone) : cleanPhone;
+      const waMsg = encodeURIComponent(`नमस्ते ${s.Father_Name || 'अभिभावक'} जी, मानो बैजनाथ +2 उच्च विद्यालय, कुल्हड़िया से (Class ${ctx.Class}-${ctx.Section}): आपके बच्चे ${s.Name} (Roll ${r}) के बारे में अपडेट — `);
+      return `<div class="st-card">
+        <div style="flex:1;min-width:230px;">
+          <div style="font-weight:800;font-size:1rem;color:var(--text);">
+            Roll ${r}. ${s.Name}
+            ${s.Category ? `<span class="cat-pill">${s.Category}</span>` : ''}
+            ${stNotes.length > 0 ? `<span class="cat-pill" style="background:rgba(250,204,21,0.16);color:var(--yellow);">📝 ${stNotes.length}</span>` : ''}
+          </div>
+          <div class="st-meta-line">
+            ${s.Father_Name ? `👨 पिता: <strong>${s.Father_Name}</strong> &nbsp;` : ''}
+            ${s.Mother_Name ? `👩 माता: <strong>${s.Mother_Name}</strong> &nbsp;` : ''}
+            ${cleanPhone ? `📞 <strong>${cleanPhone}</strong>` : '<span style="color:var(--muted)">📞 नंबर दर्ज नहीं</span>'}
+          </div>
+        </div>
+        <div class="btn-row">
+          ${cleanPhone ? `<a href="tel:${cleanPhone}" class="sbtn" style="text-decoration:none;">📞 Call</a>` : ''}
+          ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="sbtn success" style="text-decoration:none;">💬 WhatsApp</a>` : ''}
+          <button class="sbtn amber" onclick="openNoteModal('${r}', '${s.Name.replace(/'/g, "\\'")}')">📝 Note</button>
+          <button class="sbtn" onclick="editStudent('${r}')">✏️</button>
+          <button class="sbtn danger" onclick="removeStudent('${r}', '${s.Name.replace(/'/g, "\\'")}')">🗑️</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function openSingleStudentModal(existing) {
+    const ctx = getCtx();
+    document.getElementById('stModalTitle').textContent = existing ? '✏️ छात्र जानकारी सुधारें' : '➕ नया छात्र जोड़ें';
+    document.getElementById('stModalCtx').textContent = `Session: ${ctx.Session} • Class ${ctx.Class}-${ctx.Section}`;
+    document.getElementById('fRoll').value = existing ? existing.Roll_No : '';
+    document.getElementById('fName').value = existing ? existing.Name : '';
+    document.getElementById('fFather').value = existing ? (existing.Father_Name || '') : '';
+    document.getElementById('fMother').value = existing ? (existing.Mother_Name || '') : '';
+    document.getElementById('fCat').value = existing ? (existing.Category || '') : '';
+    document.getElementById('fPhone').value = existing ? (existing.Phone || '') : '';
+    document.getElementById('singleStModal').classList.add('show');
+  }
+
+  function editStudent(roll) {
+    const st = getSectionStudents().find(s => String(s.Roll_No).trim() === String(roll).trim());
+    if (st) openSingleStudentModal(st);
+  }
+
+  function saveSingleStudent() {
+    const ctx = getCtx();
+    const st = {
+      Session: ctx.Session, Class: ctx.Class, Section: ctx.Section,
+      Roll_No: document.getElementById('fRoll').value.trim(),
+      Name: document.getElementById('fName').value.trim(),
+      Father_Name: document.getElementById('fFather').value.trim(),
+      Mother_Name: document.getElementById('fMother').value.trim(),
+      Category: document.getElementById('fCat').value.trim(),
+      Phone: document.getElementById('fPhone').value.trim()
+    };
+    if (!st.Roll_No || !st.Name) return alert('कृपया Roll No और Student Name ज़रूर भरें।');
+    SmartDB.upsertStudentsLocal([st], true);
+    closeModal('singleStModal');
+    onContextChange();
+  }
+
+  function removeStudent(roll, name) {
+    if (!confirm(`क्या आप Roll ${roll} (${name}) को हटाना चाहते हैं?`)) return;
+    const ctx = getCtx();
+    SmartDB.deleteStudentLocal(ctx.Session, ctx.Class, ctx.Section, roll);
+    onContextChange();
+  }
+
+  // Bulk Paste
+  function openBulkModal() {
+    document.getElementById('bulkText').value = '';
+    document.getElementById('bulkStModal').classList.add('show');
+  }
+  function importBulkText() {
+    const ctx = getCtx();
+    const lines = document.getElementById('bulkText').value.split('\n').map(l => l.trim()).filter(Boolean);
+    const list = [];
+    lines.forEach(line => {
+      const parts = line.includes('\t') ? line.split('\t') : line.split(',');
+      const c = parts.map(p => p.trim());
+      if (c[0] && c[1]) {
+        list.push({
+          Session: ctx.Session, Class: ctx.Class, Section: ctx.Section,
+          Roll_No: c[0], Name: c[1], Father_Name: c[2] || '', Mother_Name: c[3] || '',
+          Category: c[4] || '', Phone: c[5] || ''
+        });
+      }
+    });
+    if (list.length === 0) return alert('कोई सही लाइन नहीं मिली। फॉर्मेट: Roll, Name, Father, Mother, Category, Mobile');
+    SmartDB.upsertStudentsLocal(list, true);
+    closeModal('bulkStModal');
+    onContextChange();
+    showShabashBanner(`✅ ${list.length} छात्र सफलतापूर्वक जुड़ गए!`, `Class ${ctx.Class}-${ctx.Section}`);
+  }
+
+  // ====== EXCEL / CSV SMART AUTO-DETECTION UPLOAD ======
+  let parsedRows = [];
+
+  function openFileUploadModal() {
+    parsedRows = [];
+    document.getElementById('rosterFileInp').value = '';
+    document.getElementById('fileDetectArea').style.display = 'none';
+    document.getElementById('fileUploadModal').classList.add('show');
+  }
+
+  function parseCsvFallback(text) {
+    return text.split(/\r?\n/).map(line => {
+      const cols = []; let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') inQ = !inQ;
+        else if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      cols.push(cur.trim());
+      return cols;
+    }).filter(r => r.some(c => c !== ''));
+  }
+
+  function handleRosterFile(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const isCsv = file.name.toLowerCase().endsWith('.csv');
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        if (typeof XLSX !== 'undefined' && !isCsv) {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          parsedRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' }).filter(r => r.some(c => String(c).trim() !== ''));
+        } else if (typeof XLSX !== 'undefined' && isCsv) {
+          const wb = XLSX.read(e.target.result, { type: 'string' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          parsedRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' }).filter(r => r.some(c => String(c).trim() !== ''));
+        } else {
+          parsedRows = parseCsvFallback(e.target.result);
+        }
+        if (parsedRows.length === 0) return alert('फाइल खाली है या पढ़ा नहीं जा सका।');
+        setupAutoColumnMapping();
+      } catch (err) {
+        alert('❌ फाइल पढ़ने में त्रुटि: ' + err.message);
+      }
+    };
+    if (isCsv) reader.readAsText(file);
+    else reader.readAsArrayBuffer(file);
+  }
+
+  function setupAutoColumnMapping() {
+    const maxCols = Math.max(...parsedRows.slice(0, 10).map(r => r.length));
+    const headerRow = parsedRows[0].map(c => String(c).trim());
+    const colLetters = (i) => String.fromCharCode(65 + i);
+
+    // Detect if row 0 looks like headers
+    const headerText = headerRow.join(' ').toLowerCase();
+    const looksLikeHeader = /(roll|name|student|father|mother|cat|mob|phone|नाम|रोल|पिता|माता)/.test(headerText);
+    document.getElementById('skipHeaderChk').checked = looksLikeHeader;
+
+    const optionsHtml = `<option value="-1">— नहीं (None) —</option>` +
+      Array.from({ length: maxCols }, (_, i) => `<option value="${i}">Col ${colLetters(i)}${looksLikeHeader && headerRow[i] ? ' (' + headerRow[i] + ')' : ''}</option>`).join('');
+
+    ['mapRoll', 'mapName', 'mapFather', 'mapMother', 'mapCat', 'mapPhone'].forEach(id => {
+      document.getElementById(id).innerHTML = optionsHtml;
+    });
+
+    // Intelligent header keyword auto-detection + fallback to A, B, C, D, E, F
+    const findCol = (regex, defIdx) => {
+      if (looksLikeHeader) {
+        const idx = headerRow.findIndex(h => regex.test(h.toLowerCase()));
+        if (idx >= 0) return idx;
+      }
+      return defIdx < maxCols ? defIdx : -1;
+    };
+
+    document.getElementById('mapRoll').value = findCol(/(roll|रोल|क्रमांक|sr|sl)/, 0);
+    document.getElementById('mapName').value = findCol(/(student|name|नाम|छात्र)/, 1);
+    document.getElementById('mapFather').value = findCol(/(father|पिता|guardian)/, 2);
+    document.getElementById('mapMother').value = findCol(/(mother|माता)/, 3);
+    document.getElementById('mapCat').value = findCol(/(cat|caste|वर्ग|कैटेगरी)/, 4);
+    document.getElementById('mapPhone').value = findCol(/(mob|phone|contact|tel|मोबाइल|नंबर)/, 5);
+
+    document.getElementById('fileDetectArea').style.display = 'block';
+    document.getElementById('fileStatusMsg').textContent = `✅ कुल ${parsedRows.length} पंक्तियाँ मिलीं! कॉलम ऑटो-डिटेक्ट हो गए हैं (नीचे प्रीव्यू जांचें):`;
+    renderImportPreview();
+  }
+
+  function extractMappedStudents() {
+    const ctx = getCtx();
+    const skip = document.getElementById('skipHeaderChk').checked ? 1 : 0;
+    const mR = +document.getElementById('mapRoll').value;
+    const mN = +document.getElementById('mapName').value;
+    const mF = +document.getElementById('mapFather').value;
+    const mM = +document.getElementById('mapMother').value;
+    const mC = +document.getElementById('mapCat').value;
+    const mP = +document.getElementById('mapPhone').value;
+
+    const getVal = (row, idx) => (idx >= 0 && row[idx] !== undefined) ? String(row[idx]).trim() : '';
+    const list = [];
+    for (let i = skip; i < parsedRows.length; i++) {
+      const r = parsedRows[i];
+      const roll = getVal(r, mR);
+      const name = getVal(r, mN);
+      if (roll && name) {
+        list.push({
+          Session: ctx.Session, Class: ctx.Class, Section: ctx.Section,
+          Roll_No: roll, Name: name,
+          Father_Name: getVal(r, mF),
+          Mother_Name: getVal(r, mM),
+          Category: getVal(r, mC),
+          Phone: getVal(r, mP)
+        });
+      }
+    }
+    return list;
+  }
+
+  function renderImportPreview() {
+    const list = extractMappedStudents();
+    const preview = list.slice(0, 6);
+    document.getElementById('importPreviewTbl').innerHTML = `
+      <table class="preview-tbl">
+        <thead><tr><th>Roll</th><th>Student Name</th><th>Father's Name</th><th>Mother's Name</th><th>Category</th><th>Mobile</th></tr></thead>
+        <tbody>
+          ${preview.map(s => `<tr><td>${s.Roll_No}</td><td>${s.Name}</td><td>${s.Father_Name}</td><td>${s.Mother_Name}</td><td>${s.Category}</td><td>${s.Phone}</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <div style="padding:6px 9px;font-size:0.78rem;color:var(--muted);">कुल इम्पोर्ट होने वाले छात्र: <strong>${list.length}</strong> (प्रथम ${preview.length} दिखाए जा रहे हैं)</div>`;
+  }
+
+  function confirmFileImport() {
+    const list = extractMappedStudents();
+    if (list.length === 0) return alert('कोई वैध छात्र रिकॉर्ड नहीं मिला। कृपया Roll No और Name कॉलम चेक करें।');
+    const ctx = getCtx();
+    SmartDB.upsertStudentsLocal(list, true);
+    closeModal('fileUploadModal');
+    onContextChange();
+    showShabashBanner(`✅ ${list.length} छात्र फाइल से इम्पोर्ट हो गए!`, `Class ${ctx.Class}-${ctx.Section} (${ctx.Session})`);
+  }
+
+  // ====== STUDENT NOTES MODAL ======
+  function openNoteModal(roll, name) {
+    const ctx = getCtx();
+    document.getElementById('snRoll').value = roll;
+    document.getElementById('snName').value = name;
+    document.getElementById('snTitle').textContent = `📝 ${name} (Roll ${roll}) — Activity & Notes`;
+    document.getElementById('snSub').textContent = `Class ${ctx.Class}-${ctx.Section} (${ctx.Session}) • तारीख और समय अपने आप सेव होगा`;
+    document.getElementById('snQuickTag').value = '';
+    document.getElementById('snRemark').value = '';
+    renderStudentNotesHistory(roll);
+    document.getElementById('studentNoteModal').classList.add('show');
+  }
+
+  function saveStudentNote() {
+    const ctx = getCtx();
+    const roll = document.getElementById('snRoll').value;
+    const name = document.getElementById('snName').value;
+    const type = document.getElementById('snType').value;
+    const quick = document.getElementById('snQuickTag').value.trim();
+    const body = document.getElementById('snRemark').value.trim();
+    const remark = [quick, body].filter(Boolean).join(' — ');
+    if (!remark) return alert('कृपया छात्र के बारे में कोई नोट लिखें।');
+
+    const now = new Date();
+    SmartDB.addNoteRecord({
+      ID: 'NT' + Date.now(),
+      Timestamp: now.toLocaleString('en-IN'),
+      Date: now.toISOString().slice(0, 10),
+      Session: ctx.Session, Class: ctx.Class, Section: ctx.Section,
+      Roll_No: roll, Student_Name: name, Type: type, Remark: remark
+    });
+    document.getElementById('snQuickTag').value = '';
+    document.getElementById('snRemark').value = '';
+    renderStudentNotesHistory(roll);
+    renderStudentsTab();
+  }
+
+  function renderStudentNotesHistory(roll) {
+    const ctx = getCtx();
+    const notes = SmartDB.getNotes().filter(n =>
+      n.Session === ctx.Session && String(n.Class) === String(ctx.Class) && String(n.Section) === String(ctx.Section) && String(n.Roll_No).trim() === String(roll).trim()
+    );
+    const el = document.getElementById('snHistory');
+    if (notes.length === 0) {
+      el.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">अभी इस छात्र का कोई नोट दर्ज नहीं है।</div>';
+      return;
+    }
+    el.innerHTML = notes.map(n => {
+      const ico = n.Type === 'Appreciation' ? '🌟 Appreciation' : (n.Type === 'Concern' ? '⚠️ Concern (Private)' : '📌 Note');
+      return `<div class="note-item ${n.Type}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <strong style="font-size:0.82rem;color:var(--yellow);">${ico} • 📅 ${n.Date} (${n.Timestamp || ''})</strong>
+          <button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="deleteSingleNote('${n.ID}','${roll}')">🗑️</button>
+        </div>
+        <div>${n.Remark}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function deleteSingleNote(id, roll) {
+    if (!confirm('क्या इस नोट को हटाना है?')) return;
+    SmartDB.deleteNoteRecord(id);
+    renderStudentNotesHistory(roll);
+    renderStudentsTab();
+  }
+
+  // ====== TAB 3: STARS & LEADERBOARD ======
+  function getLeaderboardData() {
+    const ctx = getCtx();
+    const chFilter = document.getElementById('starChapterFilter').value;
+    const students = getSectionStudents();
+    const chMap = {}, sessMap = {};
+    SmartDB.getStars().forEach(st => {
+      if (st.Session === ctx.Session && String(st.Class) === String(ctx.Class) && String(st.Section) === String(ctx.Section)) {
+        const r = String(st.Roll_No).trim();
+        const pts = Number(st.Stars) || 1;
+        sessMap[r] = (sessMap[r] || 0) + pts;
+        if (chFilter === 'ALL' || st.Chapter === chFilter) chMap[r] = (chMap[r] || 0) + pts;
+      }
+    });
+    return students.map(s => {
+      const r = String(s.Roll_No).trim();
+      return { roll: r, name: s.Name, score: chFilter === 'ALL' ? (sessMap[r] || 0) : (chMap[r] || 0), sessTotal: sessMap[r] || 0 };
+    }).sort((a, b) => b.score - a.score);
+  }
+
+  function renderStarsTab() {
+    const ctx = getCtx();
+    const chFilter = document.getElementById('starChapterFilter').value;
+    const ranked = getLeaderboardData();
+    const el = document.getElementById('starsLeaderboard');
+
+    if (ranked.length === 0) {
+      el.innerHTML = '<div style="color:var(--muted);text-align:center;padding:18px;">इस सेक्शन में छात्र जोड़ने के बाद यहाँ स्टार लीडरबोर्ड दिखेगा।</div>';
+    } else {
+      el.innerHTML = ranked.map((st, idx) => {
+        const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+        return `<div class="sd-student-row" style="margin-bottom:8px;">
+          <div class="sd-st-info">
+            <div class="sd-st-name">${medal} ${st.name} <small style="color:var(--muted)">(Roll ${st.roll})</small></div>
+            <div class="sd-st-meta">${chFilter === 'ALL' ? 'पूरे सेशन का कुल स्कोर' : chFilter}: <strong style="color:var(--yellow)">${st.score} ⭐</strong> &nbsp;|&nbsp; कुल सेशन: <strong>${st.sessTotal} ⭐</strong></div>
+          </div>
+          <div class="sd-st-btns">
+            <button class="star-add-btn" onclick="awardStarFromTab('${st.roll}','${st.name.replace(/'/g, "\\'")}',1)">+1⭐</button>
+            <button class="star-add-btn two" onclick="awardStarFromTab('${st.roll}','${st.name.replace(/'/g, "\\'")}',2)">+2⭐</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    const recent = SmartDB.getStars().filter(st =>
+      st.Session === ctx.Session && String(st.Class) === String(ctx.Class) && String(st.Section) === String(ctx.Section)
+    ).slice(-15).reverse();
+    document.getElementById('starsRecentLog').innerHTML = recent.length === 0
+      ? '<div style="color:var(--muted);font-size:0.86rem;">अभी कोई स्टार नहीं दिया गया है।</div>'
+      : recent.map(r => `<div class="note-item"><strong>⭐ +${r.Stars} — ${r.Student_Name} (Roll ${r.Roll_No})</strong><br><small style="color:var(--muted);">📅 ${r.Date} • 📘 ${r.Chapter}</small></div>`).join('');
+  }
+
+  function awardStarFromTab(roll, name, pts) {
+    const ctx = getCtx();
+    const ch = document.getElementById('starChapterFilter').value;
+    const chapter = ch === 'ALL' ? 'General Class Bonus' : ch;
+    SmartDB.addStarRecord({
+      ID: 'ST' + Date.now(),
+      Timestamp: new Date().toLocaleString('en-IN'),
+      Date: new Date().toISOString().slice(0, 10),
+      Session: ctx.Session, Class: ctx.Class, Section: ctx.Section,
+      Roll_No: roll, Student_Name: name, Chapter: chapter, Stars: pts, Reason: 'Teacher Award'
+    });
+    playCelebrateChime();
+    showShabashBanner(`⭐ शाबाश! ${name} +${pts} Star!`, chapter);
+    renderStarsTab();
+  }
+
+  function showAttendancePodium() {
+    const ctx = getCtx();
+    const ch = document.getElementById('starChapterFilter').value;
+    const top3 = getLeaderboardData().slice(0, 3);
+    document.getElementById('podiumTitle').textContent = `🏆 Top 3 Star Winners — Class ${ctx.Class}-${ctx.Section} (${ctx.Session})`;
+    document.getElementById('podiumContent').innerHTML = `
+      <h4 style="color:var(--cyan);margin-bottom:8px;">${ch === 'ALL' ? '🌟 पूरे सेशन के कुल टॉपर्स (Overall Session)' : ch}</h4>
+      <div class="podium-grid">
+        ${top3.map((st, i) => `
+          <div class="podium-card rank-${i + 1}">
+            <div class="podium-medal">${i === 0 ? '🥇' : (i === 1 ? '🥈' : '🥉')}</div>
+            <div class="podium-name">${st.name}</div>
+            <div style="color:var(--muted);font-size:0.86rem;">Roll ${st.roll}</div>
+            <div class="podium-score">${st.score} ⭐</div>
+          </div>`).join('')}
+      </div>`;
+    document.getElementById('podiumModal').classList.add('show');
+    playCelebrateChime();
+  }
+
+  // ====== TAB 4: DYNAMIC SESSIONS, SECTIONS, PROMOTION & CLOUD ======
+  function renderConfigEditor() {
+    const cfg = SmartDB.getConfig();
+    const ed = document.getElementById('sectionsEditor');
+    const classes = Object.keys(cfg.sections || {});
+    ed.innerHTML = classes.map(cls => `
+      <div class="sec-row">
+        <strong>Class ${cls}</strong>
+        <input type="text" data-cls="${cls}" value="${(cfg.sections[cls] || []).join(', ')}">
+      </div>`).join('');
+
+    const sessOpts = (cfg.sessions || []).map(s => `<option value="${s}">${s}</option>`).join('');
+    const clsOpts = classes.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+    document.getElementById('proFromSess').innerHTML = sessOpts;
+    document.getElementById('proToSess').innerHTML = sessOpts;
+    if ((cfg.sessions || []).length > 1) document.getElementById('proToSess').value = cfg.sessions[1];
+    document.getElementById('proFromCls').innerHTML = clsOpts;
+    document.getElementById('proToCls').innerHTML = clsOpts;
+    if (classes.includes('10')) document.getElementById('proToCls').value = '10';
+  }
+
+  function addNewSession() {
+    const val = document.getElementById('newSessionInp').value.trim();
+    if (!val) return alert('कृपया नया सेशन लिखें (उदा: 2028-29)');
+    const cfg = SmartDB.getConfig();
+    if (!cfg.sessions.includes(val)) cfg.sessions.push(val);
+    SmartDB.saveConfig(cfg, true);
+    document.getElementById('newSessionInp').value = '';
+    initPage();
+    alert(`✅ सेशन "${val}" जुड़ गया!`);
+  }
+
+  function saveSectionsConfig() {
+    const cfg = SmartDB.getConfig();
+    document.querySelectorAll('#sectionsEditor input[data-cls]').forEach(inp => {
+      const cls = inp.getAttribute('data-cls');
+      const arr = inp.value.split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+      cfg.sections[cls] = arr.length ? arr : ['A'];
+    });
+    SmartDB.saveConfig(cfg, true);
+    initPage();
+    alert('✅ सभी सेक्शंस अपडेट और सेव हो गए!');
+  }
+
+  function promoteStudents() {
+    const fS = document.getElementById('proFromSess').value;
+    const fC = document.getElementById('proFromCls').value;
+    const fSec = document.getElementById('proFromSec').value.trim().toUpperCase();
+    const tS = document.getElementById('proToSess').value;
+    const tC = document.getElementById('proToCls').value;
+    const tSec = document.getElementById('proToSec').value.trim().toUpperCase();
+    if (fS === tS && fC === tC && fSec === tSec) return alert('Source और Target अलग होना चाहिए।');
+
+    const src = SmartDB.getStudents().filter(s => s.Session === fS && String(s.Class) === String(fC) && String(s.Section) === fSec);
+    if (src.length === 0) return alert(`Class ${fC}-${fSec} (${fS}) में कोई छात्र नहीं मिला।`);
+    if (!confirm(`${src.length} छात्रों को Class ${fC}-${fSec} (${fS}) से Class ${tC}-${tSec} (${tS}) में प्रमोट करें?`)) return;
+
+    const promoted = src.map(s => ({ ...s, Session: tS, Class: tC, Section: tSec }));
+    SmartDB.upsertStudentsLocal(promoted, true);
+    alert(`🎉 ${promoted.length} छात्र सफलतापूर्वक Class ${tC}-${tSec} (${tS}) में प्रमोट हो गए!`);
+  }
+
+  function saveCloudUrlFromCfg() {
+    const u = document.getElementById('cfgCloudUrl').value.trim();
+    SmartDB.setUrl(u);
+    SmartDB.updateSyncBadge();
+    alert(u ? '✅ URL सेव हो गया! अब "📡 Test Connection" या "🔄 Pull" दबाएं।' : 'URL हटाया गया।');
+  }
+
+  async function testCloudPing() {
+    const u = document.getElementById('cfgCloudUrl').value.trim();
+    if (!u) return alert('पहले Apps Script Web App URL पेस्ट करें।');
+    SmartDB.setUrl(u);
+    try {
+      const res = await fetch(u + '?action=ping&t=' + Date.now());
+      const d = await res.json();
+      if (d && d.ok) alert('✅ कनेक्शन सफल! ' + d.status);
+      else alert('⚠️ रिस्पॉन्स सही नहीं मिला। सुनिश्चित करें कि Deployment "Anyone" पर है।');
+    } catch (e) {
+      alert('❌ कनेक्शन विफल: ' + e.message);
+    }
+  }
+
+  window.onCloudPulled = function () { initPage(); };
+  initPage();
+</script>
+</body>
+</html>

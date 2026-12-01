@@ -1,0 +1,17 @@
+{
+  "name": "Smart Physics Portal — Kulharia",
+  "short_name": "SmartClass",
+  "description": "Class 9-12 Interactive Physics, Attendance, Student Profiles & Live Star Leaderboard",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#070d19",
+  "theme_color": "#0ea5e9",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230ea5e9'/%3E%3Ctext x='96' y='125' font-size='96' text-anchor='middle' fill='white'%3E⚡%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
