@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 1: Units &amp; Measurements (मात्रक और मापन) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .sf-display {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    padding: 14px; background: #081020; border: 1px solid var(--border);
+    border-radius: 12px; min-height: 76px; align-items: center;
+  }
+  .sf-digit {
+    padding: 7px 11px; border-radius: 9px; font-size: 1.45rem; font-weight: 900;
+    border: 2px solid var(--border); color: #fff;
+  }
+  .sf-digit.sig { background: rgba(16, 185, 129, 0.25); border-color: var(--green); color: #6ee7b7; }
+  .sf-digit.nonsig { background: rgba(244, 63, 94, 0.2); border-color: var(--coral); color: #fda4af; text-decoration: line-through; }
+  .sf-digit.dot { background: transparent; border: none; color: var(--yellow); padding: 0 3px; }
+  .dim-blocks {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+    padding: 16px 10px; background: #081020; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .dim-blk {
+    min-width: 72px; padding: 10px 12px; border-radius: 12px; text-align: center;
+    background: var(--card); border: 2px solid var(--border); transition: all 0.2s;
+  }
+  .dim-blk.active { border-color: var(--yellow); background: rgba(250, 204, 21, 0.16); transform: translateY(-3px); }
+  .dim-blk small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 800; }
+  .dim-blk strong { font-size: 1.45rem; color: var(--cyan); }
+  .dim-blk.active strong { color: var(--yellow); }
+  .sphere-lab-card {
+    background: var(--panel); border: 1.5px solid var(--purple); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .sphere-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">📏 Ch 1: मात्रक और मापन (Units &amp; Measurements)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- SLIDE 1 -->
+  <section class="slide active" data-slide="0" data-label="C1: SI मात्रक-कोण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: भौतिक राशियाँ, 7 SI मात्रक व कोण (SI Units, Radian &amp; Steradian)</h2>
+        <div class="en-sub">Fundamental vs Derived • 7 SI Base Units • Plane Angle (rad) &amp; Solid Angle (sr)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: 7 SI मूल मात्रक + रेडियन (θ = ds/r) व स्टेरेडियन (Ω = dA/r²) लिखें</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.1 भौतिक राशियाँ: मूल व व्युत्पन्न (Fundamental & Derived)" data-subtopic-id="c11_1_1">
+            <span class="box-tag">📘 भौतिक राशियाँ (Physical Quantities) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>वे सभी राशियाँ जिनका मापन किया जा सके (<strong>Q = n × u</strong>)।<br>• <strong>मूल राशियाँ (Fundamental):</strong> जो स्वतंत्र हैं (7 हैं)।<br>• <strong>व्युत्पन्न राशियाँ (Derived):</strong> जो मूल राशियों से बनती हैं (वेग, बल, ऊर्जा)।</p>
+            <div class="en-block">Quantities that can be measured (<strong>Q = n·u</strong>). <strong>Fundamental (7)</strong> are independent; <strong>Derived</strong> are expressed using fundamental quantities.</div>
+          </div>
+          <div class="box formula" data-subtopic="1.2 7 मूल SI मात्रक व पद्धतियाँ (CGS, FPS, MKS, SI)" data-subtopic-id="c11_1_2">
+            <span class="box-tag">📐 7 मूल SI मात्रक (Seven SI Base Units)</span>
+            <table class="dim-table">
+              <thead><tr><th>राशि (Quantity)</th><th>SI मात्रक (Unit)</th><th>प्रतीक</th><th>विमा</th></tr></thead>
+              <tbody>
+                <tr><td>लंबाई (Length) / द्रव्यमान (Mass)</td><td>मीटर / किलोग्राम</td><td>m / kg</td><td><span class="dim-code">[L] / [M]</span></td></tr>
+                <tr><td>समय (Time) / विद्युत धारा (Current)</td><td>सेकंड / एम्पियर</td><td>s / A</td><td><span class="dim-code">[T] / [A]</span></td></tr>
+                <tr><td>ताप (Temp) / पदार्थ की मात्रा</td><td>केल्विन / मोल</td><td>K / mol</td><td><span class="dim-code">[K] / [mol]</span></td></tr>
+                <tr><td>ज्योति तीव्रता (Luminous Intensity)</td><td>कैंडेला (Candela)</td><td>cd</td><td><span class="dim-code">[cd]</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box example" data-subtopic="1.3 पूरक मात्रक: रेडियन (rad) व स्टेरेडियन (sr)" data-subtopic-id="c11_1_3">
+            <span class="box-tag">🍦 2 पूरक मात्रक (Supplementary Units — विमाहीन!)</span>
+            <div class="big-formula">dθ = ds / r (rad) &nbsp;|&nbsp; dΩ = dA / r² (sr)</div>
+            <p>• पूरा वृत्त = <strong>2π rad (360°)</strong> ⇒ 1 rad ≈ <strong>57.3°</strong><br>• पूरा गोला (3D Sphere) = <strong>4π sr</strong> (आइसक्रीम कोन जैसा!)</p>
+          </div>
+          <div class="box alert" data-subtopic="1.4 खगोलीय व सूक्ष्म मात्रक (AU, Light Year, Parsec, Fermi)" data-subtopic-id="c11_1_4">
+            <span class="box-tag">🌌 बड़े व छोटे मात्रक (Exam Direct MCQs)</span>
+            <p>• 1 Fermi = <strong>10⁻¹⁵ m</strong> | 1 Å = <strong>10⁻¹⁰ m</strong><br>• 1 AU = <strong>1.496 × 10¹¹ m</strong> | 1 Light Year = <strong>9.46 × 10¹⁵ m</strong><br>• 1 Parsec = <strong>3.08 × 10¹⁶ m</strong> (= 3.26 ly) — सबसे बड़ा!</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🍦 3D Cartoon Lab: Plane Angle (2D) vs Solid Angle (3D Cone)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="angTab2D" onclick="setAngleMode('2d')">📐 2D Radian</button>
+              <button class="sim-tab" id="angTab3D" onclick="setAngleMode('3d')">🍦 3D Steradian Cone</button>
+            </div>
+          </div>
+          <canvas id="angleCanvas" class="sim-canvas" style="height:270px;"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>त्रिज्या (Radius, r):</label><input type="range" id="angR" min="2" max="10" step="0.5" value="5" oninput="drawAngleSim()"><span class="val-pill" id="angRVal">5.0 m</span></div>
+            <div class="ctrl-row"><label id="angArcLbl">चाप की लंबाई (ds, m):</label><input type="range" id="angS" min="1" max="30" step="0.5" value="5" oninput="drawAngleSim()"><span class="val-pill" id="angSVal">5.0 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="angOutLbl">समतल कोण (θ = ds/r)</small><strong id="angOutVal" style="color:var(--yellow)">1.00 rad</strong></div>
+            <div class="readout-item"><small>तुलना / मान</small><strong id="angDegVal" style="color:var(--green);font-size:1.05rem;">57.3°</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>SI पद्धति में <strong>7 मूल मात्रक</strong> (m, kg, s, A, K, mol, cd) और <strong>2 पूरक मात्रक</strong> (rad, sr) हैं। <strong>1 rad = 57.3°</strong>, पूरा गोला = <strong>4π sr</strong>। दूरी का सबसे बड़ा मात्रक <strong>पारसेक (3.08×10¹⁶ m)</strong> है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>7 मूल SI मात्रक, उनके प्रतीक व 2 पूरक मात्रक की सारणी कॉपी में बनाएं।<div class="en-block">Prepare a neat table of the 7 SI base units, symbols, and 2 supplementary units.</div></li><li>समतल कोण (rad) और घन कोण (sr) को 3D कोन चित्र सहित परिभाषित करें।<div class="en-block">Define plane angle (radian) and solid angle (steradian) with a 3D cone diagram.</div></li><li>1° (डिग्री), 1' (आर्कमिनट) तथा 1" (आर्कसेकंड) को रेडियन में बदलकर लिखें। (NCERT Ex 2.1)<div class="en-block">Convert 1 degree, 1 arcminute, and 1 arcsecond into radians. (NCERT Ex 2.1)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-slide="1" data-label="C2: Vernier-Screw">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: वर्नियर कैलिपर्स, स्क्रू गेज व लंबन विधि (Practical Instruments)</h2>
+        <div class="en-sub">Vernier Callipers (0.01 cm) • Screw Gauge (0.01 mm) • Zero Error • Parallax Method</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: True Reading = MSR + (VSR × LC) − (± Zero Error)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.1 वर्नियर कैलिपर्स: अल्पतमांक (LC) व शून्य त्रुटि" data-subtopic-id="c11_2_1">
+            <span class="box-tag">📏 वर्नियर कैलिपर्स (Vernier Callipers — Class 11 Lab)</span>
+            <div class="big-formula">LC = 1 MSD − 1 VSD = 0.01 cm</div>
+            <p>• <strong>प्रेक्षित पाठ्यांक:</strong> MSR + (VSR × LC)<br>• <strong>सही पाठ्यांक:</strong> Observed − (Zero Error)<br>• (+ve Zero Error घटती है, −ve Zero Error जुड़ती है!)</p>
+          </div>
+          <div class="box example" data-subtopic="2.2 स्क्रू गेज (Micrometer): पिच व अल्पतमांक 0.01 mm" data-subtopic-id="c11_2_2">
+            <span class="box-tag">🔩 स्क्रू गेज (Screw Gauge — पतले तार का व्यास)</span>
+            <div class="big-formula">LC = पिच (Pitch) / कुल वृत्ताकार भाग (N)</div>
+            <p>• मानक पिच = 1 mm या 0.5 mm ⇒ <strong>LC = 0.01 mm (0.001 cm)</strong><br>• पाठ्यांक = MSR + (CSR × LC) − Zero Error</p>
+          </div>
+          <div class="box" data-subtopic="2.3 लंबन विधि (Parallax Method: D = b / θ)" data-subtopic-id="c11_2_3">
+            <span class="box-tag">🌍 लंबन विधि (Parallax Method — ग्रह/चंद्रमा की दूरी)</span>
+            <div class="big-formula" style="color:var(--cyan)">D = b / θ  (θ हमेशा रेडियन में!)</div>
+            <p>पेंसिल को एक-एक आँख बंद करके देखने पर उसकी स्थिति खिसकती हुई दिखती है। इसी सिद्धांत से चंद्रमा व तारों की दूरी मापी जाती है।</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔬 3-in-1 Practical &amp; 3D Parallax Simulator</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="instTab_vernier" onclick="setInstTab('vernier')">📏 Vernier</button>
+              <button class="sim-tab" id="instTab_screw" onclick="setInstTab('screw')">🔩 Screw Gauge</button>
+              <button class="sim-tab" id="instTab_parallax" onclick="setInstTab('parallax')">🌍 3D Parallax</button>
+            </div>
+          </div>
+          <canvas id="instCanvas" class="sim-canvas" style="height:265px;"></canvas>
+          <div class="controls" id="ctrl_vernier">
+            <div class="ctrl-row"><label>वस्तु का व्यास (cm):</label><input type="range" id="vDia" min="0.50" max="4.50" step="0.01" value="3.24" oninput="drawInstSim()"><span class="val-pill" id="vDiaVal">3.24 cm</span></div>
+            <div class="ctrl-row"><label>शून्य त्रुटि (Zero Error):</label><div class="btn-row"><button class="sbtn" onclick="setVZero(-0.02)">−0.02 cm</button><button class="sbtn primary" onclick="setVZero(0)">0.00</button><button class="sbtn danger" onclick="setVZero(0.02)">+0.02 cm</button></div></div>
+          </div>
+          <div class="controls" id="ctrl_screw" style="display:none;">
+            <div class="ctrl-row"><label>तार की मोटाई (mm):</label><input type="range" id="sDia" min="0.20" max="4.80" step="0.01" value="2.75" oninput="drawInstSim()"><span class="val-pill" id="sDiaVal">2.75 mm</span></div>
+            <div class="ctrl-row"><label>शून्य त्रुटि (ZE):</label><div class="btn-row"><button class="sbtn" onclick="setSZero(-0.03)">−0.03 mm</button><button class="sbtn primary" onclick="setSZero(0)">0.00</button><button class="sbtn danger" onclick="setSZero(0.03)">+0.03 mm</button></div></div>
+          </div>
+          <div class="controls" id="ctrl_parallax" style="display:none;">
+            <div class="ctrl-row"><label>आधारक दूरी (Baseline, b):</label><input type="range" id="pBase" min="50" max="200" value="128" oninput="drawInstSim()"><span class="val-pill" id="pBaseVal">1.28×10⁷ m</span></div>
+            <div class="ctrl-row"><label>लंबन कोण (Angle, θ):</label><input type="range" id="pTheta" min="15" max="90" value="33" oninput="drawInstSim()"><span class="val-pill" id="pThetaVal">0.033 rad</span></div>
+          </div>
+          <div class="readout" id="instReadout"></div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>Vernier LC = 0.01 cm</strong> | <strong>Screw Gauge LC = 0.01 mm</strong>। सही पाठ्यांक = <strong>MSR + (VSR/CSR × LC) − (Zero Error)</strong>। लंबन विधि: <strong>D = b / θ</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>वर्नियर कैलिपर्स और स्क्रू गेज का अल्पतमांक निकालने का सूत्र व दोनों में अंतर लिखें।<div class="en-block">Write the least count formulas and key differences between Vernier Callipers and Screw Gauge.</div></li><li>यदि किसी स्क्रू गेज की पिच 1 mm है और वृत्ताकार पैमाने पर 100 भाग हैं, तो इसका LC ज्ञात करें। (उत्तर: 0.01 mm)<div class="en-block">Find the least count of a screw gauge having 1 mm pitch and 100 circular scale divisions. (Ans: 0.01 mm)</div></li><li>लंबन विधि (Parallax Method) द्वारा किसी ग्रह की दूरी ज्ञात करने का नामांकित चित्र बनाएं।<div class="en-block">Draw a labelled diagram explaining how Parallax Method measures the distance of a planet.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-slide="2" data-label="C3: सार्थक अंक">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: सार्थक अंक, पूर्णांकन व कोटिमान (Significant Figures &amp; Rounding)</h2>
+        <div class="en-sub">5 Golden NCERT Rules • Even/Odd Rule for 5 • Addition vs Multiplication Rules</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: 0.004500, 12300, 2.745 (Rounding) के उदाहरण बोर्ड पर कराएं</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.1 सार्थक अंकों के 5 स्वर्णिम नियम (5 Rules)" data-subtopic-id="c11_3_1">
+            <span class="box-tag">📘 सार्थक अंक पहचानने के 5 नियम (Significant Figures)</span>
+            <ul>
+              <li>सभी <strong>अशून्य (1–9)</strong> अंक सार्थक होते हैं।</li>
+              <li>दो अशून्य अंकों के बीच के <strong>सभी शून्य</strong> सार्थक हैं (2005 → 4)।</li>
+              <li><strong>प्रारंभिक शून्य (Leading Zeros)</strong> कभी सार्थक नहीं (0.0045 → 2)।</li>
+              <li>दशमलव के बाद <strong>अंतिम शून्य (Trailing Zeros)</strong> सार्थक हैं (4.500 → 4)।</li>
+              <li>बिना दशमलव की संख्या में अंतिम शून्य सार्थक <strong>नहीं</strong> (12300 → 3); <strong>10ⁿ</strong> की घात गिनी नहीं जाती।</li>
+            </ul>
+          </div>
+          <div class="box formula" data-subtopic="3.2 पूर्णांकन (Rounding Off — 5 का सम/विषम नियम)" data-subtopic-id="c11_3_2">
+            <span class="box-tag">🎯 पूर्णांकन में '5' का नियम (NEET Favorite!)</span>
+            <p>यदि छोड़ा जाने वाला अंक ठीक <strong>5</strong> हो:<br>• पिछला अंक <strong>सम (Even)</strong> → अपरिवर्तित (2.745 → <strong>2.74</strong>)<br>• पिछला अंक <strong>विषम (Odd)</strong> → +1 जोड़ें (2.735 → <strong>2.74</strong>)</p>
+          </div>
+          <div class="box alert" data-subtopic="3.3 जोड़-घटाव व गुणा-भाग का नियम + कोटिमान (Order of Magnitude)" data-subtopic-id="c11_3_3">
+            <span class="box-tag">⚠️ गणना के नियम (Arithmetic Rules)</span>
+            <p>• <strong>जोड़ / घटाव:</strong> उत्तर में <strong>न्यूनतम दशमलव स्थान</strong> रखें।<br>• <strong>गुणा / भाग:</strong> उत्तर में <strong>न्यूनतम सार्थक अंक</strong> रखें।<br>• <strong>कोटिमान:</strong> संख्या a×10ᵇ में यदि a &gt; 5 (या √10 ≈ 3.16), तो कोटिमान <strong>10ᵇ⁺¹</strong>।</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">🔢 Live Significant Figures Digit-by-Digit Analyzer</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="sfInput" class="m-input" style="flex:1;margin-bottom:0;font-size:1.1rem;font-weight:800;text-align:center;" value="0.004500" oninput="analyzeSigFigs()">
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setSf('0.004500')">0.004500</button>
+              <button class="sbtn" onclick="setSf('12300')">12300</button>
+              <button class="sbtn" onclick="setSf('2.640e24')">2.640×10²⁴</button>
+              <button class="sbtn success" onclick="setSf('50.080')">50.080</button>
+            </div>
+          </div>
+          <div class="sf-display" id="sfVisual"></div>
+          <div class="readout">
+            <div class="readout-item"><small>कुल सार्थक अंक (Total Sig Figs)</small><strong id="sfCount" style="color:var(--green);font-size:1.7rem;">4</strong></div>
+            <div class="readout-item"><small>हरा = सार्थक | लाल = असार्थक</small><strong id="sfRuleMsg" style="color:var(--yellow);font-size:0.9rem;">Leading zeros ignored!</strong></div>
+          </div>
+          <div class="controls">
+            <div class="m-label"><span>🎯 Live Rounding Tester (2 दशमलव स्थान तक):</span></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="rndInp" class="m-input" style="max-width:160px;margin-bottom:0;text-align:center;font-weight:800;" value="2.745" oninput="testRounding()">
+              <button class="sbtn" onclick="document.getElementById('rndInp').value='2.745';testRounding()">2.745 (Even)</button>
+              <button class="sbtn" onclick="document.getElementById('rndInp').value='2.735';testRounding()">2.735 (Odd)</button>
+              <strong id="rndOut" style="color:var(--cyan);font-size:1.05rem;">→ 2.74</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>प्रारंभिक शून्य असार्थक होते हैं; दशमलव के बाद अंतिम शून्य सार्थक होते हैं। जोड़-घटाव में <strong>न्यूनतम दशमलव स्थान</strong> और गुणा-भाग में <strong>न्यूनतम सार्थक अंक</strong> रखे जाते हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>निम्न में सार्थक अंक बताएं: (a) 0.007 m² (b) 2.64×10²⁴ kg (c) 0.2370 g/cm³ (d) 6.320 J (e) 0.0006032 m² (NCERT Ex 2.10)<div class="en-block">State the number of significant figures in: (a) 0.007 m² (b) 2.64×10²⁴ kg (c) 0.2370 g/cm³ (d) 6.320 J (e) 0.0006032 m².</div></li><li>2.745 और 2.735 को 3 सार्थक अंकों तक पूर्णांकित करें और कारण लिखें।<div class="en-block">Round off 2.745 and 2.735 to 3 significant figures and explain the even/odd rule.</div></li><li>436.32 g + 227.2 g + 0.301 g का योग उचित सार्थक अंकों में ज्ञात करें। (उत्तर: 663.8 g)<div class="en-block">Add 436.32 g + 227.2 g + 0.301 g to appropriate significant figures. (Ans: 663.8 g)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-slide="3" data-label="C4: त्रुटियाँ (Errors)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: यथार्थता, परिशुद्धता और त्रुटियों का संयोजन (Errors in Measurement)</h2>
+        <div class="en-sub">Accuracy vs Precision • Systematic &amp; Random Errors • Propagation of Errors</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Z = AᵖBᑫ/Cʳ में अधिकतम प्रतिशत त्रुटि का सूत्र लिखें</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.1 यथार्थता (Accuracy) बनाम परिशुद्धता (Precision)" data-subtopic-id="c11_4_1">
+            <span class="box-tag">🎯 यथार्थता बनाम परिशुद्धता (Dartboard Rule)</span>
+            <p>• <strong>यथार्थता (Accuracy):</strong> लक्ष्य (True Value) के कितने पास हैं।<br>• <strong>परिशुद्धता (Precision):</strong> सभी पाठ्यांक आपस में कितने पास (संगत) हैं।</p>
+          </div>
+          <div class="box alert" data-subtopic="4.2 क्रमबद्ध (Systematic) व यादृच्छिक (Random) त्रुटियाँ" data-subtopic-id="c11_4_2">
+            <span class="box-tag">⚠️ त्रुटियों के प्रकार (Types of Errors)</span>
+            <p>• <strong>क्रमबद्ध त्रुटि:</strong> एक ही दिशा (+ या −) में होती है — इसे दूर किया जा सकता है।<br>• <strong>यादृच्छिक त्रुटि:</strong> अनियमित होती है — इसे <strong>कई मापों का औसत (Mean)</strong> लेकर कम करते हैं।</p>
+          </div>
+          <div class="box formula" data-subtopic="4.3 त्रुटियों का संयोजन (Combination of Errors — NEET Core!)" data-subtopic-id="c11_4_3">
+            <span class="box-tag">📐 महा-सूत्र (त्रुटि कभी घटती नहीं, सदैव जुड़ती है!)</span>
+            <ul>
+              <li><strong>योग/अंतर (Z = A ± B):</strong> ΔZ = ΔA + ΔB</li>
+              <li><strong>गुणा/भाग (Z = A·B या A/B):</strong> ΔZ/Z = ΔA/A + ΔB/B</li>
+              <li><strong>घात (Z = Aᵖ Bᑫ / Cʳ):</strong></li>
+            </ul>
+            <div class="big-formula">(ΔZ/Z)% = p(ΔA/A)% + q(ΔB/B)% + r(ΔC/C)%</div>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎯 Interactive Dartboard &amp; Power-Law Error Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="errTabDart" onclick="setErrMode('dart')">🎯 3D Dartboard</button>
+              <button class="sim-tab" id="errTabProp" onclick="setErrMode('prop')">⚡ Z = AᵖBᑫ/Cʳ Lab</button>
+            </div>
+          </div>
+          <div id="errView_dart">
+            <canvas id="dartCanvas" class="sim-canvas" style="height:245px;"></canvas>
+            <div class="btn-row" style="margin-top:8px;justify-content:center;">
+              <button class="sbtn success" onclick="shootDarts('hh')">✅ High Acc + High Prec</button>
+              <button class="sbtn primary" onclick="shootDarts('lh')">🎯 Low Acc + High Prec</button>
+              <button class="sbtn amber" onclick="shootDarts('hl')">🔄 High Acc + Low Prec</button>
+              <button class="sbtn danger" onclick="shootDarts('ll')">❌ Both Low</button>
+            </div>
+            <div class="readout" style="margin-top:8px;">
+              <div class="readout-item"><small>विश्लेषण (Analysis)</small><strong id="dartDesc" style="color:var(--green);font-size:0.96rem;">तीर केंद्र के पास और आपस में भी बिल्कुल सटे हैं!</strong></div>
+            </div>
+          </div>
+          <div id="errView_prop" style="display:none;">
+            <div class="controls">
+              <div class="ctrl-row"><label>A की घात (p) &amp; %Error:</label><input type="range" id="epP" min="1" max="5" value="4" oninput="calcPropErr()"><span class="val-pill" id="epPVal">p=4</span><input type="range" id="epEA" min="0.5" max="5" step="0.5" value="1" oninput="calcPropErr()"><span class="val-pill" id="epEAVal">1.0%</span></div>
+              <div class="ctrl-row"><label>B की घात (q) &amp; %Error:</label><input type="range" id="epQ" min="0.5" max="4" step="0.5" value="1" oninput="calcPropErr()"><span class="val-pill" id="epQVal">q=1</span><input type="range" id="epEB" min="0.5" max="5" step="0.5" value="2" oninput="calcPropErr()"><span class="val-pill" id="epEBVal">2.0%</span></div>
+              <div class="ctrl-row"><label>C की घात (r) &amp; %Error:</label><input type="range" id="epR" min="0.5" max="4" step="0.5" value="2" oninput="calcPropErr()"><span class="val-pill" id="epRVal">r=2</span><input type="range" id="epEC" min="0.5" max="5" step="0.5" value="1.5" oninput="calcPropErr()"><span class="val-pill" id="epECVal">1.5%</span></div>
+            </div>
+            <canvas id="propErrCanvas" class="sim-canvas" style="height:155px;margin-top:8px;"></canvas>
+            <div class="readout" style="margin-top:8px;">
+              <div class="readout-item"><small>अधिकतम प्रतिशत त्रुटि (ΔZ/Z)%</small><strong id="epTotal" style="color:var(--coral);font-size:1.5rem;">9.0%</strong></div>
+              <div class="readout-item"><small>सबसे बड़ा योगदान</small><strong id="epDom" style="color:var(--yellow);font-size:1rem;">Term A (4.0%)</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>अधिकतम त्रुटि निकालने में <strong>चाहे घटाव हो या भाग, त्रुटियाँ सदैव जुड़ती हैं</strong>। <strong>(ΔZ/Z)% = p(ΔA/A)% + q(ΔB/B)% + r(ΔC/C)%</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>यथार्थता और परिशुद्धता में अंतर डार्टबोर्ड के 4 चित्र बनाकर समझाएं।<div class="en-block">Explain Accuracy vs Precision by drawing the 4 dartboard cases.</div></li><li>दो प्रतिरोध R₁ = (100 ± 3) Ω व R₂ = (200 ± 4) Ω श्रेणीक्रम में जुड़े हैं। तुल्य प्रतिरोध त्रुटि सहित ज्ञात करें। (उत्तर: 300 ± 7 Ω)<div class="en-block">Two resistors R₁ = (100 ± 3) Ω and R₂ = (200 ± 4) Ω are in series. Find equivalent resistance with error. (Ans: 300 ± 7 Ω)</div></li><li>यदि किसी घन की भुजा मापने में 1% त्रुटि है, तो आयतन में कितने % त्रुटि होगी? (उत्तर: 3%)<div class="en-block">If the error in measuring the side of a cube is 1%, find the percentage error in its volume. (Ans: 3%)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-slide="4" data-label="C5: विमीय सूत्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: विमाएँ और विमीय सूत्र (Dimensions &amp; Dimensional Formulae)</h2>
+        <div class="en-sub">[Mᵃ Lᵇ Tᶜ] • Golden Same-Dimension Pairs • Master NEET/Board Explorer</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Force, Work, Pressure, G, Planck's h, Viscosity के विमीय सूत्र</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.1 विमा (Dimension) व विमीय सूत्र की परिभाषा" data-subtopic-id="c11_5_1">
+            <span class="box-tag">📘 विमाएँ क्या हैं? (Dimensions)</span>
+            <p>किसी व्युत्पन्न राशि को व्यक्त करने के लिए मूल राशियों पर लगाई गई <strong>घातों (Powers)</strong> को उस राशि की <strong>विमाएँ</strong> कहते हैं।<br>जैसे बल = M¹ L¹ T⁻² → द्रव्यमान में 1, लंबाई में 1, समय में −2।</p>
+          </div>
+          <div class="box example" data-subtopic="5.2 समान विमा वाले महत्वपूर्ण जोड़े (NEET Golden Pairs!)" data-subtopic-id="c11_5_2">
+            <span class="box-tag">🔥 समान विमीय सूत्र वाले जोड़े (100% Exam Guaranteed!)</span>
+            <ul>
+              <li><strong>कार्य, ऊर्जा, बल-आघूर्ण (Torque)</strong> → <span class="dim-code">[M L² T⁻²]</span></li>
+              <li><strong>दाब, प्रतिबल (Stress), यंग गुणांक (Y)</strong> → <span class="dim-code">[M L⁻¹ T⁻²]</span></li>
+              <li><strong>संवेग (Momentum) व आवेग (Impulse)</strong> → <span class="dim-code">[M L T⁻¹]</span></li>
+              <li><strong>प्लांक नियतांक (h) व कोणीय संवेग (L)</strong> → <span class="dim-code">[M L² T⁻¹]</span></li>
+              <li><strong>आवृत्ति (ν), कोणीय वेग (ω), वेग प्रवणता</strong> → <span class="dim-code">[M⁰ L⁰ T⁻¹]</span></li>
+            </ul>
+          </div>
+          <div class="box alert" data-subtopic="5.3 विमाहीन राशियाँ (Dimensionless Quantities)" data-subtopic-id="c11_5_3">
+            <span class="box-tag">⚠️ विमाहीन राशियाँ [M⁰ L⁰ T⁰]</span>
+            <p>कोण (Angle), विकृति (Strain), आपेक्षिक घनत्व, अपवर्तनांक (μ), घर्षण गुणांक, रेनॉल्ड्स संख्या, sin θ, log x।</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head"><span class="sim-title">🧱 Interactive Dimensional Formula Explorer (16 Quantities)</span></div>
+          <select id="dimSelect" class="sd-sel" style="padding:10px;font-size:0.95rem;" onchange="renderDimExplorer()"></select>
+          <div class="dim-blocks" id="dimBlocks"></div>
+          <div class="readout" style="flex-direction:column;gap:6px;">
+            <div><small>सूत्र (Formula Breakdown)</small><strong id="dimFormulaTxt" style="color:var(--cyan);font-size:1.05rem;">Force = Mass × Acceleration</strong></div>
+            <div><small>SI मात्रक (SI Unit)</small><strong id="dimUnitTxt" style="color:var(--green);font-size:1rem;">kg·m·s⁻² (Newton)</strong></div>
+            <div><small>अंतिम विमीय सूत्र</small><strong id="dimFinalTxt" style="color:var(--yellow);font-size:1.35rem;">[M¹ L¹ T⁻²]</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>समान विमा जोड़े:</strong> कार्य = ऊर्जा = टॉर्क = <strong>[ML²T⁻²]</strong> | दाब = प्रतिबल = Y = <strong>[ML⁻¹T⁻²]</strong> | प्लांक h = कोणीय संवेग = <strong>[ML²T⁻¹]</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>समान विमा वाले 5 जोड़ों को याद करें और सिद्ध करके लिखें।<div class="en-block">Memorize and prove the 5 golden pairs of physical quantities having identical dimensions.</div></li><li>सार्वत्रिक गुरुत्वीय स्थिरांक (G = Fr²/m₁m₂) तथा श्यानता गुणांक (η) का विमीय सूत्र निकालें। (उत्तर: [M⁻¹L³T⁻²], [ML⁻¹T⁻¹])<div class="en-block">Derive dimensional formulae of Universal Gravitational Constant G and Coefficient of Viscosity η.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-slide="5" data-label="C6: विमीय उपयोग-ग्राफ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: विमीय विश्लेषण के 3 उपयोग व Dynamic Resizable Graph Lab</h2>
+        <div class="en-sub">Homogeneity • Formula Check • Unit Conversion • Derivation + Customizable X/Y Axis Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: T = 2π√(l/g) की व्युत्पत्ति व T² बनाम L सरल रेखा ग्राफ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.1 विमीय समांगता सिद्धांत व सत्यता जाँच (Checking Correctness)" data-subtopic-id="c11_6_1">
+            <span class="box-tag">✅ उपयोग 1: सूत्र की सत्यता की जाँच</span>
+            <p><strong>½mv² = mgh:</strong><br>LHS = [M][L T⁻¹]² = <strong>[M L² T⁻²]</strong><br>RHS = [M][L T⁻²][L] = <strong>[M L² T⁻²]</strong> ⇒ विमीय रूप से सही!</p>
+          </div>
+          <div class="box formula" data-subtopic="6.2 मात्रक रूपांतरण व संबंध व्युत्पत्ति (Step-by-Step Derivation)" data-subtopic-id="c11_6_2">
+            <span class="box-tag">📐 उपयोग 2 व 3: T = k√(l/g) Step-by-Step Proof</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('pendDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('pendDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('pendDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="pendDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> माना T ∝ mᵃ lᵇ gᶜ ⇒ T = k mᵃ lᵇ gᶜ</div>
+              <div class="deriv-step"><strong>Step 2:</strong> विमा रखने पर: [M⁰ L⁰ T¹] = [M]ᵃ [L]ᵇ [L T⁻²]ᶜ = [Mᵃ Lᵇ⁺ᶜ T⁻²ᶜ]</div>
+              <div class="deriv-step"><strong>Step 3:</strong> तुलना से: a = 0, −2c = 1 ⇒ c = −½, b + c = 0 ⇒ b = +½</div>
+              <div class="deriv-step"><strong>Step 4:</strong> T = k √(l/g) ⇒ <strong>T² = (4π²/g) · l</strong> (अतः T² बनाम l सीधी रेखा होगी!)</div>
+            </div>
+          </div>
+          <div class="box alert" data-subtopic="6.3 विमीय विश्लेषण की सीमाएँ (Limitations)" data-subtopic-id="c11_6_3">
+            <span class="box-tag">⚠️ सीमाएँ (Limitations)</span>
+            <p>• विमाहीन नियतांक (2π, ½) का मान नहीं निकलता।<br>• sin θ, cos θ, log x, eˣ वाले सूत्र व्युत्पन्न नहीं होते।<br>• 3 से अधिक चरों या योग (s = ut + ½at²) वाले सूत्र नहीं बनते।</p>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 Live 3D Pendulum + Dynamic Resizable Axis Graph (T² vs L)</span>
+            <select id="gPlanet" class="sd-sel" style="width:auto;" onchange="drawPendGraph()">
+              <option value="9.8">🌍 पृथ्वी (g = 9.8 m/s²)</option>
+              <option value="1.63">🌙 चंद्रमा (g = 1.63 m/s²)</option>
+              <option value="3.71">🔴 मंगल (g = 3.71 m/s²)</option>
+              <option value="24.8">🪐 बृहस्पति (g = 24.8 m/s²)</option>
+            </select>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Axis Max (L, m):
+              <input type="number" id="gxMax" class="axis-num-inp" value="10" min="1" max="5000" oninput="syncLenSliderMax();drawPendGraph()">
+            </label>
+            <label>📐 Y-Axis Max (T², s²):
+              <input type="number" id="gyMax" class="axis-num-inp" value="50" min="5" max="20000" oninput="drawPendGraph()">
+            </label>
+            <div class="btn-row">
+              <button class="en-pill-btn" onclick="setGraphScale(4, 20)">4 m</button>
+              <button class="en-pill-btn" onclick="setGraphScale(20, 100)">20 m</button>
+              <button class="en-pill-btn" onclick="setGraphScale(50, 250)">50 m</button>
+              <button class="en-pill-btn" onclick="setGraphScale(200, 1000)">200 m</button>
+              <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoFitGraphY()">⚡ Auto Y</button>
+            </div>
+          </div>
+          <canvas id="pendGraphCanvas" class="sim-canvas" style="height:250px;"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>लोलक की लंबाई (L):</label><input type="range" id="pLenSlider" min="0.5" max="10" step="0.5" value="2.5" oninput="drawPendGraph()"><span class="val-pill" id="pLenVal">2.5 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>आवर्तकाल T</small><strong id="pgT" style="color:var(--yellow)">3.17 s</strong></div>
+            <div class="readout-item"><small>T² (Y-अक्ष)</small><strong id="pgT2" style="color:var(--green)">10.07 s²</strong></div>
+            <div class="readout-item"><small>ढाल (4π²/g)</small><strong id="pgSlope" style="color:var(--cyan)">4.03 s²/m</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>विमीय विश्लेषण के 3 उपयोग: (1) सत्यता जाँच, (2) मात्रक रूपांतरण, (3) नए सूत्र की व्युत्पत्ति। <strong>T² vs L ग्राफ</strong> सीधी रेखा है जिसका ढाल <strong>4π²/g</strong> है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>विमीय विधि से जाँच कीजिए कि v² = u² + 2as तथा s = ut + ½at² विमीय रूप से सही हैं।<div class="en-block">Check the dimensional consistency of v² = u² + 2as and s = ut + ½at².</div></li><li>अभिकेंद्र बल F = mv²/r को विमीय विश्लेषण द्वारा व्युत्पन्न कीजिए।<div class="en-block">Derive the formula for centripetal force F = mv²/r using dimensional analysis.</div></li><li>यदि किसी ग्रह पर g का मान पृथ्वी का ¼ हो, तो T² बनाम L ग्राफ का ढाल कितने गुना बढ़ जाएगा? (उत्तर: 4 गुना)<div class="en-block">If gravity on a planet is 1/4th of Earth, how many times will the slope of T² vs L graph increase? (Ans: 4 times)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: NCERT SOLVED NUMERICALS -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch1NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch1NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch1NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch1NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT • Unit Conversion (n₁u₁ = n₂u₂)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> विमीय विश्लेषण द्वारा <strong>1 न्यूटन (1 N)</strong> को डाइन (dyne) में तथा <strong>1 जूल (1 J)</strong> को अर्ग (erg) में परिवर्तित कीजिए।
+              <div class="en-block"><strong>EN:</strong> Convert 1 Newton (SI) into dynes (CGS) and 1 Joule (SI) into ergs (CGS) using dimensional analysis.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>भाग (A) 1 N → dyne:</span> बल = [M¹ L¹ T⁻²] ⇒ n₂ = 1 × (1000 g/1 g)¹ × (100 cm/1 cm)¹ × (1 s/1 s)⁻² = 10³ × 10² = <strong>10⁵ dyne</strong><br><span class='step'>भाग (B) 1 J → erg:</span> ऊर्जा = [M¹ L² T⁻²] ⇒ n₂ = 1 × (1000)¹ × (100)² = 10³ × 10⁴ = <strong>10⁷ erg</strong><br><span class='ans-final'>✅ उत्तर: 1 N = 10⁵ dyne | 1 J = 10⁷ erg</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br><strong>(A) Force [M¹L¹T⁻²]:</strong> n₂ = 1 × (1000)¹(100)¹(1)⁻² = <strong>10⁵ dyne</strong>.<br><strong>(B) Energy [M¹L²T⁻²]:</strong> n₂ = 1 × (1000)¹(100)² = <strong>10⁷ erg</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🔬 Dimension Builder पर देखें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 2.3 • Parallax Method (Moon)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> पृथ्वी के दो व्यासतः विपरीत बिंदुओं A और B से चंद्रमा का प्रेक्षण करने पर लंबन कोण θ = 1° 54' प्राप्त होता है। यदि पृथ्वी का व्यास b = 1.276 × 10⁷ m हो, तो पृथ्वी से चंद्रमा की दूरी ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> The Moon is observed from two diametrically opposite points A and B on Earth. The angle θ subtended at the Moon is 1° 54'. Given Earth's diameter b = 1.276 × 10⁷ m, compute the distance of the Moon from Earth.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (रेडियन में):</span> θ = 1° 54' = 114' = 6840" = 6840 × 4.848 × 10⁻⁶ = <strong>0.03316 rad</strong><br><span class='step'>Step 2 (D = b / θ):</span> D = (1.276 × 10⁷) / 0.03316 = <strong>3.848 × 10⁸ m</strong><br><span class='ans-final'>✅ उत्तर: चंद्रमा की दूरी D ≈ 3.85 × 10⁸ m (3.85 लाख km)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>θ = 1°54' = 6840" = <strong>0.03316 rad</strong>. D = b / θ = (1.276 × 10⁷) / 0.03316 = <strong>3.85 × 10⁸ m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setInstTab('parallax')">🌍 3D Parallax Simulation खोलें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 2.13 • Significant Figures (Cube)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> किसी घन की प्रत्येक भुजा की माप 7.203 m है। उचित सार्थक अंकों (Significant Figures) तक घन का कुल पृष्ठीय क्षेत्रफल और आयतन ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> Each side of a cube is measured to be 7.203 m. What are the total surface area and volume of the cube to appropriate significant figures?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>दिया गया है:</span> L = 7.203 m (<strong>4 सार्थक अंक</strong>)<br><span class='step'>(i) पृष्ठीय क्षेत्रफल:</span> SA = 6L² = 311.299 m² → 4 सार्थक अंक तक = <strong>311.3 m²</strong><br><span class='step'>(ii) आयतन:</span> V = L³ = 373.715 m³ → 4 सार्थक अंक तक = <strong>373.7 m³</strong><br><span class='ans-final'>✅ उत्तर: SA = 311.3 m² | Volume = 373.7 m³</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>L = 7.203 m (4 sig figs). SA = 6L² = <strong>311.3 m²</strong>; V = L³ = <strong>373.7 m³</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🔢 Sig-Fig Analyzer पर चेक करें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 2.7 • Pendulum Error Analysis</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> सरल लोलक के आवर्तकाल के 5 मापन क्रमशः 2.63 s, 2.56 s, 2.42 s, 2.71 s और 2.80 s हैं। माध्य मान, माध्य निरपेक्ष त्रुटि, आपेक्षिक त्रुटि तथा प्रतिशत त्रुटि ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> We measure the period of a simple pendulum as 2.63 s, 2.56 s, 2.42 s, 2.71 s, and 2.80 s. Calculate mean value, mean absolute error, relative error, and percentage error.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>1. माध्य मान:</span> 13.12 / 5 = 2.624 ≈ <strong>2.62 s</strong><br><span class='step'>2. निरपेक्ष त्रुटियाँ:</span> +0.01, −0.06, −0.20, +0.09, +0.18 s<br><span class='step'>3. माध्य निरपेक्ष त्रुटि:</span> 0.54 / 5 = 0.108 ≈ <strong>0.11 s</strong><br><span class='step'>4. प्रतिशत त्रुटि:</span> (0.11 / 2.62) × 100 = <strong>4.2%</strong><br><span class='ans-final'>✅ उत्तर: T = (2.62 ± 0.11) s | % Error = 4.2%</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Mean T = <strong>2.62 s</strong>; Mean absolute error = 0.54/5 = <strong>0.11 s</strong>; % Error = (0.11/2.62)×100 = <strong>4.2%</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🎯 Error Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 2.12 • Combination of Errors</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> यदि किसी भौतिक राशि का सूत्र <strong>Z = (A⁴ B¹/³) / (C D³/²)</strong> है तथा A, B, C, D में प्रतिशत त्रुटियाँ क्रमशः 1%, 3%, 2% और 2% हों, तो Z में अधिकतम प्रतिशत त्रुटि ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Find the maximum percentage error in Z = (A⁴ B¹/³) / (C D³/²), if percentage errors in A, B, C, D are 1%, 3%, 2%, and 2% respectively.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>त्रुटि संयोजन सूत्र:</span> (ΔZ/Z)% = 4(1%) + (1/3)(3%) + 1(2%) + (3/2)(2%) = 4% + 1% + 2% + 3%<br><span class='ans-final'>✅ उत्तर: Z में अधिकतम प्रतिशत त्रुटि = 10%</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(ΔZ/Z)% = 4(1%) + (1/3)(3%) + 1(2%) + 1.5(2%) = 4 + 1 + 2 + 3 = <strong>10%</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3);setErrMode('prop')">⚡ Power-Law Error Simulator देखें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 2.17 • Dimensional Derivation (Pendulum)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> यदि सरल लोलक का आवर्तकाल (T) द्रव्यमान (m), लंबाई (l) तथा गुरुत्वीय त्वरण (g) पर निर्भर करता है, तो विमीय विधि से T का सूत्र व्युत्पन्न करें।
+              <div class="en-block"><strong>EN:</strong> Assuming the time period T of a simple pendulum depends on mass (m), length (l), and gravity (g), derive the expression for T dimensionally.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>मान लें:</span> T = k mᵃ lᵇ gᶜ ⇒ [M⁰ L⁰ T¹] = [Mᵃ Lᵇ⁺ᶜ T⁻²ᶜ]<br><span class='step'>तुलना:</span> a = 0 | −2c = 1 ⇒ c = −½ | b + c = 0 ⇒ b = +½<br><span class='ans-final'>✅ उत्तर: T = 2π √(l / g) (द्रव्यमान पर निर्भर नहीं!)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>[M⁰L⁰T¹] = [Mᵃ Lᵇ⁺ᶜ T⁻²ᶜ] ⇒ a = 0, c = −1/2, b = +1/2 ⇒ <strong>T = 2π √(l / g)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">📈 Live Pendulum & Resizable Graph देखें</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your fair notebook without looking at solutions.</div></li><li>अतिरिक्त अभ्यास: 1 कैलोरी = 4.2 J है; यदि द्रव्यमान α kg, लंबाई β m व समय γ s हो, तो 1 कैलोरी = 4.2 α⁻¹ β⁻² γ² सिद्ध करें। (NCERT Ex 2.2)<div class="en-block">A calorie is 4.2 J. Show that in a system with units α kg, β m, γ s, a calorie has magnitude 4.2 α⁻¹ β⁻² γ². (NCERT Ex 2.2)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: NEET / JEE FOUNDATION -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with Live Visual Simulator)</h2><div class="en-sub">High-Yield PYQ Numericals • Step-by-Step Tricks • 3D Sphere Error Lab</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="sphere-lab-card" id="sphereSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🎈 NEET Visual Lab: 3D Sphere Radius Error vs Volume &amp; Area Error</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:10px;">त्रिज्या (r) में त्रुटि बढ़ाने पर देखें कि <strong>क्षेत्रफल (2×)</strong> और <strong>आयतन (3×)</strong> का अनिश्चितता घेरा कैसे फैलता है!</p>
+          <div class="ctrl-row" style="margin-bottom:10px;">
+            <label style="min-width:130px;">त्रिज्या त्रुटि (Δr/r %):</label>
+            <input type="range" id="sphErrInp" min="0.5" max="10" step="0.5" value="2" oninput="drawSphereErrSim()">
+            <span class="val-pill" id="sphErrVal">2.0%</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>क्षेत्रफल त्रुटि (2×)</small><strong id="sphAErr" style="color:var(--cyan)">4.0%</strong></div>
+            <div class="readout-item"><small>आयतन त्रुटि (3×)</small><strong id="sphVErr" style="color:var(--coral)">6.0%</strong></div>
+          </div>
+        </div>
+        <canvas id="sphereErrCanvas" class="sim-canvas" style="height:210px;"></canvas>
+      </div>
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch1NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch1NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch1NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch1NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • New Fundamental System (F, V, T)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> यदि बल (F), वेग (V) तथा समय (T) को मूल मात्रक मान लिया जाए, तो <strong>द्रव्यमान (Mass)</strong> और <strong>ऊर्जा (Energy)</strong> का विमीय सूत्र क्या होगा?
+              <div class="en-block"><strong>EN:</strong> If Force (F), Velocity (V), and Time (T) are taken as fundamental units, find the dimensional formulae of Mass (M) and Energy (E).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(1) द्रव्यमान M:</span> F = M·(V/T) ⇒ M = (F × T) / V = <strong>[F¹ V⁻¹ T¹]</strong><br><span class='step'>(2) ऊर्जा E:</span> E = बल × दूरी = F × (V × T) = <strong>[F¹ V¹ T¹]</strong><br><span class='ans-final'>✅ उत्तर: [Mass] = [F V⁻¹ T] | [Energy] = [F V T]</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since F = M(V/T) ⇒ <strong>[M] = [F¹ V⁻¹ T¹]</strong>. Energy = F × Displacement = F(VT) ⇒ <strong>[E] = [F¹ V¹ T¹]</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Sphere Volume & Area Error</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> यदि किसी गोले की त्रिज्या (r) के मापन में <strong>2% की त्रुटि</strong> होती है, तो उसके <strong>आयतन (Volume)</strong> और <strong>पृष्ठीय क्षेत्रफल (Surface Area)</strong> में प्रतिशत त्रुटि ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> If the error in measurement of the radius of a sphere is 2%, what are the percentage errors in its volume and surface area?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(i) आयतन V = (4/3)πr³:</span> (ΔV/V)% = 3 × 2% = <strong>6%</strong><br><span class='step'>(ii) क्षेत्रफल A = 4πr²:</span> (ΔA/A)% = 2 × 2% = <strong>4%</strong><br><span class='ans-final'>✅ उत्तर: आयतन में 6% त्रुटि | क्षेत्रफल में 4% त्रुटि</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>V ∝ r³ ⇒ 3(2%) = <strong>6%</strong>; A ∝ r² ⇒ 2(2%) = <strong>4%</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToSphereSim()">🎈 ऊपर 3D Sphere Error Balloon पर टेस्ट करें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Van der Waals Equation</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> वांडरवाल्स गैस समीकरण <strong>(P + a/V²)(V − b) = RT</strong> में नियतांकों <strong>a</strong>, <strong>b</strong> तथा <strong>a/b</strong> के विमीय सूत्र ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> In van der Waals equation (P + a/V²)(V − b) = RT, find the dimensions of constants a, b, and a/b.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>विमीय समांगता से:</span> [b] = [V] = <strong>[L³]</strong> | [a] = [P][V²] = [ML⁻¹T⁻²][L⁶] = <strong>[M L⁵ T⁻²]</strong><br><span class='step'>अनुपात:</span> [a/b] = [ML⁵T⁻²]/[L³] = <strong>[M L² T⁻²] (ऊर्जा के समान!)</strong><br><span class='ans-final'>✅ उत्तर: [a] = [M L⁵ T⁻²], [b] = [L³], [a/b] = [M L² T⁻²]</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>[b] = [V] = <strong>[L³]</strong>; [a] = [P][V²] = <strong>[ML⁵T⁻²]</strong>; [a/b] = <strong>[ML²T⁻²] (Energy)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Vernier Callipers + Positive Zero Error</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> एक वर्नियर कैलिपर्स में 1 MSD = 1 mm तथा 10 VSD = 9 MSD हैं। गोले का व्यास मापने पर MSR = 3.2 cm और 4th VSD मुख्य पैमाने से मेल खाता है। यदि धनात्मक शून्य त्रुटि (+0.02 cm) हो, तो सही व्यास ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> In a Vernier Callipers, 1 MSD = 1 mm and 10 VSD = 9 MSD. Measuring a sphere gives MSR = 3.2 cm and 4th VSD coinciding. If positive zero error is +0.02 cm, find the true diameter.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>LC = 0.01 cm</span> | <span class='step'>Observed:</span> 3.2 + 4(0.01) = <strong>3.24 cm</strong><br><span class='step'>True Reading:</span> 3.24 − (+0.02) = <strong>3.22 cm</strong><br><span class='ans-final'>✅ उत्तर: सही व्यास = 3.22 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>LC = 0.01 cm; Observed = 3.24 cm; Corrected = 3.24 − (+0.02) = <strong>3.22 cm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setInstTab('vernier')">📏 Live Vernier Simulator पर वेरीफाई करें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Screw Gauge + Negative Zero Error</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक स्क्रू गेज की पिच 0.5 mm और वृत्ताकार पैमाने पर 50 भाग हैं। तार का व्यास मापने पर MSR = 2.5 mm और 25वाँ भाग निर्देश रेखा से मिलता है। यदि ऋणात्मक शून्य त्रुटि (−0.03 mm) हो, तो सही व्यास बताएं।
+              <div class="en-block"><strong>EN:</strong> A screw gauge has pitch 0.5 mm and 50 circular divisions. Wire measurement gives MSR = 2.5 mm and CSR = 25. If negative zero error is −0.03 mm, find the corrected diameter.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>LC = 0.5/50 = 0.01 mm</span> | <span class='step'>Observed:</span> 2.5 + 25(0.01) = <strong>2.75 mm</strong><br><span class='step'>True Reading:</span> 2.75 − (−0.03) = 2.75 + 0.03<br><span class='ans-final'>✅ उत्तर: सही व्यास = 2.78 mm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>LC = 0.01 mm; Observed = 2.75 mm; Corrected = 2.75 − (−0.03) = <strong>2.78 mm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setInstTab('screw')">🔩 Live Screw Gauge पर वेरीफाई करें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE • Oscillating Liquid Drop</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> किसी द्रव की बूँद के दोलन का आवर्तकाल (T) उसके घनत्व (ρ), त्रिज्या (r) तथा पृष्ठ तनाव (S = Force/Length) पर निर्भर करता है। विमीय विश्लेषण से T का सूत्र ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> The time period T of oscillation of a liquid drop depends on density (ρ), radius (r), and surface tension (S). Derive the formula for T using dimensional analysis.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>मान लें:</span> T = k ρᵃ rᵇ Sᶜ ⇒ [M⁰ L⁰ T¹] = [Mᵃ⁺ᶜ L⁻³ᵃ⁺ᵇ T⁻²ᶜ]<br><span class='step'>तुलना:</span> −2c = 1 ⇒ c = −½ | a = +½ | b = +3/2<br><span class='ans-final'>✅ उत्तर: T = k √(ρ r³ / S)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>[T] = [ML⁻³]ᵃ [L]ᵇ [MT⁻²]ᶜ ⇒ c = −1/2, a = +1/2, b = +3/2 ⇒ <strong>T = k √(ρ r³ / S)</strong>.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NEET/JEE फाउंडेशन प्रश्नों को बिना देखे हल करें।<div class="en-block">Practice all 6 NEET/JEE Foundation PYQs above without looking.</div></li><li>NEET चैलेंज: यदि ऊर्जा (E), वेग (V) तथा समय (T) मूल राशि हों, तो पृष्ठ तनाव (Surface Tension) का विमीय सूत्र निकालें। (उत्तर: [E V⁻² T⁻²])<div class="en-block">NEET Challenge: If Energy (E), Velocity (V), and Time (T) are fundamental, find dimensions of Surface Tension. (Ans: [E V⁻² T⁻²])</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: NCERT EXERCISE & VIVA -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT-Viva">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT अभ्यास व प्रैक्टिकल वाइवा प्रश्न (Subjective &amp; Viva Q&amp;A)</h2><div class="en-sub">Bihar Board 2/5-Mark Answers &amp; Official Lab Inspection Viva</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Subjective & Practical Viva Model Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch1Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch1Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch1Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch1Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB / NCERT • Short Answer</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> विमीय विश्लेषण (Dimensional Analysis) की 3 प्रमुख सीमाएँ (Limitations) लिखिए।
+              <div class="en-block"><strong>EN:</strong> State any 3 major limitations of Dimensional Analysis.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            1) यह <strong>विमाहीन नियतांकों</strong> (जैसे 2π, ½) का मान नहीं बता सकता।<br>2) यह <strong>sin θ, log x, eˣ</strong> वाले सूत्रों की व्युत्पत्ति नहीं कर सकता।<br>3) यदि राशि <strong>3 से अधिक मूल राशियों</strong> या योग/अंतर (s = ut + ½at²) पर निर्भर करे, तो सूत्र नहीं बनता।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>1) Cannot determine dimensionless constants (2π, ½).<br>2) Fails for equations with trigonometric, logarithmic, or exponential functions.<br>3) Cannot derive formulas involving sum/difference of terms or >3 variables.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT • Conceptual</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> क्या कोई राशि विमाहीन (Dimensionless) होते हुए भी मात्रक (Unit) रख सकती है? और क्या मात्रकहीन राशि की विमा हो सकती है?
+              <div class="en-block"><strong>EN:</strong> Can a physical quantity have units but still be dimensionless? Can a unitless quantity have dimensions?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>हाँ!</strong> समतल कोण (रेडियन) और घन कोण (स्टेरेडियन) का मात्रक होता है पर वे <strong>विमाहीन [M⁰L⁰T⁰]</strong> हैं।<br>• <strong>नहीं!</strong> मात्रकहीन राशि की कभी विमा नहीं हो सकती।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Yes!</strong> Plane angle (radian) and solid angle (steradian) have units yet are dimensionless.<br>• <strong>No!</strong> A unitless quantity can never have dimensions.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Practical Viva • Accuracy vs Precision</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> यथार्थता (Accuracy) और परिशुद्धता (Precision) में क्या अंतर है? एक उदाहरण दें।
+              <div class="en-block"><strong>EN:</strong> Distinguish between Accuracy and Precision with a clear example.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>यथार्थता:</strong> मापित मान वास्तविक मान के कितना निकट है।<br>• <strong>परिशुद्धता:</strong> मापन किस अल्पतमांक (विभेदन) तक किया गया है।<br>• उदाहरण: वास्तविक मान 3.678 cm के लिए 3.5 cm अधिक यथार्थ, जबकि 3.38 cm अधिक परिशुद्ध है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Accuracy:</strong> Closeness to true value. <strong>Precision:</strong> Resolution/repeatability.<br>• For true value 3.678 cm, 3.5 cm is more accurate while 3.38 cm is more precise.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT • Principle of Homogeneity</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> विमीय समांगता का सिद्धांत क्या है? क्या विमीय रूप से सही समीकरण हमेशा भौतिक रूप से सही होता है?
+              <div class="en-block"><strong>EN:</strong> What is the Principle of Homogeneity? Is every dimensionally correct equation physically correct?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • समीकरण के दोनों पक्षों के प्रत्येक पद की विमाएँ <strong>समान</strong> होनी चाहिए।<br>• <strong>नहीं!</strong> जैसे s = ut + at² विमीय रूप से सही है पर भौतिक रूप से गलत (½ गायब है)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Dimensions of every term on both sides must match.<br>• <strong>No!</strong> E.g., s = ut + at² is dimensionally right yet physically wrong.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Practical Lab Viva • Least Count</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> वर्नियर कैलिपर्स और स्क्रू गेज का अल्पतमांक (Least Count) कितना होता है? दोनों में अधिक परिशुद्ध कौन है?
+              <div class="en-block"><strong>EN:</strong> What are the least counts of standard Vernier Callipers and Screw Gauge? Which one is more precise?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • Vernier Callipers LC = <strong>0.01 cm (0.1 mm)</strong> | Screw Gauge LC = <strong>0.001 cm (0.01 mm)</strong>।<br>• <strong>स्क्रू गेज</strong> 10 गुना अधिक परिशुद्ध (Precise) है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Vernier LC = 0.01 cm; Screw Gauge LC = 0.01 mm (10× more precise).</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Astronomical Units</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> 1 प्रकाश वर्ष, 1 AU और 1 पारसेक में सबसे बड़ा कौन है? इनके मान मीटर में लिखें।
+              <div class="en-block"><strong>EN:</strong> Which is largest among 1 Light Year, 1 AU, and 1 Parsec? Write their values in metres.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            1 AU = <strong>1.496×10¹¹ m</strong> | 1 ly = <strong>9.46×10¹⁵ m</strong> | 1 Parsec = <strong>3.08×10¹⁶ m</strong> (= 3.26 ly) — सबसे बड़ा!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>1 Parsec (3.08×10¹⁶ m) > 1 Light Year (9.46×10¹⁵ m) > 1 AU (1.496×10¹¹ m).</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 मुख्य प्रश्न-उत्तर अपनी फेयर कॉपी में लिखकर याद करें।<div class="en-block">Write and memorize all 6 NCERT & Practical Viva answers in your notebook.</div></li><li>अगली क्लास में Ch 1 के 10-अंक के MCQ क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET Foundation MCQ test in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: QUIZ -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 1: Units &amp; Measurements — Interactive Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch1Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch1_units_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  let angleMode = '2d';
+  function setAngleMode(m) {
+    angleMode = m;
+    document.getElementById('angTab2D').classList.toggle('active', m === '2d');
+    document.getElementById('angTab3D').classList.toggle('active', m === '3d');
+    document.getElementById('angArcLbl').textContent = m === '2d' ? 'चाप की लंबाई (ds, m):' : 'पृष्ठ क्षेत्रफल (dA, m²):';
+    document.getElementById('angOutLbl').textContent = m === '2d' ? 'समतल कोण (θ = ds/r)' : 'घन कोण (Ω = dA/r²)';
+    drawAngleSim();
+  }
+  function drawAngleSim() {
+    const r = +document.getElementById('angR').value, s = +document.getElementById('angS').value;
+    document.getElementById('angRVal').textContent = r.toFixed(1) + ' m';
+    document.getElementById('angSVal').textContent = s.toFixed(1) + (angleMode === '2d' ? ' m' : ' m²');
+    const c = document.getElementById('angleCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 270; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2 + 16;
+
+    if (angleMode === '2d') {
+      const theta = Math.min(2 * Math.PI, s / r), deg = (theta * 180 / Math.PI);
+      document.getElementById('angOutVal').textContent = theta.toFixed(2) + ' rad';
+      document.getElementById('angDegVal').textContent = deg.toFixed(1) + '°';
+      const rPx = 44 + r * 6.5;
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, rPx);
+      grad.addColorStop(0, 'rgba(250,204,21,0.55)'); grad.addColorStop(1, 'rgba(56,189,248,0.22)');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rPx, -theta, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, rPx, -theta, 0); ctx.stroke();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rPx, cy); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(-theta)*rPx, cy + Math.sin(-theta)*rPx); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('r = ' + r + ' m', cx + rPx * 0.35, cy + 18);
+      ctx.fillStyle = '#34d399'; ctx.fillText('ds = ' + s + ' m', cx + rPx + 10, cy - 22);
+      ctx.fillStyle = '#facc15'; ctx.fillText('θ = ' + theta.toFixed(2) + ' rad', 18, 28);
+    } else {
+      const omega = Math.min(4 * Math.PI, s / (r * r));
+      document.getElementById('angOutVal').textContent = omega.toFixed(2) + ' sr';
+      document.getElementById('angDegVal').textContent = ((omega / (4 * Math.PI)) * 100).toFixed(1) + '% of Sphere (4π sr)';
+      const rPx = 56 + r * 5.2;
+      const sg = ctx.createRadialGradient(cx - 25, cy - 25, 10, cx, cy, rPx);
+      sg.addColorStop(0, 'rgba(56,189,248,0.38)'); sg.addColorStop(1, 'rgba(15,23,42,0.85)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 2; ctx.stroke();
+      const spread = Math.min(0.85, 0.16 + Math.sqrt(omega / Math.PI) * 0.45);
+      const ax = cx + Math.sin(spread) * rPx, ay = cy - Math.cos(spread) * rPx, bx = cx - Math.sin(spread) * rPx;
+      const cg = ctx.createLinearGradient(cx, cy, cx, ay);
+      cg.addColorStop(0, 'rgba(250,204,21,0.75)'); cg.addColorStop(1, 'rgba(249,115,22,0.35)');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, ay); ctx.lineTo(ax, ay); ctx.closePath(); ctx.fill();
+      const capRx = Math.abs(ax - bx) / 2;
+      ctx.fillStyle = 'rgba(52,211,153,0.65)'; ctx.beginPath(); ctx.ellipse(cx, ay, capRx, Math.max(8, capRx * 0.34), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🍦 3D Solid Angle Cone (Ω = dA / r²)', 16, 26);
+      ctx.fillStyle = '#34d399'; ctx.fillText('dA = ' + s + ' m²', cx + capRx + 8, ay + 4);
+    }
+  }
+
+  let instTab = 'vernier', vZeroErr = 0, sZeroErr = 0;
+  function setInstTab(t) {
+    instTab = t;
+    ['vernier', 'screw', 'parallax'].forEach(k => {
+      document.getElementById('instTab_' + k).classList.toggle('active', k === t);
+      document.getElementById('ctrl_' + k).style.display = k === t ? 'flex' : 'none';
+    });
+    drawInstSim();
+  }
+  function setVZero(z) { vZeroErr = z; drawInstSim(); }
+  function setSZero(z) { sZeroErr = z; drawInstSim(); }
+
+  function drawInstSim() {
+    const c = document.getElementById('instCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 265; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('instReadout');
+
+    if (instTab === 'vernier') {
+      const trueD = +document.getElementById('vDia').value, obsD = Math.max(0, trueD + vZeroErr);
+      document.getElementById('vDiaVal').textContent = obsD.toFixed(2) + ' cm';
+      const msr = Math.floor(obsD * 10) / 10, vsr = Math.round((obsD - msr) * 100) % 10, corr = obsD - vZeroErr;
+      const ox = 56, pxPerCm = Math.min(100, (c.width - 120) / 5);
+      const barGrad = ctx.createLinearGradient(0, 60, 0, 110);
+      barGrad.addColorStop(0, '#94a3b8'); barGrad.addColorStop(1, '#475569');
+      ctx.fillStyle = barGrad; ctx.fillRect(ox, 74, c.width - ox - 20, 38); ctx.fillRect(ox - 16, 74, 16, 130);
+      ctx.strokeStyle = '#0f172a'; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+      for (let mm = 0; mm <= 48; mm++) {
+        const x = ox + (mm / 10) * pxPerCm; if (x > c.width - 26) break;
+        const h = (mm % 10 === 0) ? 18 : ((mm % 5 === 0) ? 13 : 8);
+        ctx.lineWidth = (mm % 10 === 0) ? 2 : 1;
+        ctx.beginPath(); ctx.moveTo(x, 112); ctx.lineTo(x, 112 - h); ctx.stroke();
+        if (mm % 10 === 0) ctx.fillText(mm / 10, x - 3, 90);
+      }
+      const vx = ox + obsD * pxPerCm;
+      ctx.fillStyle = '#334155'; ctx.fillRect(vx, 112, pxPerCm * 1.15, 34); ctx.fillRect(vx, 112, 16, 92);
+      const ballR = Math.min(34, (vx - ox) / 2);
+      if (ballR > 5) {
+        const bg = ctx.createRadialGradient(ox + ballR - 6, 175 - 6, 3, ox + ballR, 175, ballR);
+        bg.addColorStop(0, '#6ee7b7'); bg.addColorStop(1, '#047857');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(ox + ballR, 175, ballR, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = 0; i <= 10; i++) {
+        const x = vx + i * 0.09 * pxPerCm, match = (i === vsr);
+        ctx.strokeStyle = match ? '#34d399' : '#facc15'; ctx.lineWidth = match ? 3 : 1.5;
+        ctx.beginPath(); ctx.moveTo(x, 112); ctx.lineTo(x, 128); ctx.stroke();
+        if (match) { ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('↑ VSR=' + i, x - 18, 162); }
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`MSR = ${msr.toFixed(1)} cm | VSR = ${vsr} | ZE = ${vZeroErr>=0?'+':''}${vZeroErr.toFixed(2)} cm`, 18, 32);
+      rd.innerHTML = `<div class="readout-item"><small>Observed</small><strong>${obsD.toFixed(2)} cm</strong></div><div class="readout-item"><small>Zero Error</small><strong style="color:var(--coral)">${vZeroErr>=0?'+':''}${vZeroErr.toFixed(2)} cm</strong></div><div class="readout-item"><small>सही व्यास (True)</small><strong style="color:var(--green)">${corr.toFixed(2)} cm</strong></div>`;
+    } else if (instTab === 'screw') {
+      const trueS = +document.getElementById('sDia').value, obsS = Math.max(0, trueS + sZeroErr);
+      document.getElementById('sDiaVal').textContent = obsS.toFixed(2) + ' mm';
+      const msr = Math.floor(obsS * 2) / 2, csr = Math.round((obsS - msr) * 100) % 50, corr = obsS - sZeroErr;
+      const midY = c.height / 2 + 6;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(92, midY + 28, 52, 0.1, Math.PI - 0.1); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(42, midY - 10, 26, 20);
+      const gapPx = 12 + obsS * 12;
+      ctx.fillStyle = '#f97316'; ctx.fillRect(68, midY - 14, gapPx, 28);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(68 + gapPx, midY - 9, 95, 18);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(160, midY - 26, 155, 52);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(165, midY); ctx.lineTo(310, midY); ctx.stroke();
+      for (let h = 0; h <= 10; h++) {
+        const x = 168 + h * 13; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x, midY); ctx.lineTo(x, h % 2 === 0 ? midY - 14 : midY + 12); ctx.stroke();
+      }
+      const thX = Math.min(c.width - 125, 175 + obsS * 26);
+      const tg = ctx.createLinearGradient(0, midY - 36, 0, midY + 36);
+      tg.addColorStop(0, '#475569'); tg.addColorStop(0.5, '#cbd5e1'); tg.addColorStop(1, '#334155');
+      ctx.fillStyle = tg; ctx.fillRect(thX, midY - 36, 98, 72);
+      ctx.fillStyle = '#070d19'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('CSR: ' + csr, thX + 18, midY + 5);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(`Pitch = 0.5 mm | N = 50 | LC = 0.01 mm | MSR = ${msr.toFixed(1)} mm`, 18, 28);
+      rd.innerHTML = `<div class="readout-item"><small>Observed</small><strong>${obsS.toFixed(2)} mm</strong></div><div class="readout-item"><small>Zero Error</small><strong style="color:var(--coral)">${sZeroErr>=0?'+':''}${sZeroErr.toFixed(2)} mm</strong></div><div class="readout-item"><small>सही मोटाई (True)</small><strong style="color:var(--green)">${corr.toFixed(2)} mm</strong></div>`;
+    } else {
+      const bVal = (+document.getElementById('pBase').value) * 1e5, thVal = (+document.getElementById('pTheta').value) / 1000, D = bVal / thVal;
+      document.getElementById('pBaseVal').textContent = (bVal / 1e7).toFixed(2) + '×10⁷ m';
+      document.getElementById('pThetaVal').textContent = thVal.toFixed(3) + ' rad';
+      ctx.fillStyle = '#fff'; for (let i = 0; i < 22; i++) ctx.fillRect((i*67)%c.width, (i*43)%c.height, 2, 2);
+      const mx = c.width / 2, my = 44;
+      const mg = ctx.createRadialGradient(mx - 6, my - 6, 3, mx, my, 20);
+      mg.addColorStop(0, '#fef08a'); mg.addColorStop(1, '#ca8a04');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🌙 Moon / Planet', mx + 26, my + 4);
+      const ey = c.height - 52, er = 32 + (+document.getElementById('pBase').value - 50) * 0.14;
+      const eg = ctx.createRadialGradient(mx - 12, ey - 10, 6, mx, ey, er);
+      eg.addColorStop(0, '#38bdf8'); eg.addColorStop(0.7, '#0284c7'); eg.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(mx, ey, er, 0, Math.PI * 2); ctx.fill();
+      const ax = mx - er, bx = mx + er;
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(ax, ey); ctx.lineTo(mx, my); ctx.lineTo(bx, ey); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ey); ctx.lineTo(bx, ey); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('👁️ A', ax - 36, ey + 5); ctx.fillText('B 👁️', bx + 8, ey + 5);
+      ctx.fillStyle = '#facc15'; ctx.fillText('θ = ' + thVal.toFixed(3) + ' rad', mx - 36, my + 42);
+      rd.innerHTML = `<div class="readout-item"><small>सूत्र (Parallax)</small><strong>D = b / θ</strong></div><div class="readout-item"><small>दूरी (D)</small><strong style="color:var(--green)">${(D/1e8).toFixed(2)} × 10⁸ m</strong></div>`;
+    }
+  }
+
+  function setSf(val) { document.getElementById('sfInput').value = val; analyzeSigFigs(); }
+  function analyzeSigFigs() {
+    const raw = (document.getElementById('sfInput').value || '').trim(), vis = document.getElementById('sfVisual');
+    const clean = raw.replace(/×\s*10\^?[-+]?\d+/i, '').split(/[eE]/)[0].replace(/^[-+]/, '').trim();
+    if (!clean || !/^[0-9.]+$/.test(clean)) {
+      vis.innerHTML = '<span style="color:var(--coral)">कृपया सही संख्या लिखें (जैसे 0.004500 या 2.640e24)</span>';
+      document.getElementById('sfCount').textContent = '0'; return;
+    }
+    const hasDot = clean.includes('.'), chars = clean.split('');
+    let firstNZ = chars.findIndex(ch => ch >= '1' && ch <= '9'), lastNZ = -1;
+    for (let i = chars.length - 1; i >= 0; i--) if (chars[i] >= '1' && chars[i] <= '9') { lastNZ = i; break; }
+    let count = 0;
+    vis.innerHTML = chars.map((ch, idx) => {
+      if (ch === '.') return `<span class="sf-digit dot">.</span>`;
+      let isSig = false;
+      if (firstNZ !== -1) isSig = hasDot ? (idx >= firstNZ) : (idx >= firstNZ && idx <= lastNZ);
+      if (isSig) count++;
+      return `<span class="sf-digit ${isSig ? 'sig' : 'nonsig'}">${ch}</span>`;
+    }).join('');
+    document.getElementById('sfCount').textContent = count;
+    document.getElementById('sfRuleMsg').textContent = hasDot ? 'दशमलव के बाद अंतिम शून्य सार्थक हैं; प्रारंभिक शून्य नहीं।' : 'बिना दशमलव की संख्या में अंतिम शून्य असार्थक होते हैं।';
+  }
+  function testRounding() {
+    const num = parseFloat((document.getElementById('rndInp').value || '').trim());
+    if (isNaN(num)) { document.getElementById('rndOut').textContent = 'Invalid'; return; }
+    const scaled = num * 100, frac = Math.abs(scaled - Math.trunc(scaled));
+    let res;
+    if (Math.abs(frac - 0.5) < 1e-9) {
+      const base = Math.trunc(scaled);
+      res = (Math.abs(base) % 2 === 0 ? base : base + (num >= 0 ? 1 : -1)) / 100;
+    } else res = Math.round(scaled) / 100;
+    document.getElementById('rndOut').textContent = '→ ' + res.toFixed(2);
+  }
+
+  let dartPts = [];
+  function setErrMode(m) {
+    document.getElementById('errTabDart').classList.toggle('active', m === 'dart');
+    document.getElementById('errTabProp').classList.toggle('active', m === 'prop');
+    document.getElementById('errView_dart').style.display = m === 'dart' ? 'block' : 'none';
+    document.getElementById('errView_prop').style.display = m === 'prop' ? 'block' : 'none';
+    if (m === 'dart') drawDartboard(); else calcPropErr();
+  }
+  function shootDarts(mode) {
+    dartPts = [];
+    const cfg = {
+      hh: { ox: 0, oy: 0, sp: 11, msg: '✅ High Accuracy + High Precision: सभी तीर केंद्र पर व एक-साथ!' },
+      lh: { ox: 48, oy: -38, sp: 10, msg: '🎯 Low Accuracy + High Precision: तीर आपस में सटे हैं पर लक्ष्य से दूर (Systematic Error)!' },
+      hl: { ox: 0, oy: 0, sp: 44, msg: '🔄 High Accuracy + Low Precision: औसत केंद्र पर पर तीर बिखरे हैं (Random Error)!' },
+      ll: { ox: -45, oy: 36, sp: 42, msg: '❌ Low Accuracy + Low Precision: तीर बिखरे भी हैं और लक्ष्य से दूर भी!' }
+    }[mode];
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2 + Math.random() * 0.5, rad = Math.random() * cfg.sp;
+      dartPts.push({ x: cfg.ox + Math.cos(ang)*rad, y: cfg.oy + Math.sin(ang)*rad });
+    }
+    document.getElementById('dartDesc').textContent = cfg.msg;
+    drawDartboard();
+  }
+  function drawDartboard() {
+    const c = document.getElementById('dartCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 245; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2;
+    [{r:100,col:'#1e293b'},{r:75,col:'#0284c7'},{r:50,col:'#f8fafc'},{r:26,col:'#e11d48'},{r:10,col:'#facc15'}].forEach(rg => {
+      ctx.fillStyle = rg.col; ctx.beginPath(); ctx.arc(cx, cy, rg.r, 0, Math.PI*2); ctx.fill();
+    });
+    dartPts.forEach(p => {
+      ctx.fillStyle = '#34d399'; ctx.strokeStyle = '#070d19'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx + p.x, cy + p.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+  }
+  function calcPropErr() {
+    const p=+document.getElementById('epP').value, ea=+document.getElementById('epEA').value;
+    const q=+document.getElementById('epQ').value, eb=+document.getElementById('epEB').value;
+    const r=+document.getElementById('epR').value, ec=+document.getElementById('epEC').value;
+    document.getElementById('epPVal').textContent='p='+p; document.getElementById('epEAVal').textContent=ea.toFixed(1)+'%';
+    document.getElementById('epQVal').textContent='q='+q; document.getElementById('epEBVal').textContent=eb.toFixed(1)+'%';
+    document.getElementById('epRVal').textContent='r='+r; document.getElementById('epECVal').textContent=ec.toFixed(1)+'%';
+    const cA = p*ea, cB = q*eb, cC = r*ec, tot = cA + cB + cC;
+    document.getElementById('epTotal').textContent = tot.toFixed(1) + '%';
+    const maxC = Math.max(cA, cB, cC);
+    document.getElementById('epDom').textContent = maxC===cA ? `Term A (${cA.toFixed(1)}%)` : (maxC===cB ? `Term B (${cB.toFixed(1)}%)` : `Term C (${cC.toFixed(1)}%)`);
+    const cv = document.getElementById('propErrCanvas'), ctx = cv.getContext('2d');
+    cv.width = cv.clientWidth || 560; cv.height = cv.clientHeight || 155; ctx.clearRect(0,0,cv.width,cv.height);
+    const items = [{lbl:'A: p·ΔA%',val:cA,col:'#38bdf8'},{lbl:'B: q·ΔB%',val:cB,col:'#34d399'},{lbl:'C: r·ΔC%',val:cC,col:'#fb7185'}];
+    const maxW = cv.width - 130;
+    items.forEach((it, i) => {
+      const y = 24 + i * 44, bw = tot > 0 ? (it.val / Math.max(10, tot)) * maxW : 0;
+      ctx.fillStyle = '#131f36'; ctx.fillRect(108, y, maxW, 28);
+      ctx.fillStyle = it.col; ctx.fillRect(108, y, bw, 28);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(it.lbl, 12, y + 19); ctx.fillText(it.val.toFixed(1) + '%', 114 + bw + 6, y + 19);
+    });
+  }
+
+  const DIM_DB = [
+    {name:'वेग / चाल (Velocity / Speed)', f:'Displacement / Time', u:'m/s', d:[0,1,-1,0,0]},
+    {name:'त्वरण (Acceleration)', f:'Velocity / Time', u:'m/s²', d:[0,1,-2,0,0]},
+    {name:'बल (Force, F)', f:'Mass × Acceleration', u:'kg·m/s² (Newton)', d:[1,1,-2,0,0]},
+    {name:'कार्य / ऊर्जा / टॉर्क (Work / Energy / Torque)', f:'Force × Distance', u:'N·m (Joule)', d:[1,2,-2,0,0]},
+    {name:'शक्ति (Power, P)', f:'Work / Time', u:'J/s (Watt)', d:[1,2,-3,0,0]},
+    {name:'दाब / प्रतिबल / यंग गुणांक (Pressure / Stress / Y)', f:'Force / Area', u:'N/m² (Pascal)', d:[1,-1,-2,0,0]},
+    {name:'संवेग / आवेग (Momentum / Impulse)', f:'Mass × Velocity', u:'kg·m/s', d:[1,1,-1,0,0]},
+    {name:'पृष्ठ तनाव (Surface Tension, S)', f:'Force / Length', u:'N/m', d:[1,0,-2,0,0]},
+    {name:'श्यानता गुणांक (Viscosity, η) — NEET!', f:'F / (A · dv/dx)', u:'Pa·s (Poiseuille)', d:[1,-1,-1,0,0]},
+    {name:'गुरुत्वीय स्थिरांक (Universal G) — NEET!', f:'F · r² / (m₁ m₂)', u:'N·m²/kg²', d:[-1,3,-2,0,0]},
+    {name:'प्लांक नियतांक / कोणीय संवेग (h / L) — NEET!', f:'Energy / Frequency (E/ν)', u:'J·s', d:[1,2,-1,0,0]},
+    {name:'विद्युत आवेश (Electric Charge, q)', f:'Current × Time', u:'A·s (Coulomb)', d:[0,0,1,1,0]},
+    {name:'विद्युत विभव (Electric Potential, V)', f:'Work / Charge', u:'J/C (Volt)', d:[1,2,-3,-1,0]},
+    {name:'विद्युत प्रतिरोध (Resistance, R)', f:'Potential / Current', u:'V/A (Ohm)', d:[1,2,-3,-2,0]},
+    {name:'विशिष्ट ऊष्मा (Specific Heat, c)', f:'Heat / (Mass × ΔT)', u:'J/(kg·K)', d:[0,2,-2,0,-1]},
+    {name:'स्टीफन नियतांक (Stefan Constant, σ)', f:'Power / (Area × T⁴)', u:'W/(m²·K⁴)', d:[1,0,-3,0,-4]}
+  ];
+  function initDimSelect() {
+    const sel = document.getElementById('dimSelect');
+    sel.innerHTML = DIM_DB.map((q, i) => `<option value="${i}">${q.name}</option>`).join('');
+    sel.value = '2'; renderDimExplorer();
+  }
+  function renderDimExplorer() {
+    const q = DIM_DB[+document.getElementById('dimSelect').value || 0];
+    const syms = ['M', 'L', 'T', 'A', 'K'], names = ['Mass', 'Length', 'Time', 'Current', 'Temp'];
+    document.getElementById('dimBlocks').innerHTML = syms.map((s, i) => `
+      <div class="dim-blk ${q.d[i] !== 0 ? 'active' : ''}">
+        <small>${names[i]}</small><strong>${s}<sup>${q.d[i]}</sup></strong>
+      </div>`).join('');
+    document.getElementById('dimFormulaTxt').textContent = q.f;
+    document.getElementById('dimUnitTxt').textContent = q.u;
+    const parts = syms.map((s, i) => q.d[i] !== 0 ? `${s}${q.d[i]===1?'':(q.d[i]===-1?'⁻¹':q.d[i])}` : '').filter(Boolean);
+    document.getElementById('dimFinalTxt').textContent = '[' + (parts.length ? parts.join(' ') : 'M⁰ L⁰ T⁰') + ']';
+  }
+
+  let pgAngTime = 0;
+  function setGraphScale(xM, yM) {
+    document.getElementById('gxMax').value = xM;
+    document.getElementById('gyMax').value = yM;
+    syncLenSliderMax(); drawPendGraph();
+  }
+  function syncLenSliderMax() {
+    const xM = Math.max(1, +document.getElementById('gxMax').value || 10);
+    const sl = document.getElementById('pLenSlider');
+    sl.max = xM; sl.step = xM <= 10 ? 0.2 : (xM <= 50 ? 1 : 5);
+    if (+sl.value > xM) sl.value = (xM * 0.5).toFixed(1);
+  }
+  function autoFitGraphY() {
+    const xM = Math.max(1, +document.getElementById('gxMax').value || 10);
+    const g = +document.getElementById('gPlanet').value || 9.8;
+    document.getElementById('gyMax').value = Math.max(5, Math.ceil(((4 * Math.PI * Math.PI / g) * xM) * 1.15));
+    drawPendGraph();
+  }
+  function drawPendGraph() {
+    const L = +document.getElementById('pLenSlider').value, g = +document.getElementById('gPlanet').value || 9.8;
+    const xMax = Math.max(1, +document.getElementById('gxMax').value || 10);
+    const yMax = Math.max(5, +document.getElementById('gyMax').value || 50);
+    const slope = (4 * Math.PI * Math.PI) / g, T2 = slope * L, T = Math.sqrt(T2);
+
+    document.getElementById('pLenVal').textContent = L + ' m';
+    document.getElementById('pgT').textContent = T.toFixed(2) + ' s';
+    document.getElementById('pgT2').textContent = T2.toFixed(2) + ' s²';
+    document.getElementById('pgSlope').textContent = slope.toFixed(2) + ' s²/m';
+
+    const c = document.getElementById('pendGraphCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 250; ctx.clearRect(0, 0, c.width, c.height);
+
+    const px = Math.min(92, c.width * 0.16), py = 22, visLen = 54 + (Math.min(L, xMax) / xMax) * 105;
+    const swing = 0.42 * Math.sin(pgAngTime * Math.min(2.6, 3.5 / Math.max(0.6, T)));
+    const bx = px + Math.sin(swing) * visLen, by = py + Math.cos(swing) * visLen;
+    ctx.fillStyle = '#334155'; ctx.fillRect(px - 36, 12, 72, 10);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+    const bg = ctx.createRadialGradient(bx - 5, by - 5, 2, bx, by, 14);
+    bg.addColorStop(0, '#fde047'); bg.addColorStop(1, '#ca8a04');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('L = ' + L + 'm', px - 22, c.height - 10);
+
+    const ox = Math.max(175, c.width * 0.34), oy = c.height - 34, gw = c.width - ox - 22, gh = oy - 24;
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.lineWidth = 1; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const gx = ox + (i / 4) * gw, gy = oy - (i / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(gx, 24); ctx.lineTo(gx, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, gy); ctx.lineTo(ox + gw, gy); ctx.stroke();
+      ctx.fillText(Math.round((xMax * i / 4) * 10) / 10, gx - 8, oy + 15);
+      ctx.fillText(Math.round((yMax * i / 4) * 10) / 10, ox - 38, gy + 4);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 8, oy); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('T² (s²)', ox - 42, 16); ctx.fillText('L (m) →', ox + gw - 36, oy + 28);
+
+    const xLineEnd = Math.min(xMax, yMax / slope), yLineEnd = slope * xLineEnd;
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + (xLineEnd / xMax) * gw, oy - (yLineEnd / yMax) * gh); ctx.stroke();
+
+    if (L <= xMax && T2 <= yMax) {
+      const ptx = ox + (L / xMax) * gw, pty = oy - (T2 / yMax) * gh;
+      ctx.strokeStyle = 'rgba(250,204,21,0.5)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(ptx, oy); ctx.lineTo(ptx, pty); ctx.lineTo(ox, pty); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ptx, pty, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    } else {
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('⚠️ Y-Axis Max बढ़ाएं या "⚡ Auto Y" दबाएं!', ox + 10, 36);
+    }
+  }
+  function tickPendGraph() {
+    if (window.currentSlide === 5) { pgAngTime += 0.05; drawPendGraph(); }
+    requestAnimationFrame(tickPendGraph);
+  }
+
+  function scrollToSphereSim() { document.getElementById('sphereSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function drawSphereErrSim() {
+    const er = +document.getElementById('sphErrInp').value;
+    document.getElementById('sphErrVal').textContent = er.toFixed(1) + '%';
+    document.getElementById('sphAErr').textContent = (2 * er).toFixed(1) + '%';
+    document.getElementById('sphVErr').textContent = (3 * er).toFixed(1) + '%';
+    const c = document.getElementById('sphereErrCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 210; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.34, cy = c.height / 2, baseR = 54, outerR = baseR * (1 + (er / 100) * 3.5);
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.28)'; ctx.beginPath(); ctx.arc(cx, cy, outerR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    const sg = ctx.createRadialGradient(cx - 16, cy - 16, 6, cx, cy, baseR);
+    sg.addColorStop(0, '#7dd3fc'); sg.addColorStop(0.7, '#0284c7'); sg.addColorStop(1, '#1e3a8a');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+    const bx = c.width * 0.64, maxB = c.width * 0.3;
+    [{ lbl: 'Δr/r = ' + er.toFixed(1) + '%', val: er, col: '#facc15' },
+     { lbl: 'ΔA/A = ' + (2*er).toFixed(1) + '%', val: 2*er, col: '#38bdf8' },
+     { lbl: 'ΔV/V = ' + (3*er).toFixed(1) + '%', val: 3*er, col: '#fb7185' }].forEach((b, i) => {
+      const y = 36 + i * 52, w = Math.min(maxB, (b.val / 30) * maxB);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, y, maxB, 22);
+      ctx.fillStyle = b.col; ctx.fillRect(bx, y, Math.max(8, w), 22);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(b.lbl, bx, y - 5);
+    });
+  }
+
+  const c11Ch1QuizData = [
+    { q: "दूरी का सबसे बड़ा मात्रक कौन-सा है? (Largest unit of distance)", opts: ["खगोलीय मात्रक (AU)", "प्रकाश वर्ष (Light Year)", "पारसेक (Parsec)", "किलोमीटर (km)"], ans: 2, exp: "1 Parsec = 3.08 × 10¹⁶ m ≈ 3.26 Light Years." },
+    { q: "प्लांक नियतांक (Planck's Constant, h) का विमीय सूत्र किसके समान है? [NEET]", opts: ["बल (Force)", "ऊर्जा (Energy)", "कोणीय संवेग (Angular Momentum)", "शक्ति (Power)"], ans: 2, exp: "h = E/ν = [ML²T⁻¹], जो कोणीय संवेग (L = mvr) के समान है।" },
+    { q: "संख्या 0.004500 में कितने सार्थक अंक (Significant Figures) हैं?", opts: ["2", "4", "6", "7"], ans: 1, exp: "प्रारंभिक शून्य नहीं गिने जाते, दशमलव के बाद अंतिम शून्य गिने जाते हैं ⇒ 4, 5, 0, 0 (कुल 4)।" },
+    { q: "यदि गोले की त्रिज्या मापने में 2% त्रुटि है, तो उसके आयतन (Volume) में कितनी प्रतिशत त्रुटि होगी? [NEET]", opts: ["2%", "4%", "6%", "8%"], ans: 2, exp: "V = (4/3)πr³ ⇒ (ΔV/V)% = 3 × 2% = 6%।" },
+    { q: "सार्वत्रिक गुरुत्वीय स्थिरांक (G) का विमीय सूत्र क्या है?", opts: ["[M⁻¹ L³ T⁻²]", "[M L³ T⁻²]", "[M⁻¹ L² T⁻²]", "[M L² T⁻²]"], ans: 0, exp: "G = Fr²/m₁m₂ = [MLT⁻²][L²]/[M²] = [M⁻¹L³T⁻²]।" },
+    { q: "निम्न में से कौन-सी राशि मात्रक रखती है पर विमाहीन (Dimensionless) है?", opts: ["विकृति (Strain)", "समतल कोण (Plane Angle)", "अपवर्तनांक", "बल"], ans: 1, exp: "समतल कोण का SI मात्रक रेडियन (rad) है पर इसकी कोई विमा [M⁰L⁰T⁰] नहीं होती।" },
+    { q: "मानक स्क्रू गेज (Pitch 0.5 mm, 50 divisions) का अल्पतमांक (Least Count) क्या है?", opts: ["0.1 mm", "0.01 mm", "0.001 mm", "0.5 mm"], ans: 1, exp: "LC = Pitch / N = 0.5 / 50 = 0.01 mm (0.001 cm)।" },
+    { q: "यदि F, V और T मूल मात्रक हों, तो द्रव्यमान (Mass) का विमीय सूत्र क्या होगा? [NEET]", opts: ["[F V T]", "[F V⁻¹ T]", "[F V⁻¹ T⁻¹]", "[F⁻¹ V T]"], ans: 1, exp: "F = M(V/T) ⇒ M = F V⁻¹ T।" },
+    { q: "2.745 को 3 सार्थक अंकों तक पूर्णांकित (Round off) करने पर क्या मिलेगा?", opts: ["2.75", "2.74", "2.70", "2.80"], ans: 1, exp: "5 से पहले 4 (सम संख्या / Even) है, इसलिए यह अपरिवर्तित 2.74 रहेगा।" },
+    { q: "वांडरवाल्स समीकरण (P + a/V²)(V − b) = RT में a/b की विमा किसके समान है? [NEET]", opts: ["दाब (Pressure)", "बल (Force)", "ऊर्जा (Energy)", "संवेग (Momentum)"], ans: 2, exp: "[a] = [ML⁵T⁻²], [b] = [L³] ⇒ [a/b] = [ML²T⁻²] = ऊर्जा (Energy)।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawAngleSim, 40);
+    if (idx === 1) setTimeout(drawInstSim, 40);
+    if (idx === 3) setTimeout(() => { drawDartboard(); calcPropErr(); }, 40);
+    if (idx === 5) setTimeout(drawPendGraph, 40);
+    if (idx === 7) setTimeout(drawSphereErrSim, 40);
+  };
+
+  drawAngleSim();
+  drawInstSim();
+  analyzeSigFigs();
+  testRounding();
+  shootDarts('hh');
+  calcPropErr();
+  initDimSelect();
+  drawPendGraph();
+  drawSphereErrSim();
+  buildQuiz('c11Ch1Quiz', c11Ch1QuizData);
+  tickPendGraph();
+</script>
+</body>
+</html>

@@ -1,0 +1,2071 @@
+
+(function () {
+  const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbxA29O-JqDxGSZkQp6xJlAQ2AUPY3wXKeqLmQPQ4pmXZuoKP1WjiebX9kF2qOqzHKPjcw/exec";
+  const PAGE_ID = (typeof STORAGE_KEY !== 'undefined') ? STORAGE_KEY : 'sc_home';
+  const IS_CHAPTER = document.querySelectorAll('.slide').length > 0;
+
+  function detectChapterName() {
+    const map = {
+      'class9_motion_locks_v3': 'Class 9 - Motion (गति)',
+      'class9_force_locks_v3': 'Class 9 - Force & Laws (बल व नियम)',
+      'class9_grav_locks_v3': 'Class 9 - Gravitation (गुरुत्वाकर्षण)',
+      'class9_work_locks_v3': 'Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)',
+      'class9_sound_locks_v3': 'Class 9 - Sound (ध्वनि)',
+      'class11_ch1_units_v1': 'Class 11 - Units & Measurements (मात्रक और मापन)',
+      'class11_ch2_motion1d_v1': 'Class 11 - Motion in a Straight Line (सरल रेखा में गति)',
+      'class11_ch3_motion2d_v1': 'Class 11 - Motion in a Plane (समतल में गति)',
+      'class11_ch4_laws_v1': 'Class 11 - Laws of Motion (गति के नियम)',
+      'class11_ch5_wep_v1': 'Class 11 - Work, Energy & Power (कार्य, ऊर्जा और शक्ति)',
+      'class11_ch6_rotational_v1': 'Class 11 - Rotational Motion (घूर्णी गति)',
+      'class11_ch7_gravitation_v1': 'Class 11 - Gravitation (गुरुत्वाकर्षण)',
+      'class11_ch8_solids_v1': 'Class 11 - Mechanical Properties of Solids',
+      'class11_ch9_fluids_v1': 'Class 11 - Mechanical Properties of Fluids',
+      'class11_ch10_thermal_v1': 'Class 11 - Thermal Properties of Matter',
+      'class11_ch11_thermo_v1': 'Class 11 - Thermodynamics (ऊष्मागतिकी)',
+      'class11_ch12_ktg_v1': 'Class 11 - Kinetic Theory (अणुगति सिद्धांत)',
+      'class11_ch13_oscillations_v1': 'Class 11 - Oscillations (दोलन)',
+      'class11_ch14_waves_v1': 'Class 11 - Waves (तरंगें)'
+    };
+    return map[PAGE_ID] || document.title.split('|')[0].trim() || PAGE_ID;
+  }
+  window.detectChapterName = detectChapterName;
+
+  const DEFAULT_SCHOOL_CONFIG = {
+    schoolName: 'मानो बैजनाथ +2 उच्च विद्यालय, कुल्हड़िया',
+    teacherName: 'संजीत कुमार (Sanjeet Kumar)',
+    teacherId: '24162279',
+    subject: 'Physics (भौतिकी)',
+    sessions: ['2026-27', '2027-28'],
+    activeSession: '2026-27',
+    sections: {
+      '9': ['A', 'B', 'C'],
+      '10': ['A', 'B', 'C'],
+      '11-Sci': ['A', 'B'],
+      '12-Sci': ['A', 'B']
+    }
+  };
+
+  function safeParse(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+
+  // ====== 0. UNDO / REDO STACK ENGINE ======
+  const SmartUndo = {
+    undoStack: [],
+    redoStack: [],
+    push: (entry) => {
+      // entry: { label, undo: fn, redo: fn }
+      SmartUndo.undoStack.push(entry);
+      if (SmartUndo.undoStack.length > 30) SmartUndo.undoStack.shift();
+      SmartUndo.redoStack = [];
+      SmartUndo.updateButtons();
+    },
+    undo: () => {
+      const item = SmartUndo.undoStack.pop();
+      if (!item) return;
+      try { item.undo(); } catch (e) {}
+      SmartUndo.redoStack.push(item);
+      SmartUndo.updateButtons();
+      showShabashBanner('↩️ Undo: ' + (item.label || 'Action Reversed'), '');
+    },
+    redo: () => {
+      const item = SmartUndo.redoStack.pop();
+      if (!item) return;
+      try { item.redo(); } catch (e) {}
+      SmartUndo.undoStack.push(item);
+      SmartUndo.updateButtons();
+      showShabashBanner('↪️ Redo: ' + (item.label || 'Action Re-applied'), '');
+    },
+    updateButtons: () => {
+      const ub = document.getElementById('undoBtn');
+      const rb = document.getElementById('redoBtn');
+      if (ub) ub.disabled = SmartUndo.undoStack.length === 0;
+      if (rb) rb.disabled = SmartUndo.redoStack.length === 0;
+    }
+  };
+  window.SmartUndo = SmartUndo;
+
+  // ====== 1. SmartDB — SERVER-AUTH + OFFLINE-FIRST + CLOUD CONTENT SYNC ======
+  const SmartDB = {
+    getUrl: () => (localStorage.getItem('sc_cloud_url') || DEFAULT_CLOUD_URL).trim(),
+    setUrl: (u) => localStorage.setItem('sc_cloud_url', (u || '').trim()),
+
+    getToken: () => (localStorage.getItem('sc_admin_token') || '').trim(),
+    setToken: (t) => {
+      if (t) localStorage.setItem('sc_admin_token', String(t).trim());
+      else localStorage.removeItem('sc_admin_token');
+    },
+
+    isAdmin: () => Boolean(SmartDB.getToken()),
+
+    clearPrivateCache: () => {
+      ['sc_students', 'sc_attendance', 'sc_notes', 'sc_weekly_tests', 'sc_syllabus', 'sc_recycle_bin', 'sc_sync_queue'].forEach(k => localStorage.removeItem(k));
+    },
+
+    getConfig: () => {
+      const c = safeParse('sc_school_config', null);
+      if (!c || !c.sections) return JSON.parse(JSON.stringify(DEFAULT_SCHOOL_CONFIG));
+      return Object.assign(JSON.parse(JSON.stringify(DEFAULT_SCHOOL_CONFIG)), c);
+    },
+    saveConfig: (cfg, queueSync = true) => {
+      localStorage.setItem('sc_school_config', JSON.stringify(cfg));
+      if (queueSync) SmartDB.enqueue({ action: 'saveConfig', config: cfg });
+    },
+
+    getStudents: () => safeParse('sc_students', []),
+    saveStudents: (arr) => localStorage.setItem('sc_students', JSON.stringify(arr)),
+
+    getAttendance: () => safeParse('sc_attendance', []),
+    saveAttendanceList: (arr) => localStorage.setItem('sc_attendance', JSON.stringify(arr)),
+
+    getStars: () => safeParse('sc_stars', []),
+    saveStars: (arr) => localStorage.setItem('sc_stars', JSON.stringify(arr)),
+
+    getNotes: () => safeParse('sc_notes', []),
+    saveNotes: (arr) => localStorage.setItem('sc_notes', JSON.stringify(arr)),
+
+    getWeeklyTests: () => safeParse('sc_weekly_tests', []),
+    saveWeeklyTests: (arr) => localStorage.setItem('sc_weekly_tests', JSON.stringify(arr)),
+
+    getSyllabus: () => safeParse('sc_syllabus', []),
+    saveSyllabusList: (arr) => localStorage.setItem('sc_syllabus', JSON.stringify(arr)),
+
+    getRecycleBin: () => safeParse('sc_recycle_bin', []),
+    saveRecycleBin: (arr) => localStorage.setItem('sc_recycle_bin', JSON.stringify(arr)),
+
+    getQueue: () => safeParse('sc_sync_queue', []),
+    setQueue: (q) => {
+      localStorage.setItem('sc_sync_queue', JSON.stringify(q));
+      SmartDB.updateSyncBadge();
+    },
+
+    enqueue: (payload) => {
+      if (!SmartDB.isAdmin()) return;
+      const q = SmartDB.getQueue();
+      q.push(payload);
+      SmartDB.setQueue(q);
+      if (SmartDB.getUrl() && navigator.onLine) SmartDB.pushQueue(true);
+    },
+
+    // Cloud Content Sync Helper (locks, edits, custom_boxes, custom_qa, custom_quiz, media)
+    syncContent: (pageKey, dataType, payloadObj) => {
+      if (!SmartDB.isAdmin()) return;
+      SmartDB.enqueue({
+        action: 'saveContentSync',
+        Page_Key: pageKey,
+        Data_Type: dataType,
+        JSON_Payload: JSON.stringify(payloadObj)
+      });
+    },
+
+    // Local + Cloud Recycle Bin push
+    addToBinLocal: (category, label, payloadObj) => {
+      const bin = SmartDB.getRecycleBin();
+      const item = {
+        Bin_ID: 'BIN_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        Deleted_At: new Date().toLocaleString('en-IN'),
+        Category: category,
+        Label: label,
+        Payload_JSON: JSON.stringify(payloadObj)
+      };
+      bin.unshift(item);
+      SmartDB.saveRecycleBin(bin);
+      SmartDB.enqueue({ action: 'addToBin', Category: category, Label: label, Payload: payloadObj });
+      return item;
+    },
+
+    removeBinItemLocal: (binId) => {
+      SmartDB.saveRecycleBin(SmartDB.getRecycleBin().filter(b => String(b.Bin_ID) !== String(binId)));
+      SmartDB.enqueue({ action: 'removeBinItem', Bin_ID: binId });
+    },
+
+    emptyBinLocal: () => {
+      SmartDB.saveRecycleBin([]);
+      SmartDB.enqueue({ action: 'emptyRecycleBin' });
+    },
+
+    upsertStudentsLocal: (list, queueSync = true) => {
+      const all = SmartDB.getStudents();
+      const map = new Map();
+      all.forEach(s => map.set([s.Session, s.Class, s.Section, String(s.Roll_No).trim()].join('|'), s));
+      list.forEach(s => {
+        const clean = {
+          Session: String(s.Session || SmartDB.getConfig().activeSession),
+          Class: String(s.Class || '9'),
+          Section: String(s.Section || 'A'),
+          Roll_No: String(s.Roll_No || '').trim(),
+          Name: String(s.Name || '').trim(),
+          Father_Name: String(s.Father_Name || '').trim(),
+          Mother_Name: String(s.Mother_Name || '').trim(),
+          Category: String(s.Category || '').trim(),
+          Gender: String(s.Gender || '').trim(),
+          Phone: String(s.Phone || '').trim()
+        };
+        if (clean.Roll_No && clean.Name) {
+          map.set([clean.Session, clean.Class, clean.Section, clean.Roll_No].join('|'), clean);
+        }
+      });
+      const merged = Array.from(map.values()).sort((a, b) => {
+        const na = parseInt(a.Roll_No, 10), nb = parseInt(b.Roll_No, 10);
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return String(a.Roll_No).localeCompare(String(b.Roll_No));
+      });
+      SmartDB.saveStudents(merged);
+      if (queueSync) SmartDB.enqueue({ action: 'upsertStudents', students: list });
+      return merged;
+    },
+
+    replaceSectionStudentsLocal: (sess, cls, sec, sectionList, queueSync = true) => {
+      const others = SmartDB.getStudents().filter(s =>
+        !(s.Session === sess && String(s.Class) === String(cls) && String(s.Section) === String(sec))
+      );
+      const cleaned = sectionList.map(s => ({
+        Session: String(sess), Class: String(cls), Section: String(sec),
+        Roll_No: String(s.Roll_No || '').trim(), Name: String(s.Name || '').trim(),
+        Father_Name: String(s.Father_Name || '').trim(), Mother_Name: String(s.Mother_Name || '').trim(),
+        Category: String(s.Category || '').trim(), Gender: String(s.Gender || '').trim(),
+        Phone: String(s.Phone || '').trim()
+      })).filter(s => s.Roll_No && s.Name);
+      const merged = others.concat(cleaned).sort((a, b) => {
+        const na = parseInt(a.Roll_No, 10), nb = parseInt(b.Roll_No, 10);
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return String(a.Roll_No).localeCompare(String(b.Roll_No));
+      });
+      SmartDB.saveStudents(merged);
+      if (queueSync) SmartDB.enqueue({ action: 'replaceSectionStudents', Session: sess, Class: cls, Section: sec, students: cleaned });
+      return merged;
+    },
+
+    deleteStudentLocal: (sess, cls, sec, roll, skipBin = false) => {
+      const target = SmartDB.getStudents().find(s =>
+        s.Session === sess && String(s.Class) === String(cls) && String(s.Section) === String(sec) && String(s.Roll_No).trim() === String(roll).trim()
+      );
+      if (target && !skipBin) {
+        const bin = SmartDB.getRecycleBin();
+        bin.unshift({
+          Bin_ID: 'BIN_' + Date.now(), Deleted_At: new Date().toLocaleString('en-IN'),
+          Category: 'Student', Label: `Student: ${target.Name} (Class ${cls}-${sec}, Roll ${roll})`,
+          Payload_JSON: JSON.stringify(target)
+        });
+        SmartDB.saveRecycleBin(bin);
+      }
+      const all = SmartDB.getStudents().filter(s =>
+        !(s.Session === sess && String(s.Class) === String(cls) && String(s.Section) === String(sec) && String(s.Roll_No).trim() === String(roll).trim())
+      );
+      SmartDB.saveStudents(all);
+      SmartDB.enqueue({ action: 'deleteStudent', Session: sess, Class: cls, Section: sec, Roll_No: roll, skipBin });
+      return target;
+    },
+
+    saveAttendanceRecord: (rec) => {
+      if (!rec.Log_ID) rec.Log_ID = 'ATT_' + Date.now() + '_' + Math.floor(Math.random() * 99);
+      const all = SmartDB.getAttendance();
+      const idx = all.findIndex(r => String(r.Log_ID) === String(rec.Log_ID));
+      if (idx >= 0) all[idx] = rec; else all.push(rec);
+      SmartDB.saveAttendanceList(all);
+      SmartDB.enqueue({ action: 'saveAttendance', record: rec });
+      return rec;
+    },
+
+    deleteAttendanceLocal: (logId, skipBin = false) => {
+      const found = SmartDB.getAttendance().find(r => String(r.Log_ID) === String(logId));
+      if (found && !skipBin) {
+        const bin = SmartDB.getRecycleBin();
+        bin.unshift({
+          Bin_ID: 'BIN_' + Date.now(), Deleted_At: new Date().toLocaleString('en-IN'),
+          Category: 'Attendance', Label: `Class Log: ${found.Date} (${found.Period}) Class ${found.Class}-${found.Sections}`,
+          Payload_JSON: JSON.stringify(found)
+        });
+        SmartDB.saveRecycleBin(bin);
+      }
+      SmartDB.saveAttendanceList(SmartDB.getAttendance().filter(r => String(r.Log_ID) !== String(logId)));
+      SmartDB.enqueue({ action: 'deleteAttendance', Log_ID: logId, skipBin });
+      return found;
+    },
+
+    addStarRecord: (star) => {
+      const all = SmartDB.getStars(); all.push(star); SmartDB.saveStars(all);
+      SmartDB.enqueue({ action: 'addStar', star: star });
+    },
+
+    deleteStarRecord: (id) => {
+      SmartDB.saveStars(SmartDB.getStars().filter(s => String(s.ID) !== String(id)));
+      SmartDB.enqueue({ action: 'deleteStar', ID: id });
+    },
+
+    addNoteRecord: (note) => {
+      const all = SmartDB.getNotes(); all.unshift(note); SmartDB.saveNotes(all);
+      SmartDB.enqueue({ action: 'addNote', note: note });
+    },
+
+    deleteNoteRecord: (id, skipBin = false) => {
+      const found = SmartDB.getNotes().find(n => String(n.ID) === String(id));
+      if (found && !skipBin) {
+        const bin = SmartDB.getRecycleBin();
+        bin.unshift({
+          Bin_ID: 'BIN_' + Date.now(), Deleted_At: new Date().toLocaleString('en-IN'),
+          Category: 'Student_Note', Label: `Note (${found.Type}): ${found.Student_Name}`,
+          Payload_JSON: JSON.stringify(found)
+        });
+        SmartDB.saveRecycleBin(bin);
+      }
+      SmartDB.saveNotes(SmartDB.getNotes().filter(n => String(n.ID) !== String(id)));
+      SmartDB.enqueue({ action: 'deleteNote', ID: id, skipBin });
+      return found;
+    },
+
+    saveWeeklyTestRecord: (t) => {
+      if (!t.ID) t.ID = 'WT_' + Date.now();
+      const all = SmartDB.getWeeklyTests();
+      const idx = all.findIndex(x => String(x.ID) === String(t.ID));
+      if (idx >= 0) all[idx] = t; else all.unshift(t);
+      SmartDB.saveWeeklyTests(all);
+      SmartDB.enqueue({ action: 'saveWeeklyTest', test: t });
+      return t;
+    },
+
+    deleteWeeklyTestRecord: (id) => {
+      const found = SmartDB.getWeeklyTests().find(x => String(x.ID) === String(id));
+      if (found) {
+        const bin = SmartDB.getRecycleBin();
+        bin.unshift({
+          Bin_ID: 'BIN_' + Date.now(), Deleted_At: new Date().toLocaleString('en-IN'),
+          Category: 'Weekly_Test', Label: `Weekly Test: ${found.Date} Class ${found.Class}-${found.Sections}`,
+          Payload_JSON: JSON.stringify(found)
+        });
+        SmartDB.saveRecycleBin(bin);
+      }
+      SmartDB.saveWeeklyTests(SmartDB.getWeeklyTests().filter(x => String(x.ID) !== String(id)));
+      SmartDB.enqueue({ action: 'deleteWeeklyTest', ID: id });
+    },
+
+    saveSyllabusItem: (item) => {
+      const key = [item.Session, item.Class, item.Chapter].join('|');
+      item.Key = key;
+      const all = SmartDB.getSyllabus();
+      const idx = all.findIndex(x => String(x.Key) === key);
+      if (idx >= 0) all[idx] = item; else all.push(item);
+      SmartDB.saveSyllabusList(all);
+      SmartDB.enqueue({ action: 'saveSyllabusStatus', item });
+    },
+
+    updateSyncBadge: () => {
+      const pill = document.getElementById('syncStatusPill');
+      if (!pill) return;
+      const url = SmartDB.getUrl(), qLen = SmartDB.getQueue().length;
+      if (!url) { pill.className = 'sync-pill offline'; pill.textContent = '📱 Local Only'; }
+      else if (qLen > 0) { pill.className = 'sync-pill pending'; pill.textContent = `⏳ Sync (${qLen})`; }
+      else { pill.className = 'sync-pill'; pill.textContent = '☁️ Synced'; }
+    },
+
+    postAuthorized: async (payload) => {
+      const url = SmartDB.getUrl();
+      if (!url) throw new Error('Cloud URL missing');
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({}, payload, { token: SmartDB.getToken() }))
+      });
+      const data = await res.json();
+      if (data && data.authRequired) {
+        SmartDB.setToken('');
+        SmartDB.clearPrivateCache();
+        updateAdminUI();
+        throw new Error('Admin session expired. Please login again.');
+      }
+      return data;
+    },
+
+    pushQueue: async (silent = false) => {
+      const url = SmartDB.getUrl(), q = SmartDB.getQueue();
+      if (!url || !SmartDB.isAdmin()) return false;
+      if (q.length === 0) { if (!silent) alert('✅ सारा डेटा Google Sheets में Sync है!'); return true; }
+      try {
+        const data = await SmartDB.postAuthorized({ action: 'syncBatch', items: q });
+        if (data && data.ok) {
+          SmartDB.setQueue([]);
+          if (!silent) alert(`✅ ${q.length} अपडेट्स Google Sheets में सेव हो गए!`);
+          return true;
+        }
+        throw new Error((data && data.error) || 'Sync failed');
+      } catch (err) {
+        SmartDB.updateSyncBadge();
+        if (!silent) alert('⚠️ Sync error: ' + err.message);
+        return false;
+      }
+    },
+
+    applyContentSyncRows: (rows) => {
+      if (!Array.isArray(rows)) return;
+      rows.forEach(r => {
+        const pk = String(r.Page_Key || ''), dt = String(r.Data_Type || ''), raw = r.JSON_Payload;
+        if (!pk || !dt || !raw) return;
+        const mapPrefix = {
+          'locks': pk,
+          'edits': 'sc_edits_' + pk,
+          'custom_boxes': 'sc_boxes_' + pk,
+          'custom_qa': 'sc_custom_qa_' + pk,
+          'custom_quiz': 'sc_quiz_' + pk,
+          'media': 'sc_media_' + pk,
+          'subtopic_progress': 'sc_subtopics_' + pk
+        };
+        const lsKey = mapPrefix[dt];
+        if (lsKey) localStorage.setItem(lsKey, typeof raw === 'string' ? raw : JSON.stringify(raw));
+      });
+      if (IS_CHAPTER) {
+        reloadLocksFromStorage();
+        initEditableBlocks();
+        renderCustomBoxes();
+        renderCustomQa();
+        rerenderRegisteredQuizzes();
+        if (typeof window.renderSubtopicUI === 'function') window.renderSubtopicUI();
+        for (let i = 0; i < document.querySelectorAll('.slide').length; i++) renderSlideMedia(i);
+        renderSlides();
+      }
+    },
+
+    pullFromCloud: async (silent = false) => {
+      const url = SmartDB.getUrl();
+      if (!url) { if (!silent) alert('Google Apps Script URL सेट नहीं है।'); return false; }
+      try {
+        const tok = SmartDB.getToken();
+        if (tok && SmartDB.getQueue().length > 0) await SmartDB.pushQueue(true);
+        const action = tok ? 'getAll' : 'getPublic';
+        const res = await fetch(`${url}?action=${action}&token=${encodeURIComponent(tok)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Invalid server response');
+
+        if (tok && data.adminValid === false) {
+          // Token was remotely revoked via Logout All Devices!
+          SmartDB.setToken('');
+          SmartDB.clearPrivateCache();
+          updateAdminUI();
+          if (!silent) alert('🔒 आपका Admin सेशन समाप्त हो गया है। कृपया पुनः लॉगिन करें।');
+          return false;
+        }
+
+        if (data.config && data.config.sections) localStorage.setItem('sc_school_config', JSON.stringify(data.config));
+        if (Array.isArray(data.contentSync)) SmartDB.applyContentSyncRows(data.contentSync);
+
+        if (data.adminValid) {
+          if (Array.isArray(data.students)) SmartDB.saveStudents(data.students);
+          if (Array.isArray(data.attendance)) SmartDB.saveAttendanceList(data.attendance);
+          if (Array.isArray(data.stars)) SmartDB.saveStars(data.stars);
+          if (Array.isArray(data.notes)) SmartDB.saveNotes(data.notes);
+          if (Array.isArray(data.weeklyTests)) SmartDB.saveWeeklyTests(data.weeklyTests);
+          if (Array.isArray(data.syllabus)) SmartDB.saveSyllabusList(data.syllabus);
+          if (Array.isArray(data.recycleBin)) SmartDB.saveRecycleBin(data.recycleBin);
+        }
+        SmartDB.updateSyncBadge();
+        if (typeof window.onCloudPulled === 'function') window.onCloudPulled();
+        if (IS_CHAPTER) {
+          const dr = document.getElementById('starDrawer');
+          if (dr && dr.classList.contains('open')) { initDrawerDropdowns(); renderStarDrawer(); }
+        }
+        if (!silent) alert(`✅ Google Sheets से ताज़ा डेटा लोड हो गया!`);
+        return true;
+      } catch (err) {
+        if (!silent) alert('❌ Cloud Pull विफल: ' + err.message);
+        return false;
+      }
+    }
+  };
+  window.SmartDB = SmartDB;
+  window.isAdminLogged = SmartDB.isAdmin;
+
+  window.addEventListener('online', () => {
+    if (SmartDB.isAdmin() && SmartDB.getQueue().length > 0) SmartDB.pushQueue(true);
+  });
+
+  // ====== 2. THEME & FONT SCALER ======
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('sc_theme', theme);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = theme === 'light' ? '🌙 Night' : '☀️ Day';
+  }
+  window.toggleTheme = function () {
+    applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+  };
+  applyTheme(localStorage.getItem('sc_theme') || 'dark');
+
+  let fontPct = parseInt(localStorage.getItem('sc_font_pct') || '100', 10);
+  function applyFontPct(pct) {
+    fontPct = Math.max(70, Math.min(160, pct));
+    document.documentElement.style.fontSize = (16 * fontPct / 100) + 'px';
+    localStorage.setItem('sc_font_pct', String(fontPct));
+    const el = document.getElementById('fontPctLbl');
+    if (el) el.textContent = fontPct + '%';
+  }
+  window.changeFontPct = (d) => applyFontPct(fontPct + d);
+  window.resetFontPct = () => applyFontPct(100);
+  applyFontPct(fontPct);
+
+  // ====== 3. INJECT UNDO/REDO, RECYCLE BIN, MODALS & STAR DRAWER ======
+  function injectTopbarUndoAndBin() {
+    const actions = document.querySelector('.top-actions');
+    if (!actions || document.getElementById('undoBtn')) return;
+    const cluster = document.createElement('div');
+    cluster.className = 'undo-cluster';
+    cluster.innerHTML = `
+      <button class="undo-btn" id="undoBtn" onclick="SmartUndo.undo()" disabled title="Undo">↩️</button>
+      <button class="undo-btn" id="redoBtn" onclick="SmartUndo.redo()" disabled title="Redo">↪️</button>
+      <a href="attendance.html#bin" class="undo-btn" style="text-decoration:none;" title="Recycle Bin">🗑️</a>
+    `;
+    const teacherBtn = document.getElementById('teacherBtn');
+    if (teacherBtn) actions.insertBefore(cluster, teacherBtn);
+    else actions.appendChild(cluster);
+  }
+
+  function injectSharedUI() {
+    injectTopbarUndoAndBin();
+    if (!document.getElementById('laserCanvas')) {
+      const lc = document.createElement('canvas'); lc.id = 'laserCanvas';
+      document.body.prepend(lc);
+    }
+    const shell = document.createElement('div');
+    shell.innerHTML = `
+      <div class="shabash-banner" id="shabashBanner">⭐ शाबाश!</div>
+
+      <!-- SERVER-VERIFIED ADMIN LOGIN MODAL (ZERO PASSWORD IN FRONTEND) -->
+      <div class="modal-bg" id="pinModal">
+        <div class="modal" style="text-align:center;">
+          <h3>🔐 Secure Admin Login</h3>
+          <p class="sub">पासवर्ड सीधे Google Apps Script सर्वर पर सत्यापित होगा</p>
+          <input type="password" id="pinInput" class="m-input" style="text-align:center;font-size:1.3rem;letter-spacing:6px;" maxlength="16" placeholder="••••">
+          <div id="pinErr" style="color:var(--coral);font-size:0.86rem;margin-bottom:10px;min-height:18px;"></div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="sbtn primary" id="pinLoginBtn" onclick="checkPin()">Login</button>
+            <button class="sbtn" onclick="closePinModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN CONTROL PANEL -->
+      <div class="modal-bg" id="adminPanelModal">
+        <div class="modal">
+          <h3>👑 Admin Control Panel (Secure)</h3>
+          <p class="sub">Attendance, Teacher's Diary, Recycle Bin, Cloud Sync &amp; PIN</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <a href="attendance.html" class="sbtn primary" style="text-align:center;text-decoration:none;">📋 Attendance, Diary &amp; Students Manager</a>
+            <a href="attendance.html#bin" class="sbtn" style="text-align:center;text-decoration:none;border-color:var(--coral);color:var(--coral);">🗑️ Recycle Bin खोलें (Restore Deleted)</a>
+            ${IS_CHAPTER ? `
+            <button class="sbtn success" onclick="unlockAllSlides();closeModal('adminPanelModal')">🔓 इस चैप्टर की सभी स्लाइड अनलॉक करें</button>
+            <button class="sbtn amber" onclick="toggleInlineEdit();closeModal('adminPanelModal')">✏️ टेक्स्ट एडिट मोड चालू/बंद करें</button>
+            <button class="sbtn" onclick="resetPageEdits()">↺ इस पेज के टेक्स्ट एडिट रीसेट करें</button>
+            ` : ''}
+            <button class="sbtn" onclick="exportAllBackup()">💾 पूरा डेटा बैकअप डाउनलोड करें (.json)</button>
+            <label class="sbtn" style="text-align:center;cursor:pointer;">📂 बैकअप रीस्टोर करें (.json)<input type="file" accept=".json" style="display:none" onchange="importAllBackup(this)"></label>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:12px;">
+            <div class="m-label"><span>☁️ Google Sheets Cloud Sync</span></div>
+            <input type="url" id="cloudUrlInp" class="m-input" placeholder="https://script.google.com/macros/s/.../exec">
+            <div class="btn-row">
+              <button class="sbtn success" style="flex:1" onclick="saveCloudUrlFromAdmin()">💾 Save</button>
+              <button class="sbtn primary" style="flex:1" onclick="SmartDB.pullFromCloud(false)">🔄 Pull</button>
+              <button class="sbtn amber" style="flex:1" onclick="SmartDB.pushQueue(false)">☁️ Sync</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:12px;">
+            <div class="m-label"><span>🔑 Server Admin PIN बदलें (Private in Google)</span></div>
+            <input type="password" id="oldPinInp" class="m-input" placeholder="वर्तमान PIN">
+            <input type="password" id="newPinInp" class="m-input" placeholder="नया PIN (कम से कम 4 अंक)">
+            <div id="pinChangeMsg" style="font-size:0.84rem;min-height:18px;margin-bottom:6px;"></div>
+            <button class="sbtn primary" style="width:100%" onclick="changeAdminPin()">PIN अपडेट करें</button>
+          </div>
+
+          <div class="btn-row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <button class="sbtn danger" onclick="logoutAdmin()">🚪 Logout</button>
+            <button class="sbtn danger" style="background:#991b1b;" onclick="logoutAllDevices()">🔒 Logout All Devices</button>
+            <button class="sbtn" onclick="closeModal('adminPanelModal')">बंद करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD SPOTLIGHT MODAL -->
+      <div class="modal-bg" id="spotlightModal">
+        <div class="spotlight-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:8px;">
+            <strong style="color:var(--yellow);font-size:1rem;">📺 TV Focus View</strong>
+            <div class="btn-row">
+              <button class="sbtn" onclick="changeFontPct(-10)">A-</button>
+              <button class="sbtn" onclick="changeFontPct(10)">A+</button>
+              <button class="sbtn amber" onclick="togglePen()">✏️ Pen / ✨ Laser</button>
+              <button class="sbtn danger" onclick="closeModal('spotlightModal')">✖ Close</button>
+            </div>
+          </div>
+          <div class="spotlight-body" id="spotlightBody"></div>
+        </div>
+      </div>
+
+      <!-- TV PRIZE PODIUM MODAL -->
+      <div class="modal-bg" id="podiumModal">
+        <div class="spotlight-box" style="text-align:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px;">
+            <strong id="podiumTitle" style="color:var(--yellow);font-size:1.15rem;">🏆 Top Star Winners</strong>
+            <button class="sbtn danger" onclick="closeModal('podiumModal')">✖ Close</button>
+          </div>
+          <div id="podiumContent"></div>
+        </div>
+      </div>
+
+      <!-- FULLSCREEN IMAGE / VIDEO / HTML ANIMATION LIGHTBOX -->
+      <div class="modal-bg" id="lightboxModal" style="padding:8px;">
+        <div class="lightbox-wrap">
+          <div class="lb-bar">
+            <strong id="lbTitle" style="color:var(--yellow);font-size:0.95rem;">🖼️ Visual Note</strong>
+            <div class="btn-row">
+              <button class="sbtn" id="lbZoomOut" onclick="lbZoom(-0.2)">➖ Zoom</button>
+              <button class="sbtn" id="lbZoomIn" onclick="lbZoom(0.2)">➕ Zoom</button>
+              <button class="sbtn amber" onclick="togglePen()">✏️ Pen / ✨ Laser</button>
+              <button class="sbtn primary" onclick="toggleFS()">⛶ Fullscreen</button>
+              <button class="sbtn danger" onclick="closeLightbox()">✖ Close</button>
+            </div>
+          </div>
+          <div class="lb-stage" id="lbStage"></div>
+        </div>
+      </div>
+
+      <!-- ADD CUSTOM NOTES BOX MODAL (STEP 2B) -->
+      <div class="modal-bg" id="addBoxModal">
+        <div class="modal wide">
+          <h3>➕ नया नोट्स बॉक्स जोड़ें (Add Notes Section)</h3>
+          <p class="sub">किसी भी टीचिंग स्लाइड में नया Definition, Formula, Example या Exam Alert जोड़ें (Cloud Sync के साथ)</p>
+          <input type="hidden" id="boxSlideIdx">
+          <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;">
+            <div>
+              <div class="m-label"><span>बॉक्स का प्रकार (Type)</span></div>
+              <select id="boxTypeInp" class="sd-sel" style="padding:10px;">
+                <option value="def">📘 परिभाषा / नोट (Cyan)</option>
+                <option value="formula">📐 सूत्र / Formula (Yellow)</option>
+                <option value="example">🌍 उदाहरण / Example (Green)</option>
+                <option value="alert">⚠️ Exam Alert / Trick (Coral)</option>
+              </select>
+            </div>
+            <div>
+              <div class="m-label"><span>हेडिंग / टैग (Title)</span></div>
+              <input type="text" id="boxTitleInp" class="m-input" placeholder="उदा: महत्वपूर्ण नोट / Extra Trick">
+            </div>
+          </div>
+          <div class="m-label"><span>टेक्स्ट — हिंदी में *</span></div>
+          <textarea id="boxHiInp" class="m-textarea" placeholder="यहाँ हिंदी में नोट्स या सूत्र लिखें..."></textarea>
+          <div class="m-label"><span>English Version (Optional)</span><button type="button" class="en-pill-btn" onclick="autoTranslateField('boxHiInp','boxEnInp')">🌐 Auto-Translate Hi→En</button></div>
+          <textarea id="boxEnInp" class="m-textarea" placeholder="English translation (optional)..."></textarea>
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button class="sbtn" onclick="closeModal('addBoxModal')">Cancel</button>
+            <button class="sbtn success" onclick="saveNewNoteBox()">💾 बॉक्स जोड़ें व Sync करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD CUSTOM QUIZ MCQ MODAL (STEP 2B) -->
+      <div class="modal-bg" id="addQuizModal">
+        <div class="modal wide">
+          <h3>➕ नया क्विज़ MCQ जोड़ें (Add Quiz Question)</h3>
+          <p class="sub">इस चैप्टर के क्विज़ में नया बहुविकल्पीय प्रश्न (MCQ) जोड़ें</p>
+          <input type="hidden" id="quizTargetId">
+          <div class="m-label"><span>प्रश्न (Question) *</span></div>
+          <textarea id="qzQInp" class="m-textarea" placeholder="प्रश्न यहाँ लिखें..."></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><div class="m-label"><span>Option A *</span></div><input id="qzO0" class="m-input" placeholder="विकल्प A"></div>
+            <div><div class="m-label"><span>Option B *</span></div><input id="qzO1" class="m-input" placeholder="विकल्प B"></div>
+            <div><div class="m-label"><span>Option C *</span></div><input id="qzO2" class="m-input" placeholder="विकल्प C"></div>
+            <div><div class="m-label"><span>Option D *</span></div><input id="qzO3" class="m-input" placeholder="विकल्प D"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+            <div>
+              <div class="m-label"><span>सही उत्तर (Correct)</span></div>
+              <select id="qzAns" class="sd-sel" style="padding:10px;">
+                <option value="0">Option A</option><option value="1">Option B</option>
+                <option value="2">Option C</option><option value="3">Option D</option>
+              </select>
+            </div>
+            <div>
+              <div class="m-label"><span>व्याख्या (Explanation)</span></div>
+              <input id="qzExp" class="m-input" placeholder="सही उत्तर क्यों है (1 लाइन)...">
+            </div>
+          </div>
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button class="sbtn" onclick="closeModal('addQuizModal')">Cancel</button>
+            <button class="sbtn success" onclick="saveNewQuizMcq()">💾 क्विज़ में जोड़ें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD CUSTOM Q&A MODAL -->
+      <div class="modal-bg" id="addQaModal">
+        <div class="modal wide">
+          <h3>➕ नया प्रश्न व हल जोड़ें (Add Question &amp; Solution)</h3>
+          <p class="sub">हिंदी और अंग्रेजी दोनों में प्रश्न व उत्तर जोड़ें (Cloud Sync के साथ)</p>
+          <input type="hidden" id="qaTargetId">
+          <input type="hidden" id="qaIsNum">
+          <div class="m-label"><span>टैग / श्रेणी (Tag)</span></div>
+          <input type="text" id="qaTagInp" class="m-input" placeholder="उदा: Extra Board Q / NCERT">
+          <div class="m-label"><span>प्रश्न — हिंदी में *</span></div>
+          <textarea id="qaQHi" class="m-textarea" placeholder="यहाँ हिंदी में प्रश्न लिखें..."></textarea>
+          <div class="m-label"><span>Question — English</span><button type="button" class="en-pill-btn" onclick="autoTranslateField('qaQHi','qaQEn')">🌐 Auto-Translate Hi→En</button></div>
+          <textarea id="qaQEn" class="m-textarea" placeholder="English question..."></textarea>
+          <div class="m-label"><span>हल / उत्तर — हिंदी में *</span></div>
+          <textarea id="qaSHi" class="m-textarea" placeholder="यहाँ हिंदी में पूरा हल लिखें..."></textarea>
+          <div class="m-label"><span>Solution — English</span><button type="button" class="en-pill-btn" onclick="autoTranslateField('qaSHi','qaSEn')">🌐 Auto-Translate Hi→En</button></div>
+          <textarea id="qaSEn" class="m-textarea" placeholder="English solution..."></textarea>
+          <div class="btn-row" style="justify-content:flex-end;margin-top:6px;">
+            <button class="sbtn" onclick="closeModal('addQaModal')">Cancel</button>
+            <button class="sbtn success" onclick="saveNewQa()">💾 प्रश्न सेव करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPGRADED ANIMATION MODAL (DIRECT FILE UPLOAD + URL LINK!) -->
+      <div class="modal-bg" id="addAnimModal">
+        <div class="modal">
+          <h3>🎬 Animation / Simulation जोड़ें</h3>
+          <p class="sub">सीधे फाइल अपलोड करें (<strong>GIF, MP4, WebM या Custom .HTML</strong>) या लिंक पेस्ट करें</p>
+          <input type="hidden" id="animSlideIdx">
+          <div class="m-label"><span>शीर्षक (Title)</span></div>
+          <input type="text" id="animTitleInp" class="m-input" placeholder="उदा: Work Energy Animation / PhET">
+
+          <div style="background:var(--sub-bg);border:1.5px dashed var(--cyan);border-radius:11px;padding:10px;margin-bottom:10px;">
+            <div class="m-label"><span>📂 विकल्प 1: सीधे फाइल अपलोड करें (Google Drive Cloud)</span></div>
+            <input type="file" id="animFileInp" accept=".gif,.webp,.mp4,.webm,.html,.htm,image/*,video/*" class="m-input" style="margin-bottom:4px;">
+            <small style="color:var(--muted);font-size:0.76rem;">Max ~8 MB recommended • GIF, MP4 और Custom .html सिमुलेशन सपोर्टेड</small>
+          </div>
+
+          <div class="m-label"><span>🔗 विकल्प 2: या URL / PhET लिंक पेस्ट करें</span></div>
+          <input type="url" id="animUrlInp" class="m-input" placeholder="https://phet.colorado.edu/...">
+          <div id="animUploadStatus" style="font-size:0.84rem;color:var(--yellow);min-height:18px;margin-bottom:6px;"></div>
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button class="sbtn" onclick="closeModal('addAnimModal')">Cancel</button>
+            <button class="sbtn primary" id="animSaveBtn" onclick="saveNewAnim()">💾 अपलोड / जोड़ें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARK TAUGHT (1-TAP DIARY LOG) MODAL -->
+      <div class="modal-bg" id="markTaughtModal">
+        <div class="modal">
+          <h3>✅ Mark Class Taught (Teacher's Diary)</h3>
+          <p class="sub">इस क्लास का विवरण सीधे आपकी दैनिक शिक्षक डायरी में सेव होगा</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div><div class="m-label"><span>📅 Date</span></div><input type="date" id="mtDate" class="m-input" style="margin-bottom:0"></div>
+            <div><div class="m-label"><span>⏰ Period</span></div>
+              <select id="mtPeriod" class="sd-sel" style="padding:10px;">
+                <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
+                <option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>Extra</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div><div class="m-label"><span>🏫 Class</span></div><select id="mtClass" class="sd-sel" style="padding:10px;" onchange="renderMtSectionChips()"></select></div>
+            <div><div class="m-label"><span>📌 Type</span></div>
+              <select id="mtType" class="sd-sel" style="padding:10px;">
+                <option value="Theory">Theory</option><option value="Practical Lab">Practical Lab</option>
+                <option value="Revision">Revision</option><option value="Weekly Test">Weekly Test</option>
+              </select>
+            </div>
+          </div>
+          <div class="m-label"><span>🔤 Sections (एक से अधिक चुनकर Merge करें)</span></div>
+          <div class="sec-check-row" id="mtSecChips" style="margin-bottom:10px;"></div>
+          <div class="m-label"><span>📖 Topic Taught</span></div>
+          <input type="text" id="mtTopic" class="m-input">
+          <div class="m-label"><span>📚 Homework Given</span></div>
+          <textarea id="mtHw" class="m-textarea"></textarea>
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button class="sbtn" onclick="closeModal('markTaughtModal')">Cancel</button>
+            <button class="sbtn success" onclick="saveMarkTaught()">💾 Diary में सेव करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING PiP IMAGE OVERLAY -->
+      <div class="pip-box" id="pipBox">
+        <div class="pip-head">
+          <span>📌 Pinned Visual Note</span>
+          <div style="display:flex;gap:4px;">
+            <button class="en-pill-btn" onclick="openPipFull()">⛶</button>
+            <button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="closePip()">✖</button>
+          </div>
+        </div>
+        <img id="pipImg" src="" alt="Pinned note">
+      </div>
+    `;
+    document.body.appendChild(shell);
+
+    if (IS_CHAPTER) {
+      const sdWrap = document.createElement('div');
+      sdWrap.innerHTML = `
+        <button class="star-fab" onclick="toggleStarDrawer(true)" title="Live Class Stars & Random Picker">⭐ Stars</button>
+        <div class="star-drawer-backdrop" id="sdBackdrop" onclick="toggleStarDrawer(false)"></div>
+        <aside class="star-drawer" id="starDrawer">
+          <div class="sd-head">
+            <h3>⭐ Live Class Stars</h3>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <button class="tbtn" id="sdMuteBtn" onclick="toggleStarSound()" title="Mute/Unmute">🔊</button>
+              <button class="tbtn" onclick="SmartDB.pullFromCloud(false)" title="Refresh Sheet">🔄</button>
+              <button class="tbtn" onclick="toggleStarDrawer(false)">✖</button>
+            </div>
+          </div>
+          <div class="sd-filters">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <select class="sd-sel" id="sdSession" onchange="renderStarDrawer()"></select>
+              <select class="sd-sel" id="sdClass" onchange="populateDrawerSectionChips();renderStarDrawer()"></select>
+            </div>
+            <div>
+              <small style="color:var(--cyan);font-weight:800;font-size:0.72rem;">सेक्शन चुनें (Merge के लिए 1 से अधिक टिक करें):</small>
+              <div class="sec-check-row" id="sdSecChips" style="margin-top:4px;"></div>
+            </div>
+            <div class="btn-row" style="justify-content:space-between;">
+              <button class="sbtn primary" style="flex:1" onclick="pickRandomStudent()">🎲 Random Pick</button>
+              <button class="sbtn amber" style="flex:1" onclick="openDrawerPodium()">🏆 TV Podium</button>
+            </div>
+            <input type="text" id="sdSearch" class="m-input" style="margin-bottom:0;padding:6px 10px;font-size:0.84rem;" placeholder="🔍 नाम या रोल नंबर खोजें..." oninput="renderStarDrawer()">
+          </div>
+          <div class="sd-tabs">
+            <button class="sd-tab active" id="sdTabGive" onclick="setDrawerTab('give')">⭐ Star दें (Live)</button>
+            <button class="sd-tab" id="sdTabBoard" onclick="setDrawerTab('board')">🏆 Toppers</button>
+          </div>
+          <div class="sd-list" id="sdList"></div>
+        </aside>
+      `;
+      document.body.appendChild(sdWrap);
+    }
+
+    const penBar = document.getElementById('penBar');
+    if (penBar) {
+      penBar.innerHTML = `
+        <button class="tbtn active" id="modePenBtn" onclick="setDrawMode('pen')">✏️ Pen</button>
+        <button class="tbtn" id="modeLaserBtn" onclick="setDrawMode('laser')">✨ Laser</button>
+        <div class="color-dot selected" style="background:#facc15" onclick="setPenColor('#facc15', this)"></div>
+        <div class="color-dot" style="background:#38bdf8" onclick="setPenColor('#38bdf8', this)"></div>
+        <div class="color-dot" style="background:#fb7185" onclick="setPenColor('#fb7185', this)"></div>
+        <div class="color-dot" style="background:#34d399" onclick="setPenColor('#34d399', this)"></div>
+        <button class="tbtn" onclick="clearDrawing()">🧹</button>
+        <button class="tbtn" onclick="togglePen()">✖</button>
+      `;
+    }
+
+    document.getElementById('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPin(); });
+  }
+
+  // ====== 4. MERGED-SECTION LIVE STAR DRAWER ======
+  let sdTab = 'give', sdMute = localStorage.getItem('sc_star_mute') === '1', sdBoardMode = 'chapter', lastPickedKey = null;
+
+  window.playCelebrateChime = function () {
+    if (sdMute) return;
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.14, ac.currentTime + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.08 + 0.25);
+        o.connect(g); g.connect(ac.destination);
+        o.start(ac.currentTime + i * 0.08); o.stop(ac.currentTime + i * 0.08 + 0.26);
+      });
+    } catch (e) {}
+  };
+
+  let shabashTimer = null;
+  window.showShabashBanner = function (title, sub) {
+    const el = document.getElementById('shabashBanner'); if (!el) return;
+    el.innerHTML = `${title}${sub ? `<small>${sub}</small>` : ''}`;
+    el.classList.add('show');
+    clearTimeout(shabashTimer);
+    shabashTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  };
+
+  window.toggleStarSound = function () {
+    sdMute = !sdMute; localStorage.setItem('sc_star_mute', sdMute ? '1' : '0');
+    const b = document.getElementById('sdMuteBtn'); if (b) b.textContent = sdMute ? '🔇' : '🔊';
+  };
+
+  function getDrawerSelectedSections() {
+    const checked = Array.from(document.querySelectorAll('#sdSecChips input:checked')).map(i => i.value);
+    return checked.length ? checked : ['A'];
+  }
+
+  function initDrawerDropdowns() {
+    if (!IS_CHAPTER) return;
+    const cfg = SmartDB.getConfig();
+    const sSel = document.getElementById('sdSession'), cSel = document.getElementById('sdClass');
+    if (!sSel || !cSel) return;
+    sSel.innerHTML = (cfg.sessions || ['2026-27']).map(s => `<option value="${s}">${s}</option>`).join('');
+    sSel.value = localStorage.getItem('sc_last_sess') || cfg.activeSession || '2026-27';
+    const classes = Object.keys(cfg.sections || { '9': ['A', 'B', 'C'] });
+    cSel.innerHTML = classes.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+    cSel.value = PAGE_ID.startsWith('class11_') ? '11-Sci' : (localStorage.getItem('sc_last_cls') || '9');
+    populateDrawerSectionChips();
+    const mb = document.getElementById('sdMuteBtn'); if (mb) mb.textContent = sdMute ? '🔇' : '🔊';
+  }
+
+  window.populateDrawerSectionChips = function () {
+    const cfg = SmartDB.getConfig(), cls = document.getElementById('sdClass').value;
+    const secs = (cfg.sections && cfg.sections[cls]) ? cfg.sections[cls] : ['A'];
+    const saved = safeParse('sc_last_secs_arr', [localStorage.getItem('sc_last_sec') || secs[0]]);
+    const wrap = document.getElementById('sdSecChips');
+    wrap.innerHTML = secs.map((s, idx) => {
+      const on = saved.includes(s) || (saved.every(x => !secs.includes(x)) && idx === 0);
+      return `<label class="sec-chip${on ? ' checked' : ''}"><input type="checkbox" value="${s}" ${on ? 'checked' : ''} onchange="this.parentElement.classList.toggle('checked',this.checked);renderStarDrawer()"> Sec ${s}</label>`;
+    }).join('');
+  };
+
+  window.toggleStarDrawer = function (open) {
+    if (open && !SmartDB.isAdmin()) { openTeacherModal(); return; }
+    const dr = document.getElementById('starDrawer'), bd = document.getElementById('sdBackdrop');
+    if (!dr || !bd) return;
+    if (open) { initDrawerDropdowns(); renderStarDrawer(); dr.classList.add('open'); bd.classList.add('show'); }
+    else { dr.classList.remove('open'); bd.classList.remove('show'); }
+  };
+
+  window.setDrawerTab = function (tab) {
+    sdTab = tab;
+    document.getElementById('sdTabGive').classList.toggle('active', tab === 'give');
+    document.getElementById('sdTabBoard').classList.toggle('active', tab === 'board');
+    renderStarDrawer();
+  };
+
+  function getDrawerStarTotals(sess, cls, secsArr, chapter) {
+    const chMap = {}, sessMap = {};
+    const secSet = new Set(secsArr.map(String));
+    SmartDB.getStars().forEach(st => {
+      if (st.Session === sess && String(st.Class) === String(cls) && secSet.has(String(st.Section))) {
+        const key = String(st.Section) + ':' + String(st.Roll_No).trim();
+        const pts = Number(st.Stars) || 1;
+        sessMap[key] = (sessMap[key] || 0) + pts;
+        if (st.Chapter === chapter) chMap[key] = (chMap[key] || 0) + pts;
+      }
+    });
+    return { chMap, sessMap };
+  }
+
+  window.renderStarDrawer = function () {
+    const listEl = document.getElementById('sdList'); if (!listEl) return;
+    const sess = document.getElementById('sdSession').value;
+    const cls = document.getElementById('sdClass').value;
+    const secs = getDrawerSelectedSections();
+    localStorage.setItem('sc_last_sess', sess);
+    localStorage.setItem('sc_last_cls', cls);
+    localStorage.setItem('sc_last_secs_arr', JSON.stringify(secs));
+    const secSet = new Set(secs);
+    const isMerged = secs.length > 1;
+    const chapter = detectChapterName();
+    const q = (document.getElementById('sdSearch').value || '').toLowerCase().trim();
+
+    const students = SmartDB.getStudents().filter(s =>
+      s.Session === sess && String(s.Class) === String(cls) && secSet.has(String(s.Section))
+    );
+    const { chMap, sessMap } = getDrawerStarTotals(sess, cls, secs, chapter);
+
+    if (students.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:0.9rem;">
+        <strong>Class ${cls} (${secs.join('+')})</strong> में अभी कोई छात्र नहीं जुड़ा है।<br><br>
+        <a href="attendance.html" class="sbtn primary" style="text-decoration:none;display:inline-block;">➕ Students जोड़ें</a></div>`;
+      return;
+    }
+
+    if (sdTab === 'give') {
+      const filtered = students.filter(s => !q || s.Name.toLowerCase().includes(q) || String(s.Roll_No).toLowerCase().includes(q));
+      listEl.innerHTML = filtered.map(s => {
+        const r = String(s.Roll_No).trim(), sec = String(s.Section), key = sec + ':' + r;
+        const cPts = chMap[key] || 0, sPts = sessMap[key] || 0;
+        const glow = (lastPickedKey === key) ? ' picked-glow' : '';
+        const badge = isMerged ? `<span class="sec-mini-badge">${sec}-${r}</span>` : `Roll ${r}. `;
+        return `<div class="sd-student-row${glow}">
+          <div class="sd-st-info">
+            <div class="sd-st-name">${badge}${s.Name}</div>
+            <div class="sd-st-meta">📘 चैप्टर: <strong style="color:var(--yellow)">${cPts}⭐</strong> &nbsp;|&nbsp; 🏆 सेशन: <strong style="color:var(--cyan)">${sPts}⭐</strong></div>
+          </div>
+          <div class="sd-st-btns">
+            <button class="star-add-btn" onclick="giveLiveStar('${sec}','${r}','${s.Name.replace(/'/g, "\\'")}',1)">+1⭐</button>
+            <button class="star-add-btn two" onclick="giveLiveStar('${sec}','${r}','${s.Name.replace(/'/g, "\\'")}',2)">+2⭐</button>
+          </div>
+        </div>`;
+      }).join('');
+    } else {
+      const ranked = students.map(s => {
+        const r = String(s.Roll_No).trim(), sec = String(s.Section), key = sec + ':' + r;
+        return { sec, roll: r, name: s.Name, ch: chMap[key] || 0, sess: sessMap[key] || 0 };
+      }).sort((a, b) => (sdBoardMode === 'chapter' ? (b.ch - a.ch) : (b.sess - a.sess)));
+
+      listEl.innerHTML = `
+        <div class="btn-row" style="margin-bottom:6px;">
+          <button class="sbtn ${sdBoardMode==='chapter'?'primary':''}" style="flex:1" onclick="sdBoardMode='chapter';renderStarDrawer()">📘 चैप्टर टॉपर</button>
+          <button class="sbtn ${sdBoardMode==='session'?'primary':''}" style="flex:1" onclick="sdBoardMode='session';renderStarDrawer()">🏆 सेशन टॉपर</button>
+        </div>
+        ${ranked.map((st, idx) => {
+          const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+          const pts = sdBoardMode === 'chapter' ? st.ch : st.sess;
+          return `<div class="sd-student-row">
+            <div class="sd-st-info">
+              <div class="sd-st-name">${medal} ${st.name} <small style="color:var(--muted)">(${st.sec}-${st.roll})</small></div>
+              <div class="sd-st-meta">चैप्टर: ${st.ch}⭐ | कुल सेशन: ${st.sess}⭐</div>
+            </div>
+            <strong style="color:var(--yellow);font-size:1.1rem;">${pts} ⭐</strong>
+          </div>`;
+        }).join('')}`;
+    }
+  };
+
+  window.giveLiveStar = function (sec, roll, name, pts) {
+    const sess = document.getElementById('sdSession').value, cls = document.getElementById('sdClass').value;
+    const chapter = detectChapterName(), today = new Date().toISOString().slice(0, 10);
+    const starRec = {
+      ID: 'ST' + Date.now() + Math.floor(Math.random() * 99),
+      Timestamp: new Date().toLocaleString('en-IN'), Date: today,
+      Session: sess, Class: cls, Section: sec, Roll_No: roll, Student_Name: name,
+      Chapter: chapter, Stars: pts, Reason: 'Live Class Answer'
+    };
+    SmartDB.addStarRecord(starRec);
+    SmartUndo.push({
+      label: `+${pts}⭐ to ${name}`,
+      undo: () => { SmartDB.deleteStarRecord(starRec.ID); renderStarDrawer(); },
+      redo: () => { SmartDB.addStarRecord(starRec); renderStarDrawer(); }
+    });
+    playCelebrateChime();
+    showShabashBanner(`⭐ शाबाश! ${name} (${sec}-${roll}) +${pts} Star!`, `${chapter} • Class ${cls}-${sec}`);
+    renderStarDrawer();
+  };
+
+  window.pickRandomStudent = function () {
+    const sess = document.getElementById('sdSession').value, cls = document.getElementById('sdClass').value;
+    const secs = getDrawerSelectedSections(), secSet = new Set(secs);
+    let pool = SmartDB.getStudents().filter(s => s.Session === sess && String(s.Class) === String(cls) && secSet.has(String(s.Section)));
+    if (pool.length === 0) return alert('चुने गए सेक्शन में कोई छात्र नहीं है।');
+
+    const today = new Date().toISOString().slice(0, 10);
+    const todayLogs = SmartDB.getAttendance().filter(a => a.Date === today && a.Session === sess && String(a.Class) === String(cls));
+    let note = 'चुनी हुई क्लास से';
+    if (todayLogs.length > 0) {
+      const latest = todayLogs[todayLogs.length - 1];
+      const absKeys = new Set(String(latest.Absent_Keys || '').split(',').map(x => x.trim()).filter(Boolean));
+      const presentPool = pool.filter(s => !absKeys.has(String(s.Section) + ':' + String(s.Roll_No).trim()));
+      if (presentPool.length > 0) { pool = presentPool; note = 'आज Present छात्रों में से'; }
+    }
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    lastPickedKey = String(chosen.Section) + ':' + String(chosen.Roll_No).trim();
+    playCelebrateChime();
+    showShabashBanner(`🎲 अगला सवाल: ${chosen.Name} (${chosen.Section}-${chosen.Roll_No})!`, note);
+    setDrawerTab('give');
+  };
+
+  window.openDrawerPodium = function () {
+    const sess = document.getElementById('sdSession').value, cls = document.getElementById('sdClass').value;
+    const secs = getDrawerSelectedSections(), secSet = new Set(secs), chapter = detectChapterName();
+    const students = SmartDB.getStudents().filter(s => s.Session === sess && String(s.Class) === String(cls) && secSet.has(String(s.Section)));
+    const { chMap, sessMap } = getDrawerStarTotals(sess, cls, secs, chapter);
+    const chTop = students.map(s => ({ sec: s.Section, roll: s.Roll_No, name: s.Name, pts: chMap[s.Section + ':' + String(s.Roll_No).trim()] || 0 })).sort((a, b) => b.pts - a.pts).slice(0, 3);
+    const sTop = students.map(s => ({ sec: s.Section, roll: s.Roll_No, name: s.Name, pts: sessMap[s.Section + ':' + String(s.Roll_No).trim()] || 0 })).sort((a, b) => b.pts - a.pts).slice(0, 3);
+
+    const renderCards = (arr) => arr.map((st, i) => `
+      <div class="podium-card rank-${i + 1}">
+        <div class="podium-medal">${i === 0 ? '🥇' : (i === 1 ? '🥈' : '🥉')}</div>
+        <div class="podium-name">${st.name}</div>
+        <div style="color:var(--muted);font-size:0.86rem;">Sec ${st.sec} • Roll ${st.roll}</div>
+        <div class="podium-score">${st.pts} ⭐</div>
+      </div>`).join('');
+
+    document.getElementById('podiumTitle').textContent = `🏆 Prize Winners — Class ${cls} (${secs.join('+')}) • ${sess}`;
+    document.getElementById('podiumContent').innerHTML = `
+      <h4 style="color:var(--cyan);margin-bottom:6px;">📘 इस चैप्टर के टॉपर्स (${chapter})</h4>
+      <div class="podium-grid">${renderCards(chTop)}</div>
+      <h4 style="color:var(--green);margin:18px 0 6px;">🌟 पूरे सेशन के ओवरऑल टॉपर्स (${sess})</h4>
+      <div class="podium-grid">${renderCards(sTop)}</div>`;
+    toggleStarDrawer(false);
+    document.getElementById('podiumModal').classList.add('show');
+    playCelebrateChime();
+  };
+
+  window.closeModal = (id) => { const el = document.getElementById(id); if (el) el.classList.remove('show'); };
+
+  window.saveCloudUrlFromAdmin = function () {
+    const u = document.getElementById('cloudUrlInp').value.trim();
+    SmartDB.setUrl(u); SmartDB.updateSyncBadge();
+    alert(u ? '✅ Cloud URL सेव हो गया!' : 'Default Cloud URL सक्रिय है।');
+  };
+
+  // ====== 5. SERVER-SIDE ADMIN AUTH (NO CLIENT PIN) ======
+  function updateAdminUI() {
+    const logged = SmartDB.isAdmin();
+    document.body.classList.toggle('admin-mode', logged);
+    const tb = document.getElementById('teacherBtn');
+    if (tb) { tb.classList.toggle('teacher-on', logged); tb.textContent = logged ? '⚙️ Admin' : '🔐 Admin'; }
+    const eb = document.getElementById('inlineEditBtn');
+    if (eb) eb.style.display = logged ? 'inline-block' : 'none';
+    if (!logged && editModeActive) toggleInlineEdit(false);
+    if (IS_CHAPTER) renderSlides();
+    SmartDB.updateSyncBadge();
+    if (typeof window.renderSubtopicUI === 'function') window.renderSubtopicUI();
+    if (typeof window.onAdminStateChange === 'function') window.onAdminStateChange(logged);
+  }
+  window.updateAdminUI = updateAdminUI;
+
+  window.openTeacherModal = function () {
+    if (SmartDB.isAdmin()) {
+      document.getElementById('pinChangeMsg').textContent = '';
+      document.getElementById('oldPinInp').value = '';
+      document.getElementById('newPinInp').value = '';
+      const cu = document.getElementById('cloudUrlInp'); if (cu) cu.value = SmartDB.getUrl();
+      document.getElementById('adminPanelModal').classList.add('show');
+      return;
+    }
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinModal').classList.add('show');
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+  };
+  window.closePinModal = () => closeModal('pinModal');
+
+  window.checkPin = async function () {
+    const val = document.getElementById('pinInput').value.trim();
+    const errEl = document.getElementById('pinErr');
+    const btn = document.getElementById('pinLoginBtn');
+    if (!val) { errEl.textContent = 'कृपया PIN दर्ज करें।'; return; }
+    btn.disabled = true; btn.textContent = 'Verifying...'; errEl.textContent = '';
+    try {
+      const res = await fetch(SmartDB.getUrl(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'login', pin: val })
+      });
+      const data = await res.json();
+      if (data && data.ok && data.token) {
+        SmartDB.setToken(data.token);
+        closePinModal();
+        updateAdminUI();
+        await SmartDB.pullFromCloud(true);
+        showShabashBanner('👑 Admin Login Successful!', 'Secure Server Token Active');
+      } else {
+        errEl.textContent = '❌ ' + ((data && data.error) || 'गलत Admin PIN!');
+      }
+    } catch (e) {
+      errEl.textContent = '❌ सर्वर से कनेक्ट नहीं हो सका (इंटरनेट व Apps Script Deploy चेक करें)।';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Login';
+    }
+  };
+
+  window.logoutAdmin = async function () {
+    const tok = SmartDB.getToken();
+    try {
+      if (tok && navigator.onLine) {
+        await fetch(SmartDB.getUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'logout', token: tok }) });
+      }
+    } catch (e) {}
+    SmartDB.setToken('');
+    SmartDB.clearPrivateCache();
+    closeModal('adminPanelModal');
+    updateAdminUI();
+    showShabashBanner('🔒 Admin Logged Out', 'सभी प्राइवेट डेटा इस ब्राउज़र से साफ कर दिया गया');
+  };
+
+  window.logoutAllDevices = async function () {
+    if (!confirm('क्या आप स्मार्ट बोर्ड PC सहित सभी डिवाइस से Admin को लॉगआउट करना चाहते हैं?')) return;
+    try { await SmartDB.postAuthorized({ action: 'logoutAll' }); } catch (e) {}
+    SmartDB.setToken('');
+    SmartDB.clearPrivateCache();
+    closeModal('adminPanelModal');
+    updateAdminUI();
+    alert('🔒 सभी डिवाइस (Smart Board, Mobile, Laptop) से Admin सफलतापूर्वक लॉगआउट हो गया!');
+  };
+
+  window.changeAdminPin = async function () {
+    const oldPin = document.getElementById('oldPinInp').value.trim();
+    const newPin = document.getElementById('newPinInp').value.trim();
+    const msg = document.getElementById('pinChangeMsg');
+    msg.style.color = 'var(--yellow)'; msg.textContent = 'Updating on server...';
+    try {
+      const data = await SmartDB.postAuthorized({ action: 'changePin', oldPin, newPin });
+      if (data && data.ok) {
+        msg.style.color = 'var(--green)'; msg.textContent = '✅ नया PIN Google Server पर सुरक्षित रूप से सेव हो गया!';
+        document.getElementById('oldPinInp').value = ''; document.getElementById('newPinInp').value = '';
+      } else {
+        msg.style.color = 'var(--coral)'; msg.textContent = '❌ ' + ((data && data.error) || 'PIN अपडेट नहीं हो सका');
+      }
+    } catch (e) {
+      msg.style.color = 'var(--coral)'; msg.textContent = '❌ ' + e.message;
+    }
+  };
+
+  // ====== 6. FULLSCREEN & PEN/LASER ======
+  window.toggleFS = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); };
+  let penActive = false, drawMode = 'pen', isDrawing = false, penColor = '#facc15', laserSegments = [];
+
+  function initDrawingCanvases() {
+    const dc = document.getElementById('drawCanvas'), lc = document.getElementById('laserCanvas');
+    if (!dc || !lc) return;
+    const dctx = dc.getContext('2d'), lctx = lc.getContext('2d');
+    function resize() { dc.width = lc.width = window.innerWidth; dc.height = lc.height = window.innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+    let lastX = 0, lastY = 0;
+    dc.addEventListener('pointerdown', (e) => { if (!penActive) return; isDrawing = true; lastX = e.clientX; lastY = e.clientY; if (drawMode === 'pen') { dctx.beginPath(); dctx.moveTo(lastX, lastY); } });
+    dc.addEventListener('pointermove', (e) => {
+      if (!penActive || !isDrawing) return;
+      if (drawMode === 'pen') { dctx.strokeStyle = penColor; dctx.lineWidth = 4; dctx.lineCap = 'round'; dctx.lineJoin = 'round'; dctx.lineTo(e.clientX, e.clientY); dctx.stroke(); }
+      else laserSegments.push({ x1: lastX, y1: lastY, x2: e.clientX, y2: e.clientY, color: penColor, born: performance.now() });
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+    function tickLaser(now) {
+      if (laserSegments.length > 0) {
+        lctx.clearRect(0, 0, lc.width, lc.height);
+        laserSegments = laserSegments.filter(s => (now - s.born) < 1700);
+        laserSegments.forEach(s => {
+          const a = Math.max(0, 1 - (now - s.born) / 1700);
+          lctx.save(); lctx.globalAlpha = a * 0.85; lctx.strokeStyle = s.color; lctx.shadowColor = s.color; lctx.shadowBlur = 12;
+          lctx.lineWidth = 10; lctx.lineCap = 'round'; lctx.beginPath(); lctx.moveTo(s.x1, s.y1); lctx.lineTo(s.x2, s.y2); lctx.stroke(); lctx.restore();
+        });
+      }
+      requestAnimationFrame(tickLaser);
+    }
+    requestAnimationFrame(tickLaser);
+    window.clearDrawing = () => { dctx.clearRect(0, 0, dc.width, dc.height); lctx.clearRect(0, 0, lc.width, lc.height); laserSegments = []; };
+  }
+  window.togglePen = () => {
+    penActive = !penActive;
+    const pb = document.getElementById('penBtn'); if (pb) pb.classList.toggle('active', penActive);
+    const bar = document.getElementById('penBar'); if (bar) bar.classList.toggle('show', penActive);
+    const dc = document.getElementById('drawCanvas'); if (dc) dc.classList.toggle('drawing', penActive);
+  };
+  window.setDrawMode = (m) => { drawMode = m; document.getElementById('modePenBtn').classList.toggle('active', m === 'pen'); document.getElementById('modeLaserBtn').classList.toggle('active', m === 'laser'); };
+  window.setPenColor = (c, el) => { penColor = c; document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected')); if (el) el.classList.add('selected'); };
+
+  // ====== 7. INLINE TEXT EDITING + CLOUD SYNC + UNDO ======
+  let editModeActive = false, preEditSnapshot = null;
+  function initEditableBlocks() {
+    if (!IS_CHAPTER) return;
+    const saved = safeParse('sc_edits_' + PAGE_ID, {});
+    document.querySelectorAll('.box:not(.custom-note-box), .copy-box, .hw-box, .qa-card:not(.custom-qa-item) .qa-q, .qa-card:not(.custom-qa-item) .qa-sol').forEach((el, idx) => {
+      const id = 'ed_' + idx;
+      el.setAttribute('data-edit-id', id);
+      if (saved[id]) el.innerHTML = saved[id];
+    });
+  }
+  window.toggleInlineEdit = function (force) {
+    if (!SmartDB.isAdmin() && force !== false) return;
+    editModeActive = (typeof force === 'boolean') ? force : !editModeActive;
+    document.body.classList.toggle('editing-active', editModeActive);
+    const eb = document.getElementById('inlineEditBtn');
+    if (eb) { eb.classList.toggle('edit-on', editModeActive); eb.textContent = editModeActive ? '💾 Save Edits' : '✏️ Edit Text'; }
+    const targets = document.querySelectorAll('[data-edit-id]');
+    if (editModeActive) {
+      preEditSnapshot = JSON.parse(JSON.stringify(safeParse('sc_edits_' + PAGE_ID, {})));
+      targets.forEach(el => el.setAttribute('contenteditable', 'true'));
+    } else {
+      const saved = safeParse('sc_edits_' + PAGE_ID, {});
+      targets.forEach(el => { el.removeAttribute('contenteditable'); saved[el.getAttribute('data-edit-id')] = el.innerHTML; });
+      const newSnap = JSON.parse(JSON.stringify(saved));
+      const oldSnap = preEditSnapshot || {};
+      localStorage.setItem('sc_edits_' + PAGE_ID, JSON.stringify(newSnap));
+      SmartDB.syncContent(PAGE_ID, 'edits', newSnap);
+      if (JSON.stringify(oldSnap) !== JSON.stringify(newSnap)) {
+        SmartUndo.push({
+          label: 'Text Edit',
+          undo: () => { localStorage.setItem('sc_edits_' + PAGE_ID, JSON.stringify(oldSnap)); SmartDB.syncContent(PAGE_ID, 'edits', oldSnap); location.reload(); },
+          redo: () => { localStorage.setItem('sc_edits_' + PAGE_ID, JSON.stringify(newSnap)); SmartDB.syncContent(PAGE_ID, 'edits', newSnap); location.reload(); }
+        });
+      }
+    }
+  };
+  window.resetPageEdits = function () {
+    if (!confirm('क्या इस चैप्टर के सभी टेक्स्ट एडिट्स रीसेट करने हैं?')) return;
+    localStorage.removeItem('sc_edits_' + PAGE_ID);
+    SmartDB.syncContent(PAGE_ID, 'edits', {});
+    location.reload();
+  };
+
+  // ====== 8. STEP 2B: CUSTOM NOTE BOXES ON EVERY TEACHING SLIDE ======
+  function getCustomBoxes() { return safeParse('sc_boxes_' + PAGE_ID, {}); }
+  function saveCustomBoxes(store) {
+    localStorage.setItem('sc_boxes_' + PAGE_ID, JSON.stringify(store));
+    SmartDB.syncContent(PAGE_ID, 'custom_boxes', store);
+  }
+  function injectAddBoxButtons() {
+    if (!IS_CHAPTER) return;
+    document.querySelectorAll('.slide').forEach((slide, idx) => {
+      const col = slide.querySelector('.notes-col');
+      if (!col || col.querySelector('.add-box-bar')) return;
+      const bar = document.createElement('div');
+      bar.className = 'add-block-bar add-box-bar';
+      bar.innerHTML = `<button class="add-dashed-btn" onclick="openAddBoxModal(${idx})">➕ नया नोट्स बॉक्स जोड़ें (Add Definition / Formula / Example)</button>`;
+      col.appendChild(bar);
+    });
+  }
+  function renderCustomBoxes() {
+    if (!IS_CHAPTER) return;
+    const store = getCustomBoxes();
+    document.querySelectorAll('.slide').forEach((slide, idx) => {
+      const col = slide.querySelector('.notes-col'); if (!col) return;
+      col.querySelectorAll('.custom-note-box').forEach(n => n.remove());
+      const bar = col.querySelector('.add-box-bar');
+      (store[idx] || []).forEach((b, bi) => {
+        const cls = b.type === 'formula' ? ' formula' : (b.type === 'example' ? ' example' : (b.type === 'alert' ? ' alert' : ''));
+        const div = document.createElement('div');
+        div.className = 'box custom-note-box' + cls;
+        div.innerHTML = `
+          <button class="custom-del-btn" title="Move to Recycle Bin" onclick="deleteCustomBox(${idx},${bi})">🗑️</button>
+          <span class="box-tag">${b.title || '📘 Extra Note'} ${b.en ? '<button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>' : ''}</span>
+          <p>${String(b.hi || '').replace(/\n/g, '<br>')}</p>
+          ${b.en ? `<div class="en-block">${String(b.en).replace(/\n/g, '<br>')}</div>` : ''}`;
+        if (bar) col.insertBefore(div, bar); else col.appendChild(div);
+      });
+    });
+    attachZoomButtons();
+  }
+  window.openAddBoxModal = function (idx) {
+    document.getElementById('boxSlideIdx').value = idx;
+    document.getElementById('boxTypeInp').value = 'def';
+    document.getElementById('boxTitleInp').value = '';
+    document.getElementById('boxHiInp').value = '';
+    document.getElementById('boxEnInp').value = '';
+    document.getElementById('addBoxModal').classList.add('show');
+  };
+  window.saveNewNoteBox = function () {
+    const idx = +document.getElementById('boxSlideIdx').value;
+    const type = document.getElementById('boxTypeInp').value;
+    const title = document.getElementById('boxTitleInp').value.trim() || '📘 Extra Note';
+    const hi = document.getElementById('boxHiInp').value.trim();
+    const en = document.getElementById('boxEnInp').value.trim();
+    if (!hi) return alert('कृपया हिंदी में टेक्स्ट लिखें।');
+    const store = getCustomBoxes();
+    const prev = JSON.parse(JSON.stringify(store));
+    if (!store[idx]) store[idx] = [];
+    store[idx].push({ type, title, hi, en });
+    const next = JSON.parse(JSON.stringify(store));
+    saveCustomBoxes(next); renderCustomBoxes(); closeModal('addBoxModal');
+    SmartUndo.push({
+      label: 'Add Note Box',
+      undo: () => { saveCustomBoxes(prev); renderCustomBoxes(); },
+      redo: () => { saveCustomBoxes(next); renderCustomBoxes(); }
+    });
+  };
+  window.deleteCustomBox = function (idx, bi) {
+    if (!confirm('क्या इस नोट्स बॉक्स को Recycle Bin में भेजना है?')) return;
+    const store = getCustomBoxes();
+    const prev = JSON.parse(JSON.stringify(store));
+    const removed = store[idx] && store[idx].splice(bi, 1)[0];
+    const next = JSON.parse(JSON.stringify(store));
+    if (removed) SmartDB.addToBinLocal('Custom_Note_Box', `Note Box (${detectChapterName()}): ${removed.title}`, { pageId: PAGE_ID, slideIdx: idx, item: removed });
+    saveCustomBoxes(next); renderCustomBoxes();
+    SmartUndo.push({
+      label: 'Delete Note Box',
+      undo: () => { saveCustomBoxes(prev); renderCustomBoxes(); },
+      redo: () => { saveCustomBoxes(next); renderCustomBoxes(); }
+    });
+  };
+
+  // ====== 9. STEP 2B: MARK TAUGHT (1-TAP DIARY LOGGER ON EVERY SLIDE) ======
+  function injectMarkTaughtButtons() {
+    if (!IS_CHAPTER) return;
+    document.querySelectorAll('.slide').forEach((slide, idx) => {
+      const tools = slide.querySelector('.header-right-tools');
+      if (!tools || tools.querySelector('.taught-btn')) return;
+      const btn = document.createElement('button');
+      btn.className = 'taught-btn';
+      btn.textContent = '✅ Mark Taught';
+      btn.onclick = () => openMarkTaughtModal(idx);
+      tools.insertBefore(btn, tools.firstChild);
+    });
+  }
+  window.openMarkTaughtModal = function (idx) {
+    const slide = document.querySelectorAll('.slide')[idx];
+    const topic = (slide.querySelector('.slide-heading h2') || {}).textContent || '';
+    const hwItems = Array.from(slide.querySelectorAll('.hw-box li')).map(li => li.childNodes[0].textContent.trim()).filter(Boolean);
+    const cfg = SmartDB.getConfig(), classes = Object.keys(cfg.sections || { '9': ['A', 'B', 'C'] });
+    document.getElementById('mtDate').value = new Date().toISOString().slice(0, 10);
+    const cSel = document.getElementById('mtClass');
+    cSel.innerHTML = classes.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+    cSel.value = PAGE_ID.startsWith('class11_') ? '11-Sci' : (localStorage.getItem('sc_last_cls') || '9');
+    renderMtSectionChips();
+    document.getElementById('mtTopic').value = topic;
+    document.getElementById('mtHw').value = hwItems.join(' | ');
+    document.getElementById('markTaughtModal').classList.add('show');
+  };
+  window.renderMtSectionChips = function () {
+    const cfg = SmartDB.getConfig(), cls = document.getElementById('mtClass').value;
+    const secs = (cfg.sections && cfg.sections[cls]) ? cfg.sections[cls] : ['A'];
+    document.getElementById('mtSecChips').innerHTML = secs.map((s, i) => `
+      <label class="sec-chip${i === 0 ? ' checked' : ''}"><input type="checkbox" value="${s}" ${i === 0 ? 'checked' : ''} onchange="this.parentElement.classList.toggle('checked',this.checked)"> Sec ${s}</label>`).join('');
+  };
+  window.saveMarkTaught = function () {
+    const cfg = SmartDB.getConfig();
+    const secs = Array.from(document.querySelectorAll('#mtSecChips input:checked')).map(i => i.value);
+    if (secs.length === 0) return alert('कम से कम 1 सेक्शन चुनें।');
+    const cls = document.getElementById('mtClass').value;
+    const sess = localStorage.getItem('sc_last_sess') || cfg.activeSession || '2026-27';
+    const secStudents = SmartDB.getStudents().filter(s => s.Session === sess && String(s.Class) === String(cls) && secs.includes(String(s.Section)));
+    const rec = {
+      Log_ID: 'ATT_' + Date.now(),
+      Date: document.getElementById('mtDate').value,
+      Period: document.getElementById('mtPeriod').value,
+      Class_Type: document.getElementById('mtType').value,
+      Session: sess, Class: cls, Sections: secs.join('+'),
+      Chapter: detectChapterName(),
+      Topic_Taught: document.getElementById('mtTopic').value.trim(),
+      Homework: document.getElementById('mtHw').value.trim(),
+      Absent_Keys: '',
+      Present_Count: secStudents.length,
+      Total_Count: secStudents.length
+    };
+    SmartDB.saveAttendanceRecord(rec);
+    closeModal('markTaughtModal');
+    showShabashBanner('✅ Teacher Diary में सेव हो गया!', `Class ${cls} (${rec.Sections}) • ${rec.Period} Period`);
+  };
+
+  // ====== 10. CARD SPOTLIGHT ZOOM ======
+  function attachZoomButtons() {
+    document.querySelectorAll('.box, .copy-box, .hw-box, .qa-card').forEach(card => {
+      if (card.querySelector('.card-zoom-btn')) return;
+      const btn = document.createElement('button');
+      btn.className = 'card-zoom-btn'; btn.title = 'Fullscreen TV Zoom'; btn.textContent = '⛶';
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const clone = card.cloneNode(true);
+        const sol = clone.querySelector('.qa-sol'); if (sol) sol.classList.add('open');
+        clone.querySelectorAll('.card-zoom-btn, .custom-del-btn').forEach(b => b.remove());
+        document.getElementById('spotlightBody').innerHTML = '';
+        document.getElementById('spotlightBody').appendChild(clone);
+        document.getElementById('spotlightModal').classList.add('show');
+      };
+      card.appendChild(btn);
+    });
+  }
+
+  // ====== 11. VISUAL NOTES & DIRECT ANIMATION FILE UPLOAD (GOOGLE DRIVE) ======
+  function getMediaStore() { return safeParse('sc_media_' + PAGE_ID, {}); }
+  function saveMediaStore(data) {
+    try {
+      localStorage.setItem('sc_media_' + PAGE_ID, JSON.stringify(data));
+      SmartDB.syncContent(PAGE_ID, 'media', data);
+      return true;
+    } catch (e) { alert('⚠️ लोकल स्टोरेज भर गया है।'); return false; }
+  }
+  function injectMediaStrips() {
+    if (!IS_CHAPTER) return;
+    document.querySelectorAll('.slide').forEach((slide, idx) => {
+      const body = slide.querySelector('.slide-body');
+      if (!body || body.querySelector('.media-strip')) return;
+      const strip = document.createElement('div');
+      strip.className = 'media-strip'; strip.id = 'mediaStrip_' + idx;
+      strip.innerHTML = `
+        <div class="media-head">
+          <strong>🖼️ Visual Notes &amp; Animations (Tap to Fullscreen)</strong>
+          <div class="btn-row">
+            <label class="sbtn primary admin-only" style="cursor:pointer;">+ 📷 Image<input type="file" accept="image/*" multiple style="display:none" onchange="handleSlideImgUpload(${idx}, this)"></label>
+            <button class="sbtn amber admin-only" onclick="openAddAnim(${idx})">+ 🎬 Animation / File</button>
+          </div>
+        </div>
+        <div class="thumb-row" id="thumbRow_${idx}"></div>`;
+      body.appendChild(strip);
+      renderSlideMedia(idx);
+    });
+  }
+  function renderSlideMedia(idx) {
+    const store = getMediaStore(), list = store[idx] || [];
+    const strip = document.getElementById('mediaStrip_' + idx), row = document.getElementById('thumbRow_' + idx);
+    if (!strip || !row) return;
+    strip.classList.toggle('empty-for-student', list.length === 0);
+    row.innerHTML = '';
+    if (list.length === 0) { row.innerHTML = '<span style="font-size:0.82rem;color:var(--muted);">अभी कोई विज़ुअल नोट या एनीमेशन नहीं जुड़ा है।</span>'; return; }
+    list.forEach((item, mi) => {
+      const card = document.createElement('div'); card.className = 'thumb-item';
+      if (item.type === 'img') {
+        card.innerHTML = `<img src="${item.src}" alt="${item.title || 'Note'}"><button class="thumb-del" onclick="event.stopPropagation();deleteMedia(${idx},${mi})">✕</button><button class="thumb-pip" onclick="event.stopPropagation();pinPip(${idx},${mi})">📌 PiP</button>`;
+      } else {
+        const ico = item.type === 'video_drive' ? '🎥' : (item.type === 'html_drive' ? '⚡' : '🎬');
+        card.innerHTML = `<div class="anim-tile">${ico}<br>${item.title || 'Animation'}</div><button class="thumb-del" onclick="event.stopPropagation();deleteMedia(${idx},${mi})">✕</button>`;
+      }
+      card.onclick = () => openLightbox(item);
+      row.appendChild(card);
+    });
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1] || '');
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  window.handleSlideImgUpload = async function (idx, input) {
+    const files = Array.from(input.files || []);
+    for (const file of files) {
+      const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+      try {
+        let base64, mime = file.type || 'image/jpeg';
+        if (isGif) {
+          base64 = await fileToBase64(file);
+        } else {
+          const dataUrl = await new Promise((res) => {
+            const r = new FileReader(); r.onload = (ev) => {
+              const img = new Image(); img.onload = () => {
+                const maxW = 1280; let w = img.width, h = img.height;
+                if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+                const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                cv.getContext('2d').drawImage(img, 0, 0, w, h);
+                res(cv.toDataURL('image/jpeg', 0.8));
+              }; img.src = ev.target.result;
+            }; r.readAsDataURL(file);
+          });
+          base64 = dataUrl.split(',')[1];
+          mime = 'image/jpeg';
+        }
+        showShabashBanner('☁️ Google Drive पर अपलोड हो रहा है...', file.name);
+        const up = await SmartDB.postAuthorized({ action: 'uploadMedia', fileName: file.name, mimeType: mime, base64Data: base64 });
+        if (!up || !up.ok) throw new Error((up && up.error) || 'Upload failed');
+        const store = getMediaStore(); if (!store[idx]) store[idx] = [];
+        store[idx].push({ type: 'img', src: up.url, title: file.name, fileId: up.fileId });
+        saveMediaStore(store); renderSlideMedia(idx);
+        showShabashBanner('✅ Image Cloud पर सेव हो गई!', 'Smart TV व सभी डिवाइस पर लाइव');
+      } catch (err) {
+        alert('❌ अपलोड विफल: ' + err.message);
+      }
+    }
+    input.value = '';
+  };
+
+  window.openAddAnim = function (idx) {
+    document.getElementById('animSlideIdx').value = idx;
+    document.getElementById('animTitleInp').value = '';
+    document.getElementById('animUrlInp').value = '';
+    document.getElementById('animFileInp').value = '';
+    document.getElementById('animUploadStatus').textContent = '';
+    document.getElementById('addAnimModal').classList.add('show');
+  };
+
+  window.saveNewAnim = async function () {
+    const idx = +document.getElementById('animSlideIdx').value;
+    const titleInp = document.getElementById('animTitleInp').value.trim();
+    const url = document.getElementById('animUrlInp').value.trim();
+    const fileInput = document.getElementById('animFileInp');
+    const file = fileInput.files && fileInput.files[0];
+    const stEl = document.getElementById('animUploadStatus');
+    const btn = document.getElementById('animSaveBtn');
+
+    if (!file && !url) return alert('कृपया या तो फाइल चुनें या Animation लिंक पेस्ट करें।');
+
+    const store = getMediaStore();
+    const prev = JSON.parse(JSON.stringify(store));
+    if (!store[idx]) store[idx] = [];
+
+    if (file) {
+      if (file.size > 12 * 1024 * 1024) return alert('कृपया 12 MB से छोटी फाइल चुनें।');
+      btn.disabled = true; stEl.textContent = '⏳ Google Drive पर अपलोड हो रहा है... कृपया प्रतीक्षा करें';
+      try {
+        const b64 = await fileToBase64(file);
+        const up = await SmartDB.postAuthorized({
+          action: 'uploadMedia',
+          fileName: file.name,
+          mimeType: file.type || (file.name.endsWith('.html') ? 'text/html' : 'application/octet-stream'),
+          base64Data: b64
+        });
+        if (!up || !up.ok) throw new Error((up && up.error) || 'Drive upload failed');
+        store[idx].push({ type: up.mediaType, src: up.url, title: titleInp || file.name, fileId: up.fileId });
+        const next = JSON.parse(JSON.stringify(store));
+        saveMediaStore(next); renderSlideMedia(idx); closeModal('addAnimModal');
+        SmartUndo.push({ label: 'Add Animation', undo: () => { saveMediaStore(prev); renderSlideMedia(idx); }, redo: () => { saveMediaStore(next); renderSlideMedia(idx); } });
+        showShabashBanner('✅ Animation Cloud पर सेव हो गई!', titleInp || file.name);
+      } catch (err) {
+        stEl.textContent = '❌ ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    const isImg = /\.(gif|png|jpg|jpeg|webp)(\?|$)/i.test(url);
+    store[idx].push({ type: isImg ? 'img' : 'iframe', src: url, title: titleInp || 'Live Animation' });
+    const next = JSON.parse(JSON.stringify(store));
+    saveMediaStore(next); renderSlideMedia(idx); closeModal('addAnimModal');
+    SmartUndo.push({ label: 'Add Animation Link', undo: () => { saveMediaStore(prev); renderSlideMedia(idx); }, redo: () => { saveMediaStore(next); renderSlideMedia(idx); } });
+  };
+
+  window.deleteMedia = function (idx, mi) {
+    if (!confirm('क्या इस विज़ुअल नोट / एनीमेशन को Recycle Bin में भेजना है?')) return;
+    const store = getMediaStore();
+    const prev = JSON.parse(JSON.stringify(store));
+    const removed = store[idx] && store[idx].splice(mi, 1)[0];
+    const next = JSON.parse(JSON.stringify(store));
+    if (removed) SmartDB.addToBinLocal('Media', `Media (${detectChapterName()}): ${removed.title || 'Item'}`, { pageId: PAGE_ID, slideIdx: idx, item: removed });
+    saveMediaStore(next); renderSlideMedia(idx);
+    SmartUndo.push({ label: 'Delete Media', undo: () => { saveMediaStore(prev); renderSlideMedia(idx); }, redo: () => { saveMediaStore(next); renderSlideMedia(idx); } });
+  };
+
+  let curLbZoom = 1, curPipItem = null;
+  async function openLightbox(item) {
+    curLbZoom = 1;
+    document.getElementById('lbTitle').textContent = (item.type === 'img' ? '🖼️ ' : '🎬 ') + (item.title || 'Visual Note');
+    const st = document.getElementById('lbStage'), zi = document.getElementById('lbZoomIn'), zo = document.getElementById('lbZoomOut');
+    document.getElementById('lightboxModal').classList.add('show');
+
+    if (item.type === 'img') {
+      st.innerHTML = `<img id="lbImg" src="${item.src}" alt="Note">`;
+      zi.style.display = zo.style.display = 'inline-block';
+    } else if (item.type === 'html_drive') {
+      zi.style.display = zo.style.display = 'none';
+      st.innerHTML = `<div style="color:var(--yellow);font-weight:700;">⏳ Loading Interactive HTML Simulation...</div>`;
+      try {
+        const res = await fetch(`${SmartDB.getUrl()}?action=getHtmlMedia&fileId=${encodeURIComponent(item.src)}&t=${Date.now()}`);
+        const d = await res.json();
+        if (d && d.ok && d.html) {
+          const ifr = document.createElement('iframe');
+          ifr.setAttribute('sandbox', 'allow-scripts allow-forms');
+          ifr.srcdoc = d.html;
+          st.innerHTML = ''; st.appendChild(ifr);
+        } else throw new Error((d && d.error) || 'Failed to load HTML');
+      } catch (err) {
+        st.innerHTML = `<div style="color:var(--coral);">❌ Simulation load error: ${err.message}</div>`;
+      }
+    } else {
+      st.innerHTML = `<iframe src="${item.src}" allowfullscreen allow="autoplay"></iframe>`;
+      zi.style.display = zo.style.display = 'none';
+    }
+  }
+  window.lbZoom = (d) => { curLbZoom = Math.max(0.6, Math.min(2.8, curLbZoom + d)); const i = document.getElementById('lbImg'); if (i) i.style.transform = `scale(${curLbZoom})`; };
+  window.closeLightbox = () => { document.getElementById('lbStage').innerHTML = ''; closeModal('lightboxModal'); };
+  window.pinPip = (idx, mi) => { const s = getMediaStore(), it = s[idx] && s[idx][mi]; if (!it || it.type !== 'img') return; curPipItem = it; document.getElementById('pipImg').src = it.src; document.getElementById('pipBox').classList.add('show'); };
+  window.openPipFull = () => { if (curPipItem) openLightbox(curPipItem); };
+  window.closePip = () => document.getElementById('pipBox').classList.remove('show');
+
+  // ====== 12. BILINGUAL EN TOGGLE + CUSTOM Q&A (WITH CLOUD SYNC + BIN + UNDO) ======
+  window.toggleAllEnglish = () => {
+    const on = document.body.classList.toggle('show-all-en');
+    document.querySelectorAll('.global-en-btn').forEach(b => { b.textContent = on ? '🇮🇳 English छिपाएं' : '🌐 हिंदी + English'; b.classList.toggle('active', on); });
+  };
+  window.toggleCardEnglish = (btn) => { const h = btn.closest('.qa-card, .hw-box, .box'); if (!h) return; btn.textContent = h.classList.toggle('show-en') ? 'EN ✓' : '🌐 EN'; };
+  window.toggleSol = (btn) => { const s = btn.closest('.qa-card').querySelector('.qa-sol'); btn.textContent = s.classList.toggle('open') ? '🙈 हल छिपाएं' : '👁️ हल देखें'; };
+  window.toggleAllSols = (id, show) => {
+    const w = document.getElementById(id); if (!w) return;
+    w.querySelectorAll('.qa-card').forEach(c => { const s = c.querySelector('.qa-sol'), b = c.querySelector('.sol-btn'); if (s) s.classList.toggle('open', show); if (b) b.textContent = show ? '🙈 हल छिपाएं' : '👁️ हल देखें'; });
+  };
+  window.openAddQaModal = (targetId, isNum) => {
+    document.getElementById('qaTargetId').value = targetId;
+    document.getElementById('qaIsNum').value = isNum ? '1' : '0';
+    document.getElementById('qaTagInp').value = isNum ? 'Extra Numerical' : 'Extra NCERT Q&A';
+    ['qaQHi', 'qaQEn', 'qaSHi', 'qaSEn'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('addQaModal').classList.add('show');
+  };
+  window.autoTranslateField = async (srcId, dstId) => {
+    const src = document.getElementById(srcId).value.trim(), dst = document.getElementById(dstId);
+    if (!src) return alert('पहले हिंदी टेक्स्ट लिखें।');
+    dst.value = 'Translating...';
+    try {
+      const data = await (await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(src) + '&langpair=hi|en')).json();
+      dst.value = (data && data.responseData && data.responseData.translatedText) || src;
+    } catch (e) { dst.value = ''; alert('इंटरनेट उपलब्ध नहीं है।'); }
+  };
+  function getCustomQa() { return safeParse('sc_custom_qa_' + PAGE_ID, {}); }
+  function saveCustomQaStore(store) {
+    localStorage.setItem('sc_custom_qa_' + PAGE_ID, JSON.stringify(store));
+    SmartDB.syncContent(PAGE_ID, 'custom_qa', store);
+  }
+  function renderCustomQa() {
+    const store = getCustomQa();
+    Object.keys(store).forEach(targetId => {
+      const wrap = document.getElementById(targetId); if (!wrap) return;
+      wrap.querySelectorAll('.custom-qa-item').forEach(n => n.remove());
+      const baseCount = wrap.querySelectorAll('.qa-card').length;
+      (store[targetId] || []).forEach((item, ci) => {
+        const card = document.createElement('div');
+        card.className = 'qa-card custom-qa-item' + (item.isNum ? ' num-type' : '');
+        card.innerHTML = `<div class="qa-top"><div class="qa-q"><span class="qa-tag">${item.tag}</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><button class="en-pill-btn admin-only" style="border-color:var(--coral);color:var(--coral);margin-left:4px;" onclick="deleteCustomQa('${targetId}',${ci})">🗑️</button><br><strong>Q${baseCount + ci + 1}.</strong> ${item.qHi}${item.qEn ? `<div class="en-block"><strong>EN:</strong> ${item.qEn}</div>` : ''}</div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div><div class="qa-sol">${item.sHi.replace(/\n/g, '<br>')}${item.sEn ? `<div class="en-block"><strong>English Solution:</strong><br>${item.sEn.replace(/\n/g, '<br>')}</div>` : ''}</div>`;
+        wrap.appendChild(card);
+      });
+    });
+    attachZoomButtons();
+  }
+  window.saveNewQa = () => {
+    const targetId = document.getElementById('qaTargetId').value, isNum = document.getElementById('qaIsNum').value === '1';
+    const tag = document.getElementById('qaTagInp').value.trim() || 'Custom Q';
+    const qHi = document.getElementById('qaQHi').value.trim(), qEn = document.getElementById('qaQEn').value.trim();
+    const sHi = document.getElementById('qaSHi').value.trim(), sEn = document.getElementById('qaSEn').value.trim();
+    if (!qHi || !sHi) return alert('कृपया कम से कम हिंदी प्रश्न और हल दोनों भरें।');
+    const store = getCustomQa(), prev = JSON.parse(JSON.stringify(store));
+    if (!store[targetId]) store[targetId] = [];
+    store[targetId].push({ tag, qHi, qEn, sHi, sEn, isNum });
+    const next = JSON.parse(JSON.stringify(store));
+    saveCustomQaStore(next); renderCustomQa(); closeModal('addQaModal');
+    SmartUndo.push({ label: 'Add Q&A', undo: () => { saveCustomQaStore(prev); renderCustomQa(); }, redo: () => { saveCustomQaStore(next); renderCustomQa(); } });
+  };
+  window.deleteCustomQa = (targetId, ci) => {
+    if (!confirm('क्या इस प्रश्न को Recycle Bin में भेजना है?')) return;
+    const store = getCustomQa(), prev = JSON.parse(JSON.stringify(store));
+    const removed = store[targetId] && store[targetId].splice(ci, 1)[0];
+    const next = JSON.parse(JSON.stringify(store));
+    if (removed) SmartDB.addToBinLocal('Custom_QA', `Q&A (${detectChapterName()}): ${removed.qHi.slice(0, 45)}`, { pageId: PAGE_ID, targetId, item: removed });
+    saveCustomQaStore(next); renderCustomQa();
+    SmartUndo.push({ label: 'Delete Q&A', undo: () => { saveCustomQaStore(prev); renderCustomQa(); }, redo: () => { saveCustomQaStore(next); renderCustomQa(); } });
+  };
+
+  // ====== 13. STEP 2B: CUSTOM QUIZ MCQ BUILDER (ADD / DELETE TO BIN / SYNC) ======
+  const registeredQuizzes = {};
+  function getCustomQuizStore() { return safeParse('sc_quiz_' + PAGE_ID, {}); }
+  function saveCustomQuizStore(store) {
+    localStorage.setItem('sc_quiz_' + PAGE_ID, JSON.stringify(store));
+    SmartDB.syncContent(PAGE_ID, 'custom_quiz', store);
+  }
+  function rerenderRegisteredQuizzes() {
+    Object.keys(registeredQuizzes).forEach(cid => window.buildQuiz(cid, registeredQuizzes[cid]));
+  }
+  window.buildQuiz = function (containerId, baseQuestions) {
+    registeredQuizzes[containerId] = baseQuestions;
+    const wrap = document.getElementById(containerId); if (!wrap) return;
+    const customList = getCustomQuizStore()[containerId] || [];
+    const allQ = baseQuestions.map(q => ({ ...q, _customIdx: -1 })).concat(customList.map((q, i) => ({ ...q, _customIdx: i })));
+    let score = 0;
+    wrap.innerHTML = `
+      <div class="score-bar">
+        <span>🎯 NCERT / Bihar Board Quiz</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="sbtn amber admin-only" onclick="openAddQuizModal('${containerId}')">➕ नया Quiz MCQ जोड़ें</button>
+          <span id="${containerId}-score" style="color:var(--yellow)">Score: 0 / ${allQ.length}</span>
+        </div>
+      </div>`;
+    allQ.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.style.position = 'relative';
+      const delBtn = q._customIdx >= 0 ? `<button class="en-pill-btn admin-only" style="border-color:var(--coral);color:var(--coral);float:right;" onclick="deleteCustomQuizMcq('${containerId}',${q._customIdx})">🗑️ हटाएं</button>` : '';
+      card.innerHTML = `${delBtn}<div class="q-text">Q${qi + 1}. ${q.q}</div><div class="opts"></div><div class="q-exp"></div>`;
+      const optsEl = card.querySelector('.opts'), expEl = card.querySelector('.q-exp');
+      let done = false;
+      (q.opts || []).forEach((opt, oi) => {
+        const b = document.createElement('button'); b.className = 'opt-btn'; b.textContent = opt;
+        b.onclick = () => {
+          if (done) return; done = true;
+          if (oi === Number(q.ans)) { b.classList.add('correct'); score++; }
+          else { b.classList.add('wrong'); if (optsEl.children[q.ans]) optsEl.children[q.ans].classList.add('correct'); }
+          expEl.style.display = 'block'; expEl.textContent = '💡 ' + (q.exp || '');
+          document.getElementById(`${containerId}-score`).textContent = `Score: ${score} / ${allQ.length}`;
+        };
+        optsEl.appendChild(b);
+      });
+      wrap.appendChild(card);
+    });
+  };
+  window.openAddQuizModal = (cid) => {
+    document.getElementById('quizTargetId').value = cid;
+    ['qzQInp', 'qzO0', 'qzO1', 'qzO2', 'qzO3', 'qzExp'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('qzAns').value = '0';
+    document.getElementById('addQuizModal').classList.add('show');
+  };
+  window.saveNewQuizMcq = () => {
+    const cid = document.getElementById('quizTargetId').value;
+    const q = document.getElementById('qzQInp').value.trim();
+    const opts = [0, 1, 2, 3].map(i => document.getElementById('qzO' + i).value.trim());
+    const ans = +document.getElementById('qzAns').value;
+    const exp = document.getElementById('qzExp').value.trim();
+    if (!q || opts.some(o => !o)) return alert('कृपया प्रश्न और चारों विकल्प (A, B, C, D) भरें।');
+    const store = getCustomQuizStore(), prev = JSON.parse(JSON.stringify(store));
+    if (!store[cid]) store[cid] = [];
+    store[cid].push({ q, opts, ans, exp });
+    const next = JSON.parse(JSON.stringify(store));
+    saveCustomQuizStore(next); rerenderRegisteredQuizzes(); closeModal('addQuizModal');
+    SmartUndo.push({ label: 'Add Quiz MCQ', undo: () => { saveCustomQuizStore(prev); rerenderRegisteredQuizzes(); }, redo: () => { saveCustomQuizStore(next); rerenderRegisteredQuizzes(); } });
+  };
+  window.deleteCustomQuizMcq = (cid, idx) => {
+    if (!confirm('क्या इस Quiz MCQ को Recycle Bin में भेजना है?')) return;
+    const store = getCustomQuizStore(), prev = JSON.parse(JSON.stringify(store));
+    const removed = store[cid] && store[cid].splice(idx, 1)[0];
+    const next = JSON.parse(JSON.stringify(store));
+    if (removed) SmartDB.addToBinLocal('Custom_Quiz', `Quiz MCQ (${detectChapterName()}): ${removed.q.slice(0, 45)}`, { pageId: PAGE_ID, containerId: cid, item: removed });
+    saveCustomQuizStore(next); rerenderRegisteredQuizzes();
+    SmartUndo.push({ label: 'Delete Quiz MCQ', undo: () => { saveCustomQuizStore(prev); rerenderRegisteredQuizzes(); }, redo: () => { saveCustomQuizStore(next); rerenderRegisteredQuizzes(); } });
+  };
+
+  // ====== 14. BACKUP / RESTORE ======
+  window.exportAllBackup = () => {
+    const dump = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith('sc_') || k.startsWith('class9_')) && k !== 'sc_admin_token') dump[k] = localStorage.getItem(k);
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(dump)], { type: 'application/json' }));
+    a.download = 'SmartClass_Full_Backup.json'; a.click();
+  };
+  window.importAllBackup = (input) => {
+    const file = input.files && input.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = (e) => {
+      try {
+        const dump = JSON.parse(e.target.result);
+        Object.keys(dump).forEach(k => { if (k !== 'sc_admin_token') localStorage.setItem(k, dump[k]); });
+        alert('✅ बैकअप रीस्टोर हो गया!'); location.reload();
+      } catch (err) { alert('❌ अमान्य बैकअप फाइल।'); }
+    };
+    r.readAsText(file);
+  };
+
+  // ====== 15. SLIDE ENGINE & CLOUD-SYNCED DAY-LOCK ======
+  let unlockedMap = [];
+  function reloadLocksFromStorage() {
+    if (!IS_CHAPTER) return;
+    const total = document.querySelectorAll('.slide').length;
+    unlockedMap = safeParse(PAGE_ID, null);
+    if (!Array.isArray(unlockedMap) || unlockedMap.length !== total) {
+      unlockedMap = Array.from({ length: total }, (_, i) => i < 2);
+      localStorage.setItem(PAGE_ID, JSON.stringify(unlockedMap));
+    }
+  }
+  if (IS_CHAPTER) {
+    const TOTAL_SLIDES = document.querySelectorAll('.slide').length;
+    window.currentSlide = 0;
+    reloadLocksFromStorage();
+
+    function buildPills() {
+      const wrap = document.getElementById('slidePills'); if (!wrap) return;
+      wrap.innerHTML = '';
+      const slides = document.querySelectorAll('.slide'), adm = SmartDB.isAdmin();
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const btn = document.createElement('button'), locked = !unlockedMap[i];
+        const lbl = slides[i].dataset.label || (i + 1);
+        btn.className = 'sp' + (i === window.currentSlide ? ' active' : '') + (locked && !adm ? ' locked-pill' : '');
+        btn.textContent = (locked && !adm ? '🔒 ' : '') + lbl;
+        btn.onclick = () => goSlide(i);
+        wrap.appendChild(btn);
+      }
+      const ap = wrap.querySelector('.sp.active');
+      if (ap) ap.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    window.renderSlides = function () {
+      const slides = document.querySelectorAll('.slide'), adm = SmartDB.isAdmin();
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === window.currentSlide);
+        const bodyEl = s.querySelector('.slide-body'), lockEl = s.querySelector('.locked-card'), tb = s.querySelector('.lock-toggle');
+        const unlocked = unlockedMap[idx];
+        if (tb) {
+          tb.className = 'lock-toggle ' + (unlocked ? 'is-unlocked' : 'is-locked');
+          tb.textContent = unlocked ? '🔓 Students Open (Lock)' : '🔒 Locked (Open)';
+        }
+        if (!adm && !unlocked) { if (bodyEl) bodyEl.style.display = 'none'; if (lockEl) lockEl.style.display = 'block'; }
+        else { if (bodyEl) bodyEl.style.display = 'block'; if (lockEl) lockEl.style.display = 'none'; }
+      });
+      const prevB = document.getElementById('prevBtn'), nextB = document.getElementById('nextBtn');
+      if (prevB) prevB.disabled = window.currentSlide === 0;
+      if (nextB) nextB.disabled = window.currentSlide === TOTAL_SLIDES - 1;
+      buildPills();
+      if (typeof window.onSlideChange === 'function') window.onSlideChange(window.currentSlide);
+    };
+    window.goSlide = function (idx) {
+      if (idx < 0 || idx >= TOTAL_SLIDES) return;
+      window.currentSlide = idx;
+      if (typeof window.clearDrawing === 'function') window.clearDrawing();
+      renderSlides();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.toggleSlideLock = function (idx) {
+      unlockedMap[idx] = !unlockedMap[idx];
+      localStorage.setItem(PAGE_ID, JSON.stringify(unlockedMap));
+      SmartDB.syncContent(PAGE_ID, 'locks', unlockedMap);
+      renderSlides();
+    };
+    window.unlockAllSlides = function () {
+      unlockedMap = unlockedMap.map(() => true);
+      localStorage.setItem(PAGE_ID, JSON.stringify(unlockedMap));
+      SmartDB.syncContent(PAGE_ID, 'locks', unlockedMap);
+      renderSlides();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (document.querySelector('.modal-bg.show') || editModeActive) return;
+      if (e.key === 'ArrowRight') goSlide(window.currentSlide + 1);
+      if (e.key === 'ArrowLeft') goSlide(window.currentSlide - 1);
+    });
+  }
+
+
+  // ====== 16. SUB-TOPIC PROGRESS TRACKER & BELL-RING DIARY LOGGER ======
+  function getSubtopicStore() { return safeParse('sc_subtopics_' + PAGE_ID, {}); }
+  function saveSubtopicStore(store) {
+    localStorage.setItem('sc_subtopics_' + PAGE_ID, JSON.stringify(store));
+    SmartDB.syncContent(PAGE_ID, 'subtopic_progress', store);
+  }
+
+  function initSubtopicTracker() {
+    if (!IS_CHAPTER) return;
+    const cards = Array.from(document.querySelectorAll('[data-subtopic]'));
+    if (cards.length === 0) return;
+
+    const mainEl = document.querySelector('main');
+    if (mainEl && !document.getElementById('syllabusStrip')) {
+      const strip = document.createElement('div');
+      strip.id = 'syllabusStrip';
+      strip.className = 'syllabus-strip';
+      strip.innerHTML = `
+        <div class="syl-left">
+          <div class="syl-meta">
+            <span>📘 Chapter Progress: <strong id="sylCountTxt" style="color:var(--green)">0 / ${cards.length}</strong> Sub-Topics Completed</span>
+            <span id="sylPctTxt" style="color:var(--yellow)">0%</span>
+          </div>
+          <div class="syl-bar-bg"><div class="syl-bar-fill" id="sylBarFill"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="sbtn primary" onclick="openInspectionModal()">👁️ Inspection Report</button>
+          <button class="sbtn success admin-only" onclick="logTodaySubtopicsToDiary()">📓 Save Today's Ticked Topics to Diary</button>
+        </div>
+      `;
+      mainEl.insertBefore(strip, mainEl.firstChild);
+    }
+
+    if (!document.getElementById('inspectionModal')) {
+      const m = document.createElement('div');
+      m.className = 'modal-bg';
+      m.id = 'inspectionModal';
+      m.innerHTML = `
+        <div class="spotlight-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap;">
+            <strong style="color:var(--yellow);font-size:1.1rem;">👁️ Official Chapter Progress &amp; Sub-Topic Log (DEO / Principal Inspection View)</strong>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="window.print()">🖨️ Print</button>
+              <button class="sbtn danger" onclick="closeModal('inspectionModal')">✖ Close</button>
+            </div>
+          </div>
+          <div id="inspectionBody"></div>
+        </div>`;
+      document.body.appendChild(m);
+    }
+
+    cards.forEach((card, idx) => {
+      const stId = card.getAttribute('data-subtopic-id') || ('st_' + idx);
+      card.setAttribute('data-subtopic-id', stId);
+      if (card.querySelector('.subtopic-bar')) return;
+      const bar = document.createElement('div');
+      bar.className = 'subtopic-bar';
+      const title = card.getAttribute('data-subtopic') || ('Topic ' + (idx + 1));
+      bar.innerHTML = `
+        <span style="font-size:0.75rem;font-weight:800;color:var(--muted);">${title}</span>
+        <button type="button" class="st-check-btn" data-st-btn="${stId}" onclick="toggleSubtopicDone('${stId}')">☐ Pending</button>
+      `;
+      card.insertBefore(bar, card.firstChild);
+    });
+
+    window.renderSubtopicUI();
+  }
+
+  window.renderSubtopicUI = function () {
+    const cards = Array.from(document.querySelectorAll('[data-subtopic]'));
+    if (cards.length === 0) return;
+    const store = getSubtopicStore();
+    let doneCount = 0;
+    cards.forEach(card => {
+      const id = card.getAttribute('data-subtopic-id');
+      const btn = card.querySelector(`[data-st-btn="${id}"]`);
+      const rec = store[id];
+      if (rec && rec.done) {
+        doneCount++;
+        if (btn) {
+          btn.classList.add('done');
+          btn.textContent = `✅ Done (${rec.date})`;
+        }
+      } else {
+        if (btn) {
+          btn.classList.remove('done');
+          btn.textContent = SmartDB.isAdmin() ? '☐ Mark Done' : '⏳ Pending';
+        }
+      }
+    });
+    const pct = Math.round((doneCount / cards.length) * 100);
+    const ct = document.getElementById('sylCountTxt'); if (ct) ct.textContent = `${doneCount} / ${cards.length}`;
+    const pt = document.getElementById('sylPctTxt'); if (pt) pt.textContent = `${pct}%`;
+    const bf = document.getElementById('sylBarFill'); if (bf) bf.style.width = `${pct}%`;
+  };
+
+  window.toggleSubtopicDone = function (stId) {
+    if (!SmartDB.isAdmin()) { openTeacherModal(); return; }
+    const store = getSubtopicStore();
+    const prev = JSON.parse(JSON.stringify(store));
+    const card = document.querySelector(`[data-subtopic-id="${stId}"]`);
+    const label = card ? card.getAttribute('data-subtopic') : stId;
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (store[stId] && store[stId].done) {
+      delete store[stId];
+    } else {
+      store[stId] = { done: true, date: today, label: label };
+    }
+    const next = JSON.parse(JSON.stringify(store));
+    saveSubtopicStore(next);
+    window.renderSubtopicUI();
+    SmartUndo.push({
+      label: 'Sub-topic: ' + label.slice(0, 28),
+      undo: () => { saveSubtopicStore(prev); window.renderSubtopicUI(); },
+      redo: () => { saveSubtopicStore(next); window.renderSubtopicUI(); }
+    });
+    if (next[stId]) showShabashBanner('✅ Topic Marked Complete!', `${label} (${today})`);
+  };
+
+  window.logTodaySubtopicsToDiary = function () {
+    if (!SmartDB.isAdmin()) { openTeacherModal(); return; }
+    const today = new Date().toISOString().slice(0, 10);
+    const store = getSubtopicStore();
+    const todayItems = Object.values(store).filter(x => x && x.done && x.date === today).map(x => x.label);
+    const activeSlide = document.querySelector('.slide.active');
+    const slideIdx = activeSlide ? Array.from(document.querySelectorAll('.slide')).indexOf(activeSlide) : 0;
+    openMarkTaughtModal(slideIdx);
+    if (todayItems.length > 0) {
+      document.getElementById('mtTopic').value = todayItems.join(' ; ');
+    }
+  };
+
+  window.openInspectionModal = function () {
+    const cfg = SmartDB.getConfig();
+    const cards = Array.from(document.querySelectorAll('[data-subtopic]'));
+    const store = getSubtopicStore();
+    let doneCount = 0;
+    const rowsHtml = cards.map((c, idx) => {
+      const id = c.getAttribute('data-subtopic-id');
+      const lbl = c.getAttribute('data-subtopic');
+      const rec = store[id];
+      const isDone = Boolean(rec && rec.done);
+      if (isDone) doneCount++;
+      return `<tr>
+        <td>${idx + 1}</td>
+        <td><strong>${lbl}</strong></td>
+        <td style="color:${isDone ? 'var(--green)' : 'var(--muted)'};font-weight:800;">${isDone ? '✅ Completed' : '⏳ Pending'}</td>
+        <td>${isDone ? rec.date : '—'}</td>
+      </tr>`;
+    }).join('');
+    document.getElementById('inspectionBody').innerHTML = `
+      <div style="margin-bottom:12px;padding:10px 14px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:0.94rem;">
+        <strong>${cfg.schoolName}</strong><br>
+        शिक्षक: <strong>${cfg.teacherName}</strong> (ID: ${cfg.teacherId}) &nbsp;|&nbsp; अध्याय: <strong style="color:var(--cyan)">${detectChapterName()}</strong> &nbsp;|&nbsp; प्रगति: <strong style="color:var(--green)">${doneCount}/${cards.length} (${Math.round(doneCount*100/Math.max(1,cards.length))}%)</strong>
+      </div>
+      <div class="diary-tbl-wrap">
+        <table class="diary-tbl">
+          <thead><tr><th>#</th><th>Sub-Topic (उप-विषय)</th><th>Status</th><th>Completion Date</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`;
+    document.getElementById('inspectionModal').classList.add('show');
+  };
+
+  // Derivation Step-by-Step Helper (Global for Class 11/12 chapters)
+  window.revealNextDerivStep = function (wrapId) {
+    const wrap = document.getElementById(wrapId); if (!wrap) return;
+    const hidden = wrap.querySelector('.deriv-step:not(.shown)');
+    if (hidden) hidden.classList.add('shown');
+  };
+  window.revealAllDerivSteps = function (wrapId, show) {
+    const wrap = document.getElementById(wrapId); if (!wrap) return;
+    wrap.querySelectorAll('.deriv-step').forEach(el => el.classList.toggle('shown', show));
+  };
+
+  // ====== BOOT ======
+  injectSharedUI();
+  initDrawingCanvases();
+  initEditableBlocks();
+  injectAddBoxButtons();
+  injectMarkTaughtButtons();
+  initSubtopicTracker();
+  renderCustomBoxes();
+  injectMediaStrips();
+  renderCustomQa();
+  attachZoomButtons();
+  updateAdminUI();
+  if (typeof window.renderSubtopicUI === 'function') window.renderSubtopicUI();
+  if (SmartDB.getUrl() && navigator.onLine) {
+    SmartDB.pullFromCloud(true);
+  }
+})();
