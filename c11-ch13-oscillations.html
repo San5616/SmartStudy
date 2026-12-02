@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 13: Oscillations (दोलन) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .tf-lab-card {
+    background: var(--panel); border: 1.5px solid var(--cyan); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .tf-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🔄 Ch 13: दोलन (Oscillations &amp; SHM)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: PERIODIC MOTION, SHM & PHASOR CIRCLE ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: आवर्ती व SHM">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: आवर्ती व दोलनी गति, सरल आवर्त गति (SHM) तथा संदर्भ वृत्त (Phasor Circle)</h2>
+        <div class="en-sub">F = −kx • a = −ω²x • Reference Circle Projection x = A cos(ωt + φ) • Amplitude &amp; Phase</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F = −kx ⇒ a = −ω²x • x(t) = A cos(ωt + φ) • ω = 2π/T = 2πf</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.1 आवर्ती गति (Periodic) बनाम दोलनी गति (Oscillatory Motion)" data-subtopic-id="c11_13_1_1">
+            <span class="box-tag">🔄 आवर्ती बनाम दोलनी गति <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>आवर्ती गति:</strong> निश्चित समय (T) बाद स्वयं को दोहराए (ग्रहों की परिक्रमा)।<br>• <strong>दोलनी गति:</strong> माध्य स्थिति के इधर–उधर (To-and-fro) गति (पेंडुलम, झूला)। <strong>हर दोलनी गति आवर्ती है, पर हर आवर्ती गति दोलनी नहीं!</strong></p>
+            <div class="en-block">Every oscillatory motion is periodic, but not every periodic motion (e.g., Earth orbiting the Sun) is oscillatory.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="13.2 सरल आवर्त गति (SHM) का बल नियम व अवकल समीकरण" data-subtopic-id="c11_13_1_2">
+            <span class="box-tag">⚡ SHM की पहचान (Force &amp; Differential Equation)</span>
+            <div class="big-formula">F = −k x &nbsp;|&nbsp; a = d²x/dt² = −ω² x</div>
+            <p>प्रत्यानयन बल व त्वरण सदैव विस्थापन के समानुपाती तथा <strong>माध्य स्थिति की ओर (विपरीत दिशा)</strong> होते हैं!</p>
+          </div>
+
+          <div class="box example" data-subtopic="13.3 संदर्भ वृत्त प्रक्षेप (Phasor Projection: x = A cos(ωt + φ))" data-subtopic-id="c11_13_1_3">
+            <span class="box-tag">🎯 संदर्भ वृत्त (SHM = एकसमान वृत्तीय गति का प्रक्षेप!)</span>
+            <div class="big-formula">x(t) = A cos(ωt + φ) &nbsp;|&nbsp; ω = 2π / T = 2π f</div>
+            <p>यहाँ <strong>A</strong> = आयाम, <strong>(ωt + φ)</strong> = कला (Phase), और <strong>φ</strong> = प्रारंभिक कला (Epoch)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎯 3D SHM Reference Circle (Phasor) &amp; Live Sine Wave Lab</span>
+          </div>
+          <canvas id="phCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="ph1PlayBtn" onclick="togglePh1Play()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepPh1(-15)">⏮</button>
+            <input type="range" id="ph1Scrub" class="sc-range" min="0" max="360" step="1" value="45" oninput="scrubPh1(this.value)">
+            <button class="sc-btn" onclick="stepPh1(15)">⏭</button>
+            <span class="sc-lbl" id="ph1ScrubLbl">θ = 45°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>आयाम A (cm) व प्रारंभिक कला φ:</label><input type="range" id="ph1A" min="2" max="10" step="1" value="8" oninput="drawPhasorSim()"><span class="val-pill" id="ph1AVal">A = 8 cm</span><input type="range" id="ph1Phi" min="0" max="180" step="30" value="0" oninput="drawPhasorSim()"><span class="val-pill" id="ph1PhiVal">φ = 0°</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विस्थापन y = A sin(θ+φ)</small><strong id="ph1Y" style="color:var(--cyan)">+5.66 cm</strong></div>
+            <div class="readout-item"><small>कला (Phase)</small><strong id="ph1Ang" style="color:var(--yellow)">45° (π/4)</strong></div>
+            <div class="readout-item"><small>दिशा</small><strong id="ph1Dir" style="color:var(--green)">↑ Upward</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>SHM शर्त: <strong>F = −kx</strong> या <strong>a = −ω²x</strong>। एकसमान वृत्तीय गति का व्यास पर प्रक्षेप SHM होता है: <strong>x = A cos(ωt + φ)</strong> जहाँ <strong>ω = 2π/T = 2πf</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>आवर्ती गति (Periodic Motion) और दोलनी गति (Oscillatory Motion) में अंतर उदाहरण सहित लिखें। क्या प्रत्येक आवर्ती गति दोलनी होती है?<div class="en-block">Differentiate between Periodic and Oscillatory motion with examples. Is every periodic motion oscillatory?</div></li><li>सरल आवर्त गति (SHM) को परिभाषित करें तथा संदर्भ वृत्त (Reference Circle) से विस्थापन समीकरण x = A cos(ωt + φ) व्युत्पन्न करें।<div class="en-block">Define Simple Harmonic Motion (SHM) and derive x = A cos(ωt + φ) using the reference circle projection.</div></li><li>एक SHM का समीकरण x = 10 sin(4πt + π/3) cm है। आयाम (A), आवृत्ति (f), आवर्तकाल (T) तथा प्रारंभिक कला (φ) ज्ञात करें। (उत्तर: 10 cm, 2 Hz, 0.5 s, π/3)<div class="en-block">An SHM is given by x = 10 sin(4πt + π/3) cm. Find amplitude A, frequency f, time period T, and initial phase φ. (Ans: 10 cm, 2 Hz, 0.5 s, π/3)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: VELOCITY, ACCELERATION & PHASE IN SHM ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: वेग व त्वरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: SHM में वेग (v), त्वरण (a) तथा कलांतर (Phase Differences: π/2 व π)</h2>
+        <div class="en-sub">v = ±ω√(A² − x²) • a = −ω²x • Triple-Synced x–t, v–t, a–t Dynamic Phase Graph Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v_max = ωA (माध्य पर) • a_max = ω²A (चरम पर) • कलांतर: x–v = π/2, x–a = π</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="13.4 SHM में वेग (v = ±ω√(A²−x²)) तथा दीर्घवृत्त v–x ग्राफ" data-subtopic-id="c11_13_2_1">
+            <span class="box-tag">🚀 वेग (Velocity — माध्य पर अधिकतम, चरम पर शून्य!)</span>
+            <div class="big-formula">v = −Aω sin(ωt+φ) = ± ω √(A² − x²)</div>
+            <p>• <strong>माध्य स्थिति (x = 0):</strong> v_max = <strong>ω A</strong> | <strong>चरम बिंदु (x = ±A):</strong> v = <strong>0</strong><br>• वेग–विस्थापन (v बनाम x) ग्राफ एक <strong>दीर्घवृत्त (Ellipse)</strong> होता है! (NEET Direct!)</p>
+          </div>
+
+          <div class="box alert" data-subtopic="13.5 SHM में त्वरण (a = −ω²x) व a–x सीधी रेखा ग्राफ" data-subtopic-id="c11_13_2_2">
+            <span class="box-tag">⚡ त्वरण (Acceleration — चरम पर अधिकतम, माध्य पर शून्य!)</span>
+            <div class="big-formula" style="color:var(--coral)">a = −ω² A cos(ωt+φ) = −ω² x</div>
+            <p>• <strong>माध्य (x = 0):</strong> a = <strong>0</strong> | <strong>चरम (x = ±A):</strong> |a_max| = <strong>ω² A</strong><br>• त्वरण–विस्थापन (a बनाम x) ग्राफ <strong>ऋणात्मक ढाल (−ω²) वाली सीधी रेखा</strong> है।</p>
+          </div>
+
+          <div class="box example" data-subtopic="13.6 कलांतर (Phase Differences: x–v = π/2, v–a = π/2, x–a = π)" data-subtopic-id="c11_13_2_3">
+            <span class="box-tag">📐 कला संबंध (Board &amp; NEET Gold!)</span>
+            <p>• वेग, विस्थापन से <strong>π/2 (90°) आगे</strong> रहता है।<br>• त्वरण, वेग से <strong>π/2 आगे</strong> तथा विस्थापन से <strong>π (180°) विपरीत कला</strong> में होता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 Triple-Synced x(t), v(t), a(t) Phase Lead Comparator Lab</span>
+          </div>
+          <canvas id="xvaCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="xvPlayBtn" onclick="toggleXvPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepXv(-15)">⏮</button>
+            <input type="range" id="xvScrub" class="sc-range" min="0" max="360" step="1" value="60" oninput="scrubXv(this.value)">
+            <button class="sc-btn" onclick="stepXv(15)">⏭</button>
+            <span class="sc-lbl" id="xvScrubLbl">ωt = 60°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>आयाम A (m) व कोणीय आवृत्ति ω:</label><input type="range" id="xvA" min="1" max="5" step="0.5" value="2" oninput="drawXvaSim()"><span class="val-pill" id="xvAVal">A=2.0m</span><input type="range" id="xvW" min="1" max="4" step="0.5" value="2" oninput="drawXvaSim()"><span class="val-pill" id="xvWVal">ω=2.0</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विस्थापन x (Blue)</small><strong id="xvX" style="color:var(--cyan)">+1.73 m</strong></div>
+            <div class="readout-item"><small>वेग v (Green, +90°)</small><strong id="xvV" style="color:var(--green)">+2.00 m/s</strong></div>
+            <div class="readout-item"><small>त्वरण a (Red, +180°)</small><strong id="xvAcc" style="color:var(--coral)">−6.93 m/s²</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>v = ±ω√(A²−x²)</strong> (v_max = ωA माध्य पर), <strong>a = −ω²x</strong> (a_max = ω²A चरम पर)। कलांतर: x व v में <strong>π/2</strong>, x व a में <strong>π (180°)</strong>। v–x ग्राफ = <strong>दीर्घवृत्त</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>SHM में वेग v = ±ω√(A² − x²) तथा त्वरण a = −ω²x के सूत्र व्युत्पन्न करें। इनके अधिकतम व न्यूनतम मान कहाँ होते हैं?<div class="en-block">Derive formulas for velocity v = ±ω√(A² − x²) and acceleration a = −ω²x in SHM. Where are they maximum and minimum?</div></li><li>विस्थापन (x), वेग (v) और त्वरण (a) के बीच कलांतर (Phase Difference) लिखें तथा तीनों के समय-ग्राफ एक साथ बनाएं।<div class="en-block">State phase differences among x, v, and a, and draw all three time-graphs aligned vertically.</div></li><li>एक कण 5 cm आयाम व 4 rad/s कोणीय आवृत्ति से SHM कर रहा है। v_max व a_max ज्ञात करें। (उत्तर: 20 cm/s, 80 cm/s²)<div class="en-block">A particle executes SHM with A = 5 cm and ω = 4 rad/s. Find v_max and a_max. (Ans: 20 cm/s, 80 cm/s²)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ENERGY IN SHM (KE, PE & TOTAL ENERGY) ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: SHM में ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: सरल आवर्त गति में ऊर्जा — गतिज (K), स्थितिज (U) व कुल ऊर्जा (E = ½kA²)</h2>
+        <div class="en-sub">U = ½kx² • K = ½k(A²−x²) • E = ½kA² (5-Mark Proof) • Energy Frequency = 2f • K = U at A/√2</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: U = ½kx² • K = ½k(A²−x²) • E = ½kA² = नियत • K=U @ x = ±A/√2</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="13.7 SHM में कुल ऊर्जा संरक्षण का प्रमाण (5-Mark Board Proof)" data-subtopic-id="c11_13_3_1">
+            <span class="box-tag">📐 ऊर्जा संरक्षण व्युत्पत्ति (Step-by-Step Reveal)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('enShmDeriv')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('enShmDeriv', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('enShmDeriv', false)">↺ Reset</button>
+            </div>
+            <div id="enShmDeriv">
+              <div class="deriv-step shown"><strong>1. स्थितिज ऊर्जा (PE):</strong> U = ∫₀ˣ kx dx = <strong>½ k x² = ½ m ω² A² sin²(ωt)</strong></div>
+              <div class="deriv-step"><strong>2. गतिज ऊर्जा (KE):</strong> K = ½ m v² = <strong>½ k (A² − x²) = ½ m ω² A² cos²(ωt)</strong></div>
+              <div class="deriv-step"><strong>3. कुल ऊर्जा E = K + U:</strong> ½ k(A² − x²) + ½ kx² = <strong>½ k A² = ½ m ω² A² (नियत!)</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="13.8 NEET महा-नियम: K = U @ x = ±A/√2 तथा ऊर्जा की आवृत्ति = 2f!" data-subtopic-id="c11_13_3_2">
+            <span class="box-tag">🔥 NEET 100% Guaranteed Facts</span>
+            <ul>
+              <li>यदि SHM की आवृत्ति <strong>f</strong> हो, तो K तथा U की दोलन आवृत्ति <strong>2f</strong> (दोगुनी!) होती है!</li>
+              <li>एक पूरे चक्र में औसत: <span class="dim-code">&lt;K&gt; = &lt;U&gt; = ½ E = ¼ k A²</span></li>
+              <li><strong>x = ±A/√2</strong> पर K = U = E/2 | <strong>x = ±A/2</strong> पर U = E/4, K = 3E/4!</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="13.9 कुल ऊर्जा E की आयाम (A²) व आवृत्ति (f²) पर निर्भरता" data-subtopic-id="c11_13_3_3">
+            <span class="box-tag">⚡ स्केलिंग नियम</span>
+            <p><strong>E = 2π² m f² A² ⇒ E ∝ A² तथा E ∝ f²</strong> (आयाम दोगुना ⇒ ऊर्जा 4 गुनी!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡ 3D SHM Energy Parabola (U, K, E vs x) &amp; Live Bar Audit Lab</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="scrubEnShm(0)">Mean (0)</button>
+              <button class="sbtn amber" onclick="scrubEnShm(70.7)">A/√2 (K=U!)</button>
+              <button class="sbtn danger" onclick="scrubEnShm(100)">Extreme (+A)</button>
+            </div>
+          </div>
+          <canvas id="eshmCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="es1PlayBtn" onclick="toggleEs1Play()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepEs1(-10)">⏮</button>
+            <input type="range" id="es1Scrub" class="sc-range" min="-100" max="100" step="0.5" value="70.7" oninput="scrubEnShm(this.value)">
+            <button class="sc-btn" onclick="stepEs1(10)">⏭</button>
+            <span class="sc-lbl" id="es1ScrubLbl">x = +0.71 A</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>गतिज ऊर्जा (K)</small><strong id="es1K" style="color:var(--green)">50.0% E</strong></div>
+            <div class="readout-item"><small>स्थितिज ऊर्जा (U)</small><strong id="es1U" style="color:var(--coral)">50.0% E</strong></div>
+            <div class="readout-item"><small>कुल ऊर्जा (E = K+U)</small><strong id="es1E" style="color:var(--yellow)">100.0% (Const)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>U = ½kx²</strong>, <strong>K = ½k(A²−x²)</strong>, <strong>E = ½kA² = नियत</strong>। <strong>x = ±A/√2</strong> पर K = U। K व U की आवृत्ति SHM की दोगुनी (<strong>2f</strong>) होती है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सिद्ध करें कि SHM में कण की कुल यांत्रिक ऊर्जा E = ½ kA² = ½ mω²A² सदैव नियत रहती है तथा K, U व E का विस्थापन x के साथ ग्राफ बनाएं। (5-Mark VVI Board Q!)<div class="en-block">Prove that total mechanical energy E = ½ kA² in SHM remains constant and plot K, U, and E vs displacement x. (5-Mark VVI Board Q!)</div></li><li>किस विस्थापन पर गतिज ऊर्जा (K) और स्थितिज ऊर्जा (U) बराबर होती हैं? (उत्तर: x = ±A/√2)<div class="en-block">At what displacement is Kinetic Energy equal to Potential Energy in SHM? (Ans: x = ±A/√2)</div></li><li>यदि किसी SHM की आवृत्ति 5 Hz हो, तो उसकी गतिज ऊर्जा (KE) किस आवृत्ति से दोलन करेगी? (उत्तर: 2f = 10 Hz!)<div class="en-block">If the frequency of an SHM is 5 Hz, at what frequency does its kinetic energy oscillate? (Ans: 2f = 10 Hz!)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: SPRING-BLOCK OSCILLATOR & COMBINATIONS ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: स्प्रिंग दोलक">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: स्प्रिंग–ब्लॉक दोलक, स्प्रिंग को काटना तथा श्रेणी–समानांतर संयोजन</h2>
+        <div class="en-sub">T = 2π√(m/k) • Spring Cutting (k ∝ 1/l) • Series vs Parallel Springs • Reduced Mass μ</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: T = 2π√(m/k) (g से स्वतंत्र!) • Series: k₁k₂/(k₁+k₂) • Parallel: k₁+k₂</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="13.10 स्प्रिंग दोलक का आवर्तकाल: T = 2π√(m/k) (g से स्वतंत्र!)" data-subtopic-id="c11_13_4_1">
+            <span class="box-tag">🌀 क्षैतिज व ऊर्ध्वाधर स्प्रिंग दोलक</span>
+            <div class="big-formula">T = 2π √(m / k) &nbsp;|&nbsp; f = (1/2π) √(k / m)</div>
+            <p>ऊर्ध्वाधर लटकी स्प्रिंग में भी गुरुत्व केवल साम्यावस्था को x₀ = mg/k नीचे सरकाता है — आवर्तकाल <strong>चंद्रमा व अंतरिक्ष (g = 0) में भी समान</strong> रहता है!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="13.11 स्प्रिंग को काटना (k · l = नियतांक ⇒ n बराबर टुकड़े ⇒ k' = nk)" data-subtopic-id="c11_13_4_2">
+            <span class="box-tag">✂️ स्प्रिंग कटिंग का NEET नियम</span>
+            <p>स्प्रिंग का बल नियतांक लंबाई के व्युत्क्रमानुपाती है: <strong>k · l = नियतांक</strong>!<br>n बराबर टुकड़ों में काटने पर प्रत्येक का बल नियतांक <strong>n गुना (k' = nk)</strong> हो जाता है और आवर्तकाल <strong>T/√n</strong>!</p>
+          </div>
+
+          <div class="box example" data-subtopic="13.12 श्रेणीक्रम (Series) व समानांतर (Parallel) स्प्रिंग संयोजन" data-subtopic-id="c11_13_4_3">
+            <span class="box-tag">🔗 स्प्रिंग संयोजन (प्रतिरोध का ठीक उल्टा!)</span>
+            <ul>
+              <li><strong>श्रेणीक्रम (Series):</strong> <span class="dim-code">1/k_s = 1/k₁ + 1/k₂</span> ⇒ <strong>k_s = k₁k₂/(k₁+k₂)</strong> (T बढ़ता है)</li>
+              <li><strong>समानांतर (Parallel):</strong> <span class="dim-code">k_p = k₁ + k₂</span> (बीच में दोनों ओर स्प्रिंग भी समानांतर है! T घटता है)</li>
+              <li><strong>दो द्रव्यमान m₁, m₂ के बीच स्प्रिंग:</strong> <span class="dim-code">T = 2π√(μ/k)</span>, जहाँ μ = m₁m₂/(m₁+m₂)!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌀 3D Spring–Block Oscillator &amp; Series vs Parallel Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="spTab_single" onclick="setSpMode('single')">🌀 Single (k)</button>
+              <button class="sim-tab" id="spTab_series" onclick="setSpMode('series')">🔗 Series (k/2)</button>
+              <button class="sim-tab" id="spTab_parallel" onclick="setSpMode('parallel')">🟰 Parallel (2k)</button>
+            </div>
+          </div>
+          <canvas id="spCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="spPlayBtn" onclick="toggleSpPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepSp(-15)">⏮</button>
+            <input type="range" id="spScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubSp(this.value)">
+            <button class="sc-btn" onclick="stepSp(15)">⏭</button>
+            <span class="sc-lbl" id="spScrubLbl">Phase: 0°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>द्रव्यमान m (kg) व स्प्रिंग k (N/m):</label><input type="range" id="spM" min="0.5" max="8" step="0.5" value="2" oninput="drawSpSim()"><span class="val-pill" id="spMVal">m=2.0 kg</span><input type="range" id="spK" min="20" max="200" step="10" value="80" oninput="drawSpSim()"><span class="val-pill" id="spKVal">k=80</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>तुल्य k_eq</small><strong id="spKeq" style="color:var(--cyan)">80 N/m</strong></div>
+            <div class="readout-item"><small>आवर्तकाल T = 2π√(m/k_eq)</small><strong id="spT" style="color:var(--yellow)">0.99 s</strong></div>
+            <div class="readout-item"><small>आवृत्ति f</small><strong id="spF" style="color:var(--green)">1.01 Hz</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>T = 2π√(m/k)</strong> (g से स्वतंत्र)। काटने पर <strong>k·l = नियत</strong>। श्रेणीक्रम <strong>1/k_s = 1/k₁ + 1/k₂</strong>, समानांतर <strong>k_p = k₁ + k₂</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>क्षैतिज व ऊर्ध्वाधर स्प्रिंग–ब्लॉक निकाय का आवर्तकाल T = 2π√(m/k) सिद्ध करें। क्या ऊर्ध्वाधर स्प्रिंग का आवर्तकाल g पर निर्भर करता है?<div class="en-block">Derive T = 2π√(m/k) for a spring-block system. Does the period of a vertical spring depend on g?</div></li><li>दो स्प्रिंगों (k₁, k₂) के श्रेणीक्रम (Series) तथा समानांतर क्रम (Parallel) संयोजन के तुल्य बल नियतांक का सूत्र लिखें।<div class="en-block">Write equivalent spring constant formulas for Series and Parallel combinations of two springs (k₁, k₂).</div></li><li>k बल नियतांक की एक स्प्रिंग को 2 बराबर टुकड़ों में काटा जाता है। प्रत्येक टुकड़े का नया बल नियतांक क्या होगा? (उत्तर: 2k)<div class="en-block">A spring of constant k is cut into 2 equal halves. What is the force constant of each half? (Ans: 2k)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SIMPLE PENDULUM & ACCELERATING LIFT ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: सरल लोलक">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: सरल लोलक (Simple Pendulum), सेकंड लोलक व त्वरित लिफ्ट में आवर्तकाल</h2>
+        <div class="en-sub">T = 2π√(L/g) (5-Mark Proof) • Seconds Pendulum (L ≈ 1 m) • Lift g_eff = g ± a • Infinite L (84.6 min)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: T = 2π√(L/g) • सेकंड लोलक: T = 2 s, L = 0.993 m • Lift: g_eff = g ± a</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="13.13 सरल लोलक के आवर्तकाल T = 2π√(L/g) की व्युत्पत्ति (5-Mark Proof)" data-subtopic-id="c11_13_5_1">
+            <span class="box-tag">📐 सरल लोलक व्युत्पत्ति (Step-by-Step Board Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('pnDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('pnDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('pnDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="pnDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (प्रत्यानयन बल):</strong> F = −m g sin θ (स्पर्शरेखीय घटक)</div>
+              <div class="deriv-step"><strong>Step 2 (छोटे कोण हेतु sin θ ≈ θ = x/L):</strong> a = −(g/L) x ⇒ <strong>ω² = g/L</strong></div>
+              <div class="deriv-step"><strong>Step 3 (आवर्तकाल):</strong> <strong>T = 2π / ω = 2π √(L / g)</strong> (गोलक के द्रव्यमान m से स्वतंत्र!)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="13.14 लिफ्ट व क्षैतिज त्वरित कार में सरल लोलक (g_eff)" data-subtopic-id="c11_13_5_2">
+            <span class="box-tag">🛗 प्रभावी गुरुत्व (Effective Gravity g_eff)</span>
+            <ul>
+              <li>लिफ्ट ऊपर त्वरित (+a): <strong>g_eff = g + a</strong> (T घटता है) | नीचे (−a): <strong>g_eff = g − a</strong> (T बढ़ता है)</li>
+              <li>मुक्त पतन / उपग्रह (a = g): <strong>g_eff = 0 ⇒ T = ∞</strong> (कोई दोलन नहीं!)</li>
+              <li>क्षैतिज त्वरित कार में: <span class="dim-code">g_eff = √(g² + a²)</span></li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="13.15 सेकंड लोलक (T = 2 s, L = 99.3 cm) व अनंत लंबाई लोलक (84.6 min)" data-subtopic-id="c11_13_5_3">
+            <span class="box-tag">⏱️ विशेष लोलक (Exam Direct!)</span>
+            <p>• <strong>सेकंड लोलक:</strong> T = 2 s ⇒ L = g/π² ≈ <strong>0.993 m (~1 m)</strong>।<br>• <strong>अनंत लंबाई (L → ∞):</strong> T = 2π√(R_E/g) ≈ <strong>84.6 मिनट!</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🕰️ 3D Simple Pendulum &amp; Gravity / Accelerating Lift Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="pnTab_earth" onclick="setPnMode('earth')">🌍 Earth (9.8)</button>
+              <button class="sim-tab" id="pnTab_moon" onclick="setPnMode('moon')">🌙 Moon (1.7)</button>
+              <button class="sim-tab" id="pnTab_up" onclick="setPnMode('up')">⬆️ Lift +a</button>
+              <button class="sim-tab" id="pnTab_dn" onclick="setPnMode('dn')">⬇️ Lift −a</button>
+            </div>
+          </div>
+          <canvas id="pnCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="pnPlayBtn" onclick="togglePnPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepPn(-15)">⏮</button>
+            <input type="range" id="pnScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubPn(this.value)">
+            <button class="sc-btn" onclick="stepPn(15)">⏭</button>
+            <span class="sc-lbl" id="pnScrubLbl">Swing: 0°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>लोलक की लंबाई (L, m):</label><input type="range" id="pnL" min="0.25" max="3.0" step="0.05" value="1.0" oninput="drawPnSim()"><span class="val-pill" id="pnLVal">L = 1.00 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रभावी g_eff</small><strong id="pnG" style="color:var(--cyan)">9.80 m/s²</strong></div>
+            <div class="readout-item"><small>आवर्तकाल T = 2π√(L/g)</small><strong id="pnT" style="color:var(--yellow)">2.01 s</strong></div>
+            <div class="readout-item"><small>अवस्था</small><strong id="pnNote" style="color:var(--green);font-size:0.9rem;">Seconds Pendulum!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>T = 2π√(L/g_eff)</strong> (m से स्वतंत्र)। सेकंड लोलक: <strong>T = 2 s, L ≈ 1 m</strong>। लिफ्ट में <strong>g_eff = g ± a</strong>, मुक्त पतन में <strong>T = ∞</strong>, अनंत लंबाई में <strong>84.6 min</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सरल लोलक (Simple Pendulum) के लिए आवर्तकाल T = 2π√(L/g) का सूत्र व्युत्पन्न करें (लघु कोण के लिए)। (5-Mark VVI Board Q!)<div class="en-block">Derive the time period T = 2π√(L/g) of a simple pendulum for small angular amplitudes. (5-Mark VVI Board Q!)</div></li><li>सेकंड लोलक (Seconds Pendulum) क्या है? पृथ्वी पर इसकी लंबाई लगभग 1 m (99.3 cm) कैसे आती है, गणना करें।<div class="en-block">What is a Seconds Pendulum? Calculate its length on Earth (~99.3 cm).</div></li><li>ऊपर या नीचे त्वरित लिफ्ट में तथा मुक्त पतन (Free Fall) में सरल लोलक के आवर्तकाल पर क्या प्रभाव पड़ता है?<div class="en-block">How does the period of a simple pendulum change in an accelerating lift (up/down) and in free fall?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: DAMPED, FORCED OSCILLATIONS & RESONANCE ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: अवमंदित-अनुनाद">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: मुक्त, अवमंदित (Damped), प्रणोदित (Forced) दोलन तथा अनुनाद (Resonance)</h2>
+        <div class="en-sub">Damping Force F_d = −bv • Exponential Decay A(t) = A₀e^(−bt/2m) • Forced Resonance (ω_d = ω₀)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: A(t) = A₀ e^(−bt/2m) • E(t) = E₀ e^(−bt/m) • अनुनाद: ω_d = ω₀</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.16 अवमंदित दोलन (Damped Oscillations: A = A₀ e^(−bt/2m))" data-subtopic-id="c11_13_6_1">
+            <span class="box-tag">📉 अवमंदित दोलन (घर्षण / वायु प्रतिरोध के कारण) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">A(t) = A₀ e<sup>−bt/(2m)</sup> &nbsp;|&nbsp; E(t) = E₀ e<sup>−bt/m</sup></div>
+            <p>अवमंदन बल <strong>F_d = −b v</strong> के कारण आयाम व यांत्रिक ऊर्जा समय के साथ चरघातांकी (Exponentially) रूप से घटते जाते हैं।</p>
+            <div class="en-block">Damping force F_d = −bv causes amplitude to decay as <strong>A₀e^(−bt/2m)</strong> and mechanical energy twice as fast: <strong>E₀e^(−bt/m)</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="13.17 प्रणोदित दोलन (Forced Oscillations) व अनुनाद (Resonance)" data-subtopic-id="c11_13_6_2">
+            <span class="box-tag">🔊 अनुनाद (Resonance — अधिकतम आयाम की अवस्था!)</span>
+            <div class="big-formula">अनुनाद शर्त: चालक आवृत्ति (ω_d) = स्वाभाविक आवृत्ति (ω₀)</div>
+            <p>कम अवमंदन (छोटा b) होने पर अनुनाद शिखर <strong>अत्यंत तीक्ष्ण व ऊँचा (Sharp &amp; Tall)</strong> होता है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="13.18 अनुनाद के व्यावहारिक उदाहरण (रेडियो, पुल, सोनोमीटर)" data-subtopic-id="c11_13_6_3">
+            <span class="box-tag">📻 दैनिक जीवन में अनुनाद</span>
+            <p>रेडियो/टीवी चैनल ट्यूनिंग, झूलते पुल पर सैनिकों का कदम न मिलाना, भूकंप में इमारतों का गिरना, और ध्वनि अनुनाद नली (Resonance Tube)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📉🔊 3D Damped Decay &amp; Sharp Resonance Peak Curve Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="dmTab_damp" onclick="setDmTab('damp')">📉 Damped Decay</button>
+              <button class="sim-tab" id="dmTab_res" onclick="setDmTab('res')">🔊 Resonance Peak</button>
+            </div>
+          </div>
+          <canvas id="dmCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="dmPlayBtn" onclick="toggleDmPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepDm(-5)">⏮</button>
+            <input type="range" id="dmScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubDm(this.value)">
+            <button class="sc-btn" onclick="stepDm(5)">⏭</button>
+            <span class="sc-lbl" id="dmScrubLbl">t = 50%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>अवमंदन गुणांक (Damping b):</label><input type="range" id="dmB" min="0.1" max="1.2" step="0.1" value="0.3" oninput="drawDmSim()"><span class="val-pill" id="dmBVal">b = 0.3 (Low)</span></div>
+          </div>
+          <div class="readout" id="dmReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>अवमंदित दोलन: <strong>A(t) = A₀e^(−bt/2m)</strong>, <strong>E(t) = E₀e^(−bt/m)</strong>। जब बाह्य आवृत्ति <strong>ω_d = ω₀</strong> हो जाए ⇒ <strong>अनुनाद (Resonance)</strong> (अधिकतम आयाम)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>मुक्त (Free), अवमंदित (Damped) तथा प्रणोदित (Forced) दोलनों की परिभाषा व उदाहरण लिखें।<div class="en-block">Define Free, Damped, and Forced oscillations with everyday examples.</div></li><li>अनुनाद (Resonance) क्या है? पुल पार करते समय सैनिकों को कदम मिलाकर न चलने की सलाह क्यों दी जाती है?<div class="en-block">What is Resonance? Why are soldiers ordered to break step while marching across a suspension bridge?</div></li><li>अवमंदित दोलन में आयाम समय के साथ किस प्रकार घटता है? सूत्र A(t) = A₀ e^(−bt/2m) लिखें।<div class="en-block">How does amplitude decay with time in damped oscillations? Write A(t) = A₀ e^(−bt/2m).</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch13NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch13NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch13NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch13NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 14.5 • SHM Displacement, Velocity & Acceleration at t = 1.5 s</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> कोई पिंड <strong>x(t) = 5.0 cos(2πt + π/4)</strong> (जहाँ x मीटर में व t सेकंड में है) समीकरण के अनुसार SHM कर रहा है। <strong>t = 1.5 s</strong> पर पिंड का (a) विस्थापन x, (b) वेग v, तथा (c) त्वरण a ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A body oscillates with SHM according to x(t) = 5.0 cos(2πt + π/4) m. At t = 1.5 s, calculate its (a) displacement x, (b) velocity v, and (c) acceleration a.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>तुलना से:</span> A = 5.0 m | ω = 2π rad/s | t = 1.5 s पर कला θ = 2π(1.5) + π/4 = <strong>3π + π/4</strong><br><span class='step'>(a) विस्थापन x:</span> 5.0 cos(3π + π/4) = −5.0 cos(π/4) = −5.0 × 0.707 = <strong>−3.54 m</strong><br><span class='step'>(b) वेग v = −Aω sin θ:</span> −5.0 × 2π × sin(3π + π/4) = −10π × (−0.707) = <strong>+22.21 m/s</strong><br><span class='step'>(c) त्वरण a = −ω²x:</span> −(2π)² × (−3.536) = +39.48 × 3.536 = <strong>+139.6 m/s²</strong><br><span class='ans-final'>✅ उत्तर: x = −3.54 m | v = +22.21 m/s | a = +139.6 m/s²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>At t = 1.5 s, phase θ = 3π + π/4 ⇒ (a) x = <strong>−3.54 m</strong>; (b) v = −Aω sin θ = <strong>+22.21 m/s</strong>; (c) a = −ω²x = <strong>+139.6 m/s²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">📈 Triple-Synced x–v–a Graph Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 14.9 • Spring Balance Scale & Unknown Mass Oscillation</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> किसी कमानीदार तुला (Spring Balance) का पैमाना <strong>0 से 50 kg</strong> तक अंकित है और पैमाने की लंबाई <strong>20 cm</strong> है। इस तुला से लटकाया गया कोई पिंड विस्थापित करके मुक्त करने पर <strong>T = 0.6 s</strong> के आवर्तकाल से दोलन करता है। पिंड का द्रव्यमान व भार ज्ञात करें। (g = 9.8 m/s²)
+              <div class="en-block"><strong>EN:</strong> A spring balance has a scale reading from 0 to 50 kg with a length of 20 cm. A body suspended from it oscillates with a period T = 0.6 s. What is the mass and weight of the body? (g = 9.8 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (स्प्रिंग का बल नियतांक k = F_max / x_max):</span><br>k = (50 × 9.8) / 0.20 m = 490 / 0.20 = <strong>2450 N/m</strong><br><span class='step'>Step 2 (T = 2π√(m/k) से द्रव्यमान m):</span><br>m = (k T²) / (4π²) = (2450 × 0.36) / 39.478 = 882 / 39.478 = <strong>22.34 kg</strong><br><span class='step'>भार W = mg:</span> 22.34 × 9.8 = <strong>218.9 N (≈ 219 N)</strong><br><span class='ans-final'>✅ उत्तर: द्रव्यमान = 22.34 kg | भार ≈ 219 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>k = (50 × 9.8)/0.20 = 2450 N/m ⇒ m = kT²/(4π²) = <strong>22.34 kg</strong> ⇒ Weight = mg = <strong>219 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🌀 3D Spring–Block Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 14.10 • Spring-Mass System (k = 1200 N/m, m = 3 kg, A = 2 cm)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>1200 N/m</strong> कमानी स्थिरांक की किसी स्प्रिंग से <strong>3 kg</strong> द्रव्यमान का पिंड जुड़ा है। इसे <strong>2.0 cm</strong> खींचकर छोड़ दिया जाता है। ज्ञात करें: (a) दोलन की आवृत्ति f, (b) अधिकतम वेग v_max, तथा (c) अधिकतम त्वरण a_max।
+              <div class="en-block"><strong>EN:</strong> A spring of constant 1200 N/m is attached to a 3 kg mass. It is pulled 2.0 cm to the side and released. Determine (a) frequency of oscillation f, (b) maximum speed v_max, and (c) maximum acceleration a_max.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (कोणीय आवृत्ति ω = √(k/m)):</span> √(1200 / 3) = √400 = <strong>20 rad/s</strong><br><span class='step'>(a) आवृत्ति f = ω / (2π):</span> 20 / 6.283 = <strong>3.18 Hz</strong><br><span class='step'>(b) अधिकतम वेग v_max = ω A:</span> 20 × 0.02 m = <strong>0.40 m/s</strong><br><span class='step'>(c) अधिकतम त्वरण a_max = ω² A:</span> 400 × 0.02 = <strong>8.0 m/s²</strong><br><span class='ans-final'>✅ उत्तर: f = 3.18 Hz | v_max = 0.40 m/s | a_max = 8.0 m/s²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ω = √(1200/3) = 20 rad/s ⇒ (a) f = <strong>3.18 Hz</strong>; (b) v_max = ωA = <strong>0.40 m/s</strong>; (c) a_max = ω²A = <strong>8.0 m/s²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🌀 3D Spring Oscillator Lab देखें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 14.13 • Simple Pendulum Taken from Earth to Moon</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> पृथ्वी के पृष्ठ पर किसी सरल लोलक का आवर्तकाल <strong>3.5 s</strong> है (g_e = 9.8 m/s²)। यदि इसे चंद्रमा के पृष्ठ पर ले जाया जाए (जहाँ <strong>g_m = 1.7 m/s²</strong> है), तो चंद्रमा पर इसका आवर्तकाल (T_m) क्या होगा?
+              <div class="en-block"><strong>EN:</strong> A simple pendulum has a time period of 3.5 s on the surface of the Earth (g_e = 9.8 m/s²). What is its time period on the surface of the Moon where g_m = 1.7 m/s²?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र T = 2π√(L/g) ⇒ T ∝ 1/√g (L नियत):</span><br>T_m / T_e = √(g_e / g_m) = √(9.8 / 1.7) = √5.765 = <strong>2.40</strong><br>⇒ T_m = 3.5 × 2.40 = <strong>8.40 s</strong><br><span class='ans-final'>✅ उत्तर: चंद्रमा पर आवर्तकाल T_m = 8.40 s (धीमा हो जाएगा!)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>T_m = T_e √(g_e / g_m) = 3.5 × √(9.8 / 1.7) = <strong>8.40 s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4);setPnMode('moon')">🌙 3D Moon Pendulum Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 14.15 • Engine Piston SHM (Stroke = 1.0 m)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> किसी इंजन के सिलेंडर में पिस्टन का स्ट्रोक (अर्थात् <strong>2A = 1.0 m</strong>) है। यदि पिस्टन <strong>200 rad/min</strong> की कोणीय आवृत्ति से सरल आवर्त गति करे, तो उसकी <strong>अधिकतम चाल (v_max)</strong> m/s में ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> The piston in the cylinder head of a locomotive has a stroke (twice the amplitude, 2A) of 1.0 m. If it moves with SHM at angular frequency 200 rad/min, what is its maximum speed in m/s?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>⚠️ ध्यान दें (स्ट्रोक = 2A):</span> आयाम A = 1.0 / 2 = <strong>0.50 m</strong><br>कोणीय आवृत्ति ω = 200 / 60 = <strong>10/3 rad/s</strong><br><span class='step'>अधिकतम चाल v_max = ω · A:</span> (10/3) × 0.50 = 5 / 3 = <strong>1.67 m/s</strong> (= 100 m/min)<br><span class='ans-final'>✅ उत्तर: पिस्टन की अधिकतम चाल = 1.67 m/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Stroke = 2A = 1.0 m ⇒ A = 0.50 m; ω = 200/60 = 10/3 rad/s ⇒ v_max = ωA = <strong>1.67 m/s</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 14.16 • Simple Pendulum in an Accelerating Lift</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>1.0 m</strong> लंबाई का एक सरल लोलक (g = 9.8 m/s²) एक लिफ्ट की छत से लटका है। लोलक का आवर्तकाल ज्ञात करें जब लिफ्ट: (a) स्थिर हो, (b) <strong>2.2 m/s²</strong> से ऊपर त्वरित हो, (c) <strong>1.8 m/s²</strong> से नीचे त्वरित हो, तथा (d) तार टूटकर मुक्त पतन करे।
+              <div class="en-block"><strong>EN:</strong> A simple pendulum of length 1.0 m (g = 9.8 m/s²) hangs inside a lift. Find its time period when the lift (a) is at rest, (b) accelerates upward at 2.2 m/s², (c) accelerates downward at 1.8 m/s², and (d) falls freely.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) स्थिर (g_eff = 9.8):</span> T₀ = 2π√(1.0 / 9.8) = <strong>2.01 s</strong><br><span class='step'>(b) ऊपर त्वरित (g_eff = g + a = 12.0 m/s²):</span> T_up = 2π√(1.0 / 12.0) = <strong>1.81 s</strong> (तेज़!)<br><span class='step'>(c) नीचे त्वरित (g_eff = g − a = 8.0 m/s²):</span> T_dn = 2π√(1.0 / 8.0) = <strong>2.22 s</strong> (धीमा!)<br><span class='step'>(d) मुक्त पतन (g_eff = g − g = 0):</span> <strong>T = अनंत (∞)</strong> — लोलक दोलन नहीं करेगा!<br><span class='ans-final'>✅ उत्तर: (a) 2.01 s | (b) 1.81 s | (c) 2.22 s | (d) ∞</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) Rest: <strong>2.01 s</strong>; (b) Up (g+a=12): <strong>1.81 s</strong>; (c) Down (g−a=8): <strong>2.22 s</strong>; (d) Free fall (g_eff=0): <strong>∞</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4);setPnMode('up')">🛗 3D Lift Pendulum Lab खोलें (Slide 5)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your fair notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: एक सेकंड लोलक (T = 2 s) को चंद्रमा (g_m = g/6) पर ले जाया जाए, तो उसका नया आवर्तकाल क्या होगा? (उत्तर: 2√6 ≈ 4.90 s)<div class="en-block">If a seconds pendulum (T = 2 s) is taken to the Moon (g_m = g/6), find its new time period. (Ans: 2√6 ≈ 4.90 s)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + SHM TIME-FRACTION PHASOR LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D SHM Time-Fraction Phasor Lab)</h2><div class="en-sub">High-Yield Oscillations PYQs • Why 0 → A/2 Takes T/12 While A/2 → A Takes T/6!</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tf-lab-card" id="timeFracSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">⏱️ NEET Visual Lab: Why 0 → A/2 = T/12 (30°) &amp; A/2 → A = T/6 (60°)!</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">माध्य स्थिति के पास चाल <strong>अधिकतम (ωA)</strong> होती है, इसलिए पहला आधा रास्ता (0→A/2) मात्र <strong>30° = T/12</strong> में पार हो जाता है, जबकि दूसरा आधा (A/2→A) <strong>दोगुना समय 60° = T/6</strong> लेता है!</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn success" onclick="scrubTf(30)">0 → A/2 (30° = T/12)</button>
+            <button class="sbtn amber" onclick="scrubTf(45)">A/√2 (45° = T/8)</button>
+            <button class="sbtn danger" onclick="scrubTf(90)">Peak A (90° = T/4)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विस्थापन x / A</small><strong id="tfX" style="color:var(--cyan)">0.50 A (A/2)</strong></div>
+            <div class="readout-item"><small>बीता समय (T में)</small><strong id="tfTime" style="color:var(--green)">T / 12 (30°)</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="tfCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="tfPlayBtn" onclick="toggleTfPlay()">▶ Sweep 0→A</button>
+            <button class="sc-btn" onclick="stepTf(-5)">⏮</button>
+            <input type="range" id="tfScrub" class="sc-range" min="0" max="90" step="1" value="30" oninput="scrubTf(this.value)">
+            <button class="sc-btn" onclick="stepTf(5)">⏭</button>
+            <span class="sc-lbl" id="tfScrubLbl">θ = 30°</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch13NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch13NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch13NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch13NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Time Taken from 0 → A/2 vs A/2 → A (Not Equal!)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> आवर्तकाल <strong>T = 12 s</strong> के साथ SHM करते एक कण को (a) माध्य स्थिति से आधे आयाम तक (<strong>0 → A/2</strong>) तथा (b) आधे आयाम से चरम बिंदु तक (<strong>A/2 → A</strong>) जाने में लगने वाले समय t₁ व t₂ तथा उनका अनुपात ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A particle executes SHM with time period T = 12 s. Find times t₁ (from x = 0 to A/2) and t₂ (from A/2 to A), and the ratio t₁ : t₂.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>समीकरण x = A sin(ωt) में x = A/2 रखने पर:</span><br>sin(ωt₁) = ½ ⇒ ωt₁ = π/6 ⇒ (2π/T) t₁ = π/6 ⇒ <strong>t₁ = T / 12 = 12/12 = 1 s</strong><br><span class='step'>0 → A जाने का कुल समय = T / 4 = 3 s:</span><br>अतः A/2 → A का समय <strong>t₂ = T/4 − T/12 = T / 6 = 2 s</strong> (अनुपात t₁ : t₂ = <strong>1 : 2</strong>!)<br><span class='ans-final'>✅ उत्तर: t₁ = 1 s (T/12) | t₂ = 2 s (T/6) | अनुपात = 1 : 2</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>0 → A/2 takes <strong>T/12 = 1 s</strong> (30° on phasor circle); A/2 → A takes <strong>T/6 = 2 s</strong> (60° on phasor circle) ⇒ Ratio <strong>1 : 2</strong>!</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToTimeLab()">⏱️ ऊपर 3D SHM Time-Fraction Phasor Lab में लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Displacement Where KE = PE & Where KE = 3 PE</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>A = 4 cm</strong> आयाम से SHM करते कण के किस विस्थापन x पर (a) गतिज ऊर्जा व स्थितिज ऊर्जा <strong>बराबर (KE = PE)</strong> होंगी, तथा (b) गतिज ऊर्जा स्थितिज ऊर्जा की <strong>तीन गुनी (KE = 3 PE)</strong> होगी?
+              <div class="en-block"><strong>EN:</strong> For a particle in SHM with amplitude A = 4 cm, at what displacement x is (a) KE = PE, and (b) KE = 3 PE?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) KE = PE ⇒ ½k(A² − x²) = ½kx² ⇒ 2x² = A²:</span><br>x = ± A / √2 = ± 4 / 1.414 = <strong>± 2.83 cm</strong><br><span class='step'>(b) KE = 3 PE ⇒ A² − x² = 3x² ⇒ 4x² = A²:</span><br>x = ± A / 2 = <strong>± 2.0 cm</strong><br><span class='ans-final'>✅ उत्तर: (a) ±2.83 cm (A/√2) | (b) ±2.0 cm (A/2)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) KE = PE ⇒ x = ±A/√2 = <strong>±2.83 cm</strong>. (b) KE = 3PE ⇒ x = ±A/2 = <strong>±2.0 cm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">⚡ 3D SHM Energy Parabola Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Find Amplitude A & Period T from v₁, v₂ at x₁, x₂</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> SHM करते किसी कण का वेग विस्थापन <strong>x₁ = 3 cm</strong> पर <strong>v₁ = 8 cm/s</strong> तथा विस्थापन <strong>x₂ = 4 cm</strong> पर <strong>v₂ = 6 cm/s</strong> है। कण का (a) आवर्तकाल T तथा (b) आयाम A ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A particle in SHM has speed v₁ = 8 cm/s at x₁ = 3 cm and v₂ = 6 cm/s at x₂ = 4 cm. Calculate its (a) time period T and (b) amplitude A.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET सीधा सूत्र ω = √[(v₁² − v₂²) / (x₂² − x₁²)]:</span><br>ω = √[(8² − 6²) / (4² − 3²)] = √[(64 − 36) / (16 − 9)] = √(28 / 7) = √4 = <strong>2 rad/s</strong><br><span class='step'>(a) आवर्तकाल T = 2π / ω:</span> 2π / 2 = <strong>π ≈ 3.14 s</strong><br><span class='step'>(b) आयाम A = √[x₁² + (v₁/ω)²]:</span> √(3² + 4²) = <strong>5 cm</strong><br><span class='ans-final'>✅ उत्तर: T = π (3.14 s) | आयाम A = 5 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ω = √[(64−36)/(16−9)] = 2 rad/s ⇒ T = 2π/ω = <strong>π (3.14 s)</strong>; A = √(3² + 4²) = <strong>5 cm</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Spring Cut into 3 Equal Parts & Connected in Parallel</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> एक स्प्रिंग–ब्लॉक निकाय का आवर्तकाल <strong>T</strong> है। यदि उसी स्प्रिंग को <strong>3 बराबर टुकड़ों</strong> में काटकर तीनों को <strong>समानांतर क्रम (Parallel)</strong> में जोड़कर वही द्रव्यमान m लटका दें, तो नया आवर्तकाल T' क्या होगा?
+              <div class="en-block"><strong>EN:</strong> A spring-mass oscillator has period T. If the spring is cut into 3 equal parts and all three are connected in parallel with the same mass m, what is the new period T'?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (काटने पर k ∝ 1/l):</span> 3 बराबर टुकड़े करने पर प्रत्येक का बल नियतांक <strong>k' = 3k</strong><br><span class='step'>Step 2 (तीनों समानांतर क्रम में):</span> k_eq = 3k + 3k + 3k = <strong>9 k</strong><br><span class='step'>Step 3 (नया आवर्तकाल T' = 2π√(m / 9k)):</span> <strong>T' = T / 3</strong> (सामान्यतः n टुकड़े समानांतर ⇒ <strong>T / n</strong>!)<br><span class='ans-final'>✅ उत्तर: नया आवर्तकाल T' = T / 3</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Each of 3 cut parts has k' = 3k; in parallel k_eq = 9k ⇒ T' = T/√9 = <strong>T / 3</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3);setSpMode('parallel')">🌀 3D Parallel Spring Lab देखें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • % Change in Pendulum Length (+21% & +2% Clock Loss)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> (a) यदि सरल लोलक की लंबाई <strong>21% बढ़ा</strong> दी जाए, तो आवर्तकाल में कितने प्रतिशत वृद्धि होगी?<br>(b) यदि लंबाई मात्र <strong>2% बढ़े</strong>, तो लोलक घड़ी प्रतिदिन (86,400 s) कितने सेकंड सुस्त हो जाएगी?
+              <div class="en-block"><strong>EN:</strong> (a) If a simple pendulum's length increases by 21%, find the % increase in its time period. (b) If length increases by 2%, how many seconds per day does the clock lose?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) बड़े परिवर्तन (+21%) हेतु सटीक सूत्र (T ∝ √L):</span><br>L' = 1.21 L ⇒ T' = √1.21 T = <strong>1.10 T</strong> ⇒ वृद्धि = <strong>+10%</strong> (न कि 10.5%!)<br><span class='step'>(b) छोटे परिवर्तन (+2%) हेतु ΔT/T = ½ (ΔL/L) = +1%:</span><br>प्रतिदिन हानि = 1% × 86,400 s = <strong>864 सेकंड/दिन</strong><br><span class='ans-final'>✅ उत्तर: (a) +10% | (b) 864 सेकंड/दिन सुस्त</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) T' = √1.21 T = 1.10 T ⇒ <strong>+10% exact</strong>. (b) ΔT/T = ½(2%) = +1% ⇒ loses <strong>864 s/day</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Two Pendulums (100 cm & 121 cm) Coming Back in Phase</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>100 cm</strong> तथा <strong>121 cm</strong> लंबाई के दो सरल लोलक एक साथ समान कला (In Phase) में दोलन प्रारंभ करते हैं। छोटे लोलक के कितने न्यूनतम दोलनों के बाद वे दोनों पुनः <strong>एक साथ समान कला में</strong> होंगे?
+              <div class="en-block"><strong>EN:</strong> Two simple pendulums of lengths 100 cm and 121 cm start oscillating together in phase. After how many minimum oscillations of the shorter pendulum will they be in phase again?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>आवर्तकालों का अनुपात T₁ / T₂ = √(L₁ / L₂):</span> √(100 / 121) = <strong>10 / 11</strong><br><span class='step'>पुनः समान कला हेतु (तेज़ लोलक n दोलन, धीमा n−1 दोलन):</span><br>n T₁ = (n − 1) T₂ ⇒ n / (n − 1) = T₂ / T₁ = 11 / 10<br>⇒ 10 n = 11 n − 11 ⇒ <strong>n = 11 दोलन</strong> (छोटे लोलक के; बड़े के 10 दोलन!)<br><span class='ans-final'>✅ उत्तर: छोटे लोलक के 11 दोलनों के बाद!</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>T₁/T₂ = √(100/121) = 10/11. Setting nT₁ = (n−1)T₂ gives n/(n−1) = 11/10 ⇒ <strong>n = 11 oscillations</strong> of the shorter pendulum!</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: यदि सरल लोलक की लंबाई 44% बढ़ा दी जाए, तो आवर्तकाल में सटीक प्रतिशत वृद्धि ज्ञात करें। (उत्तर: +20%)<div class="en-block">NEET Challenge: If the length of a simple pendulum is increased by 44%, find the exact % increase in its time period. (Ans: +20%)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & PENDULUM LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व सरल लोलक लैब वाइवा (Conceptual &amp; Lab Viva)</h2><div class="en-sub">Girl on Swing • Leaking Bob • Zero-g Spring vs Pendulum • L–T² Practical Viva • Infinite L</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Simple Pendulum Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch13Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch13Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch13Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch13Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Girl Standing Up on a Swinging Jhula (Swing)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> झूले पर बैठकर झूल रही कोई लड़की यदि अचानक झूले पर <strong>खड़ी हो जाए</strong>, तो झूले के आवर्तकाल पर क्या प्रभाव पड़ेगा?
+              <div class="en-block"><strong>EN:</strong> A girl sitting on a swing suddenly stands up while swinging. How does the time period of the swing change?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            खड़ी होने पर लड़की का <strong>द्रव्यमान केंद्र (Centre of Mass) ऊपर उठ जाता है</strong>, जिससे निलंबन बिंदु से प्रभावी लंबाई <strong>L घट जाती है</strong>। चूँकि <strong>T = 2π√(L/g)</strong> ⇒ आवर्तकाल <strong>घट जाएगा (झूला तेज़ चलेगा!)</strong>।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Standing up raises her <strong>Centre of Mass</strong>, reducing the effective length L from the pivot. Since T ∝ √L, the time period <strong>decreases (swings faster!)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Classic • Hollow Pendulum Bob Filled with Water Leaking Slowly</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> यदि पानी से भरे किसी खोखले गोलक (Hollow Bob) की तली में एक छोटा छेद कर दें जिससे पानी धीरे-धीरे टपकता रहे, तो लोलक के आवर्तकाल पर क्या प्रभाव पड़ेगा?
+              <div class="en-block"><strong>EN:</strong> A hollow spherical bob filled with water has a tiny hole at the bottom so water leaks out slowly. How does the pendulum's time period change until it is completely empty?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            जैसे-जैसे पानी टपकता है, पहले द्रव्यमान केंद्र (COM) <strong>नीचे खिसकता है</strong> (L बढ़ता है ⇒ <strong>T पहले बढ़ता है</strong>)। आधा खाली होने के बाद COM पुनः केंद्र की ओर <strong>ऊपर उठता है</strong> (L घटता है ⇒ <strong>T घटता है</strong>) और पूरा खाली होने पर अपने प्रारंभिक मान पर लौट आता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>As water drains, the COM first moves <strong>downward</strong> (L↑ ⇒ T increases), then rises <strong>back to the center</strong> once mostly empty (L↓ ⇒ T decreases back to original value)!</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Does a Vertical Spring Period Depend on Gravity g?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> यदि एक स्प्रिंग–ब्लॉक दोलक और एक सरल लोलक दोनों को <strong>चंद्रमा या अंतरिक्ष स्टेशन (g = 0)</strong> पर ले जाया जाए, तो किसका आवर्तकाल बदलेगा और किसका नहीं?
+              <div class="en-block"><strong>EN:</strong> If both a spring-mass oscillator and a simple pendulum are taken to the Moon or ISS (g = 0), which period changes and which stays the same?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>स्प्रिंग–ब्लॉक दोलक (T = 2π√(m/k)):</strong> g पर निर्भर नहीं करता — अतः चंद्रमा व अंतरिक्ष (g = 0) में भी <strong>आवर्तकाल वही रहेगा!</strong> (गुरुत्व केवल माध्य स्थिति को थोड़ा नीचे सरकाता है)।<br>• <strong>सरल लोलक (T = 2π√(L/g)):</strong> चंद्रमा पर √6 गुना बढ़ जाएगा और अंतरिक्ष (g = 0) में <strong>अनंत (दोलन बंद!)</strong>।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Spring Oscillator (2π√(m/k)):</strong> Independent of g — period stays <strong>unchanged</strong> even in zero-g!<br>• <strong>Simple Pendulum (2π√(L/g)):</strong> Increases by √6 on Moon and stops (T = ∞) in ISS.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Soldiers Break Step While Crossing a Suspension Bridge</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> झूलते पुल (Suspension Bridge) को पार करते समय सैनिकों को <strong>कदम से कदम मिलाकर (Marching) न चलने</strong> का आदेश क्यों दिया जाता है?
+              <div class="en-block"><strong>EN:</strong> Why are marching soldiers ordered to break step while crossing a suspension bridge?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            यदि सैनिकों के कदमताल की आवृत्ति पुल की <strong>स्वाभाविक आवृत्ति (Natural Frequency)</strong> के बराबर हो जाए, तो <strong>अनुनाद (Resonance)</strong> के कारण पुल के दोलनों का आयाम अत्यधिक बढ़कर पुल टूट सकता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>If their marching frequency matches the bridge's natural frequency, <strong>Resonance</strong> occurs, amplifying oscillations dangerously enough to collapse the bridge.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Simple Pendulum (L vs T² Graph & Small Angle)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में <strong>सरल लोलक प्रयोग</strong> में (a) कोणीय आयाम 5°–10° से छोटा क्यों रखते हैं, तथा (b) L बनाम T² ग्राफ की ढाल (Slope) से g कैसे ज्ञात करते हैं?
+              <div class="en-block"><strong>EN:</strong> In the Class 11 Simple Pendulum Lab practical, (a) why is angular amplitude kept small (<10°), and (b) how is g calculated from the L vs T² graph?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • (a) केवल छोटे कोणों के लिए <strong>sin θ ≈ θ</strong> सत्य होता है, तभी गति शुद्ध SHM (a ∝ −θ) होती है।<br>• (b) T² = (4π²/g) L ⇒ L बनाम T² ग्राफ एक <strong>सीधी रेखा</strong> होती है जिसकी ढाल <strong>Slope = L/T² = g/(4π²)</strong> ⇒ <strong>g = 4π² × Slope</strong>!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• (a) Only for small angles does <strong>sin θ ≈ θ</strong> hold, making motion true SHM.<br>• (b) Plotting L vs T² gives a straight line with slope L/T² ⇒ <strong>g = 4π² × (L/T²)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Pendulum of Infinite Length (L → ∞)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> यदि पृथ्वी पर एक <strong>अनंत लंबाई (L → ∞)</strong> का सरल लोलक बनाया जाए, तो क्या उसका आवर्तकाल अनंत होगा? सही मान बताएं।
+              <div class="en-block"><strong>EN:</strong> If a simple pendulum of infinite length (L → ∞) is constructed on Earth, is its time period infinite? What is its actual value?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>नहीं, अनंत नहीं होता!</strong> बड़ी लंबाई हेतु सटीक सूत्र है: <strong>T = 2π √[1 / (g(1/L + 1/R_E))]</strong>। जब L → ∞, तो 1/L → 0 ⇒ <strong>T = 2π√(R_E / g) ≈ 84.6 मिनट!</strong> (पृथ्वी के निकट उपग्रह व पृथ्वी-सुरंग SHM के बराबर!)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>No!</strong> Using the exact formula T = 2π/√[g(1/L + 1/R_E)], as L → ∞, <strong>T = 2π√(R_E/g) ≈ 84.6 min</strong>!</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व सरल लोलक लैब वाइवा (Simple Pendulum L–T² Practical Viva) उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Simple Pendulum Lab Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 13 (दोलन) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 13 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 13: Oscillations — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch13Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch13_oscillations_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D SHM PHASOR CIRCLE & SINE WAVE TRACER (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let ph1Deg = 45, ph1Playing = true;
+  function togglePh1Play() { ph1Playing = !ph1Playing; syncPlayBtn('ph1PlayBtn', ph1Playing); }
+  function scrubPh1(d) { ph1Playing = false; syncPlayBtn('ph1PlayBtn', false); ph1Deg = +d; drawPhasorSim(); }
+  function stepPh1(d) { const nv = (Math.round(ph1Deg) + d + 360) % 360; document.getElementById('ph1Scrub').value = nv; scrubPh1(nv); }
+  function drawPhasorSim() {
+    const A = +document.getElementById('ph1A').value, phiDeg = +document.getElementById('ph1Phi').value;
+    const totDeg = (ph1Deg + phiDeg) % 360, rad = totDeg * Math.PI / 180;
+    const yVal = A * Math.sin(rad), vSign = Math.cos(rad);
+
+    document.getElementById('ph1AVal').textContent = `A = ${A} cm`;
+    document.getElementById('ph1PhiVal').textContent = `φ = ${phiDeg}°`;
+    document.getElementById('ph1Y').textContent = `${yVal >= 0 ? '+' : ''}${yVal.toFixed(2)} cm`;
+    document.getElementById('ph1Ang').textContent = `${Math.round(totDeg)}°`;
+    document.getElementById('ph1Dir').textContent = vSign >= 0 ? '↑ Upward (+v)' : '↓ Downward (−v)';
+    document.getElementById('ph1Scrub').value = Math.round(ph1Deg % 360);
+    document.getElementById('ph1ScrubLbl').textContent = `θ = ${Math.round(ph1Deg % 360)}°`;
+
+    const c = document.getElementById('phCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left: Reference Circle (Phasor)
+    const cx = c.width * 0.22, cy = c.height * 0.50, rPx = (A / 10) * 76;
+    ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx - rPx - 12, cy); ctx.lineTo(c.width - 14, cy); ctx.moveTo(cx, cy - rPx - 12); ctx.lineTo(cx, cy + rPx + 12); ctx.stroke();
+
+    const px = cx + rPx * Math.cos(rad), py = cy - rPx * Math.sin(rad);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+
+    // Right: Projection Sine Wave y(t) = A sin(ωt + φ)
+    const wx0 = c.width * 0.44, wSpan = c.width - wx0 - 16;
+    // Horizontal projection dashed line from circle to wave start!
+    ctx.strokeStyle = 'rgba(52,211,153,0.65)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(wx0, py); ctx.stroke(); ctx.setLineDash([]);
+
+    // Vertical SHM Oscillator track at wx0
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(wx0, cy - 82); ctx.lineTo(wx0, cy + 82); ctx.stroke();
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(wx0, py, 8, 0, Math.PI * 2); ctx.fill();
+
+    // Live Scrolling Sine Curve to the right of wx0
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 70; i++) {
+      const u = i / 70, ang = rad - u * Math.PI * 2;
+      const sx = wx0 + u * wSpan, sy = cy - rPx * Math.sin(ang);
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Reference Circle', cx - 44, 18);
+    ctx.fillStyle = '#34d399'; ctx.fillText('SHM Projection y = A sin(ωt + φ)', wx0 + 8, 18);
+  }
+
+  // ============================================================================
+  // SIM 2: TRIPLE-SYNCED x(t), v(t), a(t) PHASE LEAD COMPARATOR LAB
+  // ============================================================================
+  let xvDeg = 60, xvPlaying = true;
+  function toggleXvPlay() { xvPlaying = !xvPlaying; syncPlayBtn('xvPlayBtn', xvPlaying); }
+  function scrubXv(d) { xvPlaying = false; syncPlayBtn('xvPlayBtn', false); xvDeg = +d; drawXvaSim(); }
+  function stepXv(d) { const nv = (Math.round(xvDeg) + d + 360) % 360; document.getElementById('xvScrub').value = nv; scrubXv(nv); }
+  function drawXvaSim() {
+    const A = +document.getElementById('xvA').value, w = +document.getElementById('xvW').value;
+    const rad = xvDeg * Math.PI / 180;
+    const x = A * Math.sin(rad), v = A * w * Math.cos(rad), a = -A * w * w * Math.sin(rad);
+
+    document.getElementById('xvAVal').textContent = `A=${A.toFixed(1)}m`;
+    document.getElementById('xvWVal').textContent = `ω=${w.toFixed(1)}`;
+    document.getElementById('xvX').textContent = `${x >= 0 ? '+' : ''}${x.toFixed(2)} m`;
+    document.getElementById('xvV').textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)} m/s`;
+    document.getElementById('xvAcc').textContent = `${a >= 0 ? '+' : ''}${a.toFixed(2)} m/s²`;
+    document.getElementById('xvScrub').value = Math.round(xvDeg % 360);
+    document.getElementById('xvScrubLbl').textContent = `ωt = ${Math.round(xvDeg % 360)}°`;
+
+    const c = document.getElementById('xvaCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const ox = 56, gw = c.width - ox - 16;
+    const rows = [
+      { cy: 40, fn: (r) => Math.sin(r), col: '#38bdf8', lbl: 'x(t)', val: Math.sin(rad) },
+      { cy: 112, fn: (r) => Math.cos(r), col: '#34d399', lbl: 'v (+90°)', val: Math.cos(rad) },
+      { cy: 184, fn: (r) => -Math.sin(r), col: '#fb7185', lbl: 'a (+180°)', val: -Math.sin(rad) }
+    ];
+    const ampPx = 24;
+    const curX = ox + ((xvDeg % 360) / 360) * gw;
+
+    // Vertical Sync Cursor Line across all 3 graphs!
+    ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(curX, 10); ctx.lineTo(curX, c.height - 10); ctx.stroke(); ctx.setLineDash([]);
+
+    rows.forEach(rw => {
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ox, rw.cy); ctx.lineTo(ox + gw, rw.cy); ctx.stroke();
+      ctx.strokeStyle = rw.col; ctx.lineWidth = 2.8; ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        const rr = (i / 72) * Math.PI * 2, px = ox + (i / 72) * gw, py = rw.cy - rw.fn(rr) * ampPx;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(curX, rw.cy - rw.val * ampPx, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rw.col; ctx.font = 'bold 11px sans-serif'; ctx.fillText(rw.lbl, 4, rw.cy + 4);
+    });
+  }
+
+  // ============================================================================
+  // SIM 3: 3D SHM ENERGY PARABOLA (U, K, E vs x) & LIVE BAR AUDIT LAB
+  // ============================================================================
+  let es1Ang = 45, es1Playing = true;
+  function toggleEs1Play() { es1Playing = !es1Playing; syncPlayBtn('es1PlayBtn', es1Playing); }
+  function scrubEnShm(xPct) {
+    es1Playing = false; syncPlayBtn('es1PlayBtn', false);
+    const xf = Math.max(-1, Math.min(1, (+xPct) / 100));
+    es1Ang = Math.asin(xf) * 180 / Math.PI;
+    drawEnShmSim(xf);
+  }
+  function stepEs1(d) {
+    const sl = document.getElementById('es1Scrub');
+    const nv = Math.max(-100, Math.min(100, (+sl.value) + d));
+    sl.value = nv; scrubEnShm(nv);
+  }
+  function drawEnShmSim(forceXf = null) {
+    const xf = forceXf !== null ? forceXf : Math.sin(es1Ang * Math.PI / 180);
+    const uFrac = xf * xf, kFrac = 1 - uFrac;
+    document.getElementById('es1K').textContent = (kFrac * 100).toFixed(1) + '% E';
+    document.getElementById('es1U').textContent = (uFrac * 100).toFixed(1) + '% E';
+    document.getElementById('es1Scrub').value = (xf * 100).toFixed(1);
+    document.getElementById('es1ScrubLbl').textContent = `x = ${xf >= 0 ? '+' : ''}${xf.toFixed(2)} A`;
+
+    const c = document.getElementById('eshmCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 62%: Energy Parabolas U = x^2 (Red), K = 1-x^2 (Green), Total E = 1 (Yellow line)!
+    const ox = 28, oy = c.height - 28, gw = c.width * 0.56, gh = oy - 26;
+    const gx = (v) => ox + ((v + 1) / 2) * gw, gy = (e) => oy - e * gh;
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.moveTo(gx(0), 20); ctx.lineTo(gx(0), oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('−A', gx(-1) - 6, oy + 14); ctx.fillText('0', gx(0) - 3, oy + 14); ctx.fillText('+A', gx(1) - 8, oy + 14);
+
+    // Total Energy E Horizontal Line
+    ctx.strokeStyle = '#facc15'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx(-1), gy(1)); ctx.lineTo(gx(1), gy(1)); ctx.stroke(); ctx.setLineDash([]);
+    // PE Parabola (Coral) & KE Inverted Parabola (Green)
+    const plotP = (fn, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const xv = -1 + (i / 50) * 2;
+        if (i === 0) ctx.moveTo(gx(xv), gy(fn(xv))); else ctx.lineTo(gx(xv), gy(fn(xv)));
+      }
+      ctx.stroke();
+    };
+    plotP((v) => v * v, '#fb7185');
+    plotP((v) => 1 - v * v, '#34d399');
+
+    // Vertical marker at current xf
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx(xf), gy(1)); ctx.lineTo(gx(xf), oy); ctx.stroke();
+    ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(gx(xf), gy(uFrac), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(gx(xf), gy(kFrac), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('E = ½kA² (Constant)', gx(-0.45), gy(1) - 6);
+
+    // Right 32%: Live Stacked K & U Bars
+    const bx0 = c.width * 0.68, maxH = 148;
+    [{ lbl: 'KE', v: kFrac, col: '#34d399' }, { lbl: 'PE', v: uFrac, col: '#fb7185' }, { lbl: 'Total', v: 1, col: '#facc15' }].forEach((b, i) => {
+      const x = bx0 + i * 54, h = b.v * maxH;
+      ctx.fillStyle = '#131f36'; ctx.fillRect(x, oy - maxH, 36, maxH);
+      ctx.fillStyle = b.col; ctx.fillRect(x, oy - h, 36, h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.fillText(b.lbl, x + 6, oy + 14);
+    });
+  }
+
+  // ============================================================================
+  // SIM 4: 3D SPRING-BLOCK OSCILLATOR & SERIES vs PARALLEL COMBINATION LAB
+  // ============================================================================
+  let spMode = 'single', spDeg = 0, spPlaying = true;
+  function setSpMode(m) {
+    spMode = m;
+    ['single', 'series', 'parallel'].forEach(k => document.getElementById('spTab_' + k).classList.toggle('active', k === m));
+    drawSpSim();
+  }
+  function toggleSpPlay() { spPlaying = !spPlaying; syncPlayBtn('spPlayBtn', spPlaying); }
+  function scrubSp(d) { spPlaying = false; syncPlayBtn('spPlayBtn', false); spDeg = +d; drawSpSim(); }
+  function stepSp(d) { const nv = (Math.round(spDeg) + d + 360) % 360; document.getElementById('spScrub').value = nv; scrubSp(nv); }
+  function drawCoil(ctx, x1, y1, x2, y2, coils, col) {
+    ctx.strokeStyle = col; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.moveTo(x1, y1);
+    const dx = (x2 - x1) / coils;
+    for (let i = 0; i < coils; i++) {
+      ctx.lineTo(x1 + (i + 0.25) * dx, y1 - 12);
+      ctx.lineTo(x1 + (i + 0.75) * dx, y1 + 12);
+    }
+    ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  function drawSpSim() {
+    const m = +document.getElementById('spM').value, k = +document.getElementById('spK').value;
+    const keq = spMode === 'single' ? k : (spMode === 'series' ? k / 2 : 2 * k);
+    const T = 2 * Math.PI * Math.sqrt(m / keq), f = 1 / T;
+
+    document.getElementById('spMVal').textContent = `m=${m.toFixed(1)} kg`;
+    document.getElementById('spKVal').textContent = `k=${k}`;
+    document.getElementById('spKeq').textContent = `${keq.toFixed(0)} N/m`;
+    document.getElementById('spT').textContent = T.toFixed(2) + ' s';
+    document.getElementById('spF').textContent = f.toFixed(2) + ' Hz';
+    document.getElementById('spScrub').value = Math.round(spDeg % 360);
+    document.getElementById('spScrubLbl').textContent = `Phase: ${Math.round(spDeg % 360)}°`;
+
+    const c = document.getElementById('spCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    const wallX = 36, floorY = c.height - 40, midY = floorY - 36;
+    const eqX = c.width * 0.56, amp = 78;
+    const blkX = eqX + amp * Math.sin(spDeg * Math.PI / 180);
+
+    // Wall, Frictionless Floor & Equilibrium Dashed Line
+    ctx.fillStyle = '#475569'; ctx.fillRect(16, 26, 20, floorY - 26);
+    ctx.fillStyle = '#334155'; ctx.fillRect(16, floorY, c.width - 32, 12);
+    ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(eqX + 32, 26); ctx.lineTo(eqX + 32, floorY); ctx.stroke(); ctx.setLineDash([]);
+
+    // Draw Spring Configuration (Single / Series / Parallel!)
+    if (spMode === 'single') {
+      drawCoil(ctx, wallX, midY, blkX, midY, 10, '#38bdf8');
+    } else if (spMode === 'series') {
+      const midPt = (wallX + blkX) / 2;
+      drawCoil(ctx, wallX, midY, midPt, midY, 6, '#38bdf8');
+      drawCoil(ctx, midPt, midY, blkX, midY, 6, '#f97316');
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(midPt, midY, 4, 0, Math.PI * 2); ctx.fill();
+    } else {
+      drawCoil(ctx, wallX, midY - 16, blkX, midY - 16, 10, '#34d399');
+      drawCoil(ctx, wallX, midY + 16, blkX, midY + 16, 10, '#34d399');
+    }
+
+    // 3D Mass Block
+    ctx.fillStyle = '#facc15'; ctx.fillRect(blkX, floorY - 68, 64, 66);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(blkX, floorY - 68, 64, 66);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(m.toFixed(1) + ' kg', blkX + 12, floorY - 30);
+
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(spMode === 'series' ? 'Series: k_eq = k/2 (Slower T = √2 T₀)' : (spMode === 'parallel' ? 'Parallel: k_eq = 2k (Faster T = T₀/√2)' : 'Single Spring: T = 2π√(m/k)'), 48, 28);
+  }
+
+  // ============================================================================
+  // SIM 5: 3D SIMPLE PENDULUM & ACCELERATING LIFT LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  const pnModes = {
+    earth: { g: 9.8, lbl: '🌍 Earth (g=9.8)', col: '#38bdf8' },
+    moon: { g: 1.7, lbl: '🌙 Moon (g=1.7)', col: '#94a3b8' },
+    up: { g: 12.0, lbl: '⬆️ Lift Up (g+2.2)', col: '#34d399' },
+    dn: { g: 8.0, lbl: '⬇️ Lift Down (g−1.8)', col: '#fb7185' }
+  };
+  let pnMode = 'earth', pnDeg = 0, pnPlaying = true;
+  function setPnMode(m) {
+    pnMode = m;
+    ['earth', 'moon', 'up', 'dn'].forEach(k => document.getElementById('pnTab_' + k).classList.toggle('active', k === m));
+    drawPnSim();
+  }
+  function togglePnPlay() { pnPlaying = !pnPlaying; syncPlayBtn('pnPlayBtn', pnPlaying); }
+  function scrubPn(d) { pnPlaying = false; syncPlayBtn('pnPlayBtn', false); pnDeg = +d; drawPnSim(); }
+  function stepPn(d) { const nv = (Math.round(pnDeg) + d + 360) % 360; document.getElementById('pnScrub').value = nv; scrubPn(nv); }
+  function drawPnSim() {
+    const cfg = pnModes[pnMode], L = +document.getElementById('pnL').value;
+    const T = 2 * Math.PI * Math.sqrt(L / cfg.g);
+    const maxAng = 0.42, curAng = maxAng * Math.sin(pnDeg * Math.PI / 180);
+
+    document.getElementById('pnLVal').textContent = `L = ${L.toFixed(2)} m`;
+    document.getElementById('pnG').textContent = cfg.g.toFixed(2) + ' m/s²';
+    document.getElementById('pnT').textContent = T.toFixed(2) + ' s';
+    document.getElementById('pnNote').textContent = Math.abs(T - 2.0) < 0.08 ? '⏱️ Seconds Pendulum!' : cfg.lbl;
+    document.getElementById('pnScrub').value = Math.round(pnDeg % 360);
+    document.getElementById('pnScrubLbl').textContent = `Swing: ${Math.round(pnDeg % 360)}°`;
+
+    const c = document.getElementById('pnCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    const pivX = c.width * 0.50, pivY = 24;
+    const lenPx = 56 + (L / 3.0) * 114;
+
+    // Lift Cage Frame when in Lift Mode
+    if (pnMode === 'up' || pnMode === 'dn') {
+      ctx.strokeStyle = cfg.col; ctx.lineWidth = 3; ctx.strokeRect(pivX - 115, 16, 230, c.height - 26);
+      ctx.fillStyle = cfg.col; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(pnMode === 'up' ? '⬆️ LIFT a = +2.2 m/s²' : '⬇️ LIFT a = −1.8 m/s²', pivX + 124, 96);
+    }
+
+    // Pivot, Vertical Equilibrium & Swing Arc
+    ctx.fillStyle = '#475569'; ctx.fillRect(pivX - 42, 16, 84, 10);
+    ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(pivX, pivY); ctx.lineTo(pivX, pivY + lenPx + 18); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(pivX, pivY, lenPx, Math.PI / 2 - maxAng, Math.PI / 2 + maxAng); ctx.stroke();
+
+    // String & 3D Metallic Bob
+    const bx = pivX + lenPx * Math.sin(curAng), by = pivY + lenPx * Math.cos(curAng);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(pivX, pivY); ctx.lineTo(bx, by); ctx.stroke();
+    const bg = ctx.createRadialGradient(bx - 5, by - 5, 2, bx, by, 15);
+    bg.addColorStop(0, '#fef08a'); bg.addColorStop(1, cfg.col);
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, 15, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = cfg.col; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`${cfg.lbl} | T = ${T.toFixed(2)} s`, 14, 24);
+  }
+
+  // ============================================================================
+  // SIM 6: 3D DAMPED DECAY & RESONANCE AMPLITUDE PEAK LAB
+  // ============================================================================
+  let dmTab = 'damp', dmProg = 0.5, dmPlaying = false;
+  function setDmTab(t) {
+    dmTab = t;
+    document.getElementById('dmTab_damp').classList.toggle('active', t === 'damp');
+    document.getElementById('dmTab_res').classList.toggle('active', t === 'res');
+    drawDmSim();
+  }
+  function toggleDmPlay() { if (!dmPlaying && dmProg >= 1) dmProg = 0; dmPlaying = !dmPlaying; syncPlayBtn('dmPlayBtn', dmPlaying); }
+  function scrubDm(v) { dmPlaying = false; syncPlayBtn('dmPlayBtn', false); dmProg = (+v) / 100; drawDmSim(); }
+  function stepDm(d) { const nv = Math.max(0, Math.min(100, Math.round(dmProg * 100) + d)); document.getElementById('dmScrub').value = nv; scrubDm(nv); }
+  function drawDmSim() {
+    const b = +document.getElementById('dmB').value;
+    document.getElementById('dmBVal').textContent = `b = ${b.toFixed(1)}` + (b <= 0.3 ? ' (Low)' : (b >= 0.8 ? ' (High)' : ' (Mid)'));
+    document.getElementById('dmScrub').value = Math.round(dmProg * 100);
+    const c = document.getElementById('dmCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('dmReadout');
+
+    if (dmTab === 'damp') {
+      const t = dmProg * 10, env = Math.exp(-b * t * 0.45), x = env * Math.cos(t * 4.5);
+      document.getElementById('dmScrubLbl').textContent = `t = ${t.toFixed(1)} s`;
+      const ox = 42, midY = c.height * 0.50, gw = c.width - ox - 16, amp = 78;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, c.height - 16); ctx.moveTo(ox, midY); ctx.lineTo(ox + gw, midY); ctx.stroke();
+
+      // Exponential Decay Envelope ±e^(-gamma t)
+      ctx.strokeStyle = 'rgba(251,113,133,0.55)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+      [1, -1].forEach(sgn => {
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const tt = (i / 60) * 10, py = midY - sgn * Math.exp(-b * tt * 0.45) * amp;
+          if (i === 0) ctx.moveTo(ox + (i / 60) * gw, py); else ctx.lineTo(ox + (i / 60) * gw, py);
+        }
+        ctx.stroke();
+      }); ctx.setLineDash([]);
+
+      // Damped Sinusoid
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8; ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const tt = (i / 140) * 10, py = midY - Math.exp(-b * tt * 0.45) * Math.cos(tt * 4.5) * amp;
+        if (i === 0) ctx.moveTo(ox + (i / 140) * gw, py); else ctx.lineTo(ox + (i / 140) * gw, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ox + dmProg * gw, midY - x * amp, 6.5, 0, Math.PI * 2); ctx.fill();
+      rd.innerHTML = `<div class="readout-item"><small>शेष आयाम A(t)</small><strong style="color:var(--cyan)">${(env*100).toFixed(1)}% A₀</strong></div><div class="readout-item"><small>शेष ऊर्जा E(t) = A²</small><strong style="color:var(--coral)">${(env*env*100).toFixed(1)}% E₀</strong></div>`;
+    } else {
+      const wd = 0.2 + dmProg * 1.8; // driving frequency ratio wd / w0 (resonance at 1.0!)
+      const resp = (r, damp) => 1 / Math.sqrt((1 - r * r) ** 2 + (damp * r) ** 2);
+      const ampNow = resp(wd, b), ampPeak = 1 / b;
+      document.getElementById('dmScrubLbl').textContent = `ω_d = ${wd.toFixed(2)} ω₀`;
+
+      const ox = 46, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 22;
+      const gx = (r) => ox + (r / 2.1) * gw, gy = (a) => oy - (Math.min(a, 10.5) / 10.5) * gh;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+      // Natural Frequency Vertical Line wd = w0
+      ctx.strokeStyle = '#facc15'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(gx(1.0), 18); ctx.lineTo(gx(1.0), oy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Resonance (ω_d = ω₀)', gx(1.0) - 54, 24);
+
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const rr = 0.1 + (i / 80) * 1.9, av = resp(rr, b);
+        if (i === 0) ctx.moveTo(gx(rr), gy(av)); else ctx.lineTo(gx(rr), gy(av));
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(gx(wd), gy(ampNow), 7, 0, Math.PI * 2); ctx.fill();
+      rd.innerHTML = `<div class="readout-item"><small>चालक आवृत्ति (ω_d / ω₀)</small><strong style="color:var(--cyan)">${wd.toFixed(2)}</strong></div><div class="readout-item"><small>प्रणोदित आयाम</small><strong style="color:${Math.abs(wd-1)<0.08?'var(--coral)':'var(--green)'}">${ampNow.toFixed(2)}× ${Math.abs(wd-1)<0.08?'(RESONANCE!)':''}</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D SHM TIME-FRACTION PHASOR LAB (T/12 vs T/6!)
+  // ============================================================================
+  let tfPlaying = false;
+  function scrollToTimeLab() { document.getElementById('timeFracSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleTfPlay() {
+    const sl = document.getElementById('tfScrub');
+    if (!tfPlaying && +sl.value >= 90) sl.value = 0;
+    tfPlaying = !tfPlaying; syncPlayBtn('tfPlayBtn', tfPlaying, '▶ Sweep 0→A');
+  }
+  function scrubTf(deg) { tfPlaying = false; syncPlayBtn('tfPlayBtn', false, '▶ Sweep 0→A'); document.getElementById('tfScrub').value = deg; drawTfSim(); }
+  function stepTf(d) { const sl = document.getElementById('tfScrub'); sl.value = Math.max(0, Math.min(90, (+sl.value) + d)); scrubTf(sl.value); }
+  function drawTfSim() {
+    const deg = +document.getElementById('tfScrub').value, rad = deg * Math.PI / 180;
+    const xFrac = Math.sin(rad);
+    const tFracStr = deg === 0 ? '0' : (deg === 30 ? 'T / 12 (30°)' : (deg === 45 ? 'T / 8 (45°)' : (deg === 60 ? 'T / 6 (60°)' : (deg === 90 ? 'T / 4 (90°)' : `${(deg/360).toFixed(3)} T`))));
+
+    document.getElementById('tfScrubLbl').textContent = `θ = ${deg}°`;
+    document.getElementById('tfX').textContent = `${xFrac.toFixed(2)} A` + (deg === 30 ? ' (A/2!)' : (deg === 45 ? ' (A/√2)' : ''));
+    document.getElementById('tfTime').textContent = tFracStr;
+
+    const c = document.getElementById('tfCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+
+    const cx = c.width * 0.30, cy = c.height - 26, rPx = 128;
+    // Quadrant Arc 0 -> 90 deg split into Green 0..30 (T/12) and Coral 30..90 (T/6)!
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.28)';
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rPx, -Math.PI / 6, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.24)';
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rPx, -Math.PI / 2, -Math.PI / 6); ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rPx + 12, cy); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - rPx - 12); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, rPx, -Math.PI / 2, 0); ctx.stroke();
+
+    // Phasor Arrow at deg + Horizontal projection to Y-axis (showing exact x/A!)
+    const px = cx + rPx * Math.cos(rad), py = cy - rPx * Math.sin(rad);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx, py); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx, py, 6.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('0→A/2: 30° = T/12 (Fast!)', cx + rPx + 12, cy - 28);
+    ctx.fillStyle = '#fb7185'; ctx.fillText('A/2→A: 60° = T/6 (2× Time!)', cx + rPx + 12, cy - 92);
+    ctx.fillStyle = '#fff'; ctx.fillText('A/2', cx - 26, cy - rPx * 0.5 + 4); ctx.fillText('A', cx - 16, cy - rPx + 4);
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (ph1Playing && window.currentSlide === 0) { ph1Deg = (ph1Deg + 1.8) % 360; drawPhasorSim(); }
+    if (xvPlaying && window.currentSlide === 1) { xvDeg = (xvDeg + 1.6) % 360; drawXvaSim(); }
+    if (es1Playing && window.currentSlide === 2) { es1Ang = (es1Ang + 1.8) % 360; drawEnShmSim(); }
+    if (spPlaying && window.currentSlide === 3) {
+      const m = +document.getElementById('spM').value, k = +document.getElementById('spK').value;
+      const keq = spMode === 'single' ? k : (spMode === 'series' ? k / 2 : 2 * k);
+      spDeg = (spDeg + Math.sqrt(keq / m) * 0.55) % 360;
+      drawSpSim();
+    }
+    if (pnPlaying && window.currentSlide === 4) {
+      const cfg = pnModes[pnMode], L = +document.getElementById('pnL').value;
+      pnDeg = (pnDeg + Math.sqrt(cfg.g / L) * 0.95) % 360;
+      drawPnSim();
+    }
+    if (dmPlaying && window.currentSlide === 5) {
+      dmProg += 0.007; if (dmProg >= 1) { dmProg = 1; dmPlaying = false; syncPlayBtn('dmPlayBtn', false); }
+      drawDmSim();
+    }
+    if (tfPlaying && window.currentSlide === 7) {
+      const sl = document.getElementById('tfScrub');
+      const nv = (+sl.value) + 0.8;
+      if (nv >= 90) { sl.value = 90; tfPlaying = false; syncPlayBtn('tfPlayBtn', false, '▶ Sweep 0→A'); }
+      else sl.value = nv;
+      drawTfSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch13QuizData = [
+    { q: "सरल आवर्त गति (SHM) में विस्थापन (x) तथा त्वरण (a) के बीच कलांतर (Phase Difference) होता है:", opts: ["0", "π / 2", "π (180°)", "2π"], ans: 2, exp: "चूँकि a = −ω²x, अतः त्वरण सदैव विस्थापन के ठीक विपरीत कला (π रेडियन) में होता है।" },
+    { q: "SHM करते कण का वेग–विस्थापन (v बनाम x) ग्राफ किस आकृति का होता है? [NEET]", opts: ["सीधी रेखा", "परवलय", "दीर्घवृत्त (Ellipse)", "अतिपरवलय"], ans: 2, exp: "v²/(ωA)² + x²/A² = 1 एक दीर्घवृत्त का समीकरण है।" },
+    { q: "यदि किसी SHM की आवृत्ति f हो, तो उसकी गतिज ऊर्जा (KE) तथा स्थितिज ऊर्जा (PE) की दोलन आवृत्ति होगी: [NEET]", opts: ["f / 2", "f", "2 f", "4 f"], ans: 2, exp: "एक पूर्ण दोलन में KE दो बार अधिकतम व दो बार शून्य होती है ⇒ आवृत्ति 2f!" },
+    { q: "A आयाम से SHM करते कण के किस विस्थापन पर गतिज ऊर्जा व स्थितिज ऊर्जा बराबर (KE = PE) होती हैं? [NEET]", opts: ["A / 2", "A / √2", "A / 4", "0"], ans: 1, exp: "½k(A² − x²) = ½kx² ⇒ x = ±A / √2।" },
+    { q: "आवर्तकाल T वाली SHM में कण को माध्य स्थिति (0) से A/2 तक जाने में लगा न्यूनतम समय है: [NEET]", opts: ["T / 4", "T / 6", "T / 8", "T / 12"], ans: 3, exp: "sin(ωt) = 1/2 ⇒ ωt = π/6 ⇒ t = T / 12।" },
+    { q: "k बल नियतांक वाली स्प्रिंग को 3 बराबर टुकड़ों में काटकर समानांतर (Parallel) जोड़ने पर तुल्य नियतांक होगा: [NEET]", opts: ["k / 3", "3 k", "9 k", "k"], ans: 2, exp: "प्रत्येक टुकड़े का नियतांक 3k ⇒ 3 समानांतर में k_eq = 3k + 3k + 3k = 9k (T' = T/3)।" },
+    { q: "पृथ्वी की सतह पर सेकंड लोलक (Seconds Pendulum, T = 2 s) की प्रभावी लंबाई लगभग होती है:", opts: ["50 cm", "100 cm (99.3 cm)", "200 cm", "10 cm"], ans: 1, exp: "L = g T² / (4π²) = 9.8 × 4 / 39.48 ≈ 0.993 m (~100 cm)।" },
+    { q: "यदि किसी सरल लोलक की लंबाई 21% बढ़ा दी जाए, तो उसके आवर्तकाल में प्रतिशत वृद्धि होगी: [NEET]", opts: ["21%", "10.5%", "10%", "11%"], ans: 2, exp: "T' = √(1.21) T = 1.10 T ⇒ ठीक +10% वृद्धि!" },
+    { q: "झूले पर बैठी लड़की के अचानक खड़े हो जाने पर झूले का आवर्तकाल:", opts: ["बढ़ जाएगा", "घट जाएगा (झूला तेज़ होगा)", "अपरिवर्तित रहेगा", "शून्य हो जाएगा"], ans: 1, exp: "खड़े होने से द्रव्यमान केंद्र ऊपर उठकर प्रभावी लंबाई L घट जाती है ⇒ T = 2π√(L/g) घट जाएगा।" },
+    { q: "अनंत लंबाई (L → ∞) के सरल लोलक का पृथ्वी पर आवर्तकाल होता है: [NEET]", opts: ["अनंत (∞)", "2 सेकंड", "84.6 मिनट", "24 घंटे"], ans: 2, exp: "L → ∞ पर T = 2π√(R_E / g) ≈ 84.6 मिनट होता है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawPhasorSim, 40);
+    if (idx === 1) setTimeout(drawXvaSim, 40);
+    if (idx === 2) setTimeout(() => drawEnShmSim(), 40);
+    if (idx === 3) setTimeout(drawSpSim, 40);
+    if (idx === 4) setTimeout(drawPnSim, 40);
+    if (idx === 5) setTimeout(drawDmSim, 40);
+    if (idx === 7) setTimeout(drawTfSim, 40);
+  };
+
+  drawPhasorSim();
+  drawXvaSim();
+  drawEnShmSim();
+  drawSpSim();
+  drawPnSim();
+  drawDmSim();
+  drawTfSim();
+  buildQuiz('c11Ch13Quiz', c11Ch13QuizData);
+  animLoop();
+</script>
+</body>
+</html>

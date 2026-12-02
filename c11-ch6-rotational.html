@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 6: Rotational Motion (कणों के निकाय व घूर्णी गति) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .cav-lab-card {
+    background: var(--panel); border: 1.5px solid var(--coral); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .cav-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🌀 Ch 6: कणों के निकाय व घूर्णी गति (Rotational Motion)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: CENTER OF MASS & MAN-ON-BOAT ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: द्रव्यमान केंद्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: द्रव्यमान केंद्र (Center of Mass) व बाह्य बल में इसकी गति</h2>
+        <div class="en-sub">X_cm = ∑mᵢxᵢ/M • Two-Particle Ratio (m₁r₁ = m₂r₂) • Man-on-Boat COM Fixed Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: X_cm = (m₁x₁ + m₂x₂)/(m₁+m₂) • F_ext = 0 ⇒ v_cm नियत (नाव-व्यक्ति!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.1 द्रव्यमान केंद्र (COM) की परिभाषा व सूत्र (X_cm, Y_cm)" data-subtopic-id="c11_6_1_1">
+            <span class="box-tag">⚖️ द्रव्यमान केंद्र (Center of Mass) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>वह विशेष बिंदु जहाँ किसी निकाय का <strong>संपूर्ण द्रव्यमान केंद्रित</strong> माना जा सकता है:</p>
+            <div class="big-formula">R⃗_cm = (m₁r⃗₁ + m₂r⃗₂ + ...) / (m₁ + m₂ + ...)</div>
+            <div class="en-block">The unique point where the entire mass of a system can be assumed concentrated: <strong>X_cm = ∑mᵢxᵢ / M</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.2 दो कणों का नियम (m₁r₁ = m₂r₂) व कटी चकती (Cavity Shift)" data-subtopic-id="c11_6_1_2">
+            <span class="box-tag">📏 दो कण नियम व NEET शॉर्टकट</span>
+            <p>• द्रव्यमान केंद्र हमेशा <strong>भारी कण के निकट</strong> होता है: <span class="dim-code">r₁ = m₂d/(m₁+m₂)</span> | <span class="dim-code">m₁r₁ = m₂r₂</span><br>• यदि R त्रिज्या की चकती से किनारे से R/2 त्रिज्या का छेद काटें ⇒ COM <strong>R/6 दूरी विपरीत दिशा</strong> में खिसकता है!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="6.3 COM की गति: M·a⃗_cm = F⃗_ext (आंतरिक बल COM नहीं बदलते!)" data-subtopic-id="c11_6_1_3">
+            <span class="box-tag">🚣 आंतरिक बल (Internal Force) व नाव–व्यक्ति नियम</span>
+            <p>यदि <strong>F_ext = 0</strong> ⇒ प्रारंभ में स्थिर COM कभी नहीं हिलता (<strong>ΔX_cm = 0</strong>)!<br>• स्थिर पानी में L लंबी नाव (M) पर m द्रव्यमान का व्यक्ति दूसरे छोर जाए ⇒ नाव <span class="dim-code">x = mL / (M + m)</span> पीछे खिसकेगी।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚖️🚣 3D Center-of-Mass Seesaw &amp; Man-on-Boat Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="comTab_seesaw" onclick="setComTab('seesaw')">⚖️ Seesaw Balance</button>
+              <button class="sim-tab" id="comTab_boat" onclick="setComTab('boat')">🚣 Man-on-Boat</button>
+            </div>
+          </div>
+          <canvas id="comCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="comPlayBtn" onclick="toggleComPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepCom(-5)">⏮</button>
+            <input type="range" id="comScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubCom(this.value)">
+            <button class="sc-btn" onclick="stepCom(5)">⏭</button>
+            <span class="sc-lbl" id="comScrubLbl">Walk: 50%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label id="comL1">द्रव्यमान m₁ (Blue) &amp; m₂ (Orange):</label><input type="range" id="cmM1" min="10" max="120" step="10" value="60" oninput="drawComSim()"><span class="val-pill" id="cmM1Val">60 kg</span><input type="range" id="cmM2" min="20" max="150" step="10" value="100" oninput="drawComSim()"><span class="val-pill" id="cmM2Val">100 kg</span></div>
+            <div class="ctrl-row" id="comLenRow"><label>लंबाई (L, m):</label><input type="range" id="cmL" min="2" max="10" step="0.5" value="4" oninput="drawComSim()"><span class="val-pill" id="cmLVal">4.0 m</span></div>
+          </div>
+          <div class="readout" id="comReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>X_cm = ∑mᵢxᵢ/M</strong>। दो कणों में <strong>m₁r₁ = m₂r₂</strong>। बाह्य बल शून्य होने पर (F_ext = 0) द्रव्यमान केंद्र का त्वरण शून्य होता है; नाव का विस्थापन <strong>x = mL/(M+m)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>द्रव्यमान केंद्र (Center of Mass) को परिभाषित करें और दो कणों के निकाय के लिए सिद्ध करें कि m₁r₁ = m₂r₂।<div class="en-block">Define Center of Mass and prove that for a two-particle system about COM, m₁r₁ = m₂r₂.</div></li><li>2 kg और 6 kg के दो कण X-अक्ष पर क्रमशः x = 0 और x = 8 m पर रखे हैं। द्रव्यमान केंद्र की स्थिति ज्ञात करें। (उत्तर: x_cm = 6 m)<div class="en-block">Two masses 2 kg and 6 kg lie on the x-axis at x = 0 and x = 8 m. Find their COM position. (Ans: x_cm = 6 m)</div></li><li>यदि हवा में उड़ता एक गोला अचानक फट जाए, तो उसके टुकड़ों का द्रव्यमान केंद्र किस पथ पर चलेगा? कारण लिखें।<div class="en-block">If a projectile explodes in mid-air, what path does the COM of its fragments follow? Explain why.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: ROTATIONAL KINEMATICS & TORQUE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: बल आघूर्ण (Torque)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: घूर्णी गतिकी, बल आघूर्ण (Torque) तथा दृढ़ पिंड का संतुलन</h2>
+        <div class="en-sub">ω = ω₀ + αt • τ⃗ = r⃗ × F⃗ = rF sin θ • Couple &amp; Mechanical Equilibrium</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: τ = r F sin θ = r_⊥ F • संतुलन शर्तें: ∑F⃗ = 0 तथा ∑τ⃗ = 0</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.4 एकसमान कोणीय त्वरण के 3 समीकरण (Rotational Kinematics)" data-subtopic-id="c11_6_2_1">
+            <span class="box-tag">🔄 घूर्णी गतिकी के 3 समीकरण (Constant α)</span>
+            <p>(1) <strong>ω = ω₀ + αt</strong> &nbsp;|&nbsp; (2) <strong>θ = ω₀t + ½αt²</strong> &nbsp;|&nbsp; (3) <strong>ω² = ω₀² + 2αθ</strong><br>• संबंध: <strong>v = rω</strong> तथा स्पर्शरेखीय त्वरण <strong>a_t = rα</strong>।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="6.5 बल आघूर्ण (Torque τ⃗ = r⃗ × F⃗) व बल-युग्म (Couple)" data-subtopic-id="c11_6_2_2">
+            <span class="box-tag">🔧 बल आघूर्ण (Turning Effect of Force) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">τ⃗ = r⃗ × F⃗ &nbsp;|&nbsp; τ = r · F · sin θ</div>
+            <p>• SI मात्रक: <strong>N·m</strong> (पर इसे जूल नहीं लिखते!) | विमा: <span class="dim-code">[M L² T⁻²]</span><br>• अधिकतम बल आघूर्ण: <strong>θ = 90°</strong> | शून्य बल आघूर्ण: <strong>θ = 0°/180° या r = 0</strong>।</p>
+            <div class="en-block">Torque is the rotational analogue of force: <strong>τ = rF sin θ</strong>. Maximum when force is perpendicular (90°) and farthest from pivot.</div>
+          </div>
+
+          <div class="box example" data-subtopic="6.6 दृढ़ पिंड का संतुलन (∑F⃗ = 0 तथा ∑τ⃗ = 0)" data-subtopic-id="c11_6_2_3">
+            <span class="box-tag">⚖️ संतुलन व लीवर सिद्धांत (Principle of Moments)</span>
+            <p>पूर्ण संतुलन के लिए: (1) <strong>∑F⃗ = 0</strong> (स्थानांतरीय), और (2) <strong>∑τ⃗ = 0</strong> (घूर्णी ⇒ दक्षिणावर्त आघूर्ण = वामावर्त आघूर्ण)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔧 3D Spanner / Wrench Torque Lab (F, r, θ &amp; Live Rotation)</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="setTrqPreset(40,0.6,90)">✅ Max (90°)</button>
+              <button class="sbtn danger" onclick="setTrqPreset(40,0.6,0)">❌ Zero (0°)</button>
+            </div>
+          </div>
+          <canvas id="trqCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + ROTATION SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="trqPlayBtn" onclick="toggleTrqPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepTrq(-15)">⏮</button>
+            <input type="range" id="trqScrub" class="sc-range" min="0" max="360" step="1" value="30" oninput="scrubTrq(this.value)">
+            <button class="sc-btn" onclick="stepTrq(15)">⏭</button>
+            <span class="sc-lbl" id="trqScrubLbl">Rot: 30°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>बल (F) व दूरी (r):</label><input type="range" id="tqF" min="10" max="80" step="5" value="40" oninput="drawTrqSim()"><span class="val-pill" id="tqFVal">40 N</span><input type="range" id="tqR" min="0.1" max="1.0" step="0.1" value="0.6" oninput="drawTrqSim()"><span class="val-pill" id="tqRVal">0.6 m</span></div>
+            <div class="ctrl-row"><label>बल का कोण (Angle θ):</label><input type="range" id="tqTh" min="0" max="180" step="5" value="90" oninput="drawTrqSim()"><span class="val-pill" id="tqThVal">90°</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रभावी बल (F sin θ)</small><strong id="tqFperp" style="color:var(--cyan)">40.0 N</strong></div>
+            <div class="readout-item"><small>बल आघूर्ण (τ = rF sin θ)</small><strong id="tqVal" style="color:var(--yellow)">24.0 N·m</strong></div>
+            <div class="readout-item"><small>दिशा (Thumb Rule)</small><strong id="tqDir" style="color:var(--green);font-size:0.94rem;">⊙ CCW (+k̂)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>τ⃗ = r⃗ × F⃗</strong> ⇒ परिमाण <strong>τ = rF sin θ</strong> (मात्रक N·m)। अधिकतम बल आघूर्ण θ = 90° पर। संतुलन हेतु <strong>∑F⃗ = 0</strong> व <strong>∑τ⃗ = 0</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>बल आघूर्ण (Torque τ⃗ = r⃗ × F⃗) को परिभाषित करें। दरवाजों के हैंडल कब्जे (Hinge) से सबसे दूर क्यों लगाए जाते हैं?<div class="en-block">Define Torque (τ⃗ = r⃗ × F⃗). Why are door handles always placed farthest from the hinges?</div></li><li>एक पहिया विरामावस्था से 4 rad/s² के एकसमान कोणीय त्वरण से घूमता है। 5 सेकंड बाद उसका कोणीय वेग व कुल कोणीय विस्थापन ज्ञात करें। (उत्तर: 20 rad/s, 50 rad)<div class="en-block">A wheel starts from rest with uniform angular acceleration 4 rad/s². Find its angular velocity and angular displacement after 5 s. (Ans: 20 rad/s, 50 rad)</div></li><li>किसी दृढ़ पिंड के पूर्ण यांत्रिक संतुलन की दो आवश्यक शर्तें (∑F⃗ = 0, ∑τ⃗ = 0) लिखें।<div class="en-block">Write the two necessary conditions for complete mechanical equilibrium of a rigid body.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MOMENT OF INERTIA & AXIS THEOREMS ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: जड़त्व आघूर्ण (MI)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: जड़त्व आघूर्ण (Moment of Inertia), घूर्णन त्रिज्या व अक्ष प्रमेय</h2>
+        <div class="en-sub">I = ∑mᵢrᵢ² = MK² • Parallel (I_cm + Md²) &amp; Perpendicular (I_x + I_y) Theorems</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Parallel: I = I_cm + Md² • Perp (2D): I_z = I_x + I_y</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.7 जड़त्व आघूर्ण (I = ∑mᵢrᵢ²) व घूर्णन त्रिज्या (K = √(I/M))" data-subtopic-id="c11_6_3_1">
+            <span class="box-tag">🔄 जड़त्व आघूर्ण (Rotational Inertia)</span>
+            <div class="big-formula">I = ∑ mᵢ rᵢ² = M K² &nbsp;|&nbsp; K = √(I / M)</div>
+            <p>यह घूर्णी गति में <strong>द्रव्यमान (Mass)</strong> के समतुल्य है। यह (1) द्रव्यमान, (2) <strong>द्रव्यमान के वितरण</strong>, व (3) <strong>घूर्णन अक्ष की स्थिति</strong> पर निर्भर है। मात्रक: <strong>kg·m²</strong>।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="6.8 समानांतर अक्ष (I_cm + Md²) व लंबवत अक्ष (I_z = I_x + I_y) प्रमेय" data-subtopic-id="c11_6_3_2">
+            <span class="box-tag">📐 दो महा-प्रमेय (Board &amp; NEET Must-Know!)</span>
+            <ul>
+              <li><strong>समानांतर अक्ष प्रमेय (2D व 3D सभी पर):</strong> <span class="dim-code">I = I_cm + M d²</span></li>
+              <li><strong>लंबवत अक्ष प्रमेय (केवल 2D पटल पर):</strong> <span class="dim-code">I_z = I_x + I_y</span></li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="6.9 मानक आकृतियों के जड़त्व आघूर्ण सारणी (Ring, Disc, Spheres, Rod)" data-subtopic-id="c11_6_3_3">
+            <span class="box-tag">📋 Standard MI Table (COM अक्ष के परितः)</span>
+            <table class="dim-table">
+              <tr><th>आकृति (Shape)</th><th>I_cm</th><th>K² / R²</th></tr>
+              <tr><td>रिंग / खोखला बेलन (Ring)</td><td><span class="dim-code">M R²</span></td><td><strong>1.00</strong></td></tr>
+              <tr><td>चकती / ठोस बेलन (Disc)</td><td><span class="dim-code">½ M R²</span></td><td><strong>0.50</strong></td></tr>
+              <tr><td>ठोस गोला (Solid Sphere)</td><td><span class="dim-code">(2/5) M R²</span></td><td><strong>0.40</strong></td></tr>
+              <tr><td>खोखला गोला (Hollow Sphere)</td><td><span class="dim-code">(2/3) M R²</span></td><td><strong>0.67</strong></td></tr>
+              <tr><td>पतली छड़ (Thin Rod, L)</td><td><span class="dim-code">(1/12) M L²</span></td><td>सिरे से: ML²/3</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔄 3D Moment of Inertia &amp; Parallel-Axis Shifter (I = I_cm + Md²)</span>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>आकृति चुनें:
+              <select id="miShape" class="sd-sel" style="width:auto;" onchange="drawMiSim()">
+                <option value="ring">⭕ Ring (1.0 MR²)</option>
+                <option value="disc" selected>💿 Solid Disc (0.5 MR²)</option>
+                <option value="ssphere">🏀 Solid Sphere (0.4 MR²)</option>
+                <option value="hsphere">🫧 Hollow Sphere (0.67 MR²)</option>
+                <option value="rod">📏 Thin Rod (ML²/12)</option>
+              </select>
+            </label>
+            <label>📐 I-Max: <input type="number" id="miIMax" class="axis-num-inp" value="10" min="2" max="500" oninput="drawMiSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoMiAxis()">⚡ Auto</button>
+          </div>
+          <canvas id="miCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + SPIN SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="miPlayBtn" onclick="toggleMiPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepMi(-15)">⏮</button>
+            <input type="range" id="miScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubMi(this.value)">
+            <button class="sc-btn" onclick="stepMi(15)">⏭</button>
+            <span class="sc-lbl" id="miScrubLbl">Spin: 0°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>अक्ष विस्थापन (Parallel Shift d/R):</label><input type="range" id="miD" min="0" max="1.5" step="0.1" value="0" oninput="drawMiSim()"><span class="val-pill" id="miDVal">d = 0.0 R</span></div>
+            <div class="ctrl-row"><label>द्रव्यमान (M) &amp; त्रिज्या (R):</label><input type="range" id="miM" min="1" max="10" step="1" value="4" oninput="drawMiSim()"><span class="val-pill" id="miMVal">4 kg</span><input type="range" id="miR" min="0.5" max="2" step="0.25" value="1" oninput="drawMiSim()"><span class="val-pill" id="miRVal">1.0 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>I_cm</small><strong id="miIcm" style="color:var(--cyan)">2.00 kg·m²</strong></div>
+            <div class="readout-item"><small>I = I_cm + Md²</small><strong id="miItot" style="color:var(--yellow)">2.00 kg·m²</strong></div>
+            <div class="readout-item"><small>घूर्णन त्रिज्या (K)</small><strong id="miK" style="color:var(--green)">0.71 m</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>I = ∑mᵢrᵢ² = MK²</strong>। समानांतर अक्ष: <strong>I = I_cm + Md²</strong>। लंबवत अक्ष (2D): <strong>I_z = I_x + I_y</strong>। मानक मान: रिंग MR², चकती ½MR², ठोस गोला 2/5 MR²।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>समानांतर अक्ष प्रमेय (I = I_cm + Md²) और लंबवत अक्ष प्रमेय (I_z = I_x + I_y) का कथन व सूत्र लिखें। (5-Mark Board Q!)<div class="en-block">State the Parallel Axis Theorem and Perpendicular Axis Theorem with formulas. (5-Mark Board Q!)</div></li><li>रिंग, चकती (Disc), ठोस गोले, खोखले गोले और पतली छड़ के मानक जड़त्व आघूर्ण (I) व घूर्णन त्रिज्या (K) की सारणी बनाकर याद करें।<div class="en-block">Prepare and memorize the standard Moment of Inertia (I) and Radius of Gyration (K) table for Ring, Disc, Solid/Hollow Spheres, and Rod.</div></li><li>M द्रव्यमान व R त्रिज्या की एक चकती का उसके तल में स्पर्श रेखा के परितः जड़त्व आघूर्ण निकालें। (उत्तर: 5/4 MR²)<div class="en-block">Find the moment of inertia of a disc (M, R) about a tangent in its own plane. (Ans: 5/4 MR²)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: ROTATIONAL DYNAMICS (τ = Iα) & FLYWHEEL ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: τ=Iα व फ्लाईव्हील">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: घूर्णी गतिकी (τ = Iα), घूर्णी गतिज ऊर्जा व फ्लाईव्हील (Flywheel Lab)</h2>
+        <div class="en-sub">τ = Iα Proof • K_rot = ½Iω² • Power P = τω • Linear vs Rotational Analogy</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: τ = Iα (F=ma का समतुल्य) • K_rot = ½Iω² • P = τ·ω</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="6.10 τ = Iα तथा K_rot = ½Iω² की व्युत्पत्ति (5-Mark Proof)" data-subtopic-id="c11_6_4_1">
+            <span class="box-tag">📐 Step-by-Step Proof (Smart TV Reveal)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('tauDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('tauDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('tauDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="tauDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> i-वें कण पर बल Fᵢ = mᵢaᵢ = mᵢ(rᵢα)</div>
+              <div class="deriv-step"><strong>Step 2:</strong> बल आघूर्ण τᵢ = rᵢ Fᵢ = mᵢ rᵢ² α ⇒ कुल <strong>τ = (∑mᵢrᵢ²) α = I · α</strong>!</div>
+              <div class="deriv-step"><strong>Step 3 (घूर्णी ऊर्जा):</strong> K_rot = ∑½mᵢvᵢ² = ∑½mᵢ(rᵢω)² = <strong>½ I ω²</strong></div>
+            </div>
+          </div>
+
+          <div class="box" data-subtopic="6.11 घूर्णी कार्य (W = τθ) व शक्ति (P = τω)" data-subtopic-id="c11_6_4_2">
+            <span class="box-tag">⚡ घूर्णी कार्य व शक्ति (Work &amp; Power)</span>
+            <div class="big-formula">dW = τ dθ &nbsp;|&nbsp; P = τ · ω</div>
+            <p>कार्य–ऊर्जा प्रमेय: <strong>W_rot = ½Iω² − ½Iω₀²</strong>।</p>
+          </div>
+
+          <div class="box example" data-subtopic="6.12 रैखिक बनाम घूर्णी राशियों की तुलना सारणी" data-subtopic-id="c11_6_4_3">
+            <span class="box-tag">🔁 Linear ↔ Rotational Analogy Table</span>
+            <table class="dim-table">
+              <tr><th>रैखिक (Linear)</th><th>घूर्णी (Rotational)</th></tr>
+              <tr><td>x, v, a, m</td><td><strong>θ, ω, α, I</strong></td></tr>
+              <tr><td>F = ma &nbsp;|&nbsp; p = mv</td><td><strong>τ = Iα &nbsp;|&nbsp; L = Iω</strong></td></tr>
+              <tr><td>K = ½mv² &nbsp;|&nbsp; P = Fv</td><td><strong>K = ½Iω² &nbsp;|&nbsp; P = τω</strong></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚙️ 3D Flywheel &amp; Rope-Pull Dynamics Simulator (τ = FR = Iα)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="fwTab_hollow" onclick="setFwType('hollow')">⭕ Hollow (MR²)</button>
+              <button class="sim-tab" id="fwTab_solid" onclick="setFwType('solid')">💿 Solid (½MR²)</button>
+            </div>
+          </div>
+          <canvas id="fwCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TIME SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="fwPlayBtn" onclick="toggleFwPlay()">▶ Pull Rope</button>
+            <button class="sc-btn" onclick="stepFw(-5)">⏮</button>
+            <input type="range" id="fwScrub" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubFw(this.value)">
+            <button class="sc-btn" onclick="stepFw(5)">⏭</button>
+            <span class="sc-lbl" id="fwScrubLbl">t = 0.70 s</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>बल (F) &amp; द्रव्यमान (M):</label><input type="range" id="fwF" min="10" max="60" step="5" value="30" oninput="drawFwSim()"><span class="val-pill" id="fwFVal">30 N</span><input type="range" id="fwM" min="1" max="10" step="1" value="3" oninput="drawFwSim()"><span class="val-pill" id="fwMVal">3 kg</span></div>
+            <div class="ctrl-row"><label>त्रिज्या (R):</label><input type="range" id="fwR" min="0.2" max="1.0" step="0.1" value="0.4" oninput="drawFwSim()"><span class="val-pill" id="fwRVal">0.4 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>τ &amp; I</small><strong id="fwTauI" style="color:var(--cyan);font-size:0.95rem;">12 N·m | 0.48</strong></div>
+            <div class="readout-item"><small>α = τ/I &amp; a = Rα</small><strong id="fwAlpha" style="color:var(--yellow);font-size:0.95rem;">25 rad/s² | 10 m/s²</strong></div>
+            <div class="readout-item"><small>घूर्णी KE (½Iω²)</small><strong id="fwKE" style="color:var(--green)">73.5 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>τ = Iα</strong>, <strong>K_rot = ½Iω²</strong>, <strong>P = τω</strong>। रस्सी से खींचे गए बेलन का रैखिक त्वरण <strong>a = Rα</strong> होता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सिद्ध करें कि τ = Iα तथा घूर्णी गतिज ऊर्जा K_rot = ½Iω² होती है। (5-Mark Board Proof!)<div class="en-block">Prove τ = Iα and derive rotational kinetic energy K_rot = ½Iω². (5-Mark Board Proof!)</div></li><li>I = 2 kg·m² जड़त्व आघूर्ण वाले फ्लाईव्हील पर 10 N·m का बल आघूर्ण लगाने पर उसका कोणीय त्वरण तथा 4 s बाद घूर्णी गतिज ऊर्जा ज्ञात करें (ω₀ = 0)। (उत्तर: α = 5 rad/s², K = 400 J)<div class="en-block">A torque of 10 N·m acts on a flywheel (I = 2 kg·m²) initially at rest. Find α and rotational KE after 4 s. (Ans: 5 rad/s², 400 J)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: ANGULAR MOMENTUM & CONSERVATION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: कोणीय संवेग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: कोणीय संवेग (Angular Momentum) व संरक्षण का नियम (Ice-Skater Lab)</h2>
+        <div class="en-sub">L⃗ = r⃗ × p⃗ = Iω⃗ • τ⃗ = dL⃗/dt • I₁ω₁ = I₂ω₂ (KE = L²/2I Increases!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: τ_ext = 0 ⇒ L = Iω = नियत • I₁ω₁ = I₂ω₂ • K = L²/(2I)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.13 कोणीय संवेग (L⃗ = r⃗ × p⃗ = Iω⃗) व τ⃗ = dL⃗/dt" data-subtopic-id="c11_6_5_1">
+            <span class="box-tag">🌀 कोणीय संवेग (Angular Momentum) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">L⃗ = r⃗ × p⃗ = m v r sin θ &nbsp;|&nbsp; L = I · ω</div>
+            <p>• SI मात्रक: <strong>kg·m²/s</strong> या <strong>J·s</strong> (प्लांक नियतांक h के समान विमा <span class="dim-code">[M L² T⁻¹]</span>!)।<br>• न्यूटन का घूर्णी नियम: <strong>τ⃗_ext = dL⃗ / dt</strong>।</p>
+            <div class="en-block">Angular momentum <strong>L⃗ = r⃗ × p⃗ = Iω⃗</strong> has the same dimensions as Planck's constant [ML²T⁻¹]. Torque equals rate of change of L.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.14 कोणीय संवेग संरक्षण (I₁ω₁ = I₂ω₂ — 5-Mark Proof)" data-subtopic-id="c11_6_5_2">
+            <span class="box-tag">📐 संरक्षण नियम (Conservation of L)</span>
+            <div class="big-formula">यदि τ_ext = 0 ⇒ L = नियत ⇒ I₁ ω₁ = I₂ ω₂</div>
+            <p>• घूर्णी ऊर्जा: <strong>K = L² / (2I)</strong> ⇒ L नियत रहते हुए I घटाने पर <strong>गतिज ऊर्जा K बढ़ जाती है!</strong></p>
+          </div>
+
+          <div class="box alert" data-subtopic="6.15 दैनिक अनुप्रयोग: आइस-स्केटर, गोताखोर व केप्लर नियम" data-subtopic-id="c11_6_5_3">
+            <span class="box-tag">⛸️ अद्भुत उदाहरण (Board &amp; NEET)</span>
+            <ul>
+              <li><strong>आइस-स्केटर / बैले डांसर:</strong> हाथ सिकोड़ने पर I घटता है ⇒ ω कई गुना बढ़ जाता है!</li>
+              <li><strong>ग्रहों की गति (Kepler 2nd Law):</strong> सूर्य के निकट आने पर ग्रह की चाल बढ़ जाती है।</li>
+              <li><strong>पृथ्वी सिकुड़ना:</strong> R आधा होने पर दिन 24/4 = <strong>6 घंटे</strong> का!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⛸️ 3D Rotating Turntable / Ice-Skater Conservation of L Lab</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setSkaterArm(100)">🙆 Arms Wide (40 rpm)</button>
+              <button class="sbtn amber" onclick="setSkaterArm(20)">🙅 Arms Folded (100 rpm!)</button>
+            </div>
+          </div>
+          <canvas id="skaterCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + ARM-FOLD SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="skPlayBtn" onclick="toggleSkPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepSk(-10)">⏮ Fold</button>
+            <input type="range" id="skArm" class="sc-range" min="20" max="100" step="2" value="100" oninput="scrubSk(this.value)">
+            <button class="sc-btn" onclick="stepSk(10)">Spread ⏭</button>
+            <span class="sc-lbl" id="skScrubLbl">Arms: 100%</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>जड़त्व आघूर्ण (I)</small><strong id="skI" style="color:var(--cyan)">2.00 kg·m²</strong></div>
+            <div class="readout-item"><small>कोणीय चाल (n, rpm)</small><strong id="skRpm" style="color:var(--yellow)">40 rpm</strong></div>
+            <div class="readout-item"><small>L (नियत) | KE अनुपात</small><strong id="skLKE" style="color:var(--green);font-size:0.95rem;">L=Const | 1.00×</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>L = Iω</strong> (विमा [ML²T⁻¹])। बाह्य बल आघूर्ण शून्य होने पर <strong>I₁ω₁ = I₂ω₂</strong>। हाथ सिकोड़ने पर I घटता है, ω बढ़ता है और <strong>KE = L²/2I</strong> भी बढ़ती है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>कोणीय संवेग संरक्षण का नियम (I₁ω₁ = I₂ω₂) लिखें व सिद्ध करें। आइस-स्केटर हाथ सिकोड़ने पर तेज़ क्यों घूमने लगता है?<div class="en-block">State and prove Conservation of Angular Momentum (I₁ω₁ = I₂ω₂). Why does an ice-skater spin faster when pulling arms in?</div></li><li>यदि पृथ्वी की त्रिज्या अचानक घटकर आधी हो जाए (द्रव्यमान समान रहे), तो एक दिन कितने घंटे का होगा? (उत्तर: 6 घंटे)<div class="en-block">If Earth suddenly shrinks to half its radius without changing mass, what will be the new length of a day? (Ans: 6 hours)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: PURE ROLLING MOTION & GREAT ROLLING RACE ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: लोटनिक गति">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: शुद्ध लोटनिक गति (Pure Rolling) व महान लोटनिक दौड़ (Rolling Race!)</h2>
+        <div class="en-sub">v_cm = Rω • K_tot = ½Mv²(1 + K²/R²) • Incline Acceleration a = g sin θ / (1 + K²/R²)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: a = g sinθ/(1+K²/R²) • विजेता: ठोस गोला &gt; चकती &gt; खोखला गोला &gt; रिंग</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.16 शुद्ध लोटनिक गति की शर्त (v_cm = Rω) व 3 बिंदुओं के वेग" data-subtopic-id="c11_6_6_1">
+            <span class="box-tag">🛞 शुद्ध लोटनिक गति (Rolling without Slipping)</span>
+            <div class="big-formula">v_cm = R · ω &nbsp;|&nbsp; a_cm = R · α</div>
+            <p>• <strong>शीर्ष बिंदु (Top):</strong> v_top = <strong>2 v_cm</strong> (सबसे तेज़!)<br>• <strong>केंद्र (Center):</strong> v_cm | <strong>तली (Bottom Contact):</strong> v_bot = <strong>0</strong> (क्षणिक विराम!)</p>
+          </div>
+
+          <div class="box formula" data-subtopic="6.17 कुल लोटनिक गतिज ऊर्जा: K_tot = ½Mv² (1 + K²/R²)" data-subtopic-id="c11_6_6_2">
+            <span class="box-tag">⚡ कुल ऊर्जा (Translational + Rotational KE)</span>
+            <div class="big-formula">K_total = ½ M v² + ½ I ω² = ½ M v² (1 + K²/R²)</div>
+            <p>• रिंग में 50% घूर्णी, 50% स्थानांतरीय | ठोस गोले में 28.6% घूर्णी, 71.4% स्थानांतरीय!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="6.18 आनत तल पर लोटनिक त्वरण (a) व न्यूनतम घर्षण (μ_min)" data-subtopic-id="c11_6_6_3">
+            <span class="box-tag">🏁 आनत तल के NEET महा-सूत्र (β = K²/R²)</span>
+            <p>• <strong>त्वरण:</strong> <span class="dim-code">a = g sin θ / (1 + β)</span> (द्रव्यमान व त्रिज्या पर निर्भर नहीं!)<br>• <strong>तली पर चाल:</strong> <span class="dim-code">v = √[ 2gh / (1 + β) ]</span><br>• <strong>न्यूनतम घर्षण:</strong> <span class="dim-code">μ_min = tan θ / (1 + 1/β)</span></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏁 3D Great Rolling Race: Solid Sphere vs Disc vs Hollow Sphere vs Ring</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="startRace()">🚀 Start Race!</button>
+              <button class="sbtn" onclick="resetRace()">↺ Reset</button>
+            </div>
+          </div>
+          <canvas id="raceCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + RACE TIMELINE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="rcPlayBtn" onclick="toggleRacePlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepRace(-4)">⏮</button>
+            <input type="range" id="rcScrub" class="sc-range" min="0" max="100" step="1" value="65" oninput="scrubRace(this.value)">
+            <button class="sc-btn" onclick="stepRace(4)">⏭</button>
+            <span class="sc-lbl" id="rcScrubLbl">Race: 65%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>आनत तल का कोण (θ):</label><input type="range" id="rcTh" min="15" max="45" step="1" value="30" oninput="drawRaceSim()"><span class="val-pill" id="rcThVal">30°</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>🥇 1st: ठोस गोला</small><strong id="rcA1" style="color:var(--green)">3.57 m/s²</strong></div>
+            <div class="readout-item"><small>🥈 2nd: चकती</small><strong id="rcA2" style="color:var(--cyan)">3.33 m/s²</strong></div>
+            <div class="readout-item"><small>🥉 3rd / 4th: खोखला / रिंग</small><strong id="rcA34" style="color:var(--yellow);font-size:0.94rem;">3.00 / 2.50 m/s²</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>शुद्ध लोटन: <strong>v_cm = Rω</strong> (शीर्ष पर 2v, तली पर 0)। आनत तल पर <strong>a = g sinθ/(1+K²/R²)</strong>। सबसे पहले <strong>ठोस गोला</strong> और सबसे बाद में <strong>रिंग</strong> पहुँचेगी!</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>आनत तल पर बिना फिसले लुढ़कते (Pure Rolling) पिंड के त्वरण a = g sin θ / (1 + K²/R²) का सूत्र व्युत्पन्न करें।<div class="en-block">Derive the acceleration a = g sin θ / (1 + K²/R²) of a body rolling without slipping down an incline.</div></li><li>एक ही ऊँचाई से समान त्रिज्या के ठोस गोले, चकती और रिंग को एक साथ आनत तल पर छोड़ा जाता है। नीचे पहुँचने का क्रम व कारण लिखें। (उत्तर: ठोस गोला → चकती → रिंग)<div class="en-block">A solid sphere, disc, and ring of same radius are released together down an incline. State the order in which they reach the bottom and why.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch6NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch6NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch6NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch6NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.1 • Center of Mass of 3 Particles (Equilateral Triangle)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> <strong>0.5 m</strong> भुजा वाले समबाहु त्रिभुज के कोनों पर <strong>100 g, 150 g तथा 200 g</strong> के तीन कण क्रमशः (0, 0), (0.5, 0) तथा (0.25, 0.25√3) पर स्थित हैं। इस निकाय के <strong>द्रव्यमान केंद्र (X_cm, Y_cm)</strong> के निर्देशांक ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Find the coordinates of the center of mass of three particles of masses 100 g, 150 g, and 200 g placed at the vertices (0,0), (0.5,0), and (0.25, 0.25√3) of an equilateral triangle of side 0.5 m.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>कुल द्रव्यमान M:</span> 100 + 150 + 200 = <strong>450 g</strong><br><span class='step'>Step 1 (X_cm):</span> [100(0) + 150(0.5) + 200(0.25)] / 450 = (0 + 75 + 50) / 450 = 125 / 450 = <strong>5/18 m (0.28 m)</strong><br><span class='step'>Step 2 (Y_cm):</span> [100(0) + 150(0) + 200(0.25√3)] / 450 = 50√3 / 450 = <strong>√3/9 m (0.19 m)</strong><br><span class='ans-final'>✅ उत्तर: COM = (5/18 m, √3/9 m) ≈ (0.28 m, 0.19 m)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>M = 450 g. X_cm = (0 + 75 + 50)/450 = <strong>5/18 m (0.28 m)</strong>; Y_cm = (50√3)/450 = <strong>√3/9 m (0.19 m)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">⚖️ 3D COM Seesaw & Boat Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.8 • Torque Vector Cross Product (τ⃗ = r⃗ × F⃗)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> मूल बिंदु के परितः बल <strong>F⃗ = (−3î + ĵ + 5k̂) N</strong> का बल आघूर्ण (Torque) ज्ञात कीजिए यदि बल बिंदु <strong>r⃗ = (7î + 3ĵ + k̂) m</strong> पर कार्यरत हो।
+              <div class="en-block"><strong>EN:</strong> Find the torque of a force F⃗ = (−3î + ĵ + 5k̂) N about the origin when the force acts on a particle whose position vector is r⃗ = (7î + 3ĵ + k̂) m.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सारणिक विधि (τ⃗ = r⃗ × F⃗):</span><br>• î घटक: (3×5 − 1×1) = 15 − 1 = <strong>+14 î</strong><br>• ĵ घटक: −(7×5 − 1×(−3)) = −(35 + 3) = <strong>−38 ĵ</strong><br>• k̂ घटक: (7×1 − 3×(−3)) = 7 + 9 = <strong>+16 k̂</strong><br>परिमाण |τ⃗| = √(14² + (−38)² + 16²) = √1896 = <strong>43.54 N·m</strong><br><span class='ans-final'>✅ उत्तर: τ⃗ = (14î − 38ĵ + 16k̂) N·m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>τ⃗ = r⃗ × F⃗ = (15−1)î − (35+3)ĵ + (7+9)k̂ = <strong>(14î − 38ĵ + 16k̂) N·m</strong> (|τ⃗| = 43.54 N·m).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">🔧 3D Torque Wrench Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.11 • Rotational Kinematics (Motor Wheel RPM)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> किसी मोटर पहिए की कोणीय चाल <strong>16 s</strong> में <strong>1200 rpm</strong> से बढ़कर <strong>3120 rpm</strong> हो जाती है। (a) एकसमान कोणीय त्वरण α (rad/s² में), तथा (b) इस समय में पहिए द्वारा लगाए गए <strong>कुल चक्करों की संख्या</strong> ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> The angular speed of a motor wheel is increased from 1200 rpm to 3120 rpm in 16 s. (a) What is its uniform angular acceleration? (b) How many revolutions does it make in this time?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (rpm → rad/s):</span> ω₀ = 2π(1200/60) = <strong>40π rad/s</strong> | ω = 2π(3120/60) = <strong>104π rad/s</strong><br><span class='step'>(a) कोणीय त्वरण α:</span> (ω − ω₀) / t = (104π − 40π) / 16 = 64π / 16 = <strong>4π rad/s² (12.57 rad/s²)</strong><br><span class='step'>(b) कोणीय विस्थापन θ व चक्कर:</span> θ = ω₀t + ½αt² = 40π(16) + ½(4π)(256) = 640π + 512π = <strong>1152π rad</strong><br>चक्करों की संख्या = θ / (2π) = 1152π / 2π = <strong>576 चक्कर</strong><br><span class='ans-final'>✅ उत्तर: α = 4π rad/s² | कुल चक्कर = 576</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ω₀ = 40π rad/s, ω = 104π rad/s ⇒ α = 64π/16 = <strong>4π rad/s²</strong>. θ = 1152π rad ⇒ Revolutions = 1152π/(2π) = <strong>576</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.13 • Hollow Cylinder Wound with Rope (τ = Iα)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>3 kg</strong> द्रव्यमान तथा <strong>40 cm (0.4 m)</strong> त्रिज्या के किसी खोखले बेलन (Hollow Cylinder) पर एक नगण्य द्रव्यमान की रस्सी लपेटी है। यदि रस्सी को <strong>30 N</strong> बल से खींचा जाए, तो (a) बेलन का कोणीय त्वरण α, तथा (b) रस्सी का रैखिक त्वरण a ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A rope of negligible mass is wound round a hollow cylinder of mass 3 kg and radius 40 cm. What is the angular acceleration of the cylinder and linear acceleration of the rope if it is pulled with a force of 30 N?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (जड़त्व आघूर्ण व बल आघूर्ण):</span> I = MR² = 3 × (0.4)² = <strong>0.48 kg·m²</strong><br>τ = F × R = 30 × 0.4 = <strong>12 N·m</strong><br><span class='step'>(a) कोणीय त्वरण α = τ / I:</span> 12 / 0.48 = <strong>25 rad/s²</strong><br><span class='step'>(b) रैखिक त्वरण a = R × α:</span> 0.4 × 25 = <strong>10 m/s²</strong><br><span class='ans-final'>✅ उत्तर: α = 25 rad/s² | a = 10 m/s²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>I = MR² = 0.48 kg·m², τ = 30×0.4 = 12 N·m ⇒ α = 12/0.48 = <strong>25 rad/s²</strong>; a = Rα = <strong>10 m/s²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">⚙️ 3D Flywheel Unwinding Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.15 • Boy on Rotating Turntable (Conservation of L)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक बच्चा घूर्णी मंच (Turntable) पर हाथ फैलाकर <strong>40 rev/min</strong> की चाल से घूम रहा है। यदि वह हाथ सिकोड़कर अपना जड़त्व आघूर्ण प्रारंभिक मान का <strong>2/5 गुना</strong> कर ले, तो (a) नई कोणीय चाल, तथा (b) नई व प्रारंभिक घूर्णी गतिज ऊर्जा का अनुपात ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A child stands at the center of a turntable with outstretched arms rotating at 40 rev/min. If he folds his hands back reducing his MI to 2/5 of initial value, find (a) new angular speed, and (b) ratio of new to initial kinetic energy.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) कोणीय संवेग संरक्षण (I₁ω₁ = I₂ω₂):</span> दिया है I₂ = (2/5) I₁<br>n₂ = (I₁ / I₂) × n₁ = (5/2) × 40 = <strong>100 rev/min</strong><br><span class='step'>(b) गतिज ऊर्जा अनुपात (K = L² / 2I):</span> चूँकि L नियत है ⇒ K₂ / K₁ = I₁ / I₂ = 5 / 2 = <strong>2.5</strong><br>(अतिरिक्त ऊर्जा बच्चे द्वारा हाथ अंदर खींचने में किए गए आंतरिक कार्य से आई!)<br><span class='ans-final'>✅ उत्तर: नई चाल = 100 rpm | K₂ / K₁ = 2.5</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>I₁n₁ = I₂n₂ ⇒ n₂ = (5/2)×40 = <strong>100 rpm</strong>. Since K = L²/(2I), K₂/K₁ = I₁/I₂ = <strong>2.5</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⛸️ 3D Ice-Skater Turntable Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.17 • Solid Cylinder Rolling Down 30° Incline</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>10 kg</strong> द्रव्यमान का एक ठोस बेलन <strong>30°</strong> आनत तल पर <strong>1.5 m</strong> ऊँचाई से बिना फिसले लुढ़कता है (g = 10 m/s²)। ज्ञात करें: (a) लुढ़कने का त्वरण a, (b) तली पर चाल v, और (c) तली पर कुल, स्थानांतरीय व घूर्णी KE।
+              <div class="en-block"><strong>EN:</strong> A solid cylinder of mass 10 kg rolls without slipping down a 30° incline from height 1.5 m (g = 10 m/s²). Find (a) acceleration a, (b) speed v at bottom, and (c) total, translational & rotational KE at bottom.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>ठोस बेलन के लिए K²/R² = ½:</span><br><span class='step'>(a) त्वरण a:</span> g sin 30° / (1 + ½) = 5 / 1.5 = <strong>3.33 m/s²</strong><br><span class='step'>(b) तली पर वेग v:</span> √[2gh / (1 + ½)] = √[30 / 1.5] = √20 = <strong>4.47 m/s</strong><br><span class='step'>(c) ऊर्जा:</span> कुल KE = mgh = 10×10×1.5 = <strong>150 J</strong> (स्थानांतरीय = 100 J, घूर्णी = 50 J)<br><span class='ans-final'>✅ उत्तर: a = 3.33 m/s² | v = 4.47 m/s | Total KE = 150 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>For solid cylinder K²/R² = 1/2 ⇒ a = 5/1.5 = <strong>3.33 m/s²</strong>; v = √(30/1.5) = <strong>4.47 m/s</strong>; K_tot = <strong>150 J</strong> (100 J trans + 50 J rot).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🏁 3D Great Rolling Race Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: 2 kg द्रव्यमान व 0.5 m त्रिज्या की एक रिंग 4 m/s की चाल से शुद्ध लोटनिक गति कर रही है। कुल गतिज ऊर्जा निकालें। (उत्तर: 32 J)<div class="en-block">A ring of mass 2 kg and radius 0.5 m rolls without slipping at 4 m/s. Find its total kinetic energy. (Ans: 32 J)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + CUT-OUT DISC CAVITY LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Cut-Out Cavity COM Lab)</h2><div class="en-sub">High-Yield Rotational Mechanics PYQs • Interactive Cavity COM Shift (−R/6) Lab</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="cav-lab-card" id="cavitySimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">✂️ NEET Visual Lab: Cut-Out Circular Cavity &amp; Center-of-Mass Shift</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">मुख्य चकती (R) से किनारे को छूता हुआ छिद्र (r) काटने पर देखें कि नया द्रव्यमान केंद्र (⭐) <strong>विपरीत दिशा</strong> में ठीक कितना खिसकता है! (r = R/2 पर ठीक <strong>−R/6</strong>!)</p>
+          <div class="ctrl-row" style="margin-bottom:6px;">
+            <label style="min-width:110px;">मुख्य त्रिज्या (R):</label>
+            <input type="range" id="cvR" min="4" max="20" step="2" value="6" oninput="drawCavitySim()">
+            <span class="val-pill" id="cvRVal">6 cm</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>कटा छिद्र (r / R)</small><strong id="cvRatio" style="color:var(--cyan)">0.50 R (3.0 cm)</strong></div>
+            <div class="readout-item"><small>COM विस्थापन (X_cm)</small><strong id="cvShift" style="color:var(--yellow)">−1.00 cm (−R/6)</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="cavityCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="cvPlayBtn" onclick="toggleCvPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepCv(-5)">⏮</button>
+            <input type="range" id="cvScrub" class="sc-range" min="10" max="75" step="1" value="50" oninput="scrubCv(this.value)">
+            <button class="sc-btn" onclick="stepCv(5)">⏭</button>
+            <span class="sc-lbl" id="cvScrubLbl">r = 0.50R</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch6NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch6NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch6NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch6NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Parallel & Perpendicular Axis Theorems (Disc)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> <strong>M = 4 kg</strong> तथा <strong>R = 0.5 m</strong> की एकसमान चकती (Disc) का जड़त्व आघूर्ण ज्ञात करें: (a) व्यास (Diameter) के परितः, (b) तल में स्थित स्पर्श रेखा के परितः, (c) तल के लंबवत स्पर्श रेखा के परितः।
+              <div class="en-block"><strong>EN:</strong> Find the moment of inertia of a uniform disc (M = 4 kg, R = 0.5 m) about: (a) a diameter, (b) a tangent in its plane, and (c) a tangent perpendicular to its plane.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>यहाँ MR² = 4 × (0.5)² = 1.0 kg·m²:</span><br>• (a) लंबवत अक्ष प्रमेय से व्यास के परितः I_d = ¼ MR² = <strong>0.25 kg·m²</strong><br>• (b) समानांतर अक्ष प्रमेय (तल में स्पर्श रेखा): I = I_d + MR² = (5/4) MR² = <strong>1.25 kg·m²</strong><br>• (c) तल के लंबवत स्पर्श रेखा: I = ½MR² + MR² = (3/2) MR² = <strong>1.50 kg·m²</strong><br><span class='ans-final'>✅ उत्तर: (a) 0.25 | (b) 1.25 | (c) 1.50 kg·m²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>MR² = 1.0 kg·m² ⇒ (a) I_d = ¼MR² = <strong>0.25</strong>; (b) I_tan(plane) = (5/4)MR² = <strong>1.25</strong>; (c) I_tan(perp) = (3/2)MR² = <strong>1.50 kg·m²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🔄 3D Moment of Inertia Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE Super-PYQ • Cut-Out Circular Disc Cavity COM</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>R = 6 cm</strong> त्रिज्या की एकसमान वृत्ताकार चकती से किनारे को छूते हुए <strong>R/2 = 3 cm</strong> त्रिज्या की एक छोटी चकती काटकर निकाल दी जाती है। शेष भाग का द्रव्यमान केंद्र (COM) मूल केंद्र से कितनी दूर खिसक जाएगा?
+              <div class="en-block"><strong>EN:</strong> From a uniform circular disc of radius R = 6 cm, a circular hole of radius R/2 = 3 cm is cut out touching its edge. Find the shift in the center of mass of the remaining portion.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET ऋणात्मक द्रव्यमान विधि (Negative Mass Trick):</span><br>कटे भाग का क्षेत्रफल (व द्रव्यमान) ∝ r² ⇒ m_cut = (1/2)² M = <strong>M/4</strong> (केंद्र x = +R/2 पर)<br>X_cm = [M(0) − (M/4)(R/2)] / [M − M/4] = (−MR/8) / (3M/4) = <strong>−R / 6</strong><br>यहाँ R = 6 cm ⇒ X_cm = −6/6 = <strong>−1 cm (कटे भाग के विपरीत दिशा में!)</strong><br><span class='ans-final'>✅ उत्तर: मूल केंद्र से R/6 = 1 cm (छिद्र के विपरीत दिशा में)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Removed mass = M/4 at +R/2. X_cm = (0 − (M/4)(R/2))/(3M/4) = <strong>−R/6</strong>. For R = 6 cm, shift = <strong>1 cm opposite to cavity</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToCavitySim()">✂️ ऊपर 3D Cut-Out Cavity COM Lab पर लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • The Great Rolling Race (Winner & Speed Ratio)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> समान त्रिज्या के चार पिंड — <strong>ठोस गोला, चकती, खोखला गोला और रिंग</strong> — एक साथ एक ही आनत तल से बिना फिसले लुढ़कने छोड़े जाते हैं। (a) तली पर पहुँचने का सही क्रम क्या होगा? (b) ठोस गोले व रिंग की अंतिम चालों का अनुपात निकालें।
+              <div class="en-block"><strong>EN:</strong> A solid sphere, disc, hollow sphere, and ring of equal radius roll without slipping down the same incline simultaneously. (a) What is their order of arrival? (b) Find ratio of bottom speeds of solid sphere to ring.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) जिसका K²/R² सबसे कम, उसका त्वरण सबसे अधिक!</span><br>• ठोस गोला (0.4) &gt; चकती (0.5) &gt; खोखला गोला (0.67) &gt; रिंग (1.0)<br>अतः <strong>1st: ठोस गोला (विजेता!)</strong> → 2nd: चकती → 3rd: खोखला गोला → 4th: रिंग।<br><span class='step'>(b) चाल अनुपात (v ∝ 1/√(1 + K²/R²)):</span><br>v_sphere / v_ring = √[(1 + 1) / (1 + 2/5)] = √[2 / (7/5)] = <strong>√(10/7) ≈ 1.20</strong><br><span class='ans-final'>✅ उत्तर: ठोस गोला पहले, रिंग सबसे अंत में | v_s / v_r = √(10/7)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Smaller K²/R² means larger acceleration ⇒ <strong>Solid Sphere (1st) → Disc → Hollow Sphere → Ring (last)</strong>. Speed ratio = <strong>√(10/7) ≈ 1.20</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🏁 3D Rolling Race Simulator पर लाइव दौड़ देखें (Slide 6)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Earth Shrinking to Half Radius (New Day Length)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> यदि पृथ्वी का द्रव्यमान वही रहे परंतु उसकी त्रिज्या अचानक सिकुड़कर <strong>आधी (R/2)</strong> रह जाए, तो पृथ्वी पर एक दिन की अवधि (वर्तमान 24 घंटे से बदलकर) कितने घंटे की हो जाएगी?
+              <div class="en-block"><strong>EN:</strong> If Earth suddenly contracts to half its present radius without any change in its mass, what will be the new duration of the day?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>कोणीय संवेग संरक्षण (I₁ω₁ = I₂ω₂ ⇒ I₁/T₁ = I₂/T₂):</span><br>ठोस गोले के लिए I = (2/5)MR² ⇒ <strong>I ∝ R²</strong> ⇒ अतः <strong>T ∝ R²</strong>!<br>T₂ / T₁ = (R₂ / R₁)² = (1/2)² = 1/4 ⇒ T₂ = 24 / 4 = <strong>6 घंटे</strong><br><span class='ans-final'>✅ उत्तर: नया दिन = 6 घंटे का होगा!</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since I ∝ R² and L = I(2π/T) = constant ⇒ T ∝ R² ⇒ T₂ = 24 × (1/2)² = <strong>6 hours</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⛸️ Conservation of L Lab देखें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Pure Rolling Rotational KE Fraction & Min Friction</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक ठोस गोला <strong>37°</strong> झुकाव वाले खुरदरे आनत तल (tan 37° = 0.75) पर बिना फिसले लुढ़क रहा है। ज्ञात करें: (a) कुल गतिज ऊर्जा में घूर्णी ऊर्जा का भाग (K_rot / K_tot), तथा (b) शुद्ध लोटन हेतु न्यूनतम घर्षण गुणांक μ_min।
+              <div class="en-block"><strong>EN:</strong> A solid sphere rolls without slipping down a rough 37° incline (tan 37° = 0.75). Find (a) fraction of rotational KE to total KE, and (b) minimum friction coefficient μ_min required for pure rolling.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>ठोस गोले के लिए β = K²/R² = 2/5:</span><br><span class='step'>(a) घूर्णी ऊर्जा अंश:</span> β / (1 + β) = (2/5) / (7/5) = <strong>2/7 (≈ 28.6%)</strong><br><span class='step'>(b) शुद्ध लोटन शर्त μ_min = tan θ / (1 + R²/K²):</span><br>μ_min = 0.75 / (1 + 5/2) = 0.75 / 3.5 = <strong>3/14 ≈ 0.214</strong><br><span class='ans-final'>✅ उत्तर: K_rot/K_tot = 2/7 | μ_min = 3/14 (0.214)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>β = K²/R² = 2/5 ⇒ (a) K_rot/K_tot = β/(1+β) = <strong>2/7 (28.6%)</strong>; (b) μ_min = tan 37°/(1 + 5/2) = 0.75/3.5 = <strong>0.214</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Man Walking on Boat in Still Water (COM Fixed)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> स्थिर जल में तैरती <strong>100 kg</strong> द्रव्यमान व <strong>4 m</strong> लंबी नाव के एक सिरे पर <strong>60 kg</strong> का व्यक्ति खड़ा है। यदि वह चलकर नाव के दूसरे सिरे पर पहुँच जाए, तो नाव पानी में कितनी दूरी पीछे खिसकेगी?
+              <div class="en-block"><strong>EN:</strong> A 60 kg man stands at one end of a 100 kg boat of length 4 m floating on still water. If he walks to the other end of the boat, by how much does the boat shift in water?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>बाह्य क्षैतिज बल शून्य ⇒ ΔX_cm = 0:</span><br>यदि नाव x दूरी पीछे खिसके, तो व्यक्ति ज़मीन के सापेक्ष (L − x) आगे चला:<br>m(L − x) = M·x ⇒ <strong>x = m·L / (M + m)</strong><br>x = (60 × 4) / (100 + 60) = 240 / 160 = <strong>1.5 m</strong><br><span class='ans-final'>✅ उत्तर: नाव 1.5 m विपरीत दिशा में खिसकेगी!</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since F_ext = 0, ΔX_cm = 0 ⇒ x = mL/(M+m) = (60×4)/160 = <strong>1.5 m</strong> opposite to man's walk.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0);setComTab('boat')">🚣 3D Man-on-Boat COM Lab खोलें (Slide 1)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन प्रश्नों को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: यदि किसी रिंग को बिना फिसले लुढ़कते हुए 30° आनत तल पर छोड़ा जाए, तो उसका त्वरण कितना होगा (g = 10 m/s²)? (उत्तर: 2.5 m/s²)<div class="en-block">NEET Challenge: Find the acceleration of a ring rolling without slipping down a 30° incline (g = 10 m/s²). (Ans: 2.5 m/s²)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & FLYWHEEL LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व प्रैक्टिकल लैब वाइवा (Conceptual &amp; Flywheel Viva)</h2><div class="en-sub">COM Outside Body • Flywheel Rim • Zero Friction Work in Rolling • Solid vs Hollow Test</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Flywheel Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch6Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch6Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch6Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch6Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 7.1 • Can Center of Mass Lie Outside the Body?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> क्या किसी वस्तु का <strong>द्रव्यमान केंद्र (Center of Mass)</strong> उस वस्तु के पदार्थ के बाहर (खाली स्थान में) स्थित हो सकता है? उदाहरण दें।
+              <div class="en-block"><strong>EN:</strong> Can the Center of Mass of a body lie outside the material of the body (in empty space)? Give examples.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>हाँ, बिल्कुल!</strong> अंगूठी (Ring), चूड़ी, खोखला गोला, बूमरैंग (Boomerang) तथा L-आकार की छड़ का द्रव्यमान केंद्र उनके पदार्थ के बाहर खाली जगह में स्थित होता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Yes!</strong> For a ring, hollow sphere, bangle, boomerang, or L-shaped rod, the COM lies in empty space outside the material.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Spokes & Heavy Rim in Bicycle / Flywheel?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> इंजन के <strong>फ्लाईव्हील (Flywheel)</strong> और साइकिल के पहियों में अधिकांश द्रव्यमान केंद्र से दूर <strong>रिम (Rim)</strong> पर क्यों केंद्रित रखा जाता है?
+              <div class="en-block"><strong>EN:</strong> Why is most of the mass of a flywheel or bicycle wheel concentrated near the outer rim?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            जड़त्व आघूर्ण <strong>I = ∑mr²</strong> दूरी r के वर्ग के समानुपाती होता है। द्रव्यमान को रिम पर रखने से समान द्रव्यमान के लिए <strong>I अधिकतम</strong> हो जाता है, जिससे फ्लाईव्हील में अधिक घूर्णी ऊर्जा (½Iω²) संचित रहती है और चाल में अचानक झटके नहीं आते।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since I = ∑mr², concentrating mass at the rim maximizes moment of inertia I for the same mass, storing more rotational energy and keeping angular speed smooth.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Zero Work by Static Friction in Pure Rolling</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> आनत तल पर बिना फिसले लुढ़कते (Pure Rolling) पहिए पर घर्षण बल लगने के बावजूद <strong>घर्षण द्वारा किया गया कार्य शून्य</strong> क्यों होता है?
+              <div class="en-block"><strong>EN:</strong> Even though static friction acts on a wheel during pure rolling down an incline, why is the work done by friction zero?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            शुद्ध लोटन में संपर्क बिंदु (Bottom Point) का तात्क्षणिक वेग <strong>v_bottom = v_cm − Rω = 0</strong> होता है। चूँकि संपर्क बिंदु फिसलता (विस्थापित) नहीं है, इसलिए स्थैतिक घर्षण द्वारा कार्य <strong>W = 0</strong> होता है और यांत्रिक ऊर्जा संरक्षित रहती है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>In pure rolling, the instantaneous velocity of the bottom point of contact is zero (v − Rω = 0). Hence static friction causes no slipping displacement and does zero work!</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB / NEET • How to Distinguish Solid & Hollow Sphere Without Breaking</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> समान द्रव्यमान, समान त्रिज्या और समान रंग के एक <strong>ठोस गोले</strong> व एक <strong>खोखले गोले</strong> की पहचान बिना तोड़े कैसे करेंगे?
+              <div class="en-block"><strong>EN:</strong> How can you distinguish between a solid sphere and a hollow sphere of identical mass, radius, and appearance without breaking them?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            दोनों को एक साथ किसी <strong>आनत तल (Inclined Plane)</strong> पर लुढ़कने छोड़ दें। ठोस गोले का जड़त्व आघूर्ण (2/5 MR²) खोखले गोले (2/3 MR²) से कम होता है, इसलिए <strong>ठोस गोला अधिक त्वरण से पहले नीचे पहुँचेगा!</strong>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Roll both down an inclined plane together. Since the solid sphere has smaller MI (2/5 MR² vs 2/3 MR²), the <strong>solid sphere accelerates faster and reaches the bottom first!</strong></div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Flywheel Apparatus</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में <strong>फ्लाईव्हील (Flywheel)</strong> के प्रयोग में लटके द्रव्यमान के गिरने के बाद भी पहिया कुछ देर तक क्यों घूमता रहता है और इस प्रयोग से क्या मापते हैं?
+              <div class="en-block"><strong>EN:</strong> In the Class 11 Physics Lab Flywheel experiment, why does the wheel keep rotating after the weight detaches, and what quantity is measured?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>घूर्णन जड़त्व (Rotational Inertia)</strong> के कारण पहिया घूमता रहता है और बेयरिंग के घर्षण के कारण धीरे-धीरे रुकता है।<br>• इस प्रयोग से फ्लाईव्हील का <strong>जड़त्व आघूर्ण (I)</strong> ऊर्जा संरक्षण द्वारा ज्ञात किया जाता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• It continues spinning due to <strong>rotational inertia</strong> until bearing friction stops it.<br>• The experiment measures the <strong>Moment of Inertia (I)</strong> of the flywheel using energy conservation.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Condition for Perpendicular Axis Theorem</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> क्या <strong>लंबवत अक्ष प्रमेय (I_z = I_x + I_y)</strong> को किसी ठोस गोले या बेलन पर लागू किया जा सकता है? कारण बताएं।
+              <div class="en-block"><strong>EN:</strong> Can the Perpendicular Axis Theorem (I_z = I_x + I_y) be applied to a 3D solid sphere or cylinder? Explain.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>नहीं!</strong> लंबवत अक्ष प्रमेय केवल <strong>द्वि-विमीय समतल पटल (2D Planar Lamina)</strong> जैसे रिंग, चकती या आयताकार प्लेट पर ही लागू होता है (3D वस्तुओं पर नहीं)। जबकि <strong>समानांतर अक्ष प्रमेय</strong> सभी 2D व 3D वस्तुओं पर लागू होता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>No!</strong> The Perpendicular Axis Theorem applies strictly to <strong>2D flat planar bodies</strong> (ring, disc, plate). The Parallel Axis Theorem applies to any 2D or 3D rigid body.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व फ्लाईव्हील लैब वाइवा (Flywheel Practical Viva) प्रश्न-उत्तर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Flywheel Lab Practical Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 6 (घूर्णी गति) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 6 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 6: System of Particles &amp; Rotational Motion — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch6Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch6_rotational_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D SEESAW COM BALANCE & MAN-ON-BOAT FIXED COM (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let comTab = 'seesaw', comProg = 0.5, comPlaying = false;
+  function setComTab(t) {
+    comTab = t;
+    document.getElementById('comTab_seesaw').classList.toggle('active', t === 'seesaw');
+    document.getElementById('comTab_boat').classList.toggle('active', t === 'boat');
+    document.getElementById('comL1').textContent = t === 'boat' ? 'व्यक्ति (m) व नाव (M):' : 'द्रव्यमान m₁ (Blue) & m₂ (Orange):';
+    comProg = t === 'boat' ? 0 : 0.5; comPlaying = false; syncPlayBtn('comPlayBtn', false);
+    drawComSim();
+  }
+  function toggleComPlay() { if (!comPlaying && comProg >= 1) comProg = 0; comPlaying = !comPlaying; syncPlayBtn('comPlayBtn', comPlaying); }
+  function scrubCom(v) { comPlaying = false; syncPlayBtn('comPlayBtn', false); comProg = (+v) / 100; drawComSim(); }
+  function stepCom(d) { const nv = Math.max(0, Math.min(100, Math.round(comProg * 100) + d)); document.getElementById('comScrub').value = nv; scrubCom(nv); }
+  function drawComSim() {
+    const m1 = +document.getElementById('cmM1').value, m2 = +document.getElementById('cmM2').value, L = +document.getElementById('cmL').value;
+    document.getElementById('cmM1Val').textContent = m1 + ' kg';
+    document.getElementById('cmM2Val').textContent = m2 + ' kg';
+    document.getElementById('cmLVal').textContent = L.toFixed(1) + ' m';
+    document.getElementById('comScrub').value = Math.round(comProg * 100);
+    document.getElementById('comScrubLbl').textContent = (comTab === 'boat' ? 'Walk: ' : 'Pivot: ') + Math.round(comProg * 100) + '%';
+
+    const c = document.getElementById('comCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('comReadout');
+
+    if (comTab === 'seesaw') {
+      const xcm = (m2 * L) / (m1 + m2); // from m1 (left end = 0)
+      const pivX = comProg * L;
+      const netTorque = (m2 * (L - pivX) - m1 * pivX) * 10;
+      const tilt = Math.max(-0.26, Math.min(0.26, netTorque * 0.0005));
+
+      const leftPx = c.width * 0.16, plankW = c.width * 0.68, py = c.height * 0.66;
+      const pivPx = leftPx + comProg * plankW, comPx = leftPx + (xcm / L) * plankW;
+
+      // Ground & Movable Fulcrum
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, py + 42, c.width, 32);
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.moveTo(pivPx, py); ctx.lineTo(pivPx - 18, py + 42); ctx.lineTo(pivPx + 18, py + 42); ctx.closePath(); ctx.fill();
+
+      // Tilted Seesaw Plank
+      ctx.save(); ctx.translate(pivPx, py); ctx.rotate(tilt);
+      const relL = leftPx - pivPx, relR = (leftPx + plankW) - pivPx, relCom = comPx - pivPx;
+      ctx.fillStyle = '#475569'; ctx.fillRect(relL, -6, plankW, 12);
+      // Mass 1 (Blue Left) & Mass 2 (Orange Right)
+      const s1 = 22 + m1 * 0.16, s2 = 22 + m2 * 0.16;
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(relL, -6 - s1, s1, s1);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(m1 + 'kg', relL + 2, -10);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(relR - s2, -6 - s2, s2, s2);
+      ctx.fillStyle = '#fff'; ctx.fillText(m2 + 'kg', relR - s2 + 2, -10);
+      // COM Star Marker
+      ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(relCom, 0, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.fillText('★ COM', relCom - 18, -14);
+      ctx.restore();
+
+      const balanced = Math.abs(pivX - xcm) < L * 0.03;
+      ctx.fillStyle = balanced ? '#34d399' : '#facc15'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(balanced ? '✅ PERFECTLY BALANCED AT COM!' : 'Scrubber खिसकाकर Pivot को ★ COM पर लाएं!', 16, 24);
+
+      rd.innerHTML = `<div class="readout-item"><small>COM दूरी (m₁ से)</small><strong style="color:var(--green)">${xcm.toFixed(2)} m</strong></div><div class="readout-item"><small>Pivot स्थिति</small><strong style="color:var(--yellow)">${pivX.toFixed(2)} m</strong></div><div class="readout-item"><small>संतुलन</small><strong style="color:${balanced?'var(--green)':'var(--coral)'}">${balanced?'BALANCED!':'TILTING'}</strong></div>`;
+    } else {
+      // Man (m1) walks from left end to right end of boat (m2, length L). Boat shifts left by x = m1*L/(m1+m2) * comProg!
+      const boatShiftM = (m1 * L / (m1 + m2)) * comProg;
+      const manWalkOnBoat = L * comProg;
+      const pxPerM = Math.min(54, (c.width * 0.44) / L);
+      const boatW = L * pxPerM, waterY = c.height * 0.68;
+
+      // Water
+      const wg = ctx.createLinearGradient(0, waterY, 0, c.height);
+      wg.addColorStop(0, '#0284c7'); wg.addColorStop(1, '#0c4a6e');
+      ctx.fillStyle = wg; ctx.fillRect(0, waterY, c.width, c.height - waterY);
+
+      const boatLeft0 = c.width * 0.36;
+      const boatLeft = boatLeft0 - boatShiftM * pxPerM;
+      const manX = boatLeft + manWalkOnBoat * pxPerM;
+      // Fixed COM X coordinate in water!
+      const comXFixed = (m1 * boatLeft0 + m2 * (boatLeft0 + boatW / 2)) / (m1 + m2);
+
+      // Fixed Vertical COM Reference Line (NEVER MOVES!)
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(comXFixed, 22); ctx.lineTo(comXFixed, c.height - 10); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('★ COM FIXED (ΔX_cm = 0!)', comXFixed - 65, 18);
+
+      // 3D Cartoon Boat
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath(); ctx.moveTo(boatLeft - 10, waterY - 10); ctx.lineTo(boatLeft + boatW + 10, waterY - 10);
+      ctx.lineTo(boatLeft + boatW - 8, waterY + 16); ctx.lineTo(boatLeft + 8, waterY + 16); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`Boat M=${m2}kg`, boatLeft + boatW / 2 - 32, waterY + 7);
+
+      // Cartoon Walker on Boat
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(manX, waterY - 46, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(manX, waterY - 38); ctx.lineTo(manX, waterY - 18); ctx.stroke();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(manX, waterY - 18); ctx.lineTo(manX - 6, waterY - 10); ctx.moveTo(manX, waterY - 18); ctx.lineTo(manX + 6, waterY - 10); ctx.stroke();
+
+      rd.innerHTML = `<div class="readout-item"><small>नाव का पीछे विस्थापन (x)</small><strong style="color:var(--yellow)">${boatShiftM.toFixed(2)} m</strong></div><div class="readout-item"><small>कुल शिफ्ट (L पर)</small><strong style="color:var(--cyan)">${(m1*L/(m1+m2)).toFixed(2)} m</strong></div><div class="readout-item"><small>COM विस्थापन</small><strong style="color:var(--green)">0.00 m (स्थिर!)</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 2: 3D WRENCH / SPANNER TORQUE LAB (PLAY/PAUSE + ROTATION SCRUBBER)
+  // ============================================================================
+  let trqRot = 30, trqPlaying = true;
+  function setTrqPreset(f, r, th) {
+    document.getElementById('tqF').value = f; document.getElementById('tqR').value = r; document.getElementById('tqTh').value = th;
+    drawTrqSim();
+  }
+  function toggleTrqPlay() { trqPlaying = !trqPlaying; syncPlayBtn('trqPlayBtn', trqPlaying); }
+  function scrubTrq(deg) { trqPlaying = false; syncPlayBtn('trqPlayBtn', false); trqRot = +deg; drawTrqSim(); }
+  function stepTrq(d) { const nv = (Math.round(trqRot) + d + 360) % 360; document.getElementById('trqScrub').value = nv; scrubTrq(nv); }
+  function drawTrqSim() {
+    const F = +document.getElementById('tqF').value, r = +document.getElementById('tqR').value, thD = +document.getElementById('tqTh').value;
+    const th = thD * Math.PI / 180, Fperp = F * Math.sin(th), tau = r * Fperp;
+    document.getElementById('tqFVal').textContent = F + ' N';
+    document.getElementById('tqRVal').textContent = r.toFixed(1) + ' m';
+    document.getElementById('tqThVal').textContent = thD + '°';
+    document.getElementById('tqFperp').textContent = Fperp.toFixed(1) + ' N';
+    document.getElementById('tqVal').textContent = tau.toFixed(1) + ' N·m';
+    document.getElementById('tqDir').textContent = tau < 0.05 ? 'ZERO (कोई घूर्णन नहीं!)' : '⊙ CCW (+k̂)';
+    document.getElementById('trqScrub').value = Math.round(trqRot % 360);
+    document.getElementById('trqScrubLbl').textContent = 'Rot: ' + Math.round(trqRot % 360) + '°';
+
+    const c = document.getElementById('trqCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.44, cy = c.height * 0.56, armPx = 155, appPx = r * armPx;
+    const rAng = -trqRot * Math.PI / 180;
+
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rAng);
+    // Spanner body
+    ctx.fillStyle = '#64748b'; ctx.fillRect(0, -9, armPx, 18);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(0, -9, armPx, 18);
+    // Hex Bolt at origin
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+    // Applied Force Vector at distance r & angle θ
+    const fLen = 28 + F * 0.7;
+    const fx = appPx + fLen * Math.cos(th), fy = -fLen * Math.sin(th);
+    drawArrow(ctx, appPx, 0, fx, fy, '#fb7185', 3.5, 'F=' + F + 'N');
+    if (Fperp > 1) drawArrow(ctx, appPx, 0, appPx, -fLen * Math.sin(th), '#34d399', 2.5, 'F sinθ');
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(appPx, 0, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Lever Arm r = ${r.toFixed(1)} m | τ = r·F sin(${thD}°) = ${tau.toFixed(1)} N·m`, 14, 22);
+  }
+
+  // ============================================================================
+  // SIM 3: 3D MOMENT OF INERTIA & PARALLEL AXIS SHIFTER + RESIZABLE GRAPH
+  // ============================================================================
+  let miAng = 0, miPlaying = true;
+  function toggleMiPlay() { miPlaying = !miPlaying; syncPlayBtn('miPlayBtn', miPlaying); }
+  function scrubMi(deg) { miPlaying = false; syncPlayBtn('miPlayBtn', false); miAng = +deg; drawMiSim(); }
+  function stepMi(d) { const nv = (Math.round(miAng) + d + 360) % 360; document.getElementById('miScrub').value = nv; scrubMi(nv); }
+  function getMiFactor(sh) {
+    if (sh === 'ring') return 1.0;
+    if (sh === 'disc') return 0.5;
+    if (sh === 'ssphere') return 0.4;
+    if (sh === 'hsphere') return 2 / 3;
+    return 1 / 12; // rod (L = 2R)
+  }
+  function autoMiAxis() {
+    const sh = document.getElementById('miShape').value, M = +document.getElementById('miM').value, R = +document.getElementById('miR').value;
+    const coeff = sh === 'rod' ? (4 / 12) : getMiFactor(sh); // L=2R -> L^2/12 = 4R^2/12
+    const maxI = M * R * R * (coeff + 2.25);
+    document.getElementById('miIMax').value = Math.max(2, Math.ceil(maxI * 1.2));
+    drawMiSim();
+  }
+  function drawMiSim() {
+    const sh = document.getElementById('miShape').value, M = +document.getElementById('miM').value, R = +document.getElementById('miR').value;
+    const dRat = +document.getElementById('miD').value, d = dRat * R;
+    const iMax = Math.max(2, +document.getElementById('miIMax').value || 10);
+    const Icm = sh === 'rod' ? (M * (2 * R) * (2 * R) / 12) : (getMiFactor(sh) * M * R * R);
+    const Itot = Icm + M * d * d, K = Math.sqrt(Itot / M);
+
+    document.getElementById('miDVal').textContent = `d = ${dRat.toFixed(1)} R`;
+    document.getElementById('miMVal').textContent = M + ' kg';
+    document.getElementById('miRVal').textContent = R.toFixed(2) + ' m';
+    document.getElementById('miIcm').textContent = Icm.toFixed(2) + ' kg·m²';
+    document.getElementById('miItot').textContent = Itot.toFixed(2) + ' kg·m²';
+    document.getElementById('miK').textContent = K.toFixed(2) + ' m';
+    document.getElementById('miScrub').value = Math.round(miAng % 360);
+    document.getElementById('miScrubLbl').textContent = 'Spin: ' + Math.round(miAng % 360) + '°';
+
+    const c = document.getElementById('miCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 46%: 3D Rotating Object about shifted parallel axis!
+    const pivX = c.width * 0.24, pivY = c.height * 0.54, rPx = 46;
+    const dPx = dRat * rPx * 0.65, rad = miAng * Math.PI / 180;
+    const objX = pivX + Math.cos(rad) * dPx, objY = pivY + Math.sin(rad) * dPx;
+
+    ctx.save(); ctx.translate(objX, objY); ctx.rotate(rad);
+    if (sh === 'ring') {
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, rPx, 0, Math.PI * 2); ctx.stroke();
+    } else if (sh === 'rod') {
+      ctx.fillStyle = '#f97316'; ctx.fillRect(-rPx * 1.1, -7, rPx * 2.2, 14);
+    } else {
+      const g = ctx.createRadialGradient(-12, -12, 4, 0, 0, rPx);
+      g.addColorStop(0, sh === 'hsphere' ? '#334155' : '#7dd3fc'); g.addColorStop(1, sh === 'ssphere' ? '#0369a1' : '#0284c7');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rPx, 0, Math.PI * 2); ctx.fill();
+      if (sh === 'hsphere') { ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6; ctx.stroke(); }
+    }
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-rPx, 0); ctx.lineTo(rPx, 0); ctx.stroke();
+    ctx.restore();
+
+    // Rotation Axis Pin (Yellow Crosshair)
+    ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(pivX, pivY, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fb7185'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Axis (d=' + dRat.toFixed(1) + 'R)', pivX - 32, pivY + rPx + 24);
+
+    // Right 50%: Resizable I vs d Parabola (Parallel Axis Theorem Proof!)
+    const ox = c.width * 0.54, oy = c.height - 26, gw = c.width - ox - 16, gh = oy - 24;
+    const gx = (dr) => ox + (dr / 1.5) * gw, gy = (iv) => oy - (Math.min(iv, iMax) / iMax) * gh;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText(iMax + '', ox - 24, 24); ctx.fillText('0', ox - 10, oy); ctx.fillText('d = 1.5R', ox + gw - 36, oy + 14);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const dr = (i / 40) * 1.5, iv = Icm + M * (dr * R) * (dr * R);
+      if (i === 0) ctx.moveTo(gx(dr), gy(iv)); else ctx.lineTo(gx(dr), gy(iv));
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(dRat), gy(Itot), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('I = I_cm + M d²', ox + 8, 28);
+  }
+
+  // ============================================================================
+  // SIM 4: 3D FLYWHEEL & ROPE-PULL LAB (PLAY/PAUSE + TIME SCRUBBER)
+  // ============================================================================
+  let fwType = 'hollow', fwProg = 0.35, fwPlaying = false;
+  function setFwType(t) {
+    fwType = t;
+    document.getElementById('fwTab_hollow').classList.toggle('active', t === 'hollow');
+    document.getElementById('fwTab_solid').classList.toggle('active', t === 'solid');
+    drawFwSim();
+  }
+  function toggleFwPlay() { if (!fwPlaying && fwProg >= 1) fwProg = 0; fwPlaying = !fwPlaying; syncPlayBtn('fwPlayBtn', fwPlaying, '▶ Pull Rope'); }
+  function scrubFw(v) { fwPlaying = false; syncPlayBtn('fwPlayBtn', false, '▶ Pull Rope'); fwProg = (+v) / 100; drawFwSim(); }
+  function stepFw(d) { const nv = Math.max(0, Math.min(100, Math.round(fwProg * 100) + d)); document.getElementById('fwScrub').value = nv; scrubFw(nv); }
+  function drawFwSim() {
+    const F = +document.getElementById('fwF').value, M = +document.getElementById('fwM').value, R = +document.getElementById('fwR').value;
+    const I = (fwType === 'hollow' ? 1.0 : 0.5) * M * R * R;
+    const tau = F * R, alpha = tau / I, a = R * alpha;
+    const tMax = 2.0, t = fwProg * tMax, w = alpha * t, th = 0.5 * alpha * t * t, ke = 0.5 * I * w * w;
+
+    document.getElementById('fwFVal').textContent = F + ' N';
+    document.getElementById('fwMVal').textContent = M + ' kg';
+    document.getElementById('fwRVal').textContent = R.toFixed(1) + ' m';
+    document.getElementById('fwTauI').textContent = `${tau.toFixed(1)} N·m | ${I.toFixed(2)}`;
+    document.getElementById('fwAlpha').textContent = `${alpha.toFixed(1)} rad/s² | ${a.toFixed(1)} m/s²`;
+    document.getElementById('fwKE').textContent = ke.toFixed(1) + ' J';
+    document.getElementById('fwScrub').value = Math.round(fwProg * 100);
+    document.getElementById('fwScrubLbl').textContent = `t = ${t.toFixed(2)} s`;
+
+    const c = document.getElementById('fwCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.36, cy = c.height * 0.50, rPx = 44 + R * 38;
+
+    // 3D Flywheel
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(th);
+    if (fwType === 'solid') {
+      const g = ctx.createRadialGradient(-10, -10, 4, 0, 0, rPx);
+      g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rPx, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = fwType === 'hollow' ? 10 : 4;
+    ctx.beginPath(); ctx.arc(0, 0, rPx, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.5;
+    for (let k = 0; k < 4; k++) {
+      const a0 = k * Math.PI / 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a0) * rPx, Math.sin(a0) * rPx); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Unwinding Rope & Pull Force Arrow
+    const ropeLen = 60 + fwProg * 95;
+    ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(cx + rPx, cy); ctx.lineTo(cx + rPx, Math.min(c.height - 16, cy + ropeLen * 0.72)); ctx.stroke();
+    drawArrow(ctx, cx + rPx + 14, cy, cx + rPx + 14, cy + 52, '#34d399', 3.5, 'F=' + F + 'N');
+
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`ω(t) = ${w.toFixed(1)} rad/s`, c.width * 0.66, 62);
+    ctx.fillStyle = '#facc15'; ctx.fillText(`Revolutions = ${(th / (2 * Math.PI)).toFixed(1)}`, c.width * 0.66, 88);
+    ctx.fillStyle = '#34d399'; ctx.fillText(`K_rot = ${ke.toFixed(1)} J`, c.width * 0.66, 114);
+  }
+
+  // ============================================================================
+  // SIM 5: 3D ICE-SKATER / TURNTABLE CONSERVATION OF L LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let skAng = 0, skPlaying = true;
+  function setSkaterArm(val) { document.getElementById('skArm').value = val; drawSkaterSim(); }
+  function toggleSkPlay() { skPlaying = !skPlaying; syncPlayBtn('skPlayBtn', skPlaying); }
+  function scrubSk(v) { document.getElementById('skArm').value = v; drawSkaterSim(); }
+  function stepSk(d) { const sl = document.getElementById('skArm'); sl.value = Math.max(20, Math.min(100, (+sl.value) + d)); drawSkaterSim(); }
+  function drawSkaterSim() {
+    const armPct = +document.getElementById('skArm').value; // 100 = outstretched (I=2.0, 40 rpm), 20 = folded (I=0.8, 100 rpm)
+    const I = 0.8 + ((armPct - 20) / 80) * 1.2; // 0.8 to 2.0 kg.m^2
+    const rpm = (2.0 * 40) / I, keRatio = 2.0 / I;
+    document.getElementById('skI').textContent = I.toFixed(2) + ' kg·m²';
+    document.getElementById('skRpm').textContent = Math.round(rpm) + ' rpm';
+    document.getElementById('skLKE').textContent = `L=Const | ${keRatio.toFixed(2)}×`;
+    document.getElementById('skScrubLbl').textContent = `Arms: ${armPct}%`;
+
+    const c = document.getElementById('skaterCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left Half: Top-Down 3D Turntable + Skater holding Dumbbells!
+    const cx = c.width * 0.30, cy = c.height * 0.52, trR = 76;
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(cx, cy, trR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(skAng);
+    // Turntable radial lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.5;
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * trR, Math.sin(a) * trR); ctx.stroke(); }
+    // Stretched / Folded Arms + Dumbbells
+    const armLen = 16 + ((armPct - 20) / 80) * 52;
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-armLen, 0); ctx.lineTo(armLen, 0); ctx.stroke();
+    // Dumbbells
+    [-armLen, armLen].forEach(dx => {
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(dx, 0, 9, 0, Math.PI * 2); ctx.fill();
+    });
+    // Head
+    ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -10, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Right Half: Live Bar Chart (I drops, ω jumps, L stays ROCK SOLID, KE rises!)
+    const bx0 = c.width * 0.58, baseY = c.height - 28, maxH = 148;
+    const bars = [
+      { lbl: 'I', frac: I / 2.2, val: I.toFixed(1), col: '#38bdf8' },
+      { lbl: 'ω', frac: rpm / 110, val: Math.round(rpm), col: '#facc15' },
+      { lbl: 'L', frac: 0.72, val: 'Const', col: '#34d399' },
+      { lbl: 'KE', frac: keRatio / 2.7, val: keRatio.toFixed(1) + '×', col: '#fb7185' }
+    ];
+    bars.forEach((b, i) => {
+      const x = bx0 + i * 52, h = Math.min(maxH, b.frac * maxH);
+      ctx.fillStyle = '#131f36'; ctx.fillRect(x, baseY - maxH, 36, maxH);
+      ctx.fillStyle = b.col; ctx.fillRect(x, baseY - h, 36, h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillText(b.val, x + 2, baseY - h - 4);
+      ctx.fillText(b.lbl, x + 10, baseY + 14);
+    });
+  }
+
+  // ============================================================================
+  // SIM 6: 3D GREAT ROLLING RACE (SOLID SPHERE vs DISC vs HOLLOW SPHERE vs RING)
+  // ============================================================================
+  let raceProg = 0.65, racePlaying = false;
+  function startRace() { raceProg = 0; racePlaying = true; syncPlayBtn('rcPlayBtn', true); }
+  function resetRace() { raceProg = 0; racePlaying = false; syncPlayBtn('rcPlayBtn', false); drawRaceSim(); }
+  function toggleRacePlay() { if (!racePlaying && raceProg >= 1) raceProg = 0; racePlaying = !racePlaying; syncPlayBtn('rcPlayBtn', racePlaying); }
+  function scrubRace(v) { racePlaying = false; syncPlayBtn('rcPlayBtn', false); raceProg = (+v) / 100; drawRaceSim(); }
+  function stepRace(d) { const nv = Math.max(0, Math.min(100, Math.round(raceProg * 100) + d)); document.getElementById('rcScrub').value = nv; scrubRace(nv); }
+  function drawRaceSim() {
+    const thD = +document.getElementById('rcTh').value, th = thD * Math.PI / 180, g = 10;
+    const gs = g * Math.sin(th);
+    const racers = [
+      { name: '1st Solid Sphere', beta: 0.4, col: '#34d399', ring: false },
+      { name: '2nd Solid Disc', beta: 0.5, col: '#38bdf8', ring: false },
+      { name: '3rd Hollow Sphere', beta: 2 / 3, col: '#facc15', ring: true },
+      { name: '4th Ring', beta: 1.0, col: '#fb7185', ring: true }
+    ];
+    const aMax = gs / 1.4; // Solid Sphere accel
+    document.getElementById('rcThVal').textContent = thD + '°';
+    document.getElementById('rcA1').textContent = (gs / 1.4).toFixed(2) + ' m/s²';
+    document.getElementById('rcA2').textContent = (gs / 1.5).toFixed(2) + ' m/s²';
+    document.getElementById('rcA34').textContent = `${(gs / (5/3)).toFixed(2)} / ${(gs / 2).toFixed(2)} m/s²`;
+    document.getElementById('rcScrub').value = Math.round(raceProg * 100);
+    document.getElementById('rcScrubLbl').textContent = 'Race: ' + Math.round(raceProg * 100) + '%';
+
+    const c = document.getElementById('raceCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // 4 Parallel Inclined Lanes stacked cleanly so students clearly see who is ahead!
+    const xL = 128, xR = c.width - 34, spanX = xR - xL;
+    racers.forEach((rc, i) => {
+      const yBase = 48 + i * 48;
+      // Subtle sloped lane
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xL, yBase - 10); ctx.lineTo(xR, yBase + 10); ctx.stroke();
+      // Finish Flag
+      ctx.strokeStyle = 'rgba(52,211,153,0.4)'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(xR, yBase - 16); ctx.lineTo(xR, yBase + 14); ctx.stroke(); ctx.setLineDash([]);
+
+      // Distance covered scales directly with acceleration ratio a / aMax (s = ½ a t²)!
+      const a = gs / (1 + rc.beta);
+      const distFrac = Math.min(1, (a / aMax) * raceProg * raceProg); // realistic quadratic start!
+      const bx = xL + distFrac * spanX, by = (yBase - 10) + distFrac * 20 - 14;
+      const rot = distFrac * 18;
+
+      ctx.save(); ctx.translate(bx, by); ctx.rotate(rot);
+      if (rc.ring) {
+        ctx.strokeStyle = rc.col; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.fillStyle = rc.col; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(11, 0); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = rc.col; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(rc.name, 10, yBase);
+    });
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D CUT-OUT CIRCULAR CAVITY COM SHIFT LAB
+  // ============================================================================
+  let cvPlaying = false;
+  function scrollToCavitySim() { document.getElementById('cavitySimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleCvPlay() {
+    const sl = document.getElementById('cvScrub');
+    if (!cvPlaying && +sl.value >= 75) sl.value = 10;
+    cvPlaying = !cvPlaying; syncPlayBtn('cvPlayBtn', cvPlaying);
+  }
+  function scrubCv(v) { cvPlaying = false; syncPlayBtn('cvPlayBtn', false); drawCavitySim(); }
+  function stepCv(d) { const sl = document.getElementById('cvScrub'); sl.value = Math.max(10, Math.min(75, (+sl.value) + d)); scrubCv(sl.value); }
+  function drawCavitySim() {
+    const R = +document.getElementById('cvR').value;
+    const rat = (+document.getElementById('cvScrub').value) / 100; // r / R
+    const r = rat * R, dHole = R - r; // touching right edge!
+    // X_cm = (0 - (r^2/R^2) * dHole) / (1 - r^2/R^2)
+    const areaF = rat * rat;
+    const xcm = (-areaF * dHole) / (1 - areaF);
+
+    document.getElementById('cvRVal').textContent = R + ' cm';
+    document.getElementById('cvRatio').textContent = `${rat.toFixed(2)} R (${r.toFixed(1)} cm)`;
+    document.getElementById('cvShift').textContent = `${xcm.toFixed(2)} cm` + (Math.abs(rat - 0.5) < 0.015 ? ' (−R/6!)' : '');
+    document.getElementById('cvScrubLbl').textContent = `r = ${rat.toFixed(2)}R`;
+
+    const c = document.getElementById('cavityCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.5, cy = c.height * 0.52, rPx = 74;
+
+    // Parent Solid Disc
+    const dg = ctx.createRadialGradient(cx - 20, cy - 20, 6, cx, cy, rPx);
+    dg.addColorStop(0, '#38bdf8'); dg.addColorStop(1, '#1e3a8a');
+    ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2; ctx.stroke();
+
+    // Cut-Out Circular Cavity touching right edge
+    const holeR = rat * rPx, holeX = cx + (rPx - holeR);
+    ctx.fillStyle = '#081020'; ctx.beginPath(); ctx.arc(holeX, cy, holeR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+
+    // Original Center O & New Shifted COM ★
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2); ctx.fill();
+    const comPx = cx + (xcm / R) * rPx;
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(comPx, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('★ New COM', comPx - 68, cy - 10);
+    ctx.fillStyle = '#fb7185'; ctx.fillText('Cut', holeX - 10, cy + 4);
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (comPlaying && window.currentSlide === 0) {
+      comProg += 0.008; if (comProg >= 1) { comProg = 1; comPlaying = false; syncPlayBtn('comPlayBtn', false); }
+      drawComSim();
+    }
+    if (trqPlaying && window.currentSlide === 1) {
+      const F = +document.getElementById('tqF').value, r = +document.getElementById('tqR').value, th = (+document.getElementById('tqTh').value) * Math.PI / 180;
+      const tau = r * F * Math.sin(th);
+      if (tau > 0.1) { trqRot = (trqRot + tau * 0.12) % 360; drawTrqSim(); }
+    }
+    if (miPlaying && window.currentSlide === 2) {
+      miAng = (miAng + 1.8) % 360; drawMiSim();
+    }
+    if (fwPlaying && window.currentSlide === 3) {
+      fwProg += 0.009; if (fwProg >= 1) { fwProg = 1; fwPlaying = false; syncPlayBtn('fwPlayBtn', false, '▶ Pull Rope'); }
+      drawFwSim();
+    }
+    if (skPlaying && window.currentSlide === 4) {
+      const armPct = +document.getElementById('skArm').value;
+      const I = 0.8 + ((armPct - 20) / 80) * 1.2;
+      const rpm = 80 / I;
+      skAng += rpm * 0.0022;
+      drawSkaterSim();
+    }
+    if (racePlaying && window.currentSlide === 5) {
+      raceProg += 0.009; if (raceProg >= 1) { raceProg = 1; racePlaying = false; syncPlayBtn('rcPlayBtn', false); }
+      drawRaceSim();
+    }
+    if (cvPlaying && window.currentSlide === 7) {
+      const sl = document.getElementById('cvScrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 75) { sl.value = 75; cvPlaying = false; syncPlayBtn('cvPlayBtn', false); }
+      else sl.value = nv;
+      drawCavitySim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch6QuizData = [
+    { q: "घूर्णी गति में द्रव्यमान (Mass) के समतुल्य भौतिक राशि कौन-सी है?", opts: ["बल आघूर्ण (Torque)", "कोणीय संवेग", "जड़त्व आघूर्ण (Moment of Inertia)", "कोणीय वेग"], ans: 2, exp: "जड़त्व आघूर्ण (I) घूर्णी गति में वही भूमिका निभाता है जो द्रव्यमान (m) रैखिक गति में निभाता है।" },
+    { q: "कोणीय संवेग (Angular Momentum L) का विमीय सूत्र किस नियतांक के समान होता है? [NEET]", opts: ["गुरुत्वाकर्षण नियतांक G", "प्लांक नियतांक h", "गैस नियतांक R", "बोल्ट्ज़मान नियतांक k"], ans: 1, exp: "दोनों का विमीय सूत्र [M L² T⁻¹] (J·s) होता है!" },
+    { q: "समान त्रिज्या के ठोस गोले, चकती और रिंग को एक साथ आनत तल पर लुढ़कने छोड़ा जाए, तो सबसे पहले नीचे कौन पहुँचेगा? [NEET]", opts: ["रिंग (Ring)", "चकती (Disc)", "ठोस गोला (Solid Sphere)", "तीनों एक साथ"], ans: 2, exp: "ठोस गोले के लिए K²/R² = 2/5 (न्यूनतम) होता है, अतः इसका त्वरण अधिकतम होता है।" },
+    { q: "यदि पृथ्वी अचानक सिकुड़कर अपनी वर्तमान त्रिज्या की आधी रह जाए (द्रव्यमान समान), तो नया दिन कितने घंटे का होगा? [NEET]", opts: ["48 घंटे", "12 घंटे", "6 घंटे", "3 घंटे"], ans: 2, exp: "T ∝ R² ⇒ T₂ = 24 × (1/2)² = 6 घंटे।" },
+    { q: "R त्रिज्या की चकती से किनारे को छूते हुए R/2 त्रिज्या का छेद काटने पर शेष भाग का COM मूल केंद्र से कितना खिसकेगा? [NEET]", opts: ["R/2", "R/4", "R/6", "R/8"], ans: 2, exp: "ऋणात्मक द्रव्यमान विधि से X_cm = −(M/4)(R/2)/(3M/4) = −R/6 (छिद्र के विपरीत)।" },
+    { q: "M द्रव्यमान व R त्रिज्या की एकसमान चकती का उसके व्यास (Diameter) के परितः जड़त्व आघूर्ण होता है:", opts: ["MR²", "½ MR²", "¼ MR²", "(5/4) MR²"], ans: 2, exp: "लंबवत अक्ष प्रमेय से I_x + I_y = I_z ⇒ 2 I_d = ½MR² ⇒ I_d = ¼ MR²।" },
+    { q: "शुद्ध लोटनिक गति (Pure Rolling) करते पहिए के उच्चतम बिंदु (Top) व निम्नतम संपर्क बिंदु (Bottom) के वेग क्रमशः होते हैं:", opts: ["v, v", "2v, 0", "0, 2v", "v, 0"], ans: 1, exp: "शीर्ष पर v + Rω = 2v तथा संपर्क बिंदु पर v − Rω = 0 होता है।" },
+    { q: "यदि किसी घूर्णी निकाय पर बाह्य बल आघूर्ण (τ_ext) शून्य हो, तो कौन-सी राशि सदैव संरक्षित रहती है?", opts: ["घूर्णी गतिज ऊर्जा", "कोणीय वेग ω", "कोणीय संवेग L", "जड़त्व आघूर्ण I"], ans: 2, exp: "τ_ext = dL/dt = 0 ⇒ कोणीय संवेग L = Iω नियत रहता है।" },
+    { q: "100 kg व 4 m लंबी नाव के एक सिरे से दूसरे सिरे पर 60 kg का व्यक्ति चलकर जाता है। नाव कितना पीछे खिसकेगी? [NEET]", opts: ["1.0 m", "1.5 m", "2.0 m", "2.5 m"], ans: 1, exp: "x = mL/(M+m) = (60×4)/160 = 1.5 m।" },
+    { q: "लंबवत अक्ष प्रमेय (I_z = I_x + I_y) निम्न में से किस पर लागू नहीं किया जा सकता?", opts: ["वृत्ताकार रिंग", "समतल चकती", "आयताकार पतली प्लेट", "ठोस गोला (3D Solid Sphere)"], ans: 3, exp: "लंबवत अक्ष प्रमेय केवल 2D समतल पटल (Planar Lamina) के लिए मान्य है, 3D ठोस गोले के लिए नहीं।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawComSim, 40);
+    if (idx === 1) setTimeout(drawTrqSim, 40);
+    if (idx === 2) setTimeout(drawMiSim, 40);
+    if (idx === 3) setTimeout(drawFwSim, 40);
+    if (idx === 4) setTimeout(drawSkaterSim, 40);
+    if (idx === 5) setTimeout(drawRaceSim, 40);
+    if (idx === 7) setTimeout(drawCavitySim, 40);
+  };
+
+  drawComSim();
+  drawTrqSim();
+  drawMiSim();
+  drawFwSim();
+  drawSkaterSim();
+  drawRaceSim();
+  drawCavitySim();
+  buildQuiz('c11Ch6Quiz', c11Ch6QuizData);
+  animLoop();
+</script>
+</body>
+</html>

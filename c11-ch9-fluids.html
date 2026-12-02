@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 9: Mechanical Properties of Fluids (तरलों के यांत्रिक गुण) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .drop-lab-card {
+    background: var(--panel); border: 1.5px solid var(--cyan); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .drop-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🌊 Ch 9: तरलों के यांत्रिक गुण (Mechanical Properties of Fluids)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: PRESSURE, PASCAL'S LAW & HYDRAULIC LIFT ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: पास्कल-दाब">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: तरल दाब, गहराई का प्रभाव, पास्कल का नियम व हाइड्रोलिक लिफ्ट</h2>
+        <div class="en-sub">P = P_a + ρgh • Hydrostatic Paradox • Pascal's Law (F₂/A₂ = F₁/A₁) • U-Tube Manometer</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P = P_a + ρgh • 1 atm = 1.013×10⁵ Pa • F₂ = F₁(A₂/A₁)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.1 तरल दाब (P = F/A), गेज दाब व गहराई सूत्र (P = P_a + ρgh)" data-subtopic-id="c11_9_1_1">
+            <span class="box-tag">🌊 तरल दाब (Pressure — अदिश राशि) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P = P_a + ρ g h &nbsp;|&nbsp; गेज दाब = P − P_a = ρgh</div>
+            <p>• <strong>1 atm = 1.013 × 10⁵ Pa = 76 cm Hg = 1.013 bar</strong> (1 torr = 1 mm Hg)।<br>• <strong>द्रवस्थैतिक विरोधाभास:</strong> समान ऊँचाई पर दाब बर्तन के आकार पर निर्भर नहीं करता, केवल गहराई h पर!</p>
+            <div class="en-block">Hydrostatic pressure at depth h is <strong>P = P_a + ρgh</strong>, independent of the vessel's shape or base area (Hydrostatic Paradox).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.2 पास्कल का नियम व हाइड्रोलिक लिफ्ट / ब्रेक (F₂ = F₁·A₂/A₁)" data-subtopic-id="c11_9_1_2">
+            <span class="box-tag">🚗 पास्कल का नियम (Pascal's Law)</span>
+            <div class="big-formula">F₁ / A₁ = F₂ / A₂ &nbsp;⇒&nbsp; F₂ = F₁ · (A₂ / A₁)</div>
+            <p>बद्ध तरल के किसी भाग पर आरोपित दाब बिना घटे सभी दिशाओं में समान रूप से संचरित होता है। हाइड्रोलिक लिफ्ट <strong>बल-गुणक</strong> है, पर <strong>कार्य (F₁d₁ = F₂d₂) संरक्षित</strong> रहता है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="9.3 बैरोमीटर व खुला नली दाबांतरमापी (U-Tube Manometer)" data-subtopic-id="c11_9_1_3">
+            <span class="box-tag">🧪 U-नली संतुलन नियम</span>
+            <p>एक ही क्षैतिज स्तर पर समान द्रव में दाब बराबर होता है ⇒ <span class="dim-code">ρ₁ h₁ = ρ₂ h₂</span>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚗🧪 3D Hydraulic Car Lift &amp; U-Tube Manometer Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="psTab_lift" onclick="setPscTab('lift')">🚗 Hydraulic Lift</button>
+              <button class="sim-tab" id="psTab_utube" onclick="setPscTab('utube')">🧪 U-Tube Spirit</button>
+            </div>
+          </div>
+          <canvas id="pscCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + PISTON/LIQUID SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="psPlayBtn" onclick="togglePsPlay()">▶ Press</button>
+            <button class="sc-btn" onclick="stepPs(-5)">⏮</button>
+            <input type="range" id="psScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubPs(this.value)">
+            <button class="sc-btn" onclick="stepPs(5)">⏭</button>
+            <span class="sc-lbl" id="psScrubLbl">Push: 50%</span>
+          </div>
+          <div class="controls" id="psCtrlLift">
+            <div class="ctrl-row"><label>क्षेत्रफल अनुपात (A₂ / A₁):</label><input type="range" id="hlRat" min="2" max="50" step="1" value="40" oninput="drawPscSim()"><span class="val-pill" id="hlRatVal">40×</span></div>
+          </div>
+          <div class="readout" id="pscReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>P = P_a + ρgh</strong> (1 atm = 1.013×10⁵ Pa)। पास्कल नियम से हाइड्रोलिक लिफ्ट में <strong>F₂ = F₁(A₂/A₁)</strong> तथा <strong>d₂ = d₁(A₁/A₂)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>पास्कल का नियम लिखें तथा हाइड्रोलिक लिफ्ट की कार्यविधि चित्र सहित समझाएं।<div class="en-block">State Pascal's Law and explain the working of a hydraulic lift with a neat diagram.</div></li><li>10 m गहराई पर तालाब में कुल दाब (P_atm = 1.01 × 10⁵ Pa, g = 10 m/s²) ज्ञात करें। (उत्तर: 2.01 × 10⁵ Pa)<div class="en-block">Calculate total pressure at 10 m depth in a lake (P_atm = 1.01 × 10⁵ Pa, g = 10 m/s²). (Ans: 2.01 × 10⁵ Pa)</div></li><li>द्रवस्थैतिक विरोधाभास (Hydrostatic Paradox) क्या है? तीन अलग आकार के बर्तनों का चित्र बनाकर समझाएं।<div class="en-block">What is the Hydrostatic Paradox? Explain by sketching three differently shaped vessels.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: STREAMLINE FLOW, CONTINUITY & REYNOLDS NUMBER ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: अविरतता-प्रवाह">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: धारा रेखीय व विक्षुब्ध प्रवाह, अविरतता समीकरण तथा रेनॉल्ड्स संख्या</h2>
+        <div class="en-sub">Streamline vs Turbulent • Equation of Continuity (A₁v₁ = A₂v₂) • Reynolds Number (R_e)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: A₁v₁ = A₂v₂ (द्रव्यमान संरक्षण!) • R_e = ρvD/η (&lt;1000 धारा रेखीय)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.4 धारा रेखीय (Streamline) व विक्षुब्ध (Turbulent) प्रवाह" data-subtopic-id="c11_9_2_1">
+            <span class="box-tag">〰️ धारा रेखीय बनाम विक्षुब्ध प्रवाह <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>धारा रेखीय (Streamline):</strong> किसी बिंदु से गुजरने वाले प्रत्येक कण का वेग समान रहता है। <strong>दो धारा रेखाएँ कभी एक-दूसरे को नहीं काटतीं!</strong><br>• <strong>विक्षुब्ध (Turbulent):</strong> वेग क्रांतिक चाल (v_c) से अधिक होने पर भँवर (Eddies) बनते हैं और ऊर्जा नष्ट होती है।</p>
+            <div class="en-block">In steady streamline flow, streamlines never cross each other. Beyond critical velocity, flow becomes turbulent with eddies.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.5 अविरतता का समीकरण: A₁v₁ = A₂v₂ (द्रव्यमान संरक्षण)" data-subtopic-id="c11_9_2_2">
+            <span class="box-tag">🚰 अविरतता समीकरण (Equation of Continuity)</span>
+            <div class="big-formula">A₁ v₁ = A₂ v₂ = नियतांक (Q = आयतन प्रवाह दर)</div>
+            <p>• संकरे पाइप (कम A) में द्रव <strong>तेज़</strong> और चौड़े पाइप में <strong>धीमा</strong> बहता है (v ∝ 1/r²)!<br>• यही कारण है कि नल से गिरती पानी की धारा नीचे जाकर <strong>पतली</strong> हो जाती है।</p>
+          </div>
+
+          <div class="box example" data-subtopic="9.6 रेनॉल्ड्स संख्या (R_e = ρvD/η — विमाहीन राशि)" data-subtopic-id="c11_9_2_3">
+            <span class="box-tag">🔢 रेनॉल्ड्स संख्या (Reynolds Number R_e)</span>
+            <p><span class="dim-code">R_e = ρ v D / η</span><br>• R_e &lt; 1000 ⇒ <strong>धारा रेखीय</strong> | 1000–2000 ⇒ अस्थिर | R_e &gt; 2000 ⇒ <strong>विक्षुब्ध!</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚰 3D Pipe Continuity &amp; Live Particle Flow Simulator (A₁v₁ = A₂v₂)</span>
+          </div>
+          <canvas id="contCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + FLOW SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="ctPlayBtn" onclick="toggleCtPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepCt(-10)">⏮</button>
+            <input type="range" id="ctScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubCt(this.value)">
+            <button class="sc-btn" onclick="stepCt(10)">⏭</button>
+            <span class="sc-lbl" id="ctScrubLbl">Flow: 0%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>संकरे भाग की त्रिज्या (r₂ / r₁):</label><input type="range" id="ctRat" min="0.35" max="1.0" step="0.05" value="0.50" oninput="drawContSim()"><span class="val-pill" id="ctRatVal">0.50 r₁</span></div>
+            <div class="ctrl-row"><label>प्रवेश वेग (v₁):</label><input type="range" id="ctV1" min="1" max="8" step="0.5" value="2" oninput="drawContSim()"><span class="val-pill" id="ctV1Val">2.0 m/s</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>क्षेत्रफल अनुपात A₁/A₂</small><strong id="ctArat" style="color:var(--cyan)">4.00×</strong></div>
+            <div class="readout-item"><small>संकरे भाग में वेग (v₂)</small><strong id="ctV2" style="color:var(--yellow)">8.0 m/s</strong></div>
+            <div class="readout-item"><small>प्रवाह दर (Q = Av)</small><strong id="ctQ" style="color:var(--green)">नियत!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>अविरतता समीकरण: A₁v₁ = A₂v₂</strong> (द्रव्यमान संरक्षण पर आधारित, v ∝ 1/r²)। रेनॉल्ड्स संख्या <strong>R_e = ρvD/η</strong> (R_e &lt; 1000 धारा रेखीय, &gt; 2000 विक्षुब्ध)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>धारा रेखीय प्रवाह (Streamline) और विक्षुब्ध प्रवाह (Turbulent Flow) में 4 मुख्य अंतर लिखें।<div class="en-block">Write 4 key differences between Streamline (Laminar) and Turbulent flow.</div></li><li>अविरतता का समीकरण (Equation of Continuity: A₁v₁ = A₂v₂) सिद्ध करें। यह किस संरक्षण नियम पर आधारित है?<div class="en-block">Derive the Equation of Continuity (A₁v₁ = A₂v₂). Which conservation law does it represent?</div></li><li>एक पाइप के चौड़े भाग (A₁ = 10 cm²) में पानी 2 m/s से बहता है। संकरे भाग (A₂ = 4 cm²) में पानी की चाल क्या होगी? (उत्तर: 5 m/s)<div class="en-block">Water flows at 2 m/s through a wide pipe section (A₁ = 10 cm²). Find speed in a narrow section (A₂ = 4 cm²). (Ans: 5 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: BERNOULLI'S PRINCIPLE, VENTURI & TORRICELLI ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: बरनौली-टॉरिसेली">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: बरनौली का प्रमेय (Bernoulli), वेंचुरीमापी तथा टॉरिसेली का बहिःस्राव नियम</h2>
+        <div class="en-sub">P + ½ρv² + ρgh = Const (5-Mark Proof) • Venturimeter • Torricelli v = √2gh &amp; Max Range</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P + ½ρv² + ρgh = नियत (ऊर्जा संरक्षण!) • Torricelli: v = √(2gh), R_max = H</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="9.7 बरनौली का प्रमेय — Step-by-Step Proof (5-Mark Board VVI!)" data-subtopic-id="c11_9_3_1">
+            <span class="box-tag">📐 बरनौली व्युत्पत्ति (= ऊर्जा संरक्षण का रूप!)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('brnDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('brnDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('brnDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="brnDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (दाब द्वारा कार्य):</strong> ΔW = (P₁ − P₂) ΔV</div>
+              <div class="deriv-step"><strong>Step 2 (ऊर्जा परिवर्तन):</strong> ΔK + ΔU = ½ρΔV(v₂² − v₁²) + ρgΔV(h₂ − h₁)</div>
+              <div class="deriv-step"><strong>Step 3 (कार्य–ऊर्जा प्रमेय से ΔV काटने पर):</strong> <strong>P + ½ ρ v² + ρ g h = नियतांक</strong></div>
+              <div class="deriv-step"><strong>क्षैतिज पाइप नियम:</strong> जहाँ <strong>वेग अधिक</strong> वहाँ <strong>दाब कम!</strong> (उदा: हवाई जहाज के पंख, मैग्नस प्रभाव, आँधी में छत)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="9.8 टॉरिसेली का प्रमेय: v = √(2gh) व क्षैतिज परास R = 2√[h(H−h)]" data-subtopic-id="c11_9_3_2">
+            <span class="box-tag">💦 टॉरिसेली बहिःस्राव नियम (NEET Super-Favorite!)</span>
+            <div class="big-formula" style="color:var(--cyan)">v = √(2gh) &nbsp;|&nbsp; R = 2 √[ h (H − h) ]</div>
+            <p>• अधिकतम परास: <strong>h = H/2</strong> (ठीक बीच में) ⇒ <strong>R_max = H</strong>!<br>• गहराई h व (H − h) पर बने दो छेदों से पानी की <strong>परास समान</strong> होती है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="9.9 वेंचुरीमापी (Venturimeter) व एयरोफॉइल उत्थान" data-subtopic-id="c11_9_3_3">
+            <span class="box-tag">✈️ अनुप्रयोग</span>
+            <p>वेंचुरीमापी से पाइप में द्रव की प्रवाह दर मापी जाती है; हवाई जहाज के पंख के ऊपर तेज़ हवा (कम दाब) से <strong>उत्थापक बल ΔP·A</strong> मिलता है।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌊💦 3D Venturi Manometer Pipe &amp; Torricelli Tank Range Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="brTab_venturi" onclick="setBrnTab('venturi')">🌊 Venturi Pipe</button>
+              <button class="sim-tab" id="brTab_torri" onclick="setBrnTab('torri')">💦 Torricelli Tank</button>
+            </div>
+          </div>
+          <canvas id="brnCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + FLOW/HOLE-DEPTH SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="brPlayBtn" onclick="toggleBrPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepBr(-5)">⏮</button>
+            <input type="range" id="brScrub" class="sc-range" min="10" max="90" step="1" value="50" oninput="scrubBr(this.value)">
+            <button class="sc-btn" onclick="stepBr(5)">⏭</button>
+            <span class="sc-lbl" id="brScrubLbl">h = 0.50 H</span>
+          </div>
+          <div class="readout" id="brnReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>बरनौली प्रमेय: <strong>P + ½ρv² + ρgh = नियत</strong> (वेग अधिक ⇒ दाब कम)। टॉरिसेली: <strong>v = √(2gh)</strong>, परास <strong>R = 2√[h(H−h)]</strong> (अधिकतम h=H/2 पर R=H)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>आदर्श तरल के लिए बरनौली का प्रमेय (P + ½ρv² + ρgh = नियत) लिखें व सिद्ध करें। (5-Mark VVI Board Q!)<div class="en-block">State and derive Bernoulli's Theorem for an ideal fluid. (5-Mark VVI Board Q!)</div></li><li>टॉरिसेली का प्रमेय (v = √(2gh)) सिद्ध करें। 16 m ऊँची टंकी में अधिकतम क्षैतिज परास के लिए छेद कहाँ बनाना चाहिए? (उत्तर: 8 m गहराई पर, R_max = 16 m)<div class="en-block">Derive Torricelli's theorem (v = √2gh). Where should a hole be punched in a 16 m tank for maximum range? (Ans: 8 m depth, R_max = 16 m)</div></li><li>तेज़ आँधी में टिन की छतें ऊपर की ओर क्यों उड़ जाती हैं? बरनौली सिद्धांत से समझाएं।<div class="en-block">Why are tin roofs blown off during strong storms? Explain using Bernoulli's principle.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: VISCOSITY, STOKES' LAW & TERMINAL VELOCITY ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: श्यानता-स्टोक">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: श्यानता (Viscosity), स्टोक का नियम तथा सीमांत वेग (Terminal Velocity)</h2>
+        <div class="en-sub">F = −ηA(dv/dx) • Stokes F = 6πηrv • Terminal Speed v_T = 2r²(ρ−σ)g/(9η) + Resizable v–t Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: η मात्रक: Pa·s = 10 Poise • F = 6πηrv • v_T ∝ r² (बड़ी बूँद 4× तेज़!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.10 श्यानता (Viscosity), न्यूटन सूत्र (F = −ηA dv/dx) व ताप प्रभाव" data-subtopic-id="c11_9_4_1">
+            <span class="box-tag">🍯 श्यानता (तरल घर्षण — Internal Friction)</span>
+            <div class="big-formula">F = −η A (dv / dx) &nbsp;|&nbsp; 1 Pa·s = 10 Poise</div>
+            <p>• विमा: <span class="dim-code">[M L⁻¹ T⁻¹]</span> | <strong>तापमान बढ़ाने पर:</strong> द्रवों की श्यानता <strong>घटती</strong> है (ससंजक बल कम), जबकि गैसों की श्यानता <strong>बढ़ती</strong> है (अणुओं की टक्कर अधिक)! (NEET Favorite!)</p>
+          </div>
+
+          <div class="box formula" data-subtopic="9.11 स्टोक का नियम (F = 6πηrv) व सीमांत वेग व्युत्पत्ति (5-Mark Proof)" data-subtopic-id="c11_9_4_2">
+            <span class="box-tag">📐 स्टोक का नियम व सीमांत वेग (Step-by-Step Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('stkDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('stkDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('stkDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="stkDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (स्टोक श्यान बल):</strong> F_v = 6 π η r v (ऊपर की ओर)</div>
+              <div class="deriv-step"><strong>Step 2 (संतुलन पर a = 0):</strong> 6πηrv_T + उत्प्लावन (4/3 πr³σg) = भार (4/3 πr³ρg)</div>
+              <div class="deriv-step"><strong>Step 3 (सीमांत वेग):</strong> <strong>v_T = [ 2 r² (ρ − σ) g ] / (9 η)</strong> &nbsp;(⇒ <strong>v_T ∝ r²</strong>!)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="9.12 यदि तरल का घनत्व अधिक हो (σ > ρ ⇒ बुलबुला ऊपर जाता है!)" data-subtopic-id="c11_9_4_3">
+            <span class="box-tag">🫧 बुलबुले का ऊपर उठना</span>
+            <p>यदि σ &gt; ρ (जैसे पानी में हवा का बुलबुला), तो v_T <strong>ऋणात्मक</strong> आता है — अर्थात् बुलबुला नियत चाल से <strong>ऊपर</strong> उठता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🍯 3D Viscous Jar Falling Ball + Dynamic Resizable v–t Terminal Velocity Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="vsTab_water" onclick="setVisFluid('water')">💧 Water</button>
+              <button class="sim-tab" id="vsTab_oil" onclick="setVisFluid('oil')">🛢️ Oil</button>
+              <button class="sim-tab" id="vsTab_honey" onclick="setVisFluid('honey')">🍯 Glycerine</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>🚀 V-Max (cm/s): <input type="number" id="vsVMax" class="axis-num-inp" value="40" min="5" max="200" oninput="drawVisSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoVisAxis()">⚡ Auto Y</button>
+          </div>
+          <canvas id="visCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + FALL TIME SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="vsPlayBtn" onclick="toggleVsPlay()">▶ Drop Ball</button>
+            <button class="sc-btn" onclick="stepVs(-5)">⏮</button>
+            <input type="range" id="vsScrub" class="sc-range" min="0" max="100" step="1" value="55" oninput="scrubVs(this.value)">
+            <button class="sc-btn" onclick="stepVs(5)">⏭</button>
+            <span class="sc-lbl" id="vsScrubLbl">t = 55%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>गोले की त्रिज्या (r, mm):</label><input type="range" id="vsR" min="1" max="5" step="0.5" value="2.5" oninput="drawVisSim()"><span class="val-pill" id="vsRVal">2.5 mm</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान वेग v(t)</small><strong id="vsVnow" style="color:var(--cyan)">18.5 cm/s</strong></div>
+            <div class="readout-item"><small>सीमांत वेग (v_T ∝ r²)</small><strong id="vsVt" style="color:var(--yellow)">20.0 cm/s</strong></div>
+            <div class="readout-item"><small>त्वरण a</small><strong id="vsAcc" style="color:var(--green)">→ 0 (Steady)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>F = 6πηrv</strong> (1 Pa·s = 10 Poise, विमा [ML⁻¹T⁻¹])। सीमांत वेग <strong>v_T = 2r²(ρ−σ)g / (9η)</strong> (v_T ∝ r²)। ताप बढ़ने पर द्रव की η घटती है, गैस की बढ़ती है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>श्यानता गुणांक (η), स्टोक का नियम (F = 6πηrv) तथा सीमांत वेग (v_T) का सूत्र व्युत्पन्न करें। (5-Mark Board Q!)<div class="en-block">Define coefficient of viscosity (η), state Stokes' law, and derive terminal velocity (v_T). (5-Mark Board Q!)</div></li><li>तापमान बढ़ाने पर द्रवों और गैसों की श्यानता पर क्या विपरीत प्रभाव पड़ता है? कारण लिखें।<div class="en-block">How does increasing temperature affect the viscosity of liquids vs gases oppositely? Explain why.</div></li><li>यदि किसी गोलीय बूँद की त्रिज्या दोगुनी कर दी जाए, तो उसका सीमांत वेग कितने गुना हो जाएगा? (उत्तर: 4 गुना, v_T ∝ r²)<div class="en-block">If the radius of a falling droplet is doubled, by what factor does its terminal velocity increase? (Ans: 4 times)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SURFACE TENSION, SURFACE ENERGY & EXCESS PRESSURE ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: पृष्ठ तनाव">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: पृष्ठ तनाव (Surface Tension), पृष्ठ ऊर्जा व आधिक्य दाब (Excess Pressure)</h2>
+        <div class="en-sub">S = F/L = E/ΔA • Drop (2S/R) vs Soap Bubble (4S/R) • Connected Dual Bubbles Paradox Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: S = F/L (N/m) • Drop ΔP = 2S/R • Soap Bubble ΔP = 4S/R • W = 4πR²S(N^⅓−1)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.13 पृष्ठ तनाव (S = F/L) व पृष्ठ ऊर्जा (E = S·ΔA)" data-subtopic-id="c11_9_5_1">
+            <span class="box-tag">🫧 पृष्ठ तनाव (न्यूनतम क्षेत्रफल की प्रवृत्ति!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">S = F / L = W / ΔA &nbsp;(मात्रक: N/m या J/m²)</div>
+            <p>• विमा: <span class="dim-code">[M T⁻²]</span> | वर्षा की बूँदें पृष्ठ तनाव के कारण <strong>गोलाकार</strong> होती हैं (न्यूनतम पृष्ठ क्षेत्रफल!)।<br>• ताप बढ़ाने व डिटर्जेंट मिलाने से पृष्ठ तनाव <strong>घटता</strong> है (क्रांतिक ताप पर S = 0)।</p>
+            <div class="en-block">Surface tension <strong>S = F/L = W/ΔA</strong> tends to minimize surface area, making raindrops spherical. Heating or detergents reduce S.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.14 बूँद (2S/R) व साबुन बुलबुले (4S/R) के भीतर आधिक्य दाब" data-subtopic-id="c11_9_5_2">
+            <span class="box-tag">💨 आधिक्य दाब (Excess Pressure — 5-Mark Board Proof!)</span>
+            <ul>
+              <li><strong>द्रव की बूँद या द्रव में हवा का बुलबुला (1 पृष्ठ):</strong> <span class="dim-code">ΔP = 2S / R</span></li>
+              <li><strong>हवा में साबुन का बुलबुला (2 मुक्त पृष्ठ!):</strong> <span class="dim-code">ΔP = 4S / R</span></li>
+            </ul>
+            <p>अवतल (अंदर की) तरफ हमेशा दाब अधिक होता है!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="9.15 बूँद तोड़ना (N^(1/3)−1) व दो बुलबुलों का विलय (√(r₁²+r₂²))" data-subtopic-id="c11_9_5_3">
+            <span class="box-tag">🔥 NEET Direct Shortcuts</span>
+            <p>• 1 बड़ी बूँद → N छोटी बूँदें: <strong>W = 4πR²S (N^(1/3) − 1)</strong><br>• 2 बुलबुलों का समतापीय विलय: <strong>R = √(r₁² + r₂²)</strong> | उभयनिष्ठ सतह: <strong>r_c = r₁r₂/(r₂−r₁)</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🫧 3D Connected Soap Bubbles Paradox &amp; Wire-Frame Film Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="st2Tab_bub" onclick="setStTab('bub')">🫧 2 Connected Bubbles</button>
+              <button class="sim-tab" id="st2Tab_film" onclick="setStTab('film')">🔲 Soap Film Frame</button>
+            </div>
+          </div>
+          <canvas id="stCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + VALVE / FILM SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="st2PlayBtn" onclick="toggleSt2Play()">▶ Open Valve</button>
+            <button class="sc-btn" onclick="stepSt2(-5)">⏮</button>
+            <input type="range" id="st2Scrub" class="sc-range" min="0" max="100" step="1" value="25" oninput="scrubSt2(this.value)">
+            <button class="sc-btn" onclick="stepSt2(5)">⏭</button>
+            <span class="sc-lbl" id="st2ScrubLbl">Flow: 25%</span>
+          </div>
+          <div class="readout" id="stReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>S = F/L = W/ΔA</strong> (विमा [MT⁻²])। आधिक्य दाब: द्रव बूँद <strong>2S/R</strong>, साबुन बुलबुला <strong>4S/R</strong>। छोटा बुलबुला अधिक दाब रखता है, अतः हवा <strong>छोटे → बड़े</strong> में जाती है!</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>पृष्ठ तनाव (S) और पृष्ठ ऊर्जा (E = S·ΔA) में संबंध सिद्ध करें।<div class="en-block">Prove the relation between Surface Tension (S) and Surface Energy (E = S·ΔA).</div></li><li>सिद्ध करें कि द्रव की बूँद के भीतर आधिक्य दाब 2S/R तथा साबुन के बुलबुले के भीतर 4S/R होता है। (5-Mark Board Q!)<div class="en-block">Derive excess pressure inside a liquid drop (2S/R) and inside a soap bubble (4S/R). (5-Mark Board Q!)</div></li><li>समान पदार्थ के दो जुड़े साबुन के बुलबुलों (एक छोटा, एक बड़ा) में हवा किससे किसमें जाएगी और क्यों? (उत्तर: छोटे से बड़े में!)<div class="en-block">When a small and a large soap bubble are connected via a tube, which way does air flow and why? (Ans: Small → Large!)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ANGLE OF CONTACT & CAPILLARY RISE ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: केशिकत्व (Capillarity)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: स्पर्श कोण (Angle of Contact) तथा केशिकत्व — आरोहण सूत्र (Capillary Rise)</h2>
+        <div class="en-sub">Concave (θ &lt; 90°) vs Convex (θ &gt; 90°) • Ascent Formula h = 2S cos θ/(ρgr) • Zurin's Law</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: h = (2S cos θ)/(ρgr) • h·r = नियत (जूरिन नियम) • कम लंबाई पर बाहर नहीं गिरता!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.16 स्पर्श कोण (Angle of Contact θ): आसंजक बनाम ससंजक बल" data-subtopic-id="c11_9_6_1">
+            <span class="box-tag">🌡️ स्पर्श कोण θ (Wetting vs Non-Wetting)</span>
+            <ul>
+              <li><strong>θ &lt; 90° (न्यूनकोण — जल व काँच):</strong> अवतल मेनिस्कस, सतह भिगोता है, नली में <strong>ऊपर चढ़ता है</strong>!</li>
+              <li><strong>θ &gt; 90° (अधिककोण — पारा व काँच, 135°):</strong> उत्तल मेनिस्कस, नहीं भिगोता, नली में <strong>नीचे गिरता है</strong>!</li>
+            </ul>
+          </div>
+
+          <div class="box formula" data-subtopic="9.17 केशिकत्व आरोहण सूत्र: h = 2S cos θ / (ρgr) (5-Mark Proof)" data-subtopic-id="c11_9_6_2">
+            <span class="box-tag">📐 आरोहण सूत्र व्युत्पत्ति (5-Mark VVI Board Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('capDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('capDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('capDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="capDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (ऊपर खींचने वाला बल):</strong> परिधि 2πr पर पृष्ठ तनाव का ऊर्ध्वाधर घटक = <strong>(S cos θ) × 2πr</strong></div>
+              <div class="deriv-step"><strong>Step 2 (पानी के स्तंभ का भार):</strong> W = (π r² h) ρ g</div>
+              <div class="deriv-step"><strong>Step 3 (संतुलन पर बराबर करने पर):</strong> <strong>h = (2 S cos θ) / (ρ g r)</strong> ⇒ <strong>h · r = नियत (जूरिन नियम!)</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="9.18 झुकी केशनली (l = h/cos α) व कम लंबाई का नियम (No Overflow!)" data-subtopic-id="c11_9_6_3">
+            <span class="box-tag">⚠️ NEET Traps (Capillary Special Cases)</span>
+            <p>• α कोण झुकाने पर लंबाई <strong>l = h / cos α</strong> (ऊर्ध्वाधर ऊँचाई वही!)।<br>• कम लंबाई वाली नली में पानी <strong>बाहर नहीं गिरता</strong>, बल्कि मेनिस्कस चपटा होकर cos θ' = h'/h हो जाता है!<br>• भारहीनता (उपग्रह, g = 0) में पानी नली के <strong>पूरे सिरे तक</strong> चढ़ जाता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌡️ 3D Capillary Tube Rise/Fall Lab (Water vs Mercury • Zurin's Law)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="cpTab_water" onclick="setCapFluid('water')">💧 Water (θ=0°, Rise)</button>
+              <button class="sim-tab" id="cpTab_hg" onclick="setCapFluid('hg')">🔘 Mercury (θ=135°, Fall)</button>
+            </div>
+          </div>
+          <canvas id="capCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + RADIUS SCRUBBER (ZURIN'S LAW h ∝ 1/r!) -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="cpPlayBtn" onclick="toggleCpPlay()">▶ Shrink r</button>
+            <button class="sc-btn" onclick="stepCp(-0.1)">⏮ Thin</button>
+            <input type="range" id="cpR" class="sc-range" min="0.2" max="2.0" step="0.05" value="0.5" oninput="scrubCp(this.value)">
+            <button class="sc-btn" onclick="stepCp(0.1)">Wide ⏭</button>
+            <span class="sc-lbl" id="cpScrubLbl">r = 0.50 mm</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>नली त्रिज्या (r)</small><strong id="cpRval" style="color:var(--cyan)">0.50 mm</strong></div>
+            <div class="readout-item"><small>ऊँचाई / अवनमन (h)</small><strong id="cpHval" style="color:var(--yellow)">+2.98 cm (Rise)</strong></div>
+            <div class="readout-item"><small>मेनिस्कस व θ</small><strong id="cpMen" style="color:var(--green);font-size:0.94rem;">Concave (0°)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>आरोहण सूत्र: <strong>h = (2S cos θ)/(ρgr)</strong> ⇒ पतली नली में अधिक ऊँचाई (<strong>h·r = नियत</strong>)। θ &lt; 90° पर ऊपर चढ़ेगा (अवतल), θ &gt; 90° पर नीचे गिरेगा (उत्तल)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>केशिकत्व (Capillarity) क्या है? आरोहण सूत्र h = (2S cos θ)/(ρgr) व्युत्पन्न करें। (5-Mark VVI Board Q!)<div class="en-block">What is Capillarity? Derive the ascent formula h = (2S cos θ)/(ρgr). (5-Mark VVI Board Q!)</div></li><li>पानी काँच की केशनली में ऊपर चढ़ता है जबकि पारा नीचे गिरता है — स्पर्श कोण (θ) के आधार पर कारण लिखें।<div class="en-block">Water rises in a glass capillary while mercury depresses — explain based on angle of contact (θ).</div></li><li>यदि 10 cm ऊँचाई तक पानी चढ़ने वाली केशनली को बीच से 4 cm पर काट दें, तो क्या पानी फव्वारे की तरह बाहर गिरेगा? कारण दें।<div class="en-block">If a capillary where water rises 10 cm is cut to 4 cm length, will water overflow like a fountain? Explain.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch9NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch9NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch9NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch9NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.6 • Hydraulic Car Lift (Pascal's Law)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> किसी हाइड्रोलिक ऑटोमोबाइल लिफ्ट की संरचना अधिकतम <strong>3000 kg</strong> संहति की कारों को उठाने के लिए की गई है। बोझ उठाने वाले बड़े पिस्टन का अनुप्रस्थ काट क्षेत्रफल <strong>425 cm²</strong> है (g = 9.8 m/s²)। छोटे पिस्टन को कितना अधिकतम दाब सहन करना होगा? यदि छोटे पिस्टन का क्षेत्रफल <strong>10 cm²</strong> हो, तो उस पर कितना बल लगाना होगा?
+              <div class="en-block"><strong>EN:</strong> A hydraulic automobile lift is designed to lift cars of maximum mass 3000 kg. The area of cross-section of the piston carrying the load is 425 cm² (g = 9.8 m/s²). What maximum pressure would the smaller piston bear, and what force is needed if A₁ = 10 cm²?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (अधिकतम दाब P = F₂ / A₂):</span> F₂ = mg = 3000 × 9.8 = <strong>29,400 N</strong> | A₂ = 425 × 10⁻⁴ m²<br>P = 29400 / 0.0425 = <strong>6.92 × 10⁵ Pa</strong> (पास्कल नियम से छोटे पिस्टन पर भी यही दाब!)<br><span class='step'>Step 2 (छोटे पिस्टन पर बल F₁ = P × A₁):</span> 6.918 × 10⁵ × 10⁻³ = <strong>691.8 N</strong> (मात्र ~70 kg के बराबर!)<br><span class='ans-final'>✅ उत्तर: P_max = 6.92 × 10⁵ Pa | F₁ = 691.8 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>P = mg/A₂ = 29400 / 0.0425 = <strong>6.92 × 10⁵ Pa</strong>. Force on small piston F₁ = P·A₁ = <strong>691.8 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0);setPscTab('lift')">🚗 3D Hydraulic Car Lift Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.7 • U-Tube with Water, Spirit & Mercury</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> किसी U-नली की दोनों भुजाओं में पारा (ρ = 13.6 g/cm³) भरा है। एक भुजा में <strong>10 cm जल</strong> और दूसरी में <strong>12.5 cm स्पिरिट</strong> भरने पर पारे का स्तर समान रहता है। (a) स्पिरिट का आपेक्षिक घनत्व ज्ञात करें। (b) यदि दोनों भुजाओं में <strong>15 cm</strong> जल व स्पिरिट और डालें, तो पारे के स्तरों में कितना अंतर (h_m) आ जाएगा?
+              <div class="en-block"><strong>EN:</strong> A U-tube contains water and methylated spirit separated by mercury (ρ = 13.6 g/cm³). Columns of 10 cm water and 12.5 cm spirit balance mercury at the same level. Find (a) specific gravity of spirit, and (b) difference in mercury levels if 15 cm more of each liquid is poured.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) समान पारा स्तर पर दाब बराबर:</span> ρ_w h_w g = ρ_s h_s g ⇒ ρ_s / ρ_w = 10 / 12.5 = <strong>0.80</strong><br><span class='step'>(b) 15 cm और डालने पर (h_w = 25 cm, h_s = 27.5 cm):</span><br>1.0 × 25 = 0.80 × 27.5 + 13.6 × h_m ⇒ 25 = 22 + 13.6 h_m<br>⇒ h_m = 3 / 13.6 = <strong>0.221 cm</strong> (स्पिरिट वाली भुजा में ऊपर!)<br><span class='ans-final'>✅ उत्तर: (a) 0.80 | (b) 0.221 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) sp.gr = 10/12.5 = <strong>0.80</strong>. (b) 25(1) = 27.5(0.8) + 13.6 h_m ⇒ h_m = 3/13.6 = <strong>0.221 cm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0);setPscTab('utube')">🧪 3D U-Tube Manometer Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.10 • Bernoulli Airplane Wing Dynamic Lift</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> एक वायुयान के पंखों का कुल क्षेत्रफल <strong>25 m²</strong> है। यदि पंखों की ऊपरी सतह पर हवा की चाल <strong>70 m/s</strong> और निचली सतह पर <strong>63 m/s</strong> हो (वायु घनत्व ρ = 1.3 kg/m³), तो पंखों पर लगने वाला <strong>ऊर्ध्वाधर उत्थापक बल (Dynamic Lift)</strong> ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> An aircraft has total wing area 25 m². Air flows over the upper surface at 70 m/s and under the lower surface at 63 m/s (ρ_air = 1.3 kg/m³). Calculate the net upward dynamic lift force.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (बरनौली से दाब अंतर ΔP = P₁ − P₂):</span><br>ΔP = ½ ρ (v₂² − v₁²) = ½ × 1.3 × (70² − 63²) = 0.65 × (4900 − 3969) = 0.65 × 931 = <strong>605.15 Pa</strong><br><span class='step'>Step 2 (उत्थापक बल F = ΔP × A):</span> 605.15 × 25 = <strong>15,129 N ≈ 1.51 × 10⁴ N</strong><br><span class='ans-final'>✅ उत्तर: उत्थापक बल F_lift = 1.51 × 10⁴ N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ΔP = ½(1.3)(70² − 63²) = 605.15 Pa ⇒ F_lift = ΔP × A = 605.15 × 25 = <strong>1.51 × 10⁴ N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2);setBrnTab('venturi')">✈️ Bernoulli Pressure–Speed Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.11 • Stokes' Law & Raindrop Terminal Velocity</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>0.2 mm</strong> त्रिज्या की वर्षा की एक बूँद हवा (श्यानता <strong>η = 1.8 × 10⁻⁵ Pa·s</strong>) से होकर नीचे गिर रही है (जल घनत्व ρ = 1000 kg/m³, g = 9.8 m/s²)। बूँद का <strong>सीमांत वेग (v_T)</strong> तथा उस पर लगने वाला श्यान बल ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A raindrop of radius 0.2 mm falls through air (η = 1.8 × 10⁻⁵ Pa·s, ρ_water = 1000 kg/m³, g = 9.8 m/s²). Calculate its terminal velocity v_T and the viscous drag force at terminal speed.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सीमांत वेग सूत्र (वायु घनत्व नगण्य):</span> v_T = (2 r² ρ g) / (9 η)<br>= [2 × (2×10⁻⁴)² × 1000 × 9.8] / [9 × 1.8×10⁻⁵] = (7.84 × 10⁻⁴) / (1.62 × 10⁻⁴) = <strong>4.84 m/s</strong><br><span class='step'>श्यान बल F = 6πηrv_T (= भार mg):</span> 6 × 3.14 × 1.8×10⁻⁵ × 2×10⁻⁴ × 4.84 = <strong>3.28 × 10⁻⁷ N</strong><br><span class='ans-final'>✅ उत्तर: सीमांत वेग v_T = 4.84 m/s | श्यान बल = 3.28×10⁻⁷ N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v_T = 2r²ρg/(9η) = 7.84×10⁻⁴ / 1.62×10⁻⁴ = <strong>4.84 m/s</strong>; F_vis = <strong>3.28 × 10⁻⁷ N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🧪 3D Viscous Cylinder Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.19 • Excess Pressure & Work for Soap Bubble</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> <strong>5.0 mm</strong> त्रिज्या के साबुन के एक बुलबुले (पृष्ठ तनाव <strong>S = 2.50 × 10⁻² N/m</strong>) के भीतर (a) आधिक्य दाब (ΔP), (b) बुलबुला फुलाने में किया गया कार्य W, तथा (c) उतनी ही त्रिज्या के पानी के भीतर हवा के बुलबुले में आधिक्य दाब ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> For a soap bubble of radius 5.0 mm (S = 2.50 × 10⁻² N/m), find (a) excess pressure inside it, (b) work done to blow it, and (c) excess pressure inside an air bubble of the same radius inside the soap solution.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) साबुन बुलबुला (2 मुक्त पृष्ठ!):</span> ΔP = 4S / r = (4 × 2.5×10⁻²) / (5×10⁻³) = <strong>20 Pa</strong><br><span class='step'>(b) कार्य W = S × 2(4πr²) = 8πr²S:</span> 8 × 3.1416 × (5×10⁻³)² × 2.5×10⁻² = <strong>1.57 × 10⁻⁵ J</strong><br><span class='step'>(c) घोल के भीतर हवा का बुलबुला (केवल 1 पृष्ठ!):</span> ΔP = 2S / r = <strong>10 Pa</strong><br><span class='ans-final'>✅ उत्तर: (a) 20 Pa | (b) 1.57×10⁻⁵ J | (c) 10 Pa</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) Soap bubble (2 surfaces): ΔP = 4S/r = <strong>20 Pa</strong>. (b) W = 8πr²S = <strong>1.57×10⁻⁵ J</strong>. (c) Air bubble inside liquid (1 surface): ΔP = 2S/r = <strong>10 Pa</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🫧 3D Soap Bubble Pressure Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.20 • Capillary Rise of Water in Glass Tube</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>0.5 mm</strong> त्रिज्या की एक स्वच्छ काँच की केशनली को शुद्ध जल में ऊर्ध्वाधर डुबोया जाता है (S = 0.073 N/m, θ = 0°, ρ = 1000 kg/m³, g = 9.8 m/s²)। केशनली में जल कितनी ऊँचाई (h) तक चढ़ेगा?
+              <div class="en-block"><strong>EN:</strong> A clean glass capillary tube of radius 0.5 mm is dipped vertically in pure water (S = 0.073 N/m, θ = 0°, ρ = 1000 kg/m³, g = 9.8 m/s²). Calculate the height h to which water rises.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>आरोहण सूत्र (Ascent Formula):</span> h = (2 S cos θ) / (ρ g r)<br>= (2 × 0.073 × cos 0°) / (1000 × 9.8 × 5×10⁻⁴) = 0.146 / 4.9 = <strong>0.0298 m (2.98 cm)</strong><br><span class='ans-final'>✅ उत्तर: केशनली में जल की ऊँचाई h ≈ 2.98 cm (~3 cm)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>h = 2S cos 0° / (ρgr) = 0.146 / 4.9 = <strong>2.98 cm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🌡️ 3D Capillary Rise/Fall Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your fair notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: 2 mm त्रिज्या के साबुन के बुलबुले (S = 0.03 N/m) के भीतर आधिक्य दाब ज्ञात करें। (उत्तर: 60 Pa)<div class="en-block">Calculate the excess pressure inside a soap bubble of radius 2 mm (S = 0.03 N/m). (Ans: 60 Pa)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + DROP SPLIT & COALESCE LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Drop Split &amp; Coalesce Lab)</h2><div class="en-sub">High-Yield Fluid Mechanics PYQs • Interactive N^(1/3) Energy &amp; N^(2/3) Terminal Speed Lab</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="drop-lab-card" id="dropSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">💧 NEET Visual Lab: 1 Big Drop ↔ N Droplets (Surface Energy &amp; Terminal Speed)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">बूँदों की संख्या <strong>N</strong> बदलकर देखें कि तोड़ने पर पृष्ठ क्षेत्रफल <strong>N^(1/3) गुना</strong> कैसे बढ़ता है और जुड़ने पर सीमांत वेग <strong>N^(2/3) गुना</strong> कैसे बढ़ता है!</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" onclick="setDropN(8)">N = 8 (2× r, 4× v_T)</button>
+            <button class="sbtn success" onclick="setDropN(27)">N = 27 (9× v_T)</button>
+            <button class="sbtn amber" onclick="setDropN(1000)">N = 1000 (10× Area)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>पृष्ठ ऊर्जा कार्य W</small><strong id="drW" style="color:var(--cyan)">7.92 μJ</strong></div>
+            <div class="readout-item"><small>सीमांत वेग अनुपात (V/v)</small><strong id="drVrat" style="color:var(--green)">100× (N^⅔)</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="dropCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="drPlayBtn" onclick="toggleDrPlay()">▶ Spray / Merge</button>
+            <button class="sc-btn" onclick="stepDr(-5)">⏮</button>
+            <input type="range" id="drScrub" class="sc-range" min="0" max="100" step="1" value="65" oninput="scrubDr(this.value)">
+            <button class="sc-btn" onclick="stepDr(5)">⏭</button>
+            <span class="sc-lbl" id="drScrubLbl">Split: 65%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch9NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch9NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch9NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch9NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Tap Water Stream Narrowing (Continuity + Gravity)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> नल से पानी <strong>1 m/s</strong> की चाल से <strong>1.2 cm²</strong> अनुप्रस्थ काट क्षेत्रफल के साथ ऊर्ध्वाधर नीचे निकलता है। नल के मुँह से <strong>0.15 m</strong> नीचे पानी की धारा का अनुप्रस्थ काट क्षेत्रफल (A₂) क्या होगा? (g = 10 m/s²)
+              <div class="en-block"><strong>EN:</strong> Water flows vertically downwards from a tap at 1 m/s with cross-sectional area 1.2 cm². What is the cross-sectional area A₂ of the stream 0.15 m below the tap? (g = 10 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (0.15 m नीचे वेग v₂):</span> v₂ = √(v₁² + 2gh) = √(1² + 2×10×0.15) = √4 = <strong>2 m/s</strong><br><span class='step'>Step 2 (अविरतता समीकरण A₁v₁ = A₂v₂):</span> 1.2 × 1 = A₂ × 2 ⇒ <strong>A₂ = 0.6 cm²</strong><br><span class='ans-final'>✅ उत्तर: 0.15 m नीचे क्षेत्रफल = 0.6 cm² (धारा पतली हो जाती है!)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v₂ = √(1 + 2×10×0.15) = 2 m/s. By continuity A₁v₁ = A₂v₂ ⇒ A₂ = 1.2×1/2 = <strong>0.6 cm²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">🚰 3D Continuity Pipe Lab देखें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Torricelli Efflux & Maximum Horizontal Range</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>H = 20 m</strong> ऊँचाई तक पानी से भरी टंकी में ऊपरी सतह से <strong>h = 5 m</strong> गहराई पर एक छोटा छेद है (g = 10 m/s²)। ज्ञात करें: (a) बहिःस्राव वेग v, (b) क्षैतिज परास R, तथा (c) किस गहराई पर परास अधिकतम होगी?
+              <div class="en-block"><strong>EN:</strong> A tank filled to H = 20 m has a small hole at depth h = 5 m below the water surface (g = 10 m/s²). Find (a) efflux velocity v, (b) horizontal range R, and (c) depth for maximum range.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) टॉरिसेली वेग:</span> v = √(2gh) = √(2 × 10 × 5) = <strong>10 m/s</strong><br><span class='step'>(b) क्षैतिज परास R = 2√[h(H − h)]:</span> 2√(5 × 15) = 2√75 = 10√3 = <strong>17.32 m</strong><br><span class='step'>(c) अधिकतम परास (h = H/2 पर!):</span> h = 20/2 = <strong>10 m</strong> गहराई पर <strong>R_max = H = 20 m</strong><br><span class='ans-final'>✅ उत्तर: v = 10 m/s | R = 17.32 m | R_max = 20 m (@ 10 m)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v = √(2gh) = <strong>10 m/s</strong>; R = 2√(5×15) = <strong>17.32 m</strong>; Max range <strong>R_max = H = 20 m</strong> at midpoint <strong>h = 10 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2);setBrnTab('torri')">💦 3D Torricelli Tank Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Splitting 1 Big Drop into 1000 Droplets</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>R = 1 mm</strong> त्रिज्या की पानी की एक बड़ी बूँद (S = 0.07 N/m) को स्प्रेयर द्वारा <strong>N = 1000</strong> समान छोटी बूँदों में तोड़ा जाता है। इस प्रक्रिया में किया गया कार्य (पृष्ठ ऊर्जा में वृद्धि) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A big water drop of radius R = 1 mm (S = 0.07 N/m) is sprayed into N = 1000 identical tiny droplets. Calculate the work done (increase in surface energy).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET जादुई सूत्र:</span> <span class='dim-code'>W = 4π R² S (N^(1/3) − 1)</span><br>यहाँ N^(1/3) = 1000^(1/3) = <strong>10</strong><br>W = 4 × 3.1416 × (10⁻³)² × 0.07 × (10 − 1) = 4π × 10⁻⁶ × 0.63 = <strong>7.92 × 10⁻⁶ J (7.92 μJ)</strong><br><span class='ans-final'>✅ उत्तर: किया गया कार्य W = 7.92 μJ</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>W = 4πR²S(N^(1/3) − 1) = 4π(10⁻⁶)(0.07)(10 − 1) = <strong>7.92 μJ</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToDropLab()">💧 ऊपर 3D Drop-Split & Coalesce Lab पर लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Coalescing 8 Raindrops Terminal Velocity (N^(2/3))</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> वर्षा की <strong>8 समान बूँदें</strong> हवा में प्रत्येक <strong>5 cm/s</strong> के सीमांत वेग से गिर रही हैं। यदि वे सभी मिलकर एक बड़ी बूँद बना लें, तो नई बड़ी बूँद का सीमांत वेग (V) क्या होगा?
+              <div class="en-block"><strong>EN:</strong> 8 identical raindrops each falling with terminal speed 5 cm/s coalesce to form a single large drop. What is the new terminal speed V of the big drop?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>आयतन संरक्षण से नई त्रिज्या:</span> R = N^(1/3) r = 8^(1/3) r = <strong>2 r</strong><br><span class='step'>सीमांत वेग v_T ∝ r² ⇒ V = N^(2/3) v:</span><br>V = (8)^(2/3) × 5 = (2)² × 5 = 4 × 5 = <strong>20 cm/s</strong><br><span class='ans-final'>✅ उत्तर: बड़ी बूँद का सीमांत वेग = 20 cm/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>R = 8^(1/3)r = 2r ⇒ Since v_T ∝ r², V = 8^(2/3) × 5 = 4 × 5 = <strong>20 cm/s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToDropLab()">💧 Drop Scaling Lab में N=8 टेस्ट करें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Two Soap Bubbles Merge Isothermally (3 cm & 4 cm)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> <strong>r₁ = 3 cm</strong> तथा <strong>r₂ = 4 cm</strong> त्रिज्या के दो साबुन के बुलबुले निर्वात में समतापीय (Isothermally) रूप से मिलकर एक नया बुलबुला बनाते हैं। (a) नए बुलबुले की त्रिज्या R, तथा (b) यदि दोनों केवल स्पर्श करें, तो उभयनिष्ठ झिल्ली की वक्रता त्रिज्या r_c ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Two soap bubbles of radii r₁ = 3 cm and r₂ = 4 cm merge isothermally in vacuum. Find (a) radius R of the new bubble, and (b) radius of curvature r_c of their common interface if they merely touch.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) निर्वात में समतापीय विलय (पृष्ठ क्षेत्रफल संरक्षित):</span><br>R = √(r₁² + r₂²) = √(3² + 4²) = √25 = <strong>5 cm</strong><br><span class='step'>(b) उभयनिष्ठ सतह की त्रिज्या (ΔP_c = 4S/r₁ − 4S/r₂):</span><br>r_c = (r₁ · r₂) / (r₂ − r₁) = (3 × 4) / (4 − 3) = <strong>12 cm</strong> (बड़े बुलबुले की ओर अवतल!)<br><span class='ans-final'>✅ उत्तर: (a) R = 5 cm | (b) r_c = 12 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) R = √(3² + 4²) = <strong>5 cm</strong>. (b) Common interface r_c = r₁r₂/(r₂−r₁) = <strong>12 cm</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Tilted Capillary & Insufficient Length Trap</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक ऊर्ध्वाधर केशनली में पानी <strong>h = 6 cm</strong> ऊँचाई तक चढ़ता है। (a) यदि नली को ऊर्ध्वाधर से <strong>60°</strong> झुका दें, तो नली में पानी के स्तंभ की लंबाई (l) क्या होगी? (b) यदि ऊर्ध्वाधर नली को <strong>3 cm</strong> लंबाई पर काट दें, तो नए मेनिस्कस का स्पर्श कोण θ' क्या होगा?
+              <div class="en-block"><strong>EN:</strong> Water rises to vertical height h = 6 cm in a capillary. (a) If tilted at 60° from vertical, what is the length l of the water column? (b) If cut to length 3 cm vertically, what is the new contact angle θ'?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) झुकी नली (ऊर्ध्वाधर ऊँचाई h = 6 cm ही रहेगी!):</span><br>l = h / cos α = 6 / cos 60° = 6 / 0.5 = <strong>12 cm</strong><br><span class='step'>(b) कम लंबाई (3 cm &lt; 6 cm) पर पानी बाहर नहीं गिरेगा!</span><br>ऊपरी सिरे पर मेनिस्कस चपटा होकर cos θ' = h' / h = 3 / 6 = 0.5 ⇒ <strong>θ' = 60°</strong><br><span class='ans-final'>✅ उत्तर: (a) लंबाई = 12 cm | (b) θ' = 60° (बाहर नहीं गिरेगा!)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) l = h/cos 60° = <strong>12 cm</strong>. (b) Water NEVER overflows! Meniscus flattens to cos θ' = 3/6 = 0.5 ⇒ <strong>θ' = 60°</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🌡️ 3D Capillary Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: 27 समान छोटी बूँदें (प्रत्येक का सीमांत वेग 2 cm/s) मिलकर 1 बड़ी बूँद बनाती हैं। बड़ी बूँद का सीमांत वेग ज्ञात करें। (उत्तर: 18 cm/s)<div class="en-block">NEET Challenge: 27 identical small droplets (each with terminal speed 2 cm/s) coalesce into 1 big drop. Find its terminal velocity. (Ans: 18 cm/s)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & CAPILLARY LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व केशनली लैब वाइवा (Conceptual &amp; Lab Viva)</h2><div class="en-sub">Magnus Swing • Hot Soup &amp; Detergents • Raindrop Speed • Capillary Microscope Viva</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Capillary Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch9Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch9Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch9Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch9Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Spinning Cricket Ball Swings (Magnus Effect)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> क्रिकेट में स्पिन की गई गेंद हवा में <strong>स्विंग (वक्र पथ पर मुड़ना)</strong> क्यों करती है? (मैग्नस प्रभाव / Magnus Effect)
+              <div class="en-block"><strong>EN:</strong> Why does a spinning cricket ball curve (swing) in mid-air? Explain the Magnus Effect.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            घूमती गेंद अपने साथ हवा की एक परत घसीटती है। एक तरफ हवा की चाल व स्पिन जुड़कर वेग बढ़ा देते हैं (<strong>बरनौली से कम दाब</strong>), जबकि दूसरी तरफ वेग घटता है (<strong>अधिक दाब</strong>)। इस दाब अंतर से गेंद कम दाब वाली दिशा में मुड़ जाती है — यही <strong>मैग्नस प्रभाव</strong> है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Spin drags air faster on one side (lowering pressure by Bernoulli's principle) and slower on the opposite side (higher pressure), producing a sideways net force (Magnus Effect) that curves the ball.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 10.2 • Why Warm Soup Tastes Better & Detergents Clean Clothes</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> गर्म सूप ठंडे सूप की अपेक्षा अधिक स्वादिष्ट क्यों लगता है, तथा साबुन/डिटर्जेंट मिलाने से कपड़े आसानी से क्यों साफ होते हैं?
+              <div class="en-block"><strong>EN:</strong> Why does hot soup taste better than cold soup, and how do detergents help clean dirty clothes?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>तापमान बढ़ाने</strong> या <strong>डिटर्जेंट मिलाने</strong> से द्रव का <strong>पृष्ठ तनाव (Surface Tension S) घट जाता है</strong>। कम पृष्ठ तनाव के कारण गर्म सूप जीभ के अधिक क्षेत्रफल पर फैलता है, और साबुन का पानी कपड़ों के सूक्ष्म रेशों (छिद्रों) में घुसकर मैल निकाल लाता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Both heating and adding detergents <strong>reduce surface tension</strong>. Hot soup spreads over more taste buds, and soapy water penetrates tiny fabric pores to lift grease.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Small Raindrops Fall Gently (Not Like Bullets!)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> हजारों मीटर ऊँचे बादलों से गिरने वाली वर्षा की बूँदें बंदूक की गोली की तरह घातक न होकर <strong>धीमी चाल</strong> से क्यों गिरती हैं?
+              <div class="en-block"><strong>EN:</strong> Why don't raindrops falling from clouds kilometers high strike us like high-speed bullets?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            हवा के <strong>श्यान बल (F = 6πηrv)</strong> के कारण कुछ ही मीटर गिरने के बाद ऊपर का श्यान बल व उत्प्लावन बल बूँद के भार के बराबर हो जाता है, जिससे बूँद बहुत कम नियत <strong>सीमांत वेग (v_T ∝ r²)</strong> (~4–8 m/s) से गिरती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Air's viscous drag (6πηrv) quickly balances the drop's weight, limiting it to a small constant <strong>terminal velocity (v_T ∝ r²)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Mercury Depresses in a Glass Capillary Tube</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> काँच की केशनली में पानी ऊपर चढ़ता है (अवतल मेनिस्कस) जबकि पारा नीचे गिरता है (उत्तल मेनिस्कस) — कारण स्पष्ट करें।
+              <div class="en-block"><strong>EN:</strong> Why does water rise with a concave meniscus in glass while mercury depresses with a convex meniscus?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>पानी–काँच:</strong> आसंजक बल (Adhesive) &gt; ससंजक बल (Cohesive) ⇒ θ &lt; 90° (cos θ धनात्मक) ⇒ h धनात्मक (ऊपर चढ़ेगा)।<br>• <strong>पारा–काँच:</strong> ससंजक बल &gt; आसंजक बल ⇒ θ ≈ 135° &gt; 90° (cos θ ऋणात्मक) ⇒ h ऋणात्मक (नीचे गिरेगा!)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Water–Glass:</strong> Adhesion > Cohesion ⇒ θ < 90° ⇒ cos θ > 0 ⇒ capillary rise.<br>• <strong>Mercury–Glass:</strong> Cohesion > Adhesion ⇒ θ ≈ 135° > 90° ⇒ cos θ < 0 ⇒ capillary depression.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Capillary Rise Experiment</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में <strong>केशनली उन्नयन (Capillary Rise)</strong> प्रयोग में ट्रैवलिंग माइक्रोस्कोप (Travelling Microscope) का उपयोग किसलिए किया जाता है और पानी के मेनिस्कस के किस भाग पर क्रॉस-वायर सेट करते हैं?
+              <div class="en-block"><strong>EN:</strong> In the Class 11 Physics Lab Capillary Rise experiment, why is a Travelling Microscope used and which part of the water meniscus is aligned with the cross-wire?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • केशनली की अत्यंत सूक्ष्म आंतरिक त्रिज्या <strong>r</strong> (लंबवत व क्षैतिज व्यास का औसत) तथा जल की ऊँचाई <strong>h</strong> को 0.001 cm तक सटीक मापने के लिए ट्रैवलिंग माइक्रोस्कोप उपयोग होता है।<br>• पानी के अवतल मेनिस्कस के <strong>निचले सिरे (Lower Tangent)</strong> पर क्रॉस-वायर सेट करते हैं।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• A Travelling Microscope accurately measures tiny bore radius <strong>r</strong> and height <strong>h</strong> (LC ≈ 0.001 cm).<br>• The cross-wire is set tangential to the <strong>lowest point</strong> of the concave meniscus.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Connected Soap Bubbles Paradox (Small → Big)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> यदि एक छोटे व एक बड़े साबुन के बुलबुले को एक ट्यूब से जोड़कर वाल्व खोल दें, तो हवा बड़े से छोटे में न जाकर <strong>छोटे से बड़े बुलबुले</strong> में क्यों जाती है?
+              <div class="en-block"><strong>EN:</strong> When a small and a large soap bubble are connected by an open tube, why does air flow from the smaller bubble into the larger one?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            बुलबुले के अंदर आधिक्य दाब <strong>ΔP = 4S / R</strong> त्रिज्या के व्युत्क्रमानुपाती है! अतः <strong>छोटे बुलबुले के अंदर दाब अधिक</strong> होता है। हवा सदैव उच्च दाब से निम्न दाब की ओर बहती है — इसलिए छोटा बुलबुला और सिकुड़कर बड़ा बुलबुला और बड़ा हो जाता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Excess pressure ΔP = 4S/R is inversely proportional to radius, so the <strong>smaller bubble has higher internal pressure</strong>. Air flows from high to low pressure (small → large)!</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व केशनली लैब वाइवा (Capillary Rise Practical Viva) उत्तर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Capillary Tube Lab Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 9 (तरलों के यांत्रिक गुण) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 9 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 9: Mechanical Properties of Fluids — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch9Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch9_fluids_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D HYDRAULIC CAR LIFT & U-TUBE MANOMETER (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let pscTab = 'lift', psProg = 0.5, psPlaying = false;
+  function setPscTab(t) {
+    pscTab = t;
+    document.getElementById('psTab_lift').classList.toggle('active', t === 'lift');
+    document.getElementById('psTab_utube').classList.toggle('active', t === 'utube');
+    document.getElementById('psCtrlLift').style.display = t === 'lift' ? 'flex' : 'none';
+    drawPscSim();
+  }
+  function togglePsPlay() { if (!psPlaying && psProg >= 1) psProg = 0; psPlaying = !psPlaying; syncPlayBtn('psPlayBtn', psPlaying, '▶ Press'); }
+  function scrubPs(v) { psPlaying = false; syncPlayBtn('psPlayBtn', false, '▶ Press'); psProg = (+v) / 100; drawPscSim(); }
+  function stepPs(d) { const nv = Math.max(0, Math.min(100, Math.round(psProg * 100) + d)); document.getElementById('psScrub').value = nv; scrubPs(nv); }
+  function drawPscSim() {
+    const c = document.getElementById('pscCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('pscReadout');
+    document.getElementById('psScrub').value = Math.round(psProg * 100);
+
+    if (pscTab === 'lift') {
+      const rat = +document.getElementById('hlRat').value; // A2 / A1
+      const F1 = 500, F2 = F1 * rat; // N
+      document.getElementById('hlRatVal').textContent = rat + '×';
+      document.getElementById('psScrubLbl').textContent = 'Push: ' + Math.round(psProg * 100) + '%';
+
+      const lx = c.width * 0.20, rx = c.width * 0.62, botY = c.height - 26;
+      const w1 = 42, w2 = 124, d1 = psProg * 56, d2 = (d1 / Math.sqrt(rat)) * 2.2;
+      const y1 = 84 + d1, y2 = 126 - d2;
+
+      // Connected Hydraulic Oil Chamber
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(lx, y1, w1, botY - y1);
+      ctx.fillRect(rx, y2, w2, botY - y2);
+      ctx.fillRect(lx, botY - 26, rx + w2 - lx, 26);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      ctx.strokeRect(lx, 56, w1, botY - 56); ctx.strokeRect(rx, 56, w2, botY - 56);
+
+      // Small Piston (Left) & Large Piston + Car (Right)
+      ctx.fillStyle = '#facc15'; ctx.fillRect(lx + 2, y1 - 12, w1 - 4, 12);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(rx + 2, y2 - 12, w2 - 4, 12);
+      // Cartoon Car lifted on Big Piston!
+      ctx.fillStyle = '#f97316'; ctx.fillRect(rx + 18, y2 - 36, 88, 22);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(rx + 34, y2 - 50, 52, 14);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(rx + 34, y2 - 14, 7, 0, Math.PI * 2); ctx.arc(rx + 90, y2 - 14, 7, 0, Math.PI * 2); ctx.fill();
+
+      drawArrow(ctx, lx + w1 / 2, y1 - 48, lx + w1 / 2, y1 - 14, '#34d399', 3.5, 'F₁=' + F1 + 'N');
+      drawArrow(ctx, rx + w2 / 2, y2 + 26, rx + w2 / 2, y2 - 10, '#fb7185', 3.5, 'F₂=' + (F2/1000).toFixed(1) + 'kN');
+      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Equal Pressure P = F₁/A₁ = F₂/A₂ everywhere!', lx + 46, botY - 9);
+
+      rd.innerHTML = `<div class="readout-item"><small>छोटा बल (F₁)</small><strong style="color:var(--green)">${F1} N</strong></div><div class="readout-item"><small>उठाया भार (F₂ = F₁·A₂/A₁)</small><strong style="color:var(--yellow)">${(F2/1000).toFixed(1)} kN (${Math.round(F2/10)} kg)</strong></div>`;
+    } else {
+      const hw = 10 + psProg * 15, hs = 12.5 + psProg * 15; // NCERT Ex 10.7 live!
+      const hm = (1.0 * hw - 0.8 * hs) / 13.6;
+      document.getElementById('psScrubLbl').textContent = '+' + Math.round(psProg * 15) + ' cm';
+
+      const cx = c.width * 0.5, armD = 72, botY = c.height - 32, tubeW = 24;
+      // U-Tube Outline
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx - armD - tubeW/2, 24); ctx.lineTo(cx - armD - tubeW/2, botY);
+      ctx.lineTo(cx + armD + tubeW/2, botY); ctx.lineTo(cx + armD + tubeW/2, 24); ctx.stroke();
+
+      // Mercury (Silver) at bottom + Water (Blue Left) + Spirit (Amber Right)
+      const hgL = botY - 40, hgR = botY - 40 - hm * 28;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(cx - armD - tubeW/2 + 2, hgL, tubeW - 4, botY - hgL - 2);
+      ctx.fillRect(cx + armD - tubeW/2 + 2, hgR, tubeW - 4, botY - hgR - 2);
+      ctx.fillRect(cx - armD - tubeW/2 + 2, botY - 18, 2 * armD + tubeW - 4, 16);
+
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(cx - armD - tubeW/2 + 2, hgL - hw * 4.5, tubeW - 4, hw * 4.5);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(cx + armD - tubeW/2 + 2, hgR - hs * 4.5, tubeW - 4, hs * 4.5);
+
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`Water: ${hw.toFixed(1)} cm`, cx - armD - 95, 68);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText(`Spirit: ${hs.toFixed(1)} cm`, cx + armD + 22, 68);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillText(`Hg diff = ${hm.toFixed(3)} cm`, cx - 44, botY - 24);
+
+      rd.innerHTML = `<div class="readout-item"><small>जल / स्पिरिट स्तंभ</small><strong style="color:var(--cyan)">${hw.toFixed(1)} / ${hs.toFixed(1)} cm</strong></div><div class="readout-item"><small>पारे का अंतर (h_m)</small><strong style="color:var(--yellow)">${hm.toFixed(3)} cm</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 2: 3D PIPE CONTINUITY & PARTICLE FLOW (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let ctPhase = 0, ctPlaying = true;
+  function toggleCtPlay() { ctPlaying = !ctPlaying; syncPlayBtn('ctPlayBtn', ctPlaying); }
+  function scrubCt(v) { ctPlaying = false; syncPlayBtn('ctPlayBtn', false); ctPhase = (+v) / 100; drawContSim(); }
+  function stepCt(d) { const nv = (Math.round(ctPhase * 100) + d + 100) % 100; document.getElementById('ctScrub').value = nv; scrubCt(nv); }
+  function drawContSim() {
+    const rat = +document.getElementById('ctRat').value; // r2 / r1
+    const v1 = +document.getElementById('ctV1').value;
+    const aRat = 1 / (rat * rat), v2 = v1 * aRat;
+
+    document.getElementById('ctRatVal').textContent = rat.toFixed(2) + ' r₁';
+    document.getElementById('ctV1Val').textContent = v1.toFixed(1) + ' m/s';
+    document.getElementById('ctArat').textContent = aRat.toFixed(2) + '×';
+    document.getElementById('ctV2').textContent = v2.toFixed(1) + ' m/s';
+    document.getElementById('ctQ').textContent = `Q = ${(v1 * 10).toFixed(0)} L/s`;
+    document.getElementById('ctScrub').value = Math.round((ctPhase % 1) * 100);
+    document.getElementById('ctScrubLbl').textContent = 'Flow: ' + Math.round((ctPhase % 1) * 100) + '%';
+
+    const c = document.getElementById('contCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const midY = c.height / 2, r1Px = 68, r2Px = r1Px * rat;
+    const xA = 20, xB = c.width * 0.42, xC = c.width * 0.56, xD = c.width - 20;
+
+    // Converging Pipe Wall
+    ctx.fillStyle = 'rgba(2, 132, 199, 0.25)';
+    ctx.beginPath();
+    ctx.moveTo(xA, midY - r1Px); ctx.lineTo(xB, midY - r1Px); ctx.lineTo(xC, midY - r2Px); ctx.lineTo(xD, midY - r2Px);
+    ctx.lineTo(xD, midY + r2Px); ctx.lineTo(xC, midY + r2Px); ctx.lineTo(xB, midY + r1Px); ctx.lineTo(xA, midY + r1Px);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+    // Streamlines & Animated Particles speeding up in the narrow throat!
+    const getHalfH = (x) => x <= xB ? r1Px : (x >= xC ? r2Px : r1Px + ((x - xB) / (xC - xB)) * (r2Px - r1Px));
+    [-0.6, -0.2, 0.2, 0.6].forEach(lane => {
+      ctx.strokeStyle = 'rgba(125,211,252,0.35)'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let x = xA; x <= xD; x += 12) {
+        const yy = midY + lane * getHalfH(x);
+        if (x === xA) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+      for (let k = 0; k < 5; k++) {
+        // Non-uniform spacing shows faster speed in narrow right section!
+        const u = ((k / 5) + ctPhase) % 1;
+        const x = u < 0.65 ? (xA + (u / 0.65) * (xB - xA)) : (xB + ((u - 0.65) / 0.35) * (xD - xB));
+        const yy = midY + lane * getHalfH(x);
+        ctx.fillStyle = x > xC ? '#facc15' : '#34d399';
+        ctx.beginPath(); ctx.arc(x, yy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Wide: v₁ = ${v1.toFixed(1)} m/s`, 32, 26);
+    ctx.fillStyle = '#facc15'; ctx.fillText(`Narrow: v₂ = ${v2.toFixed(1)} m/s (Fast!)`, c.width * 0.56, 26);
+  }
+
+  // ============================================================================
+  // SIM 3: 3D VENTURI MANOMETER PIPE & TORRICELLI TANK LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let brnTab = 'venturi', brTick = 0, brPlaying = true;
+  function setBrnTab(t) {
+    brnTab = t;
+    document.getElementById('brTab_venturi').classList.toggle('active', t === 'venturi');
+    document.getElementById('brTab_torri').classList.toggle('active', t === 'torri');
+    drawBrnSim();
+  }
+  function toggleBrPlay() { brPlaying = !brPlaying; syncPlayBtn('brPlayBtn', brPlaying); }
+  function scrubBr(v) { document.getElementById('brScrub').value = v; drawBrnSim(); }
+  function stepBr(d) { const sl = document.getElementById('brScrub'); sl.value = Math.max(10, Math.min(90, (+sl.value) + d)); drawBrnSim(); }
+  function drawBrnSim() {
+    const pct = (+document.getElementById('brScrub').value) / 100;
+    const c = document.getElementById('brnCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('brnReadout');
+
+    if (brnTab === 'venturi') {
+      const v1 = 1 + pct * 4; // 1.4 to 4.6 m/s
+      const v2 = v1 * 2.5; // constriction ratio
+      const dP = 0.5 * 1000 * (v2 * v2 - v1 * v1); // Pa
+      document.getElementById('brScrubLbl').textContent = `v₁ = ${v1.toFixed(1)} m/s`;
+
+      const py = c.height - 46, r1 = 30, r2 = 15;
+      // Venturi Pipe Shape
+      ctx.fillStyle = 'rgba(2,132,199,0.32)';
+      ctx.beginPath();
+      ctx.moveTo(20, py - r1); ctx.lineTo(c.width * 0.34, py - r1); ctx.lineTo(c.width * 0.44, py - r2);
+      ctx.lineTo(c.width * 0.56, py - r2); ctx.lineTo(c.width * 0.66, py - r1); ctx.lineTo(c.width - 20, py - r1);
+      ctx.lineTo(c.width - 20, py + r1); ctx.lineTo(c.width * 0.66, py + r1); ctx.lineTo(c.width * 0.56, py + r2);
+      ctx.lineTo(c.width * 0.44, py + r2); ctx.lineTo(c.width * 0.34, py + r1); ctx.lineTo(20, py + r1);
+      ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      // Two Vertical Pressure Manometer Standpipes (Wide High P vs Throat Low P!)
+      const m1X = c.width * 0.24, m2X = c.width * 0.50;
+      const h1 = 104, h2 = Math.max(12, h1 - pct * 82);
+      [[m1X, h1, py - r1, 'High P₁', '#34d399'], [m2X, h2, py - r2, 'Low P₂!', '#fb7185']].forEach(([mx, mh, base, lbl, col]) => {
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.strokeRect(mx - 8, 22, 16, base - 22);
+        ctx.fillStyle = col; ctx.fillRect(mx - 6, base - mh, 12, mh);
+        ctx.fillStyle = col; ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, mx + 14, base - mh + 6);
+      });
+
+      // Flowing dots inside venturi
+      for (let i = 0; i < 8; i++) {
+        const fx = 28 + (((i / 8) + brTick * 0.015 * v1) % 1) * (c.width - 56);
+        ctx.fillStyle = (fx > c.width * 0.42 && fx < c.width * 0.58) ? '#facc15' : '#e0f2fe';
+        ctx.beginPath(); ctx.arc(fx, py, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      rd.innerHTML = `<div class="readout-item"><small>v₁ (चौड़ा) → v₂ (संकरा)</small><strong style="color:var(--cyan)">${v1.toFixed(1)} → ${v2.toFixed(1)} m/s</strong></div><div class="readout-item"><small>दाब गिरावट (ΔP)</small><strong style="color:var(--coral)">${(dP/1000).toFixed(1)} kPa</strong></div>`;
+    } else {
+      const H = 20, h = pct * H; // hole depth from top surface (2m to 18m)
+      const vEff = Math.sqrt(2 * 10 * h), R = 2 * Math.sqrt(h * (H - h));
+      document.getElementById('brScrubLbl').textContent = `h = ${h.toFixed(1)} m`;
+
+      const tkL = 36, tkW = 104, tkTop = 26, tkBot = c.height - 24, tkH = tkBot - tkTop;
+      // Ground & Water Tank
+      ctx.fillStyle = '#334155'; ctx.fillRect(0, tkBot, c.width, 24);
+      ctx.fillStyle = 'rgba(2,132,199,0.55)'; ctx.fillRect(tkL, tkTop, tkW, tkH);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(tkL, tkTop, tkW, tkH);
+
+      // Hole at depth h & Parabolic Water Jet!
+      const holeY = tkTop + pct * tkH, holeX = tkL + tkW;
+      const pxPerM = (c.width - holeX - 30) / 22;
+      const landX = holeX + R * pxPerM;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let i = 0; i <= 35; i++) {
+        const u = i / 35, jx = holeX + u * (landX - holeX), jy = holeY + u * u * (tkBot - holeY);
+        if (i === 0) ctx.moveTo(jx, jy); else ctx.lineTo(jx, jy);
+      }
+      ctx.stroke();
+      // Animated water droplets along jet
+      for (let k = 0; k < 5; k++) {
+        const u = ((k / 5) + brTick * 0.02) % 1;
+        ctx.fillStyle = '#fef08a'; ctx.beginPath();
+        ctx.arc(holeX + u * (landX - holeX), holeY + u * u * (tkBot - holeY), 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+      // Max Range H/2 Marker
+      const maxX = holeX + H * pxPerM;
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`🎯 R = ${R.toFixed(1)} m` + (Math.abs(pct - 0.5) < 0.03 ? ' (MAX!)' : ''), Math.min(c.width - 110, landX - 24), tkBot - 8);
+      ctx.fillStyle = '#facc15'; ctx.fillText(`H = ${H}m, h = ${h.toFixed(1)}m`, tkL + 6, tkTop + 16);
+
+      rd.innerHTML = `<div class="readout-item"><small>बहिःस्राव वेग v = √2gh</small><strong style="color:var(--cyan)">${vEff.toFixed(1)} m/s</strong></div><div class="readout-item"><small>क्षैतिज परास R</small><strong style="color:${Math.abs(pct-0.5)<0.03?'var(--green)':'var(--yellow)'}">${R.toFixed(2)} m</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 4: 3D VISCOUS JAR FALLING BALL + RESIZABLE v–t TERMINAL VELOCITY LAB
+  // ============================================================================
+  const visFluids = { water: { name: 'Water', eta: 0.05, col: 'rgba(56,189,248,0.28)' }, oil: { name: 'Oil', eta: 0.14, col: 'rgba(250,204,21,0.24)' }, honey: { name: 'Glycerine', eta: 0.30, col: 'rgba(249,115,22,0.30)' } };
+  let vsFluid = 'water', vsProg = 0.55, vsPlaying = false;
+  function setVisFluid(f) {
+    vsFluid = f;
+    ['water', 'oil', 'honey'].forEach(k => document.getElementById('vsTab_' + k).classList.toggle('active', k === f));
+    drawVisSim();
+  }
+  function getVisVt() {
+    const fl = visFluids[vsFluid], r = +document.getElementById('vsR').value; // mm
+    return (r * r * 0.45) / fl.eta; // scaled cm/s for clean visualization
+  }
+  function autoVisAxis() { document.getElementById('vsVMax').value = Math.max(10, Math.ceil(getVisVt() * 1.25)); drawVisSim(); }
+  function toggleVsPlay() { if (!vsPlaying && vsProg >= 1) vsProg = 0; vsPlaying = !vsPlaying; syncPlayBtn('vsPlayBtn', vsPlaying, '▶ Drop Ball'); }
+  function scrubVs(v) { vsPlaying = false; syncPlayBtn('vsPlayBtn', false, '▶ Drop Ball'); vsProg = (+v) / 100; drawVisSim(); }
+  function stepVs(d) { const nv = Math.max(0, Math.min(100, Math.round(vsProg * 100) + d)); document.getElementById('vsScrub').value = nv; scrubVs(nv); }
+  function drawVisSim() {
+    const fl = visFluids[vsFluid], r = +document.getElementById('vsR').value;
+    const vMax = Math.max(5, +document.getElementById('vsVMax').value || 40);
+    const vT = getVisVt(), tau = 0.22; // exponential approach time constant
+    const vNow = vT * (1 - Math.exp(-vsProg / tau));
+    const aFrac = Math.exp(-vsProg / tau);
+
+    document.getElementById('vsRVal').textContent = r.toFixed(1) + ' mm';
+    document.getElementById('vsVnow').textContent = vNow.toFixed(1) + ' cm/s';
+    document.getElementById('vsVt').textContent = vT.toFixed(1) + ' cm/s';
+    document.getElementById('vsAcc').textContent = aFrac < 0.08 ? '0 (Terminal v_T!)' : (aFrac * 9.8).toFixed(1) + ' m/s²';
+    document.getElementById('vsScrub').value = Math.round(vsProg * 100);
+    document.getElementById('vsScrubLbl').textContent = 't = ' + Math.round(vsProg * 100) + '%';
+
+    const c = document.getElementById('visCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 34%: 3D Glass Viscous Jar + Falling Steel Ball + Upward Drag Arrow
+    const jx = c.width * 0.17, jTop = 18, jBot = c.height - 16, jW = 78;
+    ctx.fillStyle = fl.col; ctx.fillRect(jx - jW / 2, jTop + 10, jW, jBot - jTop - 10);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5; ctx.strokeRect(jx - jW / 2, jTop, jW, jBot - jTop);
+    const by = jTop + 22 + vsProg * (jBot - jTop - 42), bRad = 6 + r * 2.2;
+    const bg = ctx.createRadialGradient(jx - 3, by - 3, 2, jx, by, bRad);
+    bg.addColorStop(0, '#e2e8f0'); bg.addColorStop(1, '#334155');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(jx, by, bRad, 0, Math.PI * 2); ctx.fill();
+    drawArrow(ctx, jx, by, jx, by + 30, '#fb7185', 2.5, 'mg');
+    if (vNow > 0.5) drawArrow(ctx, jx, by, jx, by - (vNow / vT) * 30, '#34d399', 2.5, 'F_v');
+
+    // Right 62%: Resizable Exponential v(t) → v_T Graph!
+    const ox = c.width * 0.42, oy = c.height - 26, gw = c.width - ox - 16, gh = oy - 22;
+    const gx = (u) => ox + u * gw, gy = (vv) => oy - (Math.min(vv, vMax) / vMax) * gh;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText(vMax + '', ox - 26, 24); ctx.fillText('Time t →', ox + gw - 46, oy + 14);
+    // Horizontal Asymptote v_T
+    ctx.strokeStyle = '#facc15'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ox, gy(vT)); ctx.lineTo(ox + gw, gy(vT)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#facc15'; ctx.fillText('v_T = ' + vT.toFixed(1), ox + 8, Math.max(26, gy(vT) - 6));
+    // Curve v(t)
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const u = i / 50, vv = vT * (1 - Math.exp(-u / tau));
+      if (i === 0) ctx.moveTo(gx(u), gy(vv)); else ctx.lineTo(gx(u), gy(vv));
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(gx(vsProg), gy(vNow), 6.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ============================================================================
+  // SIM 5: 3D CONNECTED DUAL SOAP BUBBLES PARADOX & WIRE-FRAME FILM LAB
+  // ============================================================================
+  let stTab = 'bub', st2Prog = 0.25, st2Playing = false;
+  function setStTab(t) {
+    stTab = t;
+    document.getElementById('st2Tab_bub').classList.toggle('active', t === 'bub');
+    document.getElementById('st2Tab_film').classList.toggle('active', t === 'film');
+    drawStSim();
+  }
+  function toggleSt2Play() { if (!st2Playing && st2Prog >= 1) st2Prog = 0; st2Playing = !st2Playing; syncPlayBtn('st2PlayBtn', st2Playing, '▶ Open Valve'); }
+  function scrubSt2(v) { st2Playing = false; syncPlayBtn('st2PlayBtn', false, '▶ Open Valve'); st2Prog = (+v) / 100; drawStSim(); }
+  function stepSt2(d) { const nv = Math.max(0, Math.min(100, Math.round(st2Prog * 100) + d)); document.getElementById('st2Scrub').value = nv; scrubSt2(nv); }
+  function drawStSim() {
+    const c = document.getElementById('stCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('stReadout');
+    document.getElementById('st2Scrub').value = Math.round(st2Prog * 100);
+
+    if (stTab === 'bub') {
+      // Small bubble shrinks (r1: 2.5 -> 0.8 cm), Large bubble grows (r2: 4.0 -> 4.9 cm)
+      const r1 = 2.5 - st2Prog * 1.7, r2 = Math.cbrt(2.5**3 + 4.0**3 - r1**3);
+      const p1 = (4 * 0.025) / (r1 * 0.01), p2 = (4 * 0.025) / (r2 * 0.01);
+      document.getElementById('st2ScrubLbl').textContent = 'Air: ' + Math.round(st2Prog * 100) + '%';
+
+      const lx = c.width * 0.26, rx = c.width * 0.72, midY = c.height * 0.56;
+      // Connecting Glass Pipe + Valve
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(lx, midY); ctx.lineTo(rx, midY); ctx.stroke();
+      ctx.fillStyle = st2Prog > 0.02 ? '#34d399' : '#f43f5e';
+      ctx.fillRect((lx + rx) / 2 - 12, midY - 12, 24, 24);
+      if (st2Prog > 0.02) drawArrow(ctx, (lx + rx) / 2 - 36, midY - 24, (lx + rx) / 2 + 36, midY - 24, '#facc15', 3.5, 'Air Flow →');
+
+      // Small Bubble (Left, Higher Pressure!) & Large Bubble (Right, Lower Pressure)
+      const drawBub = (x, rCm, col, lbl) => {
+        const rp = rCm * 14;
+        const g = ctx.createRadialGradient(x - rp * 0.3, midY - rp * 0.3, 2, x, midY, rp);
+        g.addColorStop(0, 'rgba(255,255,255,0.45)'); g.addColorStop(1, col);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, midY, rp, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, x, midY + rp + 16); ctx.textAlign = 'left';
+      };
+      drawBub(lx, r1, 'rgba(251,113,133,0.45)', `Small r₁=${r1.toFixed(1)}cm (High P!)`);
+      drawBub(rx, r2, 'rgba(56,189,248,0.38)', `Big r₂=${r2.toFixed(1)}cm (Low P)`);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('⚡ Paradox: ΔP = 4S/R ⇒ Smaller bubble blows up the Larger bubble!', 14, 22);
+
+      rd.innerHTML = `<div class="readout-item"><small>छोटा बुलबुला ΔP₁</small><strong style="color:var(--coral)">${p1.toFixed(1)} Pa</strong></div><div class="readout-item"><small>बड़ा बुलबुला ΔP₂</small><strong style="color:var(--cyan)">${p2.toFixed(1)} Pa</strong></div><div class="readout-item"><small>वायु प्रवाह</small><strong style="color:var(--green)">Small → Big!</strong></div>`;
+    } else {
+      const L = 0.10, S = 0.03, F = 2 * S * L, dx = st2Prog * 0.10, W = F * dx;
+      document.getElementById('st2ScrubLbl').textContent = 'Δx = ' + (dx * 100).toFixed(1) + ' cm';
+      const x0 = 60, yTop = 52, yBot = c.height - 44, barX = x0 + 60 + st2Prog * (c.width - 220);
+      ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fillRect(x0, yTop, barX - x0, yBot - yTop);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(barX + 40, yTop); ctx.lineTo(x0, yTop); ctx.lineTo(x0, yBot); ctx.lineTo(barX + 40, yBot); ctx.stroke();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(barX, yTop - 6); ctx.lineTo(barX, yBot + 6); ctx.stroke();
+      drawArrow(ctx, barX + 6, (yTop + yBot) / 2, barX + 58, (yTop + yBot) / 2, '#34d399', 3.5, 'F = 2SL');
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Soap Film has 2 Free Surfaces ⇒ F = 2 S L | Work W = S × (2 L Δx)', 16, 26);
+      rd.innerHTML = `<div class="readout-item"><small>बल F = 2SL</small><strong style="color:var(--yellow)">${(F*1000).toFixed(1)} mN</strong></div><div class="readout-item"><small>पृष्ठ ऊर्जा (W = S·2LΔx)</small><strong style="color:var(--green)">${(W*1e6).toFixed(0)} μJ</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 6: 3D CAPILLARY TUBE RISE/FALL LAB (WATER vs MERCURY • ZURIN'S LAW)
+  // ============================================================================
+  let capFluid = 'water', cpPlaying = false;
+  function setCapFluid(f) {
+    capFluid = f;
+    document.getElementById('cpTab_water').classList.toggle('active', f === 'water');
+    document.getElementById('cpTab_hg').classList.toggle('active', f === 'hg');
+    drawCapSim();
+  }
+  function toggleCpPlay() {
+    const sl = document.getElementById('cpR');
+    if (!cpPlaying && +sl.value <= 0.25) sl.value = 2.0;
+    cpPlaying = !cpPlaying; syncPlayBtn('cpPlayBtn', cpPlaying, '▶ Shrink r');
+  }
+  function scrubCp(v) { cpPlaying = false; syncPlayBtn('cpPlayBtn', false, '▶ Shrink r'); drawCapSim(); }
+  function stepCp(d) { const sl = document.getElementById('cpR'); sl.value = Math.max(0.2, Math.min(2.0, (+sl.value) + d)).toFixed(2); scrubCp(sl.value); }
+  function drawCapSim() {
+    const rMm = +document.getElementById('cpR').value, r = rMm * 1e-3;
+    const isW = capFluid === 'water';
+    const S = isW ? 0.073 : 0.465, rho = isW ? 1000 : 13600, thD = isW ? 0 : 135;
+    const hCm = ((2 * S * Math.cos(thD * Math.PI / 180)) / (rho * 9.8 * r)) * 100;
+
+    document.getElementById('cpScrubLbl').textContent = 'r = ' + rMm.toFixed(2) + ' mm';
+    document.getElementById('cpRval').textContent = rMm.toFixed(2) + ' mm';
+    document.getElementById('cpHval').textContent = `${hCm >= 0 ? '+' : ''}${hCm.toFixed(2)} cm (${isW ? 'Rise' : 'Fall'})`;
+    document.getElementById('cpHval').style.color = isW ? 'var(--green)' : 'var(--coral)';
+    document.getElementById('cpMen').textContent = isW ? 'Concave (θ=0°)' : 'Convex (θ=135°)';
+
+    const c = document.getElementById('capCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const cx = c.width * 0.44, surfY = c.height * 0.64, bkW = 220;
+    // Beaker Fluid
+    ctx.fillStyle = isW ? 'rgba(2,132,199,0.45)' : 'rgba(148,163,184,0.55)';
+    ctx.fillRect(cx - bkW / 2, surfY, bkW, c.height - surfY - 12);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx - bkW / 2, surfY - 20); ctx.lineTo(cx - bkW / 2, c.height - 12);
+    ctx.lineTo(cx + bkW / 2, c.height - 12); ctx.lineTo(cx + bkW / 2, surfY - 20); ctx.stroke();
+
+    // Capillary Tube (width scales with radius r!)
+    const tW = 10 + rMm * 14, colTop = Math.max(22, Math.min(c.height - 20, surfY - hCm * 15));
+    ctx.fillStyle = isW ? '#0ea5e9' : '#94a3b8';
+    ctx.fillRect(cx - tW / 2, colTop, tW, (c.height - 28) - colTop);
+    // Concave vs Convex Meniscus!
+    ctx.fillStyle = isW ? '#081020' : '#cbd5e1';
+    ctx.beginPath();
+    if (isW) { ctx.arc(cx, colTop, tW / 2, 0, Math.PI); }
+    else { ctx.arc(cx, colTop, tW / 2, Math.PI, 0); }
+    ctx.fill();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(cx - tW / 2, 16, tW, c.height - 44);
+
+    // Height Dimension Arrow
+    drawArrow(ctx, cx + tW / 2 + 18, surfY, cx + tW / 2 + 18, colTop, '#facc15', 2.5, 'h=' + hCm.toFixed(2) + 'cm');
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(`Zurin's Law: h·r = const (${(Math.abs(hCm) * rMm).toFixed(2)})`, 14, 22);
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 1 BIG DROP <-> N DROPLETS SCALING LAB
+  // ============================================================================
+  let dropN = 1000, drProg = 0.65, drPlaying = false;
+  function scrollToDropLab() { document.getElementById('dropSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function setDropN(n) { dropN = n; drawDropSim(); }
+  function toggleDrPlay() { if (!drPlaying && drProg >= 1) drProg = 0; drPlaying = !drPlaying; syncPlayBtn('drPlayBtn', drPlaying, '▶ Spray / Merge'); }
+  function scrubDr(v) { drPlaying = false; syncPlayBtn('drPlayBtn', false, '▶ Spray / Merge'); drProg = (+v) / 100; drawDropSim(); }
+  function stepDr(d) { const nv = Math.max(0, Math.min(100, Math.round(drProg * 100) + d)); document.getElementById('drScrub').value = nv; scrubDr(nv); }
+  function drawDropSim() {
+    const n13 = Math.cbrt(dropN), n23 = n13 * n13;
+    const W_uJ = 4 * Math.PI * 1e-6 * 0.07 * (n13 - 1) * 1e6;
+    document.getElementById('drW').textContent = W_uJ.toFixed(2) + ' μJ';
+    document.getElementById('drVrat').textContent = n23.toFixed(0) + '× (N^⅔)';
+    document.getElementById('drScrub').value = Math.round(drProg * 100);
+    document.getElementById('drScrubLbl').textContent = 'Split: ' + Math.round(drProg * 100) + '%';
+
+    const c = document.getElementById('dropCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.5, cy = c.height * 0.52;
+
+    if (drProg < 0.15) {
+      const g = ctx.createRadialGradient(cx - 12, cy - 12, 4, cx, cy, 44);
+      g.addColorStop(0, '#bae6fd'); g.addColorStop(1, '#0284c7');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('1 Big Drop (R)', cx, cy + 4); ctx.textAlign = 'left';
+    } else {
+      const visCount = Math.min(28, dropN), spread = (drProg - 0.15) / 0.85;
+      const smallR = Math.max(5, 18 / Math.sqrt(visCount / 6));
+      for (let i = 0; i < visCount; i++) {
+        const ang = (i / visCount) * Math.PI * 2 + i * 0.7;
+        const dist = (18 + (i % 3) * 24) * spread;
+        const dx = cx + Math.cos(ang) * dist * 1.4, dy = cy + Math.sin(ang) * dist * 0.85;
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(dx, dy, smallR, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`N = ${dropN} droplets → Area × ${n13.toFixed(0)} | v_T(big/small) = ${n23.toFixed(0)}×`, 14, 22);
+    }
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (psPlaying && window.currentSlide === 0) {
+      psProg += 0.008; if (psProg >= 1) { psProg = 1; psPlaying = false; syncPlayBtn('psPlayBtn', false, '▶ Press'); }
+      drawPscSim();
+    }
+    if (ctPlaying && window.currentSlide === 1) {
+      const v1 = +document.getElementById('ctV1').value;
+      ctPhase = (ctPhase + v1 * 0.003) % 1;
+      drawContSim();
+    }
+    if (brPlaying && window.currentSlide === 2) {
+      brTick += 1; drawBrnSim();
+    }
+    if (vsPlaying && window.currentSlide === 3) {
+      vsProg += 0.008; if (vsProg >= 1) { vsProg = 1; vsPlaying = false; syncPlayBtn('vsPlayBtn', false, '▶ Drop Ball'); }
+      drawVisSim();
+    }
+    if (st2Playing && window.currentSlide === 4) {
+      st2Prog += 0.008; if (st2Prog >= 1) { st2Prog = 1; st2Playing = false; syncPlayBtn('st2PlayBtn', false, '▶ Open Valve'); }
+      drawStSim();
+    }
+    if (cpPlaying && window.currentSlide === 5) {
+      const sl = document.getElementById('cpR');
+      const nv = (+sl.value) - 0.012;
+      if (nv <= 0.2) { sl.value = 0.2; cpPlaying = false; syncPlayBtn('cpPlayBtn', false, '▶ Shrink r'); }
+      else sl.value = nv.toFixed(2);
+      drawCapSim();
+    }
+    if (drPlaying && window.currentSlide === 7) {
+      drProg += 0.009; if (drProg >= 1) { drProg = 1; drPlaying = false; syncPlayBtn('drPlayBtn', false, '▶ Spray / Merge'); }
+      drawDropSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch9QuizData = [
+    { q: "हाइड्रोलिक लिफ्ट और हाइड्रोलिक ब्रेक किस भौतिक नियम पर कार्य करते हैं?", opts: ["आर्किमिडीज सिद्धांत", "पास्कल का नियम (Pascal's Law)", "स्टोक का नियम", "हुक का नियम"], ans: 1, exp: "पास्कल नियम के अनुसार बद्ध द्रव में दाब सभी दिशाओं में समान संचरित होता है: F₁/A₁ = F₂/A₂।" },
+    { q: "बरनौली का प्रमेय (Bernoulli's Theorem) किस भौतिक राशि के संरक्षण पर आधारित है?", opts: ["द्रव्यमान संरक्षण", "संवेग संरक्षण", "ऊर्जा संरक्षण (Energy Conservation)", "आवेश संरक्षण"], ans: 2, exp: "बरनौली समीकरण एकांक आयतन की दाब, गतिज व स्थितिज ऊर्जाओं के योग को नियत बताता है।" },
+    { q: "H ऊँचाई तक भरी टंकी में किस गहराई h पर छेद करने से पानी की क्षैतिज परास (Range) अधिकतम होगी? [NEET]", opts: ["H/4", "H/2", "3H/4", "H"], ans: 1, exp: "R = 2√[h(H−h)] अधिकतम तब होता है जब h = H/2 (तथा R_max = H)।" },
+    { q: "तापमान बढ़ाने पर द्रवों और गैसों की श्यानता (Viscosity) पर क्रमशः क्या प्रभाव पड़ता है? [NEET]", opts: ["दोनों बढ़ती हैं", "दोनों घटती हैं", "द्रव की घटती है, गैस की बढ़ती है", "द्रव की बढ़ती है, गैस की घटती है"], ans: 2, exp: "ताप बढ़ने पर द्रवों के ससंजक बल कमजोर होने से η घटती है, जबकि गैसों में अणुओं का विसरण बढ़ने से η बढ़ती है।" },
+    { q: "8 समान वर्षा बूँदें (प्रत्येक का सीमांत वेग 5 cm/s) मिलकर 1 बड़ी बूँद बनाती हैं। बड़ी बूँद का सीमांत वेग होगा: [NEET]", opts: ["10 cm/s", "20 cm/s", "40 cm/s", "15 cm/s"], ans: 1, exp: "V = N^(2/3) v = 8^(2/3) × 5 = 4 × 5 = 20 cm/s।" },
+    { q: "R त्रिज्या के साबुन के बुलबुले (पृष्ठ तनाव S) के भीतर आधिक्य दाब (Excess Pressure) होता है:", opts: ["S / R", "2S / R", "4S / R", "8S / R"], ans: 2, exp: "साबुन के बुलबुले के 2 मुक्त पृष्ठ होते हैं ⇒ ΔP = 4S / R (जबकि द्रव बूँद में 2S / R)।" },
+    { q: "यदि एक छोटे व एक बड़े साबुन के बुलबुले को ट्यूब से जोड़ा जाए, तो हवा प्रवाहित होगी: [NEET]", opts: ["बड़े से छोटे में", "छोटे से बड़े में", "कोई प्रवाह नहीं", "दोनों बराबर हो जाएंगे"], ans: 1, exp: "ΔP ∝ 1/R ⇒ छोटे बुलबुले का दाब अधिक होता है, अतः हवा छोटे से बड़े बुलबुले में जाएगी!" },
+    { q: "काँच की केशनली में पारे (Mercury) का स्पर्श कोण (Angle of Contact) कैसा होता है?", opts: ["0°", "न्यूनकोण (< 90°)", "90°", "अधिककोण (≈ 135° > 90°)"], ans: 3, exp: "पारे का ससंजक बल अधिक होने से θ ≈ 135° (उत्तल मेनिस्कस) होता है और पारा नीचे गिरता है।" },
+    { q: "3 cm तथा 4 cm त्रिज्या के दो साबुन के बुलबुले निर्वात में समतापीय विलय कर एक बुलबुला बनाते हैं। उसकी त्रिज्या होगी: [NEET]", opts: ["7 cm", "3.5 cm", "5 cm", "6 cm"], ans: 2, exp: "समतापीय विलय में पृष्ठ क्षेत्रफल संरक्षित ⇒ R = √(3² + 4²) = 5 cm।" },
+    { q: "एक ऊर्ध्वाधर केशनली में पानी 6 cm चढ़ता है। यदि नली को 3 cm पर काट दिया जाए, तो पानी:", opts: ["फव्वारे की तरह बाहर गिरेगा", "ऊपरी सिरे पर रुक जाएगा (θ' = 60°)", "नीचे गिर जाएगा", "बुलबुले बनाएगा"], ans: 1, exp: "ऊर्जा संरक्षण से पानी कभी बाहर नहीं गिरता; ऊपरी सिरे पर मेनिस्कस चपटा होकर cos θ' = 3/6 = 0.5 (60°) हो जाता है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawPscSim, 40);
+    if (idx === 1) setTimeout(drawContSim, 40);
+    if (idx === 2) setTimeout(drawBrnSim, 40);
+    if (idx === 3) setTimeout(drawVisSim, 40);
+    if (idx === 4) setTimeout(drawStSim, 40);
+    if (idx === 5) setTimeout(drawCapSim, 40);
+    if (idx === 7) setTimeout(drawDropSim, 40);
+  };
+
+  drawPscSim();
+  drawContSim();
+  drawBrnSim();
+  drawVisSim();
+  drawStSim();
+  drawCapSim();
+  drawDropSim();
+  buildQuiz('c11Ch9Quiz', c11Ch9QuizData);
+  animLoop();
+</script>
+</body>
+</html>

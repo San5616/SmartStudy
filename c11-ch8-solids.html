@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 8: Mechanical Properties of Solids (ठोसों के यांत्रिक गुण) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .cwire-lab-card {
+    background: var(--panel); border: 1.5px solid var(--amber); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .cwire-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🏗️ Ch 8: ठोसों के यांत्रिक गुण (Mechanical Properties of Solids)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: ELASTICITY, STRESS & STRAIN ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: प्रतिबल-विकृति">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: प्रत्यास्थता, सुघट्यता, प्रतिबल (Stress) तथा विकृति (Strain)</h2>
+        <div class="en-sub">Spring-Ball Atomic Model • Longitudinal, Shearing &amp; Hydraulic Stress/Strain Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: प्रतिबल σ = F/A (N/m² = Pa) • विकृति ε = Δx/x (मात्रकहीन!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="8.1 प्रत्यास्थता (Elasticity), सुघट्यता (Plasticity) व स्प्रिंग-बॉल मॉडल" data-subtopic-id="c11_8_1_1">
+            <span class="box-tag">⚛️ प्रत्यास्थता बनाम सुघट्यता <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>प्रत्यास्थता:</strong> विरूपक बल हटाने पर वस्तु का अपने मूल आकार में लौट आना (कारण: अंतराण्विक स्प्रिंग जैसा प्रत्यानयन बल — क्वार्ट्ज, स्टील)।<br>• <strong>सुघट्यता:</strong> बल हटाने पर स्थायी रूप से मुड़ा रह जाना (गीली मिट्टी, मोम, पुट्टी)।</p>
+            <div class="en-block"><strong>Elasticity</strong> is the property to regain original shape after deforming force removal (due to interatomic spring-like restoring forces). <strong>Plasticity</strong> is permanent deformation.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.2 प्रतिबल (Stress = F_restoring / A) के 3 प्रकार व मात्रक" data-subtopic-id="c11_8_1_2">
+            <span class="box-tag">📐 प्रतिबल (Stress — SI मात्रक: N/m² या Pa, विमा [ML⁻¹T⁻²])</span>
+            <div class="big-formula">प्रतिबल (σ) = प्रत्यानयन बल / क्षेत्रफल = F / A</div>
+            <ul>
+              <li><strong>अनुदैर्ध्य (Longitudinal):</strong> तनन (Tensile) या संपीडन (Compressive)</li>
+              <li><strong>अपरूपण (Shearing / Tangential):</strong> सतह के स्पर्शरेखीय बल से आकार बदलना</li>
+              <li><strong>जलीय (Hydraulic):</strong> द्रव के भीतर चारों ओर से समान दाब ΔP</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="8.3 विकृति (Strain — मात्रकहीन व विमाहीन) के 3 प्रकार" data-subtopic-id="c11_8_1_3">
+            <span class="box-tag">📏 विकृति (Strain = आकार में परिवर्तन / मूल आकार)</span>
+            <p>• अनुदैर्ध्य: <span class="dim-code">ε = ΔL / L</span> | अपरूपण: <span class="dim-code">θ = Δx / L</span> | आयतन: <span class="dim-code">ΔV / V</span> (तीनों <strong>मात्रकहीन</strong>!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚛️ 3D Atomic Spring-Ball Lattice Deformer Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="stTab_tensile" onclick="setAtomMode('tensile')">↔️ Tensile</button>
+              <button class="sim-tab" id="stTab_comp" onclick="setAtomMode('comp')">🗜️ Compress</button>
+              <button class="sim-tab" id="stTab_shear" onclick="setAtomMode('shear')">🔷 Shear</button>
+            </div>
+          </div>
+          <canvas id="atomCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + DEFORMATION SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="atPlayBtn" onclick="toggleAtPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepAt(-5)">⏮</button>
+            <input type="range" id="atScrub" class="sc-range" min="0" max="100" step="1" value="55" oninput="scrubAt(this.value)">
+            <button class="sc-btn" onclick="stepAt(5)">⏭</button>
+            <span class="sc-lbl" id="atScrubLbl">Load: 55%</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विरूपण प्रकार</small><strong id="atType" style="color:var(--cyan);font-size:0.95rem;">तनन (Tensile)</strong></div>
+            <div class="readout-item"><small>प्रतिबल (σ = F/A)</small><strong id="atStress" style="color:var(--yellow)">110 MPa</strong></div>
+            <div class="readout-item"><small>विकृति (ε)</small><strong id="atStrain" style="color:var(--green)">0.055%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>प्रतिबल σ = F/A</strong> (मात्रक Pa, विमा [ML⁻¹T⁻²])। <strong>विकृति = ΔL/L</strong> (मात्रकहीन व विमाहीन)। ठोसों में अंतराण्विक बल स्प्रिंग की तरह प्रत्यानयन बल देते हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>प्रत्यास्थता (Elasticity) और सुघट्यता (Plasticity) में अंतर लिखें। पूर्णतः प्रत्यास्थ व पूर्णतः सुघट्य वस्तु के उदाहरण दें।<div class="en-block">Differentiate between Elasticity and Plasticity. Give examples of nearly perfectly elastic and plastic bodies.</div></li><li>प्रतिबल (Stress) तथा विकृति (Strain) के तीनों प्रकार (अनुदैर्ध्य, अपरूपण व आयतन) की परिभाषा, सूत्र व SI मात्रक लिखें।<div class="en-block">Define the three types of Stress and Strain (longitudinal, shearing, volumetric) with formulas and SI units.</div></li><li>2 mm² अनुप्रस्थ काट क्षेत्रफल वाले तार पर 40 N का तनन बल लगा है। प्रतिबल की गणना करें। (उत्तर: 2 × 10⁷ N/m²)<div class="en-block">A wire of cross-sectional area 2 mm² carries a tensile load of 40 N. Calculate the tensile stress. (Ans: 2 × 10⁷ N/m²)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: HOOKE'S LAW & STRESS-STRAIN CURVE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: हुक-ग्राफ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: हुक का नियम (Hooke's Law) व प्रतिबल–विकृति वक्र (Stress–Strain Curve)</h2>
+        <div class="en-sub">Proportional Limit (A) • Yield Point (B) • Ultimate Strength (D) • Ductile vs Brittle vs Elastomer</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: हुक नियम: प्रतिबल ∝ विकृति • A→B→D→E वक्र • Elastomer (रबर/महाधमनी)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="8.4 हुक का नियम (Hooke's Law: Stress = E × Strain)" data-subtopic-id="c11_8_2_1">
+            <span class="box-tag">📐 हुक का नियम (प्रत्यास्थ सीमा के भीतर) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">प्रतिबल ∝ विकृति &nbsp;⇒&nbsp; E = प्रतिबल / विकृति</div>
+            <p>नियतांक <strong>E</strong> को <strong>प्रत्यास्थता गुणांक (Modulus of Elasticity)</strong> कहते हैं — यह केवल पदार्थ का गुण है (विमा: <span class="dim-code">[M L⁻¹ T⁻²]</span>)।</p>
+            <div class="en-block">Within the proportional limit, <strong>Stress ∝ Strain</strong>. The slope of the linear region gives the Modulus of Elasticity E.</div>
+          </div>
+
+          <div class="box" data-subtopic="8.5 प्रतिबल–विकृति वक्र के 5 प्रमुख बिंदु (O–A–B–D–E — 5-Mark Board Q!)" data-subtopic-id="c11_8_2_2">
+            <span class="box-tag">📈 वक्र के महत्वपूर्ण बिंदु (NCERT Diagram)</span>
+            <ul>
+              <li><strong>O→A:</strong> समानुपातिक सीमा (हुक नियम पूर्णतः मान्य, सीधी रेखा)</li>
+              <li><strong>B:</strong> प्रत्यास्थ सीमा / पराभव बिंदु (Yield Point, σ_y)</li>
+              <li><strong>B→D:</strong> सुघट्य क्षेत्र (स्थायी विरूपण / Permanent Set)</li>
+              <li><strong>D:</strong> चरम तनन सामर्थ्य (Ultimate Tensile Strength, σ_u)</li>
+              <li><strong>E:</strong> विभंग बिंदु (Fracture / तार टूट जाता है!)</li>
+            </ul>
+          </div>
+
+          <div class="box alert" data-subtopic="8.6 तन्य (Ductile), भंगुर (Brittle) व प्रत्यास्थलक (Elastomer)" data-subtopic-id="c11_8_2_3">
+            <span class="box-tag">🔥 पदार्थों की पहचान (D से E की दूरी देखकर!)</span>
+            <p>• <strong>तन्य (स्टील, ताँबा):</strong> D व E के बीच बड़ी दूरी (तार खींचे जा सकते हैं)।<br>• <strong>भंगुर (काँच, ढलवाँ लोहा):</strong> D व E बहुत पास (तुरंत चटक कर टूटते हैं)।<br>• <strong>प्रत्यास्थलक (रबर, महाधमनी Aorta):</strong> हुक नियम नहीं मानते, पर बहुत अधिक खिंचकर लौट आते हैं!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 Interactive Stress–Strain Curve &amp; Specimen Fracture Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="ssTab_steel" onclick="setSsMat('steel')">🔩 Steel (Ductile)</button>
+              <button class="sim-tab" id="ssTab_glass" onclick="setSsMat('glass')">🪟 Glass (Brittle)</button>
+              <button class="sim-tab" id="ssTab_rubber" onclick="setSsMat('rubber')">🎈 Rubber</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 Max Strain (%): <input type="number" id="ssXMax" class="axis-num-inp" value="30" min="5" max="100" oninput="drawSsSim()"></label>
+            <label>📐 Max Stress (MPa): <input type="number" id="ssYMax" class="axis-num-inp" value="500" min="50" max="1000" oninput="drawSsSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoSsAxis()">⚡ Auto Fit</button>
+          </div>
+          <canvas id="ssCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + STRAIN SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="ssPlayBtn" onclick="toggleSsPlay()">▶ Stretch</button>
+            <button class="sc-btn" onclick="stepSs(-5)">⏮</button>
+            <input type="range" id="ssScrub" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubSs(this.value)">
+            <button class="sc-btn" onclick="stepSs(5)">⏭</button>
+            <span class="sc-lbl" id="ssScrubLbl">Zone: Elastic</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान क्षेत्र (Region)</small><strong id="ssZone" style="color:var(--cyan);font-size:0.95rem;">O–A: Hooke's Law</strong></div>
+            <div class="readout-item"><small>प्रतिबल (MPa)</small><strong id="ssSig" style="color:var(--yellow)">250 MPa</strong></div>
+            <div class="readout-item"><small>विकृति (%)</small><strong id="ssEps" style="color:var(--green)">1.5%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>हुक नियम: <strong>प्रतिबल ∝ विकृति</strong> (सीमा A तक)। बिंदु D = चरम सामर्थ्य, बिंदु E = विभंग। यदि D–E दूरी बड़ी हो ⇒ <strong>तन्य</strong>, छोटी हो ⇒ <strong>भंगुर</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>हुक का नियम (Hooke's Law) लिखें तथा किसी धातु के तार के लिए प्रतिबल–विकृति वक्र (Stress–Strain Curve) खींचकर बिंदु A, B, D, E समझाएं। (5-Mark VVI Board Q!)<div class="en-block">State Hooke's Law and draw a labelled Stress–Strain curve for a metal wire explaining points A, B, D, and E. (5-Mark VVI Board Q!)</div></li><li>तन्य (Ductile), भंगुर (Brittle) और प्रत्यास्थलक (Elastomer) पदार्थों में 3 मुख्य अंतर ग्राफ सहित लिखें।<div class="en-block">Write 3 key differences among Ductile, Brittle, and Elastomer materials with stress–strain sketches.</div></li><li>यदि किसी पदार्थ का प्रतिबल–विकृति ग्राफ अधिक ढाल (Slope) वाला हो, तो उसका प्रत्यास्थता गुणांक कम होगा या अधिक?<div class="en-block">If a material has a steeper slope in its stress–strain graph, is its modulus of elasticity larger or smaller?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: YOUNG'S MODULUS & SEARLE'S APPARATUS ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: यंग गुणांक (Y)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: यंग प्रत्यास्थता गुणांक (Young's Modulus Y) व सर्ल का उपकरण</h2>
+        <div class="en-sub">Y = FL/(AΔL) = MgL/(πr²ΔL) • Steel vs Copper vs Rubber • 3D Searle's Apparatus Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Y = MgL/(πr²ΔL) • स्टील (200 GPa) &gt; कॉपर (110) &gt; रबर (0.05)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="8.7 यंग प्रत्यास्थता गुणांक (Y = MgL / πr²ΔL)" data-subtopic-id="c11_8_3_1">
+            <span class="box-tag">📏 यंग प्रत्यास्थता गुणांक (केवल ठोसों के लिए!)</span>
+            <div class="big-formula">Y = (F / A) / (ΔL / L) = M g L / (π r² ΔL)</div>
+            <p>• स्प्रिंग स्थिरांक के समतुल्य: <span class="dim-code">k = Y A / L</span> (अतः तार एक कठोर स्प्रिंग जैसा है!)।<br>• Y तार की लंबाई L या त्रिज्या r पर निर्भर नहीं करता — केवल <strong>पदार्थ व ताप</strong> पर!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="8.8 स्टील रबर से अधिक प्रत्यास्थ क्यों है? (Y_steel ≫ Y_rubber)" data-subtopic-id="c11_8_3_2">
+            <span class="box-tag">🔩 बोर्ड VVI: स्टील बनाम रबर</span>
+            <p>समान L, A व F के लिए <strong>ΔL_rubber ≫ ΔL_steel</strong> ⇒ चूँकि Y ∝ 1/ΔL, इसलिए <strong>Y_steel (200 GPa) ≫ Y_rubber (0.05 GPa)</strong> — अतः स्टील रबर से हजारों गुना अधिक प्रत्यास्थ है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="8.9 सर्ल का उपकरण (Searle's Apparatus — Lab Practical)" data-subtopic-id="c11_8_3_3">
+            <span class="box-tag">🔬 प्रैक्टिकल लैब: सर्ल उपकरण</span>
+            <p>दो समान तार (संदर्भ तार + प्रयोगात्मक तार) लटकाए जाते हैं ताकि ताप परिवर्तन व आधार झुकने की त्रुटि स्वतः कट जाए; माइक्रोमीटर से ΔL मापकर <strong>Y</strong> निकालते हैं।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔬 3D Searle's Wire Stretching &amp; Load–Extension Graph Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="ymTab_steel" onclick="setYmMat('steel')">🔩 Steel (200)</button>
+              <button class="sim-tab" id="ymTab_copper" onclick="setYmMat('copper')">🟠 Copper (110)</button>
+              <button class="sim-tab" id="ymTab_alu" onclick="setYmMat('alu')">⬜ Alu (70)</button>
+            </div>
+          </div>
+          <canvas id="ymCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + MASS LOAD SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="ymPlayBtn" onclick="toggleYmPlay()">▶ Add Load</button>
+            <button class="sc-btn" onclick="stepYm(-2)">⏮</button>
+            <input type="range" id="ymM" class="sc-range" min="0" max="50" step="1" value="20" oninput="scrubYm(this.value)">
+            <button class="sc-btn" onclick="stepYm(2)">⏭</button>
+            <span class="sc-lbl" id="ymScrubLbl">M = 20 kg</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>लंबाई (L) व त्रिज्या (r):</label><input type="range" id="ymL" min="1" max="5" step="0.5" value="2" oninput="drawYmSim()"><span class="val-pill" id="ymLVal">2.0 m</span><input type="range" id="ymR" min="0.5" max="2.0" step="0.1" value="0.6" oninput="drawYmSim()"><span class="val-pill" id="ymRVal">0.6 mm</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>यंग गुणांक Y</small><strong id="ymY" style="color:var(--cyan)">200 GPa</strong></div>
+            <div class="readout-item"><small>प्रतिबल (σ)</small><strong id="ymSig" style="color:var(--yellow)">177 MPa</strong></div>
+            <div class="readout-item"><small>लंबाई वृद्धि (ΔL)</small><strong id="ymDL" style="color:var(--green)">1.77 mm</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>Y = MgL / (πr²ΔL)</strong> तथा समतुल्य स्प्रिंग नियतांक <strong>k = YA/L</strong>। समान बल पर स्टील कम खिंचता है, अतः <strong>Y_steel &gt; Y_rubber</strong> (स्टील अधिक प्रत्यास्थ)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>यंग प्रत्यास्थता गुणांक (Y = FL / AΔL) को परिभाषित करें। सिद्ध करें कि स्टील रबर की तुलना में अधिक प्रत्यास्थ है।<div class="en-block">Define Young's Modulus (Y = FL / AΔL) and prove why steel is more elastic than rubber.</div></li><li>2 m लंबे व 1 mm² क्षेत्रफल वाले स्टील तार (Y = 2 × 10¹¹ N/m²) से 10 kg द्रव्यमान लटकाया गया (g = 10 m/s²)। तार में वृद्धि ΔL ज्ञात करें। (उत्तर: 1 mm)<div class="en-block">A 10 kg mass hangs from a 2 m steel wire of area 1 mm² (Y = 2 × 10¹¹ N/m², g = 10). Find elongation ΔL. (Ans: 1 mm)</div></li><li>यदि किसी तार की लंबाई और त्रिज्या दोनों दोगुनी कर दी जाएं, तो उसके यंग गुणांक Y पर क्या प्रभाव पड़ेगा? (उत्तर: अपरिवर्तित!)<div class="en-block">If both length and radius of a wire are doubled, how does its Young's modulus Y change? (Ans: Unchanged!)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: SHEAR MODULUS, BULK MODULUS & POISSON'S RATIO ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: G, B व प्वासों σ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: अपरूपण गुणांक (G), आयतन गुणांक (B) तथा प्वासों अनुपात (Poisson's Ratio)</h2>
+        <div class="en-sub">G = F/(Aθ) • B = −ΔP/(ΔV/V) • Compressibility k = 1/B • Y = 2G(1+σ) = 3B(1−2σ)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: G ≈ Y/3 • B_solid &gt; B_liquid &gt; B_gas • 9/Y = 3/G + 1/B</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="8.10 अपरूपण / दृढ़ता गुणांक (Shear Modulus G = FL / AΔx)" data-subtopic-id="c11_8_4_1">
+            <span class="box-tag">🔷 अपरूपण गुणांक G (केवल ठोसों में — द्रव व गैस में G = 0!)</span>
+            <div class="big-formula">G = अपरूपण प्रतिबल / अपरूपण विकृति = (F / A) / θ</div>
+            <p>अधिकांश धातुओं के लिए <strong>G ≈ Y / 3</strong> होता है।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="8.11 आयतन प्रत्यास्थता गुणांक (B) व संपीड्यता (k = 1/B)" data-subtopic-id="c11_8_4_2">
+            <span class="box-tag">🌊 आयतन गुणांक B (ठोस, द्रव व गैस तीनों में!)</span>
+            <div class="big-formula">B = −ΔP / (ΔV / V) &nbsp;|&nbsp; संपीड्यता k = 1 / B</div>
+            <p>• ऋणात्मक चिह्न दर्शाता है कि दाब बढ़ाने पर आयतन घटता है।<br>• क्रम: <strong>B_solid &gt; B_liquid &gt; B_gas</strong> (गैसें सबसे अधिक संपीड्य हैं!)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="8.12 प्वासों अनुपात (σ) व Y, G, B के संबंध सूत्र (NEET Gold!)" data-subtopic-id="c11_8_4_3">
+            <span class="box-tag">⚡ प्वासों अनुपात σ व 3 महा-संबंध</span>
+            <p>• <strong>σ = −(Δr/r) / (ΔL/L)</strong> | सीमा: सैद्धांतिक <strong>−1 से 0.5</strong>, व्यावहारिक <strong>0 से 0.5</strong>!<br>• आयतन विकृति: <span class="dim-code">ΔV/V = (1 − 2σ)(ΔL/L)</span> (σ = 0.5 पर ΔV = 0!)<br>• संबंध: <span class="dim-code">Y = 2G(1+σ) = 3B(1−2σ)</span> &nbsp;|&nbsp; <span class="dim-code">9/Y = 3/G + 1/B</span></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔷🌊 3D Shear Cube (G) &amp; Deep-Sea Bulk Compression (B) Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="mdTab_shear" onclick="setModTab('shear')">🔷 3D Shear Cube</button>
+              <button class="sim-tab" id="mdTab_bulk" onclick="setModTab('bulk')">🌊 Deep-Sea Bulk</button>
+            </div>
+          </div>
+          <canvas id="modCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + SHEAR/DEPTH SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="mdPlayBtn" onclick="toggleMdPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepMd(-5)">⏮</button>
+            <input type="range" id="mdScrub" class="sc-range" min="0" max="100" step="1" value="60" oninput="scrubMd(this.value)">
+            <button class="sc-btn" onclick="stepMd(5)">⏭</button>
+            <span class="sc-lbl" id="mdScrubLbl">Force: 60%</span>
+          </div>
+          <div class="readout" id="modReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>G = F/(Aθ)</strong> (केवल ठोस), <strong>B = −ΔP/(ΔV/V)</strong> (तीनों अवस्थाओं में), <strong>k = 1/B</strong>। प्वासों अनुपात की व्यावहारिक सीमा <strong>0 ≤ σ ≤ 0.5</strong>; संबंध <strong>Y = 2G(1+σ) = 3B(1−2σ)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>अपरूपण गुणांक (G), आयतन प्रत्यास्थता गुणांक (B), संपीड्यता (k = 1/B) तथा प्वासों अनुपात (σ) के सूत्र व मात्रक लिखें।<div class="en-block">Write formulas and SI units for Shear Modulus (G), Bulk Modulus (B), Compressibility (1/B), and Poisson's Ratio (σ).</div></li><li>किस अवस्था (ठोस, द्रव या गैस) में Y, G और B तीनों परिभाषित होते हैं और किसमें केवल B होता है?<div class="en-block">In which state of matter (solid, liquid, or gas) are all three Y, G, B defined, and which have only B?</div></li><li>प्वासों अनुपात σ की सैद्धांतिक व व्यावहारिक सीमाएँ लिखें तथा Y, G, B, σ के संबंध सूत्र याद करें।<div class="en-block">Write the theoretical and practical limits of Poisson's ratio σ and memorize relations among Y, G, B, and σ.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: ELASTIC POTENTIAL ENERGY & THERMAL STRESS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: ऊर्जा-ऊष्मीय प्रतिबल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: प्रत्यास्थ स्थितिज ऊर्जा (u = ½σε) तथा ऊष्मीय प्रतिबल (Thermal Stress)</h2>
+        <div class="en-sub">Elastic Energy Density Proof • 50% Heat Loss Rule • Clamped Rod Thermal Force F = YAαΔT</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: u = ½ σε = ½ Yε² = σ²/(2Y) • ऊष्मीय प्रतिबल = YαΔT</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="8.13 खिंचे तार की प्रत्यास्थ स्थितिज ऊर्जा (Step-by-Step Board Proof)" data-subtopic-id="c11_8_5_1">
+            <span class="box-tag">📐 प्रत्यास्थ ऊर्जा घनत्व व्युत्पत्ति (5-Mark Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('enDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('enDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('enDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="enDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> किसी वृद्धि x पर बल F = (YA/L) x ⇒ सूक्ष्म कार्य dW = F dx</div>
+              <div class="deriv-step"><strong>Step 2 (समाकलन 0 → ΔL):</strong> U = ∫₀<sup>ΔL</sup> (YA/L) x dx = <strong>½ (YA/L) (ΔL)² = ½ F · ΔL</strong></div>
+              <div class="deriv-step"><strong>Step 3 (एकांक आयतन AL से भाग):</strong> <strong>u = ½ (F/A)(ΔL/L) = ½ σε = ½ Yε² = σ² / (2Y)</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="8.14 अचानक भार लटकाने पर 50% ऊष्मा हानि नियम (NEET Classic)" data-subtopic-id="c11_8_5_2">
+            <span class="box-tag">⚡ 50% ऊर्जा संचित — 50% ऊष्मा!</span>
+            <p>भार Mg द्वारा किया कार्य = <strong>Mg·ΔL</strong>, जबकि तार में संचित ऊर्जा केवल <strong>½ Mg·ΔL</strong> है — शेष <strong>50% ऊर्जा ऊष्मा</strong> के रूप में नष्ट हो जाती है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="8.15 ऊष्मीय प्रतिबल (Thermal Stress = YαΔT) व बल (F = YAαΔT)" data-subtopic-id="c11_8_5_3">
+            <span class="box-tag">🔥 दृढ़ दीवारों में कसी छड़ का ऊष्मीय प्रतिबल</span>
+            <div class="big-formula">σ_thermal = Y · α · ΔT &nbsp;|&nbsp; F_thermal = Y A α ΔT</div>
+            <p>ध्यान दें: ऊष्मीय प्रतिबल व बल छड़ की <strong>लंबाई L पर निर्भर नहीं करते!</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡🔥 3D Elastic Energy Area &amp; Thermal Stress Clamped Rod Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="enTab_elastic" onclick="setEnTab('elastic')">⚡ Elastic Energy</button>
+              <button class="sim-tab" id="enTab_thermal" onclick="setEnTab('thermal')">🔥 Thermal Stress</button>
+            </div>
+          </div>
+          <canvas id="enCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + STRAIN/TEMP SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="enPlayBtn" onclick="toggleEnPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepEn(-5)">⏮</button>
+            <input type="range" id="enScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubEn(this.value)">
+            <button class="sc-btn" onclick="stepEn(5)">⏭</button>
+            <span class="sc-lbl" id="enScrubLbl">50%</span>
+          </div>
+          <div class="readout" id="enReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>प्रत्यास्थ ऊर्जा घनत्व <strong>u = ½σε = ½Yε² = σ²/(2Y)</strong> (= प्रतिबल–विकृति ग्राफ का क्षेत्रफल)। ऊष्मीय प्रतिबल <strong>σ_th = YαΔT</strong> व बल <strong>F = YAαΔT</strong> (L से स्वतंत्र)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सिद्ध करें कि खिंचे हुए तार के एकांक आयतन में संचित प्रत्यास्थ स्थितिज ऊर्जा u = ½ × प्रतिबल × विकृति होती है। (5-Mark Board Q!)<div class="en-block">Prove that elastic potential energy stored per unit volume of a stretched wire is u = ½ × stress × strain. (5-Mark Board Q!)</div></li><li>ऊष्मीय प्रतिबल (Thermal Stress = YαΔT) क्या है? रेल की पटरियों के बीच खाली जगह क्यों छोड़ी जाती है?<div class="en-block">What is Thermal Stress (= YαΔT)? Why are small expansion gaps left between railway tracks?</div></li><li>एक तार को खींचकर उसकी लंबाई 0.1% बढ़ाई जाती है (Y = 2 × 10¹¹ N/m²)। एकांक आयतन में संचित ऊर्जा ज्ञात करें। (उत्तर: 10⁵ J/m³)<div class="en-block">A wire (Y = 2 × 10¹¹ N/m²) is stretched by 0.1%. Calculate elastic energy stored per unit volume. (Ans: 10⁵ J/m³)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ENGINEERING APPLICATIONS (I-BEAM, CRANE & MOUNTAINS) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: I-बीम व पुल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: प्रत्यास्थता के अभियांत्रिकी अनुप्रयोग (I-Beam, Crane Rope &amp; Mountains)</h2>
+        <div class="en-sub">Beam Bending δ = WL³/(4Ybd³) • I-Section Girders • Max Mountain Height (~10 km)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: झुकाव δ = WL³/(4Ybd³) ⇒ गहराई d बढ़ाएं • H_mountain ≤ 10 km</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="8.16 पुल के बीम का झुकाव: δ = WL³/(4Ybd³) व I-आकार गर्डर" data-subtopic-id="c11_8_6_1">
+            <span class="box-tag">🌉 बीम का झुकाव (Beam Sagging Formula)</span>
+            <div class="big-formula">δ = W L³ / (4 Y b d³)</div>
+            <p>• झुकाव कम करने के लिए गहराई <strong>d</strong> बढ़ाते हैं (d दोगुनी ⇒ झुकाव <strong>8 गुना कम!</strong>)।<br>• बकलिंग (टेढ़ा होना) रोकने व कम वजन के लिए <strong>'I' आकार के गर्डर</strong> बनते हैं।</p>
+          </div>
+
+          <div class="box example" data-subtopic="8.17 क्रेन की रस्सी (A ≥ F/σ_safe) व खोखले खंभे (Hollow Pillars)" data-subtopic-id="c11_8_6_2">
+            <span class="box-tag">🏗️ क्रेन रस्सी व खोखले स्तंभ</span>
+            <p>• क्रेन रस्सी लचीली रखने हेतु एक मोटी छड़ के बजाय <strong>कई पतले तारों को गूँथकर</strong> बनाई जाती है।<br>• समान द्रव्यमान के ठोस स्तंभ की अपेक्षा <strong>खोखला स्तंभ अधिक मजबूत</strong> होता है।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="8.18 पृथ्वी पर पर्वत की अधिकतम ऊँचाई (H_max ≈ 10 km)" data-subtopic-id="c11_8_6_3">
+            <span class="box-tag">🏔️ माउंट एवरेस्ट 8.85 km से ऊँचा क्यों नहीं?</span>
+            <p>आधार पर चट्टान का दाब <strong>hρg ≤ σ_elastic (3 × 10⁸ Pa)</strong> ⇒ <span class="dim-code">H_max = 3×10⁸ / (3000 × 10) = 10 km</span> (माउंट एवरेस्ट = 8.85 km!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌉 3D Bridge Beam Sagging Simulator (Flat vs On-Edge vs I-Beam)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="bmTab_flat" onclick="setBeamMode('flat')">📏 Flat (b&gt;d)</button>
+              <button class="sim-tab" id="bmTab_edge" onclick="setBeamMode('edge')">🧱 On-Edge (d&gt;b)</button>
+              <button class="sim-tab" id="bmTab_ibeam" onclick="setBeamMode('ibeam')">🏗️ I-Beam!</button>
+            </div>
+          </div>
+          <canvas id="beamCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TRUCK LOAD SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="bmPlayBtn" onclick="toggleBmPlay()">▶ Load Bridge</button>
+            <button class="sc-btn" onclick="stepBm(-5)">⏮</button>
+            <input type="range" id="bmScrub" class="sc-range" min="0" max="100" step="1" value="60" oninput="scrubBm(this.value)">
+            <button class="sc-btn" onclick="stepBm(5)">⏭</button>
+            <span class="sc-lbl" id="bmScrubLbl">W = 60 kN</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>अनुप्रस्थ काट</small><strong id="bmSec" style="color:var(--cyan);font-size:0.95rem;">Flat (b=20, d=10)</strong></div>
+            <div class="readout-item"><small>सापेक्ष झुकाव (δ)</small><strong id="bmSag" style="color:var(--coral)">24.0 mm (High!)</strong></div>
+            <div class="readout-item"><small>मजबूती रेटिंग</small><strong id="bmRate" style="color:var(--yellow)">1× Base</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>बीम झुकाव <strong>δ = WL³/(4Ybd³)</strong> (अतः 'I' आकार के गर्डर)। पर्वत की अधिकतम ऊँचाई <strong>H_max = σ/(ρg) ≈ 10 km</strong>। क्रेन रस्सी: <strong>A ≥ Mg/σ_safe</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>पुलों और भवनों के गर्डर (Girders) का अनुप्रस्थ काट अंग्रेजी अक्षर 'I' आकार का क्यों बनाया जाता है? δ = WL³/(4Ybd³) से समझाएं।<div class="en-block">Why are bridge girders given an 'I'-shaped cross-section? Explain using δ = WL³/(4Ybd³).</div></li><li>पृथ्वी पर किसी पर्वत की अधिकतम संभव ऊँचाई लगभग 10 km कैसे आकलित की जाती है? गणना द्वारा दिखाएं।<div class="en-block">Show by calculation how the maximum possible height of a mountain on Earth is estimated to be ~10 km.</div></li><li>समान द्रव्यमान के ठोस बेलन और खोखले बेलन में से कौन-सा खंभा अधिक मजबूत होता है और क्यों?<div class="en-block">Between a solid cylinder and a hollow cylinder of equal mass and length, which pillar is stronger and why?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch8NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch8NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch8NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch8NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.1 • Steel vs Copper Young's Modulus Ratio</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> <strong>4.7 m</strong> लंबे व <strong>3.0 × 10⁻⁵ m²</strong> अनुप्रस्थ काट के स्टील के तार तथा <strong>3.5 m</strong> लंबे व <strong>4.0 × 10⁻⁵ m²</strong> अनुप्रस्थ काट के ताँबे के तार पर समान भार लटकाने पर उनकी लंबाइयों में समान वृद्धि होती है। स्टील तथा ताँबे के <strong>यंग प्रत्यास्थता गुणांकों का अनुपात (Y_s / Y_c)</strong> ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A steel wire of length 4.7 m and cross-section 3.0 × 10⁻⁵ m² stretches by the same amount as a copper wire of length 3.5 m and cross-section 4.0 × 10⁻⁵ m² under a given load. What is the ratio of Young's modulus of steel to that of copper?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र Y = (F·L) / (A·ΔL):</span> चूँकि दोनों के लिए F तथा ΔL समान हैं ⇒ <strong>Y ∝ L / A</strong><br><span class='step'>अनुपात गणना:</span> Y_s / Y_c = (L_s / A_s) × (A_c / L_c)<br>= (4.7 / 3.0 × 10⁻⁵) × (4.0 × 10⁻⁵ / 3.5) = (4.7 × 4.0) / (3.0 × 3.5) = 18.8 / 10.5 = <strong>1.79</strong><br><span class='ans-final'>✅ उत्तर: Y_s / Y_c ≈ 1.79 : 1</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since F and ΔL are equal, Y ∝ L/A ⇒ Y_s/Y_c = (4.7 × 4.0)/(3.0 × 3.5) = 18.8/10.5 = <strong>1.79</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">📏 3D Searle's Wire Stretching Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.3 • Structural Steel Rod Tensile Test</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>10 mm</strong> त्रिज्या तथा <strong>1.0 m</strong> लंबाई की किसी स्टील की छड़ पर <strong>100 kN</strong> का तनन बल लंबाई के अनुदिश लगाया जाता है (Y = 2.0 × 10¹¹ N/m²)। गणना कीजिए: (a) प्रतिबल, (b) लंबाई में वृद्धि (ΔL), तथा (c) विकृति।
+              <div class="en-block"><strong>EN:</strong> A structural steel rod has radius 10 mm and length 1.0 m. A 100 kN force stretches it along its length (Y = 2.0 × 10¹¹ N/m²). Calculate (a) stress, (b) elongation, and (c) strain.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>क्षेत्रफल A = πr²:</span> 3.1416 × (10⁻² m)² = <strong>3.142 × 10⁻⁴ m²</strong><br><span class='step'>(a) प्रतिबल σ = F / A:</span> 10⁵ / (3.142 × 10⁻⁴) = <strong>3.18 × 10⁸ N/m²</strong><br><span class='step'>(b) वृद्धि ΔL = σ·L / Y:</span> (3.183 × 10⁸ × 1.0) / (2.0 × 10¹¹) = 1.59 × 10⁻³ m = <strong>1.59 mm</strong><br><span class='step'>(c) विकृति ε = ΔL / L:</span> 1.59 × 10⁻³ = <strong>0.159%</strong><br><span class='ans-final'>✅ उत्तर: σ = 3.18×10⁸ N/m² | ΔL = 1.59 mm | ε = 0.16%</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>A = π(0.01)² = 3.142×10⁻⁴ m². (a) σ = <strong>3.18×10⁸ N/m²</strong>; (b) ΔL = <strong>1.59 mm</strong>; (c) Strain = <strong>0.16%</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">📏 Wire Stretching Lab पर चेक करें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.5 • Steel & Brass Composite Wire in Series</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>0.25 cm</strong> व्यास के दो तार — ऊपर <strong>1.5 m स्टील</strong> (Y_s = 2×10¹¹) और नीचे <strong>1.0 m पीतल</strong> (Y_b = 0.91×10¹¹) — श्रेणीक्रम में लटके हैं। उनके जोड़ पर <strong>4 kg</strong> तथा पीतल के निचले सिरे पर <strong>6 kg</strong> द्रव्यमान लटका है (g = 9.8 m/s²)। दोनों तारों की लंबाई में वृद्धि निकालें।
+              <div class="en-block"><strong>EN:</strong> Two wires of diameter 0.25 cm, one of steel (1.5 m, Y = 2×10¹¹) and below it brass (1.0 m, Y = 0.91×10¹¹), are loaded with 4 kg at their junction and 6 kg at the bottom of brass (g = 9.8). Find elongations of both.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>क्षेत्रफल A = πd²/4:</span> 3.1416 × (2.5×10⁻³)² / 4 = <strong>4.91 × 10⁻⁶ m²</strong><br><span class='step'>स्टील तार पर कुल बल:</span> F_s = (4 + 6) × 9.8 = <strong>98 N</strong><br>ΔL_s = (98 × 1.5) / (4.91×10⁻⁶ × 2×10¹¹) = <strong>1.50 × 10⁻⁴ m (0.15 mm)</strong><br><span class='step'>पीतल तार पर बल:</span> F_b = 6 × 9.8 = <strong>58.8 N</strong><br>ΔL_b = (58.8 × 1.0) / (4.91×10⁻⁶ × 0.91×10¹¹) = <strong>1.32 × 10⁻⁴ m (0.13 mm)</strong><br><span class='ans-final'>✅ उत्तर: ΔL_steel = 0.15 mm | ΔL_brass = 0.13 mm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>A = 4.91×10⁻⁶ m². Steel carries 10 kg (98 N) ⇒ ΔL_s = <strong>0.15 mm</strong>; Brass carries 6 kg (58.8 N) ⇒ ΔL_b = <strong>0.13 mm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToCompWireSim()">🔗 Slide 8 Series Composite Wire Lab देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.6 • Shear Displacement of Lead Slab</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> सीसे (Lead) के एक वर्गाकार स्लैब की भुजा <strong>50 cm</strong> तथा मोटाई <strong>10 cm</strong> है। इसके पतले फलक (50 cm × 10 cm) पर <strong>9.0 × 10⁴ N</strong> का अपरूपण बल (Shear Force) लगाया जाता है जबकि दूसरा फलक फर्श से जड़ा है। ऊपरी फलक कितना विस्थापित (Δx) होगा? (G = 5.6 × 10⁹ Pa)
+              <div class="en-block"><strong>EN:</strong> A square lead slab of side 50 cm and thickness 10 cm is subjected to a shearing force of 9.0 × 10⁴ N on its narrow face (50 cm × 10 cm). How much will the upper edge be displaced? (G = 5.6 × 10⁹ Pa)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>पतले फलक का क्षेत्रफल A:</span> 0.50 m × 0.10 m = <strong>0.05 m²</strong> | ऊँचाई L = 0.50 m<br><span class='step'>अपरूपण प्रतिबल:</span> F / A = 9.0 × 10⁴ / 0.05 = <strong>1.80 × 10⁶ Pa</strong><br><span class='step'>विस्थापन Δx = (F/A) · L / G:</span> (1.80 × 10⁶ × 0.50) / (5.6 × 10⁹) = <strong>1.61 × 10⁻⁴ m (0.16 mm)</strong><br><span class='ans-final'>✅ उत्तर: ऊपरी किनारे का विस्थापन Δx = 0.16 mm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Narrow face A = 0.05 m², shear stress = 1.80×10⁶ Pa ⇒ Δx = (1.80×10⁶ × 0.50)/(5.6×10⁹) = <strong>0.16 mm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3);setModTab('shear')">🔷 3D Shear Cube Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.11 • Bulk Modulus in Deep Indian Ocean</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> हिंद महासागर की औसत गहराई लगभग <strong>3000 m</strong> है। महासागर की तली में पानी के आयतन में भिन्नात्मक संपीडन (<strong>ΔV / V</strong>) की गणना कीजिए। (पानी का आयतन गुणांक B = 2.2 × 10⁹ N/m², g = 10 m/s²)
+              <div class="en-block"><strong>EN:</strong> The average depth of the Indian Ocean is about 3000 m. Calculate the fractional compression (ΔV / V) of water at the bottom of the ocean. (B = 2.2 × 10⁹ N/m², g = 10 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (तली पर दाब P = ρgh):</span> 1000 × 10 × 3000 = <strong>3.0 × 10⁷ Pa</strong><br><span class='step'>Step 2 (भिन्नात्मक संपीडन ΔV/V = P / B):</span> (3.0 × 10⁷) / (2.2 × 10⁹) = <strong>0.0136 (अर्थात् 1.36%)</strong><br><span class='ans-final'>✅ उत्तर: ΔV / V = 1.36 × 10⁻² (1.36% संपीडन)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>P = ρgh = 3.0×10⁷ Pa ⇒ ΔV/V = P/B = 3.0×10⁷ / 2.2×10⁹ = <strong>0.0136 (1.36%)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3);setModTab('bulk')">🌊 3D Deep-Sea Bulk Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.15 • Minimum Diameter of Crane Steel Rope</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक क्रेन की स्टील रस्सी को <strong>10 मीट्रिक टन (10⁴ kg)</strong> भार उठाना है (g = 10 m/s²)। यदि स्टील की प्रत्यास्थ सीमा <strong>3 × 10⁸ N/m²</strong> हो और सुरक्षा हेतु कार्यकारी प्रतिबल इसका <strong>एक-तिहाई (10⁸ N/m²)</strong> से अधिक न हो, तो रस्सी का न्यूनतम व्यास ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A crane's steel cable must lift 10 metric tons (10⁴ kg, g = 10 m/s²). If the elastic limit of steel is 3 × 10⁸ N/m² and safe working stress must not exceed 1/3rd of it (10⁸ N/m²), find the minimum cable diameter.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (अधिकतम भार F व सुरक्षित क्षेत्रफल A):</span> F = 10⁴ × 10 = <strong>10⁵ N</strong><br>A_min = F / σ_safe = 10⁵ / 10⁸ = <strong>10⁻³ m² (10 cm²)</strong><br><span class='step'>Step 2 (व्यास d = 2√(A/π)):</span> d = 2 √(10⁻³ / 3.1416) = 2 × 0.01784 m = <strong>3.57 cm</strong><br><span class='ans-final'>✅ उत्तर: स्टील रस्सी का न्यूनतम व्यास ≈ 3.6 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>F = 10⁵ N, σ_safe = 10⁸ N/m² ⇒ A = 10⁻³ m² ⇒ d = 2√(A/π) = <strong>3.57 cm (~3.6 cm)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🏗️ 3D Engineering Beam & Crane Lab देखें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: 4 m लंबे व 1 mm त्रिज्या के कॉपर तार (Y = 1.1 × 10¹¹ N/m²) पर 110 N बल लगाने पर लंबाई में वृद्धि निकालें। (उत्तर: 1.27 mm)<div class="en-block">Find elongation in a 4 m copper wire of radius 1 mm (Y = 1.1 × 10¹¹ N/m²) under 110 N load. (Ans: 1.27 mm)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + COMPOSITE / SELF-WEIGHT LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Composite &amp; Self-Weight Wire Lab)</h2><div class="en-sub">High-Yield Elasticity PYQs • Interactive Series Wire &amp; Self-Weight Elongation Lab</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="cwire-lab-card" id="compWireSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🔗 NEET Visual Lab: Self-Weight Wire (ΔL = ρgL²/2Y) &amp; Series Steel–Brass Load</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">ऊर्ध्वाधर लटके तार में शीर्ष पर तनाव अधिकतम (Mg) और निचले सिरे पर 0 होता है, अतः प्रभावी भार <strong>L/2</strong> पर लगता है!</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" onclick="setCwMode('self')">⬇️ Self-Weight Rod</button>
+            <button class="sbtn amber" onclick="setCwMode('series')">🔗 NCERT Steel + Brass</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="cwLbl1">तार लंबाई (L)</small><strong id="cwV1" style="color:var(--cyan)">10.0 m</strong></div>
+            <div class="readout-item"><small id="cwLbl2">स्वयं के भार से ΔL</small><strong id="cwV2" style="color:var(--green)">0.020 mm</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="cwireCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="cwPlayBtn" onclick="toggleCwPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepCw(-5)">⏮</button>
+            <input type="range" id="cwScrub" class="sc-range" min="10" max="100" step="1" value="50" oninput="scrubCw(this.value)">
+            <button class="sc-btn" onclick="stepCw(5)">⏭</button>
+            <span class="sc-lbl" id="cwScrubLbl">L = 10 m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch8NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch8NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch8NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch8NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Wire Scaling (2F, 2L, 2r)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> लंबाई L व त्रिज्या r का एक तार बल F लगाने पर <strong>l</strong> खिंचता है। उसी पदार्थ के दूसरे तार (लंबाई <strong>2L</strong> तथा त्रिज्या <strong>2r</strong>) पर <strong>2F</strong> बल लगाने पर लंबाई में वृद्धि कितनी होगी?
+              <div class="en-block"><strong>EN:</strong> A wire of length L and radius r stretches by l under force F. What is the elongation of another wire of the same material with length 2L and radius 2r under force 2F?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र ΔL = (F · L) / (π r² Y):</span><br>ΔL' = [(2F) × (2L)] / [π (2r)² Y] = (4 FL) / (4 π r² Y) = <strong>l (अपरिवर्तित!)</strong><br><span class='ans-final'>✅ उत्तर: लंबाई में वृद्धि = l (अनुपात 1 : 1)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ΔL' = (2F)(2L) / [π(2r)²Y] = (4/4) l = <strong>l (unchanged!)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Self-Weight Elongation & Max Hanging Length</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>10 m</strong> लंबा स्टील का तार (घनत्व ρ = 8000 kg/m³, Y = 2×10¹¹ N/m², भंजक प्रतिबल = 8×10⁸ N/m², g = 10 m/s²) छत से ऊर्ध्वाधर लटका है। (a) अपने स्वयं के भार से तार कितना खिंचेगा? (b) बिना टूटे तार की अधिकतम संभव लंबाई (L_max) क्या होगी?
+              <div class="en-block"><strong>EN:</strong> A 10 m steel wire (ρ = 8000 kg/m³, Y = 2×10¹¹ N/m², breaking stress = 8×10⁸ N/m², g = 10) hangs vertically. Find (a) elongation under its own weight, and (b) maximum length without breaking.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) स्वयं के भार से वृद्धि (संपूर्ण भार COM = L/2 पर मानें!):</span><br>ΔL = (ρ g L²) / (2Y) = (8000 × 10 × 100) / (4 × 10¹¹) = 8×10⁶ / 4×10¹¹ = <strong>2 × 10⁻⁵ m (0.02 mm)</strong><br><span class='step'>(b) अधिकतम लंबाई (शीर्ष पर प्रतिबल = ρgL_max = σ_break):</span><br>L_max = σ_break / (ρg) = (8 × 10⁸) / (8000 × 10) = 10,000 m = <strong>10 km</strong><br><span class='ans-final'>✅ उत्तर: ΔL = 0.02 mm | अधिकतम लंबाई L_max = 10 km</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) ΔL = ρgL²/(2Y) = <strong>0.02 mm</strong>. (b) L_max = σ_break/(ρg) = <strong>10 km</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToCompWireSim()">🔗 ऊपर 3D Self-Weight & Composite Wire Lab पर देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Elastic Potential Energy & 50% Heat Loss Rule</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>2 m</strong> लंबे व <strong>1 mm²</strong> क्षेत्रफल वाले स्टील तार (Y = 2×10¹¹ N/m²) को <strong>1 mm</strong> खींचा जाता है। ज्ञात करें: (a) तार में संचित प्रत्यास्थ स्थितिज ऊर्जा U, (b) ऊर्जा घनत्व u, (c) यदि यह भार अचानक लटकाया जाता तो कितनी ऊर्जा ऊष्मा में नष्ट होती?
+              <div class="en-block"><strong>EN:</strong> A 2 m steel wire of area 1 mm² (Y = 2×10¹¹ N/m²) is stretched by 1 mm. Find (a) stored elastic PE U, (b) energy density u, and (c) fraction lost as heat if loaded suddenly.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) संचित ऊर्जा U = ½ (YA/L) (ΔL)²:</span><br>U = ½ × [(2×10¹¹ × 10⁻⁶) / 2] × (10⁻³)² = ½ × 10⁵ × 10⁻⁶ = <strong>0.05 J</strong><br><span class='step'>(b) ऊर्जा घनत्व u = U / (A·L):</span> 0.05 / (10⁻⁶ × 2) = <strong>2.5 × 10⁴ J/m³</strong><br><span class='step'>(c) अचानक भार लटकाने पर:</span> गुरुत्व द्वारा कार्य = Mg·ΔL = 2U ⇒ <strong>ठीक 50% (0.05 J) ऊष्मा में नष्ट!</strong><br><span class='ans-final'>✅ उत्तर: U = 0.05 J | u = 2.5×10⁴ J/m³ | ऊष्मा हानि = 50%</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>U = ½(YA/L)(ΔL)² = <strong>0.05 J</strong>; u = U/(AL) = <strong>2.5×10⁴ J/m³</strong>; exactly <strong>50%</strong> dissipates as heat!</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⚡ 3D Elastic Energy Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Thermal Stress & Force in Clamped Steel Rod</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>2 cm²</strong> अनुप्रस्थ काट की एक स्टील छड़ (Y = 2×10¹¹ N/m², α = 1.2×10⁻⁵ /°C) दो दृढ़ दीवारों के बीच कसी है। छड़ का ताप <strong>50°C</strong> बढ़ाने पर उसमें उत्पन्न <strong>ऊष्मीय प्रतिबल</strong> तथा दीवारों पर लगने वाला <strong>बल</strong> ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A steel rod of cross-section 2 cm² (Y = 2×10¹¹ N/m², α = 1.2×10⁻⁵ /°C) is clamped between two rigid walls. If heated by 50°C, find the thermal stress and force exerted on the walls.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (ऊष्मीय प्रतिबल σ_th = Y·α·ΔT — लंबाई से स्वतंत्र!):</span><br>σ_th = 2×10¹¹ × 1.2×10⁻⁵ × 50 = <strong>1.2 × 10⁸ N/m²</strong><br><span class='step'>Step 2 (दीवार पर बल F = σ_th × A):</span> A = 2 cm² = 2×10⁻⁴ m²<br>F = 1.2×10⁸ × 2×10⁻⁴ = 2.4 × 10⁴ N = <strong>24 kN</strong><br><span class='ans-final'>✅ उत्तर: ऊष्मीय प्रतिबल = 1.2×10⁸ N/m² | बल = 24 kN</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Thermal stress = YαΔT = <strong>1.2×10⁸ N/m²</strong> (independent of length!); Force = σA = <strong>24 kN</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4);setEnTab('thermal')">🔥 3D Thermal Stress Rod Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Poisson's Ratio & Fractional Change in Volume</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> किसी तार के पदार्थ का प्वासों अनुपात <strong>σ = 0.25</strong> है। यदि तार में अनुदैर्ध्य विकृति <strong>2 × 10⁻³ (0.2%)</strong> उत्पन्न की जाए, तो उसकी (a) त्रिज्या में प्रतिशत कमी (Δr/r) तथा (b) आयतन में प्रतिशत वृद्धि (ΔV/V) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A wire has Poisson's ratio σ = 0.25. If it undergoes a longitudinal strain of 2 × 10⁻³ (0.2%), find (a) % decrease in radius and (b) % increase in volume.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) पार्श्व विकृति Δr/r = −σ (ΔL/L):</span> −0.25 × 0.2% = <strong>−0.05% (0.05% कमी)</strong><br><span class='step'>(b) आयतन विकृति ΔV/V = (1 − 2σ)(ΔL/L):</span><br>(1 − 2 × 0.25) × 0.2% = 0.5 × 0.2% = <strong>+0.10% (0.1% वृद्धि)</strong><br><span class='ans-final'>✅ उत्तर: त्रिज्या −0.05% | आयतन +0.10%</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) Δr/r = −σ(ΔL/L) = <strong>−0.05%</strong>. (b) ΔV/V = (1 − 2σ)(ΔL/L) = 0.5 × 0.2% = <strong>+0.10%</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Relation Between Y, G, B and σ</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> किसी धातु के लिए यंग गुणांक <strong>Y = 2.4 × 10¹¹ N/m²</strong> तथा अपरूपण गुणांक <strong>G = 1.0 × 10¹¹ N/m²</strong> हैं। इस धातु का (a) प्वासों अनुपात σ, तथा (b) आयतन प्रत्यास्थता गुणांक B ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> For a metal, Young's modulus Y = 2.4 × 10¹¹ N/m² and shear modulus G = 1.0 × 10¹¹ N/m². Find its (a) Poisson's ratio σ, and (b) Bulk modulus B.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) संबंध Y = 2G(1 + σ):</span> 1 + σ = Y / (2G) = 2.4 / (2 × 1.0) = 1.2 ⇒ <strong>σ = 0.20</strong><br><span class='step'>(b) संबंध Y = 3B(1 − 2σ):</span> B = Y / [3(1 − 2×0.20)] = (2.4 × 10¹¹) / (3 × 0.6)<br>= (2.4 × 10¹¹) / 1.8 = <strong>1.33 × 10¹¹ N/m²</strong><br><span class='ans-final'>✅ उत्तर: σ = 0.20 | B = 1.33 × 10¹¹ N/m²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>From Y = 2G(1+σ) ⇒ <strong>σ = 0.20</strong>. From Y = 3B(1−2σ) ⇒ B = 2.4×10¹¹ / 1.8 = <strong>1.33 × 10¹¹ N/m²</strong>.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को 12 मिनट के भीतर बिना देखे हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: यदि किसी पदार्थ का प्वासों अनुपात σ = 0.5 हो, तो उसे खींचने पर उसके आयतन में कितने प्रतिशत परिवर्तन होगा? (उत्तर: 0% — असंपीड्य!)<div class="en-block">NEET Challenge: If Poisson's ratio of a material is σ = 0.5, what is the % change in its volume when stretched? (Ans: 0% — incompressible!)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & SEARLE'S LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व सर्ल उपकरण लैब वाइवा (Conceptual &amp; Lab Viva)</h2><div class="en-sub">Steel vs Rubber • Elastic Fatigue • I-Beam • Invar • Searle's Reference Wire</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Searle Apparatus Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch8Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch8Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch8Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch8Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 9.2 • Why Steel is More Elastic than Rubber</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> दैनिक जीवन में रबर ज़्यादा खिंचती है, फिर भी भौतिकी में <strong>स्टील को रबर से अधिक प्रत्यास्थ (More Elastic)</strong> क्यों माना जाता है?
+              <div class="en-block"><strong>EN:</strong> Rubber stretches much more than steel, yet why is steel considered MORE elastic than rubber in Physics?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            भौतिकी में प्रत्यास्थता का अर्थ <strong>विरूपण का विरोध करना व शीघ्र पूर्व अवस्था में लौटना</strong> है, जिसे यंग गुणांक <strong>Y = प्रतिबल / विकृति</strong> से मापते हैं। समान विकृति उत्पन्न करने के लिए स्टील में रबर से कई हजार गुना अधिक प्रतिबल चाहिए ⇒ <strong>Y_steel ≫ Y_rubber</strong>!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Elasticity measures resistance to deformation via Y = Stress/Strain. For the same strain, steel requires vastly greater restoring stress than rubber, so <strong>Y_steel ≫ Y_rubber</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Spring Balances Are Made of Steel, Not Copper</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> कमानीदार तुला (Spring Balance) की स्प्रिंग ताँबे की बजाय <strong>स्टील</strong> की क्यों बनाई जाती है, और वर्षों बाद यह गलत पाठ्यांक क्यों देने लगती है?
+              <div class="en-block"><strong>EN:</strong> Why are spring balances made of steel rather than copper, and why do they give inaccurate readings after prolonged use?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • स्टील का यंग गुणांक अधिक होने से यह बड़ा भार सहकर भी स्थायी विरूपण के बिना तुरंत लौट आता है।<br>• लगातार वर्षों तक खिंचाव–छुड़ाव से धातु में <strong>प्रत्यास्थ श्रांति (Elastic Fatigue)</strong> आ जाती है, जिससे प्रत्यास्थापन बल घटकर पाठ्यांक गलत हो जाता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Steel has higher Y and wider elastic limit than copper.<br>• Repeated loading causes <strong>elastic fatigue</strong> (loss of elastic strength), leading to inaccurate readings.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Bridge Girders Have I-Shaped Cross-Section</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> पुलों और रेलवे पटरियों के गर्डर की अनुप्रस्थ काट अंग्रेजी के <strong>'I' आकार</strong> की क्यों बनाई जाती है?
+              <div class="en-block"><strong>EN:</strong> Why are bridge girders and railway rails constructed with an I-shaped cross-section?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            झुकाव <strong>δ = WL³ / (4Ybd³)</strong> गहराई d के घन के व्युत्क्रमानुपाती है। जब गर्डर झुकता है, तो अधिकतम प्रतिबल ऊपरी व निचली सतह (Flanges) पर लगता है और बीच (Neutral Axis) में लगभग शून्य। 'I' आकार कम पदार्थ में <strong>अधिक गहराई d</strong> देकर झुकाव व बकलिंग दोनों रोकता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Depression δ ∝ 1/d³. Maximum bending stress occurs at top and bottom surfaces, while the center (neutral axis) carries minimal load. An I-shape provides large depth d with minimum weight and cost.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Temperature Effect on Elasticity (Invar Exception)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> तापमान बढ़ाने पर ठोसों के प्रत्यास्थता गुणांक (Y) पर क्या प्रभाव पड़ता है? घड़ी के बैलेंस व्हील में <strong>इनवार (Invar)</strong> का उपयोग क्यों करते हैं?
+              <div class="en-block"><strong>EN:</strong> How does temperature affect Young's modulus of solids? Why is Invar alloy used in precision watch springs?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • सामान्यतः ताप बढ़ाने पर अंतराण्विक बल कमजोर पड़ने से <strong>Y का मान घटता है</strong>।<br>• <strong>इनवार (Fe + 36% Ni)</strong> एक विशेष मिश्रधातु है जिसका Y व लंबाई ताप बदलने पर लगभग <strong>अपरिवर्तित</strong> रहते हैं, इसलिए घड़ियाँ गर्मी–सर्दी में सही समय देती हैं।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Increasing temperature weakens intermolecular bonds, <strong>decreasing Y</strong>.<br>• <strong>Invar alloy</strong> has negligible thermal expansion and nearly constant Y across temperatures.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Searle's Apparatus (Reference Wire)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में यंग गुणांक मापने के <strong>सर्ल उपकरण (Searle's Apparatus)</strong> में प्रयोग वाले तार के बगल में ठीक वैसा ही एक <strong>दूसरा संदर्भ तार (Reference Wire)</strong> क्यों लटकाया जाता है?
+              <div class="en-block"><strong>EN:</strong> In Searle's apparatus for measuring Young's modulus in the Physics Lab, why is an identical reference wire hung next to the experimental wire?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            यदि प्रयोग के दौरान कमरे का <strong>तापमान बदल जाए</strong> या छत का आधार (Support) थोड़ा नीचे झुक जाए, तो दोनों समान तारों में एक बराबर परिवर्तन होगा और <strong>स्प्रिट लेवल द्वारा वह त्रुटि स्वतः निरस्त (Cancel) हो जाएगी!</strong>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>To automatically compensate for any room <strong>temperature change</strong> or slight <strong>yielding of the rigid support</strong>, since both identical wires experience the same shift.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Does Breaking Stress Depend on Length or Area?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> किसी तार का <strong>भंजक प्रतिबल (Breaking Stress)</strong> और <strong>भंजक बल (Breaking Force)</strong> तार की लंबाई व त्रिज्या पर कैसे निर्भर करते हैं?
+              <div class="en-block"><strong>EN:</strong> How do Breaking Stress and Breaking Force depend on the length and cross-sectional area of a wire?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>भंजक प्रतिबल (Breaking Stress):</strong> केवल <strong>पदार्थ का गुण</strong> है — लंबाई व क्षेत्रफल से पूर्णतः <strong>स्वतंत्र</strong>!<br>• <strong>भंजक बल (F_break = σ_break × A):</strong> क्षेत्रफल <strong>A (∝ r²)</strong> के समानुपाती होता है (मोटा तार अधिक भार सहेगा), परंतु लंबाई से स्वतंत्र है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Breaking Stress:</strong> Pure material property — independent of both L and A.<br>• <strong>Breaking Force = σ_break × A:</strong> Proportional to area A (∝ r²), independent of length L.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व सर्ल उपकरण लैब वाइवा (Searle's Apparatus Viva) प्रश्न-उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Searle's Apparatus Lab Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 8 (ठोसों के यांत्रिक गुण) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 8 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 8: Mechanical Properties of Solids — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch8Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch8_solids_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D ATOMIC SPRING-BALL LATTICE DEFORMER (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let atMode = 'tensile', atProg = 0.55, atDir = 1, atPlaying = true;
+  function setAtomMode(m) {
+    atMode = m;
+    ['tensile', 'comp', 'shear'].forEach(k => document.getElementById('stTab_' + k).classList.toggle('active', k === m));
+    drawAtomSim();
+  }
+  function toggleAtPlay() { atPlaying = !atPlaying; syncPlayBtn('atPlayBtn', atPlaying); }
+  function scrubAt(v) { atPlaying = false; syncPlayBtn('atPlayBtn', false); atProg = (+v) / 100; drawAtomSim(); }
+  function stepAt(d) { const nv = Math.max(0, Math.min(100, Math.round(atProg * 100) + d)); document.getElementById('atScrub').value = nv; scrubAt(nv); }
+  function drawAtomSim() {
+    const f = atProg;
+    const names = { tensile: 'तनन (Tensile)', comp: 'संपीडन (Compressive)', shear: 'अपरूपण (Shearing)' };
+    document.getElementById('atType').textContent = names[atMode];
+    document.getElementById('atStress').textContent = Math.round(f * 200) + ' MPa';
+    document.getElementById('atStrain').textContent = (f * 0.10).toFixed(3) + '%';
+    document.getElementById('atScrub').value = Math.round(f * 100);
+    document.getElementById('atScrubLbl').textContent = 'Load: ' + Math.round(f * 100) + '%';
+
+    const c = document.getElementById('atomCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const cx = c.width / 2, cy = c.height / 2;
+    const spX = atMode === 'tensile' ? (58 + f * 30) : (atMode === 'comp' ? (58 - f * 20) : 62);
+    const spY = atMode === 'tensile' ? (44 - f * 6) : (atMode === 'comp' ? (44 + f * 6) : 44);
+    const shearOff = atMode === 'shear' ? f * 38 : 0;
+
+    // Build 3x3 lattice node positions
+    const pts = [];
+    for (let r = -1; r <= 1; r++) {
+      const row = [];
+      for (let col = -1; col <= 1; col++) {
+        const px = cx + col * spX + (1 - r) * 0.5 * shearOff - shearOff * 0.5;
+        const py = cy + r * spY;
+        row.push({ x: px, y: py });
+      }
+      pts.push(row);
+    }
+
+    // Draw glowing interatomic springs
+    ctx.strokeStyle = f > 0.65 ? '#fb7185' : '#38bdf8'; ctx.lineWidth = 2.5;
+    for (let r = 0; r < 3; r++) {
+      for (let col = 0; col < 3; col++) {
+        if (col < 2) { ctx.beginPath(); ctx.moveTo(pts[r][col].x, pts[r][col].y); ctx.lineTo(pts[r][col + 1].x, pts[r][col + 1].y); ctx.stroke(); }
+        if (r < 2) { ctx.beginPath(); ctx.moveTo(pts[r][col].x, pts[r][col].y); ctx.lineTo(pts[r + 1][col].x, pts[r + 1][col].y); ctx.stroke(); }
+      }
+    }
+    // 3D Atoms
+    for (let r = 0; r < 3; r++) {
+      for (let col = 0; col < 3; col++) {
+        const p = pts[r][col];
+        const g = ctx.createRadialGradient(p.x - 4, p.y - 4, 2, p.x, p.y, 12);
+        g.addColorStop(0, '#fef08a'); g.addColorStop(1, '#ea580c');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Applied External Deforming Force Arrows
+    if (f > 0.04) {
+      if (atMode === 'tensile') {
+        drawArrow(ctx, pts[1][0].x - 20, cy, pts[1][0].x - 65, cy, '#34d399', 3.5, 'F');
+        drawArrow(ctx, pts[1][2].x + 20, cy, pts[1][2].x + 65, cy, '#34d399', 3.5, 'F');
+      } else if (atMode === 'comp') {
+        drawArrow(ctx, pts[1][0].x - 65, cy, pts[1][0].x - 18, cy, '#fb7185', 3.5, 'F');
+        drawArrow(ctx, pts[1][2].x + 65, cy, pts[1][2].x + 18, cy, '#fb7185', 3.5, 'F');
+      } else {
+        drawArrow(ctx, pts[0][0].x - 40, pts[0][0].y - 16, pts[0][2].x + 24, pts[0][0].y - 16, '#facc15', 3.5, 'F_shear');
+        ctx.fillStyle = '#334155'; ctx.fillRect(pts[2][0].x - 25, pts[2][0].y + 12, (pts[2][2].x - pts[2][0].x) + 50, 10);
+      }
+    }
+  }
+
+  // ============================================================================
+  // SIM 2: DYNAMIC RESIZABLE STRESS–STRAIN CURVE + SPECIMEN FRACTURE LAB
+  // ============================================================================
+  let ssMat = 'steel', ssProg = 0.35, ssPlaying = false;
+  function setSsMat(m) {
+    ssMat = m;
+    ['steel', 'glass', 'rubber'].forEach(k => document.getElementById('ssTab_' + k).classList.toggle('active', k === m));
+    autoSsAxis(); drawSsSim();
+  }
+  function autoSsAxis() {
+    if (ssMat === 'steel') { document.getElementById('ssXMax').value = 30; document.getElementById('ssYMax').value = 500; }
+    else if (ssMat === 'glass') { document.getElementById('ssXMax').value = 5; document.getElementById('ssYMax').value = 120; }
+    else { document.getElementById('ssXMax').value = 100; document.getElementById('ssYMax').value = 30; }
+    drawSsSim();
+  }
+  function toggleSsPlay() { if (!ssPlaying && ssProg >= 1) ssProg = 0; ssPlaying = !ssPlaying; syncPlayBtn('ssPlayBtn', ssPlaying, '▶ Stretch'); }
+  function scrubSs(v) { ssPlaying = false; syncPlayBtn('ssPlayBtn', false, '▶ Stretch'); ssProg = (+v) / 100; drawSsSim(); }
+  function stepSs(d) { const nv = Math.max(0, Math.min(100, Math.round(ssProg * 100) + d)); document.getElementById('ssScrub').value = nv; scrubSs(nv); }
+  function evalSsCurve(mat, u) {
+    // u in [0, 1] normalized along material's curve up to fracture
+    if (mat === 'steel') {
+      const eps = u * 26; // up to 26% strain
+      if (u < 0.15) return { eps, sig: (u / 0.15) * 260, zone: 'O–A: Hooke (Elastic)' };
+      if (u < 0.25) return { eps, sig: 260 + ((u - 0.15) / 0.10) * 40, zone: 'A–B: Yield Point (σ_y)' };
+      if (u < 0.72) return { eps, sig: 300 + Math.sin(((u - 0.25) / 0.47) * Math.PI / 2) * 140, zone: 'B–D: Plastic Region' };
+      if (u < 0.98) return { eps, sig: 440 - ((u - 0.72) / 0.26) * 85, zone: 'D–E: Necking!' };
+      return { eps, sig: 355, zone: '💥 E: FRACTURE!' };
+    } else if (mat === 'glass') {
+      const eps = u * 2.5;
+      if (u < 0.96) return { eps, sig: u * 95, zone: 'Elastic (Brittle)' };
+      return { eps, sig: 92, zone: '💥 Sudden Shatter!' };
+    } else {
+      const eps = u * 90;
+      const sig = 24 * Math.pow(u, 1.85) + 4 * Math.sin(u * Math.PI);
+      return { eps, sig, zone: u > 0.96 ? '💥 Rubber Snaps!' : 'Elastomer (Non-Linear)' };
+    }
+  }
+  function drawSsSim() {
+    const xMax = Math.max(2, +document.getElementById('ssXMax').value || 30);
+    const yMax = Math.max(10, +document.getElementById('ssYMax').value || 500);
+    const cur = evalSsCurve(ssMat, ssProg);
+    document.getElementById('ssZone').textContent = cur.zone;
+    document.getElementById('ssSig').textContent = cur.sig.toFixed(1) + ' MPa';
+    document.getElementById('ssEps').textContent = cur.eps.toFixed(2) + '%';
+    document.getElementById('ssScrub').value = Math.round(ssProg * 100);
+    document.getElementById('ssScrubLbl').textContent = cur.zone.split(':')[0];
+
+    const c = document.getElementById('ssCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 24%: Live Stretching Specimen Bar (Necks & Snaps at E!)
+    const sx = c.width * 0.12, sTop = 26, sLen = 95 + ssProg * 68;
+    const snapped = ssProg >= 0.98;
+    ctx.fillStyle = '#475569'; ctx.fillRect(sx - 24, 14, 48, 12);
+    if (!snapped) {
+      const neck = (ssMat === 'steel' && ssProg > 0.72) ? 6 : 12;
+      ctx.fillStyle = ssMat === 'steel' ? '#38bdf8' : (ssMat === 'glass' ? '#e0f2fe' : '#f97316');
+      ctx.fillRect(sx - neck / 2, sTop, neck, sLen);
+    } else {
+      ctx.fillStyle = '#fb7185';
+      ctx.fillRect(sx - 5, sTop, 10, sLen * 0.44);
+      ctx.fillRect(sx - 5, sTop + sLen * 0.58, 10, sLen * 0.42);
+      ctx.font = 'bold 12px sans-serif'; ctx.fillText('💥 SNAP!', sx - 26, sTop + sLen * 0.54);
+    }
+
+    // Right 72%: Dynamic Resizable Stress vs Strain Curve
+    const ox = c.width * 0.30, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 22;
+    const gx = (e) => ox + (Math.min(e, xMax) / xMax) * gw;
+    const gy = (s) => oy - (Math.min(s, yMax) / yMax) * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const lx = ox + (i / 4) * gw, ly = oy - (i / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(lx, 20); ctx.lineTo(lx, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, ly); ctx.lineTo(ox + gw, ly); ctx.stroke();
+      ctx.fillText((xMax * i / 4).toFixed(0) + '%', lx - 8, oy + 14);
+      ctx.fillText(Math.round(yMax * i / 4), ox - 28, ly + 3);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 6, oy); ctx.stroke();
+
+    ctx.strokeStyle = ssMat === 'steel' ? '#38bdf8' : (ssMat === 'glass' ? '#e2e8f0' : '#f97316');
+    ctx.lineWidth = 3.5; ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const pt = evalSsCurve(ssMat, i / 80);
+      if (i === 0) ctx.moveTo(gx(pt.eps), gy(pt.sig)); else ctx.lineTo(gx(pt.eps), gy(pt.sig));
+    }
+    ctx.stroke();
+
+    // Key Labels A, B, D, E for Steel
+    if (ssMat === 'steel') {
+      [['A', 0.15], ['B', 0.25], ['D', 0.72], ['E', 0.98]].forEach(([lbl, u]) => {
+        const pt = evalSsCurve('steel', u);
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, gx(pt.eps) - 4, gy(pt.sig) - 9);
+      });
+    }
+    // Active Yellow Marker
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(cur.eps), gy(cur.sig), 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  // ============================================================================
+  // SIM 3: 3D SEARLE'S WIRE STRETCHING LAB (PLAY/PAUSE + LOAD SCRUBBER)
+  // ============================================================================
+  const ymMats = { steel: { name: 'Steel', Y: 200e9, col: '#38bdf8' }, copper: { name: 'Copper', Y: 110e9, col: '#f97316' }, alu: { name: 'Aluminium', Y: 70e9, col: '#cbd5e1' } };
+  let ymMat = 'steel', ymPlaying = false;
+  function setYmMat(m) {
+    ymMat = m;
+    ['steel', 'copper', 'alu'].forEach(k => document.getElementById('ymTab_' + k).classList.toggle('active', k === m));
+    drawYmSim();
+  }
+  function toggleYmPlay() {
+    const sl = document.getElementById('ymM');
+    if (!ymPlaying && +sl.value >= 50) sl.value = 0;
+    ymPlaying = !ymPlaying; syncPlayBtn('ymPlayBtn', ymPlaying, '▶ Add Load');
+  }
+  function scrubYm(v) { ymPlaying = false; syncPlayBtn('ymPlayBtn', false, '▶ Add Load'); drawYmSim(); }
+  function stepYm(d) { const sl = document.getElementById('ymM'); sl.value = Math.max(0, Math.min(50, (+sl.value) + d)); scrubYm(sl.value); }
+  function drawYmSim() {
+    const mt = ymMats[ymMat], M = +document.getElementById('ymM').value;
+    const L = +document.getElementById('ymL').value, rMm = +document.getElementById('ymR').value;
+    const r = rMm * 1e-3, A = Math.PI * r * r, F = M * 10;
+    const sig = F / A, dL = (F * L) / (A * mt.Y); // meters
+
+    document.getElementById('ymLVal').textContent = L.toFixed(1) + ' m';
+    document.getElementById('ymRVal').textContent = rMm.toFixed(1) + ' mm';
+    document.getElementById('ymScrubLbl').textContent = 'M = ' + M + ' kg';
+    document.getElementById('ymY').textContent = (mt.Y / 1e9) + ' GPa';
+    document.getElementById('ymSig').textContent = (sig / 1e6).toFixed(1) + ' MPa';
+    document.getElementById('ymDL').textContent = (dL * 1e3).toFixed(2) + ' mm';
+
+    const c = document.getElementById('ymCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 44%: 3D Searle's Dual-Wire Rig (Reference Wire + Test Wire + Slotted Weights!)
+    const refX = c.width * 0.14, expX = c.width * 0.30, topY = 20;
+    const stretchPx = Math.min(52, dL * 1e3 * 5.2);
+    ctx.fillStyle = '#475569'; ctx.fillRect(refX - 24, 10, expX - refX + 52, 12);
+    // Reference Wire (fixed)
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(refX, topY); ctx.lineTo(refX, 132); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.fillRect(refX - 10, 132, 20, 26);
+    // Experimental Wire (stretches!)
+    ctx.strokeStyle = mt.col; ctx.lineWidth = 2 + rMm * 1.4;
+    ctx.beginPath(); ctx.moveTo(expX, topY); ctx.lineTo(expX, 132 + stretchPx); ctx.stroke();
+    // Slotted Weight Hanger
+    const wH = 14 + M * 0.65;
+    ctx.fillStyle = '#facc15'; ctx.fillRect(expX - 16, 132 + stretchPx, 32, Math.min(48, wH));
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px sans-serif'; ctx.fillText(M + 'kg', expX - 12, 146 + stretchPx);
+    // Spirit Level Tilting Bridge
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(refX, 124); ctx.lineTo(expX, 124 + stretchPx); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Ref', refX - 10, 174); ctx.fillText('Test', expX - 12, 196);
+
+    // Right 52%: Live Load (F) vs Extension (ΔL) Linear Graph (Slope = YA/L!)
+    const ox = c.width * 0.50, oy = c.height - 26, gw = c.width - ox - 16, gh = oy - 24;
+    const dLmax = ((50 * 10 * L) / (A * 70e9)) * 1e3; // scale to Alu max so Steel & Copper compare visibly!
+    const gx = (dlMm) => ox + (Math.min(dlMm, dLmax) / Math.max(dLmax, 0.5)) * gw;
+    const gy = (fN) => oy - (fN / 500) * gh;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('F(500N)', ox - 42, 24); ctx.fillText('ΔL (mm) →', ox + gw - 52, oy + 14);
+    // Draw comparison slope lines for all 3 metals
+    Object.keys(ymMats).forEach(k => {
+      const mObj = ymMats[k], dl50 = ((500 * L) / (A * mObj.Y)) * 1e3;
+      ctx.strokeStyle = k === ymMat ? mObj.col : 'rgba(148,163,184,0.28)';
+      ctx.lineWidth = k === ymMat ? 3.5 : 1.5;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(gx(dl50), gy(500)); ctx.stroke();
+    });
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(dL * 1e3), gy(F), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = mt.col; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`Steeper Slope = Higher Y (${mt.name})`, ox + 6, 28);
+  }
+
+  // ============================================================================
+  // SIM 4: 3D SHEAR CUBE (G) & DEEP-SEA BULK COMPRESSION (B) LAB
+  // ============================================================================
+  let modTab = 'shear', mdProg = 0.6, mdPlaying = false;
+  function setModTab(t) {
+    modTab = t;
+    document.getElementById('mdTab_shear').classList.toggle('active', t === 'shear');
+    document.getElementById('mdTab_bulk').classList.toggle('active', t === 'bulk');
+    drawModSim();
+  }
+  function toggleMdPlay() { if (!mdPlaying && mdProg >= 1) mdProg = 0; mdPlaying = !mdPlaying; syncPlayBtn('mdPlayBtn', mdPlaying); }
+  function scrubMd(v) { mdPlaying = false; syncPlayBtn('mdPlayBtn', false); mdProg = (+v) / 100; drawModSim(); }
+  function stepMd(d) { const nv = Math.max(0, Math.min(100, Math.round(mdProg * 100) + d)); document.getElementById('mdScrub').value = nv; scrubMd(nv); }
+  function drawModSim() {
+    const c = document.getElementById('modCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('modReadout');
+    document.getElementById('mdScrub').value = Math.round(mdProg * 100);
+
+    if (modTab === 'shear') {
+      const F = mdProg * 150; // kN
+      const dxMm = (F * 1e3 * 0.5) / (0.05 * 5.6e9) * 1e3; // lead slab scale
+      const thetaRad = (dxMm * 1e-3) / 0.5;
+      document.getElementById('mdScrubLbl').textContent = 'F = ' + Math.round(F) + ' kN';
+
+      const x0 = c.width * 0.34, yBot = c.height - 34, side = 115, shift = mdProg * 54;
+      ctx.fillStyle = '#334155'; ctx.fillRect(x0 - 40, yBot, side + 110, 14);
+      // Ghost Original Square
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+      ctx.strokeRect(x0, yBot - side, side, side); ctx.setLineDash([]);
+      // Sheared 3D Parallelogram Block
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.32)';
+      ctx.beginPath(); ctx.moveTo(x0, yBot); ctx.lineTo(x0 + side, yBot);
+      ctx.lineTo(x0 + side + shift, yBot - side); ctx.lineTo(x0 + shift, yBot - side); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+      if (mdProg > 0.04) drawArrow(ctx, x0 + shift - 10, yBot - side - 14, x0 + shift + 62, yBot - side - 14, '#facc15', 3.5, 'F=' + Math.round(F) + 'kN');
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Δx = ${dxMm.toFixed(2)} mm | θ = ${(thetaRad*1000).toFixed(2)} mrad`, 14, 24);
+      rd.innerHTML = `<div class="readout-item"><small>अपरूपण बल (F)</small><strong style="color:var(--yellow)">${Math.round(F)} kN</strong></div><div class="readout-item"><small>विस्थापन (Δx)</small><strong style="color:var(--cyan)">${dxMm.toFixed(2)} mm</strong></div><div class="readout-item"><small>सीसा (G)</small><strong style="color:var(--green)">5.6 GPa</strong></div>`;
+    } else {
+      const depth = mdProg * 5000; // meters in ocean
+      const P_MPa = (1000 * 10 * depth) / 1e6;
+      const fracPct = (P_MPa * 1e6 / 2.2e9) * 100; // water B = 2.2 GPa
+      document.getElementById('mdScrubLbl').textContent = Math.round(depth) + ' m';
+
+      // Ocean Depth Gradient
+      const og = ctx.createLinearGradient(0, 0, 0, c.height);
+      og.addColorStop(0, '#0284c7'); og.addColorStop(1, '#082f49');
+      ctx.fillStyle = og; ctx.fillRect(0, 0, c.width, c.height);
+
+      const cx = c.width * 0.5, cy = 42 + mdProg * (c.height - 92);
+      const r0 = 36, rNow = r0 * (1 - mdProg * 0.24);
+      // Ghost Original Sphere
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, r0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      // Compressed Sphere
+      const sg = ctx.createRadialGradient(cx - 8, cy - 8, 3, cx, cy, rNow);
+      sg.addColorStop(0, '#fde047'); sg.addColorStop(1, '#ea580c');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, rNow, 0, Math.PI * 2); ctx.fill();
+      // Inward Hydrostatic Pressure Arrows from all 8 directions!
+      if (mdProg > 0.05) {
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4;
+          drawArrow(ctx, cx + Math.cos(a) * (r0 + 28), cy + Math.sin(a) * (r0 + 28), cx + Math.cos(a) * (rNow + 4), cy + Math.sin(a) * (rNow + 4), '#7dd3fc', 2.2);
+        }
+      }
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Ocean Depth h = ${Math.round(depth)} m | P = ${P_MPa.toFixed(1)} MPa`, 14, 22);
+      rd.innerHTML = `<div class="readout-item"><small>गहराई (h)</small><strong style="color:var(--cyan)">${Math.round(depth)} m</strong></div><div class="readout-item"><small>जलीय दाब (P = ρgh)</small><strong style="color:var(--yellow)">${P_MPa.toFixed(1)} MPa</strong></div><div class="readout-item"><small>आयतन कमी (ΔV/V)</small><strong style="color:var(--coral)">−${fracPct.toFixed(2)}%</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 5: 3D ELASTIC ENERGY AREA & THERMAL STRESS CLAMPED ROD LAB
+  // ============================================================================
+  let enTab = 'elastic', enProg = 0.5, enPlaying = false;
+  function setEnTab(t) {
+    enTab = t;
+    document.getElementById('enTab_elastic').classList.toggle('active', t === 'elastic');
+    document.getElementById('enTab_thermal').classList.toggle('active', t === 'thermal');
+    drawEnSim();
+  }
+  function toggleEnPlay() { if (!enPlaying && enProg >= 1) enProg = 0; enPlaying = !enPlaying; syncPlayBtn('enPlayBtn', enPlaying); }
+  function scrubEn(v) { enPlaying = false; syncPlayBtn('enPlayBtn', false); enProg = (+v) / 100; drawEnSim(); }
+  function stepEn(d) { const nv = Math.max(0, Math.min(100, Math.round(enProg * 100) + d)); document.getElementById('enScrub').value = nv; scrubEn(nv); }
+  function drawEnSim() {
+    const c = document.getElementById('enCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('enReadout');
+    document.getElementById('enScrub').value = Math.round(enProg * 100);
+
+    if (enTab === 'elastic') {
+      const eps = enProg * 0.002; // 0 to 0.2% strain (Y = 200 GPa)
+      const sig = 200e9 * eps; // Pa
+      const u = 0.5 * sig * eps; // J/m^3
+      document.getElementById('enScrubLbl').textContent = 'ε = ' + (eps * 100).toFixed(2) + '%';
+
+      const ox = 54, oy = c.height - 28, gw = c.width * 0.52, gh = oy - 24;
+      const px = ox + enProg * gw, py = oy - enProg * gh;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 10, oy); ctx.stroke();
+      // Shaded Triangle = Stored Energy u = ½ σ ε (Green), Upper Triangle = 50% Heat Loss on sudden load (Red!)
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.lineTo(px, oy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.22)';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, py); ctx.lineTo(px, py); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
+
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Stored u = ½σε (50%)', ox + gw + 16, 78);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('Heat Loss (50%)', ox + gw + 16, 108);
+      ctx.fillStyle = '#facc15'; ctx.fillText('Work = σ·ε (100%)', ox + gw + 16, 138);
+
+      rd.innerHTML = `<div class="readout-item"><small>प्रतिबल σ</small><strong style="color:var(--cyan)">${(sig/1e6).toFixed(0)} MPa</strong></div><div class="readout-item"><small>ऊर्जा घनत्व (u = ½σε)</small><strong style="color:var(--green)">${(u/1e3).toFixed(1)} kJ/m³</strong></div>`;
+    } else {
+      const dT = enProg * 100; // 0 to 100 deg C (Y=2e11, alpha=1.2e-5, A=2cm^2)
+      const sigMPa = (2e11 * 1.2e-5 * dT) / 1e6;
+      const FkN = (sigMPa * 1e6 * 2e-4) / 1000;
+      document.getElementById('enScrubLbl').textContent = 'ΔT = +' + Math.round(dT) + '°C';
+
+      const wL = 62, wR = c.width - 62, midY = c.height * 0.50;
+      // Rigid Concrete Walls
+      ctx.fillStyle = '#475569'; ctx.fillRect(22, 34, 40, c.height - 68); ctx.fillRect(wR, 34, 40, c.height - 68);
+      // Heating Steel Rod (color shifts cool blue -> hot red!)
+      const rCol = Math.round(56 + enProg * 195), gCol = Math.round(189 - enProg * 130), bCol = Math.round(248 - enProg * 210);
+      ctx.fillStyle = `rgb(${rCol},${gCol},${bCol})`;
+      ctx.fillRect(wL, midY - 18, wR - wL, 36);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(wL, midY - 18, wR - wL, 36);
+
+      // Flame burners underneath when heating!
+      if (enProg > 0.08) {
+        for (let bx = wL + 45; bx < wR - 30; bx += 75) {
+          ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(bx - 10, midY + 46); ctx.lineTo(bx + 10, midY + 46); ctx.lineTo(bx, midY + 22); ctx.closePath(); ctx.fill();
+        }
+        drawArrow(ctx, wL + 40, midY, wL + 4, midY, '#facc15', 3.5, 'F=' + FkN.toFixed(0) + 'kN');
+        drawArrow(ctx, wR - 40, midY, wR - 4, midY, '#facc15', 3.5);
+      }
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`🔥 Heating ΔT = +${Math.round(dT)}°C → Compressive Force on Rigid Walls!`, 24, 24);
+      rd.innerHTML = `<div class="readout-item"><small>ताप वृद्धि (ΔT)</small><strong style="color:var(--coral)">+${Math.round(dT)}°C</strong></div><div class="readout-item"><small>ऊष्मीय प्रतिबल (YαΔT)</small><strong style="color:var(--yellow)">${sigMPa.toFixed(0)} MPa</strong></div><div class="readout-item"><small>दीवार पर बल (2 cm²)</small><strong style="color:var(--cyan)">${FkN.toFixed(1)} kN</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 6: 3D BRIDGE BEAM SAGGING LAB (FLAT vs ON-EDGE vs I-BEAM)
+  // ============================================================================
+  let bmMode = 'flat', bmProg = 0.6, bmPlaying = false;
+  function setBeamMode(m) {
+    bmMode = m;
+    ['flat', 'edge', 'ibeam'].forEach(k => document.getElementById('bmTab_' + k).classList.toggle('active', k === m));
+    drawBeamSim();
+  }
+  function toggleBmPlay() { if (!bmPlaying && bmProg >= 1) bmProg = 0; bmPlaying = !bmPlaying; syncPlayBtn('bmPlayBtn', bmPlaying, '▶ Load Bridge'); }
+  function scrubBm(v) { bmPlaying = false; syncPlayBtn('bmPlayBtn', false, '▶ Load Bridge'); bmProg = (+v) / 100; drawBeamSim(); }
+  function stepBm(d) { const nv = Math.max(0, Math.min(100, Math.round(bmProg * 100) + d)); document.getElementById('bmScrub').value = nv; scrubBm(nv); }
+  function drawBeamSim() {
+    const W = bmProg * 100; // kN
+    const cfg = {
+      flat: { sec: 'Flat (b=20, d=10)', factor: 1.0, rate: '1× Base (Weak!)', col: '#fb7185' },
+      edge: { sec: 'On-Edge (b=10, d=20)', factor: 0.25, rate: '4× Stronger!', col: '#facc15' },
+      ibeam: { sec: 'I-Beam (Same Mass!)', factor: 0.12, rate: '8× Stronger! ✅', col: '#34d399' }
+    }[bmMode];
+    const sagMm = bmProg * 40 * cfg.factor;
+    document.getElementById('bmSec').textContent = cfg.sec;
+    document.getElementById('bmSag').textContent = sagMm.toFixed(1) + ' mm';
+    document.getElementById('bmSag').style.color = cfg.col;
+    document.getElementById('bmRate').textContent = cfg.rate;
+    document.getElementById('bmScrub').value = Math.round(bmProg * 100);
+    document.getElementById('bmScrubLbl').textContent = 'W = ' + Math.round(W) + ' kN';
+
+    const c = document.getElementById('beamCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 68%: Bridge Pillars + Bending Beam + Load Arrow
+    const xL = 34, xR = c.width * 0.66, y0 = 112, sagPx = sagMm * 1.45;
+    ctx.fillStyle = '#475569'; ctx.fillRect(xL - 12, y0 + 6, 24, 96); ctx.fillRect(xR - 12, y0 + 6, 24, 96);
+    ctx.strokeStyle = cfg.col; ctx.lineWidth = bmMode === 'flat' ? 10 : 15; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(xL, y0); ctx.quadraticCurveTo((xL + xR) / 2, y0 + sagPx * 2, xR, y0); ctx.stroke();
+    const midX = (xL + xR) / 2, midY = y0 + sagPx;
+    if (W > 2) drawArrow(ctx, midX, 24, midX, midY - 12, '#facc15', 4, 'W=' + Math.round(W) + 'kN');
+    ctx.fillStyle = cfg.col; ctx.font = 'bold 12px sans-serif'; ctx.fillText('δ = ' + sagMm.toFixed(1) + ' mm', midX - 30, midY + 28);
+
+    // Right 28%: Cross-Section Shape Preview (Flat / Edge / I-Beam!)
+    const sx = c.width * 0.84, sy = c.height * 0.54;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx - 50, 22, 100, c.height - 44);
+    ctx.fillStyle = cfg.col;
+    if (bmMode === 'flat') ctx.fillRect(sx - 34, sy - 14, 68, 28);
+    else if (bmMode === 'edge') ctx.fillRect(sx - 14, sy - 34, 28, 68);
+    else {
+      ctx.fillRect(sx - 28, sy - 38, 56, 12);
+      ctx.fillRect(sx - 8, sy - 26, 16, 52);
+      ctx.fillRect(sx - 28, sy + 26, 56, 12);
+    }
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Cross-Section', sx, 40); ctx.textAlign = 'left';
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): SELF-WEIGHT WIRE & SERIES COMPOSITE WIRE LAB
+  // ============================================================================
+  let cwMode = 'self', cwPlaying = false;
+  function scrollToCompWireSim() { document.getElementById('compWireSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function setCwMode(m) { cwMode = m; drawCwireSim(); }
+  function toggleCwPlay() {
+    const sl = document.getElementById('cwScrub');
+    if (!cwPlaying && +sl.value >= 100) sl.value = 10;
+    cwPlaying = !cwPlaying; syncPlayBtn('cwPlayBtn', cwPlaying);
+  }
+  function scrubCw(v) { cwPlaying = false; syncPlayBtn('cwPlayBtn', false); drawCwireSim(); }
+  function stepCw(d) { const sl = document.getElementById('cwScrub'); sl.value = Math.max(10, Math.min(100, (+sl.value) + d)); scrubCw(sl.value); }
+  function drawCwireSim() {
+    const pct = (+document.getElementById('cwScrub').value) / 100;
+    const c = document.getElementById('cwireCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+
+    if (cwMode === 'self') {
+      const L = pct * 20; // 2m to 20m steel wire (rho=8000, Y=2e11, g=10)
+      const dLmm = ((8000 * 10 * L * L) / (2 * 2e11)) * 1e3;
+      document.getElementById('cwLbl1').textContent = 'तार लंबाई (L)';
+      document.getElementById('cwV1').textContent = L.toFixed(1) + ' m';
+      document.getElementById('cwLbl2').textContent = 'स्वयं के भार से ΔL (∝ L²)';
+      document.getElementById('cwV2').textContent = dLmm.toFixed(3) + ' mm';
+      document.getElementById('cwScrubLbl').textContent = 'L = ' + L.toFixed(0) + ' m';
+
+      const cx = c.width * 0.30, topY = 18, hPx = 36 + pct * 110;
+      ctx.fillStyle = '#475569'; ctx.fillRect(cx - 40, 8, 80, 10);
+      // Gradient shows max tension at top (Red) -> zero tension at bottom (Blue)!
+      const rg = ctx.createLinearGradient(0, topY, 0, topY + hPx);
+      rg.addColorStop(0, '#fb7185'); rg.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = rg; ctx.fillRect(cx - 8, topY, 16, hPx);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('← Max Tension (T = Mg)', cx + 16, topY + 14);
+      ctx.fillText('← COM (L/2): Effective Load!', cx + 16, topY + hPx / 2 + 4);
+      ctx.fillText('← Zero Tension (T = 0)', cx + 16, topY + hPx);
+    } else {
+      const mBot = Math.round(pct * 12); // 1 to 12 kg at bottom of brass, 4 kg at junction
+      const mTop = 4 + mBot;
+      const A = 4.909e-6;
+      const dLs = (mTop * 9.8 * 1.5) / (A * 2e11) * 1e3;
+      const dLb = (mBot * 9.8 * 1.0) / (A * 0.91e11) * 1e3;
+      document.getElementById('cwLbl1').textContent = 'Steel ΔL (Top ' + mTop + 'kg)';
+      document.getElementById('cwV1').textContent = dLs.toFixed(3) + ' mm';
+      document.getElementById('cwLbl2').textContent = 'Brass ΔL (Bot ' + mBot + 'kg)';
+      document.getElementById('cwV2').textContent = dLb.toFixed(3) + ' mm';
+      document.getElementById('cwScrubLbl').textContent = 'Bot=' + mBot + 'kg';
+
+      const cx = c.width * 0.32;
+      ctx.fillStyle = '#475569'; ctx.fillRect(cx - 35, 8, 70, 10);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, 18); ctx.lineTo(cx, 82); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 16, 82, 32, 20);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('4 kg', cx - 10, 96);
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, 102); ctx.lineTo(cx, 146); ctx.stroke();
+      ctx.fillStyle = '#34d399'; ctx.fillRect(cx - 18, 146, 36, 22);
+      ctx.fillStyle = '#0f172a'; ctx.fillText(mBot + ' kg', cx - 12, 161);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`Steel carries 4+${mBot}=${mTop}kg`, cx + 28, 56);
+      ctx.fillStyle = '#fb923c'; ctx.fillText(`Brass carries ${mBot}kg`, cx + 28, 128);
+    }
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (atPlaying && window.currentSlide === 0) {
+      atProg += atDir * 0.008;
+      if (atProg >= 1) { atProg = 1; atDir = -1; }
+      else if (atProg <= 0) { atProg = 0; atDir = 1; }
+      drawAtomSim();
+    }
+    if (ssPlaying && window.currentSlide === 1) {
+      ssProg += 0.007; if (ssProg >= 1) { ssProg = 1; ssPlaying = false; syncPlayBtn('ssPlayBtn', false, '▶ Stretch'); }
+      drawSsSim();
+    }
+    if (ymPlaying && window.currentSlide === 2) {
+      const sl = document.getElementById('ymM');
+      const nv = (+sl.value) + 0.35;
+      if (nv >= 50) { sl.value = 50; ymPlaying = false; syncPlayBtn('ymPlayBtn', false, '▶ Add Load'); }
+      else sl.value = nv;
+      drawYmSim();
+    }
+    if (mdPlaying && window.currentSlide === 3) {
+      mdProg += 0.008; if (mdProg >= 1) { mdProg = 1; mdPlaying = false; syncPlayBtn('mdPlayBtn', false); }
+      drawModSim();
+    }
+    if (enPlaying && window.currentSlide === 4) {
+      enProg += 0.008; if (enProg >= 1) { enProg = 1; enPlaying = false; syncPlayBtn('enPlayBtn', false); }
+      drawEnSim();
+    }
+    if (bmPlaying && window.currentSlide === 5) {
+      bmProg += 0.008; if (bmProg >= 1) { bmProg = 1; bmPlaying = false; syncPlayBtn('bmPlayBtn', false, '▶ Load Bridge'); }
+      drawBeamSim();
+    }
+    if (cwPlaying && window.currentSlide === 7) {
+      const sl = document.getElementById('cwScrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 100) { sl.value = 100; cwPlaying = false; syncPlayBtn('cwPlayBtn', false); }
+      else sl.value = nv;
+      drawCwireSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch8QuizData = [
+    { q: "प्रत्यास्थता गुणांक (Y, G, B) का SI मात्रक व विमीय सूत्र किस राशि के समान होता है?", opts: ["बल (Force)", "दाब / प्रतिबल (Pressure / Stress)", "ऊर्जा (Energy)", "शक्ति (Power)"], ans: 1, exp: "विकृति मात्रकहीन है ⇒ E = प्रतिबल/विकृति का मात्रक पास्कल (N/m²) व विमा [M L⁻¹ T⁻²] है।" },
+    { q: "निम्न में से कौन-सा पदार्थ सबसे अधिक प्रत्यास्थ (Most Elastic) है?", opts: ["रबर (Rubber)", "गीली मिट्टी", "ताँबा (Copper)", "स्टील (Steel)"], ans: 3, exp: "स्टील का यंग गुणांक (200 GPa) सबसे अधिक है, अतः यह सबसे अधिक प्रत्यास्थ है।" },
+    { q: "द्रवों (Liquids) तथा गैसों (Gases) के लिए अपरूपण गुणांक (Shear Modulus G) का मान होता है:", opts: ["अनंत (∞)", "शून्य (0)", "1", "Y/3"], ans: 1, exp: "तरल अपरूपण बल नहीं सह सकते, इसलिए उनके लिए केवल आयतन गुणांक (B) होता है और G = 0!" },
+    { q: "यदि किसी तार की लंबाई L व त्रिज्या r दोनों दोगुनी कर दी जाएं और बल भी 2F कर दें, तो लंबाई में वृद्धि होगी: [NEET]", opts: ["दोगुनी", "आधी", "अपरिवर्तित (समान)", "चार गुनी"], ans: 2, exp: "ΔL' = (2F)(2L) / [π(2r)²Y] = (4/4) ΔL = ΔL (अपरिवर्तित)।" },
+    { q: "किसी खिंचे हुए तार के एकांक आयतन में संचित प्रत्यास्थ स्थितिज ऊर्जा (Energy Density) है:", opts: ["प्रतिबल × विकृति", "½ × प्रतिबल × विकृति", "प्रतिबल / विकृति", "2 × प्रतिबल × विकृति"], ans: 1, exp: "u = ½ σε = ½ Yε² = σ²/(2Y)।" },
+    { q: "प्वासों अनुपात (Poisson's Ratio σ) के व्यावहारिक (Practical) मान किस सीमा में होते हैं? [NEET]", opts: ["−1 से +1", "0 से 0.5", "0.5 से 1.0", "0 से ∞"], ans: 1, exp: "सैद्धांतिक सीमा −1 से 0.5 और व्यावहारिक वास्तविक पदार्थों के लिए 0 से 0.5 होती है।" },
+    { q: "L लंबाई व ρ घनत्व का तार अपने स्वयं के भार से ऊर्ध्वाधर लटका है। लंबाई में वृद्धि ΔL का सूत्र है: [NEET]", opts: ["ρgL² / Y", "ρgL² / (2Y)", "2ρgL² / Y", "ρgL / Y"], ans: 1, exp: "प्रभावी भार मध्य बिंदु L/2 पर कार्य करता है ⇒ ΔL = ρgL² / (2Y)।" },
+    { q: "दो दृढ़ दीवारों के बीच कसी छड़ को ΔT गर्म करने पर उत्पन्न ऊष्मीय प्रतिबल (Thermal Stress) है: [NEET]", opts: ["YαΔT / L", "YαΔT", "YαLΔT", "αΔT / Y"], ans: 1, exp: "σ_thermal = Y·α·ΔT (छड़ की लंबाई L से स्वतंत्र!)।" },
+    { q: "पुल के बीम में भार W के कारण मध्य बिंदु पर झुकाव δ गहराई d पर किस प्रकार निर्भर करता है?", opts: ["δ ∝ 1/d", "δ ∝ 1/d²", "δ ∝ 1/d³", "δ ∝ d³"], ans: 2, exp: "δ = WL³ / (4Ybd³) ⇒ गहराई d दोगुनी करने पर झुकाव 8 गुना कम हो जाता है!" },
+    { q: "यदि किसी धातु के लिए Y = 2.4 × 10¹¹ तथा G = 1.0 × 10¹¹ N/m² हो, तो प्वासों अनुपात σ होगा: [NEET]", opts: ["0.10", "0.20", "0.25", "0.40"], ans: 1, exp: "Y = 2G(1 + σ) ⇒ 1 + σ = 2.4/2.0 = 1.2 ⇒ σ = 0.20।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawAtomSim, 40);
+    if (idx === 1) setTimeout(drawSsSim, 40);
+    if (idx === 2) setTimeout(drawYmSim, 40);
+    if (idx === 3) setTimeout(drawModSim, 40);
+    if (idx === 4) setTimeout(drawEnSim, 40);
+    if (idx === 5) setTimeout(drawBeamSim, 40);
+    if (idx === 7) setTimeout(drawCwireSim, 40);
+  };
+
+  drawAtomSim();
+  drawSsSim();
+  drawYmSim();
+  drawModSim();
+  drawEnSim();
+  drawBeamSim();
+  drawCwireSim();
+  buildQuiz('c11Ch8Quiz', c11Ch8QuizData);
+  animLoop();
+</script>
+</body>
+</html>

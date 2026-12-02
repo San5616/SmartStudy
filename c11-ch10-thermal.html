@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 10: Thermal Properties of Matter (द्रव्य के तापीय गुण) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .mix-lab-card {
+    background: var(--panel); border: 1.5px solid var(--coral); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .mix-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🔥 Ch 10: द्रव्य के तापीय गुण (Thermal Properties of Matter)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: TEMPERATURE SCALES, THERMAL EXPANSION & WATER 4°C ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: ताप व प्रसार">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: ताप पैमाने, ऊष्मीय प्रसार (α, β, γ) व जल का असंगत प्रसार (4°C)</h2>
+        <div class="en-sub">C/5 = (F−32)/9 • α : β : γ = 1 : 2 : 3 • Bimetallic Strip &amp; Frozen Lake 4°C Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: C/5 = (F−32)/9 = (K−273.15)/5 • β = 2α, γ = 3α • 4°C पर ρ अधिकतम!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="10.1 ऊष्मा, ताप तथा सेल्सियस–फारेनहाइट–केल्विन पैमाने" data-subtopic-id="c11_10_1_1">
+            <span class="box-tag">🌡️ ताप पैमाने (Temperature Scales) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">C / 5 = (F − 32) / 9 = (K − 273.15) / 5</div>
+            <p>• परम शून्य ताप = <strong>0 K = −273.15°C</strong> | <strong>−40°C = −40°F</strong>!<br>• दोषपूर्ण थर्मामीटर: <span class="dim-code">(X − LFP) / (UFP − LFP) = C / 100</span></p>
+            <div class="en-block">Absolute zero is 0 K (−273.15°C). Celsius and Fahrenheit coincide at <strong>−40°</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.2 ठोसों का ऊष्मीय प्रसार: α, β = 2α, γ = 3α" data-subtopic-id="c11_10_1_2">
+            <span class="box-tag">📏 ऊष्मीय प्रसार (Thermal Expansion)</span>
+            <div class="big-formula">ΔL = LαΔT &nbsp;|&nbsp; α : β : γ = 1 : 2 : 3</div>
+            <p>• गर्म करने पर <strong>धातु की प्लेट का छेद भी बढ़ता है</strong>!<br>• लोलक घड़ी गर्मियों में सुस्त: <span class="dim-code">Δt/t = ½ α ΔT</span> | घनत्व घटता है: ρ' = ρ(1 − γΔT)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="10.3 जल का असंगत प्रसार (0°C से 4°C — जलीय जीवन की रक्षा!)" data-subtopic-id="c11_10_1_3">
+            <span class="box-tag">🐟 जल का असंगत प्रसार (Anomalous Expansion of Water)</span>
+            <p>0°C से 4°C तक गर्म करने पर पानी फैलने की बजाय <strong>सिकुड़ता</strong> है ⇒ <strong>4°C पर जल का घनत्व अधिकतम (1000 kg/m³)</strong> होता है। इसलिए जमी झील की तली का पानी <strong>4°C</strong> पर तरल रहता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌡️🐟 3D Bimetallic Strip &amp; Anomalous Water 4°C Density Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="exTab_bi" onclick="setExpTab('bi')">🔥 Bimetallic Strip</button>
+              <button class="sim-tab" id="exTab_water" onclick="setExpTab('water')">🐟 Water 4°C Lake</button>
+            </div>
+          </div>
+          <canvas id="expCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TEMPERATURE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="exPlayBtn" onclick="toggleExPlay()">▶ Heat</button>
+            <button class="sc-btn" onclick="stepEx(-5)">⏮</button>
+            <input type="range" id="exScrub" class="sc-range" min="0" max="100" step="1" value="55" oninput="scrubEx(this.value)">
+            <button class="sc-btn" onclick="stepEx(5)">⏭</button>
+            <span class="sc-lbl" id="exScrubLbl">T = 135°C</span>
+          </div>
+          <div class="readout" id="expReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>C/5 = (F−32)/9</strong> (−40° पर समान)। <strong>β = 2α, γ = 3α</strong>। द्विधात्विक पट्टी गर्म करने पर कम α वाली धातु (स्टील) की ओर मुड़ती है। जल का घनत्व <strong>4°C</strong> पर अधिकतम है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सेल्सियस, फारेनहाइट और केल्विन पैमानों में संबंध लिखें। सिद्ध करें कि −40° पर सेल्सियस व फारेनहाइट बराबर होते हैं।<div class="en-block">Write the relation among Celsius, Fahrenheit, and Kelvin scales. Prove that °C and °F coincide at −40°.</div></li><li>रेखीय (α), क्षेत्रीय (β) और आयतन (γ) प्रसार गुणांकों में संबंध (α : β : γ = 1 : 2 : 3) सिद्ध करें। (5-Mark Board Q!)<div class="en-block">Derive the relation among linear (α), superficial (β), and cubical (γ) expansion coefficients (1 : 2 : 3). (5-Mark Board Q!)</div></li><li>जल का असंगत प्रसार (Anomalous Expansion of Water, 0°C से 4°C) क्या है? यह ठंडे देशों में मछलियों को कैसे बचाता है?<div class="en-block">What is the Anomalous Expansion of Water (0°C to 4°C)? How does it protect aquatic life in freezing lakes?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: SPECIFIC HEAT CAPACITY & CALORIMETRY ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: कैलोरीमिति">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: विशिष्ट ऊष्मा धारिता (Specific Heat) तथा कैलोरीमिति (Calorimetry)</h2>
+        <div class="en-sub">Q = mcΔT • Molar Specific Heat (C_p, C_v) • Principle of Calorimetry (Heat Lost = Heat Gained)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Q = mcΔT • c_water = 4186 J/kgK = 1 cal/g°C • ऊष्मा हानि = ऊष्मा प्राप्ति</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="10.4 विशिष्ट ऊष्मा धारिता (c) व मोलर विशिष्ट ऊष्मा (C)" data-subtopic-id="c11_10_2_1">
+            <span class="box-tag">🔥 विशिष्ट ऊष्मा धारिता (Specific Heat Capacity) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Q = m · c · ΔT &nbsp;|&nbsp; c = Q / (m ΔT)</div>
+            <p>• SI मात्रक: <strong>J / (kg·K)</strong> | जल के लिए: <strong>c = 4186 J/kgK = 1 cal/(g·°C)</strong> (1 cal = 4.186 J)।<br>• <strong>ऊष्मा धारिता (Heat Capacity):</strong> S = m·c (J/K) | <strong>जल तुल्यांक (Water Equivalent):</strong> w = m·c / c_w।</p>
+            <div class="en-block">Specific heat <strong>c = Q/(mΔT)</strong> is the heat needed to raise 1 kg of a substance by 1 K. Water's high c (4186 J/kgK) makes it the best coolant.</div>
+          </div>
+
+          <div class="box" data-subtopic="10.5 गैसों की दो मोलर विशिष्ट ऊष्माएँ (C_p > C_v)" data-subtopic-id="c11_10_2_2">
+            <span class="box-tag">💨 नियत दाब व नियत आयतन पर मोलर ऊष्मा</span>
+            <p>गैसों के लिए <strong>C_p − C_v = R</strong> (मेयर संबंध), क्योंकि नियत दाब पर गैस को गर्म करने पर ऊष्मा का कुछ भाग प्रसार कार्य में खर्च होता है।</p>
+          </div>
+
+          <div class="box example" data-subtopic="10.6 कैलोरीमिति का सिद्धांत (Equilibrium Temperature T_eq)" data-subtopic-id="c11_10_2_3">
+            <span class="box-tag">⚖️ कैलोरीमिति मिश्रण सूत्र</span>
+            <div class="big-formula">T_eq = (m₁c₁T₁ + m₂c₂T₂) / (m₁c₁ + m₂c₂)</div>
+            <p>विलगित निकाय में: <strong>गर्म वस्तु द्वारा त्यागी ऊष्मा = ठंडी वस्तु द्वारा ली गई ऊष्मा</strong>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🧪 3D Calorimetry Mixing Chamber &amp; Equilibrium Convergence Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="clTab_cu" onclick="setCalMat('cu')">🟠 Copper (390)</button>
+              <button class="sim-tab" id="clTab_fe" onclick="setCalMat('fe')">🔩 Iron (450)</button>
+              <button class="sim-tab" id="clTab_al" onclick="setCalMat('al')">⬜ Alu (900)</button>
+            </div>
+          </div>
+          <canvas id="calCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + MIXING TIME SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="clPlayBtn" onclick="toggleClPlay()">▶ Drop Metal</button>
+            <button class="sc-btn" onclick="stepCl(-5)">⏮</button>
+            <input type="range" id="clScrub" class="sc-range" min="0" max="100" step="1" value="60" oninput="scrubCl(this.value)">
+            <button class="sc-btn" onclick="stepCl(5)">⏭</button>
+            <span class="sc-lbl" id="clScrubLbl">Mix: 60%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>गर्म धातु का ताप (T_hot) व द्रव्यमान:</label><input type="range" id="clThot" min="60" max="300" step="10" value="200" oninput="drawCalSim()"><span class="val-pill" id="clThotVal">200°C</span><input type="range" id="clM" min="0.2" max="2.0" step="0.2" value="1.0" oninput="drawCalSim()"><span class="val-pill" id="clMVal">1.0 kg</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान धातु / जल ताप</small><strong id="clNowT" style="color:var(--cyan);font-size:0.95rem;">45°C / 33°C</strong></div>
+            <div class="readout-item"><small>अंतिम साम्य ताप (T_eq)</small><strong id="clTeq" style="color:var(--green)">35.3°C</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>Q = mcΔT</strong> (जल: 4186 J/kgK = 1 cal/g°C)। कैलोरीमिति: <strong>ऊष्मा हानि = ऊष्मा प्राप्ति</strong> ⇒ <strong>T_eq = (m₁c₁T₁ + m₂c₂T₂)/(m₁c₁ + m₂c₂)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>विशिष्ट ऊष्मा धारिता (c), मोलर विशिष्ट ऊष्मा (C) तथा ऊष्मा धारिता (S) की परिभाषा, सूत्र व SI मात्रक लिखें।<div class="en-block">Define Specific Heat Capacity (c), Molar Specific Heat (C), and Heat Capacity (S) with formulas and SI units.</div></li><li>कैलोरीमिति का सिद्धांत (ऊष्मा हानि = ऊष्मा प्राप्ति) लिखें। कार के रेडिएटर व सिकाई बोतल में पानी ही क्यों उपयोग होता है?<div class="en-block">State the Principle of Calorimetry. Why is water used in car radiators and hot-water bottles?</div></li><li>200 g पानी (20°C) में 100 g गर्म पानी (80°C) मिलाने पर मिश्रण का अंतिम ताप ज्ञात करें। (उत्तर: 40°C)<div class="en-block">100 g of hot water at 80°C is mixed with 200 g of cold water at 20°C. Find equilibrium temperature. (Ans: 40°C)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: CHANGE OF STATE & LATENT HEAT ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: गुप्त ऊष्मा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: अवस्था परिवर्तन, गुप्त ऊष्मा (Latent Heat), पुनर्हिमायन व तापन वक्र</h2>
+        <div class="en-sub">Q = mL • L_f = 80 cal/g • L_v = 540 cal/g • Regelation • Interactive Phase Heating Curve</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Q = mL • L_f = 80 cal/g (3.35×10⁵ J/kg) • L_v = 540 cal/g (22.6×10⁵ J/kg)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="10.7 गुप्त ऊष्मा (Latent Heat: Q = mL) — अवस्था परिवर्तन में T नियत!" data-subtopic-id="c11_10_3_1">
+            <span class="box-tag">🧊 गुप्त ऊष्मा (Hidden Heat — ताप नहीं बदलता!)</span>
+            <div class="big-formula">Q = m · L &nbsp;(SI मात्रक: J/kg)</div>
+            <ul>
+              <li><strong>गलन की गुप्त ऊष्मा (बर्फ):</strong> L_f = <strong>80 cal/g = 3.35 × 10⁵ J/kg</strong></li>
+              <li><strong>वाष्पन की गुप्त ऊष्मा (भाप):</strong> L_v = <strong>540 cal/g = 22.6 × 10⁵ J/kg</strong></li>
+            </ul>
+            <p>दी गई ऊष्मा अणुओं के बीच के बंधन तोड़ने (स्थितिज ऊर्जा बढ़ाने) में खर्च होती है, अतः ताप नियत रहता है!</p>
+          </div>
+
+          <div class="box" data-subtopic="10.8 दाब का गलनांक व क्वथनांक पर प्रभाव तथा पुनर्हिमायन (Regelation)" data-subtopic-id="c11_10_3_2">
+            <span class="box-tag">⛰️ पुनर्हिमायन व प्रेशर कुकर</span>
+            <p>• <strong>पुनर्हिमायन (Regelation):</strong> दाब बढ़ाने पर बर्फ का गलनांक <strong>घटता</strong> है (पिघलती है) और दाब हटाने पर पुनः जम जाती है — भार बँधा तार बर्फ को बिना काटे पार कर जाता है!<br>• <strong>दाब ↑ ⇒ क्वथनांक ↑</strong> (प्रेशर कुकर में पानी ~120°C पर उबलता है; पहाड़ों पर कम दाब से ~90°C पर!)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="10.9 त्रिक बिंदु (Triple Point of Water = 273.16 K, 0.006 atm)" data-subtopic-id="c11_10_3_3">
+            <span class="box-tag">❄️ जल का त्रिक बिंदु</span>
+            <p><strong>273.16 K (0.01°C)</strong> व 611 Pa दाब पर बर्फ, द्रव जल और जलवाष्प — तीनों अवस्थाएँ एक साथ साम्यावस्था में रहती हैं।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🧊💧💨 3D Ice → Water → Steam Phase Change &amp; Resizable Heating Curve</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="scrubPh(7)">0°C Melt</button>
+              <button class="sbtn amber" onclick="scrubPh(45)">100°C Boil</button>
+              <button class="sbtn danger" onclick="scrubPh(95)">120°C Steam</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 Q-Max (cal/g): <input type="number" id="phQMax" class="axis-num-inp" value="750" min="200" max="1500" step="50" oninput="drawPhaseSim()"></label>
+          </div>
+          <canvas id="phaseCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + HEAT INPUT SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="phPlayBtn" onclick="togglePhPlay()">▶ Supply Heat</button>
+            <button class="sc-btn" onclick="stepPh(-3)">⏮</button>
+            <input type="range" id="phScrub" class="sc-range" min="0" max="100" step="1" value="15" oninput="scrubPh(this.value)">
+            <button class="sc-btn" onclick="stepPh(3)">⏭</button>
+            <span class="sc-lbl" id="phScrubLbl">Q = 112 cal/g</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान अवस्था (Phase)</small><strong id="phState" style="color:var(--cyan);font-size:0.95rem;">🧊+💧 Melting (0°C)</strong></div>
+            <div class="readout-item"><small>तापमान T</small><strong id="phT" style="color:var(--yellow)">0.0°C</strong></div>
+            <div class="readout-item"><small>ऊर्जा उपयोग</small><strong id="phUse" style="color:var(--green);font-size:0.92rem;">PE↑ (Bonds Break)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>Q = mL</strong> | बर्फ <strong>L_f = 80 cal/g</strong>, भाप <strong>L_v = 540 cal/g</strong>। अवस्था परिवर्तन के दौरान ताप स्थिर रहता है। दाब बढ़ाने पर बर्फ का गलनांक घटता है (पुनर्हिमायन) व पानी का क्वथनांक बढ़ता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>गलन की गुप्त ऊष्मा (L_f = 80 cal/g) तथा वाष्पन की गुप्त ऊष्मा (L_v = 540 cal/g) को परिभाषित करें। अवस्था परिवर्तन के दौरान ताप नियत क्यों रहता है?<div class="en-block">Define Latent Heat of Fusion (80 cal/g) and Vaporization (540 cal/g). Why does temperature remain constant during phase change?</div></li><li>पुनर्हिमायन (Regelation) क्या है? प्रेशर कुकर में खाना जल्दी क्यों पकता है तथा पहाड़ों पर देर से क्यों?<div class="en-block">What is Regelation? Why does food cook faster in a pressure cooker and slower on high mountains?</div></li><li>100°C की भाप से जलना, 100°C के उबलते पानी से जलने की अपेक्षा अधिक दर्दनाक क्यों होता है?<div class="en-block">Why do burns from steam at 100°C cause more severe damage than boiling water at 100°C?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: HEAT CONDUCTION, THERMAL RESISTANCE & COMPOSITE RODS ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: ऊष्मा चालन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: ऊष्मा स्थानांतरण — चालन (Conduction), ऊष्मीय प्रतिरोध व संयुक्त छड़ें</h2>
+        <div class="en-sub">Fourier's Law H = KAΔT/L • Thermal Resistance R = L/KA • Series &amp; Parallel Composite Rods</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: H = KA(T₁−T₂)/L • R_th = L/(KA) • Series: 2K₁K₂/(K₁+K₂) • Parallel: (K₁+K₂)/2</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="10.10 ऊष्मा संचरण की 3 विधियाँ (चालन, संवहन व विकिरण)" data-subtopic-id="c11_10_4_1">
+            <span class="box-tag">🔥 ऊष्मा संचरण की 3 विधियाँ</span>
+            <ul>
+              <li><strong>चालन (Conduction):</strong> ठोसों में कणों के कंपन व मुक्त इलेक्ट्रॉनों से (माध्यम आवश्यक)।</li>
+              <li><strong>संवहन (Convection):</strong> द्रवों/गैसों में कणों की वास्तविक गति से (समुद्री समीर)।</li>
+              <li><strong>विकिरण (Radiation):</strong> विद्युत-चुंबकीय तरंगों से प्रकाश की चाल पर (माध्यम नहीं चाहिए!)।</li>
+            </ul>
+          </div>
+
+          <div class="box formula" data-subtopic="10.11 फूरियर चालन नियम (H = KAΔT/L) व ऊष्मीय प्रतिरोध (R_th)" data-subtopic-id="c11_10_4_2">
+            <span class="box-tag">⚡ ऊष्मा धारा व ओम के नियम से समानता</span>
+            <div class="big-formula">H = dQ/dt = K A (T₁ − T₂) / L = ΔT / R_th</div>
+            <p>• ऊष्मीय प्रतिरोध: <span class="dim-code">R_th = L / (K A)</span> | K का मात्रक: <strong>W / (m·K)</strong>, विमा: <span class="dim-code">[M L T⁻³ K⁻¹]</span>।</p>
+          </div>
+
+          <div class="box example" data-subtopic="10.12 श्रेणीक्रम (Series) व समानांतर (Parallel) संयुक्त छड़ें" data-subtopic-id="c11_10_4_3">
+            <span class="box-tag">🔗 संयुक्त छड़ शॉर्टकट (समान L व A के लिए)</span>
+            <p>• <strong>श्रेणीक्रम (R_s = R₁ + R₂):</strong> <span class="dim-code">K_s = 2 K₁ K₂ / (K₁ + K₂)</span> | संधि ताप T_j = (K₁T₁ + K₂T₂)/(K₁+K₂)<br>• <strong>समानांतर (1/R_p = 1/R₁ + 1/R₂):</strong> <span class="dim-code">K_p = (K₁ + K₂) / 2</span></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔥❄️ 3D Composite Rod Thermal Conduction &amp; Junction Temp Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="cdTab_ser" onclick="setCondMode('series')">🔗 Series (Steel + Cu)</button>
+              <button class="sim-tab" id="cdTab_par" onclick="setCondMode('parallel')">🟰 Parallel Rods</button>
+            </div>
+          </div>
+          <canvas id="condCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + THERMOMETER PROBE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="cdPlayBtn" onclick="toggleCdPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepCd(-5)">⏮</button>
+            <input type="range" id="cdScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubCd(this.value)">
+            <button class="sc-btn" onclick="stepCd(5)">⏭</button>
+            <span class="sc-lbl" id="cdScrubLbl">Probe: 50%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>छड़ 1 (K₁) व छड़ 2 (K₂):</label><input type="range" id="cdK1" min="20" max="200" step="10" value="60" oninput="drawCondSim()"><span class="val-pill" id="cdK1Val">K₁=60</span><input type="range" id="cdK2" min="20" max="400" step="20" value="120" oninput="drawCondSim()"><span class="val-pill" id="cdK2Val">K₂=120</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>तुल्य चालकता (K_eq)</small><strong id="cdKeq" style="color:var(--cyan)">80.0 W/mK</strong></div>
+            <div class="readout-item"><small>संधि / प्रोब ताप T(x)</small><strong id="cdTj" style="color:var(--yellow)">33.3°C</strong></div>
+            <div class="readout-item"><small>ऊष्मा धारा H</small><strong id="cdH" style="color:var(--green)">Steady Flow</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>H = KAΔT/L</strong>, ऊष्मीय प्रतिरोध <strong>R_th = L/KA</strong>। समान छड़ों हेतु श्रेणीक्रम <strong>K_s = 2K₁K₂/(K₁+K₂)</strong> तथा समानांतर <strong>K_p = (K₁+K₂)/2</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊष्मा स्थानांतरण की तीनों विधियों (चालन, संवहन, विकिरण) में 4 मुख्य अंतर सारणी बनाकर लिखें।<div class="en-block">Tabulate 4 key differences among Conduction, Convection, and Radiation.</div></li><li>फूरियर का चालन नियम H = KA(T₁−T₂)/L लिखें तथा ऊष्मीय प्रतिरोध R_th = L/(KA) को परिभाषित करें।<div class="en-block">State Fourier's Law of Heat Conduction H = KA(T₁−T₂)/L and define Thermal Resistance R_th = L/(KA).</div></li><li>समान लंबाई व क्षेत्रफल की दो छड़ों (K₁ = 40, K₂ = 60 W/mK) को श्रेणीक्रम व समानांतर जोड़ने पर तुल्य चालकता ज्ञात करें। (उत्तर: श्रेणी = 48, समानांतर = 50 W/mK)<div class="en-block">Find equivalent thermal conductivity for two identical rods (K₁=40, K₂=60 W/mK) in series and parallel. (Ans: 48, 50 W/mK)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: THERMAL RADIATION, WIEN'S LAW & STEFAN-BOLTZMANN LAW ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: विकिरण-स्टीफन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: ऊष्मीय विकिरण, किरचॉफ नियम, वीन विस्थापन नियम तथा स्टीफन नियम</h2>
+        <div class="en-sub">Blackbody • Kirchhoff (e = a) • Wien's Law (λ_m T = b) • Stefan–Boltzmann (H = eσAT⁴)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: λ_m T = 2.9×10⁻³ m·K • E = σT⁴ • σ = 5.67×10⁻⁸ W/(m²K⁴)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="10.13 आदर्श कृष्णिका (Blackbody) व किरचॉफ का नियम (e = a)" data-subtopic-id="c11_10_5_1">
+            <span class="box-tag">⚫ कृष्णिका व किरचॉफ नियम</span>
+            <p>• <strong>आदर्श कृष्णिका:</strong> जो सभी तरंगदैर्घ्य के विकिरण को 100% अवशोषित करे (e = a = 1)।<br>• <strong>किरचॉफ नियम:</strong> किसी ताप पर <strong>अच्छे अवशोषक ही अच्छे उत्सर्जक होते हैं</strong> (e/a = E_blackbody)।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="10.14 वीन का विस्थापन नियम: λ_m · T = b = 2.9 × 10⁻³ m·K" data-subtopic-id="c11_10_5_2">
+            <span class="box-tag">🌈 वीन का विस्थापन नियम (तारों का ताप मापना!)</span>
+            <div class="big-formula">λ_m · T = b = 2.9 × 10⁻³ m·K</div>
+            <p>ताप बढ़ाने पर शिखर तरंगदैर्घ्य <strong>λ_m कम (नीले रंग की ओर)</strong> खिसकती है! लाल तारा (ठंडा ~3000 K) → पीला सूर्य (~5800 K) → <strong>नीला तारा (सबसे गर्म &gt;10,000 K)</strong>!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="10.15 स्टीफन–बोल्ट्ज़मान नियम: H = eσA(T⁴ − T₀⁴)" data-subtopic-id="c11_10_5_3">
+            <span class="box-tag">☀️ स्टीफन–बोल्ट्ज़मान नियम (T हमेशा केल्विन में!)</span>
+            <div class="big-formula" style="color:var(--yellow)">H = e σ A T⁴ &nbsp;|&nbsp; H_net = e σ A (T⁴ − T₀⁴)</div>
+            <p>स्टीफन नियतांक <strong>σ = 5.67 × 10⁻⁸ W/(m²K⁴)</strong> | विमा: <span class="dim-code">[M T⁻³ K⁻⁴]</span> | <strong>P ∝ R² T⁴</strong>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌟 3D Glowing Star Color &amp; Resizable Wien Blackbody Spectrum Lab</span>
+            <div class="btn-row">
+              <button class="sbtn danger" onclick="scrubRad(3000)">🔴 Red (3000K)</button>
+              <button class="sbtn amber" onclick="scrubRad(5800)">☀️ Sun (5800K)</button>
+              <button class="sbtn primary" onclick="scrubRad(9500)">🔵 Blue (9500K)</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 λ-Max (nm): <input type="number" id="rdLMax" class="axis-num-inp" value="2000" min="800" max="5000" step="200" oninput="drawRadSim()"></label>
+          </div>
+          <canvas id="radCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + STAR TEMPERATURE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="rdPlayBtn" onclick="toggleRdPlay()">▶ Heat Star</button>
+            <button class="sc-btn" onclick="stepRd(-400)">⏮ Cool</button>
+            <input type="range" id="rdT" class="sc-range" min="2000" max="10000" step="100" value="5800" oninput="scrubRad(this.value)">
+            <button class="sc-btn" onclick="stepRd(400)">Hot ⏭</button>
+            <span class="sc-lbl" id="rdScrubLbl">T = 5800 K</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>शिखर λ_m = b/T</small><strong id="rdLam" style="color:var(--cyan)">500 nm (Visible)</strong></div>
+            <div class="readout-item"><small>सापेक्ष शक्ति (T/5800)⁴</small><strong id="rdPow" style="color:var(--yellow)">1.00× Sun</strong></div>
+            <div class="readout-item"><small>तारे का रंग</small><strong id="rdCol" style="color:var(--green)">☀️ Yellow-White</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>किरचॉफ नियम: अच्छे अवशोषक = अच्छे उत्सर्जक। वीन नियम: <strong>λ_m T = 2.9×10⁻³ m·K</strong>। स्टीफन नियम: <strong>H = eσA(T⁴ − T₀⁴)</strong> (σ = 5.67×10⁻⁸ W/m²K⁴)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>कृष्णिका (Blackbody), किरचॉफ का नियम, वीन का विस्थापन नियम (λ_m T = b) तथा स्टीफन–बोल्ट्ज़मान नियम (E = σT⁴) लिखें।<div class="en-block">State Blackbody, Kirchhoff's Law, Wien's Displacement Law (λ_m T = b), and Stefan–Boltzmann Law (E = σT⁴).</div></li><li>यदि किसी कृष्णिका का परम ताप (K में) दोगुना कर दिया जाए, तो उसके उत्सर्जन की दर कितने गुना हो जाएगी? (उत्तर: 16 गुना)<div class="en-block">If the absolute temperature of a blackbody is doubled, by what factor does its radiated power increase? (Ans: 16 times)</div></li><li>नीला तारा और लाल तारा — दोनों में किसका सतही ताप अधिक होता है और किस नियम से? (उत्तर: नीला तारा, वीन नियम!)<div class="en-block">Between a blue star and a red star, which has the higher surface temperature and by which law? (Ans: Blue star, Wien's law!)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: NEWTON'S LAW OF COOLING ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: न्यूटन शीतलन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: न्यूटन का शीतलन नियम (Newton's Law of Cooling) व प्रैक्टिकल ग्राफ</h2>
+        <div class="en-sub">−dT/dt = K(T − T₀) • Derivation from Stefan's Law • Average Form Shortcut &amp; Coffee Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: −dT/dt = K(T − T₀) • (T₁−T₂)/t = K[(T₁+T₂)/2 − T₀]</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="10.16 न्यूटन का शीतलन नियम: शीतलन दर ∝ तापांतर (T − T₀)" data-subtopic-id="c11_10_6_1">
+            <span class="box-tag">☕ न्यूटन का शीतलन नियम <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">−dT / dt = K (T − T₀) &nbsp;⇒&nbsp; T(t) = T₀ + (Tᵢ − T₀) e⁻ᴷᵗ</div>
+            <p>जब वस्तु व परिवेश का तापांतर कम हो (≤ 40°C), तो ऊष्मा हानि की दर तापांतर (T − T₀) के समानुपाती होती है।</p>
+            <div class="en-block">The rate of cooling of a body is directly proportional to the temperature excess over surroundings: <strong>−dT/dt = K(T − T₀)</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.17 स्टीफन नियम से न्यूटन शीतलन नियम की व्युत्पत्ति (5-Mark Proof)" data-subtopic-id="c11_10_6_2">
+            <span class="box-tag">📐 Step-by-Step Proof (Smart TV Reveal)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('ncDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('ncDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('ncDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="ncDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> T = T₀ + ΔT रखें ⇒ T⁴ − T₀⁴ = T₀⁴[(1 + ΔT/T₀)⁴ − 1]</div>
+              <div class="deriv-step"><strong>Step 2 (द्विपद प्रमेय, ΔT ≪ T₀):</strong> (1 + ΔT/T₀)⁴ ≈ 1 + 4ΔT/T₀ ⇒ T⁴ − T₀⁴ ≈ <strong>4 T₀³ ΔT</strong></div>
+              <div class="deriv-step"><strong>Step 3:</strong> −mc(dT/dt) = eσA(4T₀³)(T − T₀) ⇒ <strong>−dT/dt = K (T − T₀)</strong> (जहाँ K = 4eσAT₀³/mc)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="10.18 न्यूमेरिकल शॉर्टकट: (T₁−T₂)/t = K[(T₁+T₂)/2 − T₀]" data-subtopic-id="c11_10_6_3">
+            <span class="box-tag">🔥 NEET Exam Formula (औसत ताप विधि)</span>
+            <div class="big-formula" style="color:var(--green)">(T₁ − T₂) / t = K [ (T₁ + T₂)/2 − T₀ ]</div>
+            <p>गर्म कॉफी 80°→70° जल्दी ठंडी होती है, पर 50°→40° बहुत धीरे (कम तापांतर)!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">☕ 3D Hot Coffee Cup &amp; Resizable Exponential Cooling Curve Lab</span>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>⏱️ X-Max (min): <input type="number" id="ncTMax" class="axis-num-inp" value="30" min="10" max="120" step="5" oninput="drawNcSim()"></label>
+            <label>🌡️ Room T₀ (°C): <input type="number" id="ncT0" class="axis-num-inp" value="30" min="0" max="45" step="5" oninput="drawNcSim()"></label>
+          </div>
+          <canvas id="ncCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TIME SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="ncPlayBtn" onclick="toggleNcPlay()">▶ Cool Down</button>
+            <button class="sc-btn" onclick="stepNc(-5)">⏮</button>
+            <input type="range" id="ncScrub" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubNc(this.value)">
+            <button class="sc-btn" onclick="stepNc(5)">⏭</button>
+            <span class="sc-lbl" id="ncScrubLbl">t = 10.5 m</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>प्रारंभिक ताप (T_i) व नियतांक K:</label><input type="range" id="ncTi" min="60" max="100" step="5" value="70" oninput="drawNcSim()"><span class="val-pill" id="ncTiVal">70°C</span><input type="range" id="ncK" min="0.02" max="0.12" step="0.01" value="0.06" oninput="drawNcSim()"><span class="val-pill" id="ncKVal">K=0.06</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान ताप T(t)</small><strong id="ncTnow" style="color:var(--coral)">51.3°C</strong></div>
+            <div class="readout-item"><small>तापांतर (T − T₀)</small><strong id="ncDiff" style="color:var(--yellow)">21.3°C</strong></div>
+            <div class="readout-item"><small>शीतलन दर |dT/dt|</small><strong id="ncRate" style="color:var(--cyan)">1.28 °C/min</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>न्यूटन शीतलन नियम: <strong>−dT/dt = K(T − T₀)</strong>। शॉर्टकट: <strong>(T₁−T₂)/t = K[(T₁+T₂)/2 − T₀]</strong>। ग्राफ चरघातांकी क्षय (Exponential Decay) होता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>न्यूटन का शीतलन नियम (Newton's Law of Cooling) लिखें व स्टीफन नियम से इसकी व्युत्पत्ति करें। (5-Mark Board Q!)<div class="en-block">State Newton's Law of Cooling and derive it from Stefan's Law for small temperature differences. (5-Mark Board Q!)</div></li><li>एक गर्म द्रव 80°C से 70°C तक ठंडा होने में 4 मिनट लेता है (कमरे का ताप 20°C)। 70°C से 60°C तक ठंडा होने में कितना समय लगेगा? (उत्तर: 4.89 मिनट)<div class="en-block">A hot liquid cools from 80°C to 70°C in 4 min in a 20°C room. Find time to cool from 70°C to 60°C. (Ans: 4.89 min)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch10NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch10NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch10NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch10NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.4 • Thermal Expansion of a Hole in Copper Sheet</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> किसी ताँबे की चादर में <strong>27.0°C</strong> ताप पर <strong>4.24 cm</strong> व्यास का एक छिद्र किया गया है। इस धातु की चादर को <strong>227.0°C</strong> तक गर्म करने पर छिद्र के व्यास में कितना परिवर्तन (Δd) होगा? (ताँबे का α = 1.70 × 10⁻⁵ /K)
+              <div class="en-block"><strong>EN:</strong> A hole of diameter 4.24 cm is drilled in a copper sheet at 27.0°C. What is the change in diameter of the hole when the sheet is heated to 227.0°C? (α_Cu = 1.70 × 10⁻⁵ /K)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>महत्वपूर्ण कॉन्सेप्ट:</span> गर्म करने पर धात्विक प्लेट का <strong>छिद्र भी ठीक ठोस पदार्थ की तरह फैलता है</strong> (सिकुड़ता नहीं!)।<br><span class='step'>दिया गया है:</span> d₁ = 4.24 cm | ΔT = 227 − 27 = <strong>200°C</strong> | α = 1.70 × 10⁻⁵ /K<br><span class='step'>व्यास में वृद्धि Δd = d₁ · α · ΔT:</span> 4.24 × 1.70×10⁻⁵ × 200 = <strong>0.0144 cm (0.144 mm)</strong><br>नया व्यास d₂ = 4.24 + 0.0144 = <strong>4.2544 cm</strong><br><span class='ans-final'>✅ उत्तर: व्यास में वृद्धि Δd = 1.44 × 10⁻² cm (0.144 mm)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>A hole expands just like solid metal! ΔT = 200 K ⇒ Δd = d₁αΔT = 4.24 × 1.70×10⁻⁵ × 200 = <strong>0.0144 cm (0.144 mm)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🌡️ 3D Thermal Expansion Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.8 • Brass Boiler Conduction & Boiling Rate</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> किसी पीतल के बॉयलर की पेंदी का क्षेत्रफल <strong>0.15 m²</strong> तथा मोटाई <strong>1.0 cm</strong> है। किसी गैस स्टोव पर रखने पर इसमें <strong>6.0 kg/min</strong> की दर से पानी उबलता है। बॉयलर के ज्वाला के संपर्क वाले भाग का ताप ज्ञात करें। (K_brass = 109 W/mK, L_v = 2256 × 10³ J/kg)
+              <div class="en-block"><strong>EN:</strong> A brass boiler has a base area of 0.15 m² and thickness 1.0 cm. It boils water at 6.0 kg/min on a stove. Estimate the temperature of the part of the flame in contact with the boiler. (K = 109 W/mK, L_v = 2256 × 10³ J/kg)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (ऊष्मा प्रवाह दर H = (dm/dt)·L_v):</span> dm/dt = 6 / 60 = <strong>0.1 kg/s</strong><br>H = 0.1 × 2.256 × 10⁶ = <strong>2.256 × 10⁵ W</strong><br><span class='step'>Step 2 (चालन सूत्र H = KA(T₁ − 100)/L):</span><br>T₁ − 100 = (H · L) / (K · A) = (2.256×10⁵ × 0.01) / (109 × 0.15) = 2256 / 16.35 = <strong>137.98°C</strong><br>⇒ T₁ = 100 + 137.98 = <strong>238°C</strong><br><span class='ans-final'>✅ उत्तर: बॉयलर के निचले भाग का ताप ≈ 238°C</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>H = (0.1)(2.256×10⁶) = 2.256×10⁵ W ⇒ ΔT = HL/(KA) = 138°C ⇒ T₁ = 100 + 138 = <strong>238°C</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🔥 3D Heat Conduction Rod Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.12 • Calorimetry: Hot Copper Block Melting Ice</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>2.5 kg</strong> द्रव्यमान के ताँबे के गुटके को भट्टी में <strong>500°C</strong> तक तप्त करके किसी बड़े हिम-ब्लॉक (0°C) पर रख दिया जाता है। गलित होने वाली बर्फ की अधिकतम मात्रा ज्ञात कीजिए। (c_Cu = 390 J/kgK, L_f = 3.35 × 10⁵ J/kg)
+              <div class="en-block"><strong>EN:</strong> A 2.5 kg copper block heated in a furnace to 500°C is placed on a large ice block at 0°C. What is the maximum amount of ice that can melt? (c_Cu = 390 J/kgK, L_f = 3.35 × 10⁵ J/kg)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (ताँबे द्वारा त्यागी गई ऊष्मा, 500°C → 0°C):</span><br>Q = m c ΔT = 2.5 × 390 × 500 = <strong>4,87,500 J</strong><br><span class='step'>Step 2 (पिघली बर्फ का द्रव्यमान m_ice = Q / L_f):</span><br>m_ice = 487500 / (3.35 × 10⁵) = <strong>1.455 kg (≈ 1.46 kg)</strong><br><span class='ans-final'>✅ उत्तर: पिघली बर्फ की मात्रा ≈ 1.46 kg</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Heat lost by copper Q = 2.5 × 390 × 500 = 4.875×10⁵ J ⇒ m_ice = Q/L_f = <strong>1.46 kg</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">🌡️ 3D Calorimetry Mixing Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.14 • Steel + Copper Composite Rod Junction Temp</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>15 cm</strong> लंबी स्टील की छड़ (K₁ = 50.2 W/mK) को <strong>10 cm</strong> लंबी ताँबे की छड़ (K₂ = 385 W/mK) से श्रेणीक्रम में जोड़ा गया है। स्टील का अनुप्रस्थ काट ताँबे से <strong>दोगुना (A₁ = 2A₂)</strong> है। स्टील का सिरा <strong>300°C</strong> तथा ताँबे का सिरा <strong>0°C</strong> पर है। स्थायी अवस्था में संधि का ताप (T_j) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A 15 cm steel rod (K₁ = 50.2 W/mK) is welded end-to-end to a 10 cm copper rod (K₂ = 385 W/mK) with A₁ = 2A₂. Free ends are at 300°C (steel) and 0°C (copper). Find the steady-state junction temperature T_j.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>स्थायी अवस्था (दोनों छड़ों में ऊष्मा धारा H समान):</span><br>K₁ A₁ (300 − T_j) / L₁ = K₂ A₂ (T_j − 0) / L₂<br>A₁ = 2A₂ रखने पर: (50.2 × 2 / 15)(300 − T_j) = (385 × 1 / 10) T_j<br>6.693 (300 − T_j) = 38.5 T_j ⇒ 2008 = 45.193 T_j ⇒ <strong>T_j = 44.4°C</strong><br><span class='ans-final'>✅ उत्तर: संधि (Junction) का ताप = 44.4°C</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Equating heat current H: (50.2×2/15)(300 − T_j) = (385/10)T_j ⇒ 6.693(300 − T_j) = 38.5 T_j ⇒ <strong>T_j = 44.4°C</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🔥 3D Composite Rod Conduction Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.15 • Total Heat: 3 kg Ice (−12°C) → Steam (100°C)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> <strong>−12°C</strong> ताप की <strong>3 kg</strong> बर्फ को <strong>100°C</strong> की भाप में बदलने के लिए आवश्यक कुल ऊष्मा ज्ञात करें। (c_ice = 2100, c_water = 4186 J/kgK, L_f = 3.35×10⁵, L_v = 2.256×10⁶ J/kg)
+              <div class="en-block"><strong>EN:</strong> Calculate total heat required to convert 3 kg of ice at −12°C into steam at 100°C. (c_ice = 2100, c_w = 4186 J/kgK, L_f = 3.35×10⁵, L_v = 2.256×10⁶ J/kg)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>4 चरणों में ऊष्मा गणना:</span><br>1. बर्फ (−12°C → 0°C): Q₁ = 3 × 2100 × 12 = <strong>0.0756 MJ</strong><br>2. बर्फ पिघलना (0°C): Q₂ = 3 × 3.35×10⁵ = <strong>1.0050 MJ</strong><br>3. पानी गर्म (0°C → 100°C): Q₃ = 3 × 4186 × 100 = <strong>1.2558 MJ</strong><br>4. वाष्पन (100°C): Q₄ = 3 × 2.256×10⁶ = <strong>6.7680 MJ</strong><br><span class='ans-final'>✅ कुल ऊष्मा = Q₁+Q₂+Q₃+Q₄ = 9.10 MJ (9.1 × 10⁶ J)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Q₁ = 0.076 MJ, Q₂ = 1.005 MJ, Q₃ = 1.256 MJ, Q₄ = 6.768 MJ ⇒ Total Q = <strong>9.10 MJ</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🧊 3D Ice→Water→Steam Curve Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.21 • Newton's Law of Cooling (Average Form)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक गर्म पिंड <strong>70°C से 60°C</strong> तक ठंडा होने में <strong>5 मिनट</strong> लेता है। यदि कमरे का ताप <strong>30°C</strong> हो, तो उसे <strong>60°C से 50°C</strong> तक ठंडा होने में कितना समय लगेगा?
+              <div class="en-block"><strong>EN:</strong> A hot body cools from 70°C to 60°C in 5 minutes in surroundings at 30°C. How long will it take to cool from 60°C to 50°C?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>न्यूटन शीतलन औसत रूप: (T₁ − T₂)/t = K [(T₁ + T₂)/2 − T₀]</span><br><span class='step'>Step 1 (70°C → 60°C):</span> (70 − 60) / 5 = K (65 − 30) ⇒ 2 = 35 K ⇒ <strong>K = 2/35 min⁻¹</strong><br><span class='step'>Step 2 (60°C → 50°C):</span> (60 − 50) / t = (2/35) × (55 − 30) = (2/35) × 25 = 10/7<br>⇒ 10 / t = 10 / 7 ⇒ <strong>t = 7 मिनट</strong><br><span class='ans-final'>✅ उत्तर: 60°C से 50°C तक ठंडा होने का समय = 7 मिनट</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(70−60)/5 = K(65−30) ⇒ K = 2/35. Then (60−50)/t = (2/35)(55−30) = 10/7 ⇒ <strong>t = 7 min</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">☕ 3D Newton Cooling Curve Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: 500 g ताँबे (c = 400 J/kgK) का ताप 20°C से 120°C करने हेतु आवश्यक ऊष्मा निकालें। (उत्तर: 20 kJ)<div class="en-block">Calculate heat required to raise temperature of 500 g copper (c = 400 J/kgK) from 20°C to 120°C. (Ans: 20 kJ)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + ICE-STEAM MIXING LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Ice + Steam Mixing Lab)</h2><div class="en-sub">High-Yield Thermal Physics PYQs • Interactive 0°C Ice + 100°C Steam Final State Solver</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="mix-lab-card" id="mixSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🧊🔥 NEET Visual Lab: Ice (0°C) + Steam (100°C) Mixing Calculator</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">बर्फ (m_ice) और भाप (m_steam) बदलकर तुरंत देखें कि अंतिम ताप <strong>0°C</strong>, बीच में, या ठीक <strong>100°C</strong> पर क्यों रुकता है!</p>
+          <div class="ctrl-row" style="margin-bottom:6px;">
+            <label style="min-width:110px;">0°C बर्फ (g):</label>
+            <input type="range" id="mxIce" min="5" max="40" step="5" value="10" oninput="drawMixSim()">
+            <span class="val-pill" id="mxIceVal">10 g</span>
+          </div>
+          <div class="ctrl-row" style="margin-bottom:8px;">
+            <label style="min-width:110px;">100°C भाप (g):</label>
+            <input type="range" id="mxStm" min="1" max="20" step="1" value="10" oninput="drawMixSim()">
+            <span class="val-pill" id="mxStmVal">10 g</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>अंतिम ताप (T_final)</small><strong id="mxTf" style="color:var(--yellow)">100.0°C</strong></div>
+            <div class="readout-item"><small>अंतिम मिश्रण</small><strong id="mxComp" style="color:var(--green);font-size:0.9rem;">13.3g Water + 6.7g Steam</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="mixCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="mxPlayBtn" onclick="toggleMxPlay()">▶ Mix Now</button>
+            <button class="sc-btn" onclick="stepMx(-5)">⏮</button>
+            <input type="range" id="mxScrub" class="sc-range" min="0" max="100" step="1" value="75" oninput="scrubMx(this.value)">
+            <button class="sc-btn" onclick="stepMx(5)">⏭</button>
+            <span class="sc-lbl" id="mxScrubLbl">Mix: 75%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch10NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch10NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch10NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch10NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Faulty Thermometer & −40° Coincidence</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> (a) किस ताप पर सेल्सियस और फारेनहाइट पैमाने समान पाठ्यांक देते हैं?<br>(b) एक दोषपूर्ण तापमापी बर्फ के गलनांक को <strong>5°</strong> तथा भाप के बिंदु को <strong>95°</strong> पढ़ता है। यदि वह <strong>59°</strong> पढ़े, तो वास्तविक सेल्सियस ताप क्या होगा?
+              <div class="en-block"><strong>EN:</strong> (a) At what temperature do Celsius and Fahrenheit scales read the same? (b) A faulty thermometer reads 5° at ice point and 95° at steam point. Find the true Celsius temperature when it reads 59°.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) C = F = x रखने पर:</span> x/5 = (x − 32)/9 ⇒ 9x = 5x − 160 ⇒ 4x = −160 ⇒ <strong>x = −40°</strong><br><span class='step'>(b) सार्वत्रिक पैमाना सूत्र: (Reading − LFP) / (UFP − LFP) = C / 100</span><br>(59 − 5) / (95 − 5) = C / 100 ⇒ 54 / 90 = C / 100 ⇒ 0.6 × 100 = <strong>60°C</strong><br><span class='ans-final'>✅ उत्तर: (a) −40° | (b) 60°C</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) x/5 = (x−32)/9 ⇒ <strong>−40°</strong>. (b) (59−5)/(95−5) = C/100 ⇒ 54/90 × 100 = <strong>60°C</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Pendulum Clock Time Loss in Summer</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> पीतल के लोलक वाली एक घड़ी (<strong>α = 2 × 10⁻⁵ /°C</strong>) <strong>20°C</strong> पर सही समय देती है। गर्मियों में <strong>40°C</strong> ताप पर यह घड़ी प्रतिदिन (1 दिन = 86,400 s) कितने सेकंड सुस्त (Lose) हो जाएगी?
+              <div class="en-block"><strong>EN:</strong> A clock with a brass pendulum (α = 2 × 10⁻⁵ /°C) keeps correct time at 20°C. How many seconds per day does it lose in summer at 40°C?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET सीधा सूत्र (Δt / t = ½ α ΔT):</span> ताप बढ़ने पर लंबाई बढ़ती है ⇒ T बढ़ता है ⇒ घड़ी <strong>सुस्त (Slow)</strong> होती है!<br>प्रतिदिन हानि Δt = ½ × (2 × 10⁻⁵) × (40 − 20) × 86400<br>= 10⁻⁵ × 20 × 86400 = 2 × 10⁻⁴ × 86400 = <strong>17.28 सेकंड/दिन</strong><br><span class='ans-final'>✅ उत्तर: प्रतिदिन 17.28 सेकंड सुस्त हो जाएगी!</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Fractional loss Δt/t = ½αΔT = 0.5(2×10⁻⁵)(20) = 2×10⁻⁴ ⇒ Loss/day = 2×10⁻⁴ × 86400 = <strong>17.28 s/day</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • 10 g Ice (0°C) + 10 g Steam (100°C) Mixing</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>0°C</strong> की <strong>10 g बर्फ</strong> को <strong>100°C</strong> की <strong>10 g भाप</strong> के साथ मिलाया जाता है। मिश्रण का अंतिम ताप तथा अंतिम अवस्था (पानी व भाप की मात्रा) ज्ञात करें। (L_f = 80 cal/g, L_v = 540 cal/g)
+              <div class="en-block"><strong>EN:</strong> 10 g of ice at 0°C is mixed with 10 g of steam at 100°C. Find the final equilibrium temperature and final composition of the mixture. (L_f = 80 cal/g, L_v = 540 cal/g)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (बर्फ को 100°C पानी बनने हेतु आवश्यक ऊष्मा):</span><br>Q_need = mL_f + mcΔT = 10(80) + 10(1)(100) = 800 + 1000 = <strong>1800 cal</strong><br><span class='step'>Step 2 (सारी भाप संघनित होने पर उपलब्ध ऊष्मा):</span> Q_avail = 10 × 540 = <strong>5400 cal</strong><br>चूँकि 5400 &gt; 1800 ⇒ अंतिम ताप ठीक <strong>100°C</strong> होगा और केवल कुछ भाप संघनित होगी:<br>संघनित भाप m_c = 1800 / 540 = <strong>3.33 g</strong> ⇒ कुल पानी = 10 + 3.33 = <strong>13.33 g</strong>, शेष भाप = <strong>6.67 g</strong><br><span class='ans-final'>✅ उत्तर: T_f = 100°C | 13.33 g जल + 6.67 g भाप</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Q_need = 800 + 1000 = 1800 cal < Q_avail (5400 cal) ⇒ <strong>T_f = 100°C</strong>. Steam condensed = 1800/540 = 3.33 g ⇒ <strong>13.33 g water + 6.67 g steam</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToMixSim()">🧊🔥 ऊपर 3D Ice + Steam Mixing Lab पर लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Equivalent Thermal Conductivity (Series vs Parallel)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> समान लंबाई और समान अनुप्रस्थ काट की दो छड़ों की ऊष्मीय चालकताएँ क्रमशः <strong>K₁ = 60 W/mK</strong> तथा <strong>K₂ = 120 W/mK</strong> हैं। इन्हें (a) श्रेणीक्रम (Series) तथा (b) समानांतर क्रम (Parallel) में जोड़ने पर तुल्य ऊष्मीय चालकता ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Two identical rods have thermal conductivities K₁ = 60 W/mK and K₂ = 120 W/mK. Find their equivalent thermal conductivity when connected in (a) Series and (b) Parallel.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) श्रेणीक्रम (हरात्मक माध्य):</span> K_s = (2 K₁ K₂) / (K₁ + K₂) = (2 × 60 × 120) / 180 = <strong>80 W/mK</strong><br><span class='step'>(b) समानांतर क्रम (समांतर माध्य):</span> K_p = (K₁ + K₂) / 2 = (60 + 120) / 2 = <strong>90 W/mK</strong><br><span class='ans-final'>✅ उत्तर: श्रेणीक्रम = 80 W/mK | समानांतर = 90 W/mK</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) Series: K_s = 2K₁K₂/(K₁+K₂) = <strong>80 W/mK</strong>. (b) Parallel: K_p = (K₁+K₂)/2 = <strong>90 W/mK</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🔥 Composite Rod Conduction Lab देखें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Wien's Law & Stefan's T⁴ Power Ratio of Two Stars</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> तारे A के विकिरण की अधिकतम तीव्रता <strong>λ_A = 5000 Å</strong> पर तथा तारे B की <strong>λ_B = 2500 Å</strong> पर मिलती है। (a) उनके सतही तापों का अनुपात T_B / T_A, तथा (b) यदि दोनों की त्रिज्या समान हो, तो उनकी उत्सर्जित शक्तियों का अनुपात P_B / P_A ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Star A emits peak radiation at λ_A = 5000 Å and Star B at λ_B = 2500 Å. Find (a) ratio of surface temperatures T_B / T_A, and (b) ratio of radiated powers P_B / P_A assuming equal radii.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) वीन का नियम (λ_m · T = नियत):</span> T_B / T_A = λ_A / λ_B = 5000 / 2500 = <strong>2 : 1</strong><br><span class='step'>(b) स्टीफन नियम (P ∝ T⁴):</span> P_B / P_A = (T_B / T_A)⁴ = (2)⁴ = <strong>16 : 1</strong><br><span class='ans-final'>✅ उत्तर: T_B : T_A = 2 : 1 | P_B : P_A = 16 : 1</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Wien's law: T_B/T_A = 5000/2500 = <strong>2 : 1</strong>. Stefan's law: P_B/P_A = 2⁴ = <strong>16 : 1</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🌟 3D Blackbody Star & Wien Spectrum Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Stefan's Law Scaling (Radius R/2, Temp 2T)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> R त्रिज्या व T परम ताप का एक कृष्णिका गोला <strong>450 W</strong> शक्ति विकिरित करता है। यदि इसकी त्रिज्या <strong>आधी (R/2)</strong> और परम ताप <strong>दोगुना (2T)</strong> कर दिया जाए, तो नई विकिरित शक्ति (P') कितनी होगी?
+              <div class="en-block"><strong>EN:</strong> A blackbody sphere of radius R at temperature T radiates 450 W. If its radius is halved (R/2) and absolute temperature is doubled (2T), what will be the new radiated power P'?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>स्टीफन सूत्र P = σ (4πR²) T⁴ ⇒ P ∝ R² T⁴:</span><br>P' / P = (R'/R)² × (T'/T)⁴ = (1/2)² × (2)⁴ = (1/4) × 16 = <strong>4</strong><br>⇒ P' = 4 × 450 W = <strong>1800 W</strong><br><span class='ans-final'>✅ उत्तर: नई विकिरित शक्ति P' = 1800 W</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>P ∝ R²T⁴ ⇒ P' = 450 × (1/2)² × (2)⁴ = 450 × 4 = <strong>1800 W</strong>.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: 20 g बर्फ (0°C) में 5 g भाप (100°C) मिलाने पर अंतिम ताप क्या होगा? (उत्तर: 44°C — गणना से जाँचें!)<div class="en-block">NEET Challenge: 5 g steam at 100°C is mixed with 20 g ice at 0°C. Find final equilibrium temperature. (Ans: 44°C)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & NEWTON COOLING LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व न्यूटन शीतलन लैब वाइवा (Conceptual &amp; Lab Viva)</h2><div class="en-sub">Car Radiators • Two Thin Blankets • Thermos Flask • Greenhouse Effect • Cooling Viva</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Newton Cooling Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch10Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch10Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch10Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch10Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Water is Used in Car Radiators & Sea Breeze</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> कारों के रेडिएटर में शीतलक के रूप में <strong>पानी</strong> ही क्यों भरा जाता है? तथा समुद्र तटीय शहरों का मौसम सुहावना क्यों रहता है?
+              <div class="en-block"><strong>EN:</strong> Why is water used as a coolant in car radiators, and why do coastal cities enjoy a moderate climate?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            पानी की <strong>विशिष्ट ऊष्मा धारिता (4186 J/kgK)</strong> सभी सामान्य द्रवों में सबसे अधिक है! अतः पानी अपना ताप बहुत कम बढ़ाए बिना इंजन से विशाल ऊष्मा सोख लेता है, और समुद्र दिन में धीरे गर्म व रात में धीरे ठंडा होकर <strong>समुद्री व स्थलीय समीर</strong> चलाता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Water has the highest specific heat capacity (4186 J/kgK), absorbing vast heat with minimal temperature rise and moderating coastal temperatures via sea and land breezes.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 11.1 • Why Two Thin Blankets Keep Warmer than One Thick Blanket</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> सर्दियों में एक मोटे कंबल की अपेक्षा <strong>दो पतले कंबल</strong> ओढ़ने पर अधिक गर्मी क्यों लगती है?
+              <div class="en-block"><strong>EN:</strong> Why do two thin blankets stacked together keep you warmer than a single blanket of double thickness?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            दो पतले कंबलों के बीच <strong>स्थिर हवा (Trapped Air)</strong> की एक परत फँस जाती है। हवा ऊष्मा की अत्यंत <strong>कुचालक (Bad Conductor)</strong> होती है, जो शरीर की ऊष्मा को बाहर निकलने से रोक देती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>A layer of <strong>trapped air</strong> gets enclosed between the two thin blankets; air is an excellent thermal insulator that blocks body heat loss.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Are Bottoms of Cooking Utensils Blackened & Copper-Clad?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> खाना पकाने के बर्तनों के निचले हिस्से पर <strong>ताँबे की परत</strong> और <strong>काला रंग</strong> क्यों किया जाता है, जबकि चमकदार थर्मस फ्लास्क की दीवारें चाँदी जैसी होती हैं?
+              <div class="en-block"><strong>EN:</strong> Why do cooking pans have blackened copper bottoms, whereas thermos flasks have silvered glass walls?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>ताँबा</strong> ऊष्मा का उत्तम चालक है (शीघ्र ऊष्मा पहुँचाता है) और <strong>काला रंग</strong> ऊष्मा का उत्तम अवशोषक है (किरचॉफ नियम)।<br>• <strong>थर्मस फ्लास्क</strong> में निर्वात चालन–संवहन रोकता है और <strong>चाँदी जैसी चमकदार दीवारें</strong> विकिरण को परावर्तित कर अंदर की ऊष्मा बाहर नहीं जाने देतीं!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Blackened copper absorbs radiant heat rapidly and conducts it evenly.<br>• In a thermos, vacuum stops conduction/convection while silvered walls reflect thermal radiation.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Greenhouse Effect & Global Warming</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>ग्रीनहाउस प्रभाव (Greenhouse Effect)</strong> भौतिकी के विकिरण नियम से कैसे काम करता है?
+              <div class="en-block"><strong>EN:</strong> How does the Greenhouse Effect work in terms of thermal radiation wavelengths?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            अत्यधिक गर्म सूर्य से आने वाली <strong>छोटी तरंगदैर्घ्य (Visible)</strong> की किरणें वायुमंडल (CO₂/काँच) को पार कर पृथ्वी को गर्म करती हैं। परंतु ठंडी पृथ्वी द्वारा उत्सर्जित <strong>दीर्घ तरंगदैर्घ्य (Infrared)</strong> विकिरण को CO₂ व जलवाष्प बाहर जाने से रोक लेते हैं, जिससे पृथ्वी गर्म बनी रहती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Short-wavelength solar visible light penetrates the atmosphere to warm Earth, while long-wavelength infrared radiation emitted by Earth is trapped by CO₂ and water vapor.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Newton's Law of Cooling Apparatus</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में <strong>न्यूटन शीतलन नियम</strong> के प्रयोग में कैलोरीमीटर के अंदर लगातार <strong>विलोडन (Stirring)</strong> क्यों किया जाता है और ग्राफ का आकार कैसा होता है?
+              <div class="en-block"><strong>EN:</strong> In the Class 11 Physics Lab Newton's Cooling experiment, why is the hot water continuously stirred and what is the shape of the cooling curve?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • विलोडन से पूरे द्रव का ताप एकसमान बना रहता है ताकि थर्मामीटर सही औसत ताप पढ़ सके।<br>• ताप T बनाम समय t का ग्राफ <strong>चरघातांकी रूप से घटता वक्र (Exponential Decay)</strong> होता है, जो अनंत समय पर कमरे के ताप T₀ के समानांतर हो जाता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Continuous stirring keeps temperature uniform throughout the liquid.<br>• The T vs t plot is an <strong>exponential decay curve</strong> approaching room temperature T₀ asymptotically.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Good Absorbers are Good Emitters (Kirchhoff's Law)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक काली गेंद और एक चमकदार सफेद गेंद को <strong>500°C</strong> तक गर्म करके अंधेरे कमरे में रखा जाए, तो कौन-सी गेंद <strong>अधिक चमकेगी</strong> और कौन पहले ठंडी होगी?
+              <div class="en-block"><strong>EN:</strong> A black ball and a shiny white ball are heated to 500°C and placed in a dark room. Which one glows brighter and cools faster?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            किरचॉफ के नियम के अनुसार <strong>अच्छे अवशोषक ही अच्छे उत्सर्जक होते हैं (e = a)</strong>! अतः <strong>काली गेंद अधिक तेज़ी से विकिरण उत्सर्जित करके अधिक चमकेगी</strong> और पहले ठंडी होगी।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>By Kirchhoff's Law (good absorbers are good emitters, e = a), the <strong>black ball glows brighter</strong> and cools faster in the dark!</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व न्यूटन शीतलन लैब वाइवा (Newton's Cooling Lab Viva) उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Newton's Cooling Lab Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 10 (द्रव्य के तापीय गुण) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 10 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 10: Thermal Properties of Matter — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch10Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch10_thermal_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D BIMETALLIC STRIP & ANOMALOUS WATER 4°C DENSITY LAB
+  // ============================================================================
+  let expTab = 'bi', exProg = 0.55, exPlaying = false;
+  function setExpTab(t) {
+    expTab = t;
+    document.getElementById('exTab_bi').classList.toggle('active', t === 'bi');
+    document.getElementById('exTab_water').classList.toggle('active', t === 'water');
+    drawExpSim();
+  }
+  function toggleExPlay() { if (!exPlaying && exProg >= 1) exProg = 0; exPlaying = !exPlaying; syncPlayBtn('exPlayBtn', exPlaying, '▶ Heat'); }
+  function scrubEx(v) { exPlaying = false; syncPlayBtn('exPlayBtn', false, '▶ Heat'); exProg = (+v) / 100; drawExpSim(); }
+  function stepEx(d) { const nv = Math.max(0, Math.min(100, Math.round(exProg * 100) + d)); document.getElementById('exScrub').value = nv; scrubEx(nv); }
+  function drawExpSim() {
+    const c = document.getElementById('expCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('expReadout');
+    document.getElementById('exScrub').value = Math.round(exProg * 100);
+
+    if (expTab === 'bi') {
+      const T = 25 + exProg * 200; // 25°C to 225°C
+      const dT = T - 25;
+      document.getElementById('exScrubLbl').textContent = 'T = ' + Math.round(T) + '°C';
+
+      const wX = 56, midY = c.height * 0.54, stripL = c.width * 0.58;
+      // Fixed Clamp
+      ctx.fillStyle = '#475569'; ctx.fillRect(20, midY - 40, 36, 80);
+      // Bimetallic Strip: Top Brass (alpha=19e-6, expands MORE -> outer curve!), Bottom Steel (alpha=12e-6 -> inner curve!)
+      const bend = exProg * 78;
+      // Brass layer (Gold, Top)
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 10; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.moveTo(wX, midY - 5); ctx.quadraticCurveTo(wX + stripL * 0.55, midY - 5 + bend * 0.35, wX + stripL, midY - 5 + bend); ctx.stroke();
+      // Steel layer (Cyan/Silver, Bottom)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(wX, midY + 5); ctx.quadraticCurveTo(wX + stripL * 0.55, midY + 5 + bend * 0.35, wX + stripL, midY + 5 + bend); ctx.stroke();
+
+      // Flame when hot
+      if (exProg > 0.1) {
+        for (let fx = wX + 60; fx < wX + stripL - 40; fx += 75) {
+          ctx.fillStyle = 'rgba(249,115,22,0.85)';
+          ctx.beginPath(); ctx.moveTo(fx - 10, c.height - 16); ctx.lineTo(fx + 10, c.height - 16); ctx.lineTo(fx, c.height - 16 - 24 * exProg); ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Top: Brass (α = 19×10⁻⁶, Expands MORE → Outer Arc!)', 16, 22);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('Bottom: Steel (α = 12×10⁻⁶ → Bends toward Steel!)', 16, 38);
+
+      rd.innerHTML = `<div class="readout-item"><small>तापमान (T)</small><strong style="color:var(--coral)">${Math.round(T)}°C (${Math.round(T*9/5+32)}°F)</strong></div><div class="readout-item"><small>मुड़ाव दिशा</small><strong style="color:var(--cyan)">Towards Steel (कम α)</strong></div>`;
+    } else {
+      const T = exProg * 10; // 0°C to 10°C
+      const rho = 1000 - 0.08 * (T - 4) * (T - 4); // peaks sharply at 4°C!
+      document.getElementById('exScrubLbl').textContent = 'T = ' + T.toFixed(1) + '°C';
+
+      // Left 38%: Frozen Lake Cutaway (Ice 0°C on top, 4°C at bottom protecting fish!)
+      const lx = 14, lw = c.width * 0.34, topY = 22, botY = c.height - 20;
+      const lg = ctx.createLinearGradient(0, topY, 0, botY);
+      lg.addColorStop(0, '#bae6fd'); lg.addColorStop(0.22, '#38bdf8'); lg.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = lg; ctx.fillRect(lx, topY, lw, botY - topY);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(lx, topY, lw, 26); // Ice crust!
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🧊 Ice 0°C (Floats)', lx + 12, topY + 17);
+      ctx.fillStyle = '#facc15'; ctx.fillText('1°C → 2°C → 3°C', lx + 14, topY + 62);
+      ctx.fillStyle = '#34d399'; ctx.fillText('🐟 4°C Liquid (Max ρ!)', lx + 10, botY - 16);
+
+      // Right 58%: Density vs Temperature Graph (Peak at 4°C!)
+      const ox = c.width * 0.44, oy = c.height - 26, gw = c.width - ox - 18, gh = oy - 24;
+      const gx = (tv) => ox + (tv / 10) * gw, gy = (rv) => oy - ((rv - 996.5) / 4.0) * gh;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+      [0, 4, 8, 10].forEach(tv => ctx.fillText(tv + '°C', gx(tv) - 8, oy + 14));
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const tv = (i / 50) * 10, rv = 1000 - 0.08 * (tv - 4) * (tv - 4);
+        if (i === 0) ctx.moveTo(gx(tv), gy(rv)); else ctx.lineTo(gx(tv), gy(rv));
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(T), gy(rho), 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Peak Density @ 4°C!', gx(4) - 42, 26);
+
+      rd.innerHTML = `<div class="readout-item"><small>जल का ताप (T)</small><strong style="color:var(--cyan)">${T.toFixed(1)}°C</strong></div><div class="readout-item"><small>जल का घनत्व (ρ)</small><strong style="color:${Math.abs(T-4)<0.4?'var(--green)':'var(--yellow)'}">${rho.toFixed(2)} kg/m³</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 2: 3D CALORIMETRY MIXING CHAMBER LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  const calMats = { cu: { name: 'Copper', c: 390, col: '#f97316' }, fe: { name: 'Iron', c: 450, col: '#94a3b8' }, al: { name: 'Aluminium', c: 900, col: '#cbd5e1' } };
+  let calMat = 'cu', clProg = 0.6, clPlaying = false;
+  function setCalMat(m) {
+    calMat = m;
+    ['cu', 'fe', 'al'].forEach(k => document.getElementById('clTab_' + k).classList.toggle('active', k === m));
+    drawCalSim();
+  }
+  function toggleClPlay() { if (!clPlaying && clProg >= 1) clProg = 0; clPlaying = !clPlaying; syncPlayBtn('clPlayBtn', clPlaying, '▶ Drop Metal'); }
+  function scrubCl(v) { clPlaying = false; syncPlayBtn('clPlayBtn', false, '▶ Drop Metal'); clProg = (+v) / 100; drawCalSim(); }
+  function stepCl(d) { const nv = Math.max(0, Math.min(100, Math.round(clProg * 100) + d)); document.getElementById('clScrub').value = nv; scrubCl(nv); }
+  function drawCalSim() {
+    const mt = calMats[calMat], mM = +document.getElementById('clM').value, Thot = +document.getElementById('clThot').value;
+    const mW = 1.0, cW = 4186, Tw0 = 20;
+    const Teq = (mM * mt.c * Thot + mW * cW * Tw0) / (mM * mt.c + mW * cW);
+    const decay = Math.exp(-clProg * 4.2);
+    const TnowM = Teq + (Thot - Teq) * decay, TnowW = Teq - (Teq - Tw0) * decay;
+
+    document.getElementById('clThotVal').textContent = Thot + '°C';
+    document.getElementById('clMVal').textContent = mM.toFixed(1) + ' kg';
+    document.getElementById('clNowT').textContent = `${TnowM.toFixed(1)}°C / ${TnowW.toFixed(1)}°C`;
+    document.getElementById('clTeq').textContent = Teq.toFixed(1) + '°C';
+    document.getElementById('clScrub').value = Math.round(clProg * 100);
+    document.getElementById('clScrubLbl').textContent = 'Mix: ' + Math.round(clProg * 100) + '%';
+
+    const c = document.getElementById('calCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 36%: Insulated Calorimeter Beaker with Water & Submerged Metal Block
+    const bx = c.width * 0.18, bW = 104, bTop = 44, bBot = c.height - 20;
+    ctx.fillStyle = 'rgba(2,132,199,0.45)'; ctx.fillRect(bx - bW / 2, bTop + 26, bW, bBot - bTop - 26);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.strokeRect(bx - bW / 2, bTop, bW, bBot - bTop);
+    // Hot metal block glowing red->cool
+    const glow = Math.max(0, (TnowM - 20) / 280);
+    ctx.fillStyle = `rgb(${Math.round(120 + glow * 135)}, ${Math.round(110 - glow * 50)}, ${Math.round(110 - glow * 80)})`;
+    const mY = clProg < 0.08 ? (14 + clProg * 1200) : (bBot - 52);
+    ctx.fillRect(bx - 22, Math.min(bBot - 52, mY), 44, 44);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(mt.name, bx, Math.min(bBot - 52, mY) + 26); ctx.textAlign = 'left';
+
+    // Right 60%: Convergence Graph T_metal(t) (Red) & T_water(t) (Blue) -> T_eq (Green!)
+    const ox = c.width * 0.42, oy = c.height - 26, gw = c.width - ox - 16, gh = oy - 22;
+    const gx = (u) => ox + u * gw, gy = (tv) => oy - (tv / 310) * gh;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    // T_eq dashed line
+    ctx.strokeStyle = '#34d399'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ox, gy(Teq)); ctx.lineTo(ox + gw, gy(Teq)); ctx.stroke(); ctx.setLineDash([]);
+    // Curves
+    const plot = (fn, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) { const u = i / 40; if (i === 0) ctx.moveTo(gx(u), gy(fn(u))); else ctx.lineTo(gx(u), gy(fn(u))); }
+      ctx.stroke();
+    };
+    plot((u) => Teq + (Thot - Teq) * Math.exp(-u * 4.2), '#fb7185');
+    plot((u) => Teq - (Teq - Tw0) * Math.exp(-u * 4.2), '#38bdf8');
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(clProg), gy(TnowM), 5.5, 0, Math.PI * 2); ctx.arc(gx(clProg), gy(TnowW), 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`T_eq = ${Teq.toFixed(1)}°C`, ox + gw - 82, Math.max(28, gy(Teq) - 6));
+  }
+
+  // ============================================================================
+  // SIM 3: 3D ICE -> WATER -> STEAM PHASE HEATING CURVE (RESIZABLE Q-AXIS!)
+  // ============================================================================
+  let phProg = 0.15, phPlaying = false;
+  function togglePhPlay() { if (!phPlaying && phProg >= 1) phProg = 0; phPlaying = !phPlaying; syncPlayBtn('phPlayBtn', phPlaying, '▶ Supply Heat'); }
+  function scrubPh(v) { phPlaying = false; syncPlayBtn('phPlayBtn', false, '▶ Supply Heat'); phProg = (+v) / 100; drawPhaseSim(); }
+  function stepPh(d) { const nv = Math.max(0, Math.min(100, Math.round(phProg * 100) + d)); document.getElementById('phScrub').value = nv; scrubPh(nv); }
+  function evalPhase(Q) {
+    // 1 g ice starting at -20 C:
+    // 0..10 cal: ice -20->0 (c=0.5)
+    // 10..90 cal: melting at 0 C (Lf=80)
+    // 90..190 cal: water 0->100 (c=1.0)
+    // 190..730 cal: boiling at 100 C (Lv=540)
+    // >730 cal: steam >100 (c=0.5)
+    if (Q <= 10) return { T: -20 + 2 * Q, st: '🧊 Solid Ice', use: 'KE↑ (Temp rises)' };
+    if (Q <= 90) return { T: 0, st: '🧊+💧 Melting (0°C)', use: 'PE↑ (Latent L_f)' };
+    if (Q <= 190) return { T: Q - 90, st: '💧 Liquid Water', use: 'KE↑ (Temp rises)' };
+    if (Q <= 730) return { T: 100, st: '💧+💨 Boiling (100°C)', use: 'PE↑ (Latent L_v)' };
+    return { T: 100 + (Q - 730) * 2, st: '💨 Superheated Steam', use: 'KE↑ (Temp rises)' };
+  }
+  function drawPhaseSim() {
+    const qMax = Math.max(200, +document.getElementById('phQMax').value || 750);
+    const Q = phProg * qMax, cur = evalPhase(Q);
+    document.getElementById('phState').textContent = cur.st;
+    document.getElementById('phT').textContent = cur.T.toFixed(1) + '°C';
+    document.getElementById('phUse').textContent = cur.use;
+    document.getElementById('phScrub').value = Math.round(phProg * 100);
+    document.getElementById('phScrubLbl').textContent = 'Q = ' + Math.round(Q) + ' cal/g';
+
+    const c = document.getElementById('phaseCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    const ox = 48, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 22;
+    const gx = (q) => ox + (Math.min(q, qMax) / qMax) * gw;
+    const gy = (t) => oy - ((Math.min(130, Math.max(-30, t)) + 30) / 160) * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    [0, 100].forEach(tv => {
+      ctx.beginPath(); ctx.moveTo(ox, gy(tv)); ctx.lineTo(ox + gw, gy(tv)); ctx.stroke();
+      ctx.fillText(tv + '°C', 6, gy(tv) + 4);
+    });
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 6, oy); ctx.stroke();
+    ctx.fillText('Heat Added Q (cal/g) → ' + qMax, ox + gw - 135, oy + 16);
+
+    // Classic Piecewise Phase Curve
+    const pts = [[0, -20], [10, 0], [90, 0], [190, 100], [730, 100], [Math.max(750, qMax), 100 + (Math.max(750, qMax) - 730) * 2]];
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+    pts.forEach(([qv, tv], i) => {
+      if (i === 0) ctx.moveTo(gx(qv), gy(tv)); else ctx.lineTo(gx(qv), gy(tv));
+    });
+    ctx.stroke();
+
+    // Highlight Melting & Boiling Plateaus!
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('L_f = 80', gx(45) - 18, gy(0) - 8);
+    if (qMax >= 450) ctx.fillText('L_v = 540 cal/g (Huge Plateau!)', gx(Math.min(440, qMax * 0.65)) - 60, gy(100) - 8);
+
+    ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(gx(Q), gy(cur.T), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  // ============================================================================
+  // SIM 4: 3D COMPOSITE ROD THERMAL CONDUCTION & JUNCTION TEMP LAB
+  // ============================================================================
+  let condMode = 'series', cdTick = 0, cdPlaying = true;
+  function setCondMode(m) {
+    condMode = m;
+    document.getElementById('cdTab_ser').classList.toggle('active', m === 'series');
+    document.getElementById('cdTab_par').classList.toggle('active', m === 'parallel');
+    drawCondSim();
+  }
+  function toggleCdPlay() { cdPlaying = !cdPlaying; syncPlayBtn('cdPlayBtn', cdPlaying); }
+  function scrubCd(v) { document.getElementById('cdScrub').value = v; drawCondSim(); }
+  function stepCd(d) { const sl = document.getElementById('cdScrub'); sl.value = Math.max(0, Math.min(100, (+sl.value) + d)); drawCondSim(); }
+  function drawCondSim() {
+    const K1 = +document.getElementById('cdK1').value, K2 = +document.getElementById('cdK2').value;
+    const pct = (+document.getElementById('cdScrub').value) / 100; // probe position along rod (0..1)
+    const T1 = 100, T2 = 0;
+    const Keq = condMode === 'series' ? (2 * K1 * K2) / (K1 + K2) : (K1 + K2) / 2;
+    const Tj = (K1 * T1 + K2 * T2) / (K1 + K2);
+    const Tprobe = condMode === 'series'
+      ? (pct <= 0.5 ? (T1 - (T1 - Tj) * (pct / 0.5)) : (Tj - (Tj - T2) * ((pct - 0.5) / 0.5)))
+      : (T1 - (T1 - T2) * pct);
+
+    document.getElementById('cdK1Val').textContent = 'K₁=' + K1;
+    document.getElementById('cdK2Val').textContent = 'K₂=' + K2;
+    document.getElementById('cdKeq').textContent = Keq.toFixed(1) + ' W/mK';
+    document.getElementById('cdTj').textContent = (condMode === 'series' && Math.abs(pct - 0.5) < 0.04) ? `${Tj.toFixed(1)}°C (Junction!)` : `${Tprobe.toFixed(1)}°C`;
+    document.getElementById('cdH').textContent = (Keq * 1.0).toFixed(0) + ' W (rel)';
+    document.getElementById('cdScrubLbl').textContent = 'x = ' + Math.round(pct * 100) + '%';
+
+    const c = document.getElementById('condCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const xL = 62, xR = c.width - 62, span = xR - xL, midY = c.height * 0.52;
+    // Hot Bath (100°C Left) & Ice Bath (0°C Right)
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(14, 34, 48, c.height - 68);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(xR, 34, 48, c.height - 68);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('100°C', 20, midY + 4); ctx.fillText('0°C', xR + 12, midY + 4);
+
+    if (condMode === 'series') {
+      const midX = (xL + xR) / 2;
+      const g1 = ctx.createLinearGradient(xL, 0, midX, 0);
+      g1.addColorStop(0, '#ef4444'); g1.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = g1; ctx.fillRect(xL, midY - 26, span / 2, 52);
+      const g2 = ctx.createLinearGradient(midX, 0, xR, 0);
+      g2.addColorStop(0, '#f59e0b'); g2.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = g2; ctx.fillRect(midX, midY - 26, span / 2, 52);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(xL, midY - 26, span / 2, 52); ctx.strokeRect(midX, midY - 26, span / 2, 52);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('Rod 1 (K₁=' + K1 + ')', xL + 16, midY + 4); ctx.fillText('Rod 2 (K₂=' + K2 + ')', midX + 16, midY + 4);
+      ctx.fillStyle = '#facc15'; ctx.fillText(`Junction T_j = ${Tj.toFixed(1)}°C`, midX - 48, midY - 34);
+    } else {
+      const g = ctx.createLinearGradient(xL, 0, xR, 0);
+      g.addColorStop(0, '#ef4444'); g.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = g;
+      ctx.fillRect(xL, midY - 46, span, 36); ctx.fillRect(xL, midY + 10, span, 36);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.strokeRect(xL, midY - 46, span, 36); ctx.strokeRect(xL, midY + 10, span, 36);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('Top Rod (K₁=' + K1 + ')', xL + 20, midY - 24); ctx.fillText('Bottom Rod (K₂=' + K2 + ')', xL + 20, midY + 32);
+    }
+
+    // Animated Heat Photons flowing left->right
+    for (let k = 0; k < 6; k++) {
+      const fx = xL + (((k / 6) + cdTick * 0.012) % 1) * span;
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(fx, midY, 4, 0, Math.PI * 2); ctx.fill();
+    }
+    // Thermometer Probe Pin at pct
+    const prX = xL + pct * span;
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(prX, 18); ctx.lineTo(prX, c.height - 16); ctx.stroke();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`🌡️ ${Tprobe.toFixed(1)}°C`, Math.min(c.width - 78, prX + 6), c.height - 18);
+  }
+
+  // ============================================================================
+  // SIM 5: 3D BLACKBODY STAR & RESIZABLE WIEN RADIATION SPECTRUM LAB
+  // ============================================================================
+  let rdPlaying = false;
+  function toggleRdPlay() {
+    const sl = document.getElementById('rdT');
+    if (!rdPlaying && +sl.value >= 10000) sl.value = 2000;
+    rdPlaying = !rdPlaying; syncPlayBtn('rdPlayBtn', rdPlaying, '▶ Heat Star');
+  }
+  function scrubRad(v) { rdPlaying = false; syncPlayBtn('rdPlayBtn', false, '▶ Heat Star'); document.getElementById('rdT').value = v; drawRadSim(); }
+  function stepRd(d) { const sl = document.getElementById('rdT'); sl.value = Math.max(2000, Math.min(10000, (+sl.value) + d)); scrubRad(sl.value); }
+  function drawRadSim() {
+    const T = +document.getElementById('rdT').value, lMax = Math.max(800, +document.getElementById('rdLMax').value || 2000);
+    const lamNm = (2.898e6) / T; // nm
+    const pRel = Math.pow(T / 5800, 4);
+    const starCol = T < 3800 ? '#f87171' : (T < 5400 ? '#fb923c' : (T < 6800 ? '#fef08a' : '#7dd3fc'));
+    const colLbl = T < 3800 ? '🔴 Red Giant' : (T < 5400 ? '🟠 Orange' : (T < 6800 ? '☀️ Yellow-White' : '🔵 Blue-Hot Star!'));
+
+    document.getElementById('rdLam').textContent = Math.round(lamNm) + ' nm' + (lamNm > 700 ? ' (IR)' : (lamNm < 400 ? ' (UV)' : ' (Visible)'));
+    document.getElementById('rdPow').textContent = pRel.toFixed(2) + '× Sun';
+    document.getElementById('rdCol').textContent = colLbl;
+    document.getElementById('rdScrubLbl').textContent = 'T = ' + T + ' K';
+
+    const c = document.getElementById('radCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 28%: Glowing 3D Blackbody Star changing color with T!
+    const sx = c.width * 0.14, sy = c.height * 0.52;
+    const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 48);
+    sg.addColorStop(0, '#fff'); sg.addColorStop(0.45, starCol); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 48, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = starCol; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(T + ' K', sx, sy + 64); ctx.textAlign = 'left';
+
+    // Right 68%: Planck / Wien Spectrum (I vs lambda) with Visible Rainbow Band (400–700 nm)!
+    const ox = c.width * 0.32, oy = c.height - 26, gw = c.width - ox - 16, gh = oy - 24;
+    const gx = (l) => ox + (Math.min(l, lMax) / lMax) * gw;
+
+    // Visible Spectrum Rainbow Strip (400..700 nm)
+    const rg = ctx.createLinearGradient(gx(400), 0, gx(700), 0);
+    rg.addColorStop(0, 'rgba(139,92,246,0.28)'); rg.addColorStop(0.35, 'rgba(56,189,248,0.28)');
+    rg.addColorStop(0.6, 'rgba(52,211,153,0.28)'); rg.addColorStop(0.8, 'rgba(250,204,21,0.28)'); rg.addColorStop(1, 'rgba(244,63,94,0.28)');
+    ctx.fillStyle = rg; ctx.fillRect(gx(400), 20, gx(700) - gx(400), gh);
+
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => ctx.fillText(Math.round(lMax * f) + 'nm', ox + f * gw - 12, oy + 14));
+
+    // Normalized Planck Curve shape peaking cleanly at lamNm!
+    const planck = (lNm, temp) => {
+      const l = lNm * 1e-9, hc_k = 0.014388;
+      const ex = hc_k / (l * temp);
+      if (ex > 80) return 0;
+      return 1 / (Math.pow(lNm / 500, 5) * (Math.exp(ex) - 1));
+    };
+    const peakVal = planck(lamNm, T) || 1;
+    const heightScale = Math.min(1, 0.22 + 0.78 * Math.pow((T - 1500) / 8500, 1.3));
+    ctx.strokeStyle = starCol; ctx.lineWidth = 3.5; ctx.beginPath();
+    for (let i = 1; i <= 80; i++) {
+      const lv = (i / 80) * lMax, iv = (planck(lv, T) / peakVal) * heightScale;
+      const py = oy - Math.min(1, iv) * gh;
+      if (i === 1) ctx.moveTo(gx(lv), py); else ctx.lineTo(gx(lv), py);
+    }
+    ctx.stroke();
+
+    // Vertical λ_m peak indicator
+    if (lamNm <= lMax) {
+      const pkX = gx(lamNm), pkY = oy - heightScale * gh;
+      ctx.strokeStyle = '#facc15'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pkX, pkY); ctx.lineTo(pkX, oy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(pkX, pkY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(`λ_m = ${Math.round(lamNm)} nm`, Math.min(c.width - 96, pkX + 6), Math.max(28, pkY));
+    }
+  }
+
+  // ============================================================================
+  // SIM 6: 3D HOT COFFEE CUP & RESIZABLE NEWTON COOLING CURVE LAB
+  // ============================================================================
+  let ncProg = 0.35, ncPlaying = false;
+  function toggleNcPlay() { if (!ncPlaying && ncProg >= 1) ncProg = 0; ncPlaying = !ncPlaying; syncPlayBtn('ncPlayBtn', ncPlaying, '▶ Cool Down'); }
+  function scrubNc(v) { ncPlaying = false; syncPlayBtn('ncPlayBtn', false, '▶ Cool Down'); ncProg = (+v) / 100; drawNcSim(); }
+  function stepNc(d) { const nv = Math.max(0, Math.min(100, Math.round(ncProg * 100) + d)); document.getElementById('ncScrub').value = nv; scrubNc(nv); }
+  function drawNcSim() {
+    const tMax = Math.max(10, +document.getElementById('ncTMax').value || 30);
+    const T0 = +document.getElementById('ncT0').value, Ti = +document.getElementById('ncTi').value, K = +document.getElementById('ncK').value;
+    const t = ncProg * tMax, Tnow = T0 + (Ti - T0) * Math.exp(-K * t), diff = Tnow - T0, rate = K * diff;
+
+    document.getElementById('ncTiVal').textContent = Ti + '°C';
+    document.getElementById('ncKVal').textContent = 'K=' + K.toFixed(2);
+    document.getElementById('ncTnow').textContent = Tnow.toFixed(1) + '°C';
+    document.getElementById('ncDiff').textContent = diff.toFixed(1) + '°C';
+    document.getElementById('ncRate').textContent = rate.toFixed(2) + ' °C/min';
+    document.getElementById('ncScrub').value = Math.round(ncProg * 100);
+    document.getElementById('ncScrubLbl').textContent = 't = ' + t.toFixed(1) + ' m';
+
+    const c = document.getElementById('ncCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 30%: Steaming Coffee Mug (steam fades as T approaches T0!)
+    const mx = c.width * 0.15, my = c.height - 32;
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(mx - 28, my - 64, 56, 64);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx + 28, my - 34, 15, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+    const steamAlpha = Math.min(0.85, diff / 60);
+    if (steamAlpha > 0.08) {
+      ctx.strokeStyle = `rgba(226,232,240,${steamAlpha.toFixed(2)})`; ctx.lineWidth = 3;
+      [-14, 0, 14].forEach(dx => {
+        ctx.beginPath(); ctx.moveTo(mx + dx, my - 72); ctx.quadraticCurveTo(mx + dx - 8, my - 92, mx + dx + 6, my - 110); ctx.stroke();
+      });
+    }
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(Tnow.toFixed(1) + '°C', mx, my - 28); ctx.textAlign = 'left';
+
+    // Right 66%: Resizable Exponential Cooling Curve T(t) -> T0
+    const ox = c.width * 0.34, oy = c.height - 26, gw = c.width - ox - 16, gh = oy - 22;
+    const gx = (tt) => ox + (tt / tMax) * gw, gy = (tv) => oy - (tv / 105) * gh;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('100°C', ox - 34, gy(100) + 4); ctx.fillText(tMax + 'm', ox + gw - 22, oy + 14);
+    // Room temp asymptote T0
+    ctx.strokeStyle = '#34d399'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ox, gy(T0)); ctx.lineTo(ox + gw, gy(T0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#34d399'; ctx.fillText('Room T₀ = ' + T0 + '°C', ox + gw - 92, gy(T0) - 6);
+
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3.5; ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const tt = (i / 50) * tMax, tv = T0 + (Ti - T0) * Math.exp(-K * tt);
+      if (i === 0) ctx.moveTo(gx(tt), gy(tv)); else ctx.lineTo(gx(tt), gy(tv));
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(t), gy(Tnow), 6.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D ICE (0°C) + STEAM (100°C) MIXING SOLVER LAB
+  // ============================================================================
+  let mxProg = 0.75, mxPlaying = false;
+  function scrollToMixSim() { document.getElementById('mixSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleMxPlay() { if (!mxPlaying && mxProg >= 1) mxProg = 0; mxPlaying = !mxPlaying; syncPlayBtn('mxPlayBtn', mxPlaying, '▶ Mix Now'); }
+  function scrubMx(v) { mxPlaying = false; syncPlayBtn('mxPlayBtn', false, '▶ Mix Now'); mxProg = (+v) / 100; drawMixSim(); }
+  function stepMx(d) { const nv = Math.max(0, Math.min(100, Math.round(mxProg * 100) + d)); document.getElementById('mxScrub').value = nv; scrubMx(nv); }
+  function drawMixSim() {
+    const mI = +document.getElementById('mxIce').value, mS = +document.getElementById('mxStm').value;
+    document.getElementById('mxIceVal').textContent = mI + ' g';
+    document.getElementById('mxStmVal').textContent = mS + ' g';
+    document.getElementById('mxScrub').value = Math.round(mxProg * 100);
+    document.getElementById('mxScrubLbl').textContent = 'Mix: ' + Math.round(mxProg * 100) + '%';
+
+    // Exact Physics Calorimetry Solver (Ice 0°C + Steam 100°C)
+    const QmeltAll = mI * 80, Qheat100 = QmeltAll + mI * 100; // cal
+    const QcondAll = mS * 540, Qcool0 = QcondAll + mS * 100; // cal
+    let Tf, compTxt, iceLeft = 0, waterFin = 0, steamLeft = 0;
+    if (QcondAll >= Qheat100) {
+      Tf = 100; const mCond = Qheat100 / 540;
+      waterFin = mI + mCond; steamLeft = mS - mCond;
+      compTxt = `${waterFin.toFixed(1)}g Water + ${steamLeft.toFixed(1)}g Steam`;
+    } else if (Qcool0 <= QmeltAll) {
+      Tf = 0; const mMelted = Qcool0 / 80;
+      iceLeft = mI - mMelted; waterFin = mS + mMelted;
+      compTxt = `${iceLeft.toFixed(1)}g Ice + ${waterFin.toFixed(1)}g Water`;
+    } else {
+      // All ice melts & all steam condenses to liquid water at 0 < Tf < 100!
+      // mI*80 + mI*Tf = mS*540 + mS*(100 - Tf) => (mI + mS) Tf = 640*mS - 80*mI
+      Tf = (640 * mS - 80 * mI) / (mI + mS);
+      waterFin = mI + mS;
+      compTxt = `100% Water (${waterFin.toFixed(0)}g @ ${Tf.toFixed(1)}°C)`;
+    }
+    document.getElementById('mxTf').textContent = Tf.toFixed(1) + '°C';
+    document.getElementById('mxComp').textContent = compTxt;
+
+    const c = document.getElementById('mixCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Animated Beaker showing Ice Cubes + Water + Steam transitioning to Final State!
+    const cx = c.width * 0.5, bW = 190, bTop = 32, bBot = c.height - 16;
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(cx - bW / 2, bTop, bW, bBot - bTop);
+    const curIce = mI * (1 - mxProg) + iceLeft * mxProg;
+    const curWater = waterFin * mxProg;
+    const curSteam = mS * (1 - mxProg) + steamLeft * mxProg;
+    const tot = mI + mS;
+
+    // Water Level
+    const wH = Math.min(105, (curWater / tot) * 105);
+    ctx.fillStyle = Tf > 70 ? 'rgba(249,115,22,0.45)' : 'rgba(56,189,248,0.48)';
+    ctx.fillRect(cx - bW / 2 + 2, bBot - wH - 2, bW - 4, wH);
+    // Ice Cubes floating
+    if (curIce > 0.3) {
+      const sz = Math.min(34, 14 + (curIce / tot) * 32);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(cx - sz / 2 - 22, bBot - wH - sz * 0.7, sz, sz * 0.7);
+      ctx.fillRect(cx + 12, bBot - wH - sz * 0.65, sz * 0.85, sz * 0.65);
+    }
+    // Steam Clouds above
+    if (curSteam > 0.3) {
+      ctx.fillStyle = 'rgba(226,232,240,0.45)';
+      ctx.beginPath(); ctx.arc(cx - 28, bTop + 26, 16, 0, Math.PI * 2); ctx.arc(cx, bTop + 22, 20, 0, Math.PI * 2); ctx.arc(cx + 28, bTop + 26, 15, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`T_final = ${Tf.toFixed(1)}°C | ${compTxt}`, 16, 22);
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (exPlaying && window.currentSlide === 0) {
+      exProg += 0.008; if (exProg >= 1) { exProg = 1; exPlaying = false; syncPlayBtn('exPlayBtn', false, '▶ Heat'); }
+      drawExpSim();
+    }
+    if (clPlaying && window.currentSlide === 1) {
+      clProg += 0.008; if (clProg >= 1) { clProg = 1; clPlaying = false; syncPlayBtn('clPlayBtn', false, '▶ Drop Metal'); }
+      drawCalSim();
+    }
+    if (phPlaying && window.currentSlide === 2) {
+      phProg += 0.006; if (phProg >= 1) { phProg = 1; phPlaying = false; syncPlayBtn('phPlayBtn', false, '▶ Supply Heat'); }
+      drawPhaseSim();
+    }
+    if (cdPlaying && window.currentSlide === 3) {
+      cdTick += 1; drawCondSim();
+    }
+    if (rdPlaying && window.currentSlide === 4) {
+      const sl = document.getElementById('rdT');
+      const nv = (+sl.value) + 45;
+      if (nv >= 10000) { sl.value = 10000; rdPlaying = false; syncPlayBtn('rdPlayBtn', false, '▶ Heat Star'); }
+      else sl.value = nv;
+      drawRadSim();
+    }
+    if (ncPlaying && window.currentSlide === 5) {
+      ncProg += 0.008; if (ncProg >= 1) { ncProg = 1; ncPlaying = false; syncPlayBtn('ncPlayBtn', false, '▶ Cool Down'); }
+      drawNcSim();
+    }
+    if (mxPlaying && window.currentSlide === 7) {
+      mxProg += 0.009; if (mxProg >= 1) { mxProg = 1; mxPlaying = false; syncPlayBtn('mxPlayBtn', false, '▶ Mix Now'); }
+      drawMixSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch10QuizData = [
+    { q: "किस ताप पर सेल्सियस (°C) और फारेनहाइट (°F) पैमाने एक समान पाठ्यांक देते हैं?", opts: ["0°", "−32°", "−40°", "−273°"], ans: 2, exp: "x/5 = (x − 32)/9 हल करने पर x = −40° प्राप्त होता है।" },
+    { q: "किसी ठोस पदार्थ के रेखीय (α), क्षेत्रीय (β) और आयतन (γ) प्रसार गुणांकों का अनुपात है:", opts: ["1 : 1 : 1", "1 : 2 : 3", "1 : 4 : 9", "3 : 2 : 1"], ans: 1, exp: "समदैशिक ठोसों के लिए β = 2α तथा γ = 3α ⇒ α : β : γ = 1 : 2 : 3।" },
+    { q: "शुद्ध जल का घनत्व किस तापमान पर अधिकतम (1000 kg/m³) होता है?", opts: ["0°C", "4°C", "27°C", "100°C"], ans: 1, exp: "असंगत प्रसार के कारण 0°C से 4°C तक गर्म करने पर जल सिकुड़ता है, अतः 4°C पर घनत्व अधिकतम होता है।" },
+    { q: "0°C की 10 g बर्फ को 100°C की 10 g भाप के साथ मिलाने पर मिश्रण का अंतिम ताप होगा: [NEET]", opts: ["0°C", "50°C", "80°C", "100°C"], ans: 3, exp: "बर्फ को 100°C जल बनने हेतु केवल 1800 cal चाहिए, जबकि भाप के पास 5400 cal है ⇒ अंतिम ताप 100°C!" },
+    { q: "समान आकार की दो छड़ों (K₁ = 60, K₂ = 120 W/mK) को श्रेणीक्रम (Series) में जोड़ने पर तुल्य ऊष्मीय चालकता होगी: [NEET]", opts: ["90 W/mK", "80 W/mK", "180 W/mK", "40 W/mK"], ans: 1, exp: "श्रेणीक्रम में K_s = 2K₁K₂/(K₁+K₂) = (2×60×120)/180 = 80 W/mK।" },
+    { q: "वीन का विस्थापन नियम (λ_m · T = नियत) का उपयोग किसमें किया जाता है?", opts: ["ध्वनि की चाल मापने में", "दूरस्थ तारों का सतही ताप मापने में", "बर्फ पिघलाने में", "दाब मापने में"], ans: 1, exp: "तारों से आने वाले प्रकाश की शिखर तरंगदैर्घ्य λ_m मापकर उनका ताप T = b/λ_m ज्ञात किया जाता है।" },
+    { q: "यदि किसी कृष्णिका गोले की त्रिज्या आधी (R/2) तथा परम ताप दोगुना (2T) कर दें, तो विकिरित शक्ति कितने गुना हो जाएगी? [NEET]", opts: ["2 गुना", "4 गुना", "8 गुना", "16 गुना"], ans: 1, exp: "P ∝ R²T⁴ ⇒ (1/2)² × (2)⁴ = (1/4) × 16 = 4 गुना।" },
+    { q: "एक गर्म पिंड 70°C से 60°C तक ठंडा होने में 5 मिनट लेता है (कमरा 30°C)। 60°C से 50°C तक ठंडा होने में समय लगेगा: [NEET]", opts: ["5 मिनट", "6 मिनट", "7 मिनट", "10 मिनट"], ans: 2, exp: "(70−60)/5 = K(65−30) ⇒ K = 2/35; (60−50)/t = (2/35)(55−30) ⇒ t = 7 मिनट।" },
+    { q: "एक धातु की प्लेट में बने छिद्र को गर्म करने पर छिद्र का व्यास:", opts: ["घटता है", "बढ़ता है (ठीक ठोस धातु की तरह!)", "अपरिवर्तित रहता है", "पहले घटता फिर बढ़ता है"], ans: 1, exp: "ऊष्मीय प्रसार में प्लेट का छिद्र भी Δd = d·α·ΔT से फैलता है।" },
+    { q: "स्टीफन–बोल्ट्ज़मान नियतांक (σ) का SI मात्रक क्या होता है?", opts: ["W / (m²·K)", "W / (m²·K⁴)", "J / (m·K)", "W / K⁴"], ans: 1, exp: "E = σT⁴ ⇒ σ = E / T⁴ ⇒ मात्रक W / (m²·K⁴)।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawExpSim, 40);
+    if (idx === 1) setTimeout(drawCalSim, 40);
+    if (idx === 2) setTimeout(drawPhaseSim, 40);
+    if (idx === 3) setTimeout(drawCondSim, 40);
+    if (idx === 4) setTimeout(drawRadSim, 40);
+    if (idx === 5) setTimeout(drawNcSim, 40);
+    if (idx === 7) setTimeout(drawMixSim, 40);
+  };
+
+  drawExpSim();
+  drawCalSim();
+  drawPhaseSim();
+  drawCondSim();
+  drawRadSim();
+  drawNcSim();
+  drawMixSim();
+  buildQuiz('c11Ch10Quiz', c11Ch10QuizData);
+  animLoop();
+</script>
+</body>
+</html>

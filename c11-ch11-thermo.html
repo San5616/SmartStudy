@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 11: Thermodynamics (ऊष्मागतिकी) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .poly-lab-card {
+    background: var(--panel); border: 1.5px solid var(--green); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .poly-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">⚙️ Ch 11: ऊष्मागतिकी (Thermodynamics)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: ZEROTH LAW, INTERNAL ENERGY & FIRST LAW ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: शून्यवाँ-प्रथम नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: ऊष्मीय साम्य, शून्यवाँ नियम, आंतरिक ऊर्जा तथा प्रथम नियम (First Law)</h2>
+        <div class="en-sub">Zeroth Law (Temp) • Internal Energy U (State Function) • ΔQ = ΔU + PΔV + 3D Piston Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ΔQ = ΔU + ΔW • आदर्श गैस की U केवल T पर निर्भर • Q, W = पथ फलन</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.1 ऊष्मीय साम्य व शून्यवाँ नियम (Zeroth Law → Temperature)" data-subtopic-id="c11_11_1_1">
+            <span class="box-tag">🌡️ शून्यवाँ नियम (Zeroth Law of Thermodynamics) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>यदि निकाय A व B अलग-अलग किसी तीसरे निकाय C के साथ ऊष्मीय साम्य में हैं, तो A और B भी परस्पर ऊष्मीय साम्य में होंगे। यह नियम <strong>ताप (Temperature)</strong> की संकल्पना देता है।</p>
+            <div class="en-block">If systems A and B are each in thermal equilibrium with C, they are in thermal equilibrium with each other. This defines <strong>Temperature</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="11.2 ऊष्मागतिकी का प्रथम नियम (ΔQ = ΔU + ΔW = ऊर्जा संरक्षण)" data-subtopic-id="c11_11_1_2">
+            <span class="box-tag">🔥 प्रथम नियम (First Law — Energy Conservation!)</span>
+            <div class="big-formula">ΔQ = ΔU + ΔW &nbsp;|&nbsp; ΔW = ∫ P dV</div>
+            <ul>
+              <li><strong>ΔQ (+ve):</strong> निकाय को ऊष्मा दी गई | <strong>(−ve):</strong> ऊष्मा निकली</li>
+              <li><strong>ΔW (+ve):</strong> गैस द्वारा प्रसार कार्य (V↑) | <strong>(−ve):</strong> गैस पर संपीडन (V↓)</li>
+              <li><strong>ΔU:</strong> केवल ताप T पर निर्भर (<strong>अवस्था फलन</strong>): <span class="dim-code">ΔU = n C_v ΔT</span></li>
+            </ul>
+          </div>
+
+          <div class="box alert" data-subtopic="11.3 अवस्था फलन (U, P, V, T) बनाम पथ फलन (Q, W)" data-subtopic-id="c11_11_1_3">
+            <span class="box-tag">🧭 NEET Golden Distinction</span>
+            <p><strong>U, P, V, T</strong> अवस्था फलन हैं (केवल प्रारंभिक व अंतिम बिंदु पर निर्भर)। <strong>Q व W</strong> पथ फलन हैं (P–V वक्र के रास्ते पर निर्भर)! </p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔥 3D Gas Piston–Cylinder First Law Audit Lab (ΔQ = ΔU + W)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="flTab_free" onclick="setFlMode('isobaric')">🔥 Free Piston (P=const)</button>
+              <button class="sim-tab" id="flTab_lock" onclick="setFlMode('isochoric')">🔒 Locked (V=const)</button>
+            </div>
+          </div>
+          <canvas id="flCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="flPlayBtn" onclick="toggleFlPlay()">▶ Heat Gas</button>
+            <button class="sc-btn" onclick="stepFl(-5)">⏮</button>
+            <input type="range" id="flScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubFl(this.value)">
+            <button class="sc-btn" onclick="stepFl(5)">⏭</button>
+            <span class="sc-lbl" id="flScrubLbl">Q = 350 J</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>दी गई ऊष्मा (ΔQ)</small><strong id="flQ" style="color:var(--coral)">+350 J</strong></div>
+            <div class="readout-item"><small>आंतरिक ऊर्जा (ΔU)</small><strong id="flU" style="color:var(--yellow)">+250 J</strong></div>
+            <div class="readout-item"><small>प्रसार कार्य (W)</small><strong id="flW" style="color:var(--green)">+100 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>शून्यवाँ नियम ताप परिभाषित करता है। प्रथम नियम: <strong>ΔQ = ΔU + ΔW</strong> (ऊर्जा संरक्षण)। आदर्श गैस में <strong>ΔU = nC_vΔT</strong> अवस्था फलन है, जबकि Q व W पथ फलन हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊष्मागतिकी का शून्यवाँ नियम (Zeroth Law) और प्रथम नियम (ΔQ = ΔU + ΔW) लिखें। ये किन भौतिक राशियों को परिभाषित करते हैं?<div class="en-block">State the Zeroth Law and First Law of Thermodynamics (ΔQ = ΔU + ΔW). Which physical concepts do they define?</div></li><li>आंतरिक ऊर्जा (U) को अवस्था फलन (State Function) तथा ऊष्मा (Q) व कार्य (W) को पथ फलन (Path Function) क्यों कहा जाता है?<div class="en-block">Why is Internal Energy (U) called a state function while Heat (Q) and Work (W) are path functions?</div></li><li>एक गैस निकाय को 500 J ऊष्मा दी जाती है और गैस फैलकर 180 J कार्य करती है। आंतरिक ऊर्जा में परिवर्तन ΔU ज्ञात करें। (उत्तर: +320 J)<div class="en-block">A gas system absorbs 500 J of heat and expands doing 180 J of work. Find the change in internal energy ΔU. (Ans: +320 J)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: MAYER'S RELATION & THERMODYNAMIC PROCESSES ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: मेयर-समतापी">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: मेयर संबंध (C_p − C_v = R) तथा समदाबी, समआयतनी व समतापी प्रक्रम</h2>
+        <div class="en-sub">Mayer's 5-Mark Proof • Isobaric • Isochoric (W=0) • Isothermal (W = nRT ln V₂/V₁) + Resizable P–V Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: C_p − C_v = R • समतापी: ΔU = 0, W = 2.303 nRT log₁₀(V₂/V₁)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="11.4 मेयर संबंध C_p − C_v = R (5-Mark Step-by-Step Board Proof)" data-subtopic-id="c11_11_2_1">
+            <span class="box-tag">📐 मेयर सूत्र व्युत्पत्ति (1 मोल आदर्श गैस हेतु)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('myrDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('myrDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('myrDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="myrDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (नियत आयतन, ΔV = 0):</strong> ΔQ_v = ΔU = <strong>C_v ΔT</strong></div>
+              <div class="deriv-step"><strong>Step 2 (नियत दाब, ΔW = PΔV):</strong> ΔQ_p = C_p ΔT = ΔU + PΔV</div>
+              <div class="deriv-step"><strong>Step 3 (PV = RT ⇒ PΔV = RΔT):</strong> C_p ΔT = C_v ΔT + R ΔT ⇒ <strong>C_p − C_v = R</strong>!</div>
+            </div>
+          </div>
+
+          <div class="box" data-subtopic="11.5 समआयतनी (Isochoric) व समदाबी (Isobaric) प्रक्रम" data-subtopic-id="c11_11_2_2">
+            <span class="box-tag">📊 समआयतनी व समदाबी सूत्र</span>
+            <ul>
+              <li><strong>समआयतनी (V = नियत):</strong> ΔW = 0 ⇒ <strong>ΔQ = ΔU = n C_v ΔT</strong></li>
+              <li><strong>समदाबी (P = नियत):</strong> W = P(V₂ − V₁) = nRΔT | <strong>ΔU/ΔQ = 1/γ, ΔW/ΔQ = 1 − 1/γ</strong></li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="11.6 समतापी प्रक्रम (Isothermal: T = नियत, ΔU = 0)" data-subtopic-id="c11_11_2_3">
+            <span class="box-tag">🌡️ समतापी प्रक्रम (अत्यंत धीमा प्रक्रम + सुचालक दीवारें)</span>
+            <div class="big-formula">PV = नियत | ΔU = 0 | W = Q = nRT ln(V₂/V₁)</div>
+            <p>अर्थात् <strong>W = 2.303 nRT log₁₀(V₂/V₁) = 2.303 nRT log₁₀(P₁/P₂)</strong>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 Interactive Resizable P–V Work Area Lab (W = ∫P dV)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="pvTab_isob" onclick="setPvProc('isobaric')">➡️ Isobaric</button>
+              <button class="sim-tab" id="pvTab_isot" onclick="setPvProc('isothermal')">〰️ Isothermal</button>
+              <button class="sim-tab" id="pvTab_isoc" onclick="setPvProc('isochoric')">⬆️ Isochoric</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 V-Max (m³): <input type="number" id="pvVMax" class="axis-num-inp" value="6" min="3" max="50" oninput="drawPvSim()"></label>
+            <label>📐 P-Max (kPa): <input type="number" id="pvPMax" class="axis-num-inp" value="120" min="20" max="1000" oninput="drawPvSim()"></label>
+          </div>
+          <canvas id="pvCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="pvPlayBtn" onclick="togglePvPlay()">▶ Expand</button>
+            <button class="sc-btn" onclick="stepPv(-5)">⏮</button>
+            <input type="range" id="pvScrub" class="sc-range" min="0" max="100" step="1" value="65" oninput="scrubPv(this.value)">
+            <button class="sc-btn" onclick="stepPv(5)">⏭</button>
+            <span class="sc-lbl" id="pvScrubLbl">V = 3.6 m³</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान (P, V)</small><strong id="pvState" style="color:var(--cyan);font-size:0.95rem;">80 kPa, 3.6 m³</strong></div>
+            <div class="readout-item"><small>किया कार्य W (Shaded Area)</small><strong id="pvWork" style="color:var(--green)">208.0 kJ</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>C_p − C_v = R</strong>। समआयतनी में <strong>W = 0</strong>, समदाबी में <strong>W = PΔV</strong>, समतापी में <strong>ΔU = 0</strong> व <strong>W = nRT ln(V₂/V₁)</strong> (= P–V वक्र के नीचे का क्षेत्रफल)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊष्मागतिकी के प्रथम नियम से मेयर का सूत्र (C_p − C_v = R) व्युत्पन्न करें। (5-Mark VVI Board Q!)<div class="en-block">Derive Mayer's Relation (C_p − C_v = R) using the First Law of Thermodynamics. (5-Mark VVI Board Q!)</div></li><li>समतापी (Isothermal), समदाबी (Isobaric) तथा समआयतनी (Isochoric) प्रक्रमों में कार्य W का सूत्र व P–V ग्राफ बनाएं।<div class="en-block">Write formulas for work done W and sketch P–V graphs for Isothermal, Isobaric, and Isochoric processes.</div></li><li>1 मोल आदर्श गैस का समतापी प्रसार 300 K पर V से 2V तक होता है। किया गया कार्य ज्ञात करें (R = 8.314, ln 2 = 0.693)। (उत्तर: 1729 J)<div class="en-block">1 mole of an ideal gas expands isothermally at 300 K from V to 2V. Find work done (ln 2 = 0.693). (Ans: 1729 J)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ADIABATIC PROCESS & SLOPE COMPARISON ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: रुद्धोष्म प्रक्रम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: रुद्धोष्म प्रक्रम (Adiabatic Process) — समीकरण, कार्य व समतापी से तुलना</h2>
+        <div class="en-sub">ΔQ = 0 • PV^γ = Const • TV^(γ−1) = Const • W = (P₁V₁−P₂V₂)/(γ−1) • Slope = γ × Isothermal</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: PV^γ = नियत • TV^(γ−1) = नियत • Slope_adia = γ · Slope_iso</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="11.7 रुद्धोष्म प्रक्रम के 3 रूप (PV^γ, TV^(γ−1), T^γ P^(1−γ) = नियत)" data-subtopic-id="c11_11_3_1">
+            <span class="box-tag">⚡ रुद्धोष्म प्रक्रम (ΔQ = 0 — अचानक प्रक्रम या कुचालक दीवारें!)</span>
+            <div class="big-formula">P V^γ = नियत &nbsp;|&nbsp; T V^(γ−1) = नियत</div>
+            <p>• तीसरा रूप: <span class="dim-code">T^γ P^(1−γ) = नियत</span> (जहाँ γ = C_p / C_v: एकपरमाणुक <strong>5/3</strong>, द्विपरमाणुक <strong>7/5 = 1.4</strong>)।</p>
+          </div>
+
+          <div class="box" data-subtopic="11.8 रुद्धोष्म कार्य व्युत्पत्ति: W = (P₁V₁ − P₂V₂)/(γ − 1)" data-subtopic-id="c11_11_3_2">
+            <span class="box-tag">📐 रुद्धोष्म कार्य (5-Mark Derivation)</span>
+            <div class="big-formula">W_adia = (P₁V₁ − P₂V₂) / (γ − 1) = nR(T₁ − T₂) / (γ − 1)</div>
+            <p>प्रथम नियम (ΔQ = 0) से <strong>ΔW = −ΔU</strong> ⇒ रुद्धोष्म प्रसार में गैस <strong>ठंडी (T↓)</strong> और संपीडन में <strong>अत्यधिक गर्म (T↑, डीजल इंजन!)</strong> हो जाती है!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="11.9 ढाल तुलना: रुद्धोष्म वक्र समतापी से γ गुना अधिक खड़ा!" data-subtopic-id="c11_11_3_3">
+            <span class="box-tag">📉 ढाल का NEET महा-नियम</span>
+            <p><strong>(dP/dV)_adia = −γ(P/V) = γ × (dP/dV)_iso</strong>। चूँकि γ &gt; 1, इसलिए रुद्धोष्म वक्र समतापी को काटकर नीचे (प्रसार में) और ऊपर (संपीडन में) जाता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📉 Isothermal vs Adiabatic Steepness &amp; Temp Drop Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="adTab_mono" onclick="setAdGamma(1.67)">He (γ=1.67)</button>
+              <button class="sim-tab" id="adTab_di" onclick="setAdGamma(1.40)">O₂/N₂ (γ=1.40)</button>
+              <button class="sim-tab" id="adTab_poly" onclick="setAdGamma(1.50)">NEET (γ=1.50)</button>
+            </div>
+          </div>
+          <canvas id="adCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="adPlayBtn" onclick="toggleAdPlay()">▶ Expand/Comp</button>
+            <button class="sc-btn" onclick="stepAd(-5)">⏮ Comp</button>
+            <input type="range" id="adScrub" class="sc-range" min="15" max="100" step="1" value="65" oninput="scrubAd(this.value)">
+            <button class="sc-btn" onclick="stepAd(5)">Exp ⏭</button>
+            <span class="sc-lbl" id="adScrubLbl">V = 2.6 V₀</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>समतापी T_iso (नियत)</small><strong id="adTiso" style="color:var(--cyan)">300 K (27°C)</strong></div>
+            <div class="readout-item"><small>रुद्धोष्म T_adia</small><strong id="adTadia" style="color:var(--coral)">158 K (−115°C)</strong></div>
+            <div class="readout-item"><small>ढाल अनुपात</small><strong id="adSlope" style="color:var(--yellow)">1.67× Steeper</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>रुद्धोष्म (ΔQ = 0): <strong>PV^γ = नियत</strong>, <strong>TV^(γ−1) = नियत</strong>, <strong>W = (P₁V₁−P₂V₂)/(γ−1) = −ΔU</strong>। रुद्धोष्म ढाल = <strong>γ × समतापी ढाल</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>रुद्धोष्म प्रक्रम (Adiabatic Process) में कार्य W = (P₁V₁ − P₂V₂)/(γ − 1) का सूत्र व्युत्पन्न करें। (5-Mark Board Q!)<div class="en-block">Derive the expression for work done in an adiabatic process: W = (P₁V₁ − P₂V₂)/(γ − 1). (5-Mark Board Q!)</div></li><li>सिद्ध करें कि P–V ग्राफ पर रुद्धोष्म वक्र का ढाल समतापी वक्र के ढाल का γ गुना होता है।<div class="en-block">Prove that on a P–V diagram, the slope of an adiabatic curve is γ times the slope of an isothermal curve.</div></li><li>साइकिल का टायर अचानक फटने पर निकलती हवा ठंडी क्यों महसूस होती है? कारण लिखें।<div class="en-block">Why does air escaping suddenly from a burst bicycle tire feel cool? Explain.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: CYCLIC PROCESSES & SECOND LAW OF THERMODYNAMICS ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: चक्रीय-द्वितीय नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: चक्रीय प्रक्रम (Cyclic Process) व ऊष्मागतिकी का द्वितीय नियम (2nd Law)</h2>
+        <div class="en-sub">ΔU_cycle = 0 • Net Work = Loop Area (CW +ve, CCW −ve) • Kelvin–Planck &amp; Clausius Statements</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: चक्रीय प्रक्रम: ΔU = 0 ⇒ Q_net = W_net = लूप का क्षेत्रफल</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="11.10 चक्रीय प्रक्रम: ΔU = 0 तथा लूप का क्षेत्रफल = नेट कार्य" data-subtopic-id="c11_11_4_1">
+            <span class="box-tag">🔄 चक्रीय प्रक्रम (Cyclic Process)</span>
+            <div class="big-formula">ΔU_cycle = 0 &nbsp;⇒&nbsp; Q_net = W_net = P–V लूप का क्षेत्रफल</div>
+            <p>• <strong>दक्षिणावर्त (Clockwise):</strong> कार्य <strong>धनात्मक (+ve)</strong> — ऊष्मा इंजन!<br>• <strong>वामावर्त (Anti-clockwise):</strong> कार्य <strong>ऋणात्मक (−ve)</strong> — प्रशीतक!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="11.11 ऊष्मागतिकी का द्वितीय नियम (केल्विन–प्लांक व क्लॉसियस कथन)" data-subtopic-id="c11_11_4_2">
+            <span class="box-tag">⚖️ द्वितीय नियम के 2 समतुल्य कथन (Board VVI!)</span>
+            <ul>
+              <li><strong>केल्विन–प्लांक कथन:</strong> ऐसा कोई ऊष्मा इंजन बनाना असंभव है जो स्रोत से ली गई 100% ऊष्मा को पूर्णतः कार्य में बदल दे (सिंक अनिवार्य है!)।</li>
+              <li><strong>क्लॉसियस कथन:</strong> बिना बाह्य कार्य के ऊष्मा स्वतः ठंडी वस्तु से गर्म वस्तु की ओर प्रवाहित नहीं हो सकती!</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="11.12 उत्क्रमणीय (Reversible) व अनुत्क्रमणीय (Irreversible) प्रक्रम" data-subtopic-id="c11_11_4_3">
+            <span class="box-tag">🔁 उत्क्रमणीय बनाम अनुत्क्रमणीय</span>
+            <p>उत्क्रमणीय प्रक्रम अत्यंत धीमा (Quasi-static) व घर्षणहीन आदर्श प्रक्रम है। प्रकृति की सभी वास्तविक घटनाएँ (विसरण, घर्षण, ऊष्मा चालन) <strong>अनुत्क्रमणीय</strong> हैं।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔄 3D Cyclic P–V Loop Tracer (Rectangle / Triangle • CW vs CCW)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="cyTab_tri" onclick="setCycShape('tri')">🔺 NCERT Triangle</button>
+              <button class="sim-tab" id="cyTab_rect" onclick="setCycShape('rect')">⬜ Rectangle</button>
+              <button class="sim-tab" id="cyTab_dir" onclick="toggleCycDir()">↻ CW (+W)</button>
+            </div>
+          </div>
+          <canvas id="cycCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="cyPlayBtn" onclick="toggleCyPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepCy(-5)">⏮</button>
+            <input type="range" id="cyScrub" class="sc-range" min="0" max="100" step="1" value="25" oninput="scrubCy(this.value)">
+            <button class="sc-btn" onclick="stepCy(5)">⏭</button>
+            <span class="sc-lbl" id="cyScrubLbl">Leg: D→E</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान भुजा (Leg)</small><strong id="cyLeg" style="color:var(--cyan);font-size:0.95rem;">D→E (Expansion)</strong></div>
+            <div class="readout-item"><small>कुल कार्य W_net (= Q_net)</small><strong id="cyWnet" style="color:var(--green)">+450 J</strong></div>
+            <div class="readout-item"><small>कुल ΔU_cycle</small><strong style="color:var(--yellow)">0 J (Always!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>चक्रीय प्रक्रम में <strong>ΔU = 0 ⇒ Q_net = W_net</strong> (CW = +ve, CCW = −ve)। द्वितीय नियम: 100% दक्षता का इंजन व बिना कार्य ठंडे से गर्म की ओर ऊष्मा प्रवाह दोनों असंभव हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>चक्रीय प्रक्रम (Cyclic Process) में ΔU = 0 क्यों होता है? दक्षिणावर्त (CW) व वामावर्त (CCW) P–V लूप में कार्य का चिह्न लिखें।<div class="en-block">Why is ΔU = 0 in a cyclic process? State the sign of work done for clockwise (CW) and counter-clockwise (CCW) P–V loops.</div></li><li>ऊष्मागतिकी के द्वितीय नियम के केल्विन–प्लांक (Kelvin–Planck) तथा क्लॉसियस (Clausius) कथन लिखें।<div class="en-block">State the Kelvin–Planck and Clausius statements of the Second Law of Thermodynamics.</div></li><li>उत्क्रमणीय (Reversible) तथा अनुत्क्रमणीय (Irreversible) प्रक्रमों में 3 मुख्य अंतर उदाहरण सहित लिखें।<div class="en-block">Write 3 key differences between Reversible and Irreversible processes with examples.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: HEAT ENGINE & CARNOT CYCLE ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: कार्नोट इंजन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: ऊष्मा इंजन (Heat Engine), कार्नोट चक्र (Carnot Cycle) व कार्नोट प्रमेय</h2>
+        <div class="en-sub">η = W/Q₁ = 1 − Q₂/Q₁ • Ideal Carnot η = 1 − T₂/T₁ (5-Mark Proof) • Live 4-Stroke Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: η = 1 − T₂/T₁ (T केल्विन में!) • 4 चरण: Iso-Exp, Adia-Exp, Iso-Comp, Adia-Comp</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="11.13 ऊष्मा इंजन की दक्षता: η = W/Q₁ = 1 − Q₂/Q₁" data-subtopic-id="c11_11_5_1">
+            <span class="box-tag">⚙️ ऊष्मा इंजन (Heat Engine — 3 भाग: स्रोत, कार्यकारी पदार्थ, सिंक)</span>
+            <div class="big-formula">η = W / Q₁ = (Q₁ − Q₂) / Q₁ = 1 − Q₂ / Q₁</div>
+            <p>आदर्श उत्क्रमणीय कार्नोट इंजन में <strong>Q₂ / Q₁ = T₂ / T₁</strong> ⇒ <span class="dim-code">η_carnot = 1 − T₂ / T₁</span> (T सदैव केल्विन में!)।</p>
+          </div>
+
+          <div class="box" data-subtopic="11.14 कार्नोट चक्र के 4 उत्क्रमणीय चरण (5-Mark Board Proof)" data-subtopic-id="c11_11_5_2">
+            <span class="box-tag">📐 कार्नोट चक्र के 4 चरण (Step-by-Step Reveal)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('crnDerivBox')">▶ Next Stroke</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('crnDerivBox', true)">👁️ All 4 Strokes</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('crnDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="crnDerivBox">
+              <div class="deriv-step shown"><strong>1. समतापी प्रसार (A→B, T₁ पर):</strong> स्रोत से Q₁ ऊष्मा अवशोषण, W₁ = nRT₁ ln(V₂/V₁)</div>
+              <div class="deriv-step"><strong>2. रुद्धोष्म प्रसार (B→C, T₁→T₂):</strong> Q = 0, ताप गिरकर T₂ हो जाता है।</div>
+              <div class="deriv-step"><strong>3. समतापी संपीडन (C→D, T₂ पर):</strong> सिंक को Q₂ ऊष्मा निष्कासन, |W₃| = nRT₂ ln(V₃/V₄)</div>
+              <div class="deriv-step"><strong>4. रुद्धोष्म संपीडन (D→A, T₂→T₁):</strong> V₂/V₁ = V₃/V₄ ⇒ <strong>η = 1 − T₂/T₁</strong> (कार्यकारी पदार्थ से स्वतंत्र!)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="11.15 कार्नोट प्रमेय (Carnot's Theorem — Maximum Possible Efficiency)" data-subtopic-id="c11_11_5_3">
+            <span class="box-tag">🏆 कार्नोट प्रमेय</span>
+            <p>किन्हीं दो तापों T₁ व T₂ के बीच कार्यरत कोई भी वास्तविक इंजन कार्नोट इंजन से अधिक दक्ष नहीं हो सकता। <strong>दक्षता बढ़ाने हेतु T₂ (सिंक) घटाना, T₁ बढ़ाने से अधिक प्रभावी है!</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚙️ 3D Carnot 4-Stroke P–V Cycle &amp; Live Energy Flow Simulator</span>
+          </div>
+          <canvas id="carnotCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="crPlayBtn" onclick="toggleCrPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepCr(-5)">⏮</button>
+            <input type="range" id="crScrub" class="sc-range" min="0" max="100" step="1" value="15" oninput="scrubCr(this.value)">
+            <button class="sc-btn" onclick="stepCr(5)">⏭</button>
+            <span class="sc-lbl" id="crScrubLbl">1. Iso-Exp</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>स्रोत T₁ (Hot) &amp; सिंक T₂ (Cold):</label><input type="range" id="crT1" min="400" max="1200" step="20" value="600" oninput="drawCarnotSim()"><span class="val-pill" id="crT1Val">600 K</span><input type="range" id="crT2" min="150" max="500" step="10" value="300" oninput="drawCarnotSim()"><span class="val-pill" id="crT2Val">300 K</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान चरण</small><strong id="crStroke" style="color:var(--cyan);font-size:0.94rem;">1. Iso-Exp (Q₁ In)</strong></div>
+            <div class="readout-item"><small>दक्षता η = 1 − T₂/T₁</small><strong id="crEta" style="color:var(--green)">50.0%</strong></div>
+            <div class="readout-item"><small>1000 J से कार्य W</small><strong id="crW" style="color:var(--yellow)">500 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>कार्नोट दक्षता <strong>η = 1 − T₂/T₁</strong> (केवल T₁, T₂ पर निर्भर, गैस पर नहीं)। 4 चरण: समतापी प्रसार → रुद्धोष्म प्रसार → समतापी संपीडन → रुद्धोष्म संपीडन।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>कार्नोट ऊष्मा इंजन के चारों चरणों का P–V आरेख बनाएं तथा दक्षता η = 1 − T₂/T₁ का सूत्र व्युत्पन्न करें। (5-Mark VVI Board Q!)<div class="en-block">Draw the P–V diagram of a Carnot cycle showing all 4 strokes and derive η = 1 − T₂/T₁. (5-Mark VVI Board Q!)</div></li><li>एक कार्नोट इंजन 600 K और 300 K के बीच कार्य करता है। इसकी दक्षता क्या होगी? यदि यह स्रोत से 800 J ऊष्मा ले, तो कितना कार्य करेगा? (उत्तर: 50%, 400 J)<div class="en-block">A Carnot engine operates between 600 K and 300 K. Find its efficiency and work output if it absorbs 800 J from the source. (Ans: 50%, 400 J)</div></li><li>कार्नोट इंजन की दक्षता 100% क्यों नहीं हो सकती? कारण लिखें।<div class="en-block">Why can the efficiency of a Carnot engine never be 100%? Explain.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: REFRIGERATOR & HEAT PUMP ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: प्रशीतक (COP)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: प्रशीतक (Refrigerator) तथा ऊष्मा पंप (Heat Pump) का कार्य गुणांक (COP)</h2>
+        <div class="en-sub">Q₁ = Q₂ + W • β = Q₂/W = T₂/(T₁ − T₂) • β = (1 − η)/η • Heat Pump COP = 1 + β</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: β = T₂/(T₁−T₂) = (1−η)/η • Heat Pump: COP_hp = T₁/(T₁−T₂) = 1 + β</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="11.16 प्रशीतक (Refrigerator) का कार्य गुणांक β = Q₂/W = T₂/(T₁−T₂)" data-subtopic-id="c11_11_6_1">
+            <span class="box-tag">❄️ प्रशीतक (= उल्टा कार्नोट इंजन!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">β = Q₂ / W = Q₂ / (Q₁ − Q₂) = T₂ / (T₁ − T₂)</div>
+            <p>बाह्य विद्युत कार्य <strong>W</strong> करके ठंडे फ्रीजर (T₂) से <strong>Q₂</strong> ऊष्मा खींची जाती है और गर्म कमरे (T₁) में <strong>Q₁ = Q₂ + W</strong> निष्कासित की जाती है। ध्यान दें: <strong>β &gt; 1</strong> हो सकता है!</p>
+            <div class="en-block">A refrigerator runs a heat engine in reverse: <strong>β = Q₂/W = T₂/(T₁ − T₂)</strong>, and β is typically much larger than 1.</div>
+          </div>
+
+          <div class="box alert" data-subtopic="11.17 दक्षता (η) व कार्य गुणांक (β) का NEET गोल्डन संबंध" data-subtopic-id="c11_11_6_2">
+            <span class="box-tag">🔗 η और β में सीधा संबंध (100% Exam Favorite!)</span>
+            <div class="big-formula" style="color:var(--yellow)">β = (1 − η) / η &nbsp;|&nbsp; η = 1 / (1 + β)</div>
+            <p>उदाहरण: यदि η = 1/10 (10%) ⇒ β = 0.9 / 0.1 = <strong>9</strong>!</p>
+          </div>
+
+          <div class="box example" data-subtopic="11.18 ऊष्मा पंप (Heat Pump): COP_hp = Q₁/W = 1 + β" data-subtopic-id="c11_11_6_3">
+            <span class="box-tag">🔥 ऊष्मा पंप (सर्दियों में कमरा गर्म करने हेतु)</span>
+            <p><span class="dim-code">COP_hp = Q₁ / W = T₁ / (T₁ − T₂) = 1 + β</span></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">❄️🔥 3D Refrigerator &amp; Heat Pump Energy Flow Simulator</span>
+          </div>
+          <canvas id="refCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="rfPlayBtn" onclick="toggleRfPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepRf(-8)">⏮</button>
+            <input type="range" id="rfScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubRf(this.value)">
+            <button class="sc-btn" onclick="stepRf(8)">⏭</button>
+            <span class="sc-lbl" id="rfScrubLbl">Cycle: 0%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>फ्रीजर T₂ (°C) व कमरा T₁ (°C):</label><input type="range" id="rfT2" min="-20" max="15" step="1" value="9" oninput="drawRefSim()"><span class="val-pill" id="rfT2Val">9°C (282K)</span><input type="range" id="rfT1" min="20" max="50" step="1" value="36" oninput="drawRefSim()"><span class="val-pill" id="rfT1Val">36°C (309K)</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रशीतक COP (β)</small><strong id="rfBeta" style="color:var(--cyan)">10.44</strong></div>
+            <div class="readout-item"><small>ऊष्मा पंप (1 + β)</small><strong id="rfHp" style="color:var(--yellow)">11.44</strong></div>
+            <div class="readout-item"><small>W = 100 J पर Q₂ / Q₁</small><strong id="rfQ" style="color:var(--green);font-size:0.94rem;">1044 / 1144 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>प्रशीतक: <strong>Q₁ = Q₂ + W</strong>, <strong>β = T₂/(T₁−T₂) = (1−η)/η</strong>। ऊष्मा पंप: <strong>COP_hp = 1 + β = T₁/(T₁−T₂)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>प्रशीतक (Refrigerator) का कार्य गुणांक β = T₂/(T₁ − T₂) लिखें तथा सिद्ध करें कि β = (1 − η) / η।<div class="en-block">Write the Coefficient of Performance β = T₂/(T₁ − T₂) of a refrigerator and prove β = (1 − η) / η.</div></li><li>यदि किसी रेफ्रिजरेटर का दरवाजा बंद कमरे में खुला छोड़ दें, तो कमरा ठंडा होगा या गर्म? कारण सहित समझाएं।<div class="en-block">If a refrigerator door is left open in a closed room, will the room cool down or warm up? Explain.</div></li><li>0°C (273 K) और 27°C (300 K) के बीच कार्यरत आदर्श प्रशीतक का कार्य गुणांक (COP) ज्ञात करें। (उत्तर: 10.1)<div class="en-block">Find the COP of an ideal refrigerator working between 0°C (273 K) and 27°C (300 K). (Ans: 10.1)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch11NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch11NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch11NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch11NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 12.2 • Geyser Water Heating & Fuel Consumption</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> कोई गीज़र <strong>3.0 लीटर प्रति मिनट</strong> की दर से बहते जल को <strong>27°C से 77°C</strong> तक गर्म करता है। यदि गीज़र का परिचालन गैस बर्नर द्वारा किया जाए, तो ईंधन के व्यय की दर (g/min में) क्या होगी यदि बर्नर के ईंधन की दहन-ऊष्मा <strong>4.0 × 10⁴ J/g</strong> हो? (c_water = 4.2 × 10³ J/kg°C)
+              <div class="en-block"><strong>EN:</strong> A geyser heats water flowing at the rate of 3.0 litres per minute from 27°C to 77°C. If the geyser operates on a gas burner, what is the rate of consumption of fuel if its heat of combustion is 4.0 × 10⁴ J/g?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (प्रति मिनट पानी का द्रव्यमान व तापांतर):</span> m = 3.0 L/min = <strong>3.0 kg/min</strong> | ΔT = 77 − 27 = <strong>50°C</strong><br><span class='step'>Step 2 (प्रति मिनट आवश्यक ऊष्मा Q):</span> Q = m c ΔT = 3.0 × 4200 × 50 = <strong>6.3 × 10⁵ J/min</strong><br><span class='step'>Step 3 (ईंधन व्यय दर = Q / दहन-ऊष्मा):</span> (6.3 × 10⁵) / (4.0 × 10⁴) = 63 / 4 = <strong>15.75 g/min</strong><br><span class='ans-final'>✅ उत्तर: ईंधन व्यय की दर = 15.75 g/min</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Q/min = 3.0 × 4200 × 50 = 6.3×10⁵ J/min ⇒ Fuel rate = 6.3×10⁵ / (4.0×10⁴) = <strong>15.75 g/min</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 12.3 • Heating Nitrogen Gas at Constant Pressure</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> नियत दाब पर <strong>2.0 × 10⁻² kg (20 g)</strong> नाइट्रोजन (अणुभार M = 28, द्विपरमाणुक ⇒ C_p = 7R/2) का ताप <strong>45°C</strong> बढ़ाने के लिए कितनी ऊष्मा की आपूर्ति की जानी चाहिए? (R = 8.314 J/mol·K)
+              <div class="en-block"><strong>EN:</strong> What amount of heat must be supplied to 2.0 × 10⁻² kg of nitrogen (M = 28, C_p = 7R/2) at room temperature to raise its temperature by 45°C at constant pressure? (R = 8.314 J/mol·K)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (मोलों की संख्या n):</span> n = m / M = 20 / 28 = <strong>5/7 mol</strong><br><span class='step'>Step 2 (नियत दाब पर ऊष्मा Q = n C_p ΔT):</span><br>Q = (5/7) × (7/2 × 8.314) × 45 = 2.5 × 8.314 × 45 = <strong>935.3 J</strong> (R = 8.3 लेने पर 933.8 J)<br><span class='ans-final'>✅ उत्तर: आवश्यक ऊष्मा Q ≈ 935 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>n = 20/28 = 5/7 mol; Q = n(7R/2)ΔT = 2.5 × 8.314 × 45 = <strong>935.3 J</strong> (~934 J using R = 8.3).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">📈 Isobaric P–V Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 12.6 • Steam Engine Efficiency & Heat Wasted</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> कोई वाष्प इंजन अपने बॉयलर से प्रति मिनट <strong>3.6 × 10⁹ J</strong> ऊष्मा अवशोषित कर प्रति मिनट <strong>5.4 × 10⁸ J</strong> कार्य प्रदान करता है। इंजन की <strong>दक्षता (η)</strong> कितनी है? प्रति मिनट कितनी ऊष्मा अपशिष्ट (Waste) होती है?
+              <div class="en-block"><strong>EN:</strong> A steam engine delivers 5.4 × 10⁸ J of work per minute and services 3.6 × 10⁹ J of heat per minute from its boiler. What is the efficiency of the engine? How much heat is wasted per minute?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (दक्षता η = W / Q₁):</span> (5.4 × 10⁸) / (3.6 × 10⁹) = 5.4 / 36 = 0.15 = <strong>15%</strong><br><span class='step'>Step 2 (अपशिष्ट ऊष्मा Q₂ = Q₁ − W):</span> 3.6 × 10⁹ − 0.54 × 10⁹ = <strong>3.06 × 10⁹ J/min</strong><br><span class='ans-final'>✅ उत्तर: दक्षता = 15% | अपशिष्ट ऊष्मा = 3.06 × 10⁹ J/min</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>η = W/Q₁ = 5.4×10⁸ / 3.6×10⁹ = <strong>15%</strong>; Heat wasted Q₂ = Q₁ − W = <strong>3.06 × 10⁹ J/min</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⚙️ 3D Carnot Heat Engine Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 12.7 • First Law Rate Form (Heater Power)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> एक विद्युत हीटर किसी निकाय को <strong>100 W</strong> की दर से ऊष्मा प्रदान करता है। यदि निकाय <strong>75 J/s</strong> की दर से कार्य करता है, तो निकाय की आंतरिक ऊर्जा किस दर से (<strong>dU/dt</strong>) बढ़ रही है?
+              <div class="en-block"><strong>EN:</strong> An electric heater supplies heat to a system at a rate of 100 W. If the system performs work at a rate of 75 J/s, at what rate is the internal energy increasing?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>प्रथम नियम दर रूप (dQ/dt = dU/dt + dW/dt):</span><br>दिया है: dQ/dt = +100 J/s (100 W) | dW/dt = +75 J/s<br>dU/dt = 100 − 75 = <strong>25 J/s (25 W)</strong><br><span class='ans-final'>✅ उत्तर: आंतरिक ऊर्जा में वृद्धि की दर = 25 W</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>By 1st Law: dU/dt = dQ/dt − dW/dt = 100 − 75 = <strong>25 W</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🔥 3D First Law Piston Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 12.8 • Triangular P–V Cyclic Process Net Work</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक ऊष्मागतिक निकाय दक्षिणावर्त (Clockwise) त्रिभुजाकार चक्र D→E→F→D से गुजरता है जहाँ शीर्ष हैं: D(<strong>2.0 m³, 600 Pa</strong>), E(<strong>5.0 m³, 300 Pa</strong>) तथा F(<strong>2.0 m³, 300 Pa</strong>)। चक्र में गैस द्वारा किया गया कुल कार्य (Net Work) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A thermodynamic system undergoes a clockwise triangular cycle D→E→F→D with vertices D(2.0 m³, 600 Pa), E(5.0 m³, 300 Pa), and F(2.0 m³, 300 Pa). Calculate total work done by the gas.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>चक्रीय प्रक्रम में कुल कार्य = P–V लूप का क्षेत्रफल (दक्षिणावर्त ⇒ +ve):</span><br>आधार (ΔV) = 5.0 − 2.0 = <strong>3.0 m³</strong> | ऊँचाई (ΔP) = 600 − 300 = <strong>300 Pa</strong><br>W = +½ × आधार × ऊँचाई = +½ × 3.0 × 300 = <strong>+450 J</strong><br><span class='ans-final'>✅ उत्तर: कुल कार्य W_net = +450 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Clockwise loop ⇒ positive area: W = +½ × ΔV × ΔP = ½ × (5.0 − 2.0) × (600 − 300) = <strong>+450 J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🔄 3D Cyclic P–V Loop Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 12.10 • Refrigerator Coefficient of Performance (COP)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक प्रशीतक (Refrigerator) के भीतर खाद्य पदार्थों को <strong>9°C</strong> पर बनाए रखना है। यदि कमरे का ताप <strong>36°C</strong> हो, तो प्रशीतक का अधिकतम <strong>कार्य गुणांक (COP, β)</strong> ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A refrigerator is to maintain eatables kept inside at 9°C. If room temperature is 36°C, calculate its maximum coefficient of performance (COP).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>⚠️ सर्वप्रथम केल्विन में बदलें!</span><br>T₂ (ठंडा) = 9 + 273 = <strong>282 K</strong> | T₁ (कमरा) = 36 + 273 = <strong>309 K</strong><br><span class='step'>कार्य गुणांक β = T₂ / (T₁ − T₂):</span> 282 / (309 − 282) = 282 / 27 = <strong>10.44</strong><br><span class='ans-final'>✅ उत्तर: कार्य गुणांक β = 10.44</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Convert to Kelvin: T₂ = 282 K, T₁ = 309 K ⇒ β = T₂/(T₁ − T₂) = 282/27 = <strong>10.44</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">❄️ 3D Refrigerator COP Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: एक कार्नोट इंजन 127°C और 27°C के बीच कार्य करता है। इसकी दक्षता प्रतिशत में निकालें। (उत्तर: 25%)<div class="en-block">Find the efficiency (in %) of a Carnot engine working between 127°C and 27°C. (Ans: 25%)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + MULTI-PROCESS WORK RACE LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Process Work Ranking Lab)</h2><div class="en-sub">High-Yield Thermodynamics PYQs • Isobaric vs Isothermal vs Adiabatic Work Comparator</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="poly-lab-card" id="polySimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">📊 NEET Visual Lab: Expansion vs Compression Work Ranking (Isobaric, Isothermal, Adiabatic)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">दाईं ओर <strong>प्रसार (V &gt; V₀)</strong> में समदाबी का क्षेत्रफल सर्वाधिक और रुद्धोष्म का सबसे कम होता है; जबकि बाईं ओर <strong>संपीडन (V &lt; V₀)</strong> में रुद्धोष्म सबसे ऊपर उठकर सर्वाधिक कार्य लेता है!</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn success" onclick="scrubPoly(100)">➡️ Expand (2 V₀)</button>
+            <button class="sbtn danger" onclick="scrubPoly(0)">⬅️ Compress (0.5 V₀)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान क्रम (|W| Ranking)</small><strong id="plRank" style="color:var(--cyan);font-size:0.9rem;">Isobaric &gt; Iso &gt; Adia</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="polyCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="plPlayBtn" onclick="togglePlPlay()">▶ Compare</button>
+            <button class="sc-btn" onclick="stepPl(-5)">⏮ Comp</button>
+            <input type="range" id="plScrub" class="sc-range" min="0" max="100" step="1" value="85" oninput="scrubPoly(this.value)">
+            <button class="sc-btn" onclick="stepPl(5)">Exp ⏭</button>
+            <span class="sc-lbl" id="plScrubLbl">V = 1.70 V₀</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch11NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch11NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch11NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch11NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Sudden Adiabatic Compression (γ = 1.5, V → V/4)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> <strong>27°C</strong> ताप पर एक आदर्श गैस (<strong>γ = 1.5</strong>) को अचानक रुद्धोष्म रूप से दबाकर उसका आयतन मूल आयतन का <strong>एक-चौथाई (V/4)</strong> कर दिया जाता है। गैस का (a) अंतिम ताप (°C में) तथा (b) अंतिम दाब (P₁ के पदों में) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> An ideal gas (γ = 1.5) at 27°C is compressed suddenly (adiabatically) to 1/4th of its original volume. Find its (a) final temperature in °C, and (b) final pressure in terms of P₁.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>यहाँ T₁ = 27 + 273 = 300 K | V₁/V₂ = 4 | γ − 1 = 0.5:</span><br><span class='step'>(a) रुद्धोष्म संबंध T₂ = T₁ (V₁/V₂)^(γ−1):</span> 300 × (4)^(0.5) = 300 × 2 = <strong>600 K = 327°C</strong><br><span class='step'>(b) दाब संबंध P₂ = P₁ (V₁/V₂)^γ:</span> P₁ × (4)^(3/2) = P₁ × 8 = <strong>8 P₁</strong><br><span class='ans-final'>✅ उत्तर: T₂ = 327°C (600 K) | P₂ = 8 P₁</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>T₁ = 300 K ⇒ T₂ = 300 × 4^(0.5) = 600 K = <strong>327°C</strong>; P₂ = P₁ × 4^(1.5) = <strong>8 P₁</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">📉 Isothermal vs Adiabatic Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • First Law Path Independence of ΔU</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> एक निकाय अवस्था A से B तक पथ ACB द्वारा जाने में <strong>80 J</strong> ऊष्मा लेता है और <strong>30 J</strong> कार्य करता है। (a) यदि पथ ADB में कार्य <strong>10 J</strong> हो, तो ली गई ऊष्मा Q_ADB ज्ञात करें। (b) B से A वापस आने में कार्य <strong>−20 J</strong> हो, तो ऊष्मा परिवर्तन Q_BA क्या होगा?
+              <div class="en-block"><strong>EN:</strong> A system going from A to B along path ACB absorbs 80 J of heat and does 30 J of work. (a) Find heat absorbed along ADB if work done is 10 J. (b) Find heat Q_BA when returning from B to A with W = −20 J.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (ΔU अवस्था फलन है, पथ से स्वतंत्र!):</span><br>ΔU_AB = Q_ACB − W_ACB = 80 − 30 = <strong>+50 J</strong><br><span class='step'>(a) पथ ADB के लिए:</span> Q_ADB = ΔU_AB + W_ADB = 50 + 10 = <strong>60 J</strong><br><span class='step'>(b) वापसी पथ B → A (ΔU_BA = −50 J):</span> Q_BA = −50 + (−20) = <strong>−70 J</strong> (70 J ऊष्मा बाहर निकली!)<br><span class='ans-final'>✅ उत्तर: (a) 60 J | (b) −70 J (70 J विमुक्त)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ΔU_AB = 80 − 30 = +50 J. (a) Q_ADB = 50 + 10 = <strong>60 J</strong>. (b) ΔU_BA = −50 J ⇒ Q_BA = −50 − 20 = <strong>−70 J</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Carnot Engine Efficiency Doubles (Sink −62°C)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> एक कार्नोट इंजन की दक्षता <strong>1/6</strong> है। सिंक का ताप <strong>62°C कम</strong> कर देने पर इसकी दक्षता दोगुनी (<strong>1/3</strong>) हो जाती है। स्रोत (T₁) तथा सिंक (T₂) के प्रारंभिक ताप ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A Carnot engine has efficiency 1/6. When the sink temperature is lowered by 62°C, its efficiency doubles to 1/3. Find the initial temperatures of the source (T₁) and sink (T₂).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>समीकरण 1:</span> 1 − T₂/T₁ = 1/6 ⇒ <strong>T₂ / T₁ = 5/6</strong><br><span class='step'>समीकरण 2:</span> 1 − (T₂ − 62)/T₁ = 1/3 ⇒ <strong>(T₂ − 62) / T₁ = 2/3 = 4/6</strong><br><span class='step'>समीकरण (1) − (2):</span> 62 / T₁ = 5/6 − 4/6 = 1/6 ⇒ <strong>T₁ = 62 × 6 = 372 K (99°C)</strong><br>T₂ = (5/6) × 372 = <strong>310 K (37°C)</strong><br><span class='ans-final'>✅ उत्तर: T₁ = 372 K (99°C) | T₂ = 310 K (37°C)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>T₂/T₁ = 5/6 and (T₂−62)/T₁ = 4/6 ⇒ 62/T₁ = 1/6 ⇒ <strong>T₁ = 372 K (99°C)</strong>, <strong>T₂ = 310 K (37°C)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⚙️ Carnot Cycle Lab में टेस्ट करें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Diatomic Gas Isobaric Heating (ΔQ : ΔU : ΔW = 7 : 5 : 2)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> एक द्विपरमाणुक आदर्श गैस (γ = 7/5 = 1.4) को नियत दाब (Isobaric) पर <strong>700 J</strong> ऊष्मा दी जाती है। ज्ञात करें: (a) आंतरिक ऊर्जा में वृद्धि ΔU, तथा (b) गैस द्वारा किया गया कार्य ΔW।
+              <div class="en-block"><strong>EN:</strong> 700 J of heat is supplied at constant pressure to an ideal diatomic gas (γ = 7/5). Find (a) increase in internal energy ΔU, and (b) work done by the gas ΔW.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET जादुई अनुपात (समदाबी प्रक्रम):</span><br>ΔU / ΔQ = 1 / γ = <strong>5 / 7</strong> | ΔW / ΔQ = 1 − 1/γ = <strong>2 / 7</strong><br>• (a) ΔU = (5/7) × 700 = <strong>500 J</strong> (71.4%)<br>• (b) ΔW = (2/7) × 700 = <strong>200 J</strong> (28.6%)<br><span class='ans-final'>✅ उत्तर: ΔU = 500 J | ΔW = 200 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>In isobaric heating, ΔU/ΔQ = 1/γ = 5/7 ⇒ <strong>500 J</strong>; ΔW/ΔQ = 1 − 1/γ = 2/7 ⇒ <strong>200 J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToPolySim()">📊 ऊपर 3D Process Work Race Lab पर देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Reversed Carnot Engine as Refrigerator (η = 1/10)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> <strong>η = 1/10 (10%)</strong> दक्षता वाले एक कार्नोट इंजन को उल्टा चलाकर प्रशीतक (Refrigerator) बनाया गया है। यदि प्रशीतक पर <strong>10 J</strong> कार्य किया जाए, तो निम्न ताप भंडार (फ्रीजर) से कितनी ऊष्मा (Q₂) अवशोषित होगी?
+              <div class="en-block"><strong>EN:</strong> A Carnot engine of efficiency 1/10 is run in reverse as a refrigerator. If 10 J of work is done on it, how much heat Q₂ is absorbed from the cold reservoir?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (COP व दक्षता संबंध β = (1 − η)/η):</span> β = (1 − 0.1) / 0.1 = 0.9 / 0.1 = <strong>9</strong><br><span class='step'>Step 2 (अवशोषित ऊष्मा Q₂ = β × W):</span> 9 × 10 J = <strong>90 J</strong> (गर्म कमरे में निष्कासित Q₁ = 90 + 10 = 100 J)<br><span class='ans-final'>✅ उत्तर: फ्रीजर से अवशोषित ऊष्मा Q₂ = 90 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>β = (1 − η)/η = 0.9/0.1 = 9 ⇒ Q₂ = β·W = 9 × 10 = <strong>90 J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">❄️ 3D Refrigerator Lab देखें (Slide 6)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Isothermal Expansion Work of 2 Moles Gas</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>27°C</strong> नियत ताप पर <strong>2 मोल</strong> आदर्श गैस समतापीय रूप से फैलकर अपना आयतन <strong>दोगुना (V → 2V)</strong> कर लेती है। गैस द्वारा किया गया कार्य W तथा अवशोषित ऊष्मा Q ज्ञात करें। (R = 8.314 J/mol·K, ln 2 = 0.693)
+              <div class="en-block"><strong>EN:</strong> 2 moles of an ideal gas expand isothermally at 27°C to double its volume (V → 2V). Calculate work done W and heat absorbed Q. (R = 8.314 J/mol·K, ln 2 = 0.693)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>समतापी प्रक्रम में T = 300 K नियत ⇒ ΔU = 0 ⇒ Q = W:</span><br>W = n R T ln(V₂ / V₁) = 2 × 8.314 × 300 × 0.6931 = <strong>3458 J (3.46 kJ)</strong><br><span class='ans-final'>✅ उत्तर: W = Q = 3.46 kJ (ΔU = 0)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since isothermal, ΔU = 0 ⇒ Q = W = nRT ln(2) = 2 × 8.314 × 300 × 0.6931 = <strong>3.46 kJ</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToPolySim()">📊 3D Expansion Comparison Lab देखें!</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: एकपरमाणुक गैस (γ = 5/3) को समदाबी रूप से 500 J ऊष्मा दी जाती है। गैस द्वारा किया गया कार्य ज्ञात करें। (उत्तर: 200 J)<div class="en-block">NEET Challenge: 500 J of heat is supplied isobarically to a monatomic gas (γ = 5/3). Find work done by the gas. (Ans: 200 J)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & BOARD VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व बोर्ड वाइवा (Conceptual &amp; Board Viva Q&amp;A)</h2><div class="en-sub">Why C_p &gt; C_v • Open Fridge Paradox • Bursting Tire • Steeper Adiabat • 100% Efficiency</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Board Viva Model Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch11Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch11Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch11Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch11Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why C_p is Always Greater than C_v</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> किसी गैस की नियत दाब पर मोलर विशिष्ट ऊष्मा (<strong>C_p</strong>) नियत आयतन पर मोलर विशिष्ट ऊष्मा (<strong>C_v</strong>) से सदैव अधिक क्यों होती है?
+              <div class="en-block"><strong>EN:</strong> Why is the molar specific heat of a gas at constant pressure (C_p) always greater than at constant volume (C_v)?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>नियत आयतन पर:</strong> ΔW = 0, अतः दी गई पूरी ऊष्मा केवल गैस का ताप (आंतरिक ऊर्जा) बढ़ाने में लगती है।<br>• <strong>नियत दाब पर:</strong> गैस गर्म होकर फैलती भी है, अतः ऊष्मा का एक भाग ताप बढ़ाने और अतिरिक्त भाग <strong>बाह्य दाब के विरुद्ध प्रसार कार्य (PΔV = RΔT)</strong> करने में खर्च होता है ⇒ <strong>C_p − C_v = R</strong>!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>At constant volume all heat raises temperature (W=0). At constant pressure, extra heat is needed for expansion work against external pressure (PΔV = RΔT), hence <strong>C_p = C_v + R</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Can an Open Refrigerator Cool a Closed Room?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> यदि गर्मियों में बंद कमरे के अंदर चलते हुए <strong>फ्रिज (Refrigerator) का दरवाजा खुला छोड़ दिया जाए</strong>, तो क्या कमरा ठंडा होगा?
+              <div class="en-block"><strong>EN:</strong> If the door of a running refrigerator is left open inside a closed room, will the room get cooled?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>नहीं, बल्कि कमरा और अधिक गर्म हो जाएगा!</strong> क्योंकि फ्रिज कमरे से जितनी ऊष्मा Q₂ खींचता है, कंप्रेसर के विद्युत कार्य W को जोड़कर उससे अधिक ऊष्मा <strong>Q₁ = Q₂ + W</strong> उसी कमरे में पीछे की जाली से छोड़ देता है (नेट ऊष्मा वृद्धि = +W)! 
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>No — the room actually warms up!</strong> The refrigerator dumps Q₁ = Q₂ + W back into the same room, adding net electrical work energy +W as heat.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT / NEET • Why Bursting Tire Air Feels Cold (Adiabatic Expansion)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> अचानक साइकिल या कार का टायर फटने पर बाहर निकलती हवा <strong>ठंडी</strong> क्यों महसूस होती है?
+              <div class="en-block"><strong>EN:</strong> Why does air rushing out of a suddenly punctured tire feel distinctly cold?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            टायर का फटना इतनी तेज़ी से होता है कि परिवेश से ऊष्मा के आदान-प्रदान का समय नहीं मिलता (<strong>रुद्धोष्म प्रसार, ΔQ = 0</strong>)। अतः गैस बाह्य वायुमंडल के विरुद्ध प्रसार कार्य अपनी <strong>आंतरिक ऊर्जा खर्च करके (ΔU = −ΔW)</strong> करती है, जिससे उसका ताप तेजी से गिर जाता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>It is a rapid <strong>adiabatic expansion (ΔQ = 0)</strong>. The gas does expansion work at the expense of its own internal energy (ΔU = −W), causing a sharp drop in temperature.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Adiabatic Curve is Steeper than Isothermal Curve</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> P–V आरेख पर एक ही बिंदु से गुजरने वाले समतापी वक्र की अपेक्षा <strong>रुद्धोष्म वक्र अधिक खड़ा (Steeper)</strong> क्यों होता है?
+              <div class="en-block"><strong>EN:</strong> Why is the adiabatic curve steeper than the isothermal curve passing through the same point on a P–V diagram?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • समतापी (PV = नियत) का ढाल: <strong>(dP/dV)_iso = −P / V</strong><br>• रुद्धोष्म (PV^γ = नियत) का ढाल: <strong>(dP/dV)_adia = −γ (P / V) = γ × (ढाल_समतापी)</strong><br>चूँकि सभी गैसों के लिए <strong>γ &gt; 1</strong> होता है, इसलिए रुद्धोष्म वक्र का ढाल γ गुना अधिक खड़ा होता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Slope_iso = −P/V while Slope_adia = −γ(P/V) = γ × Slope_iso. Since <strong>γ > 1</strong> for all gases, the adiabatic curve is steeper.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Can't a Carnot Engine Have 100% Efficiency?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> किसी भी ऊष्मा इंजन (चाहे वह आदर्श कार्नोट इंजन ही क्यों न हो) की दक्षता <strong>100% (η = 1)</strong> क्यों नहीं हो सकती?
+              <div class="en-block"><strong>EN:</strong> Why can no heat engine, not even an ideal Carnot engine, ever attain 100% efficiency?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            दक्षता η = 1 − T₂/T₁ को 100% करने के लिए या तो सिंक का ताप <strong>T₂ = 0 K (परम शून्य)</strong> होना चाहिए या स्रोत का ताप <strong>T₁ = ∞</strong> — जो दोनों व्यावहारिक रूप से असंभव हैं। साथ ही यह केल्विन–प्लांक के द्वितीय नियम का उल्लंघन होगा!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Achieving η = 1 requires either T₂ = 0 K (unattainable absolute zero) or T₁ = ∞, and directly violates the Kelvin–Planck statement of the 2nd Law.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Favorite • Expansion vs Compression Work Ranking (Isobaric, Isothermal, Adiabatic)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> समान प्रारंभिक अवस्था से (a) <strong>समान प्रसार (V → 2V)</strong> तथा (b) <strong>समान संपीडन (V → V/2)</strong> में समदाबी, समतापी और रुद्धोष्म में से किसमें किया गया कार्य का परिमाण सबसे अधिक होता है?
+              <div class="en-block"><strong>EN:</strong> Starting from the same state, rank the magnitude of work done among Isobaric, Isothermal, and Adiabatic processes for (a) equal expansion and (b) equal compression.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>प्रसार (Expansion, V → 2V):</strong> <strong>W_isobaric &gt; W_isothermal &gt; W_adiabatic</strong> (समदाबी वक्र सबसे ऊपर होता है!)<br>• <strong>संपीडन (Compression, V → V/2):</strong> क्रम उलट जाता है ⇒ <strong>|W_adiabatic| &gt; |W_isothermal| &gt; |W_isobaric|</strong> (बाईं ओर रुद्धोष्म सबसे ऊपर उठता है!)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Expansion:</strong> W_isobaric > W_isothermal > W_adiabatic.<br>• <strong>Compression:</strong> |W_adiabatic| > |W_isothermal| > |W_isobaric|.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व बोर्ड वाइवा उत्तर फेयर कॉपी में लिखकर याद करें।<div class="en-block">Write and memorize all 6 conceptual & board viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 11 (ऊष्मागतिकी) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 11 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 11: Thermodynamics — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch11Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch11_thermo_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  let flMode = 'isobaric', flProg = 0.5, flPlaying = false, flTick = 0;
+  function setFlMode(m) {
+    flMode = m;
+    document.getElementById('flTab_free').classList.toggle('active', m === 'isobaric');
+    document.getElementById('flTab_lock').classList.toggle('active', m === 'isochoric');
+    drawFlSim();
+  }
+  function toggleFlPlay() { if (!flPlaying && flProg >= 1) flProg = 0; flPlaying = !flPlaying; syncPlayBtn('flPlayBtn', flPlaying, '▶ Heat Gas'); }
+  function scrubFl(v) { flPlaying = false; syncPlayBtn('flPlayBtn', false, '▶ Heat Gas'); flProg = (+v) / 100; drawFlSim(); }
+  function stepFl(d) { const nv = Math.max(0, Math.min(100, Math.round(flProg * 100) + d)); document.getElementById('flScrub').value = nv; scrubFl(nv); }
+  function drawFlSim() {
+    const Q = flProg * 700;
+    const dU = flMode === 'isobaric' ? (Q * 5 / 7) : Q;
+    const W = flMode === 'isobaric' ? (Q * 2 / 7) : 0;
+
+    document.getElementById('flQ').textContent = '+' + Math.round(Q) + ' J';
+    document.getElementById('flU').textContent = '+' + Math.round(dU) + ' J';
+    document.getElementById('flW').textContent = '+' + Math.round(W) + ' J';
+    document.getElementById('flScrub').value = Math.round(flProg * 100);
+    document.getElementById('flScrubLbl').textContent = 'Q = ' + Math.round(Q) + ' J';
+
+    const c = document.getElementById('flCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const cx = c.width * 0.22, cylW = 116, cylBot = c.height - 34, cylTop = 26;
+    const pistY = flMode === 'isobaric' ? (cylBot - 68 - flProg * 68) : (cylBot - 82);
+    const hot = Math.min(1, dU / 700);
+    ctx.fillStyle = `rgba(${Math.round(56 + hot * 195)}, ${Math.round(189 - hot * 110)}, ${Math.round(248 - hot * 200)}, 0.34)`;
+    ctx.fillRect(cx - cylW / 2, pistY, cylW, cylBot - pistY);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(cx - cylW / 2, cylTop); ctx.lineTo(cx - cylW / 2, cylBot);
+    ctx.lineTo(cx + cylW / 2, cylBot); ctx.lineTo(cx + cylW / 2, cylTop); ctx.stroke();
+    ctx.fillStyle = flMode === 'isochoric' ? '#fb7185' : '#facc15';
+    ctx.fillRect(cx - cylW / 2 + 2, pistY - 12, cylW - 4, 12);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 5, cylTop - 6, 10, pistY - cylTop - 6);
+    if (flMode === 'isochoric') {
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🔒 PINNED', cx + cylW / 2 + 6, pistY);
+    }
+    const gasH = cylBot - pistY - 12;
+    for (let i = 0; i < 14; i++) {
+      const spd = 1 + hot * 3;
+      const mx = cx - cylW / 2 + 12 + ((i * 29 + flTick * spd * (i % 2 ? 1 : -1) + 500) % (cylW - 24));
+      const my = pistY + 8 + ((i * 19 + flTick * spd * (i % 3 ? 1 : -1) + 500) % Math.max(12, gasH));
+      ctx.fillStyle = hot > 0.5 ? '#fde047' : '#7dd3fc';
+      ctx.beginPath(); ctx.arc(mx, my, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+    if (flProg > 0.05) {
+      for (let fx = cx - 32; fx <= cx + 32; fx += 32) {
+        ctx.fillStyle = '#f97316'; ctx.beginPath();
+        ctx.moveTo(fx - 8, c.height - 6); ctx.lineTo(fx + 8, c.height - 6); ctx.lineTo(fx, c.height - 6 - 24 * flProg); ctx.closePath(); ctx.fill();
+      }
+    }
+
+    const bx0 = c.width * 0.52, baseY = c.height - 30, maxH = 152;
+    [{ lbl: 'ΔQ (In)', v: Q, col: '#fb7185' }, { lbl: 'ΔU (Temp)', v: dU, col: '#facc15' }, { lbl: 'W (Work)', v: W, col: '#34d399' }].forEach((b, i) => {
+      const x = bx0 + i * 74, h = (b.v / 700) * maxH;
+      ctx.fillStyle = '#131f36'; ctx.fillRect(x, baseY - maxH, 46, maxH);
+      ctx.fillStyle = b.col; ctx.fillRect(x, baseY - h, 46, h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(Math.round(b.v) + 'J', x + 4, baseY - h - 5);
+      ctx.fillText(b.lbl, x - 2, baseY + 15);
+    });
+  }
+
+  let pvProc = 'isobaric', pvProg = 0.65, pvPlaying = false;
+  function setPvProc(p) {
+    pvProc = p;
+    ['isob', 'isot', 'isoc'].forEach(k => document.getElementById('pvTab_' + k).classList.toggle('active', p.startsWith(k)));
+    drawPvSim();
+  }
+  function togglePvPlay() { if (!pvPlaying && pvProg >= 1) pvProg = 0; pvPlaying = !pvPlaying; syncPlayBtn('pvPlayBtn', pvPlaying, '▶ Expand'); }
+  function scrubPv(v) { pvPlaying = false; syncPlayBtn('pvPlayBtn', false, '▶ Expand'); pvProg = (+v) / 100; drawPvSim(); }
+  function stepPv(d) { const nv = Math.max(0, Math.min(100, Math.round(pvProg * 100) + d)); document.getElementById('pvScrub').value = nv; scrubPv(nv); }
+  function drawPvSim() {
+    const vMax = Math.max(3, +document.getElementById('pvVMax').value || 6);
+    const pMax = Math.max(20, +document.getElementById('pvPMax').value || 120);
+    const V1 = 1.0, P1 = 80;
+    const V2 = pvProc === 'isochoric' ? V1 : (V1 + pvProg * (vMax * 0.85 - V1));
+    let P2, W;
+    if (pvProc === 'isobaric') { P2 = P1; W = P1 * (V2 - V1); }
+    else if (pvProc === 'isothermal') { P2 = (P1 * V1) / V2; W = P1 * V1 * Math.log(V2 / V1); }
+    else { P2 = 30 + pvProg * (pMax * 0.85 - 30); W = 0; }
+
+    document.getElementById('pvState').textContent = `${P2.toFixed(1)} kPa, ${V2.toFixed(2)} m³`;
+    document.getElementById('pvWork').textContent = W.toFixed(1) + ' kJ';
+    document.getElementById('pvScrub').value = Math.round(pvProg * 100);
+    document.getElementById('pvScrubLbl').textContent = pvProc === 'isochoric' ? `P = ${P2.toFixed(0)} kPa` : `V = ${V2.toFixed(2)} m³`;
+
+    const c = document.getElementById('pvCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 52, oy = c.height - 28, gw = c.width - ox - 20, gh = oy - 20;
+    const gx = (v) => ox + (Math.min(v, vMax) / vMax) * gw, gy = (p) => oy - (Math.min(p, pMax) / pMax) * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const lx = ox + (i / 4) * gw, ly = oy - (i / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(lx, 18); ctx.lineTo(lx, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, ly); ctx.lineTo(ox + gw, ly); ctx.stroke();
+      ctx.fillText((vMax * i / 4).toFixed(1), lx - 8, oy + 14);
+      ctx.fillText(Math.round(pMax * i / 4), 8, ly + 3);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 14); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 8, oy); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('P(kPa)', 6, 14); ctx.fillText('V (m³) →', ox + gw - 36, oy + 24);
+
+    if (pvProc === 'isochoric') {
+      ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(gx(V1), gy(30)); ctx.lineTo(gx(V1), gy(P2)); ctx.stroke();
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Area = 0 ⇒ Work W = 0!', gx(V1) + 14, gy((30 + P2) / 2));
+    } else {
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.30)';
+      ctx.beginPath(); ctx.moveTo(gx(V1), oy);
+      for (let i = 0; i <= 40; i++) {
+        const vv = V1 + (i / 40) * (V2 - V1);
+        const pp = pvProc === 'isobaric' ? P1 : (P1 * V1 / vv);
+        ctx.lineTo(gx(vv), gy(pp));
+      }
+      ctx.lineTo(gx(V2), oy); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const vv = V1 + (i / 40) * (V2 - V1);
+        const pp = pvProc === 'isobaric' ? P1 : (P1 * V1 / vv);
+        if (i === 0) ctx.moveTo(gx(vv), gy(pp)); else ctx.lineTo(gx(vv), gy(pp));
+      }
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(V2), gy(P2), 6.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  let adGamma = 1.67, adPlaying = false;
+  function setAdGamma(g) {
+    adGamma = g;
+    document.getElementById('adTab_mono').classList.toggle('active', Math.abs(g - 1.67) < 0.02);
+    document.getElementById('adTab_di').classList.toggle('active', Math.abs(g - 1.40) < 0.02);
+    document.getElementById('adTab_poly').classList.toggle('active', Math.abs(g - 1.50) < 0.02);
+    drawAdSim();
+  }
+  function toggleAdPlay() {
+    const sl = document.getElementById('adScrub');
+    if (!adPlaying && +sl.value >= 100) sl.value = 15;
+    adPlaying = !adPlaying; syncPlayBtn('adPlayBtn', adPlaying, '▶ Expand/Comp');
+  }
+  function scrubAd(v) { adPlaying = false; syncPlayBtn('adPlayBtn', false, '▶ Expand/Comp'); drawAdSim(); }
+  function stepAd(d) { const sl = document.getElementById('adScrub'); sl.value = Math.max(15, Math.min(100, (+sl.value) + d)); scrubAd(sl.value); }
+  function drawAdSim() {
+    const vRatio = (+document.getElementById('adScrub').value) / 25;
+    const T0 = 300, P0 = 100;
+    const P_iso = P0 / vRatio, P_adia = P0 / Math.pow(vRatio, adGamma);
+    const T_adia = T0 / Math.pow(vRatio, adGamma - 1);
+
+    document.getElementById('adTiso').textContent = `300 K (27°C)`;
+    document.getElementById('adTadia').textContent = `${Math.round(T_adia)} K (${Math.round(T_adia - 273)}°C)`;
+    document.getElementById('adSlope').textContent = adGamma.toFixed(2) + '× Steeper';
+    document.getElementById('adScrubLbl').textContent = `V = ${vRatio.toFixed(2)} V₀`;
+
+    const c = document.getElementById('adCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 48, oy = c.height - 26, gw = c.width - ox - 18, gh = oy - 22;
+    const gx = (vr) => ox + (vr / 4.2) * gw, gy = (p) => oy - (Math.min(p, 260) / 260) * gh;
+
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('P', ox - 16, 22); ctx.fillText('V / V₀ →', ox + gw - 42, oy + 14);
+
+    const plotCurve = (fn, col, dash) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 3; if (dash) ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const vr = 0.55 + (i / 60) * 3.55, pv = fn(vr);
+        if (i === 0) ctx.moveTo(gx(vr), gy(pv)); else ctx.lineTo(gx(vr), gy(pv));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    plotCurve((vr) => P0 / vr, '#38bdf8', true);
+    plotCurve((vr) => P0 / Math.pow(vr, adGamma), '#fb7185', false);
+
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx(1), gy(P0), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(gx(vRatio), gy(P_iso), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(vRatio), gy(P_adia), 6.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Dashed Blue: Isothermal (PV=const)', ox + 110, 26);
+    ctx.fillStyle = '#fb7185'; ctx.fillText(`Solid Red: Adiabatic (PV^${adGamma}=const — Steeper!)`, ox + 110, 44);
+  }
+
+  let cycShape = 'tri', cycCW = true, cyProg = 0.25, cyPlaying = true;
+  function setCycShape(s) {
+    cycShape = s;
+    document.getElementById('cyTab_tri').classList.toggle('active', s === 'tri');
+    document.getElementById('cyTab_rect').classList.toggle('active', s === 'rect');
+    drawCycSim();
+  }
+  function toggleCycDir() {
+    cycCW = !cycCW;
+    document.getElementById('cyTab_dir').textContent = cycCW ? '↻ CW (+W)' : '↺ CCW (−W)';
+    drawCycSim();
+  }
+  function toggleCyPlay() { cyPlaying = !cyPlaying; syncPlayBtn('cyPlayBtn', cyPlaying); }
+  function scrubCy(v) { cyPlaying = false; syncPlayBtn('cyPlayBtn', false); cyProg = (+v) / 100; drawCycSim(); }
+  function stepCy(d) { const nv = (Math.round(cyProg * 100) + d + 100) % 100; document.getElementById('cyScrub').value = nv; scrubCy(nv); }
+  function drawCycSim() {
+    const pts = cycShape === 'tri'
+      ? [{ v: 2, p: 600, n: 'D' }, { v: 5, p: 300, n: 'E' }, { v: 2, p: 300, n: 'F' }]
+      : [{ v: 2, p: 600, n: 'A' }, { v: 5, p: 600, n: 'B' }, { v: 5, p: 300, n: 'C' }, { v: 2, p: 300, n: 'D' }];
+    const order = cycCW ? pts : [pts[0], ...pts.slice(1).reverse()];
+    const areaMag = cycShape === 'tri' ? 450 : 900;
+    const wNet = cycCW ? areaMag : -areaMag;
+
+    const N = order.length, scaled = (cyProg % 1) * N, seg = Math.floor(scaled) % N, u = scaled - Math.floor(scaled);
+    const pA = order[seg], pB = order[(seg + 1) % N];
+    const curV = pA.v + (pB.v - pA.v) * u, curP = pA.p + (pB.p - pA.p) * u;
+    const legType = pB.v > pA.v ? 'Expansion (+W)' : (pB.v < pA.v ? 'Compression (−W)' : 'Isochoric (W=0)');
+
+    document.getElementById('cyLeg').textContent = `${pA.n}→${pB.n} (${legType})`;
+    document.getElementById('cyWnet').textContent = `${wNet > 0 ? '+' : ''}${wNet} J`;
+    document.getElementById('cyWnet').style.color = wNet > 0 ? 'var(--green)' : 'var(--coral)';
+    document.getElementById('cyScrub').value = Math.round((cyProg % 1) * 100);
+    document.getElementById('cyScrubLbl').textContent = `Leg: ${pA.n}→${pB.n}`;
+
+    const c = document.getElementById('cycCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 54, oy = c.height - 28, gw = c.width - ox - 24, gh = oy - 22;
+    const gx = (v) => ox + (v / 6) * gw, gy = (p) => oy - (p / 750) * gh;
+
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('600 Pa', 4, gy(600) + 4); ctx.fillText('300 Pa', 4, gy(300) + 4);
+    ctx.fillText('2 m³', gx(2) - 8, oy + 14); ctx.fillText('5 m³', gx(5) - 8, oy + 14);
+
+    ctx.fillStyle = cycCW ? 'rgba(52, 211, 153, 0.25)' : 'rgba(251, 113, 133, 0.25)';
+    ctx.beginPath();
+    order.forEach((pt, i) => { if (i === 0) ctx.moveTo(gx(pt.v), gy(pt.p)); else ctx.lineTo(gx(pt.v), gy(pt.p)); });
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = cycCW ? '#34d399' : '#fb7185'; ctx.lineWidth = 3; ctx.stroke();
+
+    order.forEach(pt => {
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(gx(pt.v), gy(pt.p), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(pt.n, gx(pt.v) + 7, gy(pt.p) - 6);
+    });
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(curV), gy(curP), 7.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Net Area = ${wNet > 0 ? '+' : ''}${wNet} J`, gx(2.4), gy(380));
+  }
+
+  let crProg = 0.15, crPlaying = true;
+  function toggleCrPlay() { crPlaying = !crPlaying; syncPlayBtn('crPlayBtn', crPlaying); }
+  function scrubCr(v) { crPlaying = false; syncPlayBtn('crPlayBtn', false); crProg = (+v) / 100; drawCarnotSim(); }
+  function stepCr(d) { const nv = (Math.round(crProg * 100) + d + 100) % 100; document.getElementById('crScrub').value = nv; scrubCr(nv); }
+  function drawCarnotSim() {
+    let T1 = +document.getElementById('crT1').value, T2 = +document.getElementById('crT2').value;
+    if (T2 >= T1 - 40) { T2 = T1 - 40; document.getElementById('crT2').value = T2; }
+    const eta = 1 - T2 / T1, Wout = 1000 * eta, Q2out = 1000 - Wout;
+
+    document.getElementById('crT1Val').textContent = T1 + ' K';
+    document.getElementById('crT2Val').textContent = T2 + ' K';
+    document.getElementById('crEta').textContent = (eta * 100).toFixed(1) + '%';
+    document.getElementById('crW').textContent = Math.round(Wout) + ' J';
+
+    const p = crProg % 1;
+    const strokes = ['1. Iso-Exp (Q₁ In)', '2. Adia-Exp (T₁→T₂)', '3. Iso-Comp (Q₂ Out)', '4. Adia-Comp (T₂→T₁)'];
+    const shortLabels = ['1. Iso-Exp', '2. Adia-Exp', '3. Iso-Comp', '4. Adia-Comp'];
+    const sIdx = Math.min(3, Math.floor(p * 4)), u = (p * 4) - sIdx;
+    document.getElementById('crStroke').textContent = strokes[sIdx];
+    document.getElementById('crScrub').value = Math.round(p * 100);
+    document.getElementById('crScrubLbl').textContent = shortLabels[sIdx];
+
+    const c = document.getElementById('carnotCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const ox = 36, oy = c.height - 24, gw = c.width * 0.48, gh = oy - 22;
+    const gx = (v) => ox + v * gw, gy = (pr) => oy - pr * gh;
+    const A = [0.18, 0.88], B = [0.50, 0.52], C = [0.86, 0.16], D = [0.42, 0.34];
+    const lerpCurve = (P0, P1, bend, t) => {
+      const mx = (P0[0] + P1[0]) / 2 - bend, my = (P0[1] + P1[1]) / 2 - bend;
+      const x = (1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * mx + t * t * P1[0];
+      const y = (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * my + t * t * P1[1];
+      return [x, y];
+    };
+    const segs = [[A, B, 0.05, '#fb7185'], [B, C, 0.09, '#facc15'], [C, D, -0.05, '#38bdf8'], [D, A, -0.08, '#a78bfa']];
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    segs.forEach(([p0, p1, bd, col]) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 20; i++) {
+        const [xv, yv] = lerpCurve(p0, p1, bd, i / 20);
+        if (i === 0) ctx.moveTo(gx(xv), gy(yv)); else ctx.lineTo(gx(xv), gy(yv));
+      }
+      ctx.stroke();
+    });
+    const [cxV, cyV] = lerpCurve(segs[sIdx][0], segs[sIdx][1], segs[sIdx][2], u);
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(cxV), gy(cyV), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('A', gx(A[0]) - 12, gy(A[1])); ctx.fillText('B', gx(B[0]) + 6, gy(B[1]) - 4);
+    ctx.fillText('C', gx(C[0]) + 6, gy(C[1]) + 4); ctx.fillText('D', gx(D[0]) - 14, gy(D[1]) + 10);
+
+    const ex = c.width * 0.72;
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(ex - 48, 16, 96, 30);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(ex - 48, c.height - 46, 96, 30);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(ex, c.height / 2, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.stroke();
+    drawArrow(ctx, ex, 46, ex, c.height / 2 - 28, '#fb7185', 3.5, 'Q₁=1000J');
+    drawArrow(ctx, ex, c.height / 2 + 28, ex, c.height - 48, '#38bdf8', 3, 'Q₂=' + Math.round(Q2out) + 'J');
+    drawArrow(ctx, ex + 26, c.height / 2, c.width - 14, c.height / 2, '#34d399', 4, 'W=' + Math.round(Wout) + 'J');
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Hot T₁=' + T1 + 'K', ex, 35); ctx.fillText('Cold T₂=' + T2 + 'K', ex, c.height - 27);
+    ctx.fillText('Engine', ex, c.height / 2 + 4); ctx.textAlign = 'left';
+  }
+
+  let rfProg = 0, rfPlaying = true;
+  function toggleRfPlay() { rfPlaying = !rfPlaying; syncPlayBtn('rfPlayBtn', rfPlaying); }
+  function scrubRf(v) { rfPlaying = false; syncPlayBtn('rfPlayBtn', false); rfProg = (+v) / 100; drawRefSim(); }
+  function stepRf(d) { const nv = (Math.round(rfProg * 100) + d + 100) % 100; document.getElementById('rfScrub').value = nv; scrubRf(nv); }
+  function drawRefSim() {
+    const T2c = +document.getElementById('rfT2').value, T1c = +document.getElementById('rfT1').value;
+    const T2 = T2c + 273, T1 = T1c + 273;
+    const beta = T2 / Math.max(1, T1 - T2), copHP = 1 + beta;
+    const W = 100, Q2 = beta * W, Q1 = Q2 + W;
+
+    document.getElementById('rfT2Val').textContent = `${T2c}°C (${T2}K)`;
+    document.getElementById('rfT1Val').textContent = `${T1c}°C (${T1}K)`;
+    document.getElementById('rfBeta').textContent = beta.toFixed(2);
+    document.getElementById('rfHp').textContent = copHP.toFixed(2);
+    document.getElementById('rfQ').textContent = `${Math.round(Q2)} / ${Math.round(Q1)} J`;
+    document.getElementById('rfScrub').value = Math.round((rfProg % 1) * 100);
+    document.getElementById('rfScrubLbl').textContent = 'Cycle: ' + Math.round((rfProg % 1) * 100) + '%';
+
+    const c = document.getElementById('refCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const cx = c.width * 0.44;
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(cx - 88, 16, 176, 34);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(cx - 88, c.height - 50, 176, 34);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(cx, c.height / 2, 28, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+    drawArrow(ctx, cx, c.height - 52, cx, c.height / 2 + 30, '#38bdf8', 4, `Q₂ = ${Math.round(Q2)} J`);
+    drawArrow(ctx, cx, c.height / 2 - 30, cx, 52, '#fb7185', 4, `Q₁ = ${Math.round(Q1)} J`);
+    drawArrow(ctx, cx + 115, c.height / 2, cx + 30, c.height / 2, '#facc15', 4, `W = ${W} J`);
+
+    const py = (c.height - 52) - (rfProg % 1) * (c.height - 104);
+    ctx.fillStyle = py < c.height / 2 ? '#fb7185' : '#7dd3fc';
+    ctx.beginPath(); ctx.arc(cx, py, 6.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`Hot Room T₁ = ${T1c}°C (${T1} K)`, cx, 37);
+    ctx.fillText(`Cold Freezer T₂ = ${T2c}°C (${T2} K)`, cx, c.height - 29);
+    ctx.fillText('Fridge', cx, c.height / 2 + 4); ctx.textAlign = 'left';
+  }
+
+  let plPlaying = false;
+  function scrollToPolySim() { document.getElementById('polySimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function togglePlPlay() {
+    const sl = document.getElementById('plScrub');
+    if (!plPlaying && +sl.value >= 100) sl.value = 0;
+    plPlaying = !plPlaying; syncPlayBtn('plPlayBtn', plPlaying, '▶ Compare');
+  }
+  function scrubPoly(v) { plPlaying = false; syncPlayBtn('plPlayBtn', false, '▶ Compare'); document.getElementById('plScrub').value = v; drawPolySim(); }
+  function stepPl(d) { const sl = document.getElementById('plScrub'); sl.value = Math.max(0, Math.min(100, (+sl.value) + d)); scrubPoly(sl.value); }
+  function drawPolySim() {
+    const pct = (+document.getElementById('plScrub').value) / 100;
+    const vRatio = 0.5 + pct * 1.5;
+    const isExp = vRatio >= 1.0;
+    document.getElementById('plScrubLbl').textContent = `V = ${vRatio.toFixed(2)} V₀`;
+    document.getElementById('plRank').textContent = Math.abs(vRatio - 1) < 0.04 ? 'Start State (V₀)' : (isExp ? 'Expand: Isobaric > Iso > Adia' : 'Compress: Adia > Iso > Isobaric!');
+
+    const c = document.getElementById('polyCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 34, oy = c.height - 24, gw = c.width - ox - 16, gh = oy - 18;
+    const gx = (vr) => ox + ((vr - 0.35) / 1.8) * gw, gy = (p) => oy - (Math.min(p, 2.8) / 2.8) * gh;
+
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox, 14); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(gx(1), 16); ctx.lineTo(gx(1), oy); ctx.stroke(); ctx.setLineDash([]);
+
+    const curves = [
+      { fn: () => 1.0, col: '#34d399', lbl: 'Isobaric' },
+      { fn: (v) => 1.0 / v, col: '#38bdf8', lbl: 'Isothermal' },
+      { fn: (v) => 1.0 / Math.pow(v, 1.4), col: '#fb7185', lbl: 'Adiabatic' }
+    ];
+    curves.forEach(cr => {
+      ctx.strokeStyle = cr.col; ctx.lineWidth = 2.8; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const vv = 0.5 + (i / 50) * 1.5;
+        if (i === 0) ctx.moveTo(gx(vv), gy(cr.fn(vv))); else ctx.lineTo(gx(vv), gy(cr.fn(vv)));
+      }
+      ctx.stroke();
+      ctx.fillStyle = cr.col; ctx.beginPath(); ctx.arc(gx(vRatio), gy(cr.fn(vRatio)), 5, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Green: Isobaric', ox + 8, 22);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('Blue: Isothermal', ox + 98, 22);
+    ctx.fillStyle = '#fb7185'; ctx.fillText('Red: Adiabatic', ox + 196, 22);
+    ctx.fillStyle = '#facc15'; ctx.fillText('V₀', gx(1) - 6, oy + 14);
+  }
+
+  function animLoop() {
+    flTick += 1;
+    if (window.currentSlide === 0) {
+      if (flPlaying) { flProg += 0.008; if (flProg >= 1) { flProg = 1; flPlaying = false; syncPlayBtn('flPlayBtn', false, '▶ Heat Gas'); } }
+      drawFlSim();
+    }
+    if (pvPlaying && window.currentSlide === 1) {
+      pvProg += 0.008; if (pvProg >= 1) { pvProg = 1; pvPlaying = false; syncPlayBtn('pvPlayBtn', false, '▶ Expand'); }
+      drawPvSim();
+    }
+    if (adPlaying && window.currentSlide === 2) {
+      const sl = document.getElementById('adScrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 100) { sl.value = 100; adPlaying = false; syncPlayBtn('adPlayBtn', false, '▶ Expand/Comp'); }
+      else sl.value = nv;
+      drawAdSim();
+    }
+    if (cyPlaying && window.currentSlide === 3) {
+      cyProg = (cyProg + 0.005) % 1; drawCycSim();
+    }
+    if (crPlaying && window.currentSlide === 4) {
+      crProg = (crProg + 0.0045) % 1; drawCarnotSim();
+    }
+    if (rfPlaying && window.currentSlide === 5) {
+      rfProg = (rfProg + 0.009) % 1; drawRefSim();
+    }
+    if (plPlaying && window.currentSlide === 7) {
+      const sl = document.getElementById('plScrub');
+      const nv = (+sl.value) + 0.7;
+      if (nv >= 100) { sl.value = 100; plPlaying = false; syncPlayBtn('plPlayBtn', false, '▶ Compare'); }
+      else sl.value = nv;
+      drawPolySim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  const c11Ch11QuizData = [
+    { q: "ऊष्मागतिकी का प्रथम नियम (ΔQ = ΔU + ΔW) किस भौतिक नियम का विशेष रूप है?", opts: ["संवेग संरक्षण", "द्रव्यमान संरक्षण", "ऊर्जा संरक्षण (Conservation of Energy)", "आवेश संरक्षण"], ans: 2, exp: "प्रथम नियम ऊष्मा, आंतरिक ऊर्जा व कार्य के रूप में ऊर्जा संरक्षण को व्यक्त करता है।" },
+    { q: "आदर्श गैस की आंतरिक ऊर्जा (Internal Energy U) केवल किस पर निर्भर करती है?", opts: ["दाब पर", "आयतन पर", "परम ताप (Temperature) पर", "बर्तन के आकार पर"], ans: 2, exp: "आदर्श गैस में अंतराण्विक स्थितिज ऊर्जा शून्य होती है, अतः U केवल परम ताप T का फलन है।" },
+    { q: "समतापी प्रक्रम (Isothermal Process) में निम्न में से कौन-सी राशि शून्य होती है?", opts: ["किया गया कार्य ΔW", "ऊष्मा परिवर्तन ΔQ", "आंतरिक ऊर्जा में परिवर्तन ΔU", "दाब में परिवर्तन ΔP"], ans: 2, exp: "समतापी प्रक्रम में ताप नियत रहता है ⇒ ΔT = 0 ⇒ ΔU = 0 (अतः ΔQ = ΔW)।" },
+    { q: "P–V ग्राफ पर रुद्धोष्म वक्र और समतापी वक्र के ढालों का अनुपात होता है: [NEET]", opts: ["1", "γ", "1/γ", "γ − 1"], ans: 1, exp: "(dP/dV)_adia / (dP/dV)_iso = (−γP/V) / (−P/V) = γ।" },
+    { q: "एक द्विपरमाणुक गैस (γ = 7/5) को समदाबी रूप से 700 J ऊष्मा दी जाती है। गैस द्वारा किया गया कार्य होगा: [NEET]", opts: ["100 J", "200 J", "500 J", "350 J"], ans: 1, exp: "समदाबी में ΔW/ΔQ = 1 − 1/γ = 2/7 ⇒ ΔW = (2/7) × 700 = 200 J।" },
+    { q: "27°C पर एक आदर्श गैस (γ = 1.5) को अचानक दबाकर आयतन V/4 कर दिया जाता है। अंतिम ताप होगा: [NEET]", opts: ["127°C", "227°C", "327°C", "600°C"], ans: 2, exp: "T₂ = 300 × (4)^(0.5) = 600 K = 327°C।" },
+    { q: "एक कार्नोट इंजन 127°C और 27°C के बीच कार्य करता है। इसकी दक्षता (η) क्या होगी?", opts: ["20%", "25%", "50%", "75%"], ans: 1, exp: "T₁ = 400 K, T₂ = 300 K ⇒ η = 1 − 300/400 = 1/4 = 25%।" },
+    { q: "यदि किसी कार्नोट इंजन की दक्षता η = 1/10 है, तो उसे उल्टा चलाकर बनाए गए प्रशीतक का COP (β) होगा: [NEET]", opts: ["10", "9", "11", "0.1"], ans: 1, exp: "β = (1 − η)/η = (1 − 0.1)/0.1 = 9।" },
+    { q: "यदि बंद कमरे में चलते फ्रिज का दरवाजा खुला छोड़ दिया जाए, तो कमरे का ताप:", opts: ["घटेगा", "बढ़ेगा", "अपरिवर्तित रहेगा", "पहले घटेगा फिर स्थिर होगा"], ans: 1, exp: "फ्रिज कमरे से Q₂ खींचकर Q₁ = Q₂ + W उसी कमरे में छोड़ता है ⇒ नेट ऊर्जा +W जुड़ने से कमरा गर्म होगा।" },
+    { q: "समान प्रारंभिक अवस्था से समान प्रसार (V → 2V) में किस प्रक्रम में किया गया कार्य अधिकतम होता है? [NEET]", opts: ["समआयतनी", "रुद्धोष्म", "समतापी", "समदाबी (Isobaric)"], ans: 3, exp: "प्रसार में समदाबी वक्र सबसे ऊपर रहता है ⇒ W_isobaric > W_isothermal > W_adiabatic।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawFlSim, 40);
+    if (idx === 1) setTimeout(drawPvSim, 40);
+    if (idx === 2) setTimeout(drawAdSim, 40);
+    if (idx === 3) setTimeout(drawCycSim, 40);
+    if (idx === 4) setTimeout(drawCarnotSim, 40);
+    if (idx === 5) setTimeout(drawRefSim, 40);
+    if (idx === 7) setTimeout(drawPolySim, 40);
+  };
+
+  drawFlSim();
+  drawPvSim();
+  drawAdSim();
+  drawCycSim();
+  drawCarnotSim();
+  drawRefSim();
+  drawPolySim();
+  buildQuiz('c11Ch11Quiz', c11Ch11QuizData);
+  animLoop();
+</script>
+</body>
+</html>

@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 12: Kinetic Theory of Gases (अणुगति सिद्धांत) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .dgas-lab-card {
+    background: var(--panel); border: 1.5px solid var(--amber); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .dgas-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">⚛️ Ch 12: अणुगति सिद्धांत (Kinetic Theory of Gases)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: IDEAL GAS EQUATION & BEHAVIOUR OF REAL GASES ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: आदर्श गैस नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: गैसों का व्यवहार, बॉयल–चार्ल्स नियम तथा आदर्श गैस समीकरण (PV = nRT)</h2>
+        <div class="en-sub">Boyle's Law • Charles' Law • PV = nRT = Nk_B T • Real vs Ideal Gas Convergence (High T, Low P)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: PV = nRT = Nk_B T • R = 8.314 J/mol·K • k_B = 1.38×10⁻²³ J/K</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="12.1 आदर्श गैस समीकरण (PV = nRT = Nk_B T = ρRT/M)" data-subtopic-id="c11_12_1_1">
+            <span class="box-tag">🌡️ आदर्श गैस समीकरण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">PV = nRT = N k_B T &nbsp;|&nbsp; P = (ρ R T) / M</div>
+            <p>• <strong>R = 8.314 J/(mol·K)</strong> | <strong>N_A = 6.022 × 10²³ mol⁻¹</strong><br>• बोल्ट्ज़मान नियतांक: <span class="dim-code">k_B = R / N_A = 1.38 × 10⁻²³ J/K</span></p>
+            <div class="en-block">Ideal gas law combines Boyle's (PV = const), Charles' (V ∝ T), and Avogadro's laws into <strong>PV = nRT = Nk_B T</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="12.2 बॉयल (PV = नियत), चार्ल्स (V/T = नियत) व डाल्टन आंशिक दाब नियम" data-subtopic-id="c11_12_1_2">
+            <span class="box-tag">⚖️ गैस के 3 मौलिक नियम</span>
+            <ul>
+              <li><strong>बॉयल नियम (नियत T):</strong> P₁V₁ = P₂V₂ (समतापी अतिपरवलय)</li>
+              <li><strong>चार्ल्स नियम (नियत P):</strong> V₁/T₁ = V₂/T₂ (परम शून्य −273.15°C की ओर)</li>
+              <li><strong>डाल्टन नियम:</strong> कुल दाब P = P₁ + P₂ + P₃ + …</li>
+            </ul>
+          </div>
+
+          <div class="box alert" data-subtopic="12.3 वास्तविक गैस बनाम आदर्श गैस (उच्च ताप, निम्न दाब)" data-subtopic-id="c11_12_1_3">
+            <span class="box-tag">📉 PV / (nT) बनाम P ग्राफ (NCERT Graph)</span>
+            <p>सभी वास्तविक गैसें <strong>निम्न दाब (P → 0)</strong> तथा <strong>उच्च ताप</strong> पर आदर्श रेखा <strong>PV/(nT) = R</strong> से मिल जाती हैं!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌡️ 3D Gas Law Explorer (Boyle P–V, Charles V–T &amp; Real Gas PV/nT)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="glTab_boyle" onclick="setGlTab('boyle')">📉 Boyle (P∝1/V)</button>
+              <button class="sim-tab" id="glTab_charles" onclick="setGlTab('charles')">📈 Charles (V∝T)</button>
+              <button class="sim-tab" id="glTab_real" onclick="setGlTab('real')">⚛️ Real vs Ideal</button>
+            </div>
+          </div>
+          <canvas id="glCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="glPlayBtn" onclick="toggleGlPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepGl(-5)">⏮</button>
+            <input type="range" id="glScrub" class="sc-range" min="10" max="100" step="1" value="50" oninput="scrubGl(this.value)">
+            <button class="sc-btn" onclick="stepGl(5)">⏭</button>
+            <span class="sc-lbl" id="glScrubLbl">V = 50%</span>
+          </div>
+          <div class="readout" id="glReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>PV = nRT = Nk_B T</strong> (R = 8.314 J/mol·K, k_B = 1.38×10⁻²³ J/K)। वास्तविक गैसें <strong>उच्च ताप व निम्न दाब</strong> पर आदर्श गैस जैसा व्यवहार करती हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>बॉयल का नियम, चार्ल्स का नियम व आदर्श गैस समीकरण (PV = nRT = Nk_B T) लिखें। वास्तविक गैसें किस अवस्था में आदर्श गैस जैसा व्यवहार करती हैं?<div class="en-block">State Boyle's Law, Charles' Law, and the Ideal Gas Equation (PV = nRT = Nk_B T). Under what conditions do real gases behave ideally?</div></li><li>बोल्ट्ज़मान नियतांक (k_B = R / N_A) का मान, SI मात्रक तथा विमीय सूत्र लिखें।<div class="en-block">Write the value, SI unit, and dimensional formula of Boltzmann's constant (k_B = R / N_A).</div></li><li>STP (1 atm, 273 K) पर 1 मोल आदर्श गैस का आयतन 22.4 लीटर सिद्ध करें।<div class="en-block">Prove that 1 mole of an ideal gas occupies 22.4 litres at STP (1 atm, 273 K).</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: KINETIC THEORY POSTULATES, PRESSURE & TEMPERATURE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: अणुगति व दाब">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: अणुगति सिद्धांत, गैस दाब की व्युत्पत्ति (P = ⅓ρv_rms²) व ताप की व्याख्या</h2>
+        <div class="en-sub">KTG Postulates • Pressure Derivation (5-Mark Proof) • Kinetic Temp E = (3/2)k_B T • 3D Box Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P = ⅓ (Nm/V) v_rms² = ⅓ ρ v_rms² = (2/3) E/V • E_avg = (3/2) k_B T</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="12.4 आदर्श गैस के दाब की व्युत्पत्ति: P = ⅓ ρ v_rms² (5-Mark Proof)" data-subtopic-id="c11_12_2_1">
+            <span class="box-tag">📐 दाब सूत्र व्युत्पत्ति (Smart TV Step-by-Step)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('ktgDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('ktgDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('ktgDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="ktgDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (दीवार से प्रत्यास्थ टक्कर):</strong> संवेग परिवर्तन Δp = 2 m v_x | समय Δt = 2L / v_x</div>
+              <div class="deriv-step"><strong>Step 2 (एक अणु का बल):</strong> F_1 = Δp/Δt = m v_x² / L ⇒ कुल बल F = (m/L) Σv_x²</div>
+              <div class="deriv-step"><strong>Step 3 (समदैशिक गति v_x² = v_y² = v_z² = v²/3):</strong> <strong>P = F/L² = ⅓ (N m / V) v_rms² = ⅓ ρ v_rms²</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="12.5 ताप की अणुगति व्याख्या: E_trans = (3/2) k_B T" data-subtopic-id="c11_12_2_2">
+            <span class="box-tag">🔥 ताप = औसत गतिज ऊर्जा का माप!</span>
+            <div class="big-formula" style="color:var(--yellow)">E_molecule = (3/2) k_B T &nbsp;|&nbsp; E_mole = (3/2) RT</div>
+            <p>• एकांक आयतन की गतिज ऊर्जा <strong>E_v = (3/2) P</strong> ⇒ <strong>P = (2/3) E_v</strong>!<br>• समान ताप पर सभी गैसों (H₂, O₂, CO₂) की प्रति अणु स्थानांतरीय गतिज ऊर्जा <strong>समान</strong> होती है!</p>
+          </div>
+
+          <div class="box" data-subtopic="12.6 अणुगति सिद्धांत की प्रमुख अभिधारणाएँ (Postulates)" data-subtopic-id="c11_12_2_3">
+            <span class="box-tag">⚛️ 4 मुख्य अभिधारणाएँ</span>
+            <p>(1) अणुओं का स्वयं का आयतन नगण्य, (2) अंतराण्विक आकर्षण शून्य, (3) सभी टक्करें पूर्णतः <strong>प्रत्यास्थ (Elastic)</strong>, (4) टक्कर का समय मुक्त गति के समय से नगण्य।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚛️ 3D Molecular Pressure Box &amp; Wall Collision Counter Lab</span>
+          </div>
+          <canvas id="boxCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="bxPlayBtn" onclick="toggleBxPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepBx(-50)">⏮ Cool</button>
+            <input type="range" id="bxT" class="sc-range" min="100" max="900" step="20" value="300" oninput="updateBxParams()">
+            <button class="sc-btn" onclick="stepBx(50)">Hot ⏭</button>
+            <span class="sc-lbl" id="bxTLbl">T = 300 K</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>बर्तन का आयतन (Volume %):</label><input type="range" id="bxV" min="40" max="100" step="5" value="100" oninput="updateBxParams()"><span class="val-pill" id="bxVVal">100% V₀</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>सापेक्ष दाब (P ∝ T/V)</small><strong id="bxP" style="color:var(--coral)">1.00 atm</strong></div>
+            <div class="readout-item"><small>औसत ऊर्जा (3/2 k_B T)</small><strong id="bxE" style="color:var(--yellow)">6.21×10⁻²¹ J</strong></div>
+            <div class="readout-item"><small>v_rms (N₂)</small><strong id="bxVrms" style="color:var(--cyan)">517 m/s</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>गैस दाब <strong>P = ⅓ ρ v_rms² = (2/3) (E/V)</strong>। प्रति अणु स्थानांतरीय गतिज ऊर्जा <strong>E = (3/2) k_B T</strong> (केवल ताप T पर निर्भर, अणुभार M से स्वतंत्र!)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>गैसों के अणुगति सिद्धांत की 5 प्रमुख अभिधारणाएँ (Postulates) लिखें तथा दाब सूत्र P = ⅓ ρ v_rms² व्युत्पन्न करें। (5-Mark VVI Board Q!)<div class="en-block">Write 5 postulates of Kinetic Theory of Gases and derive the pressure formula P = ⅓ ρ v_rms². (5-Mark VVI Board Q!)</div></li><li>सिद्ध करें कि आदर्श गैस के एक अणु की औसत स्थानांतरीय गतिज ऊर्जा E = (3/2) k_B T होती है (गैस की प्रकृति से स्वतंत्र!)।<div class="en-block">Prove that average translational KE per gas molecule is E = (3/2) k_B T (independent of the nature of the gas!).</div></li><li>27°C पर ऑक्सीजन (O₂) और हाइड्रोजन (H₂) के एक-एक अणु की औसत स्थानांतरीय गतिज ऊर्जा का अनुपात क्या होगा? (उत्तर: 1 : 1)<div class="en-block">What is the ratio of average translational KE of one O₂ molecule to one H₂ molecule at 27°C? (Ans: 1 : 1)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MAXWELL SPEED DISTRIBUTION (v_rms, v_avg, v_mp) ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: वेग वितरण (RMS)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: मैक्सवेल–बोल्ट्ज़मान वेग वितरण — v_rms, v_avg व v_mp चालें</h2>
+        <div class="en-sub">v_rms = √(3RT/M) • v_avg = √(8RT/πM) • v_mp = √(2RT/M) • Resizable Maxwell Curve Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v_mp : v_avg : v_rms = √2 : √(8/π) : √3 = 1 : 1.128 : 1.224</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="12.7 गैस अणुओं की 3 विशेष चालें (v_rms > v_avg > v_mp)" data-subtopic-id="c11_12_3_1">
+            <span class="box-tag">🚀 तीनों आण्विक चालें (NEET Most Repeated!)</span>
+            <ul>
+              <li><strong>वर्ग-माध्य-मूल (RMS):</strong> <span class="dim-code">v_rms = √(3RT / M) = √(3P / ρ)</span></li>
+              <li><strong>औसत चाल (Average):</strong> <span class="dim-code">v_avg = √(8RT / πM) ≈ 0.921 v_rms</span></li>
+              <li><strong>अधिकतम संभाव्य (Most Probable):</strong> <span class="dim-code">v_mp = √(2RT / M) ≈ 0.816 v_rms</span></li>
+            </ul>
+            <div class="big-formula">v_rms &gt; v_avg &gt; v_mp &nbsp;(&nbsp;1.732 : 1.596 : 1.414&nbsp;)</div>
+          </div>
+
+          <div class="box alert" data-subtopic="12.8 ताप व अणुभार का मैक्सवेल वक्र पर प्रभाव (v ∝ √(T/M))" data-subtopic-id="c11_12_3_2">
+            <span class="box-tag">📈 मैक्सवेल वक्र का व्यवहार</span>
+            <p>• <strong>ताप बढ़ाने (या हल्की गैस H₂) पर:</strong> वक्र का शिखर <strong>दाईं ओर (अधिक चाल)</strong> खिसकता है और <strong>नीचा व चौड़ा</strong> हो जाता है — लेकिन वक्र के नीचे का <strong>कुल क्षेत्रफल (= N) नियत</strong> रहता है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="12.9 ध्वनि की चाल बनाम v_rms (v_sound / v_rms = √(γ/3))" data-subtopic-id="c11_12_3_3">
+            <span class="box-tag">🔊 NEET लिंक (Ch 14 Waves Preview)</span>
+            <p><span class="dim-code">v_sound = √(γRT / M) &lt; v_rms = √(3RT / M)</span> (सदैव γ &lt; 3!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📊 Dynamic Resizable Maxwell–Boltzmann Speed Distribution Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="mxTab_n2" onclick="setMxGas('n2')">💨 N₂ (28)</button>
+              <button class="sim-tab" id="mxTab_he" onclick="setMxGas('he')">🎈 He (4)</button>
+              <button class="sim-tab" id="mxTab_h2" onclick="setMxGas('h2')">🚀 H₂ (2)</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 V-Max (m/s): <input type="number" id="mxVMax" class="axis-num-inp" value="1500" min="500" max="6000" step="250" oninput="drawMaxSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoMaxAxis()">⚡ Auto X</button>
+          </div>
+          <canvas id="maxCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="mx2PlayBtn" onclick="toggleMx2Play()">▶ Heat Gas</button>
+            <button class="sc-btn" onclick="stepMx2(-100)">⏮ Cool</button>
+            <input type="range" id="mxT" class="sc-range" min="100" max="1500" step="25" value="300" oninput="scrubMx2(this.value)">
+            <button class="sc-btn" onclick="stepMx2(100)">Hot ⏭</button>
+            <span class="sc-lbl" id="mxTLbl">T = 300 K</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>v_mp (Peak)</small><strong id="mxVmp" style="color:var(--green)">422 m/s</strong></div>
+            <div class="readout-item"><small>v_avg</small><strong id="mxVavg" style="color:var(--cyan)">476 m/s</strong></div>
+            <div class="readout-item"><small>v_rms (Largest!)</small><strong id="mxVrms" style="color:var(--yellow)">517 m/s</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>v_mp = √(2RT/M) &lt; v_avg = √(8RT/πM) &lt; v_rms = √(3RT/M)</strong>। अनुपात = <strong>1 : 1.128 : 1.224</strong>। ताप बढ़ाने पर मैक्सवेल शिखर दाईं ओर व नीचे खिसकता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>वर्ग-माध्य-मूल चाल (v_rms), औसत चाल (v_avg) तथा अधिकतम संभाव्य चाल (v_mp) के सूत्र व उनका अनुपात लिखें।<div class="en-block">Write formulas and the ratio of RMS speed (v_rms), Average speed (v_avg), and Most Probable speed (v_mp).</div></li><li>यदि किसी गैस का परम ताप 4 गुना कर दिया जाए, तो उसकी v_rms कितने गुना हो जाएगी? (उत्तर: 2 गुना)<div class="en-block">If the absolute temperature of a gas is quadrupled, by what factor does its v_rms increase? (Ans: 2 times)</div></li><li>300 K पर नाइट्रोजन (M = 28 g/mol) के अणुओं की वर्ग-माध्य-मूल चाल ज्ञात करें। (उत्तर: ~517 m/s)<div class="en-block">Calculate the RMS speed of nitrogen molecules (M = 28 g/mol) at 300 K. (Ans: ~517 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: DEGREES OF FREEDOM & LAW OF EQUIPARTITION ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: स्वातंत्र्य कोटि">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: स्वातंत्र्य कोटियाँ (Degrees of Freedom f) व ऊर्जा समविभाजन नियम</h2>
+        <div class="en-sub">½k_B T per Mode • Monatomic (f=3) • Diatomic (f=5 / 7) • Polyatomic (f=6) • γ = 1 + 2/f</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: C_v = (f/2)R • C_p = (f/2 + 1)R • γ = 1 + 2/f (5/3, 7/5, 4/3)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.10 ऊर्जा समविभाजन का नियम (प्रत्येक विधा में ½ k_B T ऊर्जा)" data-subtopic-id="c11_12_4_1">
+            <span class="box-tag">⚖️ ऊर्जा समविभाजन नियम (Equipartition of Energy) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E_per_molecule = (f / 2) k_B T &nbsp;|&nbsp; U_n_mol = n (f/2) RT</div>
+            <p>तापीय साम्य में कुल ऊर्जा प्रत्येक स्वतंत्र गति विधा (Degree of Freedom) में समान रूप से <strong>½ k_B T</strong> प्रति अणु बँट जाती है।</p>
+            <div class="en-block">In thermal equilibrium, energy is equally distributed among all active degrees of freedom, with <strong>½ k_B T</strong> per molecule per mode (vibrational mode counts as 2: KE + PE!).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="12.11 C_v, C_p व γ = 1 + 2/f की संपूर्ण सारणी (Board & NEET Gold!)" data-subtopic-id="c11_12_4_2">
+            <span class="box-tag">📊 स्वातंत्र्य कोटि व विशिष्ट ऊष्मा सारणी</span>
+            <table style="width:100%;border-collapse:collapse;font-size:0.86rem;margin-top:4px;">
+              <tr style="border-bottom:1px solid var(--border);color:var(--yellow);"><th>गैस प्रकार</th><th>f</th><th>C_v</th><th>C_p</th><th>γ = 1+2/f</th></tr>
+              <tr><td>एकपरमाणुक (He, Ar)</td><td><strong>3</strong> (3T)</td><td>3R/2</td><td>5R/2</td><td><strong>1.67 (5/3)</strong></td></tr>
+              <tr><td>द्विपरमाणुक (O₂, N₂)</td><td><strong>5</strong> (3T+2R)</td><td>5R/2</td><td>7R/2</td><td><strong>1.40 (7/5)</strong></td></tr>
+              <tr><td>द्विपरमाणुक (उच्च T)</td><td><strong>7</strong> (+2V)</td><td>7R/2</td><td>9R/2</td><td><strong>1.29 (9/7)</strong></td></tr>
+              <tr><td>अरेखीय बहुपरमाणुक (H₂O)</td><td><strong>6</strong> (3T+3R)</td><td>3R</td><td>4R</td><td><strong>1.33 (4/3)</strong></td></tr>
+            </table>
+          </div>
+
+          <div class="box alert" data-subtopic="12.12 कंपन विधा (Vibrational Mode = 2 Degrees of Freedom!)" data-subtopic-id="c11_12_4_3">
+            <span class="box-tag">⚡ कंपन विधा में 2 कोटियाँ क्यों?</span>
+            <p>कंपन में <strong>गतिज ऊर्जा (½mv²)</strong> और <strong>स्थितिज ऊर्जा (½kx²)</strong> दोनों द्विघात पद हैं ⇒ प्रत्येक कंपन विधा <strong>2 × ½k_B T = k_B T</strong> ऊर्जा जोड़ती है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚛️ 3D Molecular Modes Visualizer (Translate, Rotate &amp; Vibrate!)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="dfTab_mono" onclick="setDfMode('mono')">⚪ Mono (f=3)</button>
+              <button class="sim-tab" id="dfTab_di" onclick="setDfMode('di')">🥜 Diatomic (f=5)</button>
+              <button class="sim-tab" id="dfTab_divib" onclick="setDfMode('divib')">🔥 Hot O₂ (f=7)</button>
+              <button class="sim-tab" id="dfTab_tri" onclick="setDfMode('tri')">🔺 H₂O (f=6)</button>
+            </div>
+          </div>
+          <canvas id="dfCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="dfPlayBtn" onclick="toggleDfPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepDf(-15)">⏮</button>
+            <input type="range" id="dfScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubDf(this.value)">
+            <button class="sc-btn" onclick="stepDf(15)">⏭</button>
+            <span class="sc-lbl" id="dfScrubLbl">Phase: 0°</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>कुल कोटियाँ (f)</small><strong id="dfF" style="color:var(--cyan)">f = 3 (3T)</strong></div>
+            <div class="readout-item"><small>C_v / C_p</small><strong id="dfCpCv" style="color:var(--yellow)">1.5R / 2.5R</strong></div>
+            <div class="readout-item"><small>γ = 1 + 2/f</small><strong id="dfGam" style="color:var(--green)">1.67 (5/3)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>समविभाजन नियम: प्रत्येक विधा में <strong>½k_B T</strong> ऊर्जा। <strong>C_v = (f/2)R</strong>, <strong>C_p = (f/2+1)R</strong>, <strong>γ = 1 + 2/f</strong>। एकपरमाणुक (f=3, γ=1.67), द्विपरमाणुक (f=5, γ=1.40), बहुपरमाणुक (f=6, γ=1.33)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊर्जा समविभाजन का नियम (Law of Equipartition of Energy) लिखें तथा f = 3, 5, 6 के लिए C_v, C_p व γ की सारणी बनाएं। (5-Mark Board Q!)<div class="en-block">State the Law of Equipartition of Energy and tabulate C_v, C_p, and γ for f = 3, 5, and 6. (5-Mark Board Q!)</div></li><li>सिद्ध करें कि γ = 1 + 2/f। यदि किसी गैस के लिए γ = 1.4 हो, तो उसकी स्वातंत्र्य कोटियों की संख्या f ज्ञात करें। (उत्तर: f = 5)<div class="en-block">Prove that γ = 1 + 2/f. If γ = 1.4 for a gas, find its degrees of freedom f. (Ans: f = 5)</div></li><li>उच्च ताप पर द्विपरमाणुक गैस में कंपन विधा (Vibrational mode) सक्रिय होने पर f का मान 5 से बढ़कर कितना हो जाता है? (उत्तर: f = 7)<div class="en-block">At high temperatures, when vibrational mode activates in a diatomic gas, what does f increase to? (Ans: f = 7)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SOLIDS (DULONG-PETIT), WATER & GAS MIXTURES ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: ठोस-मिश्रण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: ठोसों की विशिष्ट ऊष्मा (ड्यूलॉग–पेटिट 3R), जल (9R) व गैसों का मिश्रण</h2>
+        <div class="en-sub">Dulong–Petit Law (C = 3R) • Water (9R) • Gas Mixture C_v,mix &amp; γ_mix Calculator Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ठोस C = 3R ≈ 25 J/mol·K • जल C = 9R • C_v,mix = (n₁C_v1+n₂C_v2)/(n₁+n₂)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="12.13 ठोसों की मोलर विशिष्ट ऊष्मा: ड्यूलॉग–पेटिट नियम (C = 3R)" data-subtopic-id="c11_12_5_1">
+            <span class="box-tag">🧊 ठोसों के लिए ड्यूलॉग–पेटिट नियम</span>
+            <div class="big-formula">U = 3 N_A k_B T = 3 RT &nbsp;⇒&nbsp; C = dU/dT = 3R ≈ 25 J/(mol·K)</div>
+            <p>ठोस में प्रत्येक परमाणु अपनी माध्य स्थिति के परितः <strong>3 दिशाओं (x, y, z) में कंपन</strong> करता है ⇒ 3 × (½k_BT + ½k_BT) = <strong>3 k_B T</strong> प्रति परमाणु!</p>
+          </div>
+
+          <div class="box" data-subtopic="12.14 जल की मोलर विशिष्ट ऊष्मा (C = 9R ≈ 75 J/mol·K)" data-subtopic-id="c11_12_5_2">
+            <span class="box-tag">💧 जल की उच्च विशिष्ट ऊष्मा (9R)</span>
+            <p>H₂O के 1 अणु में <strong>3 परमाणु</strong> हैं ⇒ प्रत्येक परमाणु 3R योगदान देता है ⇒ <strong>C_water = 3 × 3R = 9R ≈ 74.8 J/(mol·K)</strong> (4186 J/kgK के लगभग बराबर!)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="12.15 दो अक्रिय गैसों के मिश्रण के सूत्र (C_v,mix, γ_mix, U_mix)" data-subtopic-id="c11_12_5_3">
+            <span class="box-tag">🧪 NEET सुपर-हिट: गैस मिश्रण सूत्र</span>
+            <div class="big-formula" style="font-size:0.98rem;">C_v,mix = (n₁C_v1 + n₂C_v2)/(n₁+n₂) &nbsp;|&nbsp; γ_mix = 1 + R / C_v,mix</div>
+            <p>तथा (n₁ + n₂)/(γ_mix − 1) = n₁/(γ₁ − 1) + n₂/(γ₂ − 1)! (सीधा 10-सेकंड शॉर्टकट)</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🧪 3D Gas Mixture Chamber (He + O₂) &amp; Solid 3D Lattice Vibrator</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="gmTab_mix" onclick="setGmTab('mix')">🧪 He + O₂ Mixture</button>
+              <button class="sim-tab" id="gmTab_sol" onclick="setGmTab('solid')">🧊 Solid 3R Lattice</button>
+            </div>
+          </div>
+          <canvas id="gmCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="gmPlayBtn" onclick="toggleGmPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepGm(-5)">⏮</button>
+            <input type="range" id="gmScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubGm(this.value)">
+            <button class="sc-btn" onclick="stepGm(5)">⏭</button>
+            <span class="sc-lbl" id="gmScrubLbl">Mix: 50% He</span>
+          </div>
+          <div class="controls" id="gmCtrlMix">
+            <div class="ctrl-row"><label>He (n₁, f=3) व O₂ (n₂, f=5):</label><input type="range" id="gmN1" min="0" max="6" step="1" value="1" oninput="drawGmSim()"><span class="val-pill" id="gmN1Val">1 mol He</span><input type="range" id="gmN2" min="0" max="6" step="1" value="1" oninput="drawGmSim()"><span class="val-pill" id="gmN2Val">1 mol O₂</span></div>
+          </div>
+          <div class="readout" id="gmReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>ठोसों हेतु <strong>C = 3R</strong> (ड्यूलॉग–पेटिट नियम), जल हेतु <strong>9R</strong>। गैस मिश्रण में <strong>C_v,mix = (n₁C_v1 + n₂C_v2)/(n₁+n₂)</strong> तथा <strong>γ_mix = 1 + R/C_v,mix</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ड्यूलॉग–पेटिट का नियम (Dulong–Petit Law: C = 3R) सिद्ध करें तथा जल की मोलर विशिष्ट ऊष्मा 9R होने का कारण स्पष्ट करें।<div class="en-block">Derive Dulong–Petit Law (C = 3R) for solids and explain why molar specific heat of water is ~9R.</div></li><li>2 मोल हीलियम (f = 3) और 2 मोल नाइट्रोजन (f = 5) के मिश्रण के लिए C_v, C_p तथा γ_mix ज्ञात करें। (उत्तर: 2R, 3R, 1.5)<div class="en-block">Find C_v, C_p, and γ_mix for a mixture of 2 moles He (f=3) and 2 moles N₂ (f=5). (Ans: 2R, 3R, 1.5)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: MEAN FREE PATH & COLLISION FREQUENCY ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: माध्य मुक्त पथ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: माध्य मुक्त पथ (Mean Free Path λ), टक्कर आवृत्ति व विश्रांति काल</h2>
+        <div class="en-sub">λ = 1/(√2 π n d²) = k_B T/(√2 π d² P) (5-Mark Proof) • Collision Frequency • 3D Zigzag Chamber</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: λ = 1/(√2 π n d²) = k_B T/(√2 π d² P) • λ ∝ T/P • λ ∝ 1/d²</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.16 माध्य मुक्त पथ (Mean Free Path λ) की परिभाषा" data-subtopic-id="c11_12_6_1">
+            <span class="box-tag">🎯 माध्य मुक्त पथ क्या है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>दो क्रमागत टक्करों (Successive Collisions) के बीच किसी गैस अणु द्वारा तय की गई <strong>औसत सीधी दूरी</strong> को माध्य मुक्त पथ (<strong>λ</strong>) कहते हैं। वायु में STP पर λ ≈ <strong>10⁻⁷ m</strong> (अणु व्यास का ~300 गुना!)।</p>
+            <div class="en-block"><strong>Mean Free Path (λ)</strong> is the average straight-line distance travelled by a molecule between two successive collisions.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="12.17 माध्य मुक्त पथ का सूत्र: λ = 1/(√2 π n d²) (5-Mark Proof)" data-subtopic-id="c11_12_6_2">
+            <span class="box-tag">📐 व्युत्पत्ति (Step-by-Step Smart TV Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('mfpDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('mfpDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('mfpDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="mfpDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (टक्कर बेलन का आयतन):</strong> Δt समय में v चाल से अणु πd²(vΔt) आयतन के सभी अणुओं से टकराता है।</div>
+              <div class="deriv-step"><strong>Step 2 (सभी अणुओं की सापेक्ष गति √2 v लेने पर):</strong> टक्कर दर f = √2 π d² v n</div>
+              <div class="deriv-step"><strong>Step 3 (λ = v / f तथा n = P / k_B T रखने पर):</strong> <strong>λ = 1 / (√2 π n d²) = k_B T / (√2 π d² P)</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="12.18 निर्भरता व टक्कर आवृत्ति (f = v_avg / λ, τ = λ / v_avg)" data-subtopic-id="c11_12_6_3">
+            <span class="box-tag">🔥 NEET Scaling Checklist</span>
+            <p>• <strong>λ ∝ T / P</strong> | <strong>λ ∝ 1 / d²</strong> | <strong>λ ∝ 1 / ρ</strong> (नियत आयतन V पर ताप बदलने से λ <strong>अपरिवर्तित</strong> रहता है क्योंकि n = N/V नियत है!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎯 3D Mean Free Path Zigzag Collision Chamber Lab</span>
+          </div>
+          <canvas id="mfpCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="mfPlayBtn" onclick="toggleMfPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepMf(-5)">⏮</button>
+            <input type="range" id="mfScrub" class="sc-range" min="1" max="100" step="1" value="60" oninput="scrubMf(this.value)">
+            <button class="sc-btn" onclick="stepMf(5)">⏭</button>
+            <span class="sc-lbl" id="mfScrubLbl">Trace: 60%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>दाब P (atm) व अणु व्यास d (Å):</label><input type="range" id="mfP" min="0.5" max="4.0" step="0.5" value="2.0" oninput="rebuildMfpPath()"><span class="val-pill" id="mfPVal">2.0 atm</span><input type="range" id="mfD" min="1.5" max="4.0" step="0.5" value="2.0" oninput="rebuildMfpPath()"><span class="val-pill" id="mfDVal">2.0 Å</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>माध्य मुक्त पथ (λ)</small><strong id="mfLam" style="color:var(--cyan)">1.11×10⁻⁷ m</strong></div>
+            <div class="readout-item"><small>टक्कर आवृत्ति (f)</small><strong id="mfFreq" style="color:var(--yellow)">4.57×10⁹ s⁻¹</strong></div>
+            <div class="readout-item"><small>विश्रांति काल (τ)</small><strong id="mfTau" style="color:var(--green)">0.22 ns</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>λ = 1/(√2 π n d²) = k_B T / (√2 π d² P)</strong>। टक्कर आवृत्ति <strong>f = v / λ</strong> व विश्रांति काल <strong>τ = λ / v</strong>। नियत V पर T बदलने से λ नहीं बदलता!</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>माध्य मुक्त पथ (Mean Free Path) को परिभाषित करें तथा λ = 1 / (√2 π n d²) का सूत्र व्युत्पन्न करें। (5-Mark Board Q!)<div class="en-block">Define Mean Free Path and derive λ = 1 / (√2 π n d²). (5-Mark Board Q!)</div></li><li>माध्य मुक्त पथ λ दाब (P), परम ताप (T) और आण्विक व्यास (d) पर किस प्रकार निर्भर करता है?<div class="en-block">How does mean free path λ depend on pressure (P), absolute temperature (T), and molecular diameter (d)?</div></li><li>यदि किसी गैस का दाब दोगुना तथा ताप आधा कर दें, तो माध्य मुक्त पथ कितने गुना हो जाएगा? (उत्तर: 1/4 गुना)<div class="en-block">If pressure of a gas is doubled and temperature is halved, by what factor does mean free path change? (Ans: 1/4 times)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch12NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch12NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch12NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch12NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.1 • Molecular Volume Fraction of O₂ at STP</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> ऑक्सीजन के एक अणु का व्यास <strong>3 Å (3 × 10⁻¹⁰ m)</strong> मानकर STP (22.4 L/mol) पर ऑक्सीजन के अणुओं द्वारा घेरे गए वास्तविक आयतन तथा मोलर आयतन का अनुपात ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Estimate the fraction of molecular volume to the actual volume occupied by oxygen gas at STP. Take the diameter of an oxygen molecule to be 3 Å.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (एक अणु की त्रिज्या r व 1 मोल अणुओं का वास्तविक आयतन):</span> r = 1.5 Å = <strong>1.5 × 10⁻¹⁰ m</strong><br>V_mol = N_A × (4/3) π r³ = 6.022×10²³ × (4/3) × 3.1416 × (1.5×10⁻¹⁰)³ = <strong>8.51 × 10⁻⁶ m³</strong><br><span class='step'>Step 2 (STP पर मोलर आयतन V = 22.4 L = 22.4 × 10⁻³ m³ से अनुपात):</span><br>अनुपात = (8.51 × 10⁻⁶) / (22.4 × 10⁻³) = <strong>3.8 × 10⁻⁴</strong> (अर्थात् गैस में 99.96% स्थान खाली है!)<br><span class='ans-final'>✅ उत्तर: वास्तविक आयतन का अंश ≈ 3.8 × 10⁻⁴ (~4 × 10⁻⁴)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>V_mol = N_A (4/3)πr³ = 8.51×10⁻⁶ m³; V_STP = 22.4×10⁻³ m³ ⇒ Fraction = <strong>3.8 × 10⁻⁴</strong> (99.96% empty space!).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🌡️ 3D Ideal Gas Behaviour Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.4 • Mass of Oxygen Taken Out from Cylinder</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>30 लीटर</strong> आयतन के ऑक्सीजन सिलेंडर में आरंभिक दाब <strong>15 atm</strong> व ताप <strong>27°C</strong> है। इसमें से कुछ ऑक्सीजन निकाल लेने के बाद दाब <strong>11 atm</strong> तथा ताप <strong>17°C</strong> हो जाता है। सिलेंडर से निकाली गई ऑक्सीजन का द्रव्यमान ज्ञात करें। (M = 32 g/mol, R = 8.314)
+              <div class="en-block"><strong>EN:</strong> An oxygen cylinder of volume 30 litres has an initial gauge/total pressure of 15 atm and temperature 27°C. After some oxygen is withdrawn, pressure drops to 11 atm and temperature to 17°C. Estimate the mass of oxygen taken out. (M = 32 g/mol)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (प्रारंभिक मोल n₁ = P₁V / RT₁):</span> V = 0.03 m³, T₁ = 300 K, P₁ = 15 × 1.013×10⁵ Pa<br>n₁ = (15 × 1.013×10⁵ × 0.03) / (8.314 × 300) = <strong>18.28 mol</strong><br><span class='step'>Step 2 (अंतिम मोल n₂ = P₂V / RT₂, T₂ = 290 K):</span><br>n₂ = (11 × 1.013×10⁵ × 0.03) / (8.314 × 290) = <strong>13.86 mol</strong><br><span class='step'>Step 3 (निकाला गया द्रव्यमान Δm = (n₁ − n₂) × M):</span> 4.41 × 32 g = <strong>141.2 g (0.141 kg)</strong><br><span class='ans-final'>✅ उत्तर: निकाली गई ऑक्सीजन = 141.2 g (≈ 0.141 kg)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>n₁ = 18.28 mol, n₂ = 13.86 mol ⇒ Δn = 4.41 mol ⇒ Mass withdrawn = 4.41 × 32 = <strong>141.2 g (0.141 kg)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🌡️ Ideal Gas Law Lab देखें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.5 • Air Bubble Rising from 40 m Deep Lake</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>1.0 cm³</strong> आयतन का वायु का एक बुलबुला <strong>40 m</strong> गहरी झील की तली से (जहाँ ताप <strong>12°C</strong> है) उठकर ऊपरी पृष्ठ पर आता है जहाँ ताप <strong>35°C</strong> है। पृष्ठ पर पहुँचने पर बुलबुले का आयतन (V₂) क्या होगा? (P_atm = 1.01 × 10⁵ Pa, g = 9.8 m/s²)
+              <div class="en-block"><strong>EN:</strong> An air bubble of volume 1.0 cm³ rises from the bottom of a lake 40 m deep at temperature 12°C. To what volume does it grow when it reaches the surface, which is at 35°C? (P_atm = 1.01 × 10⁵ Pa)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (तली पर दाब P₁ व केल्विन ताप):</span><br>P₁ = P_a + ρgh = 1.01×10⁵ + 1000 × 9.8 × 40 = <strong>4.93 × 10⁵ Pa</strong><br>T₁ = 12 + 273 = <strong>285 K</strong> | T₂ = 35 + 273 = <strong>308 K</strong><br><span class='step'>Step 2 (संयुक्त गैस समीकरण P₁V₁/T₁ = P₂V₂/T₂):</span><br>V₂ = 1.0 × (4.93×10⁵ / 1.01×10⁵) × (308 / 285) = 4.881 × 1.081 = <strong>5.28 cm³</strong><br><span class='ans-final'>✅ उत्तर: सतह पर बुलबुले का आयतन V₂ = 5.28 cm³</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>P₁ = 1.01×10⁵ + 3.92×10⁵ = 4.93×10⁵ Pa; V₂ = V₁(P₁/P₂)(T₂/T₁) = 1.0 × (4.93/1.01) × (308/285) = <strong>5.28 cm³</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.6 • Total Air Molecules in a 25 m³ Room</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>25.0 m³</strong> आयतन के एक कमरे में <strong>27°C</strong> ताप तथा <strong>1 atm (1.013 × 10⁵ Pa)</strong> दाब पर वायु के कुल अणुओं की संख्या (N) ज्ञात कीजिए। (k_B = 1.38 × 10⁻²³ J/K)
+              <div class="en-block"><strong>EN:</strong> Estimate the total number of air molecules in a room of capacity 25.0 m³ at temperature 27°C and 1 atm pressure. (k_B = 1.38 × 10⁻²³ J/K)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र PV = N k_B T ⇒ N = PV / (k_B T):</span><br>T = 27 + 273 = <strong>300 K</strong><br>N = (1.013 × 10⁵ × 25.0) / (1.38 × 10⁻²³ × 300) = (2.5325 × 10⁶) / (4.14 × 10⁻²¹) = <strong>6.12 × 10²⁶ अणु</strong><br><span class='ans-final'>✅ उत्तर: कमरे में वायु अणुओं की संख्या = 6.12 × 10²⁶</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>N = PV/(k_B T) = (1.013×10⁵ × 25) / (1.38×10⁻²³ × 300) = <strong>6.12 × 10²⁶ molecules</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.7 • Average Thermal Energy of a Helium Atom</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> हीलियम परमाणु की औसत तापीय गतिज ऊर्जा <strong>(E = 3/2 k_B T)</strong> ज्ञात करें: (a) कमरे के ताप <strong>27°C (300 K)</strong> पर, (b) सूर्य के पृष्ठ ताप <strong>6000 K</strong> पर, तथा (c) तारे के क्रोड ताप <strong>10⁷ K</strong> पर।
+              <div class="en-block"><strong>EN:</strong> Estimate the average thermal energy of a helium atom at (a) room temperature (27°C), (b) temperature on the surface of the Sun (6000 K), and (c) temperature of 10⁷ K in a stellar core.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र E = (3/2) k_B T (जहाँ k_B = 1.38 × 10⁻²³ J/K):</span><br>• <strong>(a) 300 K पर:</strong> 1.5 × 1.38×10⁻²³ × 300 = <strong>6.21 × 10⁻²¹ J</strong> (~0.039 eV)<br>• <strong>(b) 6000 K पर:</strong> 1.5 × 1.38×10⁻²³ × 6000 = <strong>1.24 × 10⁻¹⁹ J</strong> (~0.78 eV)<br>• <strong>(c) 10⁷ K पर:</strong> 1.5 × 1.38×10⁻²³ × 10⁷ = <strong>2.07 × 10⁻¹⁶ J</strong> (~1.29 keV)<br><span class='ans-final'>✅ उत्तर: 6.21×10⁻²¹ J | 1.24×10⁻¹⁹ J | 2.07×10⁻¹⁶ J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Using E = 1.5 k_B T: (a) <strong>6.21×10⁻²¹ J</strong>; (b) <strong>1.24×10⁻¹⁹ J</strong>; (c) <strong>2.07×10⁻¹⁶ J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">⚛️ 3D Molecular Pressure Box Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.10 • Mean Free Path & Collision Frequency of N₂</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> किसी सिलेंडर में <strong>2.0 atm</strong> दाब तथा <strong>17°C (290 K)</strong> ताप पर नाइट्रोजन गैस (M = 28 g/mol, अणु त्रिज्या r = 1.0 Å ⇒ व्यास <strong>d = 2.0 Å</strong>) भरी है। नाइट्रोजन अणु का <strong>माध्य मुक्त पथ (λ)</strong> तथा <strong>टक्कर आवृत्ति (f)</strong> ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Estimate the mean free path and collision frequency of a nitrogen molecule in a cylinder containing N₂ at 2.0 atm and 17°C. Take radius of N₂ molecule as 1.0 Å (d = 2.0 Å, M = 28 g/mol).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (संख्या घनत्व n = P / k_B T):</span> n = (2.026×10⁵) / (1.38×10⁻²³ × 290) = <strong>5.06 × 10²⁵ m⁻³</strong><br><span class='step'>Step 2 (माध्य मुक्त पथ λ = 1 / [√2 π n d²]):</span><br>λ = 1 / [1.414 × 3.1416 × 5.06×10²⁵ × (2×10⁻¹⁰)²] = <strong>1.11 × 10⁻⁷ m</strong><br><span class='step'>Step 3 (v_rms व टक्कर आवृत्ति f = v_rms / λ):</span><br>v_rms = √(3 × 8.314 × 290 / 0.028) = <strong>508.3 m/s</strong> ⇒ f = 508.3 / (1.11×10⁻⁷) = <strong>4.57 × 10⁹ s⁻¹</strong><br><span class='ans-final'>✅ उत्तर: λ = 1.11 × 10⁻⁷ m | f ≈ 4.6 × 10⁹ टक्कर/सेकंड</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>n = 5.06×10²⁵ m⁻³ ⇒ λ = <strong>1.11×10⁻⁷ m</strong>; v_rms = 508.3 m/s ⇒ f = v_rms/λ = <strong>4.57×10⁹ s⁻¹</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🎯 3D Mean Free Path Chamber खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: 27°C पर एक गैस अणु की औसत स्थानांतरीय गतिज ऊर्जा जूल में ज्ञात करें (k_B = 1.38 × 10⁻²³)। (उत्तर: 6.21 × 10⁻²¹ J)<div class="en-block">Find the average translational KE (in Joules) of a gas molecule at 27°C. (Ans: 6.21 × 10⁻²¹ J)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + DUAL-GAS RMS & ESCAPE LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Dual-Gas RMS vs Escape Speed Lab)</h2><div class="en-sub">High-Yield KTG PYQs • Compare H₂ vs O₂ Speeds &amp; Moon/Earth Atmospheric Retention</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="dgas-lab-card" id="dualGasSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🚀 NEET Visual Lab: H₂ vs O₂ RMS Speed Race &amp; Escape Threshold (Moon 2.38 vs Earth 11.2 km/s)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">समान ताप पर <strong>H₂ (M=2)</strong> की v_rms, <strong>O₂ (M=32)</strong> से ठीक <strong>4 गुना तेज़</strong> होती है (√(32/2) = 4)! ताप बढ़ाकर देखें कब H₂ चंद्रमा व पृथ्वी से पलायन करती है!</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" onclick="scrubDg(300)">🌍 Room (300K)</button>
+            <button class="sbtn amber" onclick="scrubDg(4800)">🔥 4800K (O₂ = H₂@300K)</button>
+            <button class="sbtn danger" onclick="scrubDg(10000)">🚀 10,000K (H₂ Escapes!)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>H₂ v_rms (Blue)</small><strong id="dgH2" style="color:var(--cyan)">1.93 km/s</strong></div>
+            <div class="readout-item"><small>O₂ v_rms (Orange)</small><strong id="dgO2" style="color:var(--coral)">0.48 km/s</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="dgasCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="dgPlayBtn" onclick="toggleDgPlay()">▶ Heat Up</button>
+            <button class="sc-btn" onclick="stepDg(-500)">⏮</button>
+            <input type="range" id="dgT" class="sc-range" min="100" max="11000" step="100" value="300" oninput="scrubDg(this.value)">
+            <button class="sc-btn" onclick="stepDg(500)">⏭</button>
+            <span class="sc-lbl" id="dgTLbl">T = 300 K</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch12NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch12NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch12NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch12NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Temperature Where v_rms(O₂) = v_rms(H₂ at 27°C)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> किस तापमान (°C में) पर ऑक्सीजन (M = 32) के अणुओं की वर्ग-माध्य-मूल चाल (v_rms), <strong>27°C</strong> पर हाइड्रोजन (M = 2) के अणुओं की v_rms के बराबर होगी?
+              <div class="en-block"><strong>EN:</strong> At what temperature (in °C) will the RMS speed of oxygen molecules (M = 32) be equal to that of hydrogen molecules (M = 2) at 27°C?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>v_rms = √(3RT/M) समान होने पर T / M = नियत:</span><br>T_O₂ / 32 = (27 + 273) / 2 ⇒ T_O₂ = 300 × 16 = <strong>4800 K</strong><br>°C में: 4800 − 273 = <strong>4527°C</strong><br><span class='ans-final'>✅ उत्तर: 4800 K (4527°C)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>T_O₂/M_O₂ = T_H₂/M_H₂ ⇒ T_O₂ = 300 × (32/2) = 4800 K = <strong>4527°C</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToDualGasSim()">🚀 ऊपर 3D Dual-Gas RMS Speed Lab पर लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Temperature for H₂ to Escape Earth's Gravity</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> किस ताप पर हाइड्रोजन (M = 2 g/mol) के अणुओं की वर्ग-माध्य-मूल चाल पृथ्वी के <strong>पलायन वेग (11.2 km/s)</strong> के बराबर हो जाएगी? (R = 8.314 J/mol·K)
+              <div class="en-block"><strong>EN:</strong> At what temperature will the RMS speed of hydrogen molecules (M = 2 g/mol) equal Earth's escape velocity (11.2 km/s)?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र √(3RT/M) = v_e ⇒ T = M v_e² / (3R):</span><br>T = [2 × 10⁻³ × (11200)²] / (3 × 8.314) = 250880 / 24.942 = <strong>10,059 K (≈ 10⁴ K)</strong><br><span class='ans-final'>✅ उत्तर: T ≈ 1.01 × 10⁴ K (लगभग 10,000 K)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>T = Mv_e²/(3R) = (2×10⁻³ × 11200²)/(3×8.314) = <strong>10,059 K (~10⁴ K)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToDualGasSim()">🚀 Escape vs v_rms Lab में देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • v_avg vs v_rms for 4 Molecules (1, 2, 3, 4 m/s)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> चार गैस अणुओं की चालें क्रमशः <strong>1, 2, 3 तथा 4 m/s</strong> हैं। उनकी (a) औसत चाल (v_avg) तथा (b) वर्ग-माध्य-मूल चाल (v_rms) ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> Four gas molecules have speeds 1, 2, 3, and 4 m/s. Find their (a) average speed v_avg and (b) RMS speed v_rms.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) औसत चाल v_avg:</span> (1 + 2 + 3 + 4) / 4 = 10 / 4 = <strong>2.50 m/s</strong><br><span class='step'>(b) वर्ग-माध्य-मूल चाल v_rms:</span> √[(1² + 2² + 3² + 4²) / 4] = √(30 / 4) = √7.5 = <strong>2.74 m/s</strong><br>(ध्यान दें: हमेशा <strong>v_rms &gt; v_avg</strong>!)<br><span class='ans-final'>✅ उत्तर: v_avg = 2.50 m/s | v_rms = 2.74 m/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v_avg = 10/4 = <strong>2.50 m/s</strong>; v_rms = √[(1+4+9+16)/4] = √7.5 = <strong>2.74 m/s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">📊 Maxwell Speed Distribution Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Gas Mixture (1 mol He + 1 mol O₂ → γ_mix)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>1 मोल एकपरमाणुक गैस (He, f₁ = 3)</strong> को <strong>1 मोल द्विपरमाणुक गैस (O₂, f₂ = 5)</strong> के साथ मिलाया जाता है। मिश्रण के लिए <strong>C_v</strong>, <strong>C_p</strong> तथा <strong>γ_mix</strong> ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> 1 mole of a monatomic gas (He, f₁ = 3) is mixed with 1 mole of a diatomic gas (O₂, f₂ = 5). Find C_v, C_p, and γ_mix for the mixture.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (मिश्रण की C_v = (n₁C_v1 + n₂C_v2)/(n₁ + n₂)):</span><br>C_v1 = (3/2)R, C_v2 = (5/2)R ⇒ C_v,mix = (1 × 1.5R + 1 × 2.5R) / (1 + 1) = 4R / 2 = <strong>2 R</strong><br><span class='step'>Step 2 (मेयर सूत्र से C_p व γ):</span> C_p,mix = C_v + R = <strong>3 R</strong><br>⇒ γ_mix = C_p / C_v = 3R / 2R = <strong>1.50</strong><br><span class='ans-final'>✅ उत्तर: C_v = 2R | C_p = 3R | γ_mix = 1.50</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>C_v,mix = (1.5R + 2.5R)/2 = <strong>2R</strong>; C_p,mix = <strong>3R</strong>; γ_mix = 3R/2R = <strong>1.50</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🧪 3D Gas Mixture γ_mix Calculator खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Total Internal Energy of 2 mol O₂ + 4 mol Ar</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> कंपन विधा को नगण्य मानते हुए, ताप T पर <strong>2 मोल ऑक्सीजन (O₂, f = 5)</strong> तथा <strong>4 मोल आर्गन (Ar, f = 3)</strong> के मिश्रण की <strong>कुल आंतरिक ऊर्जा (U)</strong> RT के पदों में ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Neglecting vibrational modes, calculate the total internal energy U of a mixture of 2 moles of oxygen (f = 5) and 4 moles of argon (f = 3) at temperature T.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>प्रत्येक गैस की ऊर्जा U = n (f/2) RT:</span><br>U_total = U_O₂ + U_Ar = 2 × (5/2) RT + 4 × (3/2) RT = 5 RT + 6 RT = <strong>11 RT</strong><br><span class='ans-final'>✅ उत्तर: कुल आंतरिक ऊर्जा U = 11 RT</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>U = n₁(f₁/2)RT + n₂(f₂/2)RT = 2(5/2)RT + 4(3/2)RT = 5RT + 6RT = <strong>11 RT</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">⚛️ 3D Equipartition Energy Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Mean Free Path Scaling with T, P and V</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक आदर्श गैस का माध्य मुक्त पथ <strong>λ</strong> है। (a) यदि गैस का परम ताप <strong>दोगुना (2T)</strong> तथा दाब <strong>आधा (P/2)</strong> कर दिया जाए, तो नया माध्य मुक्त पथ क्या होगा? (b) यदि समतापीय रूप से आयतन दोगुना (2V) कर दें, तो λ' क्या होगा?
+              <div class="en-block"><strong>EN:</strong> An ideal gas has mean free path λ. Find the new mean free path λ' if (a) absolute temperature is doubled (2T) and pressure is halved (P/2), and (b) volume is doubled isothermally (2V).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) सूत्र λ = k_B T / (√2 π d² P) ⇒ λ ∝ T / P:</span><br>λ' / λ = (2T / T) / (0.5P / P) = 2 / 0.5 = <strong>4 ⇒ λ' = 4 λ</strong><br><span class='step'>(b) आयतन 2V (नियत N) ⇒ संख्या घनत्व n आधा ⇒ λ ∝ 1/n:</span> <strong>λ' = 2 λ</strong><br><span class='ans-final'>✅ उत्तर: (a) 4 λ | (b) 2 λ</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) λ ∝ T/P ⇒ λ' = (2/0.5)λ = <strong>4λ</strong>. (b) λ ∝ V/N ⇒ doubling V gives <strong>2λ</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🎯 3D Mean Free Path Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: किस ताप पर नाइट्रोजन (M = 28) की v_rms, 0°C पर हाइड्रोजन (M = 2) की v_rms के बराबर होगी? (उत्तर: 3822 K = 3549°C)<div class="en-block">NEET Challenge: At what temperature will v_rms of N₂ (M=28) equal v_rms of H₂ (M=2) at 0°C? (Ans: 3822 K = 3549°C)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & BOARD VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व बोर्ड वाइवा (Conceptual &amp; Board Viva Q&amp;A)</h2><div class="en-sub">Real vs Ideal Gas • Scarce H₂ in Air • Absolute Zero • Pressure Independence • Water 9R</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Board Viva Model Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch12Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch12Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch12Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch12Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Real Gases Behave Ideally at High T & Low P</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> वास्तविक गैसें (Real Gases) किन परिस्थितियों में <strong>आदर्श गैस समीकरण (PV = nRT)</strong> का लगभग पूर्णतः पालन करती हैं और क्यों?
+              <div class="en-block"><strong>EN:</strong> Under what conditions do real gases closely obey the ideal gas equation (PV = nRT), and why?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>उच्च ताप (High T)</strong> तथा <strong>निम्न दाब (Low P)</strong> पर! निम्न दाब पर अणु एक-दूसरे से बहुत दूर होते हैं (अणुओं का अपना आयतन नगण्य) और उच्च ताप पर गतिज ऊर्जा अधिक होने से अंतराण्विक आकर्षण बल नगण्य हो जाते हैं।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>At <strong>High Temperature and Low Pressure</strong>: low pressure makes molecular volume negligible, and high temperature makes intermolecular attraction negligible compared to KE.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT / NEET • Why Hydrogen is Scarce in Earth's Atmosphere</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> पृथ्वी के वायुमंडल में नाइट्रोजन व ऑक्सीजन प्रचुर मात्रा में हैं, परंतु <strong>हाइड्रोजन (H₂) व हीलियम बहुत कम</strong> क्यों हैं?
+              <div class="en-block"><strong>EN:</strong> Why is Earth's atmosphere rich in N₂ and O₂, yet contains almost no free hydrogen (H₂)?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            कम अणुभार (M = 2) के कारण <strong>हाइड्रोजन की औसत चाल (~1.9 km/s) बहुत अधिक</strong> होती है, और मैक्सवेल वितरण की ऊपरी पूँछ (High-speed tail) के बहुत से H₂ अणु पृथ्वी का पलायन वेग (11.2 km/s) पार कर करोड़ों वर्षों में अंतरिक्ष में पलायन कर गए!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Being the lightest gas (M=2), H₂ has very high molecular speeds; a significant fraction in the Maxwell high-speed tail exceeded Earth's 11.2 km/s escape velocity over geological time.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Absolute Zero (0 K) Means Zero Molecular Kinetic Energy</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> अणुगति सिद्धांत के आधार पर <strong>परम शून्य ताप (Absolute Zero, 0 K)</strong> की व्याख्या करें।
+              <div class="en-block"><strong>EN:</strong> Explain Absolute Zero (0 K) on the basis of the Kinetic Theory of Gases.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            चूँकि गैस अणुओं की औसत स्थानांतरीय गतिज ऊर्जा <strong>E = (3/2) k_B T</strong> तथा <strong>v_rms ∝ √T</strong> है, अतः <strong>T = 0 K (−273.15°C)</strong> वह न्यूनतम सैद्धांतिक ताप है जिस पर आदर्श गैस के अणुओं की समस्त तापीय गति (व दाब) शून्य हो जाती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since E = (3/2)k_B T and v_rms ∝ √T, <strong>0 K (−273.15°C)</strong> is the theoretical temperature at which classical molecular translational motion and gas pressure drop to zero.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Does v_rms Depend on Gas Pressure at Constant Temperature?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> यदि किसी बर्तन में बंद गैस का ताप नियत रखते हुए उसका <strong>दाब दोगुना</strong> कर दिया जाए, तो अणुओं की वर्ग-माध्य-मूल चाल (<strong>v_rms</strong>) पर क्या प्रभाव पड़ेगा?
+              <div class="en-block"><strong>EN:</strong> If the pressure of a gas in a vessel is doubled at constant temperature, how does the RMS speed of its molecules change?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>कोई परिवर्तन नहीं (अपरिवर्तित रहेगी!)</strong>। सूत्र <strong>v_rms = √(3P/ρ)</strong> में दाब दोगुना करने पर (समतापी रूप से) घनत्व ρ भी दोगुना हो जाता है, अतः अनुपात P/ρ = RT/M नियत रहता है — v_rms केवल ताप पर निर्भर करती है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Unchanged!</strong> At constant T, doubling P also doubles density ρ, keeping P/ρ = RT/M constant. v_rms depends ONLY on T and M.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 13.8 • Why Specific Heat of Water is ~9R (Higher than Solids 3R)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> अधिकांश ठोस तत्वों की मोलर विशिष्ट ऊष्मा लगभग <strong>3R</strong> होती है, जबकि द्रव जल (H₂O) की मोलर विशिष्ट ऊष्मा लगभग <strong>9R</strong> क्यों होती है?
+              <div class="en-block"><strong>EN:</strong> Why is the molar specific heat of most elemental solids around 3R, whereas for water (H₂O) it is nearly 9R?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            प्रत्येक परमाणु 3 दिशाओं में दोलन कर 3R (3×½k_BT गतिज + 3×½k_BT स्थितिज) योगदान देता है। चूँकि जल के एक अणु (<strong>H₂O</strong>) में <strong>3 परमाणु</strong> होते हैं, अतः 1 मोल जल में 3 मोल परमाणु ⇒ <strong>3 × 3R = 9R ≈ 75 J/(mol·K)</strong>!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Each atom vibrating in 3D contributes 3R. Since each water molecule (H₂O) contains <strong>3 atoms</strong>, 1 mole of water behaves like 3 moles of atoms ⇒ <strong>3 × 3R = 9R ≈ 75 J/(mol·K)</strong>!</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Why Speed of Sound in Gas is Slightly Less than v_rms</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> किसी गैस में ध्वनि की चाल <strong>v_sound = √(γRT/M)</strong> हमेशा गैस अणुओं की <strong>v_rms = √(3RT/M)</strong> से कम क्यों होती है?
+              <div class="en-block"><strong>EN:</strong> Why is the speed of sound in any gas always less than the RMS speed of its molecules?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            अनुपात <strong>v_sound / v_rms = √(γ / 3)</strong>। चूँकि किसी भी वास्तविक गैस के लिए <strong>γ अधिकतम 5/3 = 1.67</strong> होता है (जो 3 से कम है), इसलिए ध्वनि की चाल सदैव v_rms से कम होती है (हवा में √(1.4/3) ≈ 0.68 v_rms)!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v_sound / v_rms = √(γ/3). Since γ ≤ 5/3 < 3 for all gases, sound can never travel faster than the molecules carrying the disturbance (~0.68 v_rms in air)!</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व बोर्ड वाइवा उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual & board viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 12 (अणुगति सिद्धांत) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 12 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 12: Kinetic Theory of Gases — Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch12Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch12_ktg_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D GAS LAW EXPLORER (BOYLE / CHARLES / REAL vs IDEAL GAS)
+  // ============================================================================
+  let glTab = 'boyle', glPlaying = false;
+  function setGlTab(t) {
+    glTab = t;
+    ['boyle', 'charles', 'real'].forEach(k => document.getElementById('glTab_' + k).classList.toggle('active', k === t));
+    drawGlSim();
+  }
+  function toggleGlPlay() {
+    const sl = document.getElementById('glScrub');
+    if (!glPlaying && +sl.value >= 100) sl.value = 10;
+    glPlaying = !glPlaying; syncPlayBtn('glPlayBtn', glPlaying);
+  }
+  function scrubGl(v) { glPlaying = false; syncPlayBtn('glPlayBtn', false); drawGlSim(); }
+  function stepGl(d) { const sl = document.getElementById('glScrub'); sl.value = Math.max(10, Math.min(100, (+sl.value) + d)); scrubGl(sl.value); }
+  function drawGlSim() {
+    const pct = (+document.getElementById('glScrub').value) / 100;
+    const c = document.getElementById('glCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('glReadout');
+
+    const ox = 52, oy = c.height - 28, gw = c.width - ox - 20, gh = oy - 22;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+
+    if (glTab === 'boyle') {
+      const V = 0.5 + pct * 4.5, P = 100 / V;
+      document.getElementById('glScrubLbl').textContent = `V = ${V.toFixed(2)} L`;
+      const gx = (v) => ox + (v / 5.2) * gw, gy = (p) => oy - (Math.min(p, 210) / 210) * gh;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const vv = 0.5 + (i / 50) * 4.5, pp = 100 / vv;
+        if (i === 0) ctx.moveTo(gx(vv), gy(pp)); else ctx.lineTo(gx(vv), gy(pp));
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(V), gy(P), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('P(kPa)', 6, 22); ctx.fillText('V (L) →', ox + gw - 36, oy + 14);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Boyle's Law: P × V = ${(P*V).toFixed(0)} kPa·L (Constant!)`, ox + 110, 32);
+      rd.innerHTML = `<div class="readout-item"><small>आयतन (V)</small><strong style="color:var(--cyan)">${V.toFixed(2)} L</strong></div><div class="readout-item"><small>दाब (P = 100/V)</small><strong style="color:var(--yellow)">${P.toFixed(1)} kPa</strong></div>`;
+    } else if (glTab === 'charles') {
+      const T = 50 + pct * 450, V = T / 25; // V proportional to T (K)
+      document.getElementById('glScrubLbl').textContent = `T = ${Math.round(T)} K`;
+      const gx = (t) => ox + (t / 520) * gw, gy = (v) => oy - (v / 22) * gh;
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(gx(0), gy(0)); ctx.lineTo(gx(500), gy(20)); ctx.stroke();
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(gx(0), gy(0), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(T), gy(V), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('V (L)', 10, 22); ctx.fillText('T (Kelvin) →', ox + gw - 62, oy + 14);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('0 K (−273.15°C)', ox + 6, oy - 6);
+      rd.innerHTML = `<div class="readout-item"><small>परम ताप (T)</small><strong style="color:var(--coral)">${Math.round(T)} K (${Math.round(T-273)}°C)</strong></div><div class="readout-item"><small>आयतन (V ∝ T)</small><strong style="color:var(--green)">${V.toFixed(2)} L</strong></div>`;
+    } else {
+      const P = pct * 100; // atm
+      document.getElementById('glScrubLbl').textContent = `P = ${Math.round(P)} atm`;
+      const gx = (p) => ox + (p / 105) * gw, gy = (z) => oy - ((z - 0.5) / 1.1) * gh;
+      // Ideal Gas horizontal line PV/(nRT) = 1.0!
+      ctx.strokeStyle = '#34d399'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ox, gy(1.0)); ctx.lineTo(ox + gw, gy(1.0)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Ideal Gas: PV/nRT = 1.0', ox + gw - 145, gy(1.0) - 6);
+      // 3 Real Gas isotherms (Low T dips deeply, High T stays near 1.0!)
+      const curves = [{ T: 'T₁ (High)', col: '#facc15', dip: 0.05, slope: 0.0028 }, { T: 'T₂ (Mid)', col: '#38bdf8', dip: 0.22, slope: 0.0042 }, { T: 'T₃ (Low)', col: '#fb7185', dip: 0.42, slope: 0.0055 }];
+      curves.forEach(cr => {
+        ctx.strokeStyle = cr.col; ctx.lineWidth = 2.8; ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const pv = (i / 40) * 100;
+          const z = 1.0 - cr.dip * Math.sin(Math.min(Math.PI, pv / 35)) + cr.slope * pv;
+          if (i === 0) ctx.moveTo(gx(pv), gy(z)); else ctx.lineTo(gx(pv), gy(z));
+        }
+        ctx.stroke();
+      });
+      const zMid = 1.0 - 0.22 * Math.sin(Math.min(Math.PI, P / 35)) + 0.0042 * P;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx(P), gy(zMid), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('PV/nRT', 4, 22); ctx.fillText('Pressure P (atm) →', ox + gw - 98, oy + 14);
+      rd.innerHTML = `<div class="readout-item"><small>वर्तमान दाब (P)</small><strong style="color:var(--cyan)">${Math.round(P)} atm</strong></div><div class="readout-item"><small>आदर्शता (P→0)</small><strong style="color:var(--green)">${P < 18 ? '✅ Near Ideal!' : 'Deviates (Real Gas)'}</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 2: 3D MOLECULAR PRESSURE BOX & COLLISION COUNTER (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let bxPlaying = true;
+  const bxParts = Array.from({ length: 28 }, (_, i) => ({
+    x: 40 + ((i * 53) % 240), y: 35 + ((i * 37) % 140),
+    vx: ((i % 2 ? 1 : -1) * (1.2 + (i % 5) * 0.4)), vy: ((i % 3 ? 1 : -1) * (1.1 + (i % 4) * 0.45))
+  }));
+  function toggleBxPlay() { bxPlaying = !bxPlaying; syncPlayBtn('bxPlayBtn', bxPlaying); }
+  function stepBx(d) { const sl = document.getElementById('bxT'); sl.value = Math.max(100, Math.min(900, (+sl.value) + d)); updateBxParams(); }
+  function updateBxParams() {
+    const T = +document.getElementById('bxT').value, Vpct = +document.getElementById('bxV').value;
+    const Prat = (T / 300) / (Vpct / 100);
+    const E = 1.5 * 1.38e-23 * T, vrms = Math.sqrt(3 * 8.314 * T / 0.028);
+    document.getElementById('bxTLbl').textContent = `T = ${T} K`;
+    document.getElementById('bxVVal').textContent = `${Vpct}% V₀`;
+    document.getElementById('bxP').textContent = Prat.toFixed(2) + ' atm';
+    document.getElementById('bxE').textContent = (E * 1e21).toFixed(2) + '×10⁻²¹ J';
+    document.getElementById('bxVrms').textContent = Math.round(vrms) + ' m/s';
+  }
+  function drawBoxSim() {
+    const T = +document.getElementById('bxT').value, Vpct = +document.getElementById('bxV').value;
+    const spdScale = Math.sqrt(T / 300);
+    const c = document.getElementById('boxCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const bL = 30, bTop = 24, bBot = c.height - 24, maxW = c.width - 140;
+    const bW = maxW * (Vpct / 100), bR = bL + bW;
+
+    // Chamber Box + Movable Right Piston Wall
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.fillRect(bL, bTop, bW, bBot - bTop);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(bL, bTop, bW, bBot - bTop);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(bR, bTop, 14, bBot - bTop);
+
+    let hits = 0;
+    bxParts.forEach(p => {
+      if (bxPlaying) {
+        p.x += p.vx * spdScale; p.y += p.vy * spdScale;
+        if (p.x < bL + 7) { p.x = bL + 7; p.vx = Math.abs(p.vx); hits++; }
+        if (p.x > bR - 7) { p.x = bR - 7; p.vx = -Math.abs(p.vx); hits++; }
+        if (p.y < bTop + 7) { p.y = bTop + 7; p.vy = Math.abs(p.vy); hits++; }
+        if (p.y > bBot - 7) { p.y = bBot - 7; p.vy = -Math.abs(p.vy); hits++; }
+      } else {
+        p.x = Math.min(bR - 7, Math.max(bL + 7, p.x));
+      }
+      const hot = Math.min(1, (T - 100) / 800);
+      ctx.fillStyle = `rgb(${Math.round(56 + hot * 199)}, ${Math.round(189 - hot * 100)}, ${Math.round(248 - hot * 180)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Pressure Gauge Bar on Right
+    const Prat = (T / 300) / (Vpct / 100);
+    const gx = c.width - 76, gH = Math.min(160, Prat * 26);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(gx, bBot - 160, 32, 160);
+    ctx.fillStyle = Prat > 3 ? '#fb7185' : '#34d399'; ctx.fillRect(gx, bBot - gH, 32, gH);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('P=' + Prat.toFixed(1), gx - 4, bBot - gH - 6);
+    ctx.fillText('Gauge', gx - 2, bBot + 14);
+  }
+
+  // ============================================================================
+  // SIM 3: RESIZABLE MAXWELL–BOLTZMANN SPEED DISTRIBUTION LAB
+  // ============================================================================
+  const mxGases = { n2: { name: 'N₂', M: 0.028, col: '#38bdf8' }, he: { name: 'He', M: 0.004, col: '#34d399' }, h2: { name: 'H₂', M: 0.002, col: '#facc15' } };
+  let mxGas = 'n2', mx2Playing = false;
+  function setMxGas(g) {
+    mxGas = g;
+    ['n2', 'he', 'h2'].forEach(k => document.getElementById('mxTab_' + k).classList.toggle('active', k === g));
+    autoMaxAxis();
+  }
+  function autoMaxAxis() {
+    const T = +document.getElementById('mxT').value, M = mxGases[mxGas].M;
+    const vrms = Math.sqrt(3 * 8.314 * T / M);
+    document.getElementById('mxVMax').value = Math.max(500, Math.ceil((vrms * 2.4) / 250) * 250);
+    drawMaxSim();
+  }
+  function toggleMx2Play() {
+    const sl = document.getElementById('mxT');
+    if (!mx2Playing && +sl.value >= 1500) sl.value = 100;
+    mx2Playing = !mx2Playing; syncPlayBtn('mx2PlayBtn', mx2Playing, '▶ Heat Gas');
+  }
+  function scrubMx2(v) { mx2Playing = false; syncPlayBtn('mx2PlayBtn', false, '▶ Heat Gas'); document.getElementById('mxT').value = v; drawMaxSim(); }
+  function stepMx2(d) { const sl = document.getElementById('mxT'); sl.value = Math.max(100, Math.min(1500, (+sl.value) + d)); scrubMx2(sl.value); }
+  function drawMaxSim() {
+    const gObj = mxGases[mxGas], T = +document.getElementById('mxT').value;
+    const vMax = Math.max(500, +document.getElementById('mxVMax').value || 1500);
+    const vmp = Math.sqrt(2 * 8.314 * T / gObj.M);
+    const vavg = Math.sqrt(8 * 8.314 * T / (Math.PI * gObj.M));
+    const vrms = Math.sqrt(3 * 8.314 * T / gObj.M);
+
+    document.getElementById('mxTLbl').textContent = `T = ${T} K`;
+    document.getElementById('mxVmp').textContent = Math.round(vmp) + ' m/s';
+    document.getElementById('mxVavg').textContent = Math.round(vavg) + ' m/s';
+    document.getElementById('mxVrms').textContent = Math.round(vrms) + ' m/s';
+
+    const c = document.getElementById('maxCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 44, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 22;
+    const gx = (v) => ox + (Math.min(v, vMax) / vMax) * gw;
+
+    // Maxwell distribution f(v) normalized to fixed reference peak so heating visibly flattens & widens curve!
+    const fMax = (v, temp) => {
+      const a = gObj.M / (2 * 8.314 * temp);
+      return Math.pow(a, 1.5) * v * v * Math.exp(-a * v * v);
+    };
+    const refVmp = Math.sqrt(2 * 8.314 * 250 / gObj.M);
+    const refPeak = fMax(refVmp, 250) || 1;
+
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) ctx.fillText(Math.round(vMax * i / 4), ox + (i / 4) * gw - 12, oy + 14);
+    ctx.fillText('f(v)', 8, 22);
+
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.18)'; ctx.beginPath(); ctx.moveTo(ox, oy);
+    for (let i = 0; i <= 80; i++) {
+      const vv = (i / 80) * vMax, fv = Math.min(1.05, fMax(vv, T) / refPeak);
+      ctx.lineTo(gx(vv), oy - fv * gh * 0.92);
+    }
+    ctx.lineTo(ox + gw, oy); ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = gObj.col; ctx.lineWidth = 3.5; ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const vv = (i / 80) * vMax, fv = Math.min(1.05, fMax(vv, T) / refPeak);
+      const py = oy - fv * gh * 0.92;
+      if (i === 0) ctx.moveTo(gx(vv), py); else ctx.lineTo(gx(vv), py);
+    }
+    ctx.stroke();
+
+    // Vertical markers for v_mp < v_avg < v_rms!
+    [[vmp, '#34d399', 'v_mp'], [vavg, '#38bdf8', 'v_avg'], [vrms, '#facc15', 'v_rms']].forEach(([vv, col, lbl], idx) => {
+      if (vv <= vMax) {
+        const px = gx(vv), py = oy - Math.min(1.05, fMax(vv, T) / refPeak) * gh * 0.92;
+        ctx.strokeStyle = col; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, oy); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = col; ctx.font = 'bold 10px sans-serif'; ctx.fillText(lbl, px - 12, 24 + idx * 14);
+      }
+    });
+  }
+
+  // ============================================================================
+  // SIM 4: 3D MOLECULAR MODES VISUALIZER (TRANSLATE, ROTATE & VIBRATE)
+  // ============================================================================
+  let dfMode = 'mono', dfAng = 0, dfPlaying = true;
+  function setDfMode(m) {
+    dfMode = m;
+    ['mono', 'di', 'divib', 'tri'].forEach(k => document.getElementById('dfTab_' + k).classList.toggle('active', k === m));
+    drawDfSim();
+  }
+  function toggleDfPlay() { dfPlaying = !dfPlaying; syncPlayBtn('dfPlayBtn', dfPlaying); }
+  function scrubDf(deg) { dfPlaying = false; syncPlayBtn('dfPlayBtn', false); dfAng = +deg; drawDfSim(); }
+  function stepDf(d) { const nv = (Math.round(dfAng) + d + 360) % 360; document.getElementById('dfScrub').value = nv; scrubDf(nv); }
+  function drawDfSim() {
+    const cfg = {
+      mono: { f: 3, fTxt: '3 (3T)', cv: '1.5R / 2.5R', gam: '1.67 (5/3)', bars: [3, 0, 0] },
+      di: { f: 5, fTxt: '5 (3T+2R)', cv: '2.5R / 3.5R', gam: '1.40 (7/5)', bars: [3, 2, 0] },
+      divib: { f: 7, fTxt: '7 (3T+2R+2V)', cv: '3.5R / 4.5R', gam: '1.29 (9/7)', bars: [3, 2, 2] },
+      tri: { f: 6, fTxt: '6 (3T+3R)', cv: '3.0R / 4.0R', gam: '1.33 (4/3)', bars: [3, 3, 0] }
+    }[dfMode];
+
+    document.getElementById('dfF').textContent = 'f = ' + cfg.fTxt;
+    document.getElementById('dfCpCv').textContent = cfg.cv;
+    document.getElementById('dfGam').textContent = cfg.gam;
+    document.getElementById('dfScrub').value = Math.round(dfAng % 360);
+    document.getElementById('dfScrubLbl').textContent = 'Phase: ' + Math.round(dfAng % 360) + '°';
+
+    const c = document.getElementById('dfCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 46%: Animated 3D Molecule translating, rotating & vibrating!
+    const rad = dfAng * Math.PI / 180;
+    const cx = c.width * 0.24 + Math.sin(rad) * 28, cy = c.height * 0.52 + Math.cos(rad * 2) * 18;
+    const drawAtom = (x, y, r, c1, c2) => {
+      const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 2, x, y, r);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    };
+    if (dfMode === 'mono') {
+      drawAtom(cx, cy, 24, '#bae6fd', '#0284c7');
+    } else if (dfMode === 'di' || dfMode === 'divib') {
+      const vib = dfMode === 'divib' ? Math.sin(rad * 6) * 14 : 0;
+      const d = 30 + vib;
+      const x1 = cx - Math.cos(rad) * d, y1 = cy - Math.sin(rad) * d;
+      const x2 = cx + Math.cos(rad) * d, y2 = cy + Math.sin(rad) * d;
+      ctx.strokeStyle = dfMode === 'divib' ? '#facc15' : '#94a3b8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      drawAtom(x1, y1, 18, '#fecdd3', '#e11d48'); drawAtom(x2, y2, 18, '#fecdd3', '#e11d48');
+    } else {
+      // H2O bent triatomic rotating in 3D!
+      const a1 = rad + 0.9, a2 = rad - 0.9;
+      const hx1 = cx + Math.cos(a1) * 34, hy1 = cy + Math.sin(a1) * 34;
+      const hx2 = cx + Math.cos(a2) * 34, hy2 = cy + Math.sin(a2) * 34;
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(hx1, hy1); ctx.moveTo(cx, cy); ctx.lineTo(hx2, hy2); ctx.stroke();
+      drawAtom(cx, cy, 18, '#fecdd3', '#dc2626');
+      drawAtom(hx1, hy1, 11, '#e0f2fe', '#0284c7'); drawAtom(hx2, hy2, 11, '#e0f2fe', '#0284c7');
+    }
+
+    // Right 50%: Equipartition Energy Share Bars (Trans, Rot, Vib — each ½ k_B T!)
+    const bx0 = c.width * 0.52, baseY = c.height - 30, maxH = 148;
+    [{ lbl: 'Trans (3)', v: cfg.bars[0], col: '#38bdf8' }, { lbl: 'Rot', v: cfg.bars[1], col: '#34d399' }, { lbl: 'Vib (2)', v: cfg.bars[2], col: '#facc15' }].forEach((b, i) => {
+      const x = bx0 + i * 74, h = (b.v / 3.5) * maxH;
+      ctx.fillStyle = '#131f36'; ctx.fillRect(x, baseY - maxH, 46, maxH);
+      ctx.fillStyle = b.col; ctx.fillRect(x, baseY - h, 46, h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText((b.v * 0.5).toFixed(1) + 'kT', x + 4, baseY - h - 6);
+      ctx.fillText(b.lbl, x - 2, baseY + 15);
+    });
+  }
+
+  // ============================================================================
+  // SIM 5: 3D GAS MIXTURE (He + O₂) & SOLID 3R CRYSTAL LATTICE VIBRATOR
+  // ============================================================================
+  let gmTab = 'mix', gmTick = 0, gmPlaying = true;
+  function setGmTab(t) {
+    gmTab = t;
+    document.getElementById('gmTab_mix').classList.toggle('active', t === 'mix');
+    document.getElementById('gmTab_sol').classList.toggle('active', t === 'solid');
+    document.getElementById('gmCtrlMix').style.display = t === 'mix' ? 'flex' : 'none';
+    drawGmSim();
+  }
+  function toggleGmPlay() { gmPlaying = !gmPlaying; syncPlayBtn('gmPlayBtn', gmPlaying); }
+  function scrubGm(v) {
+    if (gmTab === 'mix') {
+      const n1 = Math.round((+v) / 100 * 6), n2 = 6 - n1;
+      document.getElementById('gmN1').value = n1; document.getElementById('gmN2').value = n2;
+    } else { gmTick = (+v) * 2; }
+    drawGmSim();
+  }
+  function stepGm(d) { const sl = document.getElementById('gmScrub'); sl.value = Math.max(0, Math.min(100, (+sl.value) + d)); scrubGm(sl.value); }
+  function drawGmSim() {
+    const c = document.getElementById('gmCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('gmReadout');
+
+    if (gmTab === 'mix') {
+      let n1 = +document.getElementById('gmN1').value, n2 = +document.getElementById('gmN2').value;
+      if (n1 === 0 && n2 === 0) { n1 = 1; document.getElementById('gmN1').value = 1; }
+      const cv = (n1 * 1.5 + n2 * 2.5) / (n1 + n2), cp = cv + 1, gam = cp / cv;
+      const pctHe = Math.round((n1 / (n1 + n2)) * 100);
+      document.getElementById('gmN1Val').textContent = n1 + ' mol He';
+      document.getElementById('gmN2Val').textContent = n2 + ' mol O₂';
+      document.getElementById('gmScrub').value = pctHe;
+      document.getElementById('gmScrubLbl').textContent = `He: ${pctHe}%`;
+
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+      // Draw He (Blue single spheres) & O2 (Red dumbbells) bouncing inside!
+      const tot = n1 + n2, nHeVis = Math.round((n1 / tot) * 18), nO2Vis = 18 - nHeVis;
+      for (let i = 0; i < nHeVis; i++) {
+        const x = 36 + ((i * 71 + gmTick * 2.4 * (i % 2 ? 1 : -1) + 2000) % (c.width - 72));
+        const y = 36 + ((i * 43 + gmTick * 2.1 * (i % 3 ? 1 : -1) + 2000) % (c.height - 72));
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = 0; i < nO2Vis; i++) {
+        const x = 40 + ((i * 89 + gmTick * 1.1 * (i % 2 ? -1 : 1) + 2000) % (c.width - 80));
+        const y = 40 + ((i * 53 + gmTick * 1.2 * (i % 3 ? -1 : 1) + 2000) % (c.height - 80));
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath(); ctx.arc(x - 5, y, 6, 0, Math.PI * 2); ctx.arc(x + 5, y, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`● He (${n1} mol, f=3)`, 28, 36);
+      ctx.fillStyle = '#fb7185'; ctx.fillText(`●● O₂ (${n2} mol, f=5)`, 155, 36);
+      rd.innerHTML = `<div class="readout-item"><small>C_v,mix / C_p,mix</small><strong style="color:var(--cyan)">${cv.toFixed(2)}R / ${cp.toFixed(2)}R</strong></div><div class="readout-item"><small>मिश्रण γ_mix</small><strong style="color:var(--green)">${gam.toFixed(3)}</strong></div>`;
+    } else {
+      document.getElementById('gmScrubLbl').textContent = '3D Vibration';
+      const cx = c.width / 2, cy = c.height / 2;
+      for (let r = -1; r <= 1; r++) {
+        for (let col = -2; col <= 2; col++) {
+          const jx = Math.sin(gmTick * 0.18 + r * 2 + col) * 7, jy = Math.cos(gmTick * 0.22 + col * 2 - r) * 7;
+          const x = cx + col * 72 + jx, y = cy + r * 54 + jy;
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Solid Atoms Vibrate in 3D (x, y, z) ⇒ E = 3k_B T ⇒ C = 3R ≈ 25 J/mol·K!', 24, 24);
+      rd.innerHTML = `<div class="readout-item"><small>प्रति परमाणु ऊर्जा</small><strong style="color:var(--yellow)">3 k_B T (3D Osc)</strong></div><div class="readout-item"><small>मोलर विशिष्ट ऊष्मा</small><strong style="color:var(--green)">3R = 24.94 J/mol·K</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 6: 3D MEAN FREE PATH ZIGZAG COLLISION CHAMBER LAB
+  // ============================================================================
+  let mfProg = 0.6, mfPlaying = true, mfPts = [], mfBg = [];
+  function rebuildMfpPath() {
+    const P = +document.getElementById('mfP').value, dA = +document.getElementById('mfD').value;
+    const T = 290, n = (P * 1.013e5) / (1.38e-23 * T), d = dA * 1e-10;
+    const lam = 1 / (Math.SQRT2 * Math.PI * n * d * d);
+    const vrms = Math.sqrt(3 * 8.314 * T / 0.028), freq = vrms / lam, tau = lam / vrms;
+
+    document.getElementById('mfPVal').textContent = P.toFixed(1) + ' atm';
+    document.getElementById('mfDVal').textContent = dA.toFixed(1) + ' Å';
+    document.getElementById('mfLam').textContent = (lam * 1e7).toFixed(2) + '×10⁻⁷ m';
+    document.getElementById('mfFreq').textContent = (freq * 1e-9).toFixed(2) + '×10⁹ s⁻¹';
+    document.getElementById('mfTau').textContent = (tau * 1e9).toFixed(2) + ' ns';
+
+    // Number of collisions visible in chamber scales directly with P * d^2!
+    const numSegs = Math.max(3, Math.min(20, Math.round(P * dA * 1.6)));
+    mfPts = [{ x: 0.08, y: 0.5 }];
+    for (let i = 1; i <= numSegs; i++) {
+      mfPts.push({ x: 0.08 + (i / numSegs) * 0.84, y: 0.18 + ((Math.sin(i * 2.3 + P) + 1) / 2) * 0.64 });
+    }
+    mfBg = Array.from({ length: Math.min(40, Math.round(P * 10)) }, (_, k) => ({
+      x: 0.06 + ((k * 37 + 13) % 88) / 100, y: 0.12 + ((k * 53 + 7) % 76) / 100
+    }));
+    drawMfpSim();
+  }
+  function toggleMfPlay() { mfPlaying = !mfPlaying; syncPlayBtn('mfPlayBtn', mfPlaying); }
+  function scrubMf(v) { mfPlaying = false; syncPlayBtn('mfPlayBtn', false); mfProg = (+v) / 100; drawMfpSim(); }
+  function stepMf(d) { const nv = Math.max(1, Math.min(100, Math.round(mfProg * 100) + d)); document.getElementById('mfScrub').value = nv; scrubMf(nv); }
+  function drawMfpSim() {
+    const dA = +document.getElementById('mfD').value;
+    document.getElementById('mfScrub').value = Math.round(mfProg * 100);
+    document.getElementById('mfScrubLbl').textContent = 'Trace: ' + Math.round(mfProg * 100) + '%';
+
+    const c = document.getElementById('mfpCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Background target gas molecules (bigger radius when d increases!)
+    const radPx = 3 + dA * 1.8;
+    ctx.fillStyle = 'rgba(148,163,184,0.32)';
+    mfBg.forEach(m => { ctx.beginPath(); ctx.arc(m.x * c.width, m.y * c.height, radPx, 0, Math.PI * 2); ctx.fill(); });
+
+    // Zigzag Free-Path Trajectory up to mfProg
+    const segs = mfPts.length - 1, fPos = mfProg * segs, idx = Math.min(segs - 1, Math.floor(fPos)), u = fPos - idx;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(mfPts[0].x * c.width, mfPts[0].y * c.height);
+    for (let i = 1; i <= idx; i++) ctx.lineTo(mfPts[i].x * c.width, mfPts[i].y * c.height);
+    const curX = (mfPts[idx].x + (mfPts[idx + 1].x - mfPts[idx].x) * u) * c.width;
+    const curY = (mfPts[idx].y + (mfPts[idx + 1].y - mfPts[idx].y) * u) * c.height;
+    ctx.lineTo(curX, curY); ctx.stroke();
+
+    // Collision Impact Sparks at visited vertices
+    for (let i = 1; i <= idx; i++) {
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(mfPts[i].x * c.width, mfPts[i].y * c.height, radPx * 0.9, 0, Math.PI * 2); ctx.fill();
+    }
+    // Glowing Tagged Molecule
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(curX, curY, radPx + 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(`Collisions = ${segs} (Higher P or d ⇒ Shorter Mean Free Path λ!)`, 12, 20);
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D DUAL-GAS H₂ vs O₂ RMS SPEED & ESCAPE LAB
+  // ============================================================================
+  let dgPlaying = false;
+  function scrollToDualGasSim() { document.getElementById('dualGasSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleDgPlay() {
+    const sl = document.getElementById('dgT');
+    if (!dgPlaying && +sl.value >= 11000) sl.value = 300;
+    dgPlaying = !dgPlaying; syncPlayBtn('dgPlayBtn', dgPlaying, '▶ Heat Up');
+  }
+  function scrubDg(v) { dgPlaying = false; syncPlayBtn('dgPlayBtn', false, '▶ Heat Up'); document.getElementById('dgT').value = v; drawDgSim(); }
+  function stepDg(d) { const sl = document.getElementById('dgT'); sl.value = Math.max(100, Math.min(11000, (+sl.value) + d)); scrubDg(sl.value); }
+  function drawDgSim() {
+    const T = +document.getElementById('dgT').value;
+    const vH2 = Math.sqrt(3 * 8.314 * T / 0.002) / 1000; // km/s
+    const vO2 = Math.sqrt(3 * 8.314 * T / 0.032) / 1000; // km/s
+    document.getElementById('dgTLbl').textContent = `T = ${T} K`;
+    document.getElementById('dgH2').textContent = vH2.toFixed(2) + ' km/s';
+    document.getElementById('dgO2').textContent = vO2.toFixed(2) + ' km/s';
+
+    const c = document.getElementById('dgasCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+
+    const maxSpd = 12.5, ox = 66, gw = c.width - ox - 20;
+    const sx = (v) => ox + (Math.min(v, maxSpd) / maxSpd) * gw;
+
+    // Escape Velocity Vertical Threshold Lines (Moon 2.38 & Earth 11.2 km/s!)
+    [[2.38, '#94a3b8', '🌙 Moon v_e (2.38)'], [11.2, '#fb7185', '🌍 Earth v_e (11.2)']].forEach(([ve, col, lbl], i) => {
+      const px = sx(ve);
+      ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px, 16); ctx.lineTo(px, c.height - 22); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = col; ctx.font = 'bold 10px sans-serif'; ctx.fillText(lbl, Math.min(c.width - 108, px - 18), i === 0 ? 24 : 38);
+    });
+
+    // Horizontal Speed Bars for H2 (4x faster!) and O2
+    [[58, vH2, '#38bdf8', 'H₂ (M=2)'], [112, vO2, '#f97316', 'O₂ (M=32)']].forEach(([y, vv, col, lbl]) => {
+      ctx.fillStyle = '#131f36'; ctx.fillRect(ox, y, gw, 32);
+      ctx.fillStyle = col; ctx.fillRect(ox, y, sx(vv) - ox, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, 8, y + 20);
+      ctx.fillText(vv.toFixed(2) + ' km/s', Math.min(c.width - 68, sx(vv) + 6), y + 20);
+    });
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(`Ratio v_rms(H₂) / v_rms(O₂) = √(32/2) = 4.00× Always!`, 12, c.height - 6);
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (glPlaying && window.currentSlide === 0) {
+      const sl = document.getElementById('glScrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 100) { sl.value = 100; glPlaying = false; syncPlayBtn('glPlayBtn', false); }
+      else sl.value = nv;
+      drawGlSim();
+    }
+    if (window.currentSlide === 1) drawBoxSim();
+    if (mx2Playing && window.currentSlide === 2) {
+      const sl = document.getElementById('mxT');
+      const nv = (+sl.value) + 12;
+      if (nv >= 1500) { sl.value = 1500; mx2Playing = false; syncPlayBtn('mx2PlayBtn', false, '▶ Heat Gas'); }
+      else sl.value = nv;
+      drawMaxSim();
+    }
+    if (dfPlaying && window.currentSlide === 3) {
+      dfAng = (dfAng + 1.8) % 360; drawDfSim();
+    }
+    if (gmPlaying && window.currentSlide === 4) {
+      gmTick += 1; drawGmSim();
+    }
+    if (mfPlaying && window.currentSlide === 5) {
+      mfProg = (mfProg + 0.006) % 1; drawMfpSim();
+    }
+    if (dgPlaying && window.currentSlide === 7) {
+      const sl = document.getElementById('dgT');
+      const nv = (+sl.value) + 110;
+      if (nv >= 11000) { sl.value = 11000; dgPlaying = false; syncPlayBtn('dgPlayBtn', false, '▶ Heat Up'); }
+      else sl.value = nv;
+      drawDgSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch12QuizData = [
+    { q: "वास्तविक गैसें किन परिस्थितियों में आदर्श गैस समीकरण (PV = nRT) का पालन करती हैं?", opts: ["निम्न ताप व उच्च दाब", "उच्च ताप व निम्न दाब", "उच्च ताप व उच्च दाब", "निम्न ताप व निम्न दाब"], ans: 1, exp: "उच्च ताप व निम्न दाब पर अंतराण्विक बल तथा अणुओं का वास्तविक आयतन नगण्य हो जाता है।" },
+    { q: "परम ताप T पर किसी भी आदर्श गैस के एक अणु की औसत स्थानांतरीय गतिज ऊर्जा होती है:", opts: ["½ k_B T", "k_B T", "(3/2) k_B T", "(5/2) k_B T"], ans: 2, exp: "तीन स्थानांतरीय कोटियों (x, y, z) के कारण E_trans = 3 × (½ k_B T) = (3/2) k_B T।" },
+    { q: "गैस अणुओं की तीन विशेष चालों का सही घटता क्रम है: [NEET]", opts: ["v_mp > v_avg > v_rms", "v_avg > v_rms > v_mp", "v_rms > v_avg > v_mp", "तीनों बराबर"], ans: 2, exp: "v_rms (√3) > v_avg (√(8/π)) > v_mp (√2) ⇒ 1.732 > 1.596 > 1.414।" },
+    { q: "किस ताप पर ऑक्सीजन (O₂) की v_rms, 27°C पर हाइड्रोजन (H₂) की v_rms के बराबर होगी? [NEET]", opts: ["600 K", "1200 K", "4800 K", "2400 K"], ans: 2, exp: "T_O₂ = T_H₂ × (M_O₂/M_H₂) = 300 × (32/2) = 4800 K (4527°C)।" },
+    { q: "यदि किसी गैस की स्वातंत्र्य कोटियों की संख्या f हो, तो विशिष्ट ऊष्माओं का अनुपात γ = C_p / C_v होगा:", opts: ["1 + f/2", "1 + 2/f", "1 − 2/f", "f / 2"], ans: 1, exp: "C_v = (f/2)R, C_p = (f/2 + 1)R ⇒ γ = C_p/C_v = 1 + 2/f।" },
+    { q: "1 मोल एकपरमाणुक (He) और 1 मोल द्विपरमाणुक (O₂) गैस के मिश्रण का γ_mix होगा: [NEET]", opts: ["1.33", "1.40", "1.50", "1.67"], ans: 2, exp: "C_v,mix = (1.5R + 2.5R)/2 = 2R, C_p,mix = 3R ⇒ γ_mix = 3/2 = 1.50।" },
+    { q: "2 मोल ऑक्सीजन (f = 5) तथा 4 मोल आर्गन (f = 3) की कुल आंतरिक ऊर्जा ताप T पर होगी: [NEET]", opts: ["9 RT", "11 RT", "13 RT", "15 RT"], ans: 1, exp: "U = 2(5/2)RT + 4(3/2)RT = 5RT + 6RT = 11 RT।" },
+    { q: "ड्यूलॉग–पेटिट नियम के अनुसार कमरे के ताप पर अधिकांश ठोस तत्वों की मोलर विशिष्ट ऊष्मा होती है:", opts: ["(3/2) R", "(5/2) R", "3 R", "9 R"], ans: 2, exp: "3D कंपन के कारण प्रत्येक ठोस परमाणु की ऊर्जा 3k_B T ⇒ C = 3R ≈ 25 J/(mol·K)।" },
+    { q: "गैस अणु का माध्य मुक्त पथ (Mean Free Path λ) अणु के व्यास (d) पर किस प्रकार निर्भर करता है? [NEET]", opts: ["λ ∝ d", "λ ∝ 1/d", "λ ∝ 1/d²", "λ ∝ d²"], ans: 2, exp: "λ = 1 / (√2 π n d²) ⇒ λ ∝ 1/d²।" },
+    { q: "यदि किसी आदर्श गैस का परम ताप दोगुना (2T) व दाब आधा (P/2) कर दें, तो माध्य मुक्त पथ λ हो जाएगा: [NEET]", opts: ["अपरिवर्तित", "2 λ", "4 λ", "λ / 4"], ans: 2, exp: "λ = k_B T / (√2 π d² P) ⇒ λ ∝ T/P ⇒ (2 / 0.5) λ = 4 λ।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawGlSim, 40);
+    if (idx === 1) setTimeout(() => { updateBxParams(); drawBoxSim(); }, 40);
+    if (idx === 2) setTimeout(drawMaxSim, 40);
+    if (idx === 3) setTimeout(drawDfSim, 40);
+    if (idx === 4) setTimeout(drawGmSim, 40);
+    if (idx === 5) setTimeout(rebuildMfpPath, 40);
+    if (idx === 7) setTimeout(drawDgSim, 40);
+  };
+
+  drawGlSim();
+  updateBxParams();
+  drawBoxSim();
+  drawMaxSim();
+  drawDfSim();
+  drawGmSim();
+  rebuildMfpPath();
+  drawDgSim();
+  buildQuiz('c11Ch12Quiz', c11Ch12QuizData);
+  animLoop();
+</script>
+</body>
+</html>

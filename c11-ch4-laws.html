@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 4: Laws of Motion (गति के नियम) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .block-lab-card {
+    background: var(--panel); border: 1.5px solid var(--green); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .block-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">⚙️ Ch 4: गति के नियम (Laws of Motion)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: NEWTON'S 3 LAWS, MOMENTUM & IMPULSE ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: नियम-आवेग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: जड़त्व, न्यूटन के 3 नियम, संवेग तथा आवेग (Newton's Laws &amp; Impulse)</h2>
+        <div class="en-sub">Inertia • F = dp/dt = ma • Impulse J = F·Δt = Δp • Interactive Play/Pause + Scrubber Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F = dp/dt = ma • आवेग J = ∫F dt = Δp = F-t ग्राफ का क्षेत्रफल</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.1 गैलीलियो का जड़त्व नियम व न्यूटन का प्रथम नियम (Inertia)" data-subtopic-id="c11_4_1_1">
+            <span class="box-tag">🧱 जड़त्व व प्रथम नियम (1st Law — Law of Inertia) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>बाह्य असंतुलित बल के बिना कोई वस्तु अपनी विराम या एकसमान गति की अवस्था नहीं बदलती। <strong>द्रव्यमान (Mass) जड़त्व की माप है</strong>।<br>• 3 प्रकार: विराम का जड़त्व, गति का जड़त्व, दिशा का जड़त्व।</p>
+            <div class="en-block">A body remains at rest or uniform motion unless acted upon by a net external force. <strong>Mass is the measure of inertia</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.2 संवेग व न्यूटन का द्वितीय नियम (F⃗ = dp⃗/dt = ma⃗)" data-subtopic-id="c11_4_1_2">
+            <span class="box-tag">🚀 द्वितीय नियम — वास्तविक नियम (2nd Law)</span>
+            <div class="big-formula">p⃗ = m v⃗ &nbsp;|&nbsp; F⃗ = dp⃗/dt = m a⃗</div>
+            <p>बल का SI मात्रक = <strong>न्यूटन (N = kg·m/s²)</strong> | विमा = <span class="dim-code">[M L T⁻²]</span> | 1 N = 10⁵ dyne।</p>
+          </div>
+
+          <div class="box example" data-subtopic="4.3 आवेग (Impulse = F·Δt = Δp) व तृतीय नियम (Action = −Reaction)" data-subtopic-id="c11_4_1_3">
+            <span class="box-tag">🏏 आवेग व तृतीय नियम (Impulse &amp; 3rd Law)</span>
+            <div class="big-formula">J⃗ = F_avg · Δt = Δp⃗ = m(v⃗ − u⃗)</div>
+            <p>• <strong>F-t ग्राफ का क्षेत्रफल = आवेग (Δp)</strong>।<br>• कैच लेते समय हाथ पीछे खींचने पर <strong>Δt बढ़ता है ⇒ औसत बल F घटता है</strong> (चोट नहीं लगती!)।<br>• <strong>तृतीय नियम:</strong> F⃗_AB = −F⃗_BA (सदैव दो अलग वस्तुओं पर!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏏 3D Cricket Bat–Ball Impulse &amp; Resizable F–t Graph Lab</span>
+            <div class="btn-row">
+              <button class="sbtn danger" onclick="setImpPreset(0.01)">⚡ Hard Hit (0.01s)</button>
+              <button class="sbtn success" onclick="setImpPreset(0.08)">🧤 Soft Catch (0.08s)</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📐 F-Max (N): <input type="number" id="impFMax" class="axis-num-inp" value="800" min="50" max="5000" oninput="drawImpSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoImpAxis()">⚡ Auto F-Axis</button>
+          </div>
+          <canvas id="impCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TIMELINE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="impPlayBtn" onclick="toggleImpPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepImp(-5)">⏮</button>
+            <input type="range" id="impScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubImp(this.value)">
+            <button class="sc-btn" onclick="stepImp(5)">⏭</button>
+            <span class="sc-lbl" id="impScrubLbl">Impact: 50%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>गेंद चाल (u) &amp; द्रव्यमान (m):</label><input type="range" id="impU" min="5" max="30" step="1" value="12" oninput="drawImpSim()"><span class="val-pill" id="impUVal">12 m/s</span><input type="range" id="impM" min="0.1" max="0.5" step="0.05" value="0.15" oninput="drawImpSim()"><span class="val-pill" id="impMVal">0.15 kg</span></div>
+            <div class="ctrl-row"><label>संपर्क समय (Contact Δt):</label><input type="range" id="impDt" min="0.01" max="0.10" step="0.01" value="0.01" oninput="drawImpSim()"><span class="val-pill" id="impDtVal">0.01 s</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>आवेग J = 2mu (Area)</small><strong id="impJ" style="color:var(--cyan)">3.60 N·s</strong></div>
+            <div class="readout-item"><small>औसत बल (F = J / Δt)</small><strong id="impF" style="color:var(--coral)">360 N</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>F⃗ = dp⃗/dt = ma⃗</strong>। आवेग <strong>J = F·Δt = Δp = F-t ग्राफ का क्षेत्रफल</strong>। Δt बढ़ाने से चोट का बल घटता है। क्रिया-प्रतिक्रिया दो भिन्न वस्तुओं पर लगते हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>न्यूटन के गति के तीनों नियम लिखें तथा सिद्ध करें कि द्वितीय नियम (F = ma) से प्रथम व तृतीय नियम प्राप्त होते हैं।<div class="en-block">State Newton's three laws of motion and show that the second law is the real law of motion.</div></li><li>आवेग (Impulse) को परिभाषित करें। क्रिकेट खिलाड़ी कैच लेते समय अपने हाथ पीछे क्यों खींचता है?<div class="en-block">Define Impulse. Why does a cricketer pull his hands backwards while catching a fast ball?</div></li><li>एक 0.2 kg की गेंद 10 m/s से दीवार से टकराकर उसी चाल से लौटती है। आवेग का परिमाण ज्ञात करें। (उत्तर: 4 N·s)<div class="en-block">A 0.2 kg ball hits a wall at 10 m/s and rebounds at the same speed. Find the magnitude of impulse. (Ans: 4 N·s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: CONSERVATION OF MOMENTUM & APPARENT WEIGHT IN LIFT ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: संवेग-लिफ्ट">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: संवेग संरक्षण (बंदूक/रॉकेट) तथा लिफ्ट में आभासी भार (Apparent Weight)</h2>
+        <div class="en-sub">Law of Conservation of Momentum • Recoil Velocity • Lift Scale (g+a, g−a, Free Fall = 0)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: यदि F_ext = 0 ⇒ p_initial = p_final • Lift: R = m(g ± a)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.4 रेखीय संवेग संरक्षण का नियम (Step-by-Step Board Proof)" data-subtopic-id="c11_4_2_1">
+            <span class="box-tag">📐 संवेग संरक्षण व्युत्पत्ति (5-Mark Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('momDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('momDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('momDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="momDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> तृतीय नियम से टक्कर के समय <strong>F⃗_AB = −F⃗_BA</strong></div>
+              <div class="deriv-step"><strong>Step 2:</strong> द्वितीय नियम से: <strong>dp⃗_A/dt = −dp⃗_B/dt</strong> ⇒ d(p⃗_A + p⃗_B)/dt = 0</div>
+              <div class="deriv-step"><strong>Step 3:</strong> अतः <strong>p⃗_A + p⃗_B = नियतांक</strong> (m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂)</div>
+            </div>
+          </div>
+
+          <div class="box example" data-subtopic="4.5 बंदूक का प्रतिक्षिप्त वेग (Recoil) व रॉकेट प्रणोद" data-subtopic-id="c11_4_2_2">
+            <span class="box-tag">🔫 बंदूक व रॉकेट (Applications)</span>
+            <div class="big-formula">V_gun = −(m · v) / M &nbsp;|&nbsp; F_rocket = u_rel (dm/dt)</div>
+            <p>रॉकेट निर्वात (अंतरिक्ष) में भी संवेग संरक्षण के कारण उड़ता है।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="4.6 लिफ्ट में व्यक्ति का आभासी भार (4 Cases — NEET Core!)" data-subtopic-id="c11_4_2_3">
+            <span class="box-tag">🛗 लिफ्ट में आभासी भार (Weighing Machine Reading R)</span>
+            <ul>
+              <li>विराम या एकसमान वेग (a = 0) ⇒ <strong>R = mg</strong> (असली भार)</li>
+              <li>ऊपर त्वरित (+a) ⇒ <strong>R = m(g + a)</strong> (भारी लगेगा!)</li>
+              <li>नीचे त्वरित (−a) ⇒ <strong>R = m(g − a)</strong> (हल्का लगेगा!)</li>
+              <li>रस्सी टूटी / मुक्त पतन (a = g) ⇒ <strong>R = 0</strong> (भारहीनता!)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🛗🔫 3D Cartoon Lift &amp; Gun Recoil Simulator</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="s2Tab_lift" onclick="setS2Tab('lift')">🛗 3D Lift Scale</button>
+              <button class="sim-tab" id="s2Tab_recoil" onclick="setS2Tab('recoil')">🔫 Gun Recoil</button>
+            </div>
+          </div>
+
+          <canvas id="s2Canvas" class="sim-canvas" style="height:225px;"></canvas>
+
+          <!-- UNIVERSAL PLAY/PAUSE + SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="s2PlayBtn" onclick="toggleS2Play()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepS2(-5)">⏮</button>
+            <input type="range" id="s2Scrub" class="sc-range" min="0" max="100" step="1" value="30" oninput="scrubS2(this.value)">
+            <button class="sc-btn" onclick="stepS2(5)">⏭</button>
+            <span class="sc-lbl" id="s2ScrubLbl">Pos: 30%</span>
+          </div>
+
+          <!-- LIFT CONTROLS -->
+          <div class="controls" id="s2Ctrl_lift">
+            <div class="ctrl-row"><label>व्यक्ति द्रव्यमान (m):</label><input type="range" id="lfM" min="30" max="100" step="5" value="70" oninput="drawS2Sim()"><span class="val-pill" id="lfMVal">70 kg</span></div>
+            <div class="ctrl-row"><label>लिफ्ट त्वरण (a, +Up / −Down):</label><input type="range" id="lfA" min="-10" max="10" step="1" value="5" oninput="drawS2Sim()"><span class="val-pill" id="lfAVal">+5 m/s²</span></div>
+            <div class="btn-row">
+              <button class="en-pill-btn" onclick="setLiftA(0)">Uniform (a=0)</button>
+              <button class="en-pill-btn" onclick="setLiftA(5)">⬆️ Up +5</button>
+              <button class="en-pill-btn" onclick="setLiftA(-5)">⬇️ Down −5</button>
+              <button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="setLiftA(-10)">💥 Cable Snap (a=−g!)</button>
+            </div>
+          </div>
+
+          <!-- RECOIL CONTROLS -->
+          <div class="controls" id="s2Ctrl_recoil" style="display:none;">
+            <div class="ctrl-row"><label>बंदूक (M) &amp; गोली (m):</label><input type="range" id="rcM" min="2" max="12" step="1" value="5" oninput="drawS2Sim()"><span class="val-pill" id="rcMVal">5 kg</span><input type="range" id="rcm" min="10" max="100" step="10" value="50" oninput="drawS2Sim()"><span class="val-pill" id="rcmVal">50 g</span></div>
+            <div class="ctrl-row"><label>गोली वेग (v_bullet):</label><input type="range" id="rcV" min="100" max="600" step="50" value="300" oninput="drawS2Sim()"><span class="val-pill" id="rcVVal">300 m/s</span></div>
+          </div>
+
+          <div class="readout" id="s2Readout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>यदि F_ext = 0 ⇒ कुल संवेग नियत। <strong>V_gun = −mv/M</strong>। लिफ्ट में आभासी भार: ऊपर <strong>m(g+a)</strong>, नीचे <strong>m(g−a)</strong>, मुक्त पतन <strong>0 N</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>न्यूटन के तृतीय नियम द्वारा रेखीय संवेग संरक्षण का नियम (Conservation of Linear Momentum) सिद्ध करें। (5-Mark Board Q!)<div class="en-block">Derive the Law of Conservation of Linear Momentum using Newton's third law of motion. (5-Mark Board Q!)</div></li><li>60 kg का एक व्यक्ति लिफ्ट में खड़ा है। यदि लिफ्ट 2 m/s² से (a) ऊपर व (b) नीचे जाए, तो उसका आभासी भार ज्ञात करें (g = 10 m/s²)। (उत्तर: 720 N, 480 N)<div class="en-block">A 60 kg person stands in a lift. Find apparent weight if lift accelerates at 2 m/s² (a) upward and (b) downward (g = 10 m/s²). (Ans: 720 N, 480 N)</div></li><li>10 kg की बंदूक से 20 g की गोली 250 m/s से दागी जाती है। बंदूक का प्रतिक्षिप्त वेग (Recoil Velocity) निकालें। (उत्तर: −0.5 m/s)<div class="en-block">A 20 g bullet is fired at 250 m/s from a 10 kg gun. Find the recoil velocity of the gun. (Ans: −0.5 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: FBD, EQUILIBRIUM & ATWOOD PULLEY MACHINE ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: FBD-पुली">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: मुक्त पिंड आरेख (FBD), संतुलन व एटवुड पुली मशीन (Atwood &amp; Pulley)</h2>
+        <div class="en-sub">Lami's Theorem • Tension in Strings • Atwood Machine &amp; Table–Pulley FBD Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: a = (m₂−m₁)g/(m₁+m₂) • T = 2m₁m₂g/(m₁+m₂) • पुल पर बल = 2T</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.7 मुक्त पिंड आरेख (FBD) व लामी का प्रमेय (Lami's Theorem)" data-subtopic-id="c11_4_3_1">
+            <span class="box-tag">⚖️ FBD व संगामी बलों का संतुलन (Equilibrium)</span>
+            <p>• किसी पिंड को परिवेश से अलग करके उस पर लगने वाले <strong>सभी बाह्य बलों (mg, N, T, f)</strong> को तीरों से दर्शाना <strong>FBD</strong> है।<br>• <strong>लामी प्रमेय (3 बलों के संतुलन पर):</strong> <span class="dim-code">F₁ / sin α = F₂ / sin β = F₃ / sin γ</span></p>
+          </div>
+
+          <div class="box formula" data-subtopic="4.8 एटवुड मशीन (Atwood Pulley) — Step-by-Step Derivation" data-subtopic-id="c11_4_3_2">
+            <span class="box-tag">⚙️ एटवुड पुली व्युत्पत्ति (m₂ &gt; m₁)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('atwDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('atwDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('atwDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="atwDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (m₂ का FBD, नीचे जा रहा):</strong> m₂g − T = m₂a</div>
+              <div class="deriv-step"><strong>Step 2 (m₁ का FBD, ऊपर जा रहा):</strong> T − m₁g = m₁a</div>
+              <div class="deriv-step"><strong>Step 3 (दोनों को जोड़ने पर):</strong> <strong>a = (m₂ − m₁)g / (m₁ + m₂)</strong></div>
+              <div class="deriv-step"><strong>Step 4 (तनाव T):</strong> <strong>T = 2 m₁ m₂ g / (m₁ + m₂)</strong> | पुली के हुक पर बल = <strong>2T</strong></div>
+            </div>
+          </div>
+
+          <div class="box example" data-subtopic="4.9 मेज–पुली निकाय (Table–Pulley with Friction μ)" data-subtopic-id="c11_4_3_3">
+            <span class="box-tag">🔗 मेज–पुली शॉर्टकट (NEET Classic)</span>
+            <div class="big-formula">a = (m₂g − μ m₁g) / (m₁ + m₂)</div>
+            <p>डोरी में तनाव <strong>T = m₂(g − a)</strong>। यदि m₂g ≤ μm₁g हो, तो निकाय स्थिर रहेगा (a = 0)!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚙️ 3D Pulley &amp; Live FBD Force-Arrow Simulator</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="pulTab_atwood" onclick="setPulleyMode('atwood')">⚖️ Atwood Pulley</button>
+              <button class="sim-tab" id="pulTab_table" onclick="setPulleyMode('table')">🪵 Table–Pulley (μ)</button>
+            </div>
+          </div>
+          <canvas id="pulleyCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="pulPlayBtn" onclick="togglePulPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepPul(-5)">⏮</button>
+            <input type="range" id="pulScrub" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubPul(this.value)">
+            <button class="sc-btn" onclick="stepPul(5)">⏭</button>
+            <span class="sc-lbl" id="pulScrubLbl">Move: 35%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>द्रव्यमान m₁ (Blue):</label><input type="range" id="pulM1" min="2" max="20" step="1" value="8" oninput="drawPulleySim()"><span class="val-pill" id="pulM1Val">8 kg</span></div>
+            <div class="ctrl-row"><label>द्रव्यमान m₂ (Orange):</label><input type="range" id="pulM2" min="2" max="20" step="1" value="12" oninput="drawPulleySim()"><span class="val-pill" id="pulM2Val">12 kg</span></div>
+            <div class="ctrl-row" id="pulMuRow" style="display:none;"><label>मेज घर्षण (μ):</label><input type="range" id="pulMu" min="0" max="0.8" step="0.05" value="0.25" oninput="drawPulleySim()"><span class="val-pill" id="pulMuVal">0.25</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>त्वरण (a)</small><strong id="pulA" style="color:var(--green)">2.00 m/s²</strong></div>
+            <div class="readout-item"><small>डोरी में तनाव (T)</small><strong id="pulT" style="color:var(--yellow)">96.0 N</strong></div>
+            <div class="readout-item"><small>पुली हुक बल</small><strong id="pulHook" style="color:var(--cyan)">192 N</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>एटवुड मशीन: <strong>a = (m₂−m₁)g/(m₁+m₂)</strong>, <strong>T = 2m₁m₂g/(m₁+m₂)</strong>। मेज–पुली: <strong>a = (m₂g − μm₁g)/(m₁+m₂)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>एटवुड मशीन (Pulley) से जुड़े दो द्रव्यमानों m₁ व m₂ के लिए FBD बनाकर त्वरण a व तनाव T के सूत्र व्युत्पन्न करें।<div class="en-block">Draw FBDs for two masses m₁ and m₂ on an Atwood pulley and derive expressions for acceleration a and tension T.</div></li><li>एक घर्षणहीन घिरनी से 4 kg और 6 kg के दो गुटके लटके हैं। निकाय का त्वरण व डोरी में तनाव ज्ञात करें (g = 10 m/s²)। (उत्तर: 2 m/s², 48 N)<div class="en-block">Two blocks of 4 kg and 6 kg hang over a frictionless pulley. Find acceleration and string tension (g = 10 m/s²). (Ans: 2 m/s², 48 N)</div></li><li>लामिस प्रमेय (Lami's Theorem) क्या है? तीन संगामी बलों के संतुलन की शर्त लिखें।<div class="en-block">What is Lami's Theorem? Write the equilibrium condition for three concurrent forces.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: FRICTION & DYNAMIC f vs F GRAPH LAB ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: घर्षण (Friction)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: घर्षण बल — स्थैतिक, सीमांत, गतिक व लोटनिक घर्षण (Friction &amp; f–F Graph)</h2>
+        <div class="en-sub">Static (Self-Adjusting) • Limiting (μₛN) • Kinetic (μₖN) • Dynamic Resizable f vs F Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: f_smax = μₛN • f_k = μₖN • μₛ &gt; μₖ &gt; μ_r • f बनाम F ग्राफ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.10 स्थैतिक (fₛ), सीमांत (f_max) व गतिक घर्षण (fₖ)" data-subtopic-id="c11_4_4_1">
+            <span class="box-tag">🔥 घर्षण के 3 रूप (Types of Friction) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>स्थैतिक घर्षण (fₛ):</strong> विराम में स्वतः समायोज्य (<strong>fₛ = F</strong>)।</li>
+              <li><strong>सीमांत घर्षण (f_max):</strong> फिसलने से ठीक पहले अधिकतम मान = <strong>μₛ N</strong>।</li>
+              <li><strong>गतिक घर्षण (fₖ):</strong> फिसलते समय नियत मान = <strong>μₖ N</strong>।</li>
+            </ul>
+            <div class="en-block">Static friction is self-adjusting (fₛ = F up to μₛN). Once sliding begins, constant kinetic friction fₖ = μₖN acts.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.11 घर्षण गुणांकों का क्रम (μₛ > μₖ > μ_r) व घर्षण के नियम" data-subtopic-id="c11_4_4_2">
+            <span class="box-tag">📐 घर्षण के नियम (Laws of Friction)</span>
+            <div class="big-formula">μₛ &gt; μₖ &gt; μ_rolling</div>
+            <p>• घर्षण बल <strong>संपर्क क्षेत्रफल पर निर्भर नहीं</strong> करता।<br>• यह केवल <strong>अभिलंब बल N</strong> और दोनों सतहों के पदार्थ/खुरदरेपन पर निर्भर है।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="4.12 लोटनिक घर्षण व घर्षण कम/अधिक करने के उपाय (Ball Bearings)" data-subtopic-id="c11_4_4_3">
+            <span class="box-tag">🛞 लोटनिक घर्षण (Rolling) व बॉल बेयरिंग</span>
+            <p>पहिए और <strong>बॉल बेयरिंग</strong> सर्पी घर्षण को लोटनिक घर्षण में बदलकर ऊर्जा हानि 95% तक घटा देते हैं। स्नेहक (तेल/ग्रीस) भी घर्षण कम करते हैं।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📦 3D Push-Box &amp; Dynamic Resizable Friction Graph (f vs F)</span>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Max (F, N): <input type="number" id="frFMax" class="axis-num-inp" value="100" min="20" max="1000" oninput="syncFrSlider();drawFricSim()"></label>
+            <label>📐 Y-Max (f, N): <input type="number" id="frYMax" class="axis-num-inp" value="60" min="10" max="500" oninput="drawFricSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoFrAxis()">⚡ Auto Axis</button>
+          </div>
+          <canvas id="fricCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + APPLIED FORCE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="frPlayBtn" onclick="toggleFrPlay()">▶ Auto-Push</button>
+            <button class="sc-btn" onclick="stepFr(-5)">⏮</button>
+            <input type="range" id="frApplied" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubFr(this.value)">
+            <button class="sc-btn" onclick="stepFr(5)">⏭</button>
+            <span class="sc-lbl" id="frScrubLbl">F = 35 N</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>द्रव्यमान (m) &amp; μₛ / μₖ:</label><input type="range" id="frM" min="2" max="20" step="1" value="10" oninput="drawFricSim()"><span class="val-pill" id="frMVal">10 kg</span><input type="range" id="frMus" min="0.2" max="0.8" step="0.05" value="0.4" oninput="drawFricSim()"><span class="val-pill" id="frMusVal">μₛ=0.40</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>अवस्था (State)</small><strong id="frState" style="color:var(--cyan);font-size:0.98rem;">STATIC (विराम)</strong></div>
+            <div class="readout-item"><small>घर्षण बल (f)</small><strong id="frForce" style="color:var(--yellow)">35.0 N</strong></div>
+            <div class="readout-item"><small>त्वरण (a)</small><strong id="frAcc" style="color:var(--green)">0.00 m/s²</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>स्थैतिक घर्षण स्वतः समायोज्य है (0 से μₛN तक)। फिसलने पर गतिक घर्षण <strong>fₖ = μₖN</strong> लगता है। क्रम: <strong>μₛ &gt; μₖ &gt; μ_r</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>स्थैतिक घर्षण (fₛ), सीमांत घर्षण (f_max) और गतिक घर्षण (fₖ) में अंतर लिखें तथा f बनाम F ग्राफ बनाएं।<div class="en-block">Differentiate between static, limiting, and kinetic friction and draw the f vs F graph.</div></li><li>एक 10 kg का बक्सा क्षैतिज फर्श पर रखा है (μₛ = 0.4, μₖ = 0.3, g = 10 m/s²)। यदि उस पर (a) 30 N और (b) 50 N बल लगाएं, तो घर्षण बल व त्वरण क्या होंगे? (उत्तर: (a) f=30N, a=0; (b) f=30N, a=2 m/s²)<div class="en-block">A 10 kg box rests on a rough floor (μₛ=0.4, μₖ=0.3, g=10). Find friction and acceleration if applied force is (a) 30 N and (b) 50 N.</div></li><li>घर्षण को 'आवश्यक बुराई (Necessary Evil)' क्यों कहा जाता है? घर्षण कम करने के 3 उपाय लिखें।<div class="en-block">Why is friction called a necessary evil? State 3 ways to reduce friction.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: INCLINED PLANE & ANGLE OF REPOSE ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: आनत तल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: आनत तल (Inclined Plane), घर्षण कोण व विराम कोण (Angle of Repose)</h2>
+        <div class="en-sub">mg sin θ vs mg cos θ • Angle of Repose (tan θ_r = μₛ) • Interactive Ramp Scrubber Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: N = mg cos θ • tan θ_r = μₛ • a = g(sin θ − μₖ cos θ)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.13 आनत तल पर भार के घटक (mg sin θ व mg cos θ)" data-subtopic-id="c11_4_5_1">
+            <span class="box-tag">⛰️ आनत तल का FBD (Inclined Plane Components)</span>
+            <p>• तल के अनुदिश नीचे की ओर: <strong>mg sin θ</strong> (फिसलाने वाला बल)<br>• तल के लंबवत: <strong>N = mg cos θ</strong><br>• ऊपर की ओर घर्षण: <strong>f ≤ μₛ mg cos θ</strong></p>
+          </div>
+
+          <div class="box formula" data-subtopic="4.14 घर्षण कोण (λ) व विराम कोण (θ_r): tan θ_r = μₛ" data-subtopic-id="c11_4_5_2">
+            <span class="box-tag">📐 विराम कोण (Angle of Repose — Lab Practical!)</span>
+            <div class="big-formula">tan θ_r = μₛ &nbsp;⇒&nbsp; θ_r = tan⁻¹(μₛ)</div>
+            <p>• यदि <strong>θ ≤ θ_r</strong> ⇒ गुटका <strong>विराम में</strong> रहेगा (a = 0)।<br>• यदि <strong>θ &gt; θ_r</strong> ⇒ गुटका नीचे की ओर फिसलेगा।</p>
+          </div>
+
+          <div class="box example" data-subtopic="4.15 खुरदरे आनत तल पर नीचे व ऊपर गति का त्वरण" data-subtopic-id="c11_4_5_3">
+            <span class="box-tag">🚀 आनत तल पर त्वरण सूत्र (NEET Formulas)</span>
+            <p>• <strong>नीचे फिसलते समय:</strong> <span class="dim-code">a_down = g (sin θ − μₖ cos θ)</span><br>• <strong>ऊपर की ओर धकेलने पर मंदन:</strong> <span class="dim-code">a_up = −g (sin θ + μₖ cos θ)</span></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⛰️ 3D Inclined Plane FBD &amp; Angle-of-Repose Simulator</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setIncPreset(20,0.5,0.25)">🔒 Rest (20°)</button>
+              <button class="sbtn amber" onclick="setIncPreset(37,0.5,0.25)">⚡ NEET 37° Slide</button>
+            </div>
+          </div>
+          <canvas id="incCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + RAMP POSITION SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="incPlayBtn" onclick="toggleIncPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepInc(-5)">⏮</button>
+            <input type="range" id="incScrub" class="sc-range" min="0" max="100" step="1" value="20" oninput="scrubInc(this.value)">
+            <button class="sc-btn" onclick="stepInc(5)">⏭</button>
+            <span class="sc-lbl" id="incScrubLbl">Ramp: 20%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>तल का कोण (Angle θ):</label><input type="range" id="incTh" min="5" max="60" step="1" value="37" oninput="drawIncSim()"><span class="val-pill" id="incThVal">37°</span></div>
+            <div class="ctrl-row"><label>द्रव्यमान (m) &amp; μₛ / μₖ:</label><input type="range" id="incM" min="1" max="15" step="1" value="5" oninput="drawIncSim()"><span class="val-pill" id="incMVal">5 kg</span><input type="range" id="incMus" min="0.1" max="0.9" step="0.05" value="0.5" oninput="drawIncSim()"><span class="val-pill" id="incMusVal">μₛ=0.50</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विराम कोण (θ_r)</small><strong id="incRepose" style="color:var(--cyan)">26.6°</strong></div>
+            <div class="readout-item"><small>स्थिति / घर्षण</small><strong id="incStatus" style="color:var(--coral);font-size:0.94rem;">SLIDING (fₖ=10N)</strong></div>
+            <div class="readout-item"><small>त्वरण (a)</small><strong id="incA" style="color:var(--yellow)">4.00 m/s²</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>आनत तल पर <strong>N = mg cos θ</strong>। विराम कोण <strong>θ_r = tan⁻¹(μₛ)</strong>। यदि θ &gt; θ_r तो नीचे त्वरण <strong>a = g(sin θ − μₖ cos θ)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>घर्षण कोण (Angle of Friction) तथा विराम कोण (Angle of Repose) को परिभाषित करें और सिद्ध करें कि दोनों बराबर (tan θ = μₛ) होते हैं।<div class="en-block">Define Angle of Friction and Angle of Repose and prove that both equal tan⁻¹(μₛ).</div></li><li>एक खुरदरे आनत तल (θ = 30°, μₖ = 0.2) पर रखे 2 kg गुटके का नीचे की ओर त्वरण ज्ञात करें (g = 10 m/s²)। (उत्तर: 3.27 m/s²)<div class="en-block">Find the downward acceleration of a 2 kg block on a rough 30° incline with μₖ = 0.2 (g = 10 m/s²). (Ans: 3.27 m/s²)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: CIRCULAR TURNING & BANKING OF ROADS ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: सड़क बंकन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: वृत्ताकार मोड़ पर कार की गति व सड़कों का बंकन (Banking of Roads)</h2>
+        <div class="en-sub">Level Road (√μRg) • Banked Road Optimum Speed (√Rg tan θ) • Max Safe Speed v_max</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Level: v_max = √(μₛRg) • Banked: v₀ = √(Rg tan θ)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.16 समतल वृत्ताकार मोड़ पर अधिकतम सुरक्षित चाल (v_max = √μₛRg)" data-subtopic-id="c11_4_6_1">
+            <span class="box-tag">🛣️ समतल मोड़ (Flat Curved Road)</span>
+            <div class="big-formula">v_max = √(μₛ · R · g)</div>
+            <p>समतल मोड़ पर आवश्यक अभिकेंद्र बल (mv²/R) केवल टायर व सड़क के <strong>स्थैतिक घर्षण (μₛmg)</strong> से मिलता है। चाल v_max से अधिक होने पर कार बाहर फिसल जाएगी!</p>
+          </div>
+
+          <div class="box formula" data-subtopic="4.17 सड़कों का बंकन (Banking of Roads — 5-Mark Step-by-Step Proof)" data-subtopic-id="c11_4_6_2">
+            <span class="box-tag">🏎️ बंकित सड़क व्युत्पत्ति (5-Mark VVI Board Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('bankDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('bankDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('bankDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="bankDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (ऊर्ध्वाधर संतुलन):</strong> N cos θ = mg + f sin θ ⇒ <strong>N(cos θ − μ sin θ) = mg</strong></div>
+              <div class="deriv-step"><strong>Step 2 (केंद्र की ओर अभिकेंद्र बल):</strong> N sin θ + f cos θ = mv²/R ⇒ <strong>N(sin θ + μ cos θ) = mv²/R</strong></div>
+              <div class="deriv-step"><strong>Step 3 (भाग देने पर):</strong> <strong>v_max = √[ R g (μ + tan θ) / (1 − μ tan θ) ]</strong></div>
+              <div class="deriv-step"><strong>Step 4 (इष्टतम चाल, μ = 0):</strong> <span class="dim-code">v₀ = √(R g tan θ)</span> (टायर की घिसावट शून्य!)</div>
+            </div>
+          </div>
+
+          <div class="box example" data-subtopic="4.18 मोड़ पर साइकिल सवार का झुकना (Bending of Cyclist)" data-subtopic-id="c11_4_6_3">
+            <span class="box-tag">🚲 साइकिल सवार का झुकना</span>
+            <p>मोड़ पर साइकिल सवार ऊर्ध्वाधर से कोण <strong>θ</strong> अंदर की ओर झुकता है जहाँ <span class="dim-code">tan θ = v² / (R g)</span>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏎️ 3D Banked Road Cross-Section + Car Turning Skid Lab</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="setBankPreset(28,15,0.2)">✅ Optimum</button>
+              <button class="sbtn danger" onclick="setBankPreset(45,15,0.2)">💥 Skid Test!</button>
+            </div>
+          </div>
+          <canvas id="bankCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TURN SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="bkPlayBtn" onclick="toggleBkPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepBk(-15)">⏮</button>
+            <input type="range" id="bkScrub" class="sc-range" min="0" max="360" step="1" value="40" oninput="scrubBk(this.value)">
+            <button class="sc-btn" onclick="stepBk(15)">⏭</button>
+            <span class="sc-lbl" id="bkScrubLbl">Turn: 40°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>कार की चाल (v):</label><input type="range" id="bkV" min="5" max="60" step="1" value="28" oninput="drawBankSim()"><span class="val-pill" id="bkVVal">28 m/s</span></div>
+            <div class="ctrl-row"><label>बंकन कोण (θ) &amp; घर्षण (μ):</label><input type="range" id="bkTh" min="0" max="35" step="1" value="15" oninput="drawBankSim()"><span class="val-pill" id="bkThVal">15°</span><input type="range" id="bkMu" min="0" max="0.6" step="0.05" value="0.2" oninput="drawBankSim()"><span class="val-pill" id="bkMuVal">μ=0.20</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>इष्टतम (v₀)</small><strong id="bkV0" style="color:var(--cyan)">28.1 m/s</strong></div>
+            <div class="readout-item"><small>अधिकतम (v_max)</small><strong id="bkVmax" style="color:var(--yellow)">38.1 m/s</strong></div>
+            <div class="readout-item"><small>स्थिति (Status)</small><strong id="bkStat" style="color:var(--green);font-size:0.95rem;">✅ SAFE TURN!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>समतल मोड़: <strong>v_max = √(μₛRg)</strong>। बंकित सड़क: इष्टतम चाल <strong>v₀ = √(Rg tan θ)</strong> तथा अधिकतम चाल <strong>v_max = √[Rg(μ+tanθ)/(1−μtanθ)]</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सड़कों के बंकन (Banking of Roads) का नामांकित FBD चित्र बनाकर अधिकतम सुरक्षित चाल v_max का सूत्र व्युत्पन्न करें। (5-Mark VVI Board Q!)<div class="en-block">Draw the FBD of a car on a banked road and derive the formula for maximum safe speed v_max. (5-Mark VVI Board Q!)</div></li><li>समतल मोड़ (R = 50 m, μₛ = 0.5, g = 10 m/s²) पर कार की अधिकतम सुरक्षित चाल ज्ञात करें। (उत्तर: √250 = 15.8 m/s)<div class="en-block">Find the maximum safe speed of a car on a flat curved road of radius 50 m with μₛ = 0.5 (g = 10 m/s²). (Ans: 15.8 m/s)</div></li><li>मोड़ पर साइकिल सवार अंदर की ओर क्यों झुकता है? झुकाव कोण tan θ = v²/(Rg) का सूत्र लिखें।<div class="en-block">Why does a cyclist lean inward while taking a turn? Write the formula tan θ = v²/(Rg).</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch4NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch4NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch4NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch4NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 5.3 • Cricket Ball Impulse & Average Force</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> कोई बल्लेबाज <strong>0.15 kg</strong> द्रव्यमान की क्रिकेट गेंद को उसकी प्रारंभिक चाल <strong>12 m/s</strong> में बिना परिवर्तन किए सीधे गेंदबाज की दिशा में वापस भेज देता है। गेंद पर लगाया गया <strong>आवेग (Impulse)</strong> ज्ञात करें। यदि संपर्क समय <strong>0.01 s</strong> हो, तो औसत बल भी निकालें।
+              <div class="en-block"><strong>EN:</strong> A batsman hits back a 0.15 kg cricket ball straight in the direction of the bowler without changing its initial speed of 12 m/s. Determine the impulse imparted to the ball and average force if contact time is 0.01 s.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>चिह्न परिपाटी:</span> प्रारंभिक वेग u = +12 m/s | वापसी वेग v = <strong>−12 m/s</strong> (विपरीत दिशा!)<br><span class='step'>Step 1 (आवेग J = Δp = m(v − u)):</span> J = 0.15 × (−12 − 12) = 0.15 × (−24) = <strong>−3.6 N·s</strong> (परिमाण = <strong>3.6 N·s</strong>)<br><span class='step'>Step 2 (औसत बल F = |J| / Δt):</span> F = 3.6 / 0.01 = <strong>360 N</strong><br><span class='ans-final'>✅ उत्तर: आवेग = 3.6 N·s | औसत बल = 360 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>u = +12 m/s, v = −12 m/s ⇒ J = m(v − u) = 0.15(−24) = <strong>−3.6 N·s</strong> (magnitude <strong>3.6 N·s</strong>).<br>Average Force F = 3.6 / 0.01 = <strong>360 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🏏 3D Cricket Impulse Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 5.5 • Retarding Force Stopping a Body</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>15 m/s</strong> की प्रारंभिक चाल से गतिमान <strong>20 kg</strong> द्रव्यमान के किसी पिंड पर <strong>50 N</strong> का स्थायी मंदन बल (Retarding Force) आरोपित किया जाता है। पिंड को रुकने में कितना समय लगेगा और वह कितनी दूरी तय करेगा?
+              <div class="en-block"><strong>EN:</strong> A constant retarding force of 50 N is applied to a body of mass 20 kg moving initially with a speed of 15 m/s. How long does the body take to stop and how far does it travel?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (मंदन a = F / m):</span> a = −50 / 20 = <strong>−2.5 m/s²</strong><br><span class='step'>Step 2 (रुकने का समय, v = 0):</span> 0 = 15 − 2.5 t ⇒ t = 15 / 2.5 = <strong>6 s</strong><br><span class='step'>Step 3 (तय दूरी s):</span> s = ut + ½at² = 15(6) − ½(2.5)(36) = 90 − 45 = <strong>45 m</strong><br><span class='ans-final'>✅ उत्तर: समय = 6 सेकंड | दूरी = 45 m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a = −50/20 = <strong>−2.5 m/s²</strong>; t = 15/2.5 = <strong>6 s</strong>; s = 15(6) − 0.5(2.5)(36) = <strong>45 m</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 5.13 • Apparent Weight in Lift (4 Cases)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>70 kg</strong> द्रव्यमान का व्यक्ति लिफ्ट में भार-मापी तुला पर खड़ा है। तुला का पाठ्यांक क्या होगा यदि लिफ्ट: (a) 10 m/s के एकसमान वेग से ऊपर जाए, (b) <strong>5 m/s²</strong> के त्वरण से नीचे जाए, (c) <strong>5 m/s²</strong> के त्वरण से ऊपर जाए, (d) रस्सी टूटकर मुक्त रूप से गिरे? (g = 10 m/s²)
+              <div class="en-block"><strong>EN:</strong> A 70 kg man stands on a weighing scale in a lift. What are the readings if the lift moves: (a) up at uniform 10 m/s, (b) down at a = 5 m/s², (c) up at a = 5 m/s², (d) freely under gravity (cable snaps)? (g = 10 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) एकसमान वेग (a = 0):</span> R = mg = 70 × 10 = <strong>700 N (70 kg)</strong><br><span class='step'>(b) नीचे त्वरित (a = 5):</span> R = m(g − a) = 70(10 − 5) = <strong>350 N (35 kg)</strong><br><span class='step'>(c) ऊपर त्वरित (a = 5):</span> R = m(g + a) = 70(10 + 5) = <strong>1050 N (105 kg)</strong><br><span class='step'>(d) मुक्त पतन (a = g):</span> R = m(g − g) = <strong>0 N (भारहीनता!)</strong><br><span class='ans-final'>✅ उत्तर: (a) 700 N | (b) 350 N | (c) 1050 N | (d) 0 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) a=0 ⇒ <strong>700 N</strong>; (b) m(g−a) = <strong>350 N</strong>; (c) m(g+a) = <strong>1050 N</strong>; (d) a=g ⇒ <strong>0 N (Weightlessness)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setS2Tab('lift')">🛗 3D Lift Elevator Lab पर चेक करें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 5.16 • Atwood Pulley Machine (8 kg & 12 kg)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>8 kg</strong> तथा <strong>12 kg</strong> के दो पिंड किसी घर्षणहीन घिरनी से गुजरने वाली अवितान्य डोरी के सिरों से बँधे हैं। पिंडों को छोड़ने पर उनका <strong>त्वरण (a)</strong> तथा डोरी में <strong>तनाव (T)</strong> ज्ञात कीजिए। (g = 10 m/s²)
+              <div class="en-block"><strong>EN:</strong> Two masses 8 kg and 12 kg are connected at the two ends of a light inextensible string passing over a frictionless pulley. Find the acceleration of the masses and the tension in the string when released. (g = 10 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (त्वरण a):</span> a = [(m₂ − m₁) / (m₁ + m₂)] g = [(12 − 8) / (12 + 8)] × 10 = (4 / 20) × 10 = <strong>2 m/s²</strong><br><span class='step'>Step 2 (तनाव T):</span> T = [2 m₁ m₂ / (m₁ + m₂)] g = (2 × 8 × 12 × 10) / 20 = <strong>96 N</strong><br><span class='ans-final'>✅ उत्तर: त्वरण a = 2 m/s² | तनाव T = 96 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a = (12 − 8)/(12 + 8) × 10 = <strong>2 m/s²</strong>; T = (2 × 8 × 12 × 10)/20 = <strong>96 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2);setPulleyMode('atwood')">⚙️ 3D Atwood Pulley Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 5.15 • Two Connected Blocks Pulled by 600 N</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> चिकने क्षैतिज तल पर रखे <strong>10 kg (A)</strong> और <strong>20 kg (B)</strong> के दो गुटके एक हल्की डोरी से जुड़े हैं। <strong>F = 600 N</strong> का क्षैतिज बल लगाने पर डोरी में तनाव T क्या होगा यदि बल (i) A पर लगाया जाए, (ii) B पर लगाया जाए?
+              <div class="en-block"><strong>EN:</strong> Two bodies A (10 kg) and B (20 kg) tied by a light string rest on a smooth horizontal table. A horizontal force F = 600 N is applied to (i) A, (ii) B. Find tension T in each case.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>दोनों स्थितियों में समान त्वरण a:</span> a = F / (m_A + m_B) = 600 / (10 + 20) = <strong>20 m/s²</strong><br><span class='step'>केस (i) जब F गुटके A पर लगे (तो डोरी B को खींचेगी):</span> T = m_B × a = 20 × 20 = <strong>400 N</strong><br><span class='step'>केस (ii) जब F गुटके B पर लगे (तो डोरी A को खींचेगी):</span> T = m_A × a = 10 × 20 = <strong>200 N</strong><br><span class='ans-final'>✅ उत्तर: a = 20 m/s² | (i) T = 400 N | (ii) T = 200 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a = 600/30 = <strong>20 m/s²</strong>. (i) Pulling A drags B ⇒ T = 20×20 = <strong>400 N</strong>. (ii) Pulling B drags A ⇒ T = 10×20 = <strong>200 N</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 5.11 • Banking of Roads (Optimum & Max Speed)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>300 m</strong> त्रिज्या के किसी वृत्ताकार रेसट्रैक का बंकन कोण <strong>15°</strong> है (tan 15° = 0.268)। यदि टायरों व सड़क के बीच घर्षण गुणांक <strong>μₛ = 0.2</strong> हो (g = 9.8 m/s²), तो ज्ञात करें: (a) बिना टायर घिसे इष्टतम चाल (v₀), (b) फिसलने से बचने के लिए अधिकतम चाल (v_max)।
+              <div class="en-block"><strong>EN:</strong> A circular racetrack of radius 300 m is banked at 15° (tan 15° = 0.268). If coefficient of friction is 0.2 (g = 9.8 m/s²), find (a) optimum speed v₀ to avoid wear and tear, and (b) maximum permissible speed v_max.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) इष्टतम चाल v₀ = √(Rg tan θ):</span> v₀ = √(300 × 9.8 × 0.268) = √787.9 = <strong>28.1 m/s</strong><br><span class='step'>(b) अधिकतम चाल v_max:</span> √[Rg (μ + tan θ) / (1 − μ tan θ)]<br>= √[2940 × (0.2 + 0.268) / (1 − 0.2 × 0.268)] = √[1375.9 / 0.9464] = √1453.8 = <strong>38.1 m/s</strong><br><span class='ans-final'>✅ उत्तर: v₀ = 28.1 m/s | v_max = 38.1 m/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) v₀ = √(300×9.8×0.268) = <strong>28.1 m/s</strong>.<br>(b) v_max = √[2940(0.468)/(0.9464)] = <strong>38.1 m/s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🏎️ 3D Banked Road Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: 5000 kg के रॉकेट को 20 m/s² के प्रारंभिक ऊर्ध्वाधर त्वरण से ऊपर भेजने के लिए आवश्यक प्रारंभिक प्रणोद (Thrust) ज्ञात करें (g = 10 m/s²)। (उत्तर: 1.5 × 10⁵ N)<div class="en-block">Find the initial upward thrust needed to launch a 5000 kg rocket with an upward acceleration of 20 m/s² (g = 10 m/s²). (Ans: 1.5 × 10⁵ N)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + 3-BLOCK CONTACT SIM ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D 3-Block Contact Lab)</h2><div class="en-sub">High-Yield Laws of Motion PYQs • 3-Block Contact Force Visualizer (Play/Pause + Scrubber)</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="block-lab-card" id="blockSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🧱 NEET Visual Lab: 3-Block Push &amp; Internal Contact Forces (N₁, N₂)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">बल F बदलकर देखें कि 2 kg, 3 kg और 5 kg गुटकों के बीच आंतरिक संपर्क बल <strong>N₁ = (m₂+m₃)a</strong> और <strong>N₂ = m₃a</strong> कैसे बनते हैं!</p>
+          <div class="ctrl-row" style="margin-bottom:8px;">
+            <label style="min-width:110px;">धक्का बल (Force F):</label>
+            <input type="range" id="nbF" min="10" max="100" step="5" value="20" oninput="draw3BlockSim()">
+            <span class="val-pill" id="nbFVal">20 N</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>त्वरण a</small><strong id="nbA" style="color:var(--cyan)">2.0 m/s²</strong></div>
+            <div class="readout-item"><small>N₁ (2–3 kg)</small><strong id="nbN1" style="color:var(--yellow)">16 N</strong></div>
+            <div class="readout-item"><small>N₂ (3–5 kg)</small><strong id="nbN2" style="color:var(--green)">10 N</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="blockCanvas" class="sim-canvas" style="height:175px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="nbPlayBtn" onclick="toggleNbPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepNb(-5)">⏮</button>
+            <input type="range" id="nbScrub" class="sc-range" min="0" max="100" step="1" value="25" oninput="scrubNb(this.value)">
+            <button class="sc-btn" onclick="stepNb(5)">⏭</button>
+            <span class="sc-lbl" id="nbScrubLbl">Pos: 25%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch4NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch4NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch4NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch4NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Machine Gun Firing Rate Force (F = nmv)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> एक मशीनगन प्रति सेकंड <strong>5 गोलियाँ</strong> दागती है। प्रत्येक गोली का द्रव्यमान <strong>40 g</strong> तथा वेग <strong>1200 m/s</strong> है। बंदूक को स्थिर थामे रखने के लिए सैनिक को कितना औसत बल लगाना होगा?
+              <div class="en-block"><strong>EN:</strong> A machine gun fires 5 bullets per second, each of mass 40 g, with a speed of 1200 m/s. What average force is required to hold the gun in position?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET सीधा सूत्र (F = dp/dt = n·m·v):</span> यहाँ n = 5 गोली/s, m = 40 g = <strong>0.04 kg</strong>, v = 1200 m/s<br>F = 5 × 0.04 × 1200 = 0.2 × 1200 = <strong>240 N</strong><br><span class='ans-final'>✅ उत्तर: आवश्यक बल F = 240 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>F = n·m·v = 5 × 0.04 × 1200 = <strong>240 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setS2Tab('recoil')">🔫 3D Recoil Momentum Lab देखें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • 3-Block Contact Forces (2 kg, 3 kg, 5 kg)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> चिकने क्षैतिज तल पर परस्पर सटे रखे तीन गुटकों <strong>2 kg, 3 kg तथा 5 kg</strong> के निकाय में 2 kg गुटके पर <strong>20 N</strong> का बल लगाया जाता है। (a) निकाय का त्वरण, (b) 2 kg व 3 kg के बीच संपर्क बल N₁, तथा (c) 3 kg व 5 kg के बीच संपर्क बल N₂ ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Three blocks of masses 2 kg, 3 kg, and 5 kg in contact on a smooth floor are pushed by F = 20 N on the 2 kg block. Find (a) acceleration, (b) contact force N₁ between 2 kg & 3 kg, and (c) N₂ between 3 kg & 5 kg.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (साझा त्वरण a):</span> a = F / (m₁ + m₂ + m₃) = 20 / (2 + 3 + 5) = <strong>2 m/s²</strong><br><span class='step'>Step 2 (NEET शॉर्टकट — जो पीछे धकेला जा रहा है उसका कुल द्रव्यमान × a!):</span><br>• N₁ (3 kg + 5 kg को धकेलता है) = (3 + 5) × 2 = <strong>16 N</strong><br>• N₂ (केवल 5 kg को धकेलता है) = 5 × 2 = <strong>10 N</strong><br><span class='ans-final'>✅ उत्तर: a = 2 m/s² | N₁ = 16 N | N₂ = 10 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a = 20/10 = <strong>2 m/s²</strong>; N₁ = (3+5)×2 = <strong>16 N</strong>; N₂ = 5×2 = <strong>10 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToBlockSim()">🧱 ऊपर 3D 3-Block Contact Lab पर लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Monkey Climbing a Rope (Breaking Tension)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>40 kg</strong> का एक बंदर एक रस्सी पर चढ़ रहा है जो अधिकतम <strong>600 N</strong> का तनाव सह सकती है (g = 10 m/s²)। (a) बंदर अधिकतम किस त्वरण से ऊपर चढ़ सकता है ताकि रस्सी न टूटे? (b) यदि वह 4 m/s² से नीचे उतरे, तो रस्सी में तनाव कितना होगा?
+              <div class="en-block"><strong>EN:</strong> A 40 kg monkey climbs a rope which can withstand a maximum tension of 600 N (g = 10 m/s²). Find (a) max safe upward acceleration, and (b) tension if it climbs down at 4 m/s².</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) ऊपर चढ़ते समय T = m(g + a):</span> 600 = 40(10 + a_max) ⇒ 15 = 10 + a_max ⇒ <strong>a_max = 5 m/s²</strong><br><span class='step'>(b) नीचे उतरते समय T = m(g − a):</span> T = 40(10 − 4) = 40 × 6 = <strong>240 N (सुरक्षित!)</strong><br><span class='ans-final'>✅ उत्तर: (a) a_max = 5 m/s² | (b) T = 240 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) 600 = 40(10 + a_max) ⇒ <strong>a_max = 5 m/s²</strong>. (b) T = 40(10 − 4) = <strong>240 N</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Rough Inclined Plane (37° Triangle)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>37°</strong> झुकाव वाले खुरदरे आनत तल (sin 37° = 0.6, cos 37° = 0.8) पर <strong>5 kg</strong> का गुटका रखा है। यदि μₛ = 0.5 तथा μₖ = 0.25 हो (g = 10 m/s²), तो जाँचें कि गुटका फिसलेगा या नहीं, और उसका त्वरण ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A 5 kg block rests on a rough 37° inclined plane (sin 37° = 0.6, cos 37° = 0.8) with μₛ = 0.5 and μₖ = 0.25 (g = 10 m/s²). Check if it slides and find its acceleration.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (नीचे खींचने वाला बल):</span> mg sin 37° = 5 × 10 × 0.6 = <strong>30 N</strong><br><span class='step'>Step 2 (अभिलंब बल व सीमांत घर्षण):</span> N = mg cos 37° = 5 × 10 × 0.8 = <strong>40 N</strong><br>f_smax = μₛ N = 0.5 × 40 = <strong>20 N</strong> ⇒ चूँकि 30 N &gt; 20 N, <strong>गुटका फिसलेगा!</strong><br><span class='step'>Step 3 (फिसलते समय गतिक घर्षण fₖ):</span> fₖ = μₖ N = 0.25 × 40 = <strong>10 N</strong><br>a = (30 − 10) / 5 = 20 / 5 = <strong>4 m/s²</strong><br><span class='ans-final'>✅ उत्तर: गुटका फिसलेगा | त्वरण a = 4 m/s²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Driving mg sin37° = 30 N > f_smax (20 N) ⇒ slides! Kinetic friction fₖ = 0.25×40 = 10 N ⇒ a = (30 − 10)/5 = <strong>4 m/s²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⛰️ 3D Inclined Plane Friction Lab में टेस्ट करें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Classic • Table–Pulley System with Friction</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक खुरदरी क्षैतिज मेज (μ = 0.25) पर रखा <strong>4 kg</strong> का गुटका एक घर्षणहीन घिरनी से होते हुए नीचे लटके <strong>2 kg</strong> के गुटके से जुड़ा है (g = 10 m/s²)। निकाय का त्वरण तथा डोरी में तनाव T ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A 4 kg block on a rough horizontal table (μ = 0.25) is tied via a pulley to a hanging 2 kg block (g = 10 m/s²). Find the acceleration and string tension T.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (चालक बल व घर्षण):</span> खींचने वाला बल = m₂g = 2 × 10 = <strong>20 N</strong><br>मेज पर घर्षण f = μ m₁ g = 0.25 × 4 × 10 = <strong>10 N</strong><br><span class='step'>Step 2 (त्वरण a):</span> a = (20 − 10) / (4 + 2) = 10 / 6 = <strong>1.67 m/s²</strong><br><span class='step'>Step 3 (तनाव T):</span> T = m₂(g − a) = 2(10 − 1.67) = <strong>16.67 N</strong><br><span class='ans-final'>✅ उत्तर: a = 1.67 m/s² | T = 16.67 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a = (m₂g − μm₁g)/(m₁+m₂) = (20 − 10)/6 = <strong>1.67 m/s²</strong>; T = 2(10 − 1.67) = <strong>16.67 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2);setPulleyMode('table')">⚙️ Table–Pulley Friction Mode खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Explosion of Bomb into 3 Pieces</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> विरामावस्था में रखा एक बम अचानक 3 टुकड़ों में फट जाता है। <strong>1 kg</strong> का टुकड़ा +X दिशा में <strong>12 m/s</strong> से तथा <strong>2 kg</strong> का टुकड़ा +Y दिशा में <strong>8 m/s</strong> से जाता है। यदि तीसरा टुकड़ा <strong>4 m/s</strong> की चाल से जाए, तो तीसरे टुकड़े का द्रव्यमान (m₃) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A stationary bomb explodes into 3 fragments. A 1 kg piece flies along +x at 12 m/s and a 2 kg piece flies along +y at 8 m/s. If the third piece flies off at 4 m/s, find its mass m₃.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>संवेग संरक्षण से (p⃗₁ + p⃗₂ + p⃗₃ = 0):</span><br>p⃗₁ = 1 × 12 î = <strong>12 î</strong> | p⃗₂ = 2 × 8 ĵ = <strong>16 ĵ</strong><br>|p⃗₁ + p⃗₂| = √(12² + 16²) = √(144 + 256) = √400 = <strong>20 kg·m/s</strong><br><span class='step'>तीसरे टुकड़े का संवेग:</span> |p⃗₃| = 20 ⇒ m₃ × 4 = 20 ⇒ <strong>m₃ = 5 kg</strong><br><span class='ans-final'>✅ उत्तर: तीसरे टुकड़े का द्रव्यमान m₃ = 5 kg</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>|p⃗₁ + p⃗₂| = √(12² + 16²) = 20 kg·m/s. By momentum conservation, m₃(4) = 20 ⇒ <strong>m₃ = 5 kg</strong>.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन प्रश्नों को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: 30 kg का बंदर एक रस्सी पर चढ़ रहा है जो अधिकतम 420 N तनाव सह सकती है। बंदर अधिकतम किस त्वरण से ऊपर चढ़ सकता है? (उत्तर: 4 m/s²)<div class="en-block">NEET Challenge: A 30 kg monkey climbs a rope that can bear max tension 420 N. Find max safe upward acceleration (g=10). (Ans: 4 m/s²)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व प्रैक्टिकल लैब वाइवा (Conceptual &amp; Lab Viva Q&amp;A)</h2><div class="en-sub">Horse-Cart • Lawn Roller • Ball Bearings • Inclined Plane Lab Viva</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Inclined Plane Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch4Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch4Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch4Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch4Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Horse-Cart Paradox (Action–Reaction)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> यदि घोड़ा गाड़ी को आगे खींचता है और न्यूटन के तृतीय नियम से गाड़ी भी घोड़े को उतने ही बल से पीछे खींचती है, तो गाड़ी आगे कैसे चल पाती है?
+              <div class="en-block"><strong>EN:</strong> If a horse pulls a cart forward and by Newton's 3rd law the cart pulls the horse backward with an equal force, how does the cart move forward?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            क्रिया और प्रतिक्रिया बल <strong>दो अलग-अलग वस्तुओं</strong> पर लगते हैं, इसलिए वे एक-दूसरे को निरस्त नहीं करते। घोड़ा अपने पैरों से ज़मीन को पीछे धकेलता है और ज़मीन का आगे की ओर <strong>घर्षण बल (Reaction H)</strong> जब गाड़ी के घर्षण (f) से अधिक होता है, तो पूरा निकाय आगे बढ़ता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Action and reaction act on different bodies and never cancel. The horse pushes the ground backward; the forward ground reaction exceeds the cart's rolling friction, accelerating the system forward.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT / NEET • Why Pulling a Lawn Roller is Easier than Pushing</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> घास के मैदान के रोलर (Lawn Roller) को धकेलने (Push) की अपेक्षा <strong>खींचना (Pull)</strong> आसान क्यों होता है?
+              <div class="en-block"><strong>EN:</strong> Why is it easier to pull a lawn roller than to push it?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>धकेलते समय:</strong> बल का ऊर्ध्वाधर घटक F sin θ नीचे की ओर जुड़कर अभिलंब बल बढ़ा देता है ⇒ <strong>N = mg + F sin θ</strong> (अधिक घर्षण!)।<br>• <strong>खींचते समय:</strong> F sin θ ऊपर की ओर लगकर प्रभावी भार घटा देता है ⇒ <strong>N = mg − F sin θ</strong> (कम घर्षण, इसलिए खींचना आसान!)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Pushing:</strong> N = mg + F sin θ (increases friction).<br>• <strong>Pulling:</strong> N = mg − F sin θ (reduces normal force & friction, hence easier!).</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Static Friction is Self-Adjusting</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> स्थैतिक घर्षण (Static Friction) को <strong>स्वतः समायोज्य बल (Self-Adjusting Force)</strong> क्यों कहा जाता है?
+              <div class="en-block"><strong>EN:</strong> Why is static friction called a self-adjusting force?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            क्योंकि जब तक वस्तु विराम में है, स्थैतिक घर्षण का मान हमेशा आरोपित बल के बराबर (<strong>fₛ = F</strong>) रहता है — यह 0 से बढ़कर अपने अधिकतम मान (सीमांत घर्षण μₛN) तक स्वतः समायोजित होता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Because as long as the body remains at rest, static friction automatically adjusts its magnitude and direction to exactly match the applied force (0 ≤ fₛ ≤ μₛN).</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Ball Bearings Reduce Friction</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> साइकिल और मशीनों के पहियों में <strong>बॉल बेयरिंग (Ball Bearings)</strong> का उपयोग क्यों किया जाता है?
+              <div class="en-block"><strong>EN:</strong> Why are ball bearings used in bicycle axles and machines?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            बॉल बेयरिंग <strong>सर्पी घर्षण (Sliding Friction)</strong> को <strong>लोटनिक घर्षण (Rolling Friction)</strong> में बदल देते हैं। चूँकि लोटनिक घर्षण सर्पी घर्षण से बहुत कम (<strong>μ_r ≪ μ_k</strong>) होता है, इसलिए ऊष्मा हानि व घिसावट न्यूनतम हो जाती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Ball bearings convert sliding friction into rolling friction. Since rolling friction is far smaller than sliding friction, wear and energy loss drop sharply.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Inclined Plane Friction Apparatus</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में <strong>आनत तल (Inclined Plane)</strong> के प्रयोग द्वारा घर्षण गुणांक μₛ कैसे निकालते हैं? क्या घर्षण संपर्क क्षेत्रफल (Contact Area) पर निर्भर करता है?
+              <div class="en-block"><strong>EN:</strong> How do you determine μₛ using an Inclined Plane in the Class 11 Physics Lab? Does friction depend on the apparent contact area?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • आनत तल का कोण धीरे-धीरे बढ़ाते हैं; जिस न्यूनतम कोण <strong>θ_r (विराम कोण)</strong> पर गुटका ठीक फिसलना शुरू करे, वही <strong>μₛ = tan θ_r</strong> देता है।<br>• <strong>नहीं!</strong> घर्षण बल आभासी संपर्क क्षेत्रफल पर निर्भर नहीं करता, यह केवल <strong>अभिलंब बल N</strong> व सतहों की प्रकृति पर निर्भर करता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Raise the incline slowly until the block just begins to slide at angle of repose θ_r; then <strong>μₛ = tan θ_r</strong>.<br>• <strong>No!</strong> Friction is independent of apparent contact area and depends only on normal force N and surface nature.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Pseudo Force in Non-Inertial Frame</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> छद्म बल (Pseudo Force) क्या है? चलती कार के अचानक ब्रेक लगने या मुड़ने पर यात्री को झटका क्यों महसूस होता है?
+              <div class="en-block"><strong>EN:</strong> What is a Pseudo Force? Why do passengers experience a push when a car accelerates or turns?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            त्वरित (Non-inertial) निर्देश तंत्र में न्यूटन का नियम लगाने के लिए प्रेक्षक के त्वरण की <strong>विपरीत दिशा</strong> में एक काल्पनिक बल <strong>F_pseudo = −m·a_frame</strong> लगाया जाता है। मुड़ती कार के अंदर बैठे यात्री को बाहर की ओर <strong>अपकेंद्र बल (mv²/r)</strong> इसी कारण महसूस होता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>To apply Newton's laws in an accelerating (non-inertial) frame, we add a fictitious force <strong>F_pseudo = −m·a_frame</strong> opposite to frame acceleration (e.g., outward centrifugal push in a turning car).</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व प्रैक्टिकल लैब वाइवा (Inclined Plane Friction Apparatus) उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Inclined Plane Friction Lab Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 4 (गति के नियम) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 4 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 4: Laws of Motion — Interactive Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch4Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch4_laws_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D CRICKET IMPULSE & RESIZABLE F-t GRAPH (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let impProg = 0.5, impPlaying = false;
+  function setImpPreset(dt) { document.getElementById('impDt').value = dt; autoImpAxis(); impProg = 0; impPlaying = true; syncPlayBtn('impPlayBtn', true); drawImpSim(); }
+  function toggleImpPlay() { if (!impPlaying && impProg >= 1) impProg = 0; impPlaying = !impPlaying; syncPlayBtn('impPlayBtn', impPlaying); }
+  function scrubImp(v) { impPlaying = false; syncPlayBtn('impPlayBtn', false); impProg = (+v) / 100; drawImpSim(); }
+  function stepImp(d) { const nv = Math.max(0, Math.min(100, Math.round(impProg * 100) + d)); document.getElementById('impScrub').value = nv; scrubImp(nv); }
+  function autoImpAxis() {
+    const m = +document.getElementById('impM').value, u = +document.getElementById('impU').value, dt = +document.getElementById('impDt').value;
+    const Fpeak = (2 * m * u / dt) * 1.65;
+    document.getElementById('impFMax').value = Math.max(50, Math.ceil(Fpeak * 1.15));
+    drawImpSim();
+  }
+  function drawImpSim() {
+    const m = +document.getElementById('impM').value, u = +document.getElementById('impU').value, dt = +document.getElementById('impDt').value;
+    const fMax = Math.max(50, +document.getElementById('impFMax').value || 800);
+    const J = 2 * m * u, Favg = J / dt, Fpeak = Favg * 1.57;
+    document.getElementById('impUVal').textContent = u + ' m/s';
+    document.getElementById('impMVal').textContent = m.toFixed(2) + ' kg';
+    document.getElementById('impDtVal').textContent = dt.toFixed(2) + ' s';
+    document.getElementById('impJ').textContent = J.toFixed(2) + ' N·s';
+    document.getElementById('impF').textContent = Math.round(Favg) + ' N';
+    document.getElementById('impScrub').value = Math.round(impProg * 100);
+    document.getElementById('impScrubLbl').textContent = impProg < 0.42 ? 'Approach' : (impProg <= 0.58 ? '💥 Impact!' : 'Rebound');
+
+    const c = document.getElementById('impCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left Half: 3D Cricket Bat & Ball Collision
+    const batX = 56, midY = c.height * 0.56;
+    ctx.fillStyle = '#d97706'; ctx.fillRect(batX - 10, midY - 48, 20, 82);
+    ctx.fillStyle = '#334155'; ctx.fillRect(batX - 4, midY - 74, 8, 26);
+    const dist = Math.abs(impProg - 0.5) * 2; // 1 at edges, 0 at impact (0.5)
+    const ballX = batX + 20 + dist * (c.width * 0.34);
+    const squash = dist < 0.14 ? 0.72 : 1;
+    ctx.save(); ctx.translate(ballX, midY); ctx.scale(squash, 2 - squash);
+    const bg = ctx.createRadialGradient(-4, -4, 2, 0, 0, 14);
+    bg.addColorStop(0, '#fda4af'); bg.addColorStop(1, '#be123c');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    if (impProg < 0.45) drawArrow(ctx, ballX - 16, midY - 26, ballX - 52, midY - 26, '#38bdf8', 3, 'u=' + u);
+    else if (impProg > 0.55) drawArrow(ctx, ballX + 16, midY - 26, ballX + 52, midY - 26, '#34d399', 3, 'v=−' + u);
+    else { ctx.fillStyle = '#facc15'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('💥 F_peak=' + Math.round(Fpeak) + 'N', batX + 16, midY - 34); }
+
+    // Right Half: Dynamic F vs t Pulse Graph (Area = Impulse J!)
+    const ox = c.width * 0.54, oy = c.height - 30, gw = c.width - ox - 16, gh = oy - 24;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('F(' + fMax + 'N)', ox - 44, 22); ctx.fillText('0', ox - 12, oy); ctx.fillText('t (0.10 s)', ox + gw - 46, oy + 16);
+
+    const pulseFracW = Math.min(0.95, dt / 0.10), pW = pulseFracW * gw;
+    const pStart = ox + (gw - pW) / 2;
+    const peakH = Math.min(gh, (Fpeak / fMax) * gh);
+
+    // Shaded Impulse Area
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+    ctx.beginPath(); ctx.moveTo(pStart, oy);
+    for (let i = 0; i <= 40; i++) {
+      const f = i / 40, y = Math.sin(f * Math.PI) * peakH;
+      ctx.lineTo(pStart + f * pW, oy - y);
+    }
+    ctx.lineTo(pStart + pW, oy); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+    // Live Scrubber Marker on F-t curve
+    const curX = ox + impProg * gw;
+    ctx.strokeStyle = '#facc15'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(curX, 20); ctx.lineTo(curX, oy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('Area = J = ' + J.toFixed(1) + ' N·s', ox + 8, 28);
+  }
+
+  // ============================================================================
+  // SIM 2: 3D LIFT ELEVATOR SCALE & GUN RECOIL LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let s2Tab = 'lift', s2Prog = 0.3, s2Playing = true;
+  function setS2Tab(t) {
+    s2Tab = t;
+    document.getElementById('s2Tab_lift').classList.toggle('active', t === 'lift');
+    document.getElementById('s2Tab_recoil').classList.toggle('active', t === 'recoil');
+    document.getElementById('s2Ctrl_lift').style.display = t === 'lift' ? 'flex' : 'none';
+    document.getElementById('s2Ctrl_recoil').style.display = t === 'recoil' ? 'flex' : 'none';
+    drawS2Sim();
+  }
+  function setLiftA(val) { document.getElementById('lfA').value = val; drawS2Sim(); }
+  function toggleS2Play() { s2Playing = !s2Playing; syncPlayBtn('s2PlayBtn', s2Playing); }
+  function scrubS2(v) { s2Playing = false; syncPlayBtn('s2PlayBtn', false); s2Prog = (+v) / 100; drawS2Sim(); }
+  function stepS2(d) { const nv = Math.max(0, Math.min(100, Math.round(s2Prog * 100) + d)); document.getElementById('s2Scrub').value = nv; scrubS2(nv); }
+  function drawS2Sim() {
+    const c = document.getElementById('s2Canvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('s2Readout');
+    document.getElementById('s2Scrub').value = Math.round(s2Prog * 100);
+    document.getElementById('s2ScrubLbl').textContent = (s2Tab === 'lift' ? 'Floor: ' : 'Shot: ') + Math.round(s2Prog * 100) + '%';
+
+    if (s2Tab === 'lift') {
+      const m = +document.getElementById('lfM').value, a = +document.getElementById('lfA').value, g = 10;
+      const Wtrue = m * g, Rapp = Math.max(0, m * (g + a));
+      document.getElementById('lfMVal').textContent = m + ' kg';
+      document.getElementById('lfAVal').textContent = (a >= 0 ? '+' : '') + a + ' m/s²';
+
+      // Elevator Shaft
+      const sx = c.width * 0.28, sw = 128;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx - 12, 8, sw + 24, c.height - 16);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(sx - 12, 8, sw + 24, c.height - 16);
+
+      const cabY = a >= 0 ? (c.height - 118 - s2Prog * 64) : (26 + s2Prog * 64);
+      // Cable (snaps red if a = -10!)
+      if (a > -10) {
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(sx + sw / 2, 8); ctx.lineTo(sx + sw / 2, cabY); ctx.stroke();
+      } else {
+        ctx.strokeStyle = '#f43f5e'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(sx + sw / 2, 8); ctx.lineTo(sx + sw / 2, Math.max(12, cabY - 18)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#fb7185'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('💥 SNAPPED!', sx + sw + 22, 34);
+      }
+      // Cabin
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(sx, cabY, sw, 98);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.strokeRect(sx, cabY, sw, 98);
+      // Scale & Cartoon Person
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 28, cabY + 84, 72, 12);
+      const px = sx + sw / 2, py = cabY + 82;
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(px, py - 48, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px, py - 38); ctx.lineTo(px, py - 14); ctx.stroke();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(px, py - 14); ctx.lineTo(px - 8, py); ctx.moveTo(px, py - 14); ctx.lineTo(px + 8, py); ctx.stroke();
+
+      // Right side: Live Dial Weighing Scale Meter!
+      const dx = c.width * 0.75, dy = c.height * 0.56, dr = 56;
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = Rapp === 0 ? '#fb7185' : '#34d399'; ctx.lineWidth = 4; ctx.stroke();
+      const needleAng = -Math.PI * 0.8 + (Math.min(1600, Rapp) / 1600) * Math.PI * 1.6;
+      drawArrow(ctx, dx, dy, dx + Math.cos(needleAng) * 44, dy + Math.sin(needleAng) * 44, '#facc15', 3);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(Math.round(Rapp) + ' N', dx, dy + 28);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Scale Dial', dx, dy - dr - 8); ctx.textAlign = 'left';
+
+      rd.innerHTML = `<div class="readout-item"><small>वास्तविक भार (mg)</small><strong>${Wtrue} N</strong></div><div class="readout-item"><small>तुला पाठ्यांक R = m(g+a)</small><strong style="color:${Rapp===0?'var(--coral)':'var(--yellow)'}">${Math.round(Rapp)} N (${(Rapp/g).toFixed(0)} kg)</strong></div><div class="readout-item"><small>अनुभव</small><strong style="color:var(--green);font-size:0.95rem;">${Rapp===0?'भारहीनता!':(a>0?'भारी लगेगा':(a<0?'हल्का लगेगा':'सामान्य'))}</strong></div>`;
+    } else {
+      const M = +document.getElementById('rcM').value, mKg = (+document.getElementById('rcm').value) / 1000, v = +document.getElementById('rcV').value;
+      const Vgun = -(mKg * v) / M, pMag = mKg * v;
+      document.getElementById('rcMVal').textContent = M + ' kg';
+      document.getElementById('rcmVal').textContent = Math.round(mKg * 1000) + ' g';
+      document.getElementById('rcVVal').textContent = v + ' m/s';
+
+      const midY = c.height * 0.56, baseX = c.width * 0.36;
+      const gunShift = Math.min(70, Math.abs(Vgun) * 14) * s2Prog;
+      const bulShift = s2Prog * (c.width * 0.52);
+      // 3D Cannon / Gun recoiling left
+      const gx = baseX - gunShift;
+      ctx.fillStyle = '#64748b'; ctx.fillRect(gx - 38, midY - 12, 68, 20);
+      ctx.fillStyle = '#92400e'; ctx.fillRect(gx - 56, midY - 4, 24, 24);
+      // Bullet flying right
+      const bx = baseX + 34 + bulShift;
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(bx, midY - 2, 7, 0, Math.PI * 2); ctx.fill();
+      if (s2Prog > 0.05) {
+        drawArrow(ctx, gx - 42, midY - 30, gx - 88, midY - 30, '#fb7185', 3, 'p_gun = −' + pMag.toFixed(1));
+        drawArrow(ctx, bx + 10, midY - 30, bx + 62, midY - 30, '#34d399', 3, 'p_bul = +' + pMag.toFixed(1));
+      }
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('Total Momentum: p_gun + p_bullet = 0 (Conserved!)', 16, 26);
+
+      rd.innerHTML = `<div class="readout-item"><small>गोली संवेग (+mv)</small><strong style="color:var(--green)">+${pMag.toFixed(1)} kg·m/s</strong></div><div class="readout-item"><small>बंदूक प्रतिक्षिप्त वेग (V)</small><strong style="color:var(--coral)">${Vgun.toFixed(2)} m/s</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 3: 3D ATWOOD PULLEY & TABLE–PULLEY FBD LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let pulMode = 'atwood', pulProg = 0.35, pulPlaying = false;
+  function setPulleyMode(m) {
+    pulMode = m;
+    document.getElementById('pulTab_atwood').classList.toggle('active', m === 'atwood');
+    document.getElementById('pulTab_table').classList.toggle('active', m === 'table');
+    document.getElementById('pulMuRow').style.display = m === 'table' ? 'flex' : 'none';
+    if (m === 'table') { document.getElementById('pulM1').value = 4; document.getElementById('pulM2').value = 2; }
+    else { document.getElementById('pulM1').value = 8; document.getElementById('pulM2').value = 12; }
+    pulProg = 0.35; drawPulleySim();
+  }
+  function togglePulPlay() { if (!pulPlaying && pulProg >= 1) pulProg = 0; pulPlaying = !pulPlaying; syncPlayBtn('pulPlayBtn', pulPlaying); }
+  function scrubPul(v) { pulPlaying = false; syncPlayBtn('pulPlayBtn', false); pulProg = (+v) / 100; drawPulleySim(); }
+  function stepPul(d) { const nv = Math.max(0, Math.min(100, Math.round(pulProg * 100) + d)); document.getElementById('pulScrub').value = nv; scrubPul(nv); }
+  function drawPulleySim() {
+    const m1 = +document.getElementById('pulM1').value, m2 = +document.getElementById('pulM2').value, g = 10;
+    const mu = +document.getElementById('pulMu').value;
+    document.getElementById('pulM1Val').textContent = m1 + ' kg';
+    document.getElementById('pulM2Val').textContent = m2 + ' kg';
+    document.getElementById('pulMuVal').textContent = mu.toFixed(2);
+    document.getElementById('pulScrub').value = Math.round(pulProg * 100);
+    document.getElementById('pulScrubLbl').textContent = 'Move: ' + Math.round(pulProg * 100) + '%';
+
+    const c = document.getElementById('pulleyCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    if (pulMode === 'atwood') {
+      const a = ((m2 - m1) / (m1 + m2)) * g;
+      const T = (2 * m1 * m2 * g) / (m1 + m2);
+      document.getElementById('pulA').textContent = Math.abs(a).toFixed(2) + ' m/s²';
+      document.getElementById('pulT').textContent = T.toFixed(1) + ' N';
+      document.getElementById('pulHook').textContent = (2 * T).toFixed(1) + ' N';
+
+      const cx = c.width / 2, py = 54, pr = 26;
+      const dir = m2 >= m1 ? 1 : -1;
+      const shift = a === 0 ? 0 : (pulProg - 0.5) * 70 * dir;
+      // Ceiling & Wheel
+      ctx.fillStyle = '#334155'; ctx.fillRect(cx - 50, 8, 100, 10);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, 18); ctx.lineTo(cx, py); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(cx, py, pr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.stroke();
+      // Rotating spoke
+      const spAng = shift * 0.06;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx - Math.cos(spAng)*pr, py - Math.sin(spAng)*pr); ctx.lineTo(cx + Math.cos(spAng)*pr, py + Math.sin(spAng)*pr); ctx.stroke();
+
+      const y1 = 132 - shift, y2 = 132 + shift;
+      // Strings
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx - pr, py); ctx.lineTo(cx - pr, y1); ctx.moveTo(cx + pr, py); ctx.lineTo(cx + pr, y2); ctx.stroke();
+      // Blocks m1 (Left Blue) & m2 (Right Orange)
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(cx - pr - 22, y1, 44, 34);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(m1 + 'kg', cx - pr - 15, y1 + 21);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(cx + pr - 22, y2, 44, 34);
+      ctx.fillStyle = '#fff'; ctx.fillText(m2 + 'kg', cx + pr - 15, y2 + 21);
+
+      // Live FBD Force Arrows!
+      drawArrow(ctx, cx - pr, y1, cx - pr, y1 - 30, '#facc15', 2.5, 'T');
+      drawArrow(ctx, cx - pr, y1 + 34, cx - pr, y1 + 60, '#fb7185', 2.5, 'm₁g');
+      drawArrow(ctx, cx + pr, y2, cx + pr, y2 - 30, '#facc15', 2.5, 'T');
+      drawArrow(ctx, cx + pr, y2 + 34, cx + pr, y2 + 64, '#fb7185', 2.5, 'm₂g');
+    } else {
+      const fMax = mu * m1 * g, pull = m2 * g;
+      const a = pull > fMax ? (pull - fMax) / (m1 + m2) : 0;
+      const T = m2 * (g - a);
+      document.getElementById('pulA').textContent = a.toFixed(2) + ' m/s²' + (a === 0 ? ' (Rest)' : '');
+      document.getElementById('pulT').textContent = T.toFixed(1) + ' N';
+      document.getElementById('pulHook').textContent = (1.414 * T).toFixed(1) + ' N (√2T)';
+
+      const tblR = c.width * 0.64, tblY = 104, pr = 16;
+      ctx.fillStyle = '#334155'; ctx.fillRect(20, tblY, tblR - 20, 18);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(40, tblY + 18, 16, c.height - tblY - 18);
+      ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(tblR + 8, tblY - 2, pr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      const movePx = a > 0 ? pulProg * 95 : 0;
+      const b1X = 110 + movePx, b2Y = 122 + movePx * 0.65;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(b1X + 46, tblY - 18); ctx.lineTo(tblR + 8, tblY - 18);
+      ctx.moveTo(tblR + 8 + pr, tblY - 2); ctx.lineTo(tblR + 8 + pr, b2Y); ctx.stroke();
+
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(b1X, tblY - 36, 48, 36);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(m1 + 'kg', b1X + 10, tblY - 14);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(tblR + 8 + pr - 20, b2Y, 40, 34);
+      ctx.fillStyle = '#fff'; ctx.fillText(m2 + 'kg', tblR + 8 + pr - 13, b2Y + 21);
+
+      drawArrow(ctx, b1X + 48, tblY - 18, b1X + 86, tblY - 18, '#facc15', 2.5, 'T');
+      if (mu > 0) drawArrow(ctx, b1X, tblY - 8, b1X - 38, tblY - 8, '#fb7185', 2.5, 'f');
+      drawArrow(ctx, tblR + 8 + pr, b2Y + 34, tblR + 8 + pr, b2Y + 62, '#fb7185', 2.5, 'm₂g');
+    }
+  }
+
+  // ============================================================================
+  // SIM 4: 3D PUSH-BOX + DYNAMIC RESIZABLE FRICTION GRAPH (f vs F)
+  // ============================================================================
+  let frPlaying = false;
+  function toggleFrPlay() {
+    const sl = document.getElementById('frApplied');
+    if (!frPlaying && +sl.value >= +sl.max) sl.value = 0;
+    frPlaying = !frPlaying; syncPlayBtn('frPlayBtn', frPlaying, '▶ Auto-Push');
+  }
+  function scrubFr(v) { frPlaying = false; syncPlayBtn('frPlayBtn', false, '▶ Auto-Push'); drawFricSim(); }
+  function stepFr(d) { const sl = document.getElementById('frApplied'); sl.value = Math.max(0, Math.min(+sl.max, (+sl.value) + d)); scrubFr(sl.value); }
+  function syncFrSlider() {
+    const fm = Math.max(20, +document.getElementById('frFMax').value || 100);
+    const sl = document.getElementById('frApplied');
+    sl.max = fm; if (+sl.value > fm) sl.value = Math.round(fm * 0.5);
+  }
+  function autoFrAxis() {
+    const m = +document.getElementById('frM').value, mus = +document.getElementById('frMus').value;
+    const fmax = m * 10 * mus;
+    document.getElementById('frFMax').value = Math.ceil(fmax * 2.2);
+    document.getElementById('frYMax').value = Math.ceil(fmax * 1.35);
+    syncFrSlider(); drawFricSim();
+  }
+  function drawFricSim() {
+    const m = +document.getElementById('frM').value, mus = +document.getElementById('frMus').value, muk = +(mus * 0.75).toFixed(2);
+    const F = +document.getElementById('frApplied').value, g = 10, N = m * g;
+    const fLim = mus * N, fKin = muk * N;
+    const fMaxAxis = Math.max(20, +document.getElementById('frFMax').value || 100);
+    const yMaxAxis = Math.max(10, +document.getElementById('frYMax').value || 60);
+
+    let fNow, acc, stateTxt;
+    if (F < fLim) { fNow = F; acc = 0; stateTxt = 'STATIC (विराम: f=F)'; }
+    else if (Math.abs(F - fLim) <= 1) { fNow = fLim; acc = 0; stateTxt = '⚠️ LIMITING PEAK!'; }
+    else { fNow = fKin; acc = (F - fKin) / m; stateTxt = '🚀 SLIDING (fₖ=μₖN)'; }
+
+    document.getElementById('frMVal').textContent = m + ' kg';
+    document.getElementById('frMusVal').textContent = `μₛ=${mus.toFixed(2)}`;
+    document.getElementById('frScrubLbl').textContent = 'F = ' + F + ' N';
+    document.getElementById('frState').textContent = stateTxt;
+    document.getElementById('frForce').textContent = fNow.toFixed(1) + ' N';
+    document.getElementById('frAcc').textContent = acc.toFixed(2) + ' m/s²';
+
+    const c = document.getElementById('fricCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 40%: 3D Crate on Floor
+    const flY = c.height - 44, shiftX = acc > 0 ? Math.min(58, (F - fLim) * 1.2) : 0, bx = 66 + shiftX;
+    ctx.fillStyle = '#334155'; ctx.fillRect(10, flY, c.width * 0.42, 14);
+    ctx.fillStyle = acc > 0 ? '#f97316' : '#0284c7'; ctx.fillRect(bx, flY - 52, 56, 52);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(bx, flY - 52, 56, 52);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(m + ' kg', bx + 11, flY - 22);
+    if (F > 0) drawArrow(ctx, bx + 56, flY - 26, bx + 56 + Math.min(55, F * 0.6), flY - 26, '#34d399', 3, 'F=' + F);
+    if (fNow > 0) drawArrow(ctx, bx, flY - 8, bx - Math.min(50, fNow * 0.7), flY - 8, '#fb7185', 3, 'f=' + fNow.toFixed(0));
+
+    // Right 56%: Dynamic Resizable NCERT f vs F Graph!
+    const ox = c.width * 0.48, oy = c.height - 32, gw = c.width - ox - 16, gh = oy - 22;
+    const gx = (v) => ox + (Math.min(v, fMaxAxis) / fMaxAxis) * gw;
+    const gy = (v) => oy - (Math.min(v, yMaxAxis) / yMaxAxis) * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const lx = ox + (i / 4) * gw, ly = oy - (i / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(lx, 20); ctx.lineTo(lx, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, ly); ctx.lineTo(ox + gw, ly); ctx.stroke();
+      ctx.fillText(Math.round(fMaxAxis * i / 4), lx - 8, oy + 14);
+      ctx.fillText(Math.round(yMaxAxis * i / 4), ox - 28, ly + 3);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 6, oy); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('f(N)', ox - 26, 14); ctx.fillText('Applied F (N) →', ox + gw - 74, oy + 26);
+
+    // 45-degree Static Line -> Peak -> Drop -> Kinetic Flat Line!
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(gx(fLim), gy(fLim)); ctx.stroke();
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(gx(fLim), gy(fLim)); ctx.lineTo(gx(fLim), gy(fKin)); ctx.lineTo(ox + gw, gy(fKin)); ctx.stroke();
+
+    // Live Yellow Operating Point
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(F), gy(fNow), 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Peak f_max=' + fLim.toFixed(0) + 'N', ox + 8, 28);
+  }
+
+  // ============================================================================
+  // SIM 5: 3D INCLINED PLANE ANGLE-OF-REPOSE LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let incProg = 0.2, incPlaying = false;
+  function setIncPreset(th, mus, muk) {
+    document.getElementById('incTh').value = th; document.getElementById('incMus').value = mus;
+    incProg = 0.15; incPlaying = true; syncPlayBtn('incPlayBtn', true); drawIncSim();
+  }
+  function toggleIncPlay() { if (!incPlaying && incProg >= 1) incProg = 0; incPlaying = !incPlaying; syncPlayBtn('incPlayBtn', incPlaying); }
+  function scrubInc(v) { incPlaying = false; syncPlayBtn('incPlayBtn', false); incProg = (+v) / 100; drawIncSim(); }
+  function stepInc(d) { const nv = Math.max(0, Math.min(100, Math.round(incProg * 100) + d)); document.getElementById('incScrub').value = nv; scrubInc(nv); }
+  function drawIncSim() {
+    const thD = +document.getElementById('incTh').value, th = thD * Math.PI / 180;
+    const m = +document.getElementById('incM').value, mus = +document.getElementById('incMus').value, muk = mus * 0.5, g = 10;
+    const thRepose = Math.atan(mus) * 180 / Math.PI;
+    const fDrv = m * g * Math.sin(th), N = m * g * Math.cos(th), fLim = mus * N, fKin = muk * N;
+    const slides = fDrv > fLim;
+    const a = slides ? (fDrv - fKin) / m : 0;
+
+    document.getElementById('incThVal').textContent = thD + '°';
+    document.getElementById('incMVal').textContent = m + ' kg';
+    document.getElementById('incMusVal').textContent = 'μₛ=' + mus.toFixed(2);
+    document.getElementById('incRepose').textContent = thRepose.toFixed(1) + '°';
+    document.getElementById('incStatus').textContent = slides ? `SLIDING (fₖ=${fKin.toFixed(1)}N)` : `AT REST (fₛ=${fDrv.toFixed(1)}N)`;
+    document.getElementById('incA').textContent = a.toFixed(2) + ' m/s²';
+    document.getElementById('incScrub').value = Math.round(incProg * 100);
+    document.getElementById('incScrubLbl').textContent = 'Ramp: ' + Math.round(incProg * 100) + '%';
+
+    const c = document.getElementById('incCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    const baseLen = Math.min(340, c.width * 0.68), xR = c.width * 0.82, yBot = c.height - 26;
+    const xL = xR - baseLen * Math.cos(th), yTop = yBot - baseLen * Math.sin(th);
+    // 3D Wedge Ramp
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.moveTo(xL, yTop); ctx.lineTo(xR, yBot); ctx.lineTo(xL, yBot); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+    // Block sliding from top (incProg=0) to bottom (incProg=1)
+    const sFrac = 0.18 + incProg * 0.64;
+    const bx = xL + (xR - xL) * sFrac, by = yTop + (yBot - yTop) * sFrac;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(th);
+    ctx.fillStyle = slides ? '#f97316' : '#10b981'; ctx.fillRect(-20, -28, 40, 28);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(-20, -28, 40, 28);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(m + 'kg', -13, -10);
+    // Live FBD Vectors in Ramp Frame!
+    drawArrow(ctx, 0, -28, 0, -70, '#38bdf8', 2.5, 'N');
+    drawArrow(ctx, 20, -14, 62, -14, '#facc15', 2.5, 'mg sinθ');
+    drawArrow(ctx, -20, -6, -58, -6, '#fb7185', 2.5, slides ? 'fₖ' : 'fₛ');
+    drawArrow(ctx, 0, 0, 0, 38, '#94a3b8', 2, 'mg cosθ');
+    ctx.restore();
+
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`θ = ${thD}° | Angle of Repose θ_r = ${thRepose.toFixed(1)}°`, 14, 24);
+  }
+
+  // ============================================================================
+  // SIM 6: 3D BANKED ROAD CROSS-SECTION + TURNING CAR SKID LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let bkAng = 40, bkPlaying = true;
+  function setBankPreset(v, th, mu) {
+    document.getElementById('bkV').value = v; document.getElementById('bkTh').value = th; document.getElementById('bkMu').value = mu;
+    drawBankSim();
+  }
+  function toggleBkPlay() { bkPlaying = !bkPlaying; syncPlayBtn('bkPlayBtn', bkPlaying); }
+  function scrubBk(v) { bkPlaying = false; syncPlayBtn('bkPlayBtn', false); bkAng = +v; drawBankSim(); }
+  function stepBk(d) { const nv = (bkAng + d + 360) % 360; document.getElementById('bkScrub').value = nv; scrubBk(nv); }
+  function drawBankSim() {
+    const v = +document.getElementById('bkV').value, thD = +document.getElementById('bkTh').value, mu = +document.getElementById('bkMu').value;
+    const R = 300, g = 9.8, th = thD * Math.PI / 180, tanT = Math.tan(th);
+    const v0 = Math.sqrt(R * g * tanT);
+    const denom = 1 - mu * tanT;
+    const vMax = denom > 0.05 ? Math.sqrt((R * g * (mu + tanT)) / denom) : 999;
+    const skidding = v > vMax;
+
+    document.getElementById('bkVVal').textContent = v + ' m/s';
+    document.getElementById('bkThVal').textContent = thD + '°';
+    document.getElementById('bkMuVal').textContent = 'μ=' + mu.toFixed(2);
+    document.getElementById('bkV0').textContent = v0.toFixed(1) + ' m/s';
+    document.getElementById('bkVmax').textContent = vMax > 200 ? '∞' : vMax.toFixed(1) + ' m/s';
+    document.getElementById('bkStat').textContent = skidding ? '💥 SKIDDING OUT!' : (Math.abs(v - v0) < 2 ? '✨ OPTIMUM (0 Wear)' : '✅ SAFE TURN');
+    document.getElementById('bkStat').style.color = skidding ? 'var(--coral)' : 'var(--green)';
+    document.getElementById('bkScrub').value = Math.round(bkAng % 360);
+    document.getElementById('bkScrubLbl').textContent = 'Turn: ' + Math.round(bkAng % 360) + '°';
+
+    const c = document.getElementById('bankCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left Half: 3D Cross-Section of Banked Road + Car FBD
+    const cx = c.width * 0.28, cy = c.height * 0.68;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-th);
+    ctx.fillStyle = '#334155'; ctx.fillRect(-95, 0, 190, 18);
+    // Rear view of Cartoon Car
+    ctx.fillStyle = skidding ? '#f43f5e' : '#0ea5e9'; ctx.fillRect(-26, -28, 52, 24);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(-18, -42, 36, 14);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-22, -6, 10, 6); ctx.fillRect(12, -6, 10, 6);
+    drawArrow(ctx, 0, -42, 0, -88, '#38bdf8', 3, 'N');
+    ctx.restore();
+    drawArrow(ctx, cx, cy - 16, cx, cy + 44, '#fb7185', 3, 'mg');
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Cross-Section (θ=' + thD + '°)', 14, 22);
+
+    // Right Half: Top-View Curved Track + Animated Car Turning!
+    const tx = c.width * 0.74, ty = c.height * 0.54, tr = 68;
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    const aRad = bkAng * Math.PI / 180;
+    const skidOffset = skidding ? 20 : 0;
+    const carX = tx + Math.cos(aRad) * (tr + skidOffset), carY = ty + Math.sin(aRad) * (tr + skidOffset);
+    ctx.fillStyle = skidding ? '#fb7185' : '#34d399';
+    ctx.beginPath(); ctx.arc(carX, carY, 9, 0, Math.PI * 2); ctx.fill();
+    drawArrow(ctx, carX, carY, tx + Math.cos(aRad) * (tr - 30), ty + Math.sin(aRad) * (tr - 30), '#38bdf8', 2.5, 'mv²/R');
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Top View (R=300m)', tx - 54, 22);
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D 3-BLOCK CONTACT FORCES (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let nbProg = 0.25, nbPlaying = false;
+  function scrollToBlockSim() { document.getElementById('blockSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleNbPlay() { if (!nbPlaying && nbProg >= 1) nbProg = 0; nbPlaying = !nbPlaying; syncPlayBtn('nbPlayBtn', nbPlaying); }
+  function scrubNb(v) { nbPlaying = false; syncPlayBtn('nbPlayBtn', false); nbProg = (+v) / 100; draw3BlockSim(); }
+  function stepNb(d) { const nv = Math.max(0, Math.min(100, Math.round(nbProg * 100) + d)); document.getElementById('nbScrub').value = nv; scrubNb(nv); }
+  function draw3BlockSim() {
+    const F = +document.getElementById('nbF').value, a = F / 10, N1 = 8 * a, N2 = 5 * a;
+    document.getElementById('nbFVal').textContent = F + ' N';
+    document.getElementById('nbA').textContent = a.toFixed(1) + ' m/s²';
+    document.getElementById('nbN1').textContent = N1.toFixed(0) + ' N';
+    document.getElementById('nbN2').textContent = N2.toFixed(0) + ' N';
+    document.getElementById('nbScrub').value = Math.round(nbProg * 100);
+    document.getElementById('nbScrubLbl').textContent = 'Pos: ' + Math.round(nbProg * 100) + '%';
+
+    const c = document.getElementById('blockCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 175; ctx.clearRect(0, 0, c.width, c.height);
+    const fy = c.height - 28, startX = 68 + nbProg * (c.width - 245);
+    ctx.fillStyle = '#334155'; ctx.fillRect(10, fy, c.width - 20, 10);
+
+    // 3 Blocks: 2kg, 3kg, 5kg
+    const bks = [{w:38,h:38,lbl:'2kg',col:'#0ea5e9'},{w:46,h:44,lbl:'3kg',col:'#8b5cf6'},{w:56,h:52,lbl:'5kg',col:'#f97316'}];
+    let curX = startX;
+    bks.forEach((b, i) => {
+      ctx.fillStyle = b.col; ctx.fillRect(curX, fy - b.h, b.w, b.h);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(curX, fy - b.h, b.w, b.h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(b.lbl, curX + b.w / 2 - 11, fy - b.h / 2 + 4);
+      if (i === 0) drawArrow(ctx, curX - 48, fy - 18, curX - 2, fy - 18, '#34d399', 3.5, 'F=' + F);
+      if (i === 1) { ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('N₁=' + N1.toFixed(0) + 'N', curX - 18, fy - 56); }
+      if (i === 2) { ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('N₂=' + N2.toFixed(0) + 'N', curX - 18, fy - 62); }
+      curX += b.w;
+    });
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (impPlaying && window.currentSlide === 0) {
+      impProg += 0.012; if (impProg >= 1) { impProg = 1; impPlaying = false; syncPlayBtn('impPlayBtn', false); }
+      drawImpSim();
+    }
+    if (s2Playing && window.currentSlide === 1) {
+      s2Prog += 0.008; if (s2Prog > 1) s2Prog = 0;
+      drawS2Sim();
+    }
+    if (pulPlaying && window.currentSlide === 2) {
+      pulProg += 0.009; if (pulProg >= 1) { pulProg = 1; pulPlaying = false; syncPlayBtn('pulPlayBtn', false); }
+      drawPulleySim();
+    }
+    if (frPlaying && window.currentSlide === 3) {
+      const sl = document.getElementById('frApplied');
+      const nv = (+sl.value) + (+sl.max / 180);
+      if (nv >= +sl.max) { sl.value = sl.max; frPlaying = false; syncPlayBtn('frPlayBtn', false, '▶ Auto-Push'); }
+      else sl.value = nv;
+      drawFricSim();
+    }
+    if (incPlaying && window.currentSlide === 4) {
+      const thD = +document.getElementById('incTh').value, mus = +document.getElementById('incMus').value;
+      const slides = Math.tan(thD * Math.PI / 180) > mus;
+      if (slides) {
+        incProg += 0.011; if (incProg >= 1) { incProg = 1; incPlaying = false; syncPlayBtn('incPlayBtn', false); }
+        drawIncSim();
+      } else { incPlaying = false; syncPlayBtn('incPlayBtn', false); }
+    }
+    if (bkPlaying && window.currentSlide === 5) {
+      const v = +document.getElementById('bkV').value;
+      bkAng = (bkAng + v * 0.07) % 360;
+      drawBankSim();
+    }
+    if (nbPlaying && window.currentSlide === 7) {
+      nbProg += 0.01; if (nbProg >= 1) { nbProg = 1; nbPlaying = false; syncPlayBtn('nbPlayBtn', false); }
+      draw3BlockSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch4QuizData = [
+    { q: "न्यूटन के गति के किस नियम से बल की परिभाषा (जड़त्व) मिलती है?", opts: ["प्रथम नियम (1st Law)", "द्वितीय नियम (2nd Law)", "तृतीय नियम (3rd Law)", "गुरुत्वाकर्षण नियम"], ans: 0, exp: "प्रथम नियम (जड़त्व का नियम) बल की परिभाषा देता है, जबकि द्वितीय नियम (F=ma) बल की माप देता है।" },
+    { q: "बल–समय (F–t) ग्राफ के नीचे का क्षेत्रफल किसे दर्शाता है? [NEET]", opts: ["कार्य (Work)", "आवेग / संवेग परिवर्तन (Impulse)", "शक्ति (Power)", "त्वरण"], ans: 1, exp: "∫F dt = J = Δp (आवेग = संवेग में परिवर्तन)।" },
+    { q: "यदि लिफ्ट की रस्सी अचानक टूट जाए और वह मुक्त रूप से गिरे, तो अंदर खड़े व्यक्ति का आभासी भार होगा:", opts: ["2mg", "mg", "शून्य (0 N)", "mg/2"], ans: 2, exp: "मुक्त पतन में a = g ⇒ R = m(g − g) = 0 N (भारहीनता)।" },
+    { q: "8 kg व 12 kg के दो गुटके घर्षणहीन पुली से लटके हैं (g = 10 m/s²)। निकाय का त्वरण होगा: [NEET]", opts: ["1 m/s²", "2 m/s²", "4 m/s²", "5 m/s²"], ans: 1, exp: "a = (12 − 8)/(12 + 8) × 10 = (4/20) × 10 = 2 m/s²।" },
+    { q: "स्थैतिक (μₛ), गतिक (μₖ) और लोटनिक (μ_r) घर्षण गुणांकों का सही क्रम है:", opts: ["μₛ < μₖ < μ_r", "μₛ > μₖ > μ_r", "μₖ > μₛ > μ_r", "तीनों बराबर"], ans: 1, exp: "सीमांत स्थैतिक घर्षण सबसे अधिक और लोटनिक घर्षण सबसे कम होता है: μₛ > μₖ > μ_r।" },
+    { q: "यदि किसी आनत तल का विराम कोण (Angle of Repose) 45° है, तो स्थैतिक घर्षण गुणांक μₛ होगा:", opts: ["0.5", "0.866", "1.0", "1.732"], ans: 2, exp: "μₛ = tan θ_r = tan 45° = 1.0।" },
+    { q: "बंकित सड़क (त्रिज्या R, कोण θ) पर बिना टायर घिसे इष्टतम सुरक्षित चाल (v₀) का सूत्र है:", opts: ["√(μRg)", "√(Rg tan θ)", "√(Rg sin θ)", "√(Rg / tan θ)"], ans: 1, exp: "घर्षण की आवश्यकता शून्य होने पर v₀ = √(R g tan θ)।" },
+    { q: "एक मशीनगन 40 g की 5 गोलियाँ/सेकंड 1200 m/s से दागती है। बंदूक थामने हेतु आवश्यक बल है: [NEET]", opts: ["120 N", "240 N", "480 N", "60 N"], ans: 1, exp: "F = n·m·v = 5 × 0.04 × 1200 = 240 N।" },
+    { q: "40 kg का बंदर 600 N क्षमता वाली रस्सी पर अधिकतम किस त्वरण से सुरक्षित ऊपर चढ़ सकता है? (g=10) [NEET]", opts: ["2.5 m/s²", "5 m/s²", "10 m/s²", "15 m/s²"], ans: 1, exp: "T_max = m(g + a_max) ⇒ 600 = 40(10 + a_max) ⇒ a_max = 5 m/s²।" },
+    { q: "एक बम 3 टुकड़ों में फटा: 1 kg (+x, 12 m/s) और 2 kg (+y, 8 m/s)। तीसरा टुकड़ा 4 m/s से जाए तो उसका द्रव्यमान होगा: [NEET]", opts: ["3 kg", "4 kg", "5 kg", "6 kg"], ans: 2, exp: "|p₁+p₂| = √(12²+16²) = 20 ⇒ m₃ = 20/4 = 5 kg।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawImpSim, 40);
+    if (idx === 1) setTimeout(drawS2Sim, 40);
+    if (idx === 2) setTimeout(drawPulleySim, 40);
+    if (idx === 3) setTimeout(drawFricSim, 40);
+    if (idx === 4) setTimeout(drawIncSim, 40);
+    if (idx === 5) setTimeout(drawBankSim, 40);
+    if (idx === 7) setTimeout(draw3BlockSim, 40);
+  };
+
+  drawImpSim();
+  drawS2Sim();
+  drawPulleySim();
+  drawFricSim();
+  drawIncSim();
+  drawBankSim();
+  draw3BlockSim();
+  buildQuiz('c11Ch4Quiz', c11Ch4QuizData);
+  animLoop();
+</script>
+</body>
+</html>

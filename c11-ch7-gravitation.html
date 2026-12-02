@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 7: Gravitation (गुरुत्वाकर्षण) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .dual-sat-card {
+    background: var(--panel); border: 1.5px solid var(--cyan); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .dual-sat-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🪐 Ch 7: गुरुत्वाकर्षण (Gravitation)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: KEPLER'S 3 LAWS OF PLANETARY MOTION ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: केप्लर नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: केप्लर के ग्रहों की गति के तीनों नियम (Kepler's Laws of Planetary Motion)</h2>
+        <div class="en-sub">Law of Orbits (Ellipse) • Law of Areas (dA/dt = L/2m) • Law of Periods (T² ∝ a³)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: dA/dt = L/(2m) = नियत • v₁r₁ = v₂r₂ • T² ∝ a³</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="7.1 केप्लर का प्रथम नियम: कक्षाओं का नियम (Law of Orbits)" data-subtopic-id="c11_7_1_1">
+            <span class="box-tag">🪐 1. कक्षाओं का नियम (Law of Orbits) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>प्रत्येक ग्रह सूर्य के चारों ओर एक <strong>दीर्घवृत्ताकार कक्षा (Elliptical Orbit)</strong> में घूमता है तथा सूर्य उस दीर्घवृत्त के किसी एक <strong>फोकस (Focus)</strong> पर स्थित होता है।<br>• निकटतम दूरी (उपसौर): <strong>r_min = a(1 − e)</strong> | अधिकतम दूरी (अपसौर): <strong>r_max = a(1 + e)</strong>।</p>
+            <div class="en-block">Every planet moves in an <strong>elliptical orbit</strong> with the Sun at one focus. Perihelion r_min = a(1−e); Aphelion r_max = a(1+e).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.2 केप्लर का द्वितीय नियम: क्षेत्रफलों का नियम (dA/dt = L/2m)" data-subtopic-id="c11_7_1_2">
+            <span class="box-tag">📐 2. क्षेत्रफलों का नियम (= कोणीय संवेग संरक्षण!)</span>
+            <div class="big-formula">dA / dt = L / (2m) = नियतांक &nbsp;⇒&nbsp; v₁ r₁ = v₂ r₂</div>
+            <p>ग्रह को सूर्य से मिलाने वाली रेखा <strong>समान समय में समान क्षेत्रफल</strong> तय करती है — अतः सूर्य के पास (उपसौर) ग्रह <strong>तेज़</strong> और दूर (अपसौर) <strong>धीमा</strong> चलता है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="7.3 केप्लर का तृतीय नियम: आवर्तकालों का नियम (T² ∝ a³)" data-subtopic-id="c11_7_1_3">
+            <span class="box-tag">⏱️ 3. आवर्तकालों का नियम (Law of Periods)</span>
+            <div class="big-formula">T² ∝ a³ &nbsp;|&nbsp; T² = (4π² / GM) a³</div>
+            <p>परिक्रमण काल का वर्ग अर्ध-दीर्घ अक्ष (a) के घन के समानुपाती होता है।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪐 3D Elliptical Kepler Orbit &amp; Equal-Area Sweeper Lab</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setKepEcc(0.05)">🌍 Earth (e=0.05)</button>
+              <button class="sbtn amber" onclick="setKepEcc(0.50)">☄️ NEET (e=0.50)</button>
+              <button class="sbtn danger" onclick="setKepEcc(0.70)">🌠 Comet (e=0.70)</button>
+            </div>
+          </div>
+          <canvas id="kepCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + ORBIT ANGLE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="kpPlayBtn" onclick="toggleKpPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepKp(-15)">⏮</button>
+            <input type="range" id="kpScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubKp(this.value)">
+            <button class="sc-btn" onclick="stepKp(15)">⏭</button>
+            <span class="sc-lbl" id="kpScrubLbl">θ = 0° (Peri)</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>उत्केंद्रता (Eccentricity e):</label><input type="range" id="kpE" min="0" max="0.75" step="0.05" value="0.50" oninput="drawKepSim()"><span class="val-pill" id="kpEVal">e = 0.50</span></div>
+            <div class="ctrl-row"><label>अर्ध-दीर्घ अक्ष (a, AU):</label><input type="range" id="kpA" min="1" max="10" step="0.5" value="1" oninput="drawKepSim()"><span class="val-pill" id="kpAVal">1.0 AU</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान दूरी r (AU)</small><strong id="kpR" style="color:var(--cyan)">0.50 AU</strong></div>
+            <div class="readout-item"><small>सापेक्ष चाल v (∝ 1/r)</small><strong id="kpV" style="color:var(--yellow)">60.0 km/s</strong></div>
+            <div class="readout-item"><small>आवर्तकाल T = a^(3/2)</small><strong id="kpT" style="color:var(--green)">1.00 yr</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>केप्लर के 3 नियम: (1) दीर्घवृत्तीय कक्षा, (2) <strong>dA/dt = L/2m = नियत</strong> (अतः v₁r₁ = v₂r₂), (3) <strong>T² ∝ a³</strong>। उत्केंद्रता <strong>e = (r_max − r_min)/(r_max + r_min)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ग्रहों की गति के केप्लर के तीनों नियम (Kepler's 3 Laws) चित्र सहित लिखें और सिद्ध करें कि द्वितीय नियम कोणीय संवेग संरक्षण पर आधारित है।<div class="en-block">State Kepler's three laws of planetary motion with diagrams and prove that the 2nd law follows from conservation of angular momentum.</div></li><li>यदि पृथ्वी व सूर्य की दूरी वर्तमान दूरी की 4 गुना हो जाए, तो एक वर्ष में कितने दिन होंगे? (उत्तर: 8 वर्ष = 2920 दिन)<div class="en-block">If the distance between Earth and Sun becomes 4 times the present distance, what will be the duration of a year? (Ans: 8 years)</div></li><li>उपसौर (Perihelion) और अपसौर (Aphelion) में ग्रह की चाल कहाँ अधिक होती है और क्यों?<div class="en-block">Where is a planet's speed greater — at Perihelion or Aphelion — and why?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: UNIVERSAL LAW OF GRAVITATION & NULL POINT ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: न्यूटन नियम-Null">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम व शून्य बिंदु (Null Point Lab)</h2>
+        <div class="en-sub">F = Gm₁m₂/r² • Vector Form • Superposition • Earth–Moon Null Point Explorer</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: G = 6.67×10⁻¹¹ N·m²/kg² • विमा [M⁻¹L³T⁻²] • Null: x = d/(1+√(M₂/M₁))</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="7.4 न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम (सदिश रूप व G)" data-subtopic-id="c11_7_2_1">
+            <span class="box-tag">🍎 सार्वत्रिक गुरुत्वाकर्षण नियम <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F = G m₁ m₂ / r² &nbsp;|&nbsp; F⃗₁₂ = −(Gm₁m₂ / r²) r̂₂₁</div>
+            <p>• <strong>G = 6.67 × 10⁻¹¹ N·m²/kg²</strong> (हेनरी कैवेंडिश ने मापा!) | विमा: <span class="dim-code">[M⁻¹ L³ T⁻²]</span><br>• यह सदैव <strong>आकर्षण बल</strong>, <strong>केंद्रीय बल</strong>, <strong>संरक्षी बल</strong> तथा बीच के <strong>माध्यम से स्वतंत्र</strong> है!</p>
+            <div class="en-block">Universal gravitational force is always attractive, central, conservative, and independent of the intervening medium.</div>
+          </div>
+
+          <div class="box example" data-subtopic="7.5 अध्यारोपण सिद्धांत व शून्य बिंदु (Null Point Shortcut)" data-subtopic-id="c11_7_2_2">
+            <span class="box-tag">🧲 दो द्रव्यमानों के बीच शून्य बिंदु (NEET Direct!)</span>
+            <div class="big-formula">x (M₁ से) = d / [ 1 + √(M₂ / M₁) ]</div>
+            <p>शून्य बिंदु हमेशा <strong>छोटे द्रव्यमान के निकट</strong> होता है! (पृथ्वी–चंद्रमा 81:1 में चंद्रमा से <strong>d/10</strong> दूरी पर!)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="7.6 गोलीय कोश प्रमेय (Newton's Shell Theorem)" data-subtopic-id="c11_7_2_3">
+            <span class="box-tag">🫧 शेल प्रमेय (Shell Theorem)</span>
+            <p>• खोखले गोले के <strong>बाहर:</strong> सारा द्रव्यमान केंद्र पर केंद्रित माना जा सकता है।<br>• खोखले गोले के <strong>अंदर:</strong> किसी भी बिंदु पर कुल गुरुत्वीय बल <strong>शून्य (F = 0)</strong> होता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🧲 3D Two-Body Gravity &amp; Null-Point Explorer</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setNullPreset(16,4)">4 : 1 (NEET)</button>
+              <button class="sbtn amber" onclick="setNullPreset(81,1)">🌍🌙 81 : 1 (Earth–Moon)</button>
+            </div>
+          </div>
+          <canvas id="nullCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TEST-MASS POSITION SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="nlPlayBtn" onclick="toggleNlPlay()">▶ Scan</button>
+            <button class="sc-btn" onclick="stepNl(-4)">⏮</button>
+            <input type="range" id="nlScrub" class="sc-range" min="10" max="90" step="1" value="75" oninput="scrubNl(this.value)">
+            <button class="sc-btn" onclick="stepNl(4)">⏭</button>
+            <span class="sc-lbl" id="nlScrubLbl">x = 0.75 d</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>द्रव्यमान M₁ (Blue) &amp; M₂ (Gray):</label><input type="range" id="nlM1" min="1" max="81" step="1" value="81" oninput="drawNullSim()"><span class="val-pill" id="nlM1Val">81 M</span><input type="range" id="nlM2" min="1" max="36" step="1" value="1" oninput="drawNullSim()"><span class="val-pill" id="nlM2Val">1 M</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>सटीक शून्य बिंदु (M₁ से)</small><strong id="nlExact" style="color:var(--green)">0.900 d</strong></div>
+            <div class="readout-item"><small>वर्तमान नेट बल (F_net)</small><strong id="nlFnet" style="color:var(--yellow)">Towards M₁</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>F = Gm₁m₂/r²</strong> (G = 6.67×10⁻¹¹ N·m²/kg², विमा [M⁻¹L³T⁻²])। शून्य बिंदु: <strong>x = d/[1+√(M₂/M₁)]</strong>। खोखले गोले के अंदर <strong>E = 0</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम सदिश रूप में लिखें तथा G का मान, मात्रक व विमा लिखें।<div class="en-block">State Newton's Universal Law of Gravitation in vector form along with the value, SI unit, and dimensions of G.</div></li><li>4 kg और 16 kg के दो द्रव्यमान एक-दूसरे से 15 m दूर रखे हैं। 4 kg से कितनी दूरी पर कुल गुरुत्वीय बल शून्य (Null Point) होगा? (उत्तर: 5 m)<div class="en-block">Two masses 4 kg and 16 kg are 15 m apart. At what distance from the 4 kg mass is the net gravitational force zero? (Ans: 5 m)</div></li><li>गुरुत्वीय बल की 4 प्रमुख विशेषताएँ (संरक्षी, केंद्रीय, माध्यम से स्वतंत्र आदि) कॉपी में लिखें।<div class="en-block">Write 4 key properties of gravitational force (conservative, central, medium-independent, etc.).</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: VARIATION OF g (ALTITUDE, DEPTH, ROTATION) + DYNAMIC GRAPH ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: g में परिवर्तन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: गुरुत्वीय त्वरण g का मान व ऊँचाई, गहराई तथा घूर्णन से परिवर्तन</h2>
+        <div class="en-sub">g = GM/R² = (4/3)πρGR • Altitude g_h • Depth g_d • Earth Rotation + Dynamic g vs r Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: g_h = g/(1+h/R)² • g_d = g(1−d/R) • छोटे h हेतु d = 2h • केंद्र पर g = 0</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="7.7 g तथा G में संबंध: g = GM/R² = (4/3)πρGR" data-subtopic-id="c11_7_3_1">
+            <span class="box-tag">🌍 सतह पर गुरुत्वीय त्वरण (Surface Gravity)</span>
+            <div class="big-formula">g = GM / R² = (4/3) π ρ G R ≈ 9.8 m/s²</div>
+            <p>पृथ्वी के चपटे आकार (R_equator &gt; R_pole) व घूर्णन के कारण <strong>ध्रुवों पर g अधिकतम</strong> और <strong>विषुवत रेखा पर न्यूनतम</strong> होता है।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="7.8 ऊँचाई (h) तथा गहराई (d) के साथ g का परिवर्तन (5-Mark Proof)" data-subtopic-id="c11_7_3_2">
+            <span class="box-tag">📈 ऊँचाई व गहराई सूत्र (Step-by-Step Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('gDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('gDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('gDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="gDerivBox">
+              <div class="deriv-step shown"><strong>ऊँचाई h पर:</strong> g_h = GM/(R+h)² = <strong>g / (1 + h/R)²</strong> &nbsp;(यदि h ≪ R ⇒ <strong>g(1 − 2h/R)</strong>)</div>
+              <div class="deriv-step"><strong>गहराई d पर:</strong> अंदर का द्रव्यमान M' = (4/3)πρ(R−d)³ ⇒ <strong>g_d = g (1 − d/R)</strong> (केंद्र पर <strong>0</strong>!)</div>
+              <div class="deriv-step"><strong>NEET नियम:</strong> समान छोटी कमी के लिए <strong>d = 2h</strong> (गहराई ऊँचाई की दोगुनी!)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="7.9 पृथ्वी के घूर्णन का प्रभाव: g' = g − Rω² cos²λ" data-subtopic-id="c11_7_3_3">
+            <span class="box-tag">🌀 पृथ्वी के घूर्णन का प्रभाव (Latitude λ)</span>
+            <div class="big-formula" style="color:var(--coral)">g' = g − R ω² cos²λ</div>
+            <p>• ध्रुवों (λ = 90°) पर <strong>कोई प्रभाव नहीं</strong> | विषुवत (λ = 0°) पर <strong>g' = g − Rω²</strong>।<br>• यदि पृथ्वी <strong>17 गुना तेज़</strong> घूमने लगे ⇒ विषुवत रेखा पर भारहीनता (g' = 0) हो जाएगी!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌍 3D Earth Probe &amp; Dynamic Resizable g vs r Graph (Center → Space)</span>
+            <div class="btn-row">
+              <button class="sbtn" onclick="scrubG(0)">Center (0)</button>
+              <button class="sbtn success" onclick="scrubG(25)">Surface (R)</button>
+              <button class="sbtn primary" onclick="scrubG(50)">h = R (g/4)</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Max (r / R): <input type="number" id="grRMax" class="axis-num-inp" value="4" min="2" max="10" step="1" oninput="drawGSim()"></label>
+            <button class="en-pill-btn" onclick="setGrMax(3)">3R</button>
+            <button class="en-pill-btn" onclick="setGrMax(4)">4R</button>
+            <button class="en-pill-btn" onclick="setGrMax(6)">6R</button>
+          </div>
+          <canvas id="gCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + RADIAL PROBE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="grPlayBtn" onclick="toggleGrPlay()">▶ Launch Probe</button>
+            <button class="sc-btn" onclick="stepGr(-2)">⏮</button>
+            <input type="range" id="grScrub" class="sc-range" min="0" max="100" step="1" value="25" oninput="scrubG(this.value)">
+            <button class="sc-btn" onclick="stepGr(2)">⏭</button>
+            <span class="sc-lbl" id="grScrubLbl">r = 1.00 R</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>केंद्र से दूरी (r)</small><strong id="grPos" style="color:var(--cyan)">1.00 R (Surface)</strong></div>
+            <div class="readout-item"><small>गुरुत्वीय त्वरण g(r)</small><strong id="grVal" style="color:var(--yellow)">9.80 m/s²</strong></div>
+            <div class="readout-item"><small>100 N वस्तु का भार</small><strong id="grWt" style="color:var(--green)">100.0 N</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>केंद्र से सतह तक <strong>g ∝ r</strong> (सीधी रेखा), सतह पर अधिकतम (9.8 m/s²), और सतह के बाहर <strong>g ∝ 1/r²</strong> (अतिपरवलय)। छोटे h के लिए <strong>d = 2h</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊँचाई (h) तथा गहराई (d) के साथ गुरुत्वीय त्वरण g के परिवर्तन का सूत्र व्युत्पन्न करें और g बनाम r का ग्राफ बनाएं। (5-Mark VVI Board Q!)<div class="en-block">Derive expressions for variation of g with altitude h and depth d, and plot g vs r. (5-Mark VVI Board Q!)</div></li><li>पृथ्वी के किस ऊँचाई पर g का मान सतह के मान का 1/9 रह जाएगा? (उत्तर: h = 2R = 12,800 km)<div class="en-block">At what height above Earth's surface does g become 1/9th of its surface value? (Ans: h = 2R = 12,800 km)</div></li><li>पृथ्वी के ध्रुवों (Poles) पर किसी वस्तु का भार विषुवत रेखा (Equator) की अपेक्षा अधिक क्यों होता है? दो कारण लिखें।<div class="en-block">Why does a body weigh more at the poles than at the equator? Give two reasons.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: GRAVITATIONAL POTENTIAL & POTENTIAL ENERGY ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: विभव-स्थितिज ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: गुरुत्वीय क्षेत्र, गुरुत्वीय विभव (V) व स्थितिज ऊर्जा (U = −GMm/r)</h2>
+        <div class="en-sub">V = −GM/r • U = −GMm/r • Exact Lifting Work ΔU = mgh/(1 + h/R) • Potential Well Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: V = −GM/r • U = −GMm/r (ऋणात्मक = आकर्षण!) • ΔU = mgh/(1+h/R)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="7.10 गुरुत्वीय क्षेत्र तीव्रता (E) व गुरुत्वीय विभव (V = −GM/r)" data-subtopic-id="c11_7_4_1">
+            <span class="box-tag">🕳️ गुरुत्वीय विभव (Gravitational Potential — अदिश) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = W_∞ / m = −GM / r &nbsp;|&nbsp; E = −dV / dr</div>
+            <p>• अनंत (r = ∞) पर विभव <strong>अधिकतम (= 0)</strong> होता है; पास आने पर विभव <strong>ऋणात्मक</strong> होता जाता है।<br>• ठोस गोले के केंद्र पर विभव: <span class="dim-code">V_center = −(3/2) GM/R = 1.5 V_surface</span> (NEET Gold!)</p>
+            <div class="en-block">Gravitational potential V = −GM/r is always negative and reaches its maximum (zero) at infinity. At the center of a solid sphere, <strong>V_c = 1.5 V_surface</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.11 गुरुत्वीय स्थितिज ऊर्जा (U = −GMm/r) व सटीक कार्य ΔU" data-subtopic-id="c11_7_4_2">
+            <span class="box-tag">📐 स्थितिज ऊर्जा व बड़ी ऊँचाई तक उठाने का कार्य</span>
+            <div class="big-formula">U = −GMm / r &nbsp;|&nbsp; ΔU = mgh / (1 + h/R)</div>
+            <p>• h = R तक उठाने में कार्य = <strong>½ mgR</strong> | h = ∞ तक (पलायन) = <strong>mgR</strong>!</p>
+          </div>
+
+          <div class="box example" data-subtopic="7.12 बहु-कण निकाय की स्थितिज ऊर्जा (n कण ⇒ n(n−1)/2 जोड़े)" data-subtopic-id="c11_7_4_3">
+            <span class="box-tag">🔺 बहु-कण निकाय (Multi-Particle System)</span>
+            <p>समबाहु त्रिभुज (3 कण): <strong>U = −3Gm²/a</strong> | वर्ग (4 कण, 4 भुजाएँ + 2 विकर्ण): <strong>U = −(Gm²/a)(4 + √2)</strong>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🕳️ 3D Gravity Potential Well (U = −GMm/r) &amp; Exact Work Audit Lab</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="scrubPot(25)">h = R (½mgR)</button>
+              <button class="sbtn amber" onclick="scrubPot(50)">h = 2R (⅔mgR)</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 Max Height (h / R): <input type="number" id="ptHMax" class="axis-num-inp" value="4" min="1" max="10" step="1" oninput="drawPotSim()"></label>
+          </div>
+          <canvas id="potCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + HEIGHT SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="ptPlayBtn" onclick="togglePtPlay()">▶ Lift Mass</button>
+            <button class="sc-btn" onclick="stepPt(-5)">⏮</button>
+            <input type="range" id="ptScrub" class="sc-range" min="0" max="100" step="1" value="25" oninput="scrubPot(this.value)">
+            <button class="sc-btn" onclick="stepPt(5)">⏭</button>
+            <span class="sc-lbl" id="ptScrubLbl">h = 1.00 R</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>ऊँचाई h (R में)</small><strong id="ptH" style="color:var(--cyan)">1.00 R</strong></div>
+            <div class="readout-item"><small>विभव U (mgR में)</small><strong id="ptU" style="color:var(--coral)">−0.50 mgR</strong></div>
+            <div class="readout-item"><small>सटीक कार्य ΔU = mgh/(1+h/R)</small><strong id="ptW" style="color:var(--green)">+0.50 mgR</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>V = −GM/r</strong> (केंद्र पर 1.5 V_s) और <strong>U = −GMm/r</strong>। ऊँचाई h तक उठाने का सटीक कार्य <strong>ΔU = mgh/(1+h/R)</strong> (h=R पर <strong>½mgR</strong>)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>गुरुत्वीय विभव (V = −GM/r) और गुरुत्वीय स्थितिज ऊर्जा (U = −GMm/r) की परिभाषा व व्युत्पत्ति लिखें।<div class="en-block">Define and derive expressions for gravitational potential (V = −GM/r) and potential energy (U = −GMm/r).</div></li><li>सिद्ध करें कि पृथ्वी की सतह से ऊँचाई h तक m द्रव्यमान उठाने में किया गया सटीक कार्य ΔU = mgh / (1 + h/R) होता है।<div class="en-block">Prove that exact work done to lift mass m from Earth's surface to height h is ΔU = mgh / (1 + h/R).</div></li><li>m द्रव्यमान के तीन कण l भुजा वाले समबाहु त्रिभुज के कोनों पर रखे हैं। निकाय की कुल गुरुत्वीय स्थितिज ऊर्जा लिखें। (उत्तर: −3Gm²/l)<div class="en-block">Three particles of mass m are placed at corners of an equilateral triangle of side l. Write total gravitational PE. (Ans: −3Gm²/l)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: ESCAPE VELOCITY & ROCKET LAUNCH LAB ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: पलायन वेग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: पलायन वेग (Escape Velocity = 11.2 km/s) व ब्लैक होल त्रिज्या</h2>
+        <div class="en-sub">v_e = √(2GM/R) = √(2gR) • Residual Speed √(v²−v_e²) • 3D Planet Rocket Launch Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v_e = √(2gR) = 11.2 km/s • v_∞ = √(v² − v_e²) • द्रव्यमान व कोण से स्वतंत्र!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="7.13 पलायन वेग की व्युत्पत्ति: v_e = √(2GM/R) = √(2gR) (5-Mark Proof)" data-subtopic-id="c11_7_5_1">
+            <span class="box-tag">🚀 पलायन वेग व्युत्पत्ति (Step-by-Step Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('escDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('escDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('escDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="escDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (ऊर्जा संरक्षण):</strong> पलायन के लिए अनंत पर कुल ऊर्जा E_∞ = 0 होनी चाहिए।</div>
+              <div class="deriv-step"><strong>Step 2:</strong> ½ m v_e² − GMm / R = 0 ⇒ v_e² = 2GM / R</div>
+              <div class="deriv-step"><strong>Step 3 (GM = gR² रखने पर):</strong> <strong>v_e = √(2gR) = √(8/3 πρG)·R ≈ 11.2 km/s</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="7.14 पलायन वेग के मुख्य तथ्य व अवशिष्ट चाल √(v² − v_e²)" data-subtopic-id="c11_7_5_2">
+            <span class="box-tag">🔥 NEET Golden Facts</span>
+            <ul>
+              <li>v_e प्रक्षेपित पिंड के <strong>द्रव्यमान (m)</strong> व <strong>प्रक्षेपण कोण (θ)</strong> पर निर्भर नहीं करता!</li>
+              <li>यदि वेग <strong>v &gt; v_e</strong> हो, तो अनंत पर अवशिष्ट चाल: <span class="dim-code">v_∞ = √(v² − v_e²)</span></li>
+              <li>मान: पृथ्वी = <strong>11.2 km/s</strong> | चंद्रमा = <strong>2.38 km/s</strong> | मंगल = <strong>5.0 km/s</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="7.15 ब्लैक होल (Schwarzschild Radius R_s = 2GM/c²)" data-subtopic-id="c11_7_5_3">
+            <span class="box-tag">🕳️ ब्लैक होल त्रिज्या (Black Hole)</span>
+            <p>यदि किसी तारे का पलायन वेग प्रकाश की चाल <strong>c</strong> के बराबर हो जाए ⇒ <span class="dim-code">R_s = 2GM / c²</span> (पृथ्वी के लिए मात्र ~9 mm!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚀 3D Escape Velocity Rocket Launch Lab (Earth / Moon / Mars)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="plTab_earth" onclick="setEscPlanet('earth')">🌍 Earth (11.2)</button>
+              <button class="sim-tab" id="plTab_moon" onclick="setEscPlanet('moon')">🌙 Moon (2.38)</button>
+              <button class="sim-tab" id="plTab_mars" onclick="setEscPlanet('mars')">🔴 Mars (5.0)</button>
+            </div>
+          </div>
+          <canvas id="escCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + FLIGHT SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="esPlayBtn" onclick="toggleEsPlay()">▶ Launch!</button>
+            <button class="sc-btn" onclick="stepEs(-5)">⏮</button>
+            <input type="range" id="esScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubEs(this.value)">
+            <button class="sc-btn" onclick="stepEs(5)">⏭</button>
+            <span class="sc-lbl" id="esScrubLbl">Flight: 50%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>प्रक्षेपण चाल (v, km/s):</label><input type="range" id="esV" min="1" max="35" step="0.2" value="11.2" oninput="drawEscSim()"><span class="val-pill" id="esVVal">11.2 km/s</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>पलायन वेग (v_e)</small><strong id="esVe" style="color:var(--cyan)">11.2 km/s</strong></div>
+            <div class="readout-item"><small>अधिकतम ऊँचाई / v_∞</small><strong id="esOut" style="color:var(--yellow)">ESCAPES! (v_∞=0)</strong></div>
+            <div class="readout-item"><small>कक्षा पथ</small><strong id="esPath" style="color:var(--green);font-size:0.94rem;">Parabola (E=0)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>v_e = √(2GM/R) = √(2gR) = 11.2 km/s</strong>। यह पिंड के द्रव्यमान व कोण से स्वतंत्र है। यदि v &gt; v_e तो अंतरिक्ष में वेग <strong>v_∞ = √(v² − v_e²)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>पलायन वेग (Escape Velocity) को परिभाषित करें और सिद्ध करें कि v_e = √(2GM/R) = √(2gR) ≈ 11.2 km/s। (5-Mark Board Q!)<div class="en-block">Define Escape Velocity and derive v_e = √(2GM/R) = √(2gR) ≈ 11.2 km/s. (5-Mark Board Q!)</div></li><li>क्या पलायन वेग प्रक्षेपित वस्तु के द्रव्यमान या प्रक्षेपण कोण पर निर्भर करता है? कारण स्पष्ट करें।<div class="en-block">Does escape velocity depend on the mass of the projectile or angle of launch? Explain.</div></li><li>चंद्रमा पर पलायन वेग केवल 2.38 km/s क्यों है और इसी कारण वहाँ वायुमंडल क्यों नहीं है?<div class="en-block">Why is escape speed on the Moon only 2.38 km/s, and how does this explain the absence of an atmosphere there?</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: SATELLITE MOTION, ENERGY & WEIGHTLESSNESS ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: उपग्रह-ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: कृत्रिम उपग्रह — कक्षीय वेग, ऊर्जा, भू-स्थायी उपग्रह व भारहीनता</h2>
+        <div class="en-sub">v_o = √(GM/r) • v_e = √2 v_o • E = −K = U/2 • Geostationary (36,000 km) &amp; Polar Orbits</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v_o = √(gR) ≈ 7.92 km/s • v_e = √2 v_o • E = −GMm/(2r) = −K = U/2</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="7.16 उपग्रह का कक्षीय वेग (v_o = √(GM/r)) व v_e = √2 v_o संबंध" data-subtopic-id="c11_7_6_1">
+            <span class="box-tag">🛰️ कक्षीय वेग व आवर्तकाल (Orbital Velocity &amp; Period)</span>
+            <div class="big-formula">v_o = √(GM / r) &nbsp;|&nbsp; T = 2π √(r³ / GM)</div>
+            <p>• पृथ्वी सतह के निकट (r ≈ R): <strong>v_o = √(gR) = 7.92 km/s</strong> | <strong>T = 84.6 मिनट</strong>!<br>• <strong>गोल्डन संबंध:</strong> <span class="dim-code">v_e = √2 · v_o</span> (चाल 41.4% बढ़ाने पर उपग्रह पलायन कर जाएगा!)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="7.17 उपग्रह की कुल ऊर्जा व बंधन ऊर्जा (K : U : E = +1 : −2 : −1)" data-subtopic-id="c11_7_6_2">
+            <span class="box-tag">⚡ उपग्रह ऊर्जा संबंध (NEET 100% Guaranteed!)</span>
+            <div class="big-formula" style="color:var(--yellow)">K = +GMm/(2r) | U = −GMm/r | E = −GMm/(2r)</div>
+            <p>• याद रखें: <strong>E = −K = U / 2</strong> | बंधन ऊर्जा (Binding Energy) = <strong>|E| = +GMm/(2r)</strong>।</p>
+          </div>
+
+          <div class="box example" data-subtopic="7.18 भू-स्थायी (Geostationary), ध्रुवीय उपग्रह व भारहीनता" data-subtopic-id="c11_7_6_3">
+            <span class="box-tag">📡 भू-स्थायी बनाम ध्रुवीय उपग्रह</span>
+            <ul>
+              <li><strong>भू-स्थायी (Geostationary):</strong> ऊँचाई ≈ <strong>36,000 km</strong> (r ≈ 6.6R), T = <strong>24 hr</strong>, विषुवत तल में पश्चिम→पूर्व (टीवी/संचार)।</li>
+              <li><strong>ध्रुवीय (Polar):</strong> ऊँचाई <strong>500–800 km</strong>, T ≈ <strong>100 min</strong> (मौसम व रिमोट सेंसिंग)।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🛰️ 3D Earth Satellite Orbit &amp; Live K : U : E Energy Bar Lab</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setSatOrbit(1.05)">🛰️ LEO (85m)</button>
+              <button class="sbtn success" onclick="setSatOrbit(2.0)">🔄 r = 2R</button>
+              <button class="sbtn amber" onclick="setSatOrbit(6.6)">📡 Geo (24h)</button>
+            </div>
+          </div>
+          <canvas id="satCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + ORBIT ANGLE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="stPlayBtn" onclick="toggleStPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepSt(-15)">⏮</button>
+            <input type="range" id="stScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubSt(this.value)">
+            <button class="sc-btn" onclick="stepSt(15)">⏭</button>
+            <span class="sc-lbl" id="stScrubLbl">Orbit: 0°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>कक्षीय त्रिज्या (r / R_E):</label><input type="range" id="stR" min="1.05" max="7.0" step="0.05" value="2.0" oninput="drawSatSim()"><span class="val-pill" id="stRVal">2.00 R_E</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>कक्षीय चाल (v_o)</small><strong id="stVo" style="color:var(--cyan)">5.60 km/s</strong></div>
+            <div class="readout-item"><small>आवर्तकाल (T)</small><strong id="stT" style="color:var(--yellow)">3.99 hr</strong></div>
+            <div class="readout-item"><small>ऊर्जा अनुपात K : U : E</small><strong id="stKUE" style="color:var(--green);font-size:0.94rem;">+1 : −2 : −1</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>v_o = √(GM/r)</strong>, <strong>v_e = √2 v_o</strong>, सतह के पास <strong>T = 84.6 min</strong>। ऊर्जा संबंध: <strong>E = −K = U/2</strong>। भू-स्थायी ऊँचाई <strong>36,000 km (24 hr)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>पृथ्वी के निकट परिक्रमा करते उपग्रह का कक्षीय वेग (v_o = √gR), परिक्रमण काल (84.6 min) व कुल ऊर्जा (E = −GMm/2r) व्युत्पन्न करें।<div class="en-block">Derive orbital speed (v_o = √gR), time period (84.6 min), and total energy (E = −GMm/2r) of a near-Earth satellite.</div></li><li>सिद्ध करें कि v_e = √2 v_o (पलायन वेग कक्षीय वेग का √2 गुना होता है)।<div class="en-block">Prove that escape velocity is √2 times the near-surface orbital velocity (v_e = √2 v_o).</div></li><li>भू-स्थायी उपग्रह (Geostationary) और ध्रुवीय उपग्रह (Polar Satellite) में 4 अंतर व उपयोग लिखें।<div class="en-block">Write 4 differences and uses of Geostationary vs Polar satellites.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch7NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch7NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch7NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch7NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 8.1 • Kepler's 3rd Law (Saturn's Distance)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> शनि ग्रह का सूर्य के परितः परिक्रमण काल पृथ्वी के वर्ष का <strong>29.5 गुना</strong> है। यदि पृथ्वी सूर्य से <strong>1.50 × 10⁸ km</strong> दूर हो, तो शनि ग्रह सूर्य से कितनी दूरी पर है?
+              <div class="en-block"><strong>EN:</strong> Saturn's year is 29.5 times the Earth year. How far is Saturn from the Sun if the Earth is 1.50 × 10⁸ km away from the Sun?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>केप्लर के तृतीय नियम से (T² ∝ R³):</span> (R_s / R_e)³ = (T_s / T_e)² ⇒ R_s = R_e · (T_s / T_e)^(2/3)<br><span class='step'>मान रखने पर:</span> R_s = 1.50 × 10⁸ × (29.5)^(2/3) = 1.50 × 10⁸ × 9.547<br>= <strong>1.43 × 10⁹ km</strong> (अर्थात् ~9.55 AU)<br><span class='ans-final'>✅ उत्तर: शनि की सूर्य से दूरी = 1.43 × 10⁹ km</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>By Kepler's 3rd law, R_s = R_e (T_s/T_e)^(2/3) = 1.50×10⁸ × (29.5)^(2/3) = <strong>1.43 × 10⁹ km</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🪐 3D Kepler Orbit Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 8.6 • Weight at Altitude h = R/2</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> पृथ्वी की सतह पर किसी वस्तु का भार <strong>63 N</strong> है। पृथ्वी की त्रिज्या की आधी ऊँचाई (<strong>h = R/2</strong>) पर पृथ्वी के कारण इस वस्तु पर गुरुत्वीय बल कितना होगा?
+              <div class="en-block"><strong>EN:</strong> A body weighs 63 N on the surface of the Earth. What is the gravitational force on it due to the Earth at a height equal to half the radius of the Earth (h = R/2)?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सटीक ऊँचाई सूत्र (बड़े h के लिए):</span> g_h = g / (1 + h/R)²<br>यहाँ h = R/2 ⇒ 1 + h/R = 1 + 0.5 = <strong>3/2</strong><br>g_h = g / (3/2)² = <strong>(4/9) g</strong><br><span class='step'>भार W_h = m g_h:</span> W_h = (4/9) × 63 N = 4 × 7 = <strong>28 N</strong><br><span class='ans-final'>✅ उत्तर: h = R/2 ऊँचाई पर भार = 28 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>g_h = g / (1 + h/R)² = g / (3/2)² = (4/9) g ⇒ W_h = (4/9) × 63 = <strong>28 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🌍 3D g vs r Cross-Section Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 8.7 • Weight Halfway Down to Center (Depth d = R/2)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> पृथ्वी को एकसमान घनत्व का गोला मानते हुए, यदि किसी वस्तु का पृथ्वी की सतह पर भार <strong>250 N</strong> है, तो पृथ्वी के केंद्र की ओर <strong>आधी गहराई (d = R/2)</strong> पर उसका भार कितना होगा?
+              <div class="en-block"><strong>EN:</strong> Assuming the Earth to be a sphere of uniform mass density, how much would a body weigh halfway down to the center of the Earth (d = R/2) if it weighed 250 N on the surface?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>गहराई सूत्र:</span> g_d = g (1 − d/R)<br>यहाँ d = R/2 ⇒ g_d = g (1 − ½) = <strong>0.5 g</strong><br><span class='step'>नया भार W_d:</span> 0.5 × 250 N = <strong>125 N</strong><br><span class='ans-final'>✅ उत्तर: आधी गहराई पर भार = 125 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>g_d = g(1 − d/R) = g(1 − 0.5) = 0.5g ⇒ W_d = 0.5 × 250 = <strong>125 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🌍 g vs Depth/Altitude Graph में चेक करें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 8.9 • Rocket Fired Vertically at 5 km/s</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> पृथ्वी की सतह से कोई रॉकेट <strong>5 km/s</strong> की चाल से ऊर्ध्वाधर ऊपर दागा जाता है। पृथ्वी पर वापस लौटने से पहले यह पृथ्वी की सतह से कितनी अधिकतम ऊँचाई तक जाएगा? (R = 6400 km, g = 9.8 m/s²)
+              <div class="en-block"><strong>EN:</strong> A rocket is fired from the Earth towards the Sun/space vertically with a speed of 5 km/s. How far from the Earth's surface does it go before returning? (R = 6400 km, g = 9.8 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>ऊर्जा संरक्षण (बड़ी ऊँचाई — g नियत नहीं है!):</span><br>½mv² − GMm/R = −GMm/(R + h) ⇒ ½v² = gR² [1/R − 1/(R+h)] = gRh / (R+h)<br><span class='step'>मान रखने पर:</span> h / (R + h) = v² / (2gR) = (5000)² / (2 × 9.8 × 6.4 × 10⁶) = 25 / 125.44 = <strong>0.1993</strong><br>⇒ h = 0.1993 R / (1 − 0.1993) = 0.2489 × 6400 km = <strong>1593 km</strong> (केंद्र से 7993 km)<br><span class='ans-final'>✅ उत्तर: सतह से अधिकतम ऊँचाई h ≈ 1593 km (≈ 1.6 × 10⁶ m)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>By energy conservation, h/(R+h) = v²/(2gR) = 0.1993 ⇒ h = (0.1993/0.8007) × 6400 = <strong>1593 km</strong> (7993 km from center).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🚀 3D Escape Rocket Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 8.10 • Escape Speed & Interstellar Residual Speed</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> पृथ्वी से किसी पिंड का पलायन वेग <strong>11.2 km/s</strong> है। यदि किसी पिंड को इसकी <strong>तीन गुनी चाल (3 v_e)</strong> से प्रक्षेपित किया जाए, तो पृथ्वी से बहुत दूर (अंतरतारकीय अंतरिक्ष में) उसकी चाल क्या होगी?
+              <div class="en-block"><strong>EN:</strong> The escape speed from Earth is 11.2 km/s. A body is projected with thrice this speed (3 v_e). What is the speed of the body far away from the Earth?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>ऊर्जा संरक्षण सूत्र (अवशिष्ट वेग):</span> ½mv_∞² = ½mv² − ½mv_e² ⇒ <strong>v_∞ = √(v² − v_e²)</strong><br><span class='step'>v = 3 v_e रखने पर:</span> v_∞ = √(9 v_e² − v_e²) = √8 · v_e = 2√2 × 11.2 = 2.828 × 11.2 = <strong>31.68 km/s</strong><br><span class='ans-final'>✅ उत्तर: अंतरिक्ष में चाल v_∞ ≈ 31.7 km/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v_∞ = √(v² − v_e²) = √(9v_e² − v_e²) = √8 · v_e = 2.828 × 11.2 = <strong>31.7 km/s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🚀 Escape Velocity Lab में v > v_e टेस्ट करें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 8.11 • Energy to Shift Satellite from 2R to 4R</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>400 kg</strong> का कोई उपग्रह पृथ्वी के परितः <strong>2R_E</strong> त्रिज्या की वृत्ताकार कक्षा में परिक्रमा कर रहा है। इसे <strong>4R_E</strong> त्रिज्या की कक्षा में स्थानांतरित करने के लिए कितनी ऊर्जा (ΔE) की आवश्यकता होगी? KE व PE में परिवर्तन भी बताएं। (g = 9.8 m/s², R_E = 6.4 × 10⁶ m)
+              <div class="en-block"><strong>EN:</strong> A 400 kg satellite is in a circular orbit of radius 2R_E about the Earth. How much energy is required to transfer it to a circular orbit of radius 4R_E? What are the changes in KE and PE?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>कुल कक्षीय ऊर्जा E = −GMm/(2r) = −mgR²/(2r):</span><br>ΔE = E₂ − E₁ = (mgR²/2) [1/(2R) − 1/(4R)] = (mgR/2)(1/4) = <strong>mgR / 8</strong><br>= (400 × 9.8 × 6.4 × 10⁶) / 8 = <strong>3.14 × 10⁹ J</strong><br><span class='step'>ऊर्जा संबंध (E = −K = U/2):</span><br>• गतिज ऊर्जा में परिवर्तन: ΔK = −ΔE = <strong>−3.14 × 10⁹ J</strong> (घटती है!)<br>• स्थितिज ऊर्जा में परिवर्तन: ΔU = +2ΔE = <strong>+6.27 × 10⁹ J</strong> (बढ़ती है!)<br><span class='ans-final'>✅ उत्तर: ΔE = 3.14 × 10⁹ J | ΔK = −3.14×10⁹ J | ΔU = +6.27×10⁹ J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>ΔE = mgR/8 = <strong>3.14 × 10⁹ J</strong>; ΔK = −ΔE = <strong>−3.14 × 10⁹ J</strong>; ΔU = 2ΔE = <strong>+6.27 × 10⁹ J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🛰️ 3D Satellite Orbit & Energy Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: बृहस्पति के उपग्रह Io का परिक्रमण काल 1.769 दिन व कक्षीय त्रिज्या 4.22 × 10⁸ m है। बृहस्पति का द्रव्यमान पृथ्वी से लगभग कितने गुना है? (उत्तर: ~317 गुना)<div class="en-block">Jupiter's moon Io has period 1.769 days and orbital radius 4.22 × 10⁸ m. Estimate Jupiter's mass in terms of Earth's mass. (Ans: ~317×)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + DUAL-SATELLITE KEPLER LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Dual-Satellite Kepler Lab)</h2><div class="en-sub">High-Yield Gravitation PYQs • Interactive r₁ vs r₂ Orbital Period &amp; Speed Comparator</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="dual-sat-card" id="dualSatSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🛰️ NEET Visual Lab: Two Satellites (h₁=R vs h₂=7R ⇒ T₂ = 8 T₁!)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">ऊँचाई h₁ व h₂ बदलकर देखें कि <strong>r = R + h</strong> लेने से T₂/T₁ = (r₂/r₁)^(3/2) कैसे बदलता है (नीला उपग्रह 8 चक्कर में और नारंगी 1 चक्कर में!)।</p>
+          <div class="ctrl-row" style="margin-bottom:6px;">
+            <label style="min-width:110px;">ऊँचाई h₁ (Blue):</label>
+            <input type="range" id="dsH1" min="0.5" max="3" step="0.5" value="1" oninput="drawDualSatSim()">
+            <span class="val-pill" id="dsH1Val">1.0 R (r₁=2R)</span>
+          </div>
+          <div class="ctrl-row" style="margin-bottom:8px;">
+            <label style="min-width:110px;">ऊँचाई h₂ (Orange):</label>
+            <input type="range" id="dsH2" min="2" max="9" step="1" value="7" oninput="drawDualSatSim()">
+            <span class="val-pill" id="dsH2Val">7.0 R (r₂=8R)</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>आवर्तकाल T₂ / T₁</small><strong id="dsTrat" style="color:var(--yellow)">8.00×</strong></div>
+            <div class="readout-item"><small>चाल अनुपात v₁ / v₂</small><strong id="dsVrat" style="color:var(--green)">2.00×</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="dualSatCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="dsPlayBtn" onclick="toggleDsPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepDs(-15)">⏮</button>
+            <input type="range" id="dsScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubDs(this.value)">
+            <button class="sc-btn" onclick="stepDs(15)">⏭</button>
+            <span class="sc-lbl" id="dsScrubLbl">Outer: 0°</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch7NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch7NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch7NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch7NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Same Drop in g: Depth d = 2h Rule</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> (a) पृथ्वी की सतह से <strong>32 km</strong> की ऊँचाई पर g में 1% की कमी आती है। किस <strong>गहराई (d)</strong> पर g में उतनी ही 1% कमी आएगी? (b) किस ऊँचाई पर g सतह का <strong>¼ (25%)</strong> रह जाएगा?
+              <div class="en-block"><strong>EN:</strong> (a) At altitude 32 km, g drops by 1%. At what depth d below the surface does g drop by the same 1%? (b) At what height h does g drop to 1/4th of its surface value?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) छोटे h व d के लिए (h, d ≪ R):</span> g(1 − 2h/R) = g(1 − d/R) ⇒ <strong>d = 2h</strong><br>अतः d = 2 × 32 km = <strong>64 km</strong><br><span class='step'>(b) g_h = g / 4 के लिए सटीक सूत्र:</span> g / (1 + h/R)² = g / 4 ⇒ 1 + h/R = 2 ⇒ <strong>h = R = 6400 km</strong><br><span class='ans-final'>✅ उत्तर: (a) d = 64 km | (b) h = R = 6400 km</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) For small h, d = 2h = <strong>64 km</strong>. (b) (1 + h/R)² = 4 ⇒ h = <strong>R = 6400 km</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🌍 g vs Altitude/Depth Lab में चेक करें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Null Point Between Earth & Moon (81 : 1 Mass Ratio)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> पृथ्वी का द्रव्यमान चंद्रमा के द्रव्यमान का <strong>81 गुना</strong> है और उनके केंद्रों के बीच की दूरी <strong>d = 3.84 × 10⁵ km</strong> है। पृथ्वी के केंद्र से कितनी दूरी पर कुल गुरुत्वीय क्षेत्र शून्य (<strong>Null Point</strong>) होगा?
+              <div class="en-block"><strong>EN:</strong> Earth's mass is 81 times the Moon's mass and distance between their centers is 3.84 × 10⁵ km. At what distance from Earth's center is the net gravitational field zero?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET सीधा शॉर्टकट (x = d / [1 + √(M₂/M₁)]):</span><br>चंद्रमा (M) से दूरी x_m = d / (1 + √81) = d / (1 + 9) = <strong>d / 10 = 38,400 km</strong><br>पृथ्वी (81M) से दूरी x_e = d − d/10 = <strong>(9/10) d = 3.456 × 10⁵ km</strong><br><span class='ans-final'>✅ उत्तर: पृथ्वी से 9d/10 = 3.456 × 10⁵ km (चंद्रमा से 38,400 km)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>From Moon: x_m = d/(1 + √81) = d/10 = <strong>38,400 km</strong>. From Earth: 9d/10 = <strong>3.456 × 10⁵ km</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">🧲 3D Null-Point Explorer खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Planet Scaling (2× Mass, ½ Radius → g & v_e)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> यदि किसी ग्रह का द्रव्यमान पृथ्वी के द्रव्यमान का <strong>दोगुना (2M)</strong> तथा त्रिज्या पृथ्वी की त्रिज्या की <strong>आधी (R/2)</strong> हो, तो उस ग्रह पर (a) गुरुत्वीय त्वरण g_p तथा (b) पलायन वेग v_ep ज्ञात करें। (पृथ्वी पर v_e = 11.2 km/s)
+              <div class="en-block"><strong>EN:</strong> If a planet has twice the mass (2M) and half the radius (R/2) of Earth, find (a) acceleration due to gravity g_p and (b) escape speed v_ep on that planet. (v_e Earth = 11.2 km/s)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) g = GM/R² ⇒ g ∝ M/R²:</span> g_p / g = (2M/M) × (R / (R/2))² = 2 × 4 = <strong>8 ⇒ g_p = 8g</strong><br><span class='step'>(b) v_e = √(2GM/R) ⇒ v_e ∝ √(M/R):</span> v_ep / v_e = √(2 / 0.5) = √4 = <strong>2</strong><br>⇒ v_ep = 2 × 11.2 = <strong>22.4 km/s</strong><br><span class='ans-final'>✅ उत्तर: g_p = 8g | v_ep = 22.4 km/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>g_p/g = 2/(0.5)² = <strong>8 ⇒ 8g</strong>; v_ep/v_e = √(2/0.5) = 2 ⇒ <strong>22.4 km/s</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Trap PYQ • Two Satellites at Heights R and 7R</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> दो उपग्रह पृथ्वी की सतह से क्रमशः <strong>h₁ = R</strong> तथा <strong>h₂ = 7R</strong> की ऊँचाई पर वृत्ताकार कक्षाओं में घूम रहे हैं। उनके (a) परिक्रमण कालों का अनुपात T₂ : T₁ तथा (b) कक्षीय चालों का अनुपात v₁ : v₂ ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Two satellites orbit Earth at altitudes h₁ = R and h₂ = 7R above the surface. Find (a) ratio of their time periods T₂ : T₁ and (b) ratio of their orbital speeds v₁ : v₂.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>⚠️ NEET जाल से बचें (कक्षीय त्रिज्या r = R + h लें, केवल h नहीं!):</span><br>r₁ = R + R = <strong>2R</strong> | r₂ = R + 7R = <strong>8R</strong> ⇒ अनुपात r₂ / r₁ = <strong>4</strong><br><span class='step'>(a) T² ∝ r³:</span> T₂ / T₁ = (r₂ / r₁)^(3/2) = 4^(3/2) = (√4)³ = <strong>8 : 1</strong><br><span class='step'>(b) v_o ∝ 1/√r:</span> v₁ / v₂ = √(r₂ / r₁) = √4 = <strong>2 : 1</strong><br><span class='ans-final'>✅ उत्तर: T₂ : T₁ = 8 : 1 | v₁ : v₂ = 2 : 1</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Orbital radii r₁ = R+R = 2R, r₂ = R+7R = 8R (ratio 4). T₂/T₁ = 4^(3/2) = <strong>8</strong>; v₁/v₂ = √4 = <strong>2</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToDualSatSim()">🛰️ ऊपर 3D Dual-Satellite Kepler Lab पर लाइव देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Exact Work to Lift Mass m to Height h = R & 2R</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> पृथ्वी की सतह से m = 100 kg द्रव्यमान को <strong>h = R</strong> ऊँचाई तक उठाने में किया गया कार्य W₁ तथा <strong>h = 2R</strong> तक उठाने में कार्य W₂ ज्ञात करें (g = 10 m/s², R = 6400 km)। अनुपात W₂ : W₁ क्या होगा?
+              <div class="en-block"><strong>EN:</strong> Find exact work W₁ to lift 100 kg from Earth's surface to height h = R, and W₂ to lift it to h = 2R (g = 10, R = 6400 km). Also find ratio W₂ : W₁.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सटीक सूत्र ΔU = mgh / (1 + h/R):</span><br>• h = R पर: W₁ = mgR / (1 + 1) = <strong>½ mgR</strong> = 0.5 × 100 × 10 × 6.4×10⁶ = <strong>3.2 × 10⁹ J</strong><br>• h = 2R पर: W₂ = mg(2R) / (1 + 2) = <strong>(2/3) mgR</strong><br>• अनुपात: W₂ / W₁ = (2/3) / (1/2) = <strong>4 : 3</strong><br><span class='ans-final'>✅ उत्तर: W₁ = ½mgR = 3.2×10⁹ J | W₂ : W₁ = 4 : 3</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Using ΔU = mgh/(1+h/R): W₁ = <strong>½mgR = 3.2×10⁹ J</strong>; W₂ = (2/3)mgR ⇒ W₂/W₁ = <strong>4/3</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🕳️ 3D Potential Well Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Kepler 2nd Law (Perihelion vs Aphelion Speed)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> सूर्य के चारों ओर दीर्घवृत्तीय कक्षा में घूमते एक ग्रह की अधिकतम दूरी (Aphelion, r₂) उसकी न्यूनतम दूरी (Perihelion, r₁) की <strong>3 गुनी</strong> है (r₂ = 3r₁)। यदि उपसौर पर चाल <strong>v₁ = 60 km/s</strong> हो, तो अपसौर पर चाल (v₂) तथा उत्केंद्रता (e) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A planet orbits the Sun with aphelion distance r₂ = 3 r₁ (perihelion). If its speed at perihelion is 60 km/s, find its speed v₂ at aphelion and the orbital eccentricity e.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>कोणीय संवेग संरक्षण (m v₁ r₁ = m v₂ r₂):</span><br>v₂ = v₁ × (r₁ / r₂) = 60 × (1/3) = <strong>20 km/s</strong><br><span class='step'>उत्केंद्रता (Eccentricity e):</span> e = (r_max − r_min) / (r_max + r_min) = (3 − 1) / (3 + 1) = 2/4 = <strong>0.50</strong><br><span class='ans-final'>✅ उत्तर: v₂ = 20 km/s | उत्केंद्रता e = 0.50</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>By L conservation, v₂ = v₁(r₁/r₂) = 60/3 = <strong>20 km/s</strong>; eccentricity e = (3−1)/(3+1) = <strong>0.50</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🪐 Kepler Lab में e=0.50 सेट करके देखें (Slide 1)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: यदि पृथ्वी के निकट उपग्रह की चाल 41.4% (अर्थात् √2 गुना) बढ़ा दी जाए, तो उपग्रह का क्या होगा? (उत्तर: पलायन कर जाएगा!)<div class="en-block">NEET Challenge: If a near-Earth satellite's speed is increased by 41.4% (√2 times), what happens to it? (Ans: It escapes Earth's gravity!)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व प्रैक्टिकल वाइवा (Conceptual &amp; Viva Q&amp;A)</h2><div class="en-sub">Moon Atmosphere • ISS Weightlessness • Geostationary Plane • Earth Tunnel SHM</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Space/Lab Viva Model Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch7Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch7Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch7Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch7Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Moon Has No Atmosphere</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> चंद्रमा पर कोई <strong>वायुमंडल (Atmosphere)</strong> क्यों नहीं है, जबकि पृथ्वी पर घना वायुमंडल मौजूद है?
+              <div class="en-block"><strong>EN:</strong> Why does the Moon have no atmosphere while Earth retains a dense atmosphere?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            चंद्रमा पर पलायन वेग केवल <strong>2.38 km/s</strong> है, जो गैस के अणुओं की वर्ग-माध्य-मूल चाल (v_rms ≈ 2.5 km/s) से कम है — इसलिए सभी गैसें चंद्रमा के गुरुत्व से पलायन कर अंतरिक्ष में भाग गईं। पृथ्वी पर v_e = <strong>11.2 km/s</strong> बहुत अधिक होने से गैसें बंधी रहती हैं।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Escape speed on the Moon (~2.38 km/s) is less than the rms thermal speed of gas molecules, so gases escaped into space. On Earth (11.2 km/s), gases remain gravitationally bound.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT / NEET • Weightlessness in ISS (Is Gravity Zero in Space?)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> अंतरिक्ष स्टेशन (ISS) में अंतरिक्ष यात्री <strong>भारहीनता (Weightlessness)</strong> क्यों अनुभव करते हैं? क्या वहाँ पृथ्वी का गुरुत्वाकर्षण शून्य होता है?
+              <div class="en-block"><strong>EN:</strong> Why do astronauts feel weightless inside the International Space Station (ISS)? Is Earth's gravity zero there?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>नहीं! गुरुत्वाकर्षण शून्य नहीं है</strong> (400 km ऊँचाई पर भी g ≈ 8.7 m/s² होता है!)।<br>• भारहीनता इसलिए होती है क्योंकि उपग्रह और यात्री दोनों पृथ्वी की ओर <strong>सतत मुक्त पतन (Continuous Free Fall)</strong> में हैं, जिससे फर्श की अभिलंब प्रतिक्रिया <strong>N = m(g − g) = 0</strong> हो जाती है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>No! Gravity is NOT zero</strong> (~8.7 m/s² at 400 km).<br>• Both astronaut and station are in continuous free fall towards Earth, making normal reaction <strong>N = 0</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Geostationary Satellite Must Be in Equatorial Plane</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> किसी <strong>भू-स्थायी उपग्रह (Geostationary Satellite)</strong> को भारत (जैसे पटना या दिल्ली) के ठीक ऊपर स्थिर क्यों नहीं रखा जा सकता?
+              <div class="en-block"><strong>EN:</strong> Why can't a geostationary satellite be parked directly overhead above Patna or New Delhi?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            किसी भी उपग्रह की कक्षा का तल सदैव <strong>पृथ्वी के केंद्र</strong> से होकर गुजरता है। पृथ्वी के साथ 24 घंटे में ठीक एक चक्कर लगाकर स्थिर दिखने के लिए कक्षा का <strong>विषुवत तल (Equatorial Plane, 0° अक्षांश)</strong> में होना अनिवार्य है; दिल्ली/पटना ~25°–28°N पर हैं।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Every orbital plane must pass through Earth's center. To stay stationary over one spot, the orbit must lie strictly in the <strong>equatorial plane (0° latitude)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Classic • Tunnel Through Earth's Diameter (SHM)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> यदि पृथ्वी के आर-पार व्यास के अनुदिश एक सुरंग खोदकर उसमें एक गेंद गिरा दी जाए, तो गेंद की गति कैसी होगी और उसका आवर्तकाल कितना होगा?
+              <div class="en-block"><strong>EN:</strong> If a ball is dropped into a straight tunnel dug along Earth's diameter, what type of motion will it execute and what is its time period?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            केंद्र से दूरी r पर त्वरण <strong>a = −(g/R) r</strong> (अर्थात् a ∝ −r) होता है। अतः गेंद केंद्र के परितः <strong>सरल आवर्त गति (SHM)</strong> करेगी और इसका आवर्तकाल <strong>T = 2π√(R/g) ≈ 84.6 मिनट</strong> होगा (निकटवर्ती उपग्रह के बराबर!)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since a = −(g/R)r ∝ −r, the ball executes <strong>Simple Harmonic Motion (SHM)</strong> with time period <strong>T = 2π√(R/g) ≈ 84.6 min</strong> (same as a surface-skimming satellite!).</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Does Satellite Speed Increase When Drag Slows It?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> जब वायुमंडलीय घर्षण (Drag) के कारण किसी उपग्रह की कुल ऊर्जा घटती है, तो उसकी <strong>कक्षीय चाल घटने की बजाय बढ़ क्यों जाती है</strong>? (Satellite Paradox)
+              <div class="en-block"><strong>EN:</strong> When atmospheric drag reduces a satellite's total energy, why does its orbital speed actually INCREASE?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            कुल ऊर्जा <strong>E = −GMm/(2r)</strong> घटने (अधिक ऋणात्मक होने) पर कक्षीय त्रिज्या <strong>r घटती</strong> है। चूँकि <strong>v_o = √(GM/r)</strong> और <strong>K = −E</strong>, निचली कक्षा में गिरते समय स्थितिज ऊर्जा (U) का आधा भाग गतिज ऊर्जा बढ़ा देता है ⇒ <strong>चाल बढ़ जाती है!</strong>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Loss of energy reduces orbital radius r. Since v_o = √(GM/r) and K = −E, falling to a lower orbit converts half of lost PE into KE, making the satellite move <strong>faster</strong>!</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Viva • Value of g Inside a Hollow Spherical Shell</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एकसमान खोखले गोलीय कोश (Hollow Spherical Shell) के अंदर किसी भी बिंदु पर <strong>गुरुत्वीय क्षेत्र E</strong> तथा <strong>गुरुत्वीय विभव V</strong> का मान क्या होता है?
+              <div class="en-block"><strong>EN:</strong> What are the values of gravitational field E and gravitational potential V at any point inside a uniform hollow spherical shell?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>गुरुत्वीय क्षेत्र E = 0</strong> (अंदर कोई भी द्रव्यमान शून्य बल अनुभव करेगा — Shell Theorem!)।<br>• <strong>गुरुत्वीय विभव V = −GM/R (नियत, शून्य नहीं!)</strong> — सतह के विभव के बराबर।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Field E = 0</strong> everywhere inside.<br>• <strong>Potential V = −GM/R (constant, NOT zero!)</strong> equal to its surface value.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व वाइवा प्रश्न-उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual & viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 7 (गुरुत्वाकर्षण) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं (इसी के साथ Class 11 Part 1 पूर्ण होगा!)।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 7 (completing Class 11 Part 1!).</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 7: Gravitation — Part 1 Final Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch7Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch7_gravitation_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: 3D KEPLER ELLIPTICAL ORBIT & EQUAL-AREA SWEEPER (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let kpAng = 0, kpPlaying = true;
+  function setKepEcc(e) { document.getElementById('kpE').value = e; drawKepSim(); }
+  function toggleKpPlay() { kpPlaying = !kpPlaying; syncPlayBtn('kpPlayBtn', kpPlaying); }
+  function scrubKp(deg) { kpPlaying = false; syncPlayBtn('kpPlayBtn', false); kpAng = +deg; drawKepSim(); }
+  function stepKp(d) { const nv = (Math.round(kpAng) + d + 360) % 360; document.getElementById('kpScrub').value = nv; scrubKp(nv); }
+  function drawKepSim() {
+    const e = +document.getElementById('kpE').value, aAU = +document.getElementById('kpA').value;
+    const th = kpAng * Math.PI / 180; // 0 = perihelion (right focus), 180 = aphelion (left)
+    const rAU = (aAU * (1 - e * e)) / (1 + e * Math.cos(th));
+    const vRef = 30 / Math.sqrt(aAU); // Earth ~30 km/s at 1 AU
+    const vNow = vRef * Math.sqrt(2 * aAU / rAU - 1);
+    const T_yr = Math.pow(aAU, 1.5);
+
+    document.getElementById('kpEVal').textContent = 'e = ' + e.toFixed(2);
+    document.getElementById('kpAVal').textContent = aAU.toFixed(1) + ' AU';
+    document.getElementById('kpR').textContent = rAU.toFixed(2) + ' AU';
+    document.getElementById('kpV').textContent = vNow.toFixed(1) + ' km/s';
+    document.getElementById('kpT').textContent = T_yr.toFixed(2) + ' yr';
+    const dInt = Math.round(kpAng % 360);
+    const lbl = dInt < 20 || dInt > 340 ? ' (Peri)' : (Math.abs(dInt - 180) < 20 ? ' (Aph)' : '');
+    document.getElementById('kpScrub').value = dInt;
+    document.getElementById('kpScrubLbl').textContent = `θ = ${dInt}°${lbl}`;
+
+    const c = document.getElementById('kepCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    const cx = c.width * 0.50, cy = c.height * 0.52;
+    const aPx = Math.min(200, c.width * 0.36), bPx = aPx * Math.sqrt(1 - e * e), fOff = aPx * e;
+    const sunX = cx + fOff, sunY = cy;
+
+    // Ellipse Orbit
+    ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, aPx, bPx, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Two Equal-Area Reference Wedges (Perihelion vs Aphelion!)
+    const drawWedge = (angA, angB, col) => {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(sunX, sunY);
+      for (let i = 0; i <= 16; i++) {
+        const ang = angA + (angB - angA) * (i / 16);
+        const rr = (aPx * (1 - e * e)) / (1 + e * Math.cos(ang));
+        ctx.lineTo(sunX + rr * Math.cos(ang), sunY - rr * Math.sin(ang));
+      }
+      ctx.closePath(); ctx.fill();
+    };
+    const dPeri = 0.42, dAph = dPeri * ((1 - e) / (1 + e)) ** 2; // exact equal area dA = 0.5 r^2 dtheta!
+    drawWedge(-dPeri / 2, dPeri / 2, 'rgba(52, 211, 153, 0.28)');
+    drawWedge(Math.PI - dAph / 2, Math.PI + dAph / 2, 'rgba(52, 211, 153, 0.28)');
+
+    // Glowing Sun at Right Focus
+    const sg = ctx.createRadialGradient(sunX, sunY, 3, sunX, sunY, 18);
+    sg.addColorStop(0, '#fef08a'); sg.addColorStop(0.5, '#f59e0b'); sg.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sunX, sunY, 18, 0, Math.PI * 2); ctx.fill();
+
+    // Planet Position at True Anomaly th
+    const rPx = (aPx * (1 - e * e)) / (1 + e * Math.cos(th));
+    const px = sunX + rPx * Math.cos(th), py = sunY - rPx * Math.sin(th);
+    ctx.strokeStyle = 'rgba(250,204,21,0.5)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
+
+    const pg = ctx.createRadialGradient(px - 3, py - 3, 2, px, py, 9);
+    pg.addColorStop(0, '#7dd3fc'); pg.addColorStop(1, '#0369a1');
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('Green Areas = Equal (Δt equal!)', 12, 20);
+    ctx.fillStyle = '#facc15'; ctx.fillText('Perihelion (Fast!)', cx + aPx - 85, cy + bPx + 14);
+    ctx.fillStyle = '#94a3b8'; ctx.fillText('Aphelion (Slow)', cx - aPx - 10, cy + bPx + 14);
+  }
+
+  // ============================================================================
+  // SIM 2: 3D TWO-BODY GRAVITY & NULL-POINT EXPLORER (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let nlPlaying = false;
+  function setNullPreset(m1, m2) {
+    document.getElementById('nlM1').value = m1; document.getElementById('nlM2').value = m2;
+    const xExact = Math.round(100 / (1 + Math.sqrt(m2 / m1)));
+    document.getElementById('nlScrub').value = Math.min(90, Math.max(10, xExact));
+    drawNullSim();
+  }
+  function toggleNlPlay() {
+    const sl = document.getElementById('nlScrub');
+    if (!nlPlaying && +sl.value >= 90) sl.value = 10;
+    nlPlaying = !nlPlaying; syncPlayBtn('nlPlayBtn', nlPlaying, '▶ Scan');
+  }
+  function scrubNl(v) { nlPlaying = false; syncPlayBtn('nlPlayBtn', false, '▶ Scan'); drawNullSim(); }
+  function stepNl(d) { const sl = document.getElementById('nlScrub'); sl.value = Math.max(10, Math.min(90, (+sl.value) + d)); scrubNl(sl.value); }
+  function drawNullSim() {
+    const M1 = +document.getElementById('nlM1').value, M2 = +document.getElementById('nlM2').value;
+    const xf = (+document.getElementById('nlScrub').value) / 100; // 0.10 to 0.90
+    const xNull = 1 / (1 + Math.sqrt(M2 / M1));
+    const F1 = M1 / (xf * xf), F2 = M2 / ((1 - xf) * (1 - xf)), Fnet = F2 - F1;
+    const atNull = Math.abs(xf - xNull) < 0.015;
+
+    document.getElementById('nlM1Val').textContent = M1 + ' M';
+    document.getElementById('nlM2Val').textContent = M2 + ' M';
+    document.getElementById('nlExact').textContent = xNull.toFixed(3) + ' d';
+    document.getElementById('nlScrubLbl').textContent = 'x = ' + xf.toFixed(2) + ' d';
+    document.getElementById('nlFnet').textContent = atNull ? '✅ ZERO! (NULL POINT)' : (Fnet < 0 ? '← Pull to M₁' : 'Pull to M₂ →');
+    document.getElementById('nlFnet').style.color = atNull ? 'var(--green)' : 'var(--yellow)';
+
+    const c = document.getElementById('nullCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    const xL = 62, xR = c.width - 62, midY = c.height * 0.54, span = xR - xL;
+    ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(xL, midY); ctx.lineTo(xR, midY); ctx.stroke(); ctx.setLineDash([]);
+
+    // Body M1 (Earth-like Blue) & Body M2 (Moon-like Silver)
+    const r1 = 18 + Math.sqrt(M1) * 2.2, r2 = 14 + Math.sqrt(M2) * 2.2;
+    const g1 = ctx.createRadialGradient(xL - 6, midY - 6, 3, xL, midY, r1);
+    g1.addColorStop(0, '#7dd3fc'); g1.addColorStop(1, '#0369a1');
+    ctx.fillStyle = g1; ctx.beginPath(); ctx.arc(xL, midY, r1, 0, Math.PI * 2); ctx.fill();
+    const g2 = ctx.createRadialGradient(xR - 4, midY - 4, 2, xR, midY, r2);
+    g2.addColorStop(0, '#e2e8f0'); g2.addColorStop(1, '#475569');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(xR, midY, r2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('M₁=' + M1, xL, midY + r1 + 16); ctx.fillText('M₂=' + M2, xR, midY + r2 + 16); ctx.textAlign = 'left';
+
+    // Exact Null Point Star
+    const nPx = xL + xNull * span;
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(nPx, 36); ctx.lineTo(nPx, c.height - 22); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`★ Null (${xNull.toFixed(2)}d)`, nPx - 44, 28);
+
+    // Movable Test Mass m at xf + Force Arrows F1 (left) & F2 (right)
+    const mx = xL + xf * span;
+    const l1 = Math.min(72, 16 + Math.log1p(F1) * 10), l2 = Math.min(72, 16 + Math.log1p(F2) * 10);
+    drawArrow(ctx, mx, midY, mx - l1, midY, '#38bdf8', 3, 'F₁');
+    drawArrow(ctx, mx, midY, mx + l2, midY, '#fb7185', 3, 'F₂');
+    ctx.fillStyle = atNull ? '#34d399' : '#facc15';
+    ctx.beginPath(); ctx.arc(mx, midY, 8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ============================================================================
+  // SIM 3: 3D EARTH CROSS-SECTION + DYNAMIC RESIZABLE g vs r GRAPH
+  // ============================================================================
+  let grPlaying = false;
+  function setGrMax(val) { document.getElementById('grRMax').value = val; drawGSim(); }
+  function toggleGrPlay() {
+    const sl = document.getElementById('grScrub');
+    if (!grPlaying && +sl.value >= 100) sl.value = 0;
+    grPlaying = !grPlaying; syncPlayBtn('grPlayBtn', grPlaying, '▶ Launch Probe');
+  }
+  function scrubG(v) { grPlaying = false; syncPlayBtn('grPlayBtn', false, '▶ Launch Probe'); document.getElementById('grScrub').value = v; drawGSim(); }
+  function stepGr(d) { const sl = document.getElementById('grScrub'); sl.value = Math.max(0, Math.min(100, (+sl.value) + d)); scrubG(sl.value); }
+  function drawGSim() {
+    const rMax = Math.max(2, +document.getElementById('grRMax').value || 4);
+    const pct = (+document.getElementById('grScrub').value) / 100;
+    const rRat = pct * rMax; // r / R_E
+    const gRat = rRat <= 1 ? rRat : (1 / (rRat * rRat));
+    const gVal = 9.8 * gRat;
+
+    document.getElementById('grScrubLbl').textContent = `r = ${rRat.toFixed(2)} R`;
+    document.getElementById('grPos').textContent = rRat < 0.03 ? '0 (Center!)' : (Math.abs(rRat - 1) < 0.04 ? '1.00 R (Surface Peak!)' : (rRat < 1 ? `Depth d=${(1-rRat).toFixed(2)}R` : `Alt h=${(rRat-1).toFixed(2)}R`));
+    document.getElementById('grVal').textContent = gVal.toFixed(2) + ' m/s²';
+    document.getElementById('grWt').textContent = (100 * gRat).toFixed(1) + ' N';
+
+    const c = document.getElementById('gCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 34%: 3D Earth Cross-Section (Inner Core, Mantle, Crust)
+    const ex = c.width * 0.17, ey = c.height * 0.54, eR = 54;
+    ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(ex, ey, eR, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(ex, ey, eR * 0.65, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ex, ey, eR * 0.30, 0, Math.PI * 2); ctx.fill();
+    // Tunnel & Probe Dot
+    const pX = ex + Math.min(rRat, 1.85) * eR;
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + 1.85 * eR, ey); ctx.stroke();
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(pX, ey, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Earth Cutaway', ex - 36, ey + eR + 18);
+
+    // Right 60%: Classic NCERT g vs r Graph (Linear inside, 1/r^2 outside!)
+    const ox = c.width * 0.42, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 24;
+    const gx = (rr) => ox + (rr / rMax) * gw, gy = (gr) => oy - gr * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= rMax; i++) {
+      const lx = gx(i); ctx.beginPath(); ctx.moveTo(lx, 20); ctx.lineTo(lx, oy); ctx.stroke();
+      ctx.fillText(i === 0 ? '0' : i + 'R', lx - 6, oy + 14);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 6, oy); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('g (9.8)', ox - 38, 22);
+
+    // Linear segment (0 -> R): g proportional to r
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(gx(0), gy(0)); ctx.lineTo(gx(1), gy(1)); ctx.stroke();
+    // 1/r^2 curve (R -> rMax)
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const rr = 1 + (i / 50) * (rMax - 1);
+      if (i === 0) ctx.moveTo(gx(rr), gy(1 / (rr * rr))); else ctx.lineTo(gx(rr), gy(1 / (rr * rr)));
+    }
+    ctx.stroke();
+
+    // Live Probe Marker on Curve
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(gx(rRat), gy(gRat), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Inside: g ∝ r', gx(0.15), oy - 8);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('Outside: g ∝ 1/r²', gx(1.3), 32);
+  }
+
+  // ============================================================================
+  // SIM 4: 3D GRAVITY POTENTIAL WELL & EXACT LIFTING WORK LAB
+  // ============================================================================
+  let ptPlaying = false;
+  function togglePtPlay() {
+    const sl = document.getElementById('ptScrub');
+    if (!ptPlaying && +sl.value >= 100) sl.value = 0;
+    ptPlaying = !ptPlaying; syncPlayBtn('ptPlayBtn', ptPlaying, '▶ Lift Mass');
+  }
+  function scrubPot(v) { ptPlaying = false; syncPlayBtn('ptPlayBtn', false, '▶ Lift Mass'); document.getElementById('ptScrub').value = v; drawPotSim(); }
+  function stepPt(d) { const sl = document.getElementById('ptScrub'); sl.value = Math.max(0, Math.min(100, (+sl.value) + d)); scrubPot(sl.value); }
+  function drawPotSim() {
+    const hMax = Math.max(1, +document.getElementById('ptHMax').value || 4);
+    const pct = (+document.getElementById('ptScrub').value) / 100;
+    const h = pct * hMax, r = 1 + h; // in units of R
+    const U = -1 / r, dU = h / (1 + h); // in units of mgR
+
+    document.getElementById('ptH').textContent = h.toFixed(2) + ' R';
+    document.getElementById('ptU').textContent = U.toFixed(2) + ' mgR';
+    document.getElementById('ptW').textContent = '+' + dU.toFixed(2) + ' mgR';
+    document.getElementById('ptScrubLbl').textContent = 'h = ' + h.toFixed(2) + ' R';
+
+    const c = document.getElementById('potCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    const ox = 56, topY = 30, botY = c.height - 24, gw = c.width - ox - 20, gh = botY - topY;
+    const rMax = 1 + hMax;
+    const gx = (rr) => ox + ((rr - 1) / hMax) * gw;
+    const gy = (uv) => topY + (-uv) * gh; // uv in [-1, 0], 0 at topY, -1 at botY
+
+    // Zero Energy Line (r = infinity) at top!
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(ox, topY); ctx.lineTo(ox + gw, topY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, topY); ctx.lineTo(ox, botY + 6); ctx.stroke();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('U = 0 (Escape Level, r → ∞)', ox + 8, topY - 8);
+    ctx.fillStyle = '#94a3b8'; ctx.fillText('−mgR', 8, botY); ctx.fillText('0', 36, topY + 4);
+
+    // Potential Well Curve U = -1/r
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const rr = 1 + (i / 50) * hMax;
+      if (i === 0) ctx.moveTo(gx(rr), gy(-1 / rr)); else ctx.lineTo(gx(rr), gy(-1 / rr));
+    }
+    ctx.stroke();
+
+    // Vertical ΔU arrow from surface (-1) up to U(r)
+    const curX = gx(r), curY = gy(U);
+    drawArrow(ctx, curX, botY, curX, curY, '#facc15', 3, 'ΔU=' + dU.toFixed(2));
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(curX, curY, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('Surface (R)', ox - 18, botY + 16); ctx.fillText('r = ' + rMax + 'R', ox + gw - 36, botY + 16);
+  }
+
+  // ============================================================================
+  // SIM 5: 3D ESCAPE VELOCITY ROCKET LAUNCH LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  const escPlanets = {
+    earth: { name: 'Earth', ve: 11.2, R: 6400, col: '#0284c7' },
+    moon: { name: 'Moon', ve: 2.38, R: 1740, col: '#94a3b8' },
+    mars: { name: 'Mars', ve: 5.0, R: 3390, col: '#ea580c' }
+  };
+  let esPlanet = 'earth', esProg = 0.5, esPlaying = false;
+  function setEscPlanet(p) {
+    esPlanet = p;
+    ['earth', 'moon', 'mars'].forEach(k => document.getElementById('plTab_' + k).classList.toggle('active', k === p));
+    document.getElementById('esV').value = escPlanets[p].ve;
+    drawEscSim();
+  }
+  function toggleEsPlay() { if (!esPlaying && esProg >= 1) esProg = 0; esPlaying = !esPlaying; syncPlayBtn('esPlayBtn', esPlaying, '▶ Launch!'); }
+  function scrubEs(v) { esPlaying = false; syncPlayBtn('esPlayBtn', false, '▶ Launch!'); esProg = (+v) / 100; drawEscSim(); }
+  function stepEs(d) { const nv = Math.max(0, Math.min(100, Math.round(esProg * 100) + d)); document.getElementById('esScrub').value = nv; scrubEs(nv); }
+  function drawEscSim() {
+    const pl = escPlanets[esPlanet], v = +document.getElementById('esV').value, ve = pl.ve;
+    const escapes = v >= ve;
+    let outTxt, pathTxt;
+    if (!escapes) {
+      const rat = (v * v) / (ve * ve);
+      const hKm = pl.R * rat / (1 - rat);
+      outTxt = `Max h = ${Math.round(hKm)} km`;
+      pathTxt = 'Falls Back (E < 0)';
+    } else {
+      const vInf = Math.sqrt(Math.max(0, v * v - ve * ve));
+      outTxt = `ESCAPES! v_∞=${vInf.toFixed(1)} km/s`;
+      pathTxt = vInf < 0.3 ? 'Parabola (E = 0)' : 'Hyperbola (E > 0)';
+    }
+    document.getElementById('esVVal').textContent = v.toFixed(1) + ' km/s';
+    document.getElementById('esVe').textContent = ve.toFixed(2) + ' km/s';
+    document.getElementById('esOut').textContent = outTxt;
+    document.getElementById('esPath').textContent = pathTxt;
+    document.getElementById('esScrub').value = Math.round(esProg * 100);
+    document.getElementById('esScrubLbl').textContent = 'Flight: ' + Math.round(esProg * 100) + '%';
+
+    const c = document.getElementById('escCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Space stars
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    for (let i = 0; i < 24; i++) ctx.fillRect((i * 73) % c.width, (i * 41) % (c.height - 60), 2, 2);
+
+    // Curved Planet Horizon at Bottom
+    const py = c.height + 150, pr = 195;
+    ctx.fillStyle = pl.col; ctx.beginPath(); ctx.arc(c.width / 2, py, pr, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 3; ctx.stroke();
+
+    // Rocket trajectory height
+    const groundY = py - pr;
+    let rY, angle = 0;
+    if (!escapes) {
+      const peakFrac = Math.min(0.82, (v / ve) ** 2);
+      // Goes up then falls back!
+      const hFrac = peakFrac * (1 - (2 * esProg - 1) ** 2);
+      rY = groundY - 12 - hFrac * (groundY - 26);
+      angle = esProg > 0.52 ? Math.PI : 0;
+    } else {
+      rY = groundY - 12 - esProg * (groundY - 18);
+    }
+    const rx = c.width / 2;
+    ctx.save(); ctx.translate(rx, rY); ctx.rotate(angle);
+    // Cartoon Rocket
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(9, 4); ctx.lineTo(9, 14); ctx.lineTo(-9, 14); ctx.lineTo(-9, 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(6, -6); ctx.lineTo(-6, -6); ctx.closePath(); ctx.fill();
+    if (esProg > 0.02 && (escapes || esProg < 0.5)) {
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-6, 14); ctx.lineTo(6, 14); ctx.lineTo(0, 28); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.fillStyle = escapes ? '#34d399' : '#fb7185'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(escapes ? '🚀 ESCAPING GRAVITY WELL!' : '⬇️ Insufficient Speed — Falls Back!', 14, 24);
+  }
+
+  // ============================================================================
+  // SIM 6: 3D SATELLITE ORBIT & K : U : E ENERGY BAR LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let stAng = 0, stPlaying = true;
+  function setSatOrbit(r) { document.getElementById('stR').value = r; drawSatSim(); }
+  function toggleStPlay() { stPlaying = !stPlaying; syncPlayBtn('stPlayBtn', stPlaying); }
+  function scrubSt(deg) { stPlaying = false; syncPlayBtn('stPlayBtn', false); stAng = +deg; drawSatSim(); }
+  function stepSt(d) { const nv = (Math.round(stAng) + d + 360) % 360; document.getElementById('stScrub').value = nv; scrubSt(nv); }
+  function drawSatSim() {
+    const rRat = +document.getElementById('stR').value; // r / R_E
+    const vo = 7.92 / Math.sqrt(rRat); // km/s
+    const T_hr = (84.6 / 60) * Math.pow(rRat, 1.5); // hours
+    document.getElementById('stRVal').textContent = rRat.toFixed(2) + ' R_E';
+    document.getElementById('stVo').textContent = vo.toFixed(2) + ' km/s';
+    document.getElementById('stT').textContent = T_hr < 2 ? Math.round(T_hr * 60) + ' min' : T_hr.toFixed(2) + ' hr';
+    document.getElementById('stScrub').value = Math.round(stAng % 360);
+    document.getElementById('stScrubLbl').textContent = 'Orbit: ' + Math.round(stAng % 360) + '°';
+
+    const c = document.getElementById('satCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left 54%: Earth + Orbiting Satellite
+    const cx = c.width * 0.28, cy = c.height * 0.52;
+    const eR = 24, orbR = Math.min(92, eR + (rRat - 1) * 11.5);
+    const eg = ctx.createRadialGradient(cx - 7, cy - 7, 3, cx, cy, eR);
+    eg.addColorStop(0, '#38bdf8'); eg.addColorStop(1, '#1e3a8a');
+    ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(cx, cy, eR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, orbR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+    const rad = stAng * Math.PI / 180, sx = cx + orbR * Math.cos(rad), sy = cy + orbR * Math.sin(rad);
+    // Satellite with Solar Wings
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx - 16, sy - 3, 32, 6);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx - 5, sy - 5, 10, 10);
+
+    // Right 44%: Signed Energy Bars (K = +1, E = -1, U = -2 around Zero Line!)
+    const bx0 = c.width * 0.58, zeroY = c.height * 0.44, scaleH = 44 / Math.sqrt(rRat);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(bx0 - 12, zeroY); ctx.lineTo(c.width - 14, zeroY); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('0', bx0 - 24, zeroY + 4);
+    const eBars = [
+      { lbl: 'K (+1)', v: +1, col: '#34d399' },
+      { lbl: 'U (−2)', v: -2, col: '#fb7185' },
+      { lbl: 'E (−1)', v: -1, col: '#facc15' }
+    ];
+    eBars.forEach((b, i) => {
+      const x = bx0 + i * 64, h = b.v * scaleH;
+      ctx.fillStyle = b.col;
+      if (h > 0) ctx.fillRect(x, zeroY - h, 38, h);
+      else ctx.fillRect(x, zeroY, 38, -h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(b.lbl, x - 2, h > 0 ? zeroY - h - 6 : zeroY - h + 14);
+    });
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('Always: E = −K = U/2', bx0, 22);
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D DUAL-SATELLITE KEPLER COMPARATOR
+  // ============================================================================
+  let dsOuterAng = 0, dsPlaying = true;
+  function scrollToDualSatSim() { document.getElementById('dualSatSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleDsPlay() { dsPlaying = !dsPlaying; syncPlayBtn('dsPlayBtn', dsPlaying); }
+  function scrubDs(deg) { dsPlaying = false; syncPlayBtn('dsPlayBtn', false); dsOuterAng = +deg; drawDualSatSim(); }
+  function stepDs(d) { const nv = (Math.round(dsOuterAng) + d + 360) % 360; document.getElementById('dsScrub').value = nv; scrubDs(nv); }
+  function drawDualSatSim() {
+    const h1 = +document.getElementById('dsH1').value, h2 = +document.getElementById('dsH2').value;
+    const r1 = 1 + h1, r2 = 1 + h2;
+    const tRat = Math.pow(r2 / r1, 1.5), vRat = Math.sqrt(r2 / r1);
+    document.getElementById('dsH1Val').textContent = `${h1.toFixed(1)}R (r₁=${r1.toFixed(1)}R)`;
+    document.getElementById('dsH2Val').textContent = `${h2.toFixed(0)}R (r₂=${r2.toFixed(0)}R)`;
+    document.getElementById('dsTrat').textContent = tRat.toFixed(2) + '×';
+    document.getElementById('dsVrat').textContent = vRat.toFixed(2) + '×';
+    document.getElementById('dsScrub').value = Math.round(dsOuterAng % 360);
+    document.getElementById('dsScrubLbl').textContent = 'Outer: ' + Math.round(dsOuterAng % 360) + '°';
+
+    const c = document.getElementById('dualSatCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.5, cy = c.height * 0.52;
+    const maxR = Math.max(r1, r2, 8), pxPerR = 76 / maxR;
+
+    // Earth
+    ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(cx, cy, Math.max(10, pxPerR), 0, Math.PI * 2); ctx.fill();
+    // Orbits
+    const o1 = Math.max(22, r1 * pxPerR), o2 = Math.max(36, r2 * pxPerR);
+    ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, o1, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(249,115,22,0.5)'; ctx.beginPath(); ctx.arc(cx, cy, o2, 0, Math.PI * 2); ctx.stroke();
+
+    // Outer satellite at dsOuterAng; Inner completes tRat times as many radians!
+    const a2 = dsOuterAng * Math.PI / 180, a1 = a2 * tRat;
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + o1 * Math.cos(a1), cy + o1 * Math.sin(a1), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(cx + o2 * Math.cos(a2), cy + o2 * Math.sin(a2), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`Inner S₁: ${(dsOuterAng*tRat/360).toFixed(1)} rev`, 10, 20);
+    ctx.fillStyle = '#fb923c'; ctx.fillText(`Outer S₂: ${(dsOuterAng/360).toFixed(2)} rev`, 10, 36);
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (kpPlaying && window.currentSlide === 0) {
+      const e = +document.getElementById('kpE').value, th = kpAng * Math.PI / 180;
+      const rFactor = (1 - e * e) / (1 + e * Math.cos(th));
+      // Kepler 2nd Law: angular speed dtheta/dt proportional to 1 / r^2!
+      kpAng = (kpAng + Math.min(4.5, 0.85 / (rFactor * rFactor))) % 360;
+      drawKepSim();
+    }
+    if (nlPlaying && window.currentSlide === 1) {
+      const sl = document.getElementById('nlScrub');
+      const nv = (+sl.value) + 0.5;
+      if (nv >= 90) { sl.value = 90; nlPlaying = false; syncPlayBtn('nlPlayBtn', false, '▶ Scan'); }
+      else sl.value = nv;
+      drawNullSim();
+    }
+    if (grPlaying && window.currentSlide === 2) {
+      const sl = document.getElementById('grScrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 100) { sl.value = 100; grPlaying = false; syncPlayBtn('grPlayBtn', false, '▶ Launch Probe'); }
+      else sl.value = nv;
+      drawGSim();
+    }
+    if (ptPlaying && window.currentSlide === 3) {
+      const sl = document.getElementById('ptScrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 100) { sl.value = 100; ptPlaying = false; syncPlayBtn('ptPlayBtn', false, '▶ Lift Mass'); }
+      else sl.value = nv;
+      drawPotSim();
+    }
+    if (esPlaying && window.currentSlide === 4) {
+      esProg += 0.01; if (esProg >= 1) { esProg = 1; esPlaying = false; syncPlayBtn('esPlayBtn', false, '▶ Launch!'); }
+      drawEscSim();
+    }
+    if (stPlaying && window.currentSlide === 5) {
+      const rRat = +document.getElementById('stR').value;
+      stAng = (stAng + 2.8 / Math.pow(rRat, 1.5)) % 360;
+      drawSatSim();
+    }
+    if (dsPlaying && window.currentSlide === 7) {
+      dsOuterAng = (dsOuterAng + 0.45) % 360;
+      drawDualSatSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch7QuizData = [
+    { q: "केप्लर का द्वितीय नियम (क्षेत्रफलों का नियम) किस भौतिक राशि के संरक्षण पर आधारित है?", opts: ["रेखीय संवेग", "ऊर्जा", "कोणीय संवेग (Angular Momentum)", "द्रव्यमान"], ans: 2, exp: "क्षेत्रीय वेग dA/dt = L/(2m) = नियतांक ⇒ कोणीय संवेग संरक्षण!" },
+    { q: "पृथ्वी के केंद्र (r = 0) पर किसी वस्तु का गुरुत्वीय त्वरण (g) तथा भार कितना होता है?", opts: ["9.8 m/s², अधिकतम", "शून्य (0), शून्य (0 N)", "अनंत", "4.9 m/s²"], ans: 1, exp: "गहराई सूत्र g_d = g(1 − d/R) में d = R रखने पर g = 0 ⇒ भार = 0 N।" },
+    { q: "पृथ्वी की सतह से किस ऊँचाई पर गुरुत्वीय त्वरण g का मान सतह के मान का 1/4 रह जाएगा? [NEET]", opts: ["R/2", "R (6400 km)", "2R", "3R"], ans: 1, exp: "g/(1 + h/R)² = g/4 ⇒ 1 + h/R = 2 ⇒ h = R।" },
+    { q: "छोटी ऊँचाई h तथा गहराई d पर g में समान कमी के लिए सही संबंध है: [NEET]", opts: ["d = h", "d = 2h", "h = 2d", "d = 4h"], ans: 1, exp: "g(1 − 2h/R) = g(1 − d/R) ⇒ d = 2h।" },
+    { q: "पृथ्वी की सतह से पलायन वेग (v_e) तथा निकटवर्ती उपग्रह के कक्षीय वेग (v_o) में संबंध है:", opts: ["v_e = v_o", "v_e = 2 v_o", "v_e = √2 v_o", "v_e = v_o / √2"], ans: 2, exp: "v_e = √(2gR) और v_o = √(gR) ⇒ v_e = √2 v_o।" },
+    { q: "एक उपग्रह की गतिज ऊर्जा K, स्थितिज ऊर्जा U और कुल ऊर्जा E का अनुपात होता है: [NEET]", opts: ["+1 : −1 : 0", "+1 : −2 : −1", "+2 : −1 : +1", "−1 : +2 : +1"], ans: 1, exp: "E = −K = U/2 ⇒ K : U : E = +1 : −2 : −1।" },
+    { q: "यदि किसी ग्रह का द्रव्यमान पृथ्वी का 2 गुना और त्रिज्या आधी हो, तो वहाँ पलायन वेग होगा: [NEET]", opts: ["11.2 km/s", "22.4 km/s", "5.6 km/s", "44.8 km/s"], ans: 1, exp: "v_e ∝ √(M/R) ⇒ √(2 / 0.5) = 2 गुना = 22.4 km/s।" },
+    { q: "दो उपग्रह सतह से h₁ = R व h₂ = 7R ऊँचाई पर घूम रहे हैं। उनके आवर्तकालों का अनुपात T₂ : T₁ होगा: [NEET]", opts: ["7 : 1", "4 : 1", "8 : 1", "16 : 1"], ans: 2, exp: "r₁ = 2R, r₂ = 8R ⇒ T₂/T₁ = (8R/2R)^(3/2) = 4^(3/2) = 8 : 1।" },
+    { q: "भू-स्थायी उपग्रह (Geostationary Satellite) की पृथ्वी की सतह से ऊँचाई व आवर्तकाल क्रमशः हैं:", opts: ["800 km, 100 min", "36,000 km, 24 hr", "6400 km, 12 hr", "36,000 km, 84.6 min"], ans: 1, exp: "भू-स्थायी उपग्रह विषुवत तल में लगभग 36,000 km ऊँचाई पर 24 घंटे में एक परिक्रमा करता है।" },
+    { q: "खोखले गोलीय कोश (Hollow Spherical Shell) के अंदर गुरुत्वीय क्षेत्र (E) और विभव (V) होते हैं: [NEET]", opts: ["E = 0, V = 0", "E = 0, V = −GM/R (नियत)", "E ≠ 0, V = 0", "दोनों अनंत"], ans: 1, exp: "कोश के अंदर क्षेत्र शून्य होता है, परंतु विभव सतह के बराबर (−GM/R) नियत रहता है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawKepSim, 40);
+    if (idx === 1) setTimeout(drawNullSim, 40);
+    if (idx === 2) setTimeout(drawGSim, 40);
+    if (idx === 3) setTimeout(drawPotSim, 40);
+    if (idx === 4) setTimeout(drawEscSim, 40);
+    if (idx === 5) setTimeout(drawSatSim, 40);
+    if (idx === 7) setTimeout(drawDualSatSim, 40);
+  };
+
+  drawKepSim();
+  drawNullSim();
+  drawGSim();
+  drawPotSim();
+  drawEscSim();
+  drawSatSim();
+  drawDualSatSim();
+  buildQuiz('c11Ch7Quiz', c11Ch7QuizData);
+  animLoop();
+</script>
+</body>
+</html>

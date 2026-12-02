@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 14: Waves (तरंगें) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .rtube-lab-card {
+    background: var(--panel); border: 1.5px solid var(--purple); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .rtube-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🌊 Ch 14: तरंगें (Waves — Final Chapter!)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: TRANSVERSE, LONGITUDINAL & PROGRESSIVE WAVE ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: प्रगामी तरंग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: अनुप्रस्थ व अनुदैर्ध्य तरंगें तथा प्रगामी तरंग समीकरण (Progressive Wave)</h2>
+        <div class="en-sub">Transverse vs Longitudinal • y(x,t) = A sin(kx − ωt + φ) • k = 2π/λ • v = ω/k = fλ</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: y = A sin(kx − ωt) • k = 2π/λ • v = fλ = ω/k • Δφ = (2π/λ)Δx</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.1 अनुप्रस्थ (Transverse) व अनुदैर्ध्य (Longitudinal) तरंगें" data-subtopic-id="c11_14_1_1">
+            <span class="box-tag">🌊 यांत्रिक तरंग के 2 प्रकार <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अनुप्रस्थ (Transverse):</strong> कणों का कंपन संचरण के <strong>लंबवत</strong> (शृंग व गर्त — तनी डोरी, ठोस)।</li>
+              <li><strong>अनुदैर्ध्य (Longitudinal):</strong> कणों का कंपन संचरण के <strong>समानांतर</strong> (संपीडन व विरलन — वायु में ध्वनि)।</li>
+            </ul>
+            <div class="en-block">Waves transfer <strong>energy &amp; momentum</strong> without net transport of matter. Transverse: particles oscillate ⊥ to propagation; Longitudinal: ∥ to propagation.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="14.2 प्रगामी तरंग का समीकरण: y(x,t) = A sin(kx − ωt + φ)" data-subtopic-id="c11_14_1_2">
+            <span class="box-tag">📐 समतल प्रगामी तरंग समीकरण</span>
+            <div class="big-formula">y(x, t) = A sin(kx − ωt + φ) &nbsp;(+x दिशा!)</div>
+            <p>• कोणीय तरंग संख्या <span class="dim-code">k = 2π / λ</span> | कोणीय आवृत्ति <span class="dim-code">ω = 2πf = 2π/T</span><br>• यदि <strong>(kx + ωt)</strong> हो (समान चिह्न) ⇒ तरंग <strong>−x दिशा</strong> में चलती है!</p>
+          </div>
+
+          <div class="box alert" data-subtopic="14.3 तरंग वेग (v = ω/k = fλ) बनाम कण वेग (v_p = −v · dy/dx)" data-subtopic-id="c11_14_1_3">
+            <span class="box-tag">⚡ कलांतर–पथांतर व कण वेग सूत्र (NEET Favorite!)</span>
+            <p>• <span class="dim-code">Δφ = (2π / λ) Δx</span> &nbsp;|&nbsp; <span class="dim-code">v_particle = −v_wave × (वक्र की ढाल dy/dx)</span><br>• अधिकतम कण वेग <strong>v_p,max = A ω</strong> (तरंग चाल v से भिन्न होता है!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌊 3D Transverse &amp; Longitudinal Progressive Wave Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="wvTab_tr" onclick="setWvMode('trans')">〰️ Transverse (⊥)</button>
+              <button class="sim-tab" id="wvTab_lg" onclick="setWvMode('long')">🔊 Longitudinal (∥)</button>
+            </div>
+          </div>
+          <canvas id="waveCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="wvPlayBtn" onclick="toggleWvPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepWv(-15)">⏮</button>
+            <input type="range" id="wvScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubWv(this.value)">
+            <button class="sc-btn" onclick="stepWv(15)">⏭</button>
+            <span class="sc-lbl" id="wvScrubLbl">Phase: 0°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>तरंगदैर्घ्य λ (m) व आवृत्ति f (Hz):</label><input type="range" id="wvLam" min="1" max="5" step="0.5" value="2.5" oninput="drawWaveSim()"><span class="val-pill" id="wvLamVal">λ=2.5m</span><input type="range" id="wvF" min="1" max="6" step="0.5" value="2" oninput="drawWaveSim()"><span class="val-pill" id="wvFVal">f=2.0Hz</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>तरंग चाल v = fλ</small><strong id="wvV" style="color:var(--cyan)">5.0 m/s</strong></div>
+            <div class="readout-item"><small>तरंग संख्या k = 2π/λ</small><strong id="wvK" style="color:var(--yellow)">2.51 m⁻¹</strong></div>
+            <div class="readout-item"><small>कण गति (Yellow Dot)</small><strong id="wvPtype" style="color:var(--green);font-size:0.9rem;">Up–Down (SHM!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>y = A sin(kx − ωt)</strong> (+x दिशा), <strong>k = 2π/λ</strong>, <strong>v = ω/k = fλ</strong>, कलांतर <strong>Δφ = (2π/λ)Δx</strong>। कण केवल माध्य स्थिति पर दोलन करते हैं, आगे नहीं बढ़ते!</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>अनुप्रस्थ (Transverse) तथा अनुदैर्ध्य (Longitudinal) तरंगों में 4 मुख्य अंतर उदाहरण सहित लिखें।<div class="en-block">Write 4 key differences between Transverse and Longitudinal waves with examples.</div></li><li>प्रगामी तरंग समीकरण y(x,t) = A sin(kx − ωt) में A, k, ω तथा तरंग चाल v = ω/k = fλ को परिभाषित करें।<div class="en-block">Define A, k, ω, and wave speed v = ω/k = fλ in the progressive wave equation y(x,t) = A sin(kx − ωt).</div></li><li>एक तरंग का समीकरण y = 0.05 sin(20πt − 4πx) m है। इसका आयाम, आवृत्ति, तरंगदैर्घ्य तथा वेग ज्ञात करें। (उत्तर: 0.05 m, 10 Hz, 0.5 m, 5 m/s)<div class="en-block">A wave is given by y = 0.05 sin(20πt − 4πx) m. Find A, f, λ, and v. (Ans: 0.05 m, 10 Hz, 0.5 m, 5 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: SPEED OF WAVES & NEWTON-LAPLACE FORMULA ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: चाल व लाप्लास">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: प्रगामी तरंग की चाल — डोरी (√T/μ), न्यूटन सूत्र व लाप्लास संशोधन</h2>
+        <div class="en-sub">String v = √(T/μ) • Newton's Isothermal (280 m/s) vs Laplace's Adiabatic (331 m/s) • Temp &amp; Humidity</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: डोरी v = √(T/μ) • लाप्लास v = √(γP/ρ) = √(γRT/M) • +0.61 m/s प्रति °C</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="14.4 तनी हुई डोरी में अनुप्रस्थ तरंग की चाल: v = √(T / μ)" data-subtopic-id="c11_14_2_1">
+            <span class="box-tag">🎸 तनी हुई डोरी में चाल</span>
+            <div class="big-formula">v = √(T / μ) = √(T / (π r² ρ))</div>
+            <p>जहाँ T = डोरी में तनाव (N) तथा μ = एकांक लंबाई का द्रव्यमान (m/L, kg/m)।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="14.5 वायु में ध्वनि की चाल: न्यूटन (280 m/s) बनाम लाप्लास (331 m/s — 5-Mark!)" data-subtopic-id="c11_14_2_2">
+            <span class="box-tag">🔊 न्यूटन–लाप्लास संशोधन (Board 5-Mark VVI!)</span>
+            <ul>
+              <li><strong>न्यूटन (समतापी माना, B = P):</strong> v = √(P/ρ) = <strong>280 m/s</strong> (16% त्रुटि!)</li>
+              <li><strong>लाप्लास (रुद्धोष्म संपीडन–विरलन, B = γP):</strong> <span class="dim-code">v = √(γP / ρ) = √(γRT / M)</span> = <strong>331.3 m/s</strong> (0°C पर — सटीक!)</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="14.6 ध्वनि चाल पर दाब (नियत), ताप (v ∝ √T) व आर्द्रता (बढ़ती है!) का प्रभाव" data-subtopic-id="c11_14_2_3">
+            <span class="box-tag">🌦️ NEET 3 गोल्डन नियम</span>
+            <p>• <strong>दाब:</strong> कोई प्रभाव नहीं (नियत T पर) | <strong>ताप:</strong> v ∝ √T (<strong>v_t ≈ 331 + 0.61 t°C</strong>)<br>• <strong>आर्द्रता (Humidity):</strong> नमी बढ़ने पर ρ घटता है ⇒ ध्वनि चाल <strong>बढ़ती है!</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔊🎸 3D Sound Speed (Newton vs Laplace) &amp; Stretched String Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="sp2Tab_sound" onclick="setSpdTab('sound')">🔊 Sound vs Temp</button>
+              <button class="sim-tab" id="sp2Tab_string" onclick="setSpdTab('string')">🎸 String v=√(T/μ)</button>
+            </div>
+          </div>
+          <canvas id="spdCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="sp2PlayBtn" onclick="toggleSp2Play()">▶ Sweep</button>
+            <button class="sc-btn" onclick="stepSp2(-5)">⏮</button>
+            <input type="range" id="sp2Scrub" class="sc-range" min="0" max="100" step="1" value="25" oninput="scrubSp2(this.value)">
+            <button class="sc-btn" onclick="stepSp2(5)">⏭</button>
+            <span class="sc-lbl" id="sp2ScrubLbl">T = 27°C</span>
+          </div>
+          <div class="readout" id="spdReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>डोरी: <strong>v = √(T/μ)</strong>। ठोस छड़: <strong>v = √(Y/ρ)</strong>। गैस (लाप्लास रुद्धोष्म): <strong>v = √(γP/ρ) = √(γRT/M)</strong> (0°C पर 331 m/s; दाब से स्वतंत्र; आर्द्र हवा में अधिक!)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ध्वनि की चाल के लिए न्यूटन का सूत्र लिखें तथा लाप्लास का संशोधन (v = √(γP/ρ)) सिद्ध करें। (5-Mark VVI Board Q!)<div class="en-block">Write Newton's formula for speed of sound and explain Laplace's correction (v = √(γP/ρ)). (5-Mark VVI Board Q!)</div></li><li>दाब, ताप (v ∝ √T) तथा आर्द्रता (Humidity) का वायु में ध्वनि की चाल पर क्या प्रभाव पड़ता है?<div class="en-block">How do pressure, temperature (v ∝ √T), and humidity affect the speed of sound in air?</div></li><li>तनी हुई डोरी (लंबाई 2 m, द्रव्यमान 20 g) पर 100 N का तनाव है। डोरी में अनुप्रस्थ तरंग की चाल ज्ञात करें। (उत्तर: 100 m/s)<div class="en-block">A 2 m string of mass 20 g is stretched under 100 N tension. Find transverse wave speed. (Ans: 100 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: SUPERPOSITION, INTERFERENCE & REFLECTION ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: अध्यारोपण-परावर्तन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: तरंगों का अध्यारोपण (Superposition), व्यतिकरण व परिसीमा परावर्तन</h2>
+        <div class="en-sub">y = y₁ + y₂ • Resultant Amplitude √(a₁²+a₂²+2a₁a₂cosφ) • Fixed End (π Phase Flip!) vs Free End</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: A_net = √(a₁²+a₂²+2a₁a₂cosφ) • दृढ़ सिरा परावर्तन ⇒ π (180°) कला उलटती है!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="14.7 अध्यारोपण सिद्धांत व व्यतिकरण (Constructive vs Destructive)" data-subtopic-id="c11_14_3_1">
+            <span class="box-tag">🌊 व्यतिकरण (Interference of Two Coherent Waves)</span>
+            <div class="big-formula">I = I₁ + I₂ + 2√(I₁I₂) cos φ</div>
+            <ul>
+              <li><strong>संपोषी (Constructive, φ = 0, 2π, 4π…):</strong> A_max = a₁ + a₂ | <strong>I_max = (√I₁ + √I₂)²</strong></li>
+              <li><strong>विनाशी (Destructive, φ = π, 3π, 5π…):</strong> A_min = |a₁ − a₂| | <strong>I_min = (√I₁ − √I₂)²</strong></li>
+            </ul>
+          </div>
+
+          <div class="box alert" data-subtopic="14.8 दृढ़ परिसीमा (Fixed End: π flip) बनाम मुक्त परिसीमा (Free End: 0 flip)" data-subtopic-id="c11_14_3_2">
+            <span class="box-tag">🪞 तरंगों का परावर्तन (Reflection at Boundaries)</span>
+            <p>• <strong>दृढ़ सिरा (Rigid Wall):</strong> परावर्तित तरंग में <strong>π (180°) का कला परिवर्तन</strong> होता है — शृंग टकराकर <strong>गर्त</strong> बनकर लौटता है!<br>• <strong>मुक्त सिरा (Free Ring):</strong> <strong>कोई कला परिवर्तन नहीं (Δφ = 0)</strong> — शृंग, शृंग ही बनकर लौटता है!</p>
+          </div>
+
+          <div class="box example" data-subtopic="14.9 तीव्रता व आयाम अनुपात (I_max/I_min = (a₁+a₂)²/(a₁−a₂)²)" data-subtopic-id="c11_14_3_3">
+            <span class="box-tag">⚡ NEET शॉर्टकट</span>
+            <p><span class="dim-code">I_max / I_min = (a₁ + a₂)² / (a₁ − a₂)²</span> (यदि I₁ = I₂ = I₀ ⇒ I_max = 4I₀, I_min = 0)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌊🪞 3D Wave Interference &amp; Boundary Reflection (Fixed vs Free) Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="suTab_int" onclick="setSupTab('int')">🌊 Interference (φ)</button>
+              <button class="sim-tab" id="suTab_fix" onclick="setSupTab('fixed')">🧱 Fixed End (π Flip)</button>
+              <button class="sim-tab" id="suTab_free" onclick="setSupTab('free')">⭕ Free End (0 Flip)</button>
+            </div>
+          </div>
+          <canvas id="supCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="suPlayBtn" onclick="toggleSuPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepSu(-10)">⏮</button>
+            <input type="range" id="suScrub" class="sc-range" min="0" max="180" step="2" value="0" oninput="scrubSu(this.value)">
+            <button class="sc-btn" onclick="stepSu(10)">⏭</button>
+            <span class="sc-lbl" id="suScrubLbl">φ = 0° (Max!)</span>
+          </div>
+          <div class="readout" id="supReadout"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>I_max/I_min = (a₁+a₂)²/(a₁−a₂)²</strong>। दृढ़ दीवार से परावर्तन पर <strong>π (180°)</strong> का कला परिवर्तन (उलट जाती है), जबकि मुक्त सिरे पर <strong>0°</strong> (सीधी लौटती है)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>तरंगों के अध्यारोपण का सिद्धांत (Principle of Superposition) लिखें तथा संपोषी (Constructive) व विनाशी (Destructive) व्यतिकरण की शर्तें लिखें।<div class="en-block">State the Principle of Superposition and write conditions for Constructive and Destructive interference.</div></li><li>दृढ़ परिसीमा (Fixed End) तथा मुक्त परिसीमा (Free End) से तरंग के परावर्तन पर कला परिवर्तन (Phase Change) चित्र सहित समझाएं।<div class="en-block">Explain phase change on reflection from a rigid (fixed) boundary vs a free boundary with diagrams.</div></li><li>यदि दो कला-संबद्ध तरंगों के आयामों का अनुपात 4 : 1 है, तो I_max / I_min ज्ञात करें। (उत्तर: 25 : 9)<div class="en-block">If two coherent waves have amplitude ratio 4 : 1, find I_max / I_min. (Ans: 25 : 9)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: STANDING WAVES ON A STRETCHED STRING ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: अप्रगामी-डोरी">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: अप्रगामी तरंगें (Standing Waves) तथा तनी डोरी के संनादी (String Harmonics)</h2>
+        <div class="en-sub">y = 2A sin(kx) cos(ωt) • Nodes (N) &amp; Antinodes (A) • f_n = (n/2L)√(T/μ) • Live String Audio!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: N–N दूरी = λ/2 • N–A दूरी = λ/4 • डोरी संनादी: f₁ : f₂ : f₃ = 1 : 2 : 3</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="14.10 अप्रगामी तरंग समीकरण: y = 2A sin(kx) cos(ωt) (5-Mark Proof)" data-subtopic-id="c11_14_4_1">
+            <span class="box-tag">📐 अप्रगामी तरंग (दो विपरीत समान तरंगों का अध्यारोपण!)</span>
+            <div class="big-formula">y(x,t) = [ 2A sin(kx) ] cos(ωt)</div>
+            <ul>
+              <li><strong>निस्पंद (Nodes, N):</strong> आयाम सदैव <strong>0</strong> | दो क्रमागत N की दूरी = <strong>λ/2</strong></li>
+              <li><strong>प्रस्पंद (Antinodes, A):</strong> आयाम अधिकतम (<strong>2A</strong>) | N से A की दूरी = <strong>λ/4</strong></li>
+              <li>अप्रगामी तरंग में ऊर्जा का <strong>कोई शुद्ध संचरण नहीं</strong> होता (लूप में बंधी रहती है)!</li>
+            </ul>
+          </div>
+
+          <div class="box alert" data-subtopic="14.11 दोनों सिरों पर बंधी डोरी के सामान्य विधाएँ (f_n = n v / 2L)" data-subtopic-id="c11_14_4_2">
+            <span class="box-tag">🎻 डोरी व सोनोमीटर के नियम (Harmonics 1 : 2 : 3 : …)</span>
+            <div class="big-formula" style="color:var(--green)">f_n = (n / 2L) √(T / μ) &nbsp;(n = 1, 2, 3, …)</div>
+            <p>• n = 1: मूल स्वरक (1st Harmonic) | n = 2: प्रथम अधिस्वरक (2nd Harmonic) | <strong>सभी सम व विषम संनादी उपस्थित!</strong></p>
+          </div>
+
+          <div class="box example" data-subtopic="14.12 सोनोमीटर (Sonometer) के 3 नियम (f ∝ 1/L, √T, 1/√μ)" data-subtopic-id="c11_14_4_3">
+            <span class="box-tag">🔬 लैब नियम</span>
+            <p>नियत T, μ पर <strong>f · L = नियत</strong> (लंबाई आधी ⇒ आवृत्ति दोगुनी); तनाव 4 गुना ⇒ आवृत्ति दोगुनी!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎻 3D Vibrating String Harmonics (Nodes &amp; Antinodes) + Live Audio</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="stH_1" onclick="setStrHarm(1)">n=1 (f₀)</button>
+              <button class="sim-tab" id="stH_2" onclick="setStrHarm(2)">n=2 (2f₀)</button>
+              <button class="sim-tab" id="stH_3" onclick="setStrHarm(3)">n=3 (3f₀)</button>
+              <button class="sim-tab" id="stH_4" onclick="setStrHarm(4)">n=4 (4f₀)</button>
+            </div>
+          </div>
+          <canvas id="strCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="st1PlayBtn" onclick="toggleSt1Play()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepSt1(-15)">⏮</button>
+            <input type="range" id="st1Scrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubSt1(this.value)">
+            <button class="sc-btn" onclick="stepSt1(15)">⏭</button>
+            <button class="sc-btn" id="strAudBtn" style="background:var(--purple);color:#fff;" onclick="toggleStrAudio()">🔊 Play Tone</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>संनादी विधा</small><strong id="stHMode" style="color:var(--cyan)">1st Harmonic (1 Loop)</strong></div>
+            <div class="readout-item"><small>निस्पंद (N) / प्रस्पंद (A)</small><strong id="stHNA" style="color:var(--yellow)">2 Nodes / 1 Antinode</strong></div>
+            <div class="readout-item"><small>आवृत्ति (f₀ = 220 Hz)</small><strong id="stHFreq" style="color:var(--green)">220 Hz</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>अप्रगामी तरंग: <strong>y = 2A sin(kx) cos(ωt)</strong>। N–N = λ/2, N–A = λ/4। बंधी डोरी में <strong>f_n = (n/2L)√(T/μ)</strong> ⇒ अनुपात <strong>1 : 2 : 3 : 4…</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>अप्रगामी (Stationary) तरंग समीकरण y = 2A sin(kx) cos(ωt) की व्युत्पत्ति करें तथा प्रगामी व अप्रगामी तरंगों में 4 अंतर लिखें। (5-Mark Board Q!)<div class="en-block">Derive the standing wave equation y = 2A sin(kx) cos(ωt) and list 4 differences between progressive and stationary waves. (5-Mark Board Q!)</div></li><li>दोनों सिरों पर बंधी डोरी के प्रथम 3 संनादियों (Harmonics: 1 : 2 : 3) के चित्र बनाकर निस्पंद (N) व प्रस्पंद (A) दर्शाएं।<div class="en-block">Sketch the first 3 harmonics (1 : 2 : 3) of a string fixed at both ends showing Nodes (N) and Antinodes (A).</div></li><li>एक सोनोमीटर तार की मूल आवृत्ति 200 Hz है। यदि तनाव 4 गुना कर दिया जाए, तो नई आवृत्ति क्या होगी? (उत्तर: 400 Hz)<div class="en-block">A sonometer wire has fundamental frequency 200 Hz. If tension is made 4 times, find the new frequency. (Ans: 400 Hz)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: ORGAN PIPES (CLOSED VS OPEN AIR COLUMNS) ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: ऑर्गन पाइप">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: ऑर्गन पाइप (बंद व खुला वायु स्तंभ) तथा अंत्य-संशोधन (End Correction)</h2>
+        <div class="en-sub">Closed Pipe (Only Odd 1:3:5, v/4L) • Open Pipe (All 1:2:3, v/2L) • End Correction e = 0.6r + Audio!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: बंद पाइप f = (2n−1)v/4L (1:3:5) • खुला पाइप f = nv/2L (1:2:3) • e ≈ 0.6r</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="14.13 बंद ऑर्गन पाइप (Closed Pipe: केवल विषम संनादी 1 : 3 : 5)" data-subtopic-id="c11_14_5_1">
+            <span class="box-tag">🎺 बंद ऑर्गन पाइप (बंद सिरे पर N, खुले पर A!)</span>
+            <div class="big-formula">f_1 = v / (4L) &nbsp;|&nbsp; f_n = (2n − 1) v / (4L)</div>
+            <p>• संनादी अनुपात: <strong>1 : 3 : 5 : 7…</strong> (सम संनादी अनुपस्थित!)<br>• ध्यान दें: बंद पाइप में 1st Overtone = <strong>3rd Harmonic (3f₁)</strong> होता है! (NEET Trap!)</p>
+          </div>
+
+          <div class="box alert" data-subtopic="14.14 खुला ऑर्गन पाइप (Open Pipe: सभी संनादी 1 : 2 : 3)" data-subtopic-id="c11_14_5_2">
+            <span class="box-tag">🎶 खुला ऑर्गन पाइप (दोनों खुले सिरों पर प्रस्पंद A!)</span>
+            <div class="big-formula" style="color:var(--green)">f_1 = v / (2L) &nbsp;|&nbsp; f_n = n v / (2L)</div>
+            <p>• संनादी अनुपात: <strong>1 : 2 : 3 : 4…</strong> | समान लंबाई पर <strong>f_open = 2 × f_closed</strong>!</p>
+          </div>
+
+          <div class="box example" data-subtopic="14.15 अंत्य-संशोधन (End Correction: e ≈ 0.6 r = 0.3 d)" data-subtopic-id="c11_14_5_3">
+            <span class="box-tag">📏 अंत्य-संशोधन (End Correction e)</span>
+            <p>प्रभावी लंबाई: बंद पाइप <strong>L + e</strong> तथा खुला पाइप <strong>L + 2e</strong> (जहाँ e = 0.6 r)। अनुनाद नली में: <span class="dim-code">e = (l₂ − 3l₁) / 2</span>।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎺 3D Closed vs Open Organ Pipe Standing Wave &amp; Audio Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="ppTab_closed" onclick="setPipeType('closed')">🎺 Closed (1:3:5)</button>
+              <button class="sim-tab" id="ppTab_open" onclick="setPipeType('open')">🎶 Open (1:2:3)</button>
+            </div>
+          </div>
+          <canvas id="pipeCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="ppPlayBtn" onclick="togglePpPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepPp(-15)">⏮</button>
+            <input type="range" id="ppScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubPp(this.value)">
+            <button class="sc-btn" onclick="stepPp(15)">⏭</button>
+            <button class="sc-btn" id="ppAudBtn" style="background:var(--purple);color:#fff;" onclick="togglePipeAudio()">🔊 Blow Pipe</button>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>अधिस्वरक (Mode m) व लंबाई L:</label><input type="range" id="ppMode" min="1" max="3" step="1" value="1" oninput="drawPipeSim()"><span class="val-pill" id="ppModeVal">Mode 1</span><input type="range" id="ppL" min="0.2" max="1.0" step="0.05" value="0.4" oninput="drawPipeSim()"><span class="val-pill" id="ppLVal">L=0.40m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>संनादी (Harmonic)</small><strong id="ppHarm" style="color:var(--cyan)">1st Harmonic (v/4L)</strong></div>
+            <div class="readout-item"><small>आवृत्ति (v = 340 m/s)</small><strong id="ppFreq" style="color:var(--yellow)">212.5 Hz</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>बंद पाइप: <strong>f = (2n−1)v/(4L)</strong> (केवल विषम 1:3:5)। खुला पाइप: <strong>f = nv/(2L)</strong> (सभी 1:2:3)। समान L पर <strong>f_open = 2 f_closed</strong>। अंत्य-संशोधन <strong>e = 0.6 r</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>बंद ऑर्गन पाइप (1 : 3 : 5) और खुले ऑर्गन पाइप (1 : 2 : 3) के कंपनों की विधाएँ चित्र सहित सिद्ध करें। (5-Mark VVI Board Q!)<div class="en-block">Derive normal modes of vibration in a closed organ pipe (1 : 3 : 5) and an open organ pipe (1 : 2 : 3) with neat sketches. (5-Mark VVI Board Q!)</div></li><li>समान लंबाई के खुले ऑर्गन पाइप की ध्वनि, बंद ऑर्गन पाइप की ध्वनि से अधिक मधुर (Richer) क्यों होती है?<div class="en-block">Why is the sound from an open organ pipe richer in quality than that from a closed organ pipe of the same length?</div></li><li>34 cm लंबे खुले ऑर्गन पाइप की मूल आवृत्ति ज्ञात करें (v = 340 m/s)। (उत्तर: 500 Hz)<div class="en-block">Find the fundamental frequency of a 34 cm long open organ pipe (v = 340 m/s). (Ans: 500 Hz)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: BEATS (LIVE AUDIBLE BEAT SYNTHESIZER!) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: विस्पंद (Beats)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: विस्पंद (Beats) — गणितीय विश्लेषण, मोम–तनाव नियम व लाइव ध्वनि प्रयोग!</h2>
+        <div class="en-sub">f_beat = |f₁ − f₂| (5-Mark Proof) • Max Audible Beats (~10 Hz) • LIVE Smart TV Beats Audio Synthesizer!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: f_beat = |f₁ − f₂| • मोम (Waxing) ⇒ f↓ • घिसना (Filing) ⇒ f↑ • तनाव T↑ ⇒ f↑</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="14.16 विस्पंद (Beats) की परिभाषा व f_beat = |f₁ − f₂| का प्रमाण" data-subtopic-id="c11_14_6_1">
+            <span class="box-tag">🔊 विस्पंद (5-Mark Step-by-Step Board Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('btDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('btDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('btDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="btDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (दो निकट आवृत्तियाँ f₁, f₂):</strong> y = a sin(2πf₁t) + a sin(2πf₂t)</div>
+              <div class="deriv-step"><strong>Step 2 (sin C + sin D):</strong> y = <strong>[ 2a cos(π(f₁−f₂)t) ]</strong> sin(2π · f_avg · t)</div>
+              <div class="deriv-step"><strong>Step 3 (तीव्रता अधिकतम कब?):</strong> |cos(π(f₁−f₂)t)| = 1 प्रत्येक Δt = 1/|f₁−f₂| पर ⇒ <strong>f_beat = |f₁ − f₂|</strong>!</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="14.17 स्वरित्र (Waxing/Filing) व तार (Tension) का NEET नियम" data-subtopic-id="c11_14_6_2">
+            <span class="box-tag">🎯 NEET Beats Numerical Master Key</span>
+            <ul>
+              <li>स्वरित्र पर <strong>मोम (Wax)</strong> लगाने पर जड़त्व बढ़ता है ⇒ आवृत्ति <strong>घटती (f↓)</strong> है!</li>
+              <li>स्वरित्र को <strong>घिसने (Filing)</strong> पर द्रव्यमान घटता है ⇒ आवृत्ति <strong>बढ़ती (f↑)</strong> है!</li>
+              <li>सितार तार का <strong>तनाव (T)</strong> बढ़ाने पर f ∝ √T ⇒ आवृत्ति <strong>बढ़ती (f↑)</strong> है!</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="14.18 विस्पंद के अनुप्रयोग (वाद्य यंत्रों का समस्वरण / Tuning &amp; खदान गैस)" data-subtopic-id="c11_14_6_3">
+            <span class="box-tag">🎸 वास्तविक उपयोग</span>
+            <p>गिटार/सितार को ट्यून करना (विस्पंद = 0 होने पर दोनों आवृत्तियाँ समान!), तथा कोयला खदानों में जहरीली मार्श गैस (CH₄) का पता लगाना।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔊 LIVE Audible Beats Synthesizer (f₁ vs f₂ on Smart TV Speakers!)</span>
+            <button class="sbtn" id="btAudBtn" style="background:var(--coral);color:#fff;font-weight:800;" onclick="toggleBeatsAudio()">🔊 Hear Real Beats!</button>
+          </div>
+          <canvas id="beatCanvas" class="sim-canvas" style="height:215px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="btPlayBtn" onclick="toggleBtPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepBt(-10)">⏮</button>
+            <input type="range" id="btScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubBt(this.value)">
+            <button class="sc-btn" onclick="stepBt(10)">⏭</button>
+            <span class="sc-lbl" id="btScrubLbl">Scroll: 0%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>स्वरित्र 1 (f₁) व स्वरित्र 2 (f₂):</label><input type="range" id="btF1" min="248" max="266" step="1" value="260" oninput="updateBeats()"><span class="val-pill" id="btF1Val">f₁=260 Hz</span><input type="range" id="btF2" min="248" max="266" step="1" value="256" oninput="updateBeats()"><span class="val-pill" id="btF2Val">f₂=256 Hz</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विस्पंद आवृत्ति |f₁ − f₂|</small><strong id="btDiff" style="color:var(--yellow)">4 Beats / sec</strong></div>
+            <div class="readout-item"><small>विस्पंद अंतराल (T_beat)</small><strong id="btPer" style="color:var(--cyan)">0.25 s</strong></div>
+            <div class="readout-item"><small>श्रव्यता (≤ 10 Hz)</small><strong id="btHear" style="color:var(--green)">✅ Distinct Beats!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>विस्पंद आवृत्ति <strong>f_beat = |f₁ − f₂|</strong> (≤ 10 Hz स्पष्ट श्रव्य)। मोम लगाने पर <strong>f↓</strong>, घिसने पर <strong>f↑</strong>, तार का तनाव बढ़ाने पर <strong>f↑</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>विस्पंद (Beats) क्या हैं? सिद्ध करें कि विस्पंद आवृत्ति f_beat = |f₁ − f₂| होती है। (5-Mark Board Q!)<div class="en-block">What are Beats? Prove analytically that beat frequency is f_beat = |f₁ − f₂|. (5-Mark Board Q!)</div></li><li>मानव कान प्रति सेकंड अधिकतम कितने विस्पंद स्पष्ट सुन सकता है? (उत्तर: लगभग 10 विस्पंद/सेकंड, श्रवण-निर्बंध 0.1 s के कारण!)।<div class="en-block">What is the maximum beat frequency clearly audible to the human ear? (Ans: ~10 beats/s due to 0.1 s persistence of hearing!)</div></li><li>एक अज्ञात स्वरित्र 300 Hz के स्वरित्र के साथ 5 विस्पंद/s देता है। अज्ञात स्वरित्र पर मोम लगाने से विस्पंद 2/s हो जाते हैं। अज्ञात आवृत्ति बताएं। (उत्तर: 305 Hz)<div class="en-block">An unknown fork gives 5 beats/s with a 300 Hz fork. Waxing the unknown fork lowers beats to 2/s. Find its original frequency. (Ans: 305 Hz)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch14NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch14NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch14NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch14NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.1 • Transverse Wave Pulse on a Stretched String</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> <strong>2.50 kg</strong> द्रव्यमान की <strong>20.0 m</strong> लंबी तनी हुई डोरी पर <strong>200 N</strong> का तनाव है। यदि डोरी के एक सिरे पर अनुप्रस्थ झटका दिया जाए, तो विक्षोभ को दूसरे सिरे तक पहुँचने में कितना समय (t) लगेगा?
+              <div class="en-block"><strong>EN:</strong> A string of mass 2.50 kg and length 20.0 m is under a tension of 200 N. If the transverse jerk is struck at one end of the string, how long does the disturbance take to reach the other end?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (रैखिक द्रव्यमान घनत्व μ = m / L):</span> 2.50 / 20.0 = <strong>0.125 kg/m</strong><br><span class='step'>Step 2 (तरंग चाल v = √(T / μ)):</span> √(200 / 0.125) = √1600 = <strong>40.0 m/s</strong><br><span class='step'>Step 3 (समय t = L / v):</span> 20.0 / 40.0 = <strong>0.50 s</strong><br><span class='ans-final'>✅ उत्तर: तरंग चाल = 40 m/s | समय = 0.50 सेकंड</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>μ = 2.50/20.0 = 0.125 kg/m ⇒ v = √(T/μ) = √1600 = 40.0 m/s ⇒ t = L/v = 20/40 = <strong>0.50 s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setSpdTab('string')">🎸 3D String Wave Speed Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.2 • Stone Dropped from 300 m Tower (Splash Echo)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>300 m</strong> ऊँची मीनार के शीर्ष से गिराया गया पत्थर मीनार के आधार पर बने तालाब के पानी से टकराता है। यदि वायु में ध्वनि की चाल <strong>340 m/s</strong> हो (g = 9.8 m/s²), तो पत्थर के छपाके की ध्वनि मीनार के शीर्ष पर कितनी देर बाद सुनाई देगी?
+              <div class="en-block"><strong>EN:</strong> A stone dropped from the top of a tower of height 300 m splashes into a pond at its base. When is the splash heard at the top? (v_sound = 340 m/s, g = 9.8 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (पत्थर के नीचे गिरने का समय t₁ = √(2h/g)):</span> √(600 / 9.8) = √61.22 = <strong>7.82 s</strong><br><span class='step'>Step 2 (ध्वनि के ऊपर आने का समय t₂ = h / v):</span> 300 / 340 = <strong>0.88 s</strong><br><span class='step'>कुल समय t = t₁ + t₂:</span> 7.82 + 0.88 = <strong>8.71 s</strong><br><span class='ans-final'>✅ उत्तर: छपाके की ध्वनि 8.71 सेकंड बाद सुनाई देगी!</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>t_fall = √(600/9.8) = 7.82 s; t_sound = 300/340 = 0.88 s ⇒ Total time = <strong>8.71 s</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.6 • Complete Analysis of a Progressive Wave Equation</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> एक प्रगामी हार्मोनिक तरंग का समीकरण <strong>y(x, t) = 3.0 sin(36 t + 0.018 x + π/4)</strong> है (जहाँ x, y सेमी में व t सेकंड में हैं)। ज्ञात करें: (a) तरंग गति की दिशा, (b) चाल v, (c) आवृत्ति f, तथा (d) तरंगदैर्घ्य λ।
+              <div class="en-block"><strong>EN:</strong> A travelling harmonic wave is described by y(x, t) = 3.0 sin(36 t + 0.018 x + π/4) where x, y are in cm and t in s. Find (a) direction of travel, (b) speed v, (c) frequency f, and (d) wavelength λ.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>मानक रूप y = A sin(ωt + kx + φ) से तुलना:</span> A = 3.0 cm | ω = 36 rad/s | k = 0.018 cm⁻¹<br>• <strong>(a) दिशा:</strong> t व x दोनों के चिह्न धनात्मक (+) हैं ⇒ तरंग <strong>ऋणात्मक x-दिशा (−x)</strong> में चल रही है!<br>• <strong>(b) चाल v = ω / k:</strong> 36 / 0.018 = 2000 cm/s = <strong>20.0 m/s</strong><br>• <strong>(c) आवृत्ति f = ω / 2π:</strong> 36 / 6.283 = <strong>5.73 Hz</strong><br>• <strong>(d) तरंगदैर्घ्य λ = 2π / k:</strong> 6.283 / 0.018 = 349 cm = <strong>3.49 m</strong><br><span class='ans-final'>✅ उत्तर: −x दिशा | v = 20 m/s | f = 5.73 Hz | λ = 3.49 m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) + sign ⇒ <strong>negative x-direction</strong>; (b) v = ω/k = <strong>20 m/s</strong>; (c) f = ω/2π = <strong>5.73 Hz</strong>; (d) λ = 2π/k = <strong>3.49 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">🌊 3D Travelling Wave Lab खोलें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.10 • Standing Wave on a String & Tension Calculation</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>1.5 m</strong> लंबी व <strong>3.0 × 10⁻² kg</strong> द्रव्यमान की डोरी में अप्रगामी तरंग <strong>y(x,t) = 0.06 sin((2π/3)x) cos(120πt)</strong> m से दी गई है। ज्ञात करें: (a) तरंगदैर्घ्य λ, (b) आवृत्ति f, (c) तरंग चाल v, तथा (d) डोरी में तनाव T।
+              <div class="en-block"><strong>EN:</strong> A standing wave on a 1.5 m string of mass 3.0 × 10⁻² kg is given by y(x,t) = 0.06 sin((2π/3)x) cos(120πt) m. Calculate (a) λ, (b) f, (c) wave speed v, and (d) tension T in the string.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>y = 2A sin(kx) cos(ωt) से तुलना:</span> k = 2π/3 m⁻¹ ⇒ <strong>λ = 3.0 m</strong> | ω = 120π ⇒ <strong>f = 60 Hz</strong><br><span class='step'>(c) तरंग चाल v = f · λ:</span> 60 × 3.0 = <strong>180 m/s</strong><br><span class='step'>(d) तनाव T = μ v²:</span> μ = (3.0×10⁻²) / 1.5 = <strong>0.02 kg/m</strong><br>⇒ T = 0.02 × (180)² = 0.02 × 32400 = <strong>648 N</strong><br><span class='ans-final'>✅ उत्तर: λ = 3.0 m | f = 60 Hz | v = 180 m/s | T = 648 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>λ = <strong>3.0 m</strong>, f = <strong>60 Hz</strong>, v = fλ = <strong>180 m/s</strong>; μ = 0.02 kg/m ⇒ T = μv² = <strong>648 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🎻 3D Standing Wave String Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.13 • Closed vs Open Organ Pipe Resonance (430 Hz)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> <strong>20 cm</strong> लंबाई के एक सिरे पर बंद पाइप की कौन-सी संनादी विधा <strong>430 Hz</strong> के स्रोत के साथ अनुनाद करती है? यदि पाइप के दोनों सिरे खुले हों, तो क्या यही स्रोत अनुनाद करेगा? (v = 340 m/s)
+              <div class="en-block"><strong>EN:</strong> A pipe 20 cm long is closed at one end. Which harmonic mode of the pipe is resonantly excited by a 430 Hz source? Will the same source resonate if both ends are open? (v = 340 m/s)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>बंद पाइप (L = 0.20 m) की मूल आवृत्ति f₁ = v / (4L):</span><br>f₁ = 340 / (4 × 0.20) = 340 / 0.80 = <strong>425 Hz</strong> (लगभग 430 Hz ⇒ <strong>प्रथम संनादी / मूल विधा अनुनाद करेगी!</strong>)<br><span class='step'>खुले पाइप की मूल आवृत्ति f₁_open = v / (2L):</span> 340 / 0.40 = <strong>850 Hz</strong><br>चूँकि 430 Hz &lt; 850 Hz ⇒ <strong>खुले पाइप में कोई अनुनाद नहीं होगा!</strong><br><span class='ans-final'>✅ उत्तर: बंद पाइप (1st Harmonic = 425 Hz) हाँ | खुला पाइप (850 Hz) नहीं!</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Closed pipe f₁ = 340/(4×0.20) = <strong>425 Hz</strong> (1st harmonic resonates with 430 Hz!). Open pipe f₁ = <strong>850 Hz</strong> (NO resonance!).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🎺 3D Organ Pipe Audio Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.14 • Two Sitar Strings Beats & Tension Tuning</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> सितार की दो डोरियाँ A तथा B एक साथ बजाने पर <strong>6 विस्पंद प्रति सेकंड</strong> उत्पन्न करती हैं। डोरी A की मूल आवृत्ति <strong>324 Hz</strong> है। जब A का तनाव थोड़ा <strong>कम</strong> किया जाता है, तो विस्पंद आवृत्ति घटकर <strong>3 Hz</strong> रह जाती है। डोरी B की आवृत्ति ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> Two sitar strings A and B slightly out of tune produce 6 beats/s. Original frequency of A is 324 Hz. If tension in A is slightly reduced, beat frequency drops to 3 Hz. Find the frequency of B.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (B की संभावित आवृत्तियाँ):</span> f_B = 324 ± 6 = <strong>330 Hz या 318 Hz</strong><br><span class='step'>Step 2 (तनाव घटाने का प्रभाव, f ∝ √T):</span> A का तनाव कम करने से <strong>f_A घटती है (&lt; 324 Hz)</strong>।<br>• यदि f_B = 330 होती, तो f_A घटने पर अंतर |330 − f_A| <strong>बढ़ता (&gt; 6)</strong> (असत्य!)।<br>• यदि f_B = 318 हो, तो f_A घटकर 318 के पास आने से अंतर 6 से घटकर <strong>3 Hz</strong> हो जाएगा (सत्य!)।<br><span class='ans-final'>✅ उत्तर: डोरी B की आवृत्ति = 318 Hz</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>f_B = 324 ± 6 = 330 or 318 Hz. Lowering tension reduces f_A; beats decrease (6 → 3) only if f_A moves closer to f_B ⇒ <strong>f_B = 318 Hz</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🔊 Live Audible Beats Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your fair notebook without looking at the solutions.</div></li><li>NCERT अभ्यास: एक डोरी में 100 N तनाव पर तरंग चाल 50 m/s है। चाल 100 m/s करने के लिए तनाव कितना करना होगा? (उत्तर: 400 N)<div class="en-block">Wave speed on a string is 50 m/s at 100 N tension. What tension is needed to make speed 100 m/s? (Ans: 400 N)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + RESONANCE TUBE PRACTICAL LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Resonance Tube Practical Lab)</h2><div class="en-sub">High-Yield Waves PYQs • Interactive Water-Column Resonance Finder (l₁ = 16 cm, l₂ = 50 cm, e = 1 cm)</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="rtube-lab-card" id="resTubeCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🧪 NEET + Physics Lab: 512 Hz Resonance Tube (Find l₁ = 16 cm &amp; l₂ = 50 cm!)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">पानी का स्तर नीचे लाएं और ठीक <strong>16 cm (1st Resonance)</strong> व <strong>50 cm (2nd Resonance)</strong> पर तेज़ ध्वनि अनुनाद देखें — जहाँ से <strong>v = 2f(l₂−l₁) = 348.2 m/s</strong> और <strong>e = 1.0 cm</strong> मिलता है!</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn success" onclick="scrubRt(16)">🎯 1st Res (16 cm)</button>
+            <button class="sbtn amber" onclick="scrubRt(50)">🎯 2nd Res (50 cm)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वायु स्तंभ लंबाई (l)</small><strong id="rtL" style="color:var(--cyan)">16.0 cm</strong></div>
+            <div class="readout-item"><small>अनुनाद तीव्रता</small><strong id="rtLoud" style="color:var(--green)">🔊 100% RESONANCE!</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="resTubeCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="rtPlayBtn" onclick="toggleRtPlay()">▶ Lower Water</button>
+            <button class="sc-btn" onclick="stepRt(-2)">⏮</button>
+            <input type="range" id="rtScrub" class="sc-range" min="5" max="65" step="0.5" value="16" oninput="scrubRt(this.value)">
+            <button class="sc-btn" onclick="stepRt(2)">⏭</button>
+            <span class="sc-lbl" id="rtScrubLbl">l = 16.0 cm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch14NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch14NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch14NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch14NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Temperature Where Speed of Sound Doubles</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> किस तापमान (°C में) पर वायु में ध्वनि की चाल, <strong>0°C (273 K)</strong> पर अपनी चाल की <strong>दोगुनी (Double)</strong> हो जाएगी?
+              <div class="en-block"><strong>EN:</strong> At what temperature (in °C) will the speed of sound in air become DOUBLE its speed at 0°C (273 K)?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>लाप्लास सूत्र से v ∝ √T (जहाँ T केल्विन में है!):</span><br>v₂ / v₁ = √(T₂ / T₁) = 2 ⇒ T₂ / 273 = 2² = 4<br>⇒ T₂ = 4 × 273 = <strong>1092 K</strong> = 1092 − 273 = <strong>819°C</strong><br><span class='ans-final'>✅ उत्तर: 819°C (1092 K)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v ∝ √T ⇒ T₂ = 4 × 273 = 1092 K = <strong>819°C</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1);setSpdTab('sound')">🔊 3D Sound Speed vs Temp Lab खोलें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Phase Difference ↔ Path Difference (Δφ = (2π/λ)Δx)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> <strong>500 Hz</strong> आवृत्ति की एक प्रगामी तरंग <strong>350 m/s</strong> की चाल से चल रही है। (a) उन दो बिंदुओं के बीच न्यूनतम दूरी (Δx) ज्ञात करें जिनमें कलांतर <strong>60° (π/3)</strong> है। (b) एक ही बिंदु पर <strong>10⁻³ s</strong> समयांतराल में कलांतर (Δφ) क्या होगा?
+              <div class="en-block"><strong>EN:</strong> A progressive wave of frequency 500 Hz travels at 350 m/s. Find (a) minimum distance between two points having a phase difference of 60° (π/3), and (b) phase difference at the same point over Δt = 10⁻³ s.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (तरंगदैर्घ्य λ = v / f):</span> 350 / 500 = <strong>0.70 m (70 cm)</strong><br><span class='step'>(a) पथांतर Δx = (λ / 2π) · Δφ:</span> (70 / 2π) × (π/3) = 70 / 6 = <strong>11.67 cm</strong><br><span class='step'>(b) कलांतर Δφ = 2π f · Δt:</span> 2π × 500 × 10⁻³ = <strong>π रेडियन (180°)</strong><br><span class='ans-final'>✅ उत्तर: (a) 11.67 cm | (b) π रेडियन (180°)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>λ = 350/500 = 70 cm. (a) Δx = λ/6 = <strong>11.67 cm</strong>. (b) Δφ = 2πfΔt = <strong>π rad (180°)</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Interference Intensity Ratio (I₁ : I₂ = 9 : 4 → I_max : I_min)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> दो कला-संबद्ध (Coherent) ध्वनि तरंगों की तीव्रताओं का अनुपात <strong>I₁ : I₂ = 9 : 4</strong> है। उनके व्यतिकरण से उत्पन्न अधिकतम व न्यूनतम तीव्रताओं का अनुपात (<strong>I_max : I_min</strong>) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> Two coherent sound waves have intensity ratio I₁ : I₂ = 9 : 4. Find the ratio of maximum to minimum intensity (I_max : I_min) in their interference pattern.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>तीव्रता I ∝ A² ⇒ आयाम अनुपात a₁ / a₂ = √(9/4) = 3 / 2:</span><br>I_max / I_min = (a₁ + a₂)² / (a₁ − a₂)² = (3 + 2)² / (3 − 2)² = 5² / 1² = <strong>25 : 1</strong><br><span class='ans-final'>✅ उत्तर: I_max : I_min = 25 : 1</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a₁/a₂ = √(9/4) = 3/2 ⇒ I_max/I_min = (3+2)²/(3−2)² = <strong>25 : 1</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🌊 3D Wave Interference Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Closed Pipe 3rd Harmonic = Open Pipe 2nd Harmonic</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> एक बंद ऑर्गन पाइप का <strong>तीसरा संनादी (3rd Harmonic)</strong>, <strong>60 cm</strong> लंबे खुले ऑर्गन पाइप के <strong>द्वितीय संनादी (2nd Harmonic)</strong> के बराबर है। बंद ऑर्गन पाइप की लंबाई (L_c) ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> The 3rd harmonic of a closed organ pipe is equal to the 2nd harmonic of an open organ pipe of length 60 cm. Find the length L_c of the closed organ pipe.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>आवृत्तियाँ बराबर करने पर:</span><br>बंद पाइप (3rd Harmonic) = <strong>3v / (4 L_c)</strong> | खुला पाइप (2nd Harmonic) = <strong>2v / (2 L_o) = v / L_o</strong><br>⇒ 3v / (4 L_c) = v / 60 ⇒ L_c = (3/4) × 60 = <strong>45 cm</strong><br><span class='ans-final'>✅ उत्तर: बंद पाइप की लंबाई L_c = 45 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>3v/(4L_c) = 2v/(2L_o) ⇒ L_c = (3/4) L_o = 0.75 × 60 = <strong>45 cm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">🎺 3D Open vs Closed Organ Pipe Lab देखें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Resonance Tube Speed of Sound & End Correction</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> एक अनुनाद नली (Resonance Tube) प्रयोग में <strong>512 Hz</strong> के स्वरित्र के साथ प्रथम अनुनाद <strong>l₁ = 16.0 cm</strong> तथा द्वितीय अनुनाद <strong>l₂ = 50.0 cm</strong> वायु-स्तंभ पर मिलता है। ज्ञात करें: (a) ध्वनि की चाल v, तथा (b) अंत्य-संशोधन (End Correction e)।
+              <div class="en-block"><strong>EN:</strong> In a resonance tube experiment with a 512 Hz tuning fork, the 1st and 2nd resonances occur at air column lengths l₁ = 16.0 cm and l₂ = 50.0 cm. Find (a) speed of sound v, and (b) end correction e.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (अंत्य-संशोधन मुक्त सूत्र λ = 2(l₂ − l₁)):</span> λ = 2(50 − 16) = <strong>68 cm (0.68 m)</strong><br><span class='step'>(a) ध्वनि चाल v = f · λ:</span> 512 × 0.68 = <strong>348.2 m/s</strong><br><span class='step'>(b) अंत्य-संशोधन e = (l₂ − 3 l₁) / 2:</span> (50 − 3 × 16) / 2 = (50 − 48) / 2 = <strong>1.0 cm</strong><br><span class='ans-final'>✅ उत्तर: v = 348.2 m/s | अंत्य-संशोधन e = 1.0 cm</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>λ = 2(l₂ − l₁) = 68 cm ⇒ v = fλ = <strong>348.2 m/s</strong>; End correction e = (l₂ − 3l₁)/2 = <strong>1.0 cm</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToResTube()">🧪 ऊपर 3D Resonance Tube Lab में 16 cm व 50 cm खोजें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Tuning Fork Waxing (Loading) & Beats Trap</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक अज्ञात आवृत्ति का स्वरित्र A, <strong>256 Hz</strong> के स्वरित्र B के साथ <strong>4 विस्पंद/सेकंड</strong> देता है। स्वरित्र A की भुजा पर थोड़ा <strong>मोम (Wax)</strong> चिपकाने पर विस्पंद घटकर <strong>2 विस्पंद/सेकंड</strong> रह जाते हैं। स्वरित्र A की मूल आवृत्ति ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A tuning fork A of unknown frequency produces 4 beats/s with a 256 Hz fork B. When a little wax is put on prong A, the beat frequency drops to 2 beats/s. Find the original frequency of A.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (संभावित मान):</span> f_A = 256 ± 4 = <strong>260 Hz या 252 Hz</strong><br><span class='step'>Step 2 (NEET नियम — मोम लगाने से आवृत्ति घटती है, घिसने/Filing से बढ़ती है!):</span><br>मोम लगाने से <strong>f_A घटती है</strong>। विस्पंद 4 से घटकर 2 तभी होंगे जब f_A, 256 के निकट आए ⇒ <strong>260 Hz</strong> घटकर 258 Hz हुई!<br><span class='ans-final'>✅ उत्तर: स्वरित्र A की मूल आवृत्ति = 260 Hz</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Waxing loads the fork and lowers f_A. Beats drop (4 → 2) only if f_A started above 256 and fell toward it ⇒ <strong>f_A = 260 Hz</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🔊 Live Beats Audio Lab में 260 Hz vs 256 Hz सुनें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को बिना देखे 12 मिनट में हल करने का अभ्यास करें।<div class="en-block">Practice solving all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: एक अनुनाद नली में 500 Hz स्वरित्र से प्रथम अनुनाद 17 cm व द्वितीय अनुनाद 52 cm पर मिलता है। ध्वनि की चाल व अंत्य-संशोधन (e) ज्ञात करें। (उत्तर: 350 m/s, 0.5 cm)<div class="en-block">NEET Challenge: In a resonance tube with a 500 Hz fork, 1st & 2nd resonances occur at 17 cm & 52 cm. Find v and end correction e. (Ans: 350 m/s, 0.5 cm)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & RESONANCE TUBE / SONOMETER VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व अनुनाद नली लैब वाइवा (Conceptual &amp; Lab Viva)</h2><div class="en-sub">Humid Rainy Day Sound • Pressure Independence • Open vs Closed Tone • End Correction Viva</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Resonance Tube / Sonometer Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch14Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch14Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch14Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch14Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Sound Travels Faster on a Humid Rainy Day</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> बरसात के <strong>आर्द्र (Humid) दिन</strong> में ध्वनि की चाल शुष्क (Dry) दिन की तुलना में <strong>अधिक</strong> क्यों होती है?
+              <div class="en-block"><strong>EN:</strong> Why does sound travel FASTER in humid air on a rainy day than in dry air?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            जलवाष्प (H₂O, अणुभार <strong>18</strong>) शुष्क वायु (N₂=28, O₂=32, औसत ≈ <strong>29</strong>) से <strong>हल्की</strong> होती है! अतः नमी बढ़ने से वायु का घनत्व <strong>ρ घटता</strong> है। चूँकि <strong>v = √(γP/ρ)</strong> ⇒ घनत्व घटने से ध्वनि की चाल <strong>बढ़ जाती है</strong>!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Water vapour (M=18) is lighter than dry air (M≈29), so humidity <strong>lowers air density ρ</strong>. Since v = √(γP/ρ), sound travels <strong>faster</strong>!</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Why Does Air Pressure Change NOT Affect Speed of Sound?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> नियत ताप पर वायुमंडलीय <strong>दाब (Pressure)</strong> बदलने से वायु में ध्वनि की चाल पर कोई प्रभाव क्यों नहीं पड़ता?
+              <div class="en-block"><strong>EN:</strong> Why does a change in atmospheric pressure at constant temperature have NO effect on the speed of sound in air?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            आदर्श गैस में नियत ताप पर <strong>P / ρ = RT / M = नियतांक</strong>! दाब दोगुना करने पर घनत्व भी दोगुना हो जाता है ⇒ <strong>v = √(γP/ρ) = √(γRT/M)</strong> अपरिवर्तित रहता है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>At constant T, P/ρ = RT/M is constant, so doubling P doubles ρ too, leaving <strong>v = √(γRT/M)</strong> completely unchanged.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why Transverse Waves Cannot Travel Through Gases/Liquids Bulk</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>अनुप्रस्थ यांत्रिक तरंगें (Transverse Mechanical Waves)</strong> ठोसों व तनी डोरियों में चल सकती हैं, परंतु गैसों के भीतर क्यों नहीं?
+              <div class="en-block"><strong>EN:</strong> Why can transverse mechanical waves propagate in solids and strings, but NOT inside the bulk of gases?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            अनुप्रस्थ तरंगों के संचरण के लिए माध्यम में <strong>अपरूपण गुणांक (Shear Modulus G)</strong> होना आवश्यक है (v = √(G/ρ))। गैसों व द्रवों के भीतर G = 0 होता है — वे केवल आयतन संपीडन (अनुदैर्ध्य ध्वनि तरंगें) ही सह सकते हैं!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Transverse mechanical waves require shear elasticity (rigidity G > 0). Fluids cannot sustain shear stress (G = 0), so only longitudinal waves travel through their bulk.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 15.16 • Why Sound from an Open Organ Pipe is Sweeter than Closed Pipe</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> समान लंबाई के <strong>खुले ऑर्गन पाइप (बाँसुरी)</strong> की ध्वनि, बंद ऑर्गन पाइप की तुलना में अधिक मधुर व समृद्ध क्यों सुनाई देती है?
+              <div class="en-block"><strong>EN:</strong> Why is the musical note from an open organ pipe sweeter and richer than that from a closed pipe?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>खुले पाइप</strong> में सम व विषम <strong>सभी संनादी (1f, 2f, 3f, 4f…)</strong> उत्पन्न होते हैं।<br>• <strong>बंद पाइप</strong> में केवल <strong>विषम संनादी (1f, 3f, 5f…)</strong> ही होते हैं (सम संनादी अनुपस्थित!) — इसलिए खुले पाइप की ध्वनि अधिक मधुर होती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>An open pipe produces <strong>all harmonics (even & odd: 1:2:3:4…)</strong>, whereas a closed pipe produces only <strong>odd harmonics (1:3:5…)</strong>, making open-pipe tones richer.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Resonance Tube & Sonometer Apparatus</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab के <strong>अनुनाद नली (Resonance Tube)</strong> प्रयोग में दो अनुनाद लंबाइयाँ (l₁ व l₂) क्यों मापी जाती हैं, केवल l₁ से v = 4f·l₁ क्यों नहीं निकालते?
+              <div class="en-block"><strong>EN:</strong> In the Class 11 Physics Lab Resonance Tube practical, why do we measure TWO resonance lengths (l₁ and l₂) instead of simply using v = 4f·l₁?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            प्रस्पंद (Antinode) नली के ठीक खुले सिरे पर न बनकर थोड़ा बाहर (<strong>अंत्य-संशोधन e ≈ 0.3 d</strong> दूरी पर) बनता है! अतः l₁ + e = λ/4 और l₂ + e = 3λ/4 को घटाकर <strong>λ = 2(l₂ − l₁)</strong> लेने से अज्ञात त्रुटि <strong>e स्वतः कट जाती है!</strong>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>The antinode forms slightly outside the open end by an <strong>end correction e ≈ 0.3 d</strong>. Subtracting l₂ − l₁ = λ/2 automatically eliminates the unknown error e!</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Why Human Ear Cannot Hear More Than ~10 Beats/s</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> यदि दो स्रोतों की आवृत्तियाँ 500 Hz व 530 Hz हों (अंतर 30 Hz), तो हमें <strong>विस्पंद (Beats) स्पष्ट सुनाई क्यों नहीं देते</strong>?
+              <div class="en-block"><strong>EN:</strong> If two sound sources have frequencies 500 Hz and 530 Hz (difference 30 Hz), why can't the human ear perceive distinct beats?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            मानव कान पर किसी ध्वनि का प्रभाव लगभग <strong>0.1 सेकंड (श्रवण निर्बंध / Persistence of Hearing)</strong> तक बना रहता है। अतः दो उतार–चढ़ाव को अलग सुनने के लिए Δt ≥ 0.1 s ⇒ <strong>f_beat ≤ 10 Hz</strong> होना आवश्यक है!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Due to the <strong>0.1 s persistence of hearing</strong> in the human ear, amplitude pulsations faster than ~10 beats/s merge into a continuous tone.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Full Class 11 Syllabus Completion!)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व अनुनाद नली/सोनोमीटर लैब वाइवा (Resonance Tube & Sonometer Viva) उत्तर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Resonance Tube/Sonometer Lab Viva answers in your fair copy.</div></li><li>बधाई हो! 🎉 Class 11 Physics (Ch 1–14) संपूर्ण पाठ्यक्रम पूरा हुआ — सभी अध्यायों के क्विज़ दोहराएं!<div class="en-block">Congratulations! 🎉 Complete Class 11 Physics (Ch 1–14) syllabus is complete — revise all chapter quizzes!</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 14: Waves — Final Chapter Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch14Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch14_waves_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ====== SAFE WEB-AUDIO ENGINE (SMART TV SPEAKERS FOR HARMONICS & REAL BEATS!) ======
+  let actx = null, activeOscs = [], activeMode = '';
+  function stopAllAudio() {
+    activeOscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
+    activeOscs = []; activeMode = '';
+    const b1 = document.getElementById('strAudBtn'); if (b1) b1.textContent = '🔊 Play Tone';
+    const b2 = document.getElementById('ppAudBtn'); if (b2) b2.textContent = '🔊 Blow Pipe';
+    const b3 = document.getElementById('btAudBtn'); if (b3) b3.textContent = '🔊 Hear Real Beats!';
+  }
+  function startTones(freqs, waveType = 'sine') {
+    stopAllAudio();
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!actx) actx = new Ctx();
+    if (actx.state === 'suspended') actx.resume();
+    const master = actx.createGain();
+    master.gain.value = 0.16 / Math.max(1, freqs.length);
+    master.connect(actx.destination);
+    freqs.forEach(fr => {
+      const osc = actx.createOscillator();
+      osc.type = waveType; osc.frequency.value = fr;
+      osc.connect(master); osc.start();
+      activeOscs.push(osc);
+    });
+  }
+
+  // ============================================================================
+  // SIM 1: 3D TRANSVERSE & LONGITUDINAL PROGRESSIVE WAVE LAB
+  // ============================================================================
+  let wvMode = 'trans', wvDeg = 0, wvPlaying = true;
+  function setWvMode(m) {
+    wvMode = m;
+    document.getElementById('wvTab_tr').classList.toggle('active', m === 'trans');
+    document.getElementById('wvTab_lg').classList.toggle('active', m === 'long');
+    drawWaveSim();
+  }
+  function toggleWvPlay() { wvPlaying = !wvPlaying; syncPlayBtn('wvPlayBtn', wvPlaying); }
+  function scrubWv(d) { wvPlaying = false; syncPlayBtn('wvPlayBtn', false); wvDeg = +d; drawWaveSim(); }
+  function stepWv(d) { const nv = (Math.round(wvDeg) + d + 360) % 360; document.getElementById('wvScrub').value = nv; scrubWv(nv); }
+  function drawWaveSim() {
+    const lam = +document.getElementById('wvLam').value, f = +document.getElementById('wvF').value;
+    const v = f * lam, k = (2 * Math.PI) / lam, ph = wvDeg * Math.PI / 180;
+    document.getElementById('wvLamVal').textContent = `λ=${lam.toFixed(1)}m`;
+    document.getElementById('wvFVal').textContent = `f=${f.toFixed(1)}Hz`;
+    document.getElementById('wvV').textContent = v.toFixed(1) + ' m/s';
+    document.getElementById('wvK').textContent = k.toFixed(2) + ' m⁻¹';
+    document.getElementById('wvPtype').textContent = wvMode === 'trans' ? 'Up–Down (⊥ to v)' : 'Back–Forth (∥ to v)';
+    document.getElementById('wvScrub').value = Math.round(wvDeg % 360);
+    document.getElementById('wvScrubLbl').textContent = `Phase: ${Math.round(wvDeg % 360)}°`;
+
+    const c = document.getElementById('waveCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+    const midY = c.height * 0.52, x0 = 24, span = c.width - 48, pxPerM = span / 8.0;
+
+    if (wvMode === 'trans') {
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x0 + span, midY); ctx.stroke();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const xm = (i / 120) * 8.0, px = x0 + xm * pxPerM, py = midY - Math.sin(k * xm - ph) * 62;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // Tagged Yellow Particle moving STRICTLY Vertically (SHM!) while wave moves Right!
+      const tagM = 3.2, tagX = x0 + tagM * pxPerM, tagY = midY - Math.sin(k * tagM - ph) * 62;
+      ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(tagX, midY - 72); ctx.lineTo(tagX, midY + 72); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(tagX, tagY, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Wave travels Right (v = fλ) →  |  Yellow particle oscillates strictly Up–Down!', 22, 22);
+    } else {
+      // Longitudinal Sound Wave Columns (Compressions C & Rarefactions R!)
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.strokeRect(x0, midY - 56, span, 112);
+      for (let col = 0; col < 38; col++) {
+        const xm = (col / 38) * 8.0;
+        const shift = Math.sin(k * xm - ph) * 16;
+        const px = x0 + 10 + xm * (pxPerM * 0.96) + shift;
+        const isTag = col === 16;
+        for (let r = -2; r <= 2; r++) {
+          ctx.fillStyle = isTag ? '#facc15' : '#38bdf8';
+          ctx.beginPath(); ctx.arc(px, midY + r * 20, isTag ? 5.5 : 3.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Longitudinal Sound: Compressions (C) & Rarefactions (R) travel Right; yellow column oscillates ∥!', 18, 22);
+    }
+  }
+
+  // ============================================================================
+  // SIM 2: 3D SOUND SPEED (NEWTON vs LAPLACE) & STRETCHED STRING SPEED LAB
+  // ============================================================================
+  let spdTab = 'sound', sp2Playing = false;
+  function setSpdTab(t) {
+    spdTab = t;
+    document.getElementById('sp2Tab_sound').classList.toggle('active', t === 'sound');
+    document.getElementById('sp2Tab_string').classList.toggle('active', t === 'string');
+    drawSpdSim();
+  }
+  function toggleSp2Play() {
+    const sl = document.getElementById('sp2Scrub');
+    if (!sp2Playing && +sl.value >= 100) sl.value = 0;
+    sp2Playing = !sp2Playing; syncPlayBtn('sp2PlayBtn', sp2Playing, '▶ Sweep');
+  }
+  function scrubSp2(v) { sp2Playing = false; syncPlayBtn('sp2PlayBtn', false, '▶ Sweep'); document.getElementById('sp2Scrub').value = v; drawSpdSim(); }
+  function stepSp2(d) { const sl = document.getElementById('sp2Scrub'); sl.value = Math.max(0, Math.min(100, (+sl.value) + d)); scrubSp2(sl.value); }
+  function drawSpdSim() {
+    const pct = (+document.getElementById('sp2Scrub').value) / 100;
+    const c = document.getElementById('spdCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('spdReadout');
+
+    if (spdTab === 'sound') {
+      const Tc = Math.round(pct * 900); // 0°C to 900°C (hits 819°C double speed!)
+      const Tk = Tc + 273;
+      const vNewt = 280 * Math.sqrt(Tk / 273), vLap = 331.3 * Math.sqrt(Tk / 273);
+      document.getElementById('sp2ScrubLbl').textContent = `T = ${Tc}°C`;
+
+      // Left 42%: Newton (Wrong 280) vs Laplace (Exact 331.3) at current T
+      const baseY = c.height - 28, maxH = 148;
+      [{ lbl: 'Newton', v: vNewt, col: '#fb7185' }, { lbl: 'Laplace ✅', v: vLap, col: '#34d399' }].forEach((b, i) => {
+        const x = 32 + i * 86, h = Math.min(maxH, (b.v / 700) * maxH);
+        ctx.fillStyle = '#131f36'; ctx.fillRect(x, baseY - maxH, 52, maxH);
+        ctx.fillStyle = b.col; ctx.fillRect(x, baseY - h, 52, h);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(Math.round(b.v) + 'm/s', x + 2, baseY - h - 6);
+        ctx.fillText(b.lbl, x, baseY + 15);
+      });
+
+      // Right 52%: v vs T(°C) Curve highlighting 819°C = Double Speed (662.6 m/s)!
+      const ox = c.width * 0.46, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 24;
+      const gx = (tc) => ox + (tc / 920) * gw, gy = (vv) => oy - ((vv - 250) / 450) * gh;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const tc = (i / 50) * 900, vv = 331.3 * Math.sqrt((tc + 273) / 273);
+        if (i === 0) ctx.moveTo(gx(tc), gy(vv)); else ctx.lineTo(gx(tc), gy(vv));
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(Tc), gy(vLap), 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('0°C', ox - 6, oy + 14); ctx.fillText('819°C (2×)', gx(819) - 34, oy + 14);
+
+      rd.innerHTML = `<div class="readout-item"><small>तापमान (T)</small><strong style="color:var(--coral)">${Tc}°C (${Tk} K)</strong></div><div class="readout-item"><small>लाप्लास चाल (√γRT/M)</small><strong style="color:var(--green)">${vLap.toFixed(1)} m/s</strong></div>`;
+    } else {
+      const T = 50 + pct * 350; // 50 N to 400 N tension, mu = 0.125 kg/m (NCERT Ex 15.1!)
+      const mu = 0.125, v = Math.sqrt(T / mu);
+      document.getElementById('sp2ScrubLbl').textContent = `T = ${Math.round(T)} N`;
+
+      const ox = 52, oy = c.height - 28, gw = c.width - ox - 20, gh = oy - 22;
+      const gx = (tn) => ox + (tn / 420) * gw, gy = (vv) => oy - (vv / 65) * gh;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const tn = 20 + (i / 50) * 380, vv = Math.sqrt(tn / mu);
+        if (i === 0) ctx.moveTo(gx(tn), gy(vv)); else ctx.lineTo(gx(tn), gy(vv));
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(gx(T), gy(v), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Stretched String (μ = 0.125 kg/m): v = √(T/μ) ∝ √T`, ox + 20, 28);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Tension T (N) →', ox + gw - 76, oy + 14);
+
+      rd.innerHTML = `<div class="readout-item"><small>तनाव (Tension T)</small><strong style="color:var(--yellow)">${Math.round(T)} N</strong></div><div class="readout-item"><small>तरंग चाल v = √(T/μ)</small><strong style="color:var(--cyan)">${v.toFixed(1)} m/s</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 3: 3D INTERFERENCE (PHASE φ) & BOUNDARY REFLECTION (FIXED vs FREE END)
+  // ============================================================================
+  let supTab = 'int', suPlaying = false;
+  function setSupTab(t) {
+    supTab = t;
+    ['int', 'fix', 'free'].forEach(k => document.getElementById('suTab_' + k).classList.toggle('active', t.startsWith(k)));
+    document.getElementById('suScrub').value = t === 'int' ? 0 : 35;
+    drawSupSim();
+  }
+  function toggleSuPlay() {
+    const sl = document.getElementById('suScrub');
+    if (!suPlaying && +sl.value >= 180) sl.value = 0;
+    suPlaying = !suPlaying; syncPlayBtn('suPlayBtn', suPlaying);
+  }
+  function scrubSu(v) { suPlaying = false; syncPlayBtn('suPlayBtn', false); document.getElementById('suScrub').value = v; drawSupSim(); }
+  function stepSu(d) { const sl = document.getElementById('suScrub'); sl.value = Math.max(0, Math.min(180, (+sl.value) + d)); scrubSu(sl.value); }
+  function drawSupSim() {
+    const val = +document.getElementById('suScrub').value;
+    const c = document.getElementById('supCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+    const rd = document.getElementById('supReadout');
+    const midY = c.height * 0.52, x0 = 24, span = c.width - 48;
+
+    if (supTab === 'int') {
+      const phiRad = val * Math.PI / 180;
+      const aNet = 2 * Math.abs(Math.cos(phiRad / 2)), iNet = aNet * aNet;
+      document.getElementById('suScrubLbl').textContent = `φ = ${val}°`;
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x0 + span, midY); ctx.stroke();
+      const plotW = (fn, col, w, dash) => {
+        ctx.strokeStyle = col; ctx.lineWidth = w; if (dash) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const th = (i / 100) * Math.PI * 4, px = x0 + (i / 100) * span, py = midY - fn(th) * 34;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      };
+      plotW((t) => Math.sin(t), 'rgba(56,189,248,0.55)', 2, true);
+      plotW((t) => Math.sin(t + phiRad), 'rgba(251,113,133,0.55)', 2, true);
+      plotW((t) => Math.sin(t) + Math.sin(t + phiRad), '#34d399', 3.8, false);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Green = Resultant (y₁ + y₂) | φ=0° Constructive (4I₀), φ=180° Destructive (0)!', 18, 20);
+
+      rd.innerHTML = `<div class="readout-item"><small>परिणामी आयाम</small><strong style="color:var(--cyan)">${aNet.toFixed(2)} a</strong></div><div class="readout-item"><small>परिणामी तीव्रता</small><strong style="color:${iNet>2?'var(--green)':'var(--coral)'}">${iNet.toFixed(2)} I₀</strong></div>`;
+    } else {
+      // Pulse travelling right (0..90), reflecting at right wall, travelling left (90..180)!
+      const isFixed = supTab === 'fixed';
+      const u = val / 180; // 0 -> 1
+      const wallX = c.width - 52;
+      const pCenter = u <= 0.5 ? (x0 + 40 + (u / 0.5) * (wallX - x0 - 40)) : (wallX - ((u - 0.5) / 0.5) * (wallX - x0 - 40));
+      const inv = (u > 0.5 && isFixed) ? -1 : 1;
+      document.getElementById('suScrubLbl').textContent = u <= 0.5 ? 'Incident →' : '← Reflected';
+
+      // Wall (Fixed Rigid Block vs Vertical Pole with Sliding Ring!)
+      if (isFixed) {
+        ctx.fillStyle = '#475569'; ctx.fillRect(wallX, 24, 24, c.height - 48);
+      } else {
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(wallX, 24); ctx.lineTo(wallX, c.height - 24); ctx.stroke();
+      }
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let x = x0; x <= wallX; x += 4) {
+        const d = (x - pCenter) / 30;
+        const y = midY - inv * 62 * Math.exp(-d * d);
+        if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      // Free ring sliding on pole!
+      if (!isFixed) {
+        const dW = (wallX - pCenter) / 30, ringY = midY - 62 * Math.exp(-dW * dW);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(wallX, ringY, 8, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = isFixed ? '#fb7185' : '#34d399'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(isFixed ? '🧱 Fixed Rigid End: Crest reflects as TROUGH (Phase Flip = π / 180°!)' : '⭕ Free Sliding Ring: Crest reflects as CREST (No Phase Flip, Δφ = 0°!)', 16, 22);
+
+      rd.innerHTML = `<div class="readout-item"><small>परावर्तन अवस्था</small><strong style="color:var(--cyan)">${u <= 0.5 ? 'Incident Crest →' : (isFixed ? '← Inverted Trough!' : '← Upright Crest!')}</strong></div><div class="readout-item"><small>कला परिवर्तन (Δφ)</small><strong style="color:var(--yellow)">${isFixed ? 'π rad (180°)' : '0 rad (0°)'}</strong></div>`;
+    }
+  }
+
+  // ============================================================================
+  // SIM 4: 3D STANDING WAVES ON STRING (HARMONICS n=1..4) + LIVE AUDIO
+  // ============================================================================
+  let strN = 1, st1Deg = 0, st1Playing = true;
+  function setStrHarm(n) {
+    strN = n;
+    [1, 2, 3, 4].forEach(k => document.getElementById('stH_' + k).classList.toggle('active', k === n));
+    if (activeMode === 'string') startTones([220 * strN], 'triangle');
+    drawStrSim();
+  }
+  function toggleSt1Play() { st1Playing = !st1Playing; syncPlayBtn('st1PlayBtn', st1Playing); }
+  function scrubSt1(d) { st1Playing = false; syncPlayBtn('st1PlayBtn', false); st1Deg = +d; drawStrSim(); }
+  function stepSt1(d) { const nv = (Math.round(st1Deg) + d + 360) % 360; document.getElementById('st1Scrub').value = nv; scrubSt1(nv); }
+  function toggleStrAudio() {
+    if (activeMode === 'string') { stopAllAudio(); return; }
+    startTones([220 * strN], 'triangle'); activeMode = 'string';
+    document.getElementById('strAudBtn').textContent = '🔇 Stop';
+  }
+  function drawStrSim() {
+    const f = 220 * strN, cosT = Math.cos(st1Deg * Math.PI / 180);
+    document.getElementById('stHMode').textContent = `${strN}${strN===1?'st':(strN===2?'nd':(strN===3?'rd':'th'))} Harmonic (${strN} Loop${strN>1?'s':''})`;
+    document.getElementById('stHNA').textContent = `${strN + 1} Nodes / ${strN} Antinodes`;
+    document.getElementById('stHFreq').textContent = f + ' Hz';
+    document.getElementById('st1Scrub').value = Math.round(st1Deg % 360);
+
+    const c = document.getElementById('strCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+    const xL = 36, xR = c.width - 36, span = xR - xL, midY = c.height * 0.52, amp = 66;
+
+    // Rigid Bridges at both ends
+    ctx.fillStyle = '#475569'; ctx.fillRect(xL - 10, midY - 40, 10, 80); ctx.fillRect(xR, midY - 40, 10, 80);
+    // Standing Wave Envelope (Dashed Ghost)
+    ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.8;
+    [1, -1].forEach(sgn => {
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const u = i / 100, px = xL + u * span, py = midY - sgn * amp * Math.sin(strN * Math.PI * u);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }); ctx.setLineDash([]);
+
+    // Active Vibrating String
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const u = i / 100, px = xL + u * span, py = midY - amp * Math.sin(strN * Math.PI * u) * cosT;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Mark Nodes (Red N) & Antinodes (Green A)!
+    for (let i = 0; i <= strN; i++) {
+      const nx = xL + (i / strN) * span;
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(nx, midY, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 11px sans-serif'; ctx.fillText('N', nx - 4, midY + 20);
+    }
+    for (let i = 0; i < strN; i++) {
+      const ax = xL + ((i + 0.5) / strN) * span;
+      ctx.fillStyle = '#34d399'; ctx.fillText('A', ax - 4, midY - amp - 6);
+    }
+  }
+
+  // ============================================================================
+  // SIM 5: 3D CLOSED VS OPEN ORGAN PIPE STANDING WAVE + LIVE AUDIO
+  // ============================================================================
+  let ppType = 'closed', ppDeg = 0, ppPlaying = true;
+  function getPipeFreq() {
+    const m = +document.getElementById('ppMode').value, L = +document.getElementById('ppL').value;
+    const harm = ppType === 'closed' ? (2 * m - 1) : m;
+    return { harm, freq: ppType === 'closed' ? (harm * 340) / (4 * L) : (harm * 340) / (2 * L) };
+  }
+  function setPipeType(t) {
+    ppType = t;
+    document.getElementById('ppTab_closed').classList.toggle('active', t === 'closed');
+    document.getElementById('ppTab_open').classList.toggle('active', t === 'open');
+    if (activeMode === 'pipe') startTones([Math.min(1800, getPipeFreq().freq)], 'sine');
+    drawPipeSim();
+  }
+  function togglePpPlay() { ppPlaying = !ppPlaying; syncPlayBtn('ppPlayBtn', ppPlaying); }
+  function scrubPp(d) { ppPlaying = false; syncPlayBtn('ppPlayBtn', false); ppDeg = +d; drawPipeSim(); }
+  function stepPp(d) { const nv = (Math.round(ppDeg) + d + 360) % 360; document.getElementById('ppScrub').value = nv; scrubPp(nv); }
+  function togglePipeAudio() {
+    if (activeMode === 'pipe') { stopAllAudio(); return; }
+    startTones([Math.min(1800, getPipeFreq().freq)], 'sine'); activeMode = 'pipe';
+    document.getElementById('ppAudBtn').textContent = '🔇 Stop';
+  }
+  function drawPipeSim() {
+    const m = +document.getElementById('ppMode').value, L = +document.getElementById('ppL').value;
+    const { harm, freq } = getPipeFreq();
+    if (activeMode === 'pipe' && activeOscs[0]) activeOscs[0].frequency.value = Math.min(1800, freq);
+
+    document.getElementById('ppModeVal').textContent = `Mode ${m}`;
+    document.getElementById('ppLVal').textContent = `L=${L.toFixed(2)}m`;
+    document.getElementById('ppHarm').textContent = `${harm}${harm===1?'st':(harm===2?'nd':(harm===3?'rd':'th'))} Harmonic (${ppType==='closed'?harm+'v/4L':harm+'v/2L'})`;
+    document.getElementById('ppFreq').textContent = freq.toFixed(1) + ' Hz';
+    document.getElementById('ppScrub').value = Math.round(ppDeg % 360);
+
+    const c = document.getElementById('pipeCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    const xL = 54, xR = c.width - 54, span = xR - xL, midY = c.height * 0.52, pH = 48;
+    // Pipe Cylindrical Tube
+    ctx.fillStyle = 'rgba(56,189,248,0.14)'; ctx.fillRect(xL, midY - pH, span, pH * 2);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(xL, midY - pH); ctx.lineTo(xR, midY - pH); ctx.moveTo(xL, midY + pH); ctx.lineTo(xR, midY + pH); ctx.stroke();
+    // Closed Left Wall for Closed Pipe!
+    if (ppType === 'closed') {
+      ctx.fillStyle = '#fb7185'; ctx.fillRect(xL - 8, midY - pH - 2, 10, pH * 2 + 4);
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('N', xL - 22, midY + 4);
+    } else {
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('A', xL - 20, midY + 4);
+    }
+    ctx.fillStyle = '#34d399'; ctx.fillText('A', xR + 10, midY + 4);
+
+    // Displacement Standing Wave inside Pipe!
+    // Closed: sin((2m-1) * pi/2 * u) -> N at left (u=0), A at right (u=1)!
+    // Open: cos(m * pi * u) -> A at both ends (u=0, u=1)!
+    const cosT = Math.cos(ppDeg * Math.PI / 180);
+    const waveFn = (u) => ppType === 'closed' ? Math.sin(harm * (Math.PI / 2) * u) : Math.cos(harm * Math.PI * u);
+
+    ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.8;
+    [1, -1].forEach(sgn => {
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const u = i / 100, px = xL + u * span, py = midY - sgn * (pH - 6) * waveFn(u);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }); ctx.setLineDash([]);
+
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const u = i / 100, px = xL + u * span, py = midY - (pH - 6) * waveFn(u) * cosT;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(ppType === 'closed' ? 'Closed Pipe: ONLY ODD Harmonics (1f, 3f, 5f…) — Node at Closed End!' : 'Open Pipe: ALL Harmonics (1f, 2f, 3f…) — Antinode at Both Open Ends!', 20, 22);
+  }
+
+  // ============================================================================
+  // SIM 6: LIVE AUDIBLE BEATS SYNTHESIZER (f_beat = |f₁ − f₂|)
+  // ============================================================================
+  let btShift = 0, btPlaying = true;
+  function updateBeats() {
+    const f1 = +document.getElementById('btF1').value, f2 = +document.getElementById('btF2').value;
+    const diff = Math.abs(f1 - f2);
+    document.getElementById('btF1Val').textContent = `f₁=${f1} Hz`;
+    document.getElementById('btF2Val').textContent = `f₂=${f2} Hz`;
+    document.getElementById('btDiff').textContent = `${diff} Beat${diff===1?'':'s'} / sec`;
+    document.getElementById('btPer').textContent = diff === 0 ? '∞ (Unison!)' : (1 / diff).toFixed(2) + ' s';
+    document.getElementById('btHear').textContent = diff === 0 ? '🎵 In Tune (0 Beats!)' : (diff <= 10 ? '✅ Distinct Beats!' : '⚠️ Too Fast (>10 Hz)');
+    if (activeMode === 'beats' && activeOscs.length === 2) {
+      activeOscs[0].frequency.value = f1; activeOscs[1].frequency.value = f2;
+    }
+    drawBeatSim();
+  }
+  function toggleBeatsAudio() {
+    if (activeMode === 'beats') { stopAllAudio(); return; }
+    const f1 = +document.getElementById('btF1').value, f2 = +document.getElementById('btF2').value;
+    startTones([f1, f2], 'sine'); activeMode = 'beats';
+    document.getElementById('btAudBtn').textContent = '🔇 Stop Beats';
+  }
+  function toggleBtPlay() { btPlaying = !btPlaying; syncPlayBtn('btPlayBtn', btPlaying); }
+  function scrubBt(v) { btPlaying = false; syncPlayBtn('btPlayBtn', false); btShift = (+v) / 100; drawBeatSim(); }
+  function stepBt(d) { const nv = (Math.round(btShift * 100) + d + 100) % 100; document.getElementById('btScrub').value = nv; scrubBt(nv); }
+  function drawBeatSim() {
+    const f1 = +document.getElementById('btF1').value, f2 = +document.getElementById('btF2').value;
+    const diff = Math.abs(f1 - f2);
+    document.getElementById('btScrub').value = Math.round((btShift % 1) * 100);
+    document.getElementById('btScrubLbl').textContent = 'Scroll: ' + Math.round((btShift % 1) * 100) + '%';
+
+    const c = document.getElementById('beatCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 215; ctx.clearRect(0, 0, c.width, c.height);
+    const x0 = 20, span = c.width - 40, midY = c.height * 0.52, amp = 74;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x0 + span, midY); ctx.stroke();
+
+    // Draw 1.0 second time window so number of visible beat bulges EXACTLY equals |f1 - f2|!
+    // Visual carrier scaled to 42 Hz so carrier cycles look crisp while beat envelope is EXACT!
+    const tOff = btShift * 1.0;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let i = 0; i <= 260; i++) {
+      const t = (i / 260) * 1.0 + tOff;
+      const env = Math.cos(Math.PI * diff * t);
+      const y = env * Math.sin(2 * Math.PI * 36 * t);
+      const px = x0 + (i / 260) * span, py = midY - y * amp;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Glowing Yellow Beat Envelope |cos(pi * diff * t)|
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4;
+    [1, -1].forEach(sgn => {
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const t = (i / 140) * 1.0 + tOff;
+        const px = x0 + (i / 140) * span, py = midY - sgn * Math.abs(Math.cos(Math.PI * diff * t)) * amp;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    });
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(`1.0 sec Window → Count Loud Bulges = ${diff} Beats/s (Click "Hear Real Beats!" to listen!)`, 16, 20);
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D RESONANCE TUBE PRACTICAL LAB (l₁=16cm, l₂=50cm)
+  // ============================================================================
+  let rtPlaying = false, rtTick = 0;
+  function scrollToResTube() { document.getElementById('resTubeCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleRtPlay() {
+    const sl = document.getElementById('rtScrub');
+    if (!rtPlaying && +sl.value >= 65) sl.value = 5;
+    rtPlaying = !rtPlaying; syncPlayBtn('rtPlayBtn', rtPlaying, '▶ Lower Water');
+  }
+  function scrubRt(v) { rtPlaying = false; syncPlayBtn('rtPlayBtn', false, '▶ Lower Water'); document.getElementById('rtScrub').value = v; drawResTubeSim(); }
+  function stepRt(d) { const sl = document.getElementById('rtScrub'); sl.value = Math.max(5, Math.min(65, (+sl.value) + d)); scrubRt(sl.value); }
+  function drawResTubeSim() {
+    const l = +document.getElementById('rtScrub').value; // air column length in cm (e = 1 cm, lam = 68 cm -> res at 16 & 50!)
+    const d1 = Math.abs(l - 16), d2 = Math.abs(l - 50);
+    const loud = Math.max(Math.exp(-(d1 * d1) / 4.5), Math.exp(-(d2 * d2) / 4.5));
+    const isRes = loud > 0.85;
+
+    document.getElementById('rtL').textContent = l.toFixed(1) + ' cm';
+    document.getElementById('rtScrubLbl').textContent = `l = ${l.toFixed(1)} cm`;
+    document.getElementById('rtLoud').textContent = isRes ? (d1 < d2 ? '🔊 1st RESONANCE (16cm)!' : '🔊 2nd RESONANCE (50cm)!') : `${Math.round(loud * 100)}% (Weak)`;
+    document.getElementById('rtLoud').style.color = isRes ? 'var(--green)' : 'var(--muted)';
+
+    const c = document.getElementById('resTubeCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Left: Vertical Glass Resonance Tube + Water Column + Vibrating 512 Hz Tuning Fork on top!
+    const tx = c.width * 0.25, tTop = 36, tBot = c.height - 14, tH = tBot - tTop, tW = 36;
+    const airPx = (l / 68) * tH;
+    // Water column below air
+    ctx.fillStyle = 'rgba(2,132,199,0.58)'; ctx.fillRect(tx - tW / 2, tTop + airPx, tW, tBot - (tTop + airPx));
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.strokeRect(tx - tW / 2, tTop, tW, tH);
+    // Tuning Fork vibrating at top
+    ctx.strokeStyle = isRes ? '#34d399' : '#facc15'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(tx - 12, 10); ctx.lineTo(tx - 12, 26); ctx.lineTo(tx + 12, 26); ctx.lineTo(tx + 12, 10); ctx.stroke();
+
+    // Standing Wave inside air column when near resonance!
+    if (loud > 0.2) {
+      const kAir = (2 * Math.PI) / 68;
+      ctx.strokeStyle = isRes ? '#34d399' : '#facc15'; ctx.lineWidth = 2.5;
+      [1, -1].forEach(sgn => {
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const yCm = (i / 40) * l, yy = tTop + (yCm / 68) * tH;
+          const xx = tx + sgn * 13 * loud * Math.sin(kAir * (l - yCm));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+      });
+    }
+
+    // Right: Loudness Meter Graph vs Length l (Peaks at 16 cm & 50 cm!)
+    const ox = c.width * 0.44, oy = c.height - 24, gw = c.width - ox - 16, gh = oy - 24;
+    const gx = (lv) => ox + ((lv - 5) / 60) * gw, gy = (iv) => oy - iv * gh;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const lv = 5 + (i / 80) * 60;
+      const iv = Math.max(Math.exp(-((lv - 16) ** 2) / 4.5), Math.exp(-((lv - 50) ** 2) / 4.5));
+      if (i === 0) ctx.moveTo(gx(lv), gy(iv)); else ctx.lineTo(gx(lv), gy(iv));
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(gx(l), gy(loud), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('l₁=16cm', gx(16) - 16, oy + 14); ctx.fillText('l₂=50cm', gx(50) - 16, oy + 14);
+    ctx.fillText('e = (50−48)/2 = 1cm', ox + 10, 24);
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (wvPlaying && window.currentSlide === 0) {
+      const f = +document.getElementById('wvF').value;
+      wvDeg = (wvDeg + f * 1.6) % 360; drawWaveSim();
+    }
+    if (sp2Playing && window.currentSlide === 1) {
+      const sl = document.getElementById('sp2Scrub');
+      const nv = (+sl.value) + 0.6;
+      if (nv >= 100) { sl.value = 100; sp2Playing = false; syncPlayBtn('sp2PlayBtn', false, '▶ Sweep'); }
+      else sl.value = nv;
+      drawSpdSim();
+    }
+    if (suPlaying && window.currentSlide === 2) {
+      const sl = document.getElementById('suScrub');
+      const nv = (+sl.value) + 1.2;
+      if (nv >= 180) { sl.value = 180; suPlaying = false; syncPlayBtn('suPlayBtn', false); }
+      else sl.value = nv;
+      drawSupSim();
+    }
+    if (st1Playing && window.currentSlide === 3) {
+      st1Deg = (st1Deg + 3.2 * strN) % 360; drawStrSim();
+    }
+    if (ppPlaying && window.currentSlide === 4) {
+      ppDeg = (ppDeg + 4.0) % 360; drawPipeSim();
+    }
+    if (btPlaying && window.currentSlide === 5) {
+      btShift = (btShift + 0.004) % 1; drawBeatSim();
+    }
+    if (rtPlaying && window.currentSlide === 7) {
+      const sl = document.getElementById('rtScrub');
+      const nv = (+sl.value) + 0.35;
+      if (nv >= 65) { sl.value = 65; rtPlaying = false; syncPlayBtn('rtPlayBtn', false, '▶ Lower Water'); }
+      else sl.value = nv;
+      drawResTubeSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch14QuizData = [
+    { q: "प्रगामी तरंग y = 3 sin(36t + 0.018x) की गति की दिशा क्या है?", opts: ["धनात्मक x-दिशा (+x)", "ऋणात्मक x-दिशा (−x)", "धनात्मक y-दिशा", "स्थिर अप्रगामी तरंग"], ans: 1, exp: "t व x के चिह्न समान (+) होने पर तरंग ऋणात्मक x-दिशा (−x) में चलती है।" },
+    { q: "लाप्लास संशोधन के अनुसार वायु में ध्वनि का संचरण कैसा प्रक्रम है?", opts: ["समतापी (Isothermal)", "रुद्धोष्म (Adiabatic)", "समदाबी (Isobaric)", "समआयतनी"], ans: 1, exp: "संपीडन व विरलन इतनी तेज़ी से होते हैं कि ऊष्मा आदान-प्रदान नहीं हो पाता ⇒ रुद्धोष्म, v = √(γP/ρ)।" },
+    { q: "किस ताप पर वायु में ध्वनि की चाल 0°C पर अपनी चाल की दोगुनी हो जाएगी? [NEET]", opts: ["273°C", "546°C", "819°C", "1092°C"], ans: 2, exp: "v ∝ √T ⇒ T₂ = 4 × 273 = 1092 K = 819°C।" },
+    { q: "दृढ़ परिसीमा (Rigid Fixed End) से अनुप्रस्थ तरंग के परावर्तन पर कला परिवर्तन (Phase Change) होता है:", opts: ["0", "π / 2", "π (180°)", "2π"], ans: 2, exp: "दृढ़ दीवार से टकराकर शृंग, गर्त बनकर लौटता है ⇒ π (180°) कला उलट जाती है!" },
+    { q: "अप्रगामी तरंग में दो क्रमागत निस्पंदों (Nodes) के बीच की दूरी होती है:", opts: ["λ", "λ / 2", "λ / 4", "2λ"], ans: 1, exp: "दो क्रमागत निस्पंदों (N–N) की दूरी λ/2 तथा निस्पंद–प्रस्पंद (N–A) की दूरी λ/4 होती है।" },
+    { q: "दो कला-संबद्ध तरंगों की तीव्रताओं का अनुपात 9 : 4 है। व्यतिकरण में I_max : I_min होगा: [NEET]", opts: ["5 : 1", "13 : 5", "25 : 1", "81 : 16"], ans: 2, exp: "a₁/a₂ = √(9/4) = 3/2 ⇒ I_max/I_min = (3+2)²/(3−2)² = 25 : 1।" },
+    { q: "एक सिरे पर बंद ऑर्गन पाइप (Closed Pipe) में उत्पन्न संनादियों (Harmonics) का अनुपात होता है:", opts: ["1 : 2 : 3 : 4", "1 : 3 : 5 : 7", "2 : 4 : 6 : 8", "1 : 4 : 9 : 16"], ans: 1, exp: "बंद ऑर्गन पाइप में केवल विषम संनादी (Odd Harmonics: 1 : 3 : 5…) उत्पन्न होते हैं।" },
+    { q: "एक बंद पाइप का तीसरा संनादी, 60 cm लंबे खुले पाइप के दूसरे संनादी के बराबर है। बंद पाइप की लंबाई होगी: [NEET]", opts: ["30 cm", "40 cm", "45 cm", "90 cm"], ans: 2, exp: "3v/(4L_c) = 2v/(2×60) ⇒ L_c = (3/4)×60 = 45 cm।" },
+    { q: "512 Hz के स्वरित्र से अनुनाद नली में प्रथम व द्वितीय अनुनाद 16 cm व 50 cm पर मिलते हैं। अंत्य-संशोधन (e) है: [NEET]", opts: ["0.5 cm", "1.0 cm", "1.5 cm", "2.0 cm"], ans: 1, exp: "e = (l₂ − 3l₁)/2 = (50 − 48)/2 = 1.0 cm।" },
+    { q: "स्वरित्र A, 256 Hz के स्वरित्र B के साथ 4 विस्पंद/s देता है। A पर मोम लगाने से विस्पंद 2/s हो जाते हैं। A की मूल आवृत्ति है: [NEET]", opts: ["252 Hz", "254 Hz", "258 Hz", "260 Hz"], ans: 3, exp: "मोम लगाने से f_A घटती है। विस्पंद 4 से घटकर 2 तभी होंगे जब f_A = 260 Hz हो (260→258 Hz)!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    stopAllAudio(); // Never let sound bleed across slides!
+    if (idx === 0) setTimeout(drawWaveSim, 40);
+    if (idx === 1) setTimeout(drawSpdSim, 40);
+    if (idx === 2) setTimeout(drawSupSim, 40);
+    if (idx === 3) setTimeout(drawStrSim, 40);
+    if (idx === 4) setTimeout(drawPipeSim, 40);
+    if (idx === 5) setTimeout(updateBeats, 40);
+    if (idx === 7) setTimeout(drawResTubeSim, 40);
+  };
+
+  drawWaveSim();
+  drawSpdSim();
+  drawSupSim();
+  drawStrSim();
+  drawPipeSim();
+  updateBeats();
+  drawResTubeSim();
+  buildQuiz('c11Ch14Quiz', c11Ch14QuizData);
+  animLoop();
+</script>
+</body>
+</html>

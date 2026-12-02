@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 5: Work, Energy &amp; Power (कार्य, ऊर्जा और शक्ति) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .bounce-lab-card {
+    background: var(--panel); border: 1.5px solid var(--purple); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .bounce-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">⚡ Ch 5: कार्य, ऊर्जा और शक्ति (Work, Energy &amp; Power)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: WORK BY CONSTANT & VARIABLE FORCE ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: कार्य-परिवर्ती बल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: नियत व परिवर्ती बल द्वारा कार्य (Work by Constant &amp; Variable Force)</h2>
+        <div class="en-sub">W = F⃗·s⃗ = Fs cos θ • Variable Force W = ∫ F(x) dx = Area under F–x Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: W = F·s cos θ • परिवर्ती बल: W = ∫ F dx (F–x ग्राफ का क्षेत्रफल)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.1 नियत बल द्वारा कार्य (W = F⃗ · s⃗ = Fs cos θ) व 3 प्रकार" data-subtopic-id="c11_5_1_1">
+            <span class="box-tag">📘 नियत बल द्वारा कार्य (Constant Force) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">W = F⃗ · s⃗ = F s cos θ = Fₓx + Fᵧy + F_z z</div>
+            <p>• <strong>धनात्मक (θ &lt; 90°)</strong> | <strong>शून्य (θ = 90°, जैसे अभिकेंद्र बल व कुली)</strong> | <strong>ऋणात्मक (θ &gt; 90°, जैसे घर्षण)</strong>।<br>• SI मात्रक: <strong>जूल (J)</strong> | विमा: <span class="dim-code">[M L² T⁻²]</span> | 1 J = 10⁷ erg।</p>
+            <div class="en-block">Work is the dot product of force and displacement: <strong>W = F⃗·s⃗</strong>. It is a scalar quantity with SI unit Joule (1 J = 10⁷ erg).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.2 परिवर्ती बल द्वारा कार्य (W = ∫ F(x) dx = F–x ग्राफ क्षेत्रफल)" data-subtopic-id="c11_5_1_2">
+            <span class="box-tag">📈 परिवर्ती बल द्वारा कार्य (Variable Force — Calculus!)</span>
+            <div class="big-formula">W = ∫<sub>x₁</sub><sup>x₂</sup> F(x) dx = F–x वक्र के नीचे का क्षेत्रफल</div>
+            <p>अधिकांश वास्तविक बल (जैसे स्प्रिंग बल, गुरुत्वीय बल) दूरी के साथ बदलते हैं।<br>• X-अक्ष के <strong>ऊपर क्षेत्रफल (+ve कार्य)</strong> | X-अक्ष के <strong>नीचे क्षेत्रफल (−ve कार्य)</strong>।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="5.3 निर्देश तंत्र पर कार्य की निर्भरता (Frame Dependence)" data-subtopic-id="c11_5_1_3">
+            <span class="box-tag">⚠️ NEET Concept: क्या कार्य निर्देश तंत्र पर निर्भर करता है?</span>
+            <p><strong>हाँ!</strong> क्योंकि विस्थापन (s) प्रेक्षक के निर्देश तंत्र पर निर्भर करता है, इसलिए एक ही बल द्वारा किया गया कार्य अलग-अलग प्रेक्षकों के लिए अलग हो सकता है।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 3D Variable Force &amp; Resizable F–x Area Integrator Lab</span>
+            <div class="btn-row">
+              <button class="sbtn primary" onclick="setVarPreset('const')">Constant</button>
+              <button class="sbtn success" onclick="setVarPreset('linear')">Linear (kx)</button>
+              <button class="sbtn amber" onclick="setVarPreset('quad')">NEET Curve</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Max (m): <input type="number" id="vfXMax" class="axis-num-inp" value="10" min="2" max="200" oninput="syncVfSliders();drawVarForceSim()"></label>
+            <label>📐 F-Max (N): <input type="number" id="vfFMax" class="axis-num-inp" value="50" min="10" max="1000" oninput="drawVarForceSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoVfAxis()">⚡ Auto Fit</button>
+          </div>
+          <canvas id="vfCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + POSITION SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="vfPlayBtn" onclick="toggleVfPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepVf(-5)">⏮</button>
+            <input type="range" id="vfScrub" class="sc-range" min="0" max="100" step="1" value="60" oninput="scrubVf(this.value)">
+            <button class="sc-btn" onclick="stepVf(5)">⏭</button>
+            <span class="sc-lbl" id="vfScrubLbl">x = 6.0 m</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>बल स्तर (Base F₀) &amp; ढाल (k):</label><input type="range" id="vfF0" min="-20" max="40" step="2" value="10" oninput="drawVarForceSim()"><span class="val-pill" id="vfF0Val">10 N</span><input type="range" id="vfK" min="-6" max="8" step="0.5" value="3" oninput="drawVarForceSim()"><span class="val-pill" id="vfKVal">k=3.0</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान बल F(x)</small><strong id="vfCurF" style="color:var(--cyan)">28.0 N</strong></div>
+            <div class="readout-item"><small>कुल कार्य W = ∫F dx (Area)</small><strong id="vfWork" style="color:var(--yellow)">114.0 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>नियत बल: <strong>W = F⃗·s⃗ = Fs cos θ</strong>। परिवर्ती बल: <strong>W = ∫ F(x) dx = F–x ग्राफ का क्षेत्रफल</strong>। कार्य निर्देश तंत्र पर निर्भर करता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>नियत बल तथा परिवर्ती बल (Variable Force) द्वारा किए गए कार्य का सूत्र व F–x ग्राफ का महत्व लिखें।<div class="en-block">Write formulas for work done by constant and variable forces and state the significance of the F–x graph.</div></li><li>बल F = (4î + 3ĵ) N किसी कण को (2î − ĵ) m विस्थापित करता है। किया गया कार्य ज्ञात करें। (उत्तर: 5 J)<div class="en-block">A force F = (4î + 3ĵ) N displaces a particle by (2î − ĵ) m. Find the work done. (Ans: 5 J)</div></li><li>यदि परिवर्ती बल F(x) = 6x N किसी वस्तु को x = 0 से x = 5 m तक ले जाए, तो कुल कार्य निकालें। (उत्तर: 75 J)<div class="en-block">If variable force F(x) = 6x N moves an object from x = 0 to x = 5 m, calculate total work done. (Ans: 75 J)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: KINETIC ENERGY & WORK-ENERGY THEOREM ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: कार्य-ऊर्जा प्रमेय">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: गतिज ऊर्जा, संवेग संबंध तथा कार्य–ऊर्जा प्रमेय (Work–Energy Theorem)</h2>
+        <div class="en-sub">KE = ½mv² = p²/(2m) • W_net = ΔKE (Calculus Proof) • Rough Floor Energy Audit Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: KE = p²/(2m) • W_all forces = K_final − K_initial (सभी बलों पर लागू!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.4 गतिज ऊर्जा व संवेग का संबंध: KE = p²/(2m)" data-subtopic-id="c11_5_2_1">
+            <span class="box-tag">⚡ गतिज ऊर्जा व संवेग (NEET Golden Relation!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">KE = ½ m v² = p² / (2m) &nbsp;|&nbsp; p = √(2m · KE)</div>
+            <p>• यदि <strong>p समान</strong> ⇒ KE ∝ 1/m (हल्के पिंड की KE अधिक!)<br>• यदि <strong>KE समान</strong> ⇒ p ∝ √m (भारी पिंड का संवेग अधिक!)</p>
+            <div class="en-block"><strong>KE = p²/(2m)</strong> and <strong>p = √(2m·KE)</strong>. For same momentum, lighter body has more KE; for same KE, heavier body has more momentum.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.5 कार्य–ऊर्जा प्रमेय: कलन विधि से व्युत्पत्ति (5-Mark Proof)" data-subtopic-id="c11_5_2_2">
+            <span class="box-tag">📐 कार्य–ऊर्जा प्रमेय (Work–Energy Theorem Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('wetDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('wetDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('wetDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="wetDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> dK/dt = d/dt (½mv²) = m·v·(dv/dt) = (ma)·v = F·(dx/dt)</div>
+              <div class="deriv-step"><strong>Step 2:</strong> dK = F · dx ⇒ दोनों ओर समाकलन: ∫<sub>Kᵢ</sub><sup>K_f</sup> dK = ∫<sub>xᵢ</sub><sup>x_f</sup> F dx</div>
+              <div class="deriv-step"><strong>Step 3:</strong> <strong>K_f − K_i = W_net (सभी बलों — संरक्षी, घर्षण व बाह्य — द्वारा कुल कार्य!)</strong></div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="5.6 संवेग–KE प्रतिशत परिवर्तन ट्रिक (p+50% ⇒ KE+125%)" data-subtopic-id="c11_5_2_3">
+            <span class="box-tag">🔥 प्रतिशत परिवर्तन ट्रिक (NEET Direct!)</span>
+            <p>• छोटे परिवर्तन (&lt;5%) के लिए: <strong>(ΔKE/KE)% ≈ 2(Δp/p)%</strong><br>• बड़े परिवर्तन के लिए: सीधा अनुपात <strong>[(1 + x/100)² − 1] × 100%</strong> लगाएं!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡ 3D Work–Energy Theorem Live Audit Lab (W_app + W_fric = ΔKE)</span>
+          </div>
+          <canvas id="wetCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + DISTANCE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="wetPlayBtn" onclick="toggleWetPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepWet(-5)">⏮</button>
+            <input type="range" id="wetScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubWet(this.value)">
+            <button class="sc-btn" onclick="stepWet(5)">⏭</button>
+            <span class="sc-lbl" id="wetScrubLbl">s = 10.0 m</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>आरोपित बल (F) &amp; द्रव्यमान (m):</label><input type="range" id="wetF" min="10" max="60" step="2" value="30" oninput="drawWetSim()"><span class="val-pill" id="wetFVal">30 N</span><input type="range" id="wetM" min="1" max="10" step="1" value="4" oninput="drawWetSim()"><span class="val-pill" id="wetMVal">4 kg</span></div>
+            <div class="ctrl-row"><label>घर्षण गुणांक (μₖ):</label><input type="range" id="wetMu" min="0" max="0.6" step="0.05" value="0.25" oninput="drawWetSim()"><span class="val-pill" id="wetMuVal">μₖ=0.25</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>W_app / W_fric</small><strong id="wetParts" style="color:var(--cyan);font-size:0.95rem;">+300 / −100 J</strong></div>
+            <div class="readout-item"><small>W_net = ΔKE</small><strong id="wetNet" style="color:var(--green)">200 J</strong></div>
+            <div class="readout-item"><small>वेग v = √(2KE/m)</small><strong id="wetVel" style="color:var(--yellow)">10.0 m/s</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>KE = ½mv² = p²/2m</strong>। <strong>कार्य–ऊर्जा प्रमेय:</strong> किसी पिंड पर सभी बलों द्वारा किया गया कुल कार्य उसकी गतिज ऊर्जा में परिवर्तन (<strong>W_net = K_f − K_i</strong>) के बराबर होता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>परिवर्ती बल के लिए कार्य–ऊर्जा प्रमेय (Work–Energy Theorem: W_net = ΔK) को कलन विधि से सिद्ध करें। (5-Mark Board Q!)<div class="en-block">Prove the Work–Energy Theorem (W_net = ΔK) for a variable force using calculus. (5-Mark Board Q!)</div></li><li>यदि किसी पिंड की गतिज ऊर्जा 4 गुना कर दी जाए, तो उसके रेखीय संवेग में कितने प्रतिशत वृद्धि होगी? (उत्तर: 100%)<div class="en-block">If the kinetic energy of a body is increased 4 times, find the percentage increase in its linear momentum. (Ans: 100%)</div></li><li>एक हल्के व भारी पिंड का संवेग समान है। किसकी गतिज ऊर्जा अधिक होगी और क्यों? (उत्तर: हल्के पिंड की, KE = p²/2m)<div class="en-block">A light and a heavy body have equal momentum. Which one has greater kinetic energy and why? (Ans: Lighter body)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: CONSERVATIVE FORCES & SPRING POTENTIAL ENERGY ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: संरक्षी-स्प्रिंग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: संरक्षी बल, स्थितिज ऊर्जा तथा स्प्रिंग की प्रत्यास्थ ऊर्जा (Spring PE Lab)</h2>
+        <div class="en-sub">F = −dU/dx • Equilibrium Types • Hooke's Law F = −kx &amp; U = ½kx² + Play/Pause Scrubber</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F = −dU/dx • स्प्रिंग: F = −kx, U = ½kx² • k₁L₁ = k₂L₂ • E = K + U = नियत</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.7 संरक्षी बल (F = −dU/dx) व 3 प्रकार का संतुलन (Equilibrium)" data-subtopic-id="c11_5_3_1">
+            <span class="box-tag">⚖️ संरक्षी बल व संतुलन (F = −dU/dx = 0)</span>
+            <p>• <strong>स्थायी संतुलन (Stable):</strong> U न्यूनतम (d²U/dx² &gt; 0 — कटोरी की तली)।<br>• <strong>अस्थायी संतुलन (Unstable):</strong> U अधिकतम (d²U/dx² &lt; 0 — पहाड़ की चोटी)।<br>• <strong>उदासीन (Neutral):</strong> U नियत (समतल मेज)।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="5.8 स्प्रिंग की स्थितिज ऊर्जा (U = ½kx²) व स्प्रिंग काटना (k ∝ 1/L)" data-subtopic-id="c11_5_3_2">
+            <span class="box-tag">🌀 हुक का नियम व स्प्रिंग ऊर्जा (Hooke's Law)</span>
+            <div class="big-formula">F_s = −k x &nbsp;|&nbsp; U = ½ k x²</div>
+            <p>• <strong>स्प्रिंग काटने का NEET नियम:</strong> <span class="dim-code">k · L = नियतांक</span> ⇒ n बराबर टुकड़ों में काटने पर प्रत्येक का <strong>k' = n·k</strong>।<br>• श्रेणीक्रम: 1/k_eq = 1/k₁ + 1/k₂ | समानांतर: k_eq = k₁ + k₂।</p>
+          </div>
+
+          <div class="box example" data-subtopic="5.9 यांत्रिक ऊर्जा संरक्षण (K + U = Constant)" data-subtopic-id="c11_5_3_3">
+            <span class="box-tag">🔄 यांत्रिक ऊर्जा संरक्षण (PE ↔ KE)</span>
+            <p>केवल संरक्षी बलों के अंतर्गत <strong>E = K + U = ½kA² = नियतांक</strong>।<br>• मध्य स्थिति (x = 0) पर <strong>KE अधिकतम</strong>, चरम (x = ±A) पर <strong>PE अधिकतम</strong>!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌀 3D Spring–Mass Oscillator + Resizable U(x) Parabola &amp; PE↔KE Bars</span>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Max (±m): <input type="number" id="spXMax" class="axis-num-inp" value="2" min="1" max="10" step="0.5" oninput="drawSpringSim()"></label>
+            <label>📐 E-Max (J): <input type="number" id="spEMax" class="axis-num-inp" value="250" min="20" max="5000" oninput="drawSpringSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoSpAxis()">⚡ Auto Fit</button>
+          </div>
+          <canvas id="springCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + PHASE SCRUBBER (FREEZE AT MEAN OR EXTREME!) -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="spPlayBtn" onclick="toggleSpPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepSp(-15)">⏮</button>
+            <input type="range" id="spScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubSp(this.value)">
+            <button class="sc-btn" onclick="stepSp(15)">⏭</button>
+            <span class="sc-lbl" id="spScrubLbl">Phase: 0°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>स्प्रिंग नियतांक (k) &amp; आयाम (A):</label><input type="range" id="spK" min="50" max="400" step="25" value="200" oninput="drawSpringSim()"><span class="val-pill" id="spKVal">200 N/m</span><input type="range" id="spA" min="0.4" max="2.0" step="0.2" value="1.2" oninput="drawSpringSim()"><span class="val-pill" id="spAVal">1.2 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>स्थिति x &amp; बल F = −kx</small><strong id="spPosF" style="color:var(--cyan);font-size:0.95rem;">x=0.0m | F=0N</strong></div>
+            <div class="readout-item"><small>PE (½kx²)</small><strong id="spPE" style="color:var(--yellow)">0 J</strong></div>
+            <div class="readout-item"><small>KE (E − PE)</small><strong id="spKE" style="color:var(--coral)">144 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>संरक्षी बल के लिए <strong>F = −dU/dx</strong>। स्प्रिंग ऊर्जा <strong>U = ½kx²</strong> तथा <strong>k·L = नियत</strong>। दोलन में कुल ऊर्जा <strong>E = K + U = ½kA²</strong> नियत रहती है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>संरक्षी बल (Conservative Force) और असंरक्षी बल में 4 मुख्य अंतर उदाहरण सहित लिखें।<div class="en-block">Write 4 key differences between Conservative and Non-Conservative forces with examples.</div></li><li>सिद्ध करें कि खींची गई स्प्रिंग की प्रत्यास्थ स्थितिज ऊर्जा U = ½kx² होती है।<div class="en-block">Derive the expression U = ½kx² for the elastic potential energy of a stretched spring.</div></li><li>यदि k = 200 N/m की स्प्रिंग को 5 cm खींचा जाए, तो संचित स्थितिज ऊर्जा कितनी होगी? (उत्तर: 0.25 J)<div class="en-block">Find the energy stored in a spring of k = 200 N/m when stretched by 5 cm. (Ans: 0.25 J)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: VERTICAL CIRCULAR MOTION (LOOP-THE-LOOP) ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: ऊर्ध्वाधर वृत्त">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: ऊर्ध्वाधर वृत्त में गति (Motion in a Vertical Circle — Loop-the-Loop)</h2>
+        <div class="en-sub">Critical Speeds (√5gR, √3gR, √gR) • Tension T_A − T_C = 6mg • Play/Pause + Angle Scrubber</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v_A = √(5gR) • v_B = √(3gR) • v_C = √(gR) • T_A = 6mg, T_C = 0</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.10 ऊर्ध्वाधर वृत्त: तनाव व न्यूनतम वेग व्युत्पत्ति (5-Mark Proof)" data-subtopic-id="c11_5_4_1">
+            <span class="box-tag">🎢 5-Mark Step-by-Step Proof (Smart TV Reveal)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('vcDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('vcDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('vcDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="vcDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (किसी कोण θ पर तनाव):</strong> T − mg cos θ = mv²/R ⇒ <strong>T = mv²/R + mg cos θ</strong></div>
+              <div class="deriv-step"><strong>Step 2 (शीर्ष बिंदु C, θ = 180°, T_C ≥ 0):</strong> mv_C²/R ≥ mg ⇒ <strong>v_C(min) = √(gR)</strong></div>
+              <div class="deriv-step"><strong>Step 3 (ऊर्जा संरक्षण A से C, ऊँचाई 2R):</strong> ½mv_A² = ½mv_C² + mg(2R) ⇒ <strong>v_A(min) = √(5gR)</strong></div>
+              <div class="deriv-step"><strong>Step 4 (क्षैतिज B व तनाव अंतर):</strong> <strong>v_B = √(3gR)</strong> | <strong>T_A − T_C = 6mg</strong> (सदैव!)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="5.11 डोरी ढीली पड़ने (Slackening) बनाम दोलन की शर्तें (NEET Gold!)" data-subtopic-id="c11_5_4_2">
+            <span class="box-tag">🔥 NEET 3-Zone Speed Rule (Bottom Speed v_A)</span>
+            <ul>
+              <li><strong>v_A ≤ √(2gR):</strong> गोलक केवल नीचे <strong>दोलन (Oscillate)</strong> करेगा (क्षैतिज से नीचे)।</li>
+              <li><strong>√(2gR) &lt; v_A &lt; √(5gR):</strong> ऊपरी अर्ध-वृत्त में डोरी <strong>ढीली (Slack)</strong> पड़कर गिर जाएगा!</li>
+              <li><strong>v_A ≥ √(5gR):</strong> पूरा <strong>360° ऊर्ध्वाधर वृत्त (Loop)</strong> सफलतापूर्वक पूरा करेगा!</li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="5.12 कठोर छड़ (Massless Rod) बनाम डोरी (String) अंतर" data-subtopic-id="c11_5_4_3">
+            <span class="box-tag">⚙️ NEET ट्रिक: डोरी की जगह कठोर छड़ (Rod) हो तो?</span>
+            <p>कठोर छड़ कभी ढीली नहीं पड़ती, अतः शीर्ष पर v_C = 0 चल सकता है ⇒ छड़ के लिए निम्नतम वेग केवल <strong>√(4gR)</strong> चाहिए!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎢 3D Vertical Circle Loop-the-Loop &amp; Live Tension Lab</span>
+            <div class="btn-row">
+              <button class="sbtn danger" onclick="setVcPreset(6.0)">⚠️ Slack (&lt;√5gR)</button>
+              <button class="sbtn success" onclick="setVcPreset(7.1)">✅ Critical (√5gR)</button>
+              <button class="sbtn primary" onclick="setVcPreset(9.0)">🚀 Fast Loop</button>
+            </div>
+          </div>
+          <canvas id="vcCanvas" class="sim-canvas" style="height:230px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + ANGLE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn paused" id="vcPlayBtn" onclick="toggleVcPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepVc(-15)">⏮</button>
+            <input type="range" id="vcScrub" class="sc-range" min="0" max="360" step="1" value="0" oninput="scrubVc(this.value)">
+            <button class="sc-btn" onclick="stepVc(15)">⏭</button>
+            <span class="sc-lbl" id="vcScrubLbl">θ = 0° (A)</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>निम्नतम वेग (v_A) &amp; त्रिज्या (R):</label><input type="range" id="vcVa" min="3" max="15" step="0.1" value="7.1" oninput="drawVcSim()"><span class="val-pill" id="vcVaVal">7.1 m/s</span><input type="range" id="vcR" min="0.5" max="3" step="0.5" value="1" oninput="drawVcSim()"><span class="val-pill" id="vcRVal">R=1.0 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वर्तमान चाल v(θ)</small><strong id="vcCurV" style="color:var(--cyan)">7.10 m/s</strong></div>
+            <div class="readout-item"><small>डोरी तनाव T(θ) (m=0.2kg)</small><strong id="vcCurT" style="color:var(--yellow)">12.1 N</strong></div>
+            <div class="readout-item"><small>लूप स्थिति</small><strong id="vcStat" style="color:var(--green);font-size:0.94rem;">✅ FULL LOOP</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>ऊर्ध्वाधर वृत्त पूरा करने हेतु डोरी के लिए न्यूनतम वेग: <strong>v_A = √(5gR)</strong>, <strong>v_B = √(3gR)</strong>, <strong>v_C = √(gR)</strong>। तनाव अंतर सदैव <strong>T_A − T_C = 6mg</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊर्ध्वाधर वृत्त में गति (Vertical Circular Motion) के लिए निम्नतम व उच्चतम बिंदु पर न्यूनतम वेग (√5gR, √gR) तथा T_A − T_C = 6mg सिद्ध करें। (5-Mark VVI!)<div class="en-block">Derive minimum speeds at lowest (√5gR) and highest (√gR) points and prove T_A − T_C = 6mg in a vertical circle. (5-Mark VVI!)</div></li><li>एक 0.5 kg पत्थर को 2 m लंबी डोरी से ऊर्ध्वाधर वृत्त में घुमाया जाता है (g = 10 m/s²)। वृत्त पूरा करने हेतु निम्नतम बिंदु पर न्यूनतम वेग व तनाव निकालें। (उत्तर: 10 m/s, 30 N)<div class="en-block">A 0.5 kg stone is whirled in a vertical circle of radius 2 m (g = 10 m/s²). Find min speed and tension at the bottom. (Ans: 10 m/s, 30 N)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: POWER, EFFICIENCY & CONSTANT POWER MOTION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: शक्ति (Power)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: शक्ति, दक्षता तथा नियत शक्ति से गति (Power &amp; Constant-Power Motion)</h2>
+        <div class="en-sub">P = W/t = F⃗·v⃗ • Efficiency η = P_out/P_in • Constant Power: v ∝ t^(1/2), s ∝ t^(3/2)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P = F⃗·v⃗ • 1 HP = 746 W • Constant P ⇒ v = √(2Pt/m), s ∝ t^(3/2)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.13 औसत शक्ति व तात्क्षणिक शक्ति (P = F⃗ · v⃗)" data-subtopic-id="c11_5_5_1">
+            <span class="box-tag">⚡ शक्ति (Power — अदिश राशि) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P_avg = W / t &nbsp;|&nbsp; P_inst = dW/dt = F⃗ · v⃗</div>
+            <p>• SI मात्रक: <strong>वाट (W = J/s)</strong> | विमा: <span class="dim-code">[M L² T⁻³]</span><br>• <strong>1 HP = 746 W</strong> | <strong>1 kWh = 3.6 × 10⁶ J</strong> (ऊर्जा का मात्रक, शक्ति का नहीं!)</p>
+            <div class="en-block">Instantaneous power <strong>P = F⃗·v⃗ = Fv cos θ</strong>. Note that <strong>kWh is a unit of Energy</strong>, not Power!</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.14 मशीन की दक्षता (Efficiency η = P_out / P_in)" data-subtopic-id="c11_5_5_2">
+            <span class="box-tag">🏭 पंप व इंजन की दक्षता (Efficiency)</span>
+            <div class="big-formula">η = (P_output / P_input) × 100%</div>
+            <p>पानी पंप करने में: P_out = (mgh + ½mv²) / t।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="5.15 नियत शक्ति (Constant Power) द्वारा गति — NEET Super-Trick!" data-subtopic-id="c11_5_5_3">
+            <span class="box-tag">🔥 नियत शक्ति P पर विराम से चलती कार (NEET Gold!)</span>
+            <ul>
+              <li>½mv² = P·t ⇒ <span class="dim-code">v = √(2Pt / m) ∝ t^(1/2)</span></li>
+              <li>समाकलन से दूरी: <span class="dim-code">s = √(2P/m)·(2/3) t^(3/2) ∝ t^(3/2)</span></li>
+              <li>त्वरण: <span class="dim-code">a = P / (m v) ∝ t^(−1/2)</span> (वेग बढ़ने पर बल/त्वरण घटता है!)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚗 3D Constant-Power Vehicle &amp; Resizable v–t, s–t Graph Lab</span>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>⏱️ X-Max (t, s): <input type="number" id="pwTMax" class="axis-num-inp" value="12" min="4" max="100" oninput="drawPowSim()"></label>
+            <label>📏 s-Max (m): <input type="number" id="pwSMax" class="axis-num-inp" value="60" min="10" max="5000" oninput="drawPowSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoPowAxis()">⚡ Auto Fit</button>
+          </div>
+          <canvas id="powCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + TIME SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="pwPlayBtn" onclick="togglePwPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepPw(-5)">⏮</button>
+            <input type="range" id="pwScrub" class="sc-range" min="0" max="100" step="1" value="75" oninput="scrubPw(this.value)">
+            <button class="sc-btn" onclick="stepPw(5)">⏭</button>
+            <span class="sc-lbl" id="pwScrubLbl">t = 9.0 s</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>शक्ति (P) &amp; द्रव्यमान (m):</label><input type="range" id="pwP" min="2" max="40" step="2" value="4" oninput="drawPowSim()"><span class="val-pill" id="pwPVal">4 W</span><input type="range" id="pwM" min="1" max="10" step="1" value="2" oninput="drawPowSim()"><span class="val-pill" id="pwMVal">2 kg</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>वेग v ∝ √t</small><strong id="pwV" style="color:var(--cyan)">6.0 m/s</strong></div>
+            <div class="readout-item"><small>दूरी s ∝ t^(3/2)</small><strong id="pwS" style="color:var(--green)">36.0 m</strong></div>
+            <div class="readout-item"><small>बल F = P / v</small><strong id="pwF" style="color:var(--yellow)">0.67 N</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>P = F⃗·v⃗</strong>, <strong>1 HP = 746 W</strong>, <strong>1 kWh = 3.6×10⁶ J</strong>। नियत शक्ति P पर <strong>v ∝ t^(1/2)</strong> तथा <strong>s ∝ t^(3/2)</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>तात्क्षणिक शक्ति P = F⃗·v⃗ सिद्ध करें तथा 1 kWh = 3.6 × 10⁶ J व 1 HP = 746 W का संबंध लिखें।<div class="en-block">Prove instantaneous power P = F⃗·v⃗ and state conversions for 1 kWh and 1 HP.</div></li><li>एक मोटर पंप 500 kg पानी को 10 m ऊँची टंकी में 25 s में चढ़ाता है (g = 10 m/s²)। पंप की शक्ति kW में ज्ञात करें। (उत्तर: 2 kW)<div class="en-block">A pump lifts 500 kg of water to a 10 m high tank in 25 s (g = 10 m/s²). Find its power in kW. (Ans: 2 kW)</div></li><li>यदि नियत शक्ति P देने वाली मशीन किसी पिंड को विराम से चलाती है, तो सिद्ध करें कि विस्थापन s ∝ t^(3/2)।<div class="en-block">Show that under constant power P starting from rest, displacement s ∝ t^(3/2).</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ELASTIC & INELASTIC COLLISIONS ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: संघट्ट (Collisions)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: संघट्ट — प्रत्यास्थ, अप्रत्यास्थ व 2D टक्कर (Elastic &amp; Inelastic Collisions)</h2>
+        <div class="en-sub">Restitution (e) • 1D Elastic Formulas (5-Mark Proof) • Momentum &amp; KE Conservation Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: e = (v₂−v₁)/(u₁−u₂) • e=1 (प्रत्यास्थ) • e=0 (पूर्ण अप्रत्यास्थ)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.16 संघट्ट के 3 प्रकार व प्रत्यवस्थान गुणांक (Coefficient of Restitution e)" data-subtopic-id="c11_5_6_1">
+            <span class="box-tag">🎱 प्रत्यवस्थान गुणांक e (सभी टक्करों में संवेग सदैव संरक्षित!)</span>
+            <div class="big-formula">e = (v₂ − v₁) / (u₁ − u₂) = अलग होने का वेग / पास आने का वेग</div>
+            <ul>
+              <li><strong>प्रत्यास्थ (Elastic, e = 1):</strong> संवेग व KE <strong>दोनों संरक्षित</strong>।</li>
+              <li><strong>अप्रत्यास्थ (0 &lt; e &lt; 1):</strong> केवल संवेग संरक्षित, कुछ KE ऊष्मा में नष्ट।</li>
+              <li><strong>पूर्णतः अप्रत्यास्थ (e = 0):</strong> दोनों चिपक कर एक वेग V से चलते हैं।</li>
+            </ul>
+          </div>
+
+          <div class="box formula" data-subtopic="5.17 1D प्रत्यास्थ संघट्ट के सूत्र (v₁, v₂) व विशेष स्थितियाँ" data-subtopic-id="c11_5_6_2">
+            <span class="box-tag">📐 1D प्रत्यास्थ संघट्ट सूत्र (Step-by-Step)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('colDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('colDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('colDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="colDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ तथा e = 1 ⇒ <strong>u₁ − u₂ = v₂ − v₁</strong></div>
+              <div class="deriv-step"><strong>Step 2 (v₁ का मान):</strong> <strong>v₁ = [(m₁−m₂)/(m₁+m₂)] u₁ + [2m₂/(m₁+m₂)] u₂</strong></div>
+              <div class="deriv-step"><strong>Step 3 (v₂ का मान):</strong> <strong>v₂ = [2m₁/(m₁+m₂)] u₁ + [(m₂−m₁)/(m₁+m₂)] u₂</strong></div>
+              <div class="deriv-step"><strong>विशेष केस:</strong> यदि <strong>m₁ = m₂</strong> ⇒ वेग आपस में बदल जाते हैं (<strong>v₁ = u₂, v₂ = u₁</strong>)!</div>
+            </div>
+          </div>
+
+          <div class="box example" data-subtopic="5.18 2D तिर्यक प्रत्यास्थ संघट्ट (90° Billiards Rule)" data-subtopic-id="c11_5_6_3">
+            <span class="box-tag">🎯 2D बिलियर्ड्स नियम (NEET Favorite!)</span>
+            <p>समान द्रव्यमान के दो गोले (एक स्थिर) की तिरछी प्रत्यास्थ टक्कर के बाद दोनों हमेशा ठीक <strong>90° (θ₁ + θ₂ = 90°)</strong> पर अलग होते हैं।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎱 3D Elastic &amp; Inelastic Collision Simulator (e = 0 to 1)</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="setColPreset(4,4,6,0,1)">Swap (m₁=m₂)</button>
+              <button class="sbtn primary" onclick="setColPreset(2,4,6,0,1)">NCERT (2,4)</button>
+              <button class="sbtn danger" onclick="setColPreset(2,4,6,0,0)">Sticky (e=0)</button>
+            </div>
+          </div>
+          <canvas id="colCanvas" class="sim-canvas" style="height:220px;"></canvas>
+          <!-- UNIVERSAL PLAY/PAUSE + COLLISION TIMELINE SCRUBBER -->
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="colPlayBtn" onclick="toggleColPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepCol(-5)">⏮</button>
+            <input type="range" id="colScrub" class="sc-range" min="0" max="100" step="1" value="50" oninput="scrubCol(this.value)">
+            <button class="sc-btn" onclick="stepCol(5)">⏭</button>
+            <span class="sc-lbl" id="colScrubLbl">Impact: 50%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>m₁ (Blue) &amp; m₂ (Orange):</label><input type="range" id="clM1" min="1" max="10" step="1" value="2" oninput="drawColSim()"><span class="val-pill" id="clM1Val">2 kg</span><input type="range" id="clM2" min="1" max="10" step="1" value="4" oninput="drawColSim()"><span class="val-pill" id="clM2Val">4 kg</span></div>
+            <div class="ctrl-row"><label>u₁ &amp; प्रत्यवस्थान (e):</label><input type="range" id="clU1" min="2" max="12" step="1" value="6" oninput="drawColSim()"><span class="val-pill" id="clU1Val">6 m/s</span><input type="range" id="clE" min="0" max="1" step="0.1" value="1" oninput="drawColSim()"><span class="val-pill" id="clEVal">e = 1.0</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>टक्कर बाद वेग (v₁, v₂)</small><strong id="clVels" style="color:var(--cyan);font-size:0.96rem;">−2.0, +4.0 m/s</strong></div>
+            <div class="readout-item"><small>KE पहले → बाद</small><strong id="clKE" style="color:var(--green);font-size:0.96rem;">36 → 36 J</strong></div>
+            <div class="readout-item"><small>ऊर्जा हानि (Loss)</small><strong id="clLoss" style="color:var(--coral)">0.0 J</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>हर टक्कर में <strong>संवेग संरक्षित</strong> रहता है। <strong>e = (v₂−v₁)/(u₁−u₂)</strong>। प्रत्यास्थ (e=1) में KE भी संरक्षित रहती है; समान द्रव्यमान होने पर वेग आपस में बदल जाते हैं।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>एक-विमीय प्रत्यास्थ संघट्ट (1D Elastic Collision) में टक्कर के बाद वेगों v₁ व v₂ के सूत्र व्युत्पन्न करें। (5-Mark Board Q!)<div class="en-block">Derive formulas for final velocities v₁ and v₂ after a 1D head-on elastic collision. (5-Mark Board Q!)</div></li><li>सिद्ध करें कि समान द्रव्यमान के दो पिंडों के 1D प्रत्यास्थ संघट्ट में उनके वेग आपस में बदल (Exchange) जाते हैं।<div class="en-block">Prove that two bodies of equal mass exchange their velocities in a 1D elastic collision.</div></li><li>प्रत्यास्थ, अप्रत्यास्थ और पूर्णतः अप्रत्यास्थ संघट्ट में संवेग, KE और प्रत्यवस्थान गुणांक (e) की तुलना सारणी बनाएं।<div class="en-block">Tabulate momentum, KE conservation, and e for elastic, inelastic, and perfectly inelastic collisions.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch5NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch5NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch5NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch5NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.2 • Work by Applied, Friction & Net Force</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> <strong>2 kg</strong> द्रव्यमान का कोई पिंड प्रारंभ में विराम में है। इस पर <strong>7 N</strong> का क्षैतिज बल खुरदरी मेज (<strong>μₖ = 0.1</strong>, g = 9.8 m/s²) पर <strong>10 s</strong> तक लगाया जाता है। ज्ञात करें: (a) आरोपित बल द्वारा कार्य, (b) घर्षण द्वारा कार्य, (c) कुल बल द्वारा कार्य (= ΔKE)।
+              <div class="en-block"><strong>EN:</strong> A body of mass 2 kg initially at rest moves under a horizontal force of 7 N on a rough table (μₖ = 0.1, g = 9.8 m/s²) for 10 s. Compute work done by (a) applied force, (b) friction, and (c) net force (= ΔKE).</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (घर्षण व त्वरण):</span> fₖ = μₖmg = 0.1 × 2 × 9.8 = <strong>1.96 N</strong><br>F_net = 7 − 1.96 = <strong>5.04 N</strong> ⇒ a = 5.04 / 2 = <strong>2.52 m/s²</strong><br><span class='step'>Step 2 (10 s में विस्थापन s):</span> s = ½at² = ½ × 2.52 × 100 = <strong>126 m</strong><br><span class='step'>Step 3 (कार्य गणना):</span><br>(a) W_app = 7 × 126 = <strong>+882 J</strong><br>(b) W_fric = −1.96 × 126 = <strong>−247 J</strong> (−246.96 J)<br>(c) W_net = 882 − 247 = <strong>+635 J</strong> (= ΔKE, क्योंकि v = 25.2 m/s ⇒ ½×2×25.2² = 635 J!)<br><span class='ans-final'>✅ उत्तर: W_app = 882 J | W_fric = −247 J | W_net = ΔKE = 635 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>fₖ = 1.96 N ⇒ a = (7 − 1.96)/2 = 2.52 m/s² ⇒ s = 0.5×2.52×100 = <strong>126 m</strong>.<br>(a) W_app = <strong>882 J</strong>; (b) W_fric = <strong>−247 J</strong>; (c) W_net = ΔKE = <strong>635 J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">⚡ Work–Energy Theorem Lab पर देखें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.4 • Work via 3D Dot Product & Angle</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> बल <strong>F⃗ = (3î + 4ĵ − 5k̂) N</strong> किसी कण को <strong>d⃗ = (5î + 4ĵ + 3k̂) m</strong> विस्थापित करता है। (a) बल द्वारा किया गया कार्य, तथा (b) F⃗ और d⃗ के बीच का कोण θ ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A force F⃗ = (3î + 4ĵ − 5k̂) N produces a displacement d⃗ = (5î + 4ĵ + 3k̂) m. Find (a) work done by the force, and (b) the angle θ between F⃗ and d⃗.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) कार्य W = F⃗ · d⃗:</span> W = (3)(5) + (4)(4) + (−5)(3) = 15 + 16 − 15 = <strong>16 J</strong><br><span class='step'>(b) परिमाण:</span> |F⃗| = √(3² + 4² + (−5)²) = √50 | |d⃗| = √(5² + 4² + 3²) = √50<br>cos θ = W / (|F⃗||d⃗|) = 16 / (√50 × √50) = 16 / 50 = <strong>0.32</strong> ⇒ <strong>θ = cos⁻¹(0.32) ≈ 71.3°</strong><br><span class='ans-final'>✅ उत्तर: W = 16 J | कोण θ = 71.3°</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>W = 3(5)+4(4)−5(3) = <strong>16 J</strong>. |F| = |d| = √50 ⇒ cos θ = 16/50 = 0.32 ⇒ <strong>θ = 71.3°</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.8 • Car Bumper Spring Compression</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>1000 kg</strong> की एक कार <strong>18 km/h</strong> की चाल से चिकनी सड़क पर चलती हुई बम्पर स्प्रिंग (<strong>k = 6.25 × 10³ N/m</strong>) से टकराती है। स्प्रिंग का <strong>अधिकतम संपीडन (x_max)</strong> ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A 1000 kg car moving at 18 km/h on a smooth road collides with a horizontally mounted bumper spring of spring constant 6.25 × 10³ N/m. What is the maximum compression of the spring?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (चाल को m/s में):</span> u = 18 × (5/18) = <strong>5 m/s</strong><br><span class='step'>Step 2 (ऊर्जा संरक्षण: गतिज ऊर्जा → स्प्रिंग ऊर्जा):</span><br>½ m u² = ½ k x_max² ⇒ x_max = u √(m / k)<br>= 5 × √(1000 / 6250) = 5 × √0.16 = 5 × 0.4 = <strong>2.0 m</strong><br><span class='ans-final'>✅ उत्तर: अधिकतम संपीडन x_max = 2.0 m (संचित ऊर्जा = 12.5 kJ)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>u = 5 m/s. By energy conservation ½mu² = ½kx² ⇒ x_max = 5√(1000/6250) = 5×0.4 = <strong>2.0 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🌀 3D Spring–Mass Energy Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.7 • Vertical Circular Motion (Loop-the-Loop)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>0.2 kg</strong> का एक गोलक <strong>1 m</strong> लंबी डोरी से बँधा है (g = 10 m/s²)। ऊर्ध्वाधर वृत्त ठीक पूरा करने के लिए ज्ञात करें: (a) निम्नतम बिंदु A, क्षैतिज बिंदु B तथा शीर्ष C पर न्यूनतम वेग, (b) निम्नतम बिंदु A पर डोरी में तनाव।
+              <div class="en-block"><strong>EN:</strong> A 0.2 kg bob is tied to a 1 m string (g = 10 m/s²). To just complete a vertical circle, find: (a) minimum speeds at lowest point A, horizontal point B, and top C, and (b) tension at A.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) न्यूनतम वेग:</span><br>• निम्नतम बिंदु A: v_A = √(5gL) = √(5×10×1) = √50 = <strong>7.07 m/s</strong><br>• क्षैतिज बिंदु B: v_B = √(3gL) = √30 = <strong>5.48 m/s</strong><br>• शीर्ष बिंदु C: v_C = √(gL) = √10 = <strong>3.16 m/s</strong><br><span class='step'>(b) बिंदु A पर तनाव (शीर्ष पर T_C = 0):</span> T_A = 6 mg = 6 × 0.2 × 10 = <strong>12 N</strong><br><span class='ans-final'>✅ उत्तर: v_A=7.07, v_B=5.48, v_C=3.16 m/s | T_A = 12 N</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v_A = √(5gL) = <strong>7.07 m/s</strong>, v_B = √(3gL) = <strong>5.48 m/s</strong>, v_C = √(gL) = <strong>3.16 m/s</strong>. T_A = 6mg = <strong>12 N</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🎢 3D Vertical Circle Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.11 • Water Pump Power & Efficiency</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> किसी भवन के भूतल पर लगा पंप <strong>30 m³</strong> आयतन की टंकी को <strong>15 मिनट</strong> में भर देता है। यदि टंकी <strong>40 m</strong> ऊपर हो और पंप की दक्षता <strong>30%</strong> हो (g = 9.8 m/s²), तो पंप द्वारा उपयोग की गई <strong>विद्युत शक्ति (Input Power)</strong> ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A pump on the ground floor fills a 30 m³ tank 40 m above ground in 15 minutes. If pump efficiency is 30% (g = 9.8 m/s²), find the electric input power consumed.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (पानी का द्रव्यमान व समय):</span> m = आयतन × घनत्व = 30 × 1000 = <strong>30,000 kg</strong> | t = 15 × 60 = <strong>900 s</strong><br><span class='step'>Step 2 (आउटपुट शक्ति P_out = mgh / t):</span> (30000 × 9.8 × 40) / 900 = <strong>13.07 kW</strong><br><span class='step'>Step 3 (इनपुट शक्ति, η = 30% = 0.30):</span> P_in = P_out / 0.30 = 13.07 / 0.30 = <strong>43.56 kW</strong><br><span class='ans-final'>✅ उत्तर: विद्युत इनपुट शक्ति = 43.56 kW</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>m = 30,000 kg, t = 900 s ⇒ P_out = mgh/t = <strong>13.07 kW</strong>. P_in = 13.07 / 0.30 = <strong>43.56 kW</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⚡ Constant Power Lab देखें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.15 • 1D Head-On Elastic Collision</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>2 kg</strong> का एक गोला A <strong>6 m/s</strong> के वेग से विराम में रखे <strong>4 kg</strong> के गोले B से सीधा <strong>प्रत्यास्थ संघट्ट (Elastic Collision)</strong> करता है। टक्कर के बाद दोनों गोलों के वेग (v₁, v₂) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A 2 kg sphere A moving at 6 m/s makes a head-on elastic collision with a 4 kg sphere B at rest. Find their velocities v₁ and v₂ after collision.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>सूत्र (जब u₂ = 0):</span><br>v₁ = [(m₁ − m₂) / (m₁ + m₂)] u₁ = [(2 − 4) / (2 + 4)] × 6 = (−2/6) × 6 = <strong>−2 m/s</strong> (पीछे लौटेगा!)<br>v₂ = [2 m₁ / (m₁ + m₂)] u₁ = [(2 × 2) / 6] × 6 = <strong>+4 m/s</strong><br><span class='step'>ऊर्जा जाँच:</span> KE_i = ½(2)(36) = 36 J | KE_f = ½(2)(4) + ½(4)(16) = 4 + 32 = <strong>36 J (संरक्षित!)</strong><br><span class='ans-final'>✅ उत्तर: v₁ = −2 m/s | v₂ = +4 m/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v₁ = ((2−4)/6)×6 = <strong>−2 m/s</strong>; v₂ = (4/6)×6 = <strong>+4 m/s</strong>. KE_i = KE_f = 36 J.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🎱 3D Collision Lab में 2kg–4kg टेस्ट करें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे फेयर कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your fair notebook without looking at the solutions.</div></li><li>NCERT Ex 6.3: 1 kg का गुटका 10 m की ऊँचाई से गिरकर स्प्रिंग (k = 1000 N/m) को दबाता है (g = 10 m/s²)। स्प्रिंग का अधिकतम संपीडन निकालें। (उत्तर: √0.2 ≈ 0.45 m)<div class="en-block">A 1 kg block falls from 10 m onto a spring of k = 1000 N/m (g = 10). Estimate max compression. (Ans: ~0.45 m)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + BOUNCING BALL LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Bouncing Ball Restitution Lab)</h2><div class="en-sub">High-Yield WEP &amp; Collision PYQs • Interactive hₙ = e²ⁿH &amp; Total Distance Simulator</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="bounce-lab-card" id="bounceSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🏀 NEET Visual Lab: Bouncing Ball (hₙ = e²ⁿ H) &amp; Total Distance</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:8px;">ऊँचाई (H) और प्रत्यवस्थान गुणांक (e) बदलकर देखें कि हर उछाल में ऊँचाई <strong>e² गुना</strong> कैसे घटती जाती है!</p>
+          <div class="ctrl-row" style="margin-bottom:6px;">
+            <label style="min-width:110px;">ऊँचाई (H, m):</label>
+            <input type="range" id="bnH" min="4" max="36" step="2" value="16" oninput="drawBounceSim()">
+            <span class="val-pill" id="bnHVal">16 m</span>
+          </div>
+          <div class="ctrl-row" style="margin-bottom:8px;">
+            <label style="min-width:110px;">गुणांक (e):</label>
+            <input type="range" id="bnE" min="0.2" max="0.9" step="0.05" value="0.5" oninput="drawBounceSim()">
+            <span class="val-pill" id="bnEVal">e = 0.50</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>h₁ / h₂</small><strong id="bnH12" style="color:var(--cyan)">4.0 / 1.0 m</strong></div>
+            <div class="readout-item"><small>कुल दूरी D_total</small><strong id="bnDtot" style="color:var(--green)">26.7 m</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="bounceCanvas" class="sim-canvas" style="height:185px;margin-bottom:6px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="bnPlayBtn" onclick="toggleBnPlay()">▶ Play</button>
+            <button class="sc-btn" onclick="stepBn(-4)">⏮</button>
+            <input type="range" id="bnScrub" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubBn(this.value)">
+            <button class="sc-btn" onclick="stepBn(4)">⏭</button>
+            <span class="sc-lbl" id="bnScrubLbl">Bounce: 35%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch5NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch5NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch5NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch5NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Variable Force Integration W = ∫F(x) dx</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> एक परिवर्ती बल <strong>F(x) = (3x² + 2x − 5) N</strong> किसी कण को X-अक्ष पर <strong>x = 0</strong> से <strong>x = 4 m</strong> तक विस्थापित करता है। बल द्वारा किया गया कुल कार्य ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A variable force F(x) = (3x² + 2x − 5) N moves a particle along x-axis from x = 0 to x = 4 m. Calculate the total work done.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>समाकलन विधि (W = ∫₀⁴ F dx):</span><br>W = ∫₀⁴ (3x² + 2x − 5) dx = [ 3(x³/3) + 2(x²/2) − 5x ]₀⁴ = [ x³ + x² − 5x ]₀⁴<br>= (4³ + 4² − 5×4) − 0 = 64 + 16 − 20 = <strong>60 J</strong><br><span class='ans-final'>✅ उत्तर: कुल कार्य W = 60 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>W = [x³ + x² − 5x]₀⁴ = 64 + 16 − 20 = <strong>60 J</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">📈 Variable Force Area Lab देखें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET Super-PYQ • Momentum–KE % Change Trick</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> (a) यदि किसी पिंड का रेखीय संवेग <strong>50%</strong> बढ़ा दिया जाए, तो उसकी गतिज ऊर्जा कितने प्रतिशत बढ़ेगी?<br>(b) यदि गतिज ऊर्जा <strong>300%</strong> बढ़ा दी जाए, तो संवेग कितने प्रतिशत बढ़ेगा?
+              <div class="en-block"><strong>EN:</strong> (a) If linear momentum of a body increases by 50%, by what % does its kinetic energy increase? (b) If KE increases by 300%, by what % does momentum increase?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) KE = p² / (2m) ⇒ KE ∝ p²:</span> नया संवेग p₂ = 1.5 p₁ ⇒ KE₂ = (1.5)² KE₁ = <strong>2.25 KE₁</strong><br>% वृद्धि = (2.25 − 1) × 100 = <strong>+125%</strong><br><span class='step'>(b) p = √(2m KE) ⇒ p ∝ √KE:</span> नई ऊर्जा KE₂ = KE₁ + 300% = <strong>4 KE₁</strong> ⇒ p₂ = √4 p₁ = <strong>2 p₁</strong><br>% वृद्धि = (2 − 1) × 100 = <strong>+100%</strong><br><span class='ans-final'>✅ उत्तर: (a) +125% | (b) +100%</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) p₂ = 1.5p₁ ⇒ KE₂ = 2.25 KE₁ ⇒ <strong>+125%</strong>. (b) KE₂ = 4 KE₁ ⇒ p₂ = 2p₁ ⇒ <strong>+100%</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Ballistic Pendulum (Bullet in Block)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> <strong>10 g</strong> की एक गोली <strong>400 m/s</strong> के वेग से लटके हुए <strong>1.99 kg</strong> के लकड़ी के गुटके में धँस जाती है (g = 10 m/s²)। ज्ञात करें: (a) संयुक्त वेग V, (b) गुटका कितनी ऊँचाई तक उठेगा, (c) टक्कर में ऊष्मा के रूप में कितनी KE नष्ट हुई?
+              <div class="en-block"><strong>EN:</strong> A 10 g bullet at 400 m/s embeds into a suspended 1.99 kg wooden block (g = 10 m/s²). Find (a) common velocity V, (b) max height h risen, and (c) kinetic energy lost as heat.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) संवेग संरक्षण (पूर्णतः अप्रत्यास्थ):</span> m = 0.01 kg, M = 1.99 kg ⇒ कुल = 2 kg<br>V = (0.01 × 400) / 2 = 4 / 2 = <strong>2 m/s</strong><br><span class='step'>(b) अधिकतम ऊँचाई (½(m+M)V² = (m+M)gh):</span> h = V² / (2g) = 4 / 20 = <strong>0.20 m (20 cm)</strong><br><span class='step'>(c) ऊर्जा हानि:</span> KE_i = ½(0.01)(160000) = <strong>800 J</strong> | KE_f = ½(2)(4) = <strong>4 J</strong> ⇒ हानि = <strong>796 J (99.5%!)</strong><br><span class='ans-final'>✅ उत्तर: V = 2 m/s | h = 20 cm | KE हानि = 796 J</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>V = (0.01×400)/2 = <strong>2 m/s</strong>; h = V²/(2g) = <strong>20 cm</strong>; KE lost = 800 − 4 = <strong>796 J (99.5%)</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🎱 Collision Lab में Sticky (e=0) देखें (Slide 6)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Spring Additional Stretch Work (1 : 3 Ratio)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> <strong>k = 100 N/m</strong> की स्प्रिंग को साम्यावस्था से <strong>10 cm</strong> खींचने में किया गया कार्य W₁ तथा उसे <strong>10 cm से 20 cm</strong> तक और खींचने में किया गया अतिरिक्त कार्य W₂ ज्ञात करें। अनुपात W₂ : W₁ क्या होगा?
+              <div class="en-block"><strong>EN:</strong> Find work W₁ to stretch a spring (k = 100 N/m) from 0 to 10 cm, and additional work W₂ to stretch it further from 10 cm to 20 cm. Find ratio W₂ : W₁.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>W₁ (0 → 0.1 m):</span> ½ k x₁² = ½ × 100 × (0.1)² = <strong>0.5 J</strong><br><span class='step'>W₂ (0.1 → 0.2 m):</span> ½ k (x₂² − x₁²) = 50 × (0.04 − 0.01) = 50 × 0.03 = <strong>1.5 J</strong><br><span class='step'>NEET ट्रिक:</span> हमेशा 0→x और x→2x के कार्य का अनुपात <strong>1 : 3</strong> होता है (W₂ = 3 W₁)!<br><span class='ans-final'>✅ उत्तर: W₁ = 0.5 J | W₂ = 1.5 J | अनुपात = 3 : 1</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>W₁ = 0.5(100)(0.1)² = <strong>0.5 J</strong>; W₂ = 0.5(100)(0.2² − 0.1²) = <strong>1.5 J</strong> (always 3× of W₁!).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2)">🌀 Spring Energy Lab पर टेस्ट करें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Constant Power Machine (v ∝ √t, s ∝ t^3/2)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> <strong>2 kg</strong> का पिंड विराम से चलना शुरू करता है और एक मशीन उसे नियत शक्ति <strong>P = 4 W</strong> प्रदान करती है। <strong>t = 9 s</strong> के बाद पिंड का वेग (v) तथा तय दूरी (s) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A 2 kg body starts from rest and receives constant power P = 4 W. Find its velocity v and displacement s after t = 9 s.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (वेग v = √(2Pt/m)):</span> चूँकि ½mv² = P·t ⇒ v = √(2 × 4 × 9 / 2) = √36 = <strong>6 m/s</strong><br><span class='step'>Step 2 (दूरी s = ∫v dt):</span> s = √(2P/m) · (2/3) t^(3/2) = √4 × (2/3) × (9^(3/2)) = 2 × (2/3) × 27 = <strong>36 m</strong><br><span class='ans-final'>✅ उत्तर: वेग v = 6 m/s | दूरी s = 36 m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v = √(2Pt/m) = √36 = <strong>6 m/s</strong>; s = √(2P/m)·(2/3)t^(3/2) = 2×(2/3)×27 = <strong>36 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">⚡ Constant Power Graph Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Bouncing Ball (Restitution e & Total Distance)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> एक गेंद को <strong>H = 16 m</strong> की ऊँचाई से फर्श पर छोड़ा जाता है। यदि प्रत्यवस्थान गुणांक <strong>e = 0.5</strong> हो, तो (a) पहले व दूसरे उछाल के बाद ऊँचाई (h₁, h₂), तथा (b) रुकने से पहले तय कुल दूरी (D_total) ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A ball is dropped from H = 16 m onto a floor with coefficient of restitution e = 0.5. Find (a) heights after 1st and 2nd bounces (h₁, h₂), and (b) total distance covered before coming to rest.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) n-वें उछाल की ऊँचाई hₙ = e²ⁿ H:</span><br>• पहला उछाल: h₁ = (0.5)² × 16 = 0.25 × 16 = <strong>4 m</strong><br>• दूसरा उछाल: h₂ = (0.5)⁴ × 16 = 0.0625 × 16 = <strong>1 m</strong><br><span class='step'>(b) कुल दूरी सूत्र:</span> D_total = H · [(1 + e²) / (1 − e²)] = 16 × [(1 + 0.25) / (1 − 0.25)] = 16 × (1.25 / 0.75) = 80 / 3 = <strong>26.67 m</strong><br><span class='ans-final'>✅ उत्तर: h₁ = 4 m, h₂ = 1 m | कुल दूरी = 26.67 m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>h₁ = e²H = <strong>4 m</strong>, h₂ = e⁴H = <strong>1 m</strong>; Total distance = H(1+e²)/(1−e²) = 16×(5/3) = <strong>26.67 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToBounceSim()">🏀 ऊपर 3D Bouncing Ball Lab पर लाइव देखें!</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन PYQs को 12 मिनट के भीतर बिना देखे हल करने का अभ्यास करें।<div class="en-block">Practice all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: यदि किसी गेंद को 9 m की ऊँचाई से गिराया जाए और e = 1/3 हो, तो दूसरे उछाल के बाद वह कितनी ऊँचाई तक उठेगी? (उत्तर: h₂ = e⁴H = 9/81 = 0.11 m)<div class="en-block">NEET Challenge: A ball dropped from 9 m has e = 1/3. Find its height after the 2nd bounce. (Ans: 1/9 m = 0.11 m)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व प्रैक्टिकल वाइवा (Conceptual &amp; Viva Q&amp;A)</h2><div class="en-sub">Conservative Forces • Vertical Loop √5gR • Spring Cutting • 2D Billiards 90° Rule</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Viva Model Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch5Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch5Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch5Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch5Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Conservative vs Non-Conservative Force</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> संरक्षी बल (Conservative Force) और असंरक्षी बल (Non-Conservative Force) में क्या अंतर है? बंद पथ (Closed Loop) में प्रत्येक द्वारा किया गया कार्य कितना होता है?
+              <div class="en-block"><strong>EN:</strong> Distinguish between Conservative and Non-Conservative forces. What is the work done by each over a closed loop?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>संरक्षी बल (गुरुत्व, स्प्रिंग, विद्युत बल):</strong> किया गया कार्य पथ पर निर्भर नहीं करता, केवल प्रारंभिक व अंतिम स्थिति पर निर्भर करता है। बंद पथ में कार्य = <strong>शून्य (0)</strong>।<br>• <strong>असंरक्षी बल (घर्षण, वायु प्रतिरोध):</strong> कार्य पथ की लंबाई पर निर्भर करता है। बंद पथ में कार्य <strong>अशून्य (≠ 0)</strong> होता है और यांत्रिक ऊर्जा ऊष्मा में नष्ट होती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Conservative (Gravity, Spring):</strong> Path-independent; work over a closed loop is <strong>zero</strong>.<br>• <strong>Non-Conservative (Friction):</strong> Path-dependent; closed-loop work is <strong>non-zero</strong> and dissipates mechanical energy as heat.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Conceptual • Why Minimum Speed at Bottom is √(5gR), NOT √(4gR)?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> ऊर्ध्वाधर वृत्त पूरा करने के लिए निम्नतम बिंदु पर न्यूनतम चाल <strong>√(4gR)</strong> की बजाय <strong>√(5gR)</strong> क्यों होनी चाहिए?
+              <div class="en-block"><strong>EN:</strong> Why must minimum speed at the bottom of a vertical circle be √(5gR) instead of √(4gR)?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            यदि निम्नतम चाल √(4gR) हो, तो शीर्ष (ऊँचाई 2R) पर पहुँचते-पहुँचते चाल <strong>शून्य</strong> हो जाएगी और डोरी उससे पहले ही ढीली (Slack) पड़कर गोलक परवलय पथ पर गिर जाएगा। शीर्ष पर डोरी को तना रखने (T ≥ 0) के लिए न्यूनतम चाल <strong>√(gR)</strong> आवश्यक है ⇒ ऊर्जा संरक्षण से v_bottom = √(gR + 4gR) = <strong>√(5gR)</strong>!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>With √(4gR), speed becomes zero at top (height 2R), causing the string to slacken earlier. Minimum top speed √(gR) is needed to keep T ≥ 0, requiring √(gR + 4gR) = <strong>√(5gR)</strong> at bottom.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • KE During an Elastic Collision</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> क्या किसी <strong>प्रत्यास्थ संघट्ट (Elastic Collision)</strong> में <strong>टक्कर के दौरान (During Impact)</strong> भी कुल गतिज ऊर्जा नियत रहती है?
+              <div class="en-block"><strong>EN:</strong> Is total kinetic energy conserved DURING the brief instant of impact in an elastic collision?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>नहीं!</strong> टक्कर के ठीक क्षण में दोनों वस्तुएँ थोड़ी दबती (Deform) हैं, जिससे गतिज ऊर्जा का कुछ भाग अस्थायी रूप से <strong>प्रत्यास्थ स्थितिज ऊर्जा (Elastic PE)</strong> में बदल जाता है। टक्कर के बाद आकार लौटते ही KE पुनः बराबर हो जाती है (<strong>KE_before = KE_after</strong>)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>No!</strong> During impact, part of KE temporarily converts into elastic potential energy of deformation, and recovers completely only after separation.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET Favorite • Cutting a Spring into n Equal Parts</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> यदि बल नियतांक <strong>k</strong> की एक स्प्रिंग को <strong>n बराबर भागों</strong> में काट दिया जाए, तो प्रत्येक छोटे भाग का बल नियतांक कितना होगा? और इन्हें समानांतर जोड़ने पर कुल नियतांक क्या होगा?
+              <div class="en-block"><strong>EN:</strong> If a spring of constant k is cut into n equal parts, what is the spring constant of each piece? What is the equivalent constant if connected in parallel?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • चूँकि <strong>k × L = नियतांक</strong> ⇒ लंबाई L/n होने पर प्रत्येक टुकड़े का बल नियतांक <strong>k' = n·k</strong> हो जाता है (छोटी स्प्रिंग अधिक कठोर होती है!)।<br>• सभी n टुकड़ों को समानांतर (Parallel) जोड़ने पर <strong>k_eq = n × (nk) = n²k</strong>।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since k·L = constant, each piece has <strong>k' = n·k</strong>. In parallel, <strong>k_eq = n(nk) = n²k</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 6.1 • Negative Potential Energy Meaning</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> क्या किसी निकाय की <strong>स्थितिज ऊर्जा (PE)</strong> और <strong>कुल ऊर्जा (E)</strong> ऋणात्मक (Negative) हो सकती है? क्या गतिज ऊर्जा (KE) कभी ऋणात्मक हो सकती है?
+              <div class="en-block"><strong>EN:</strong> Can Potential Energy and Total Energy be negative? Can Kinetic Energy ever be negative?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>स्थितिज व कुल ऊर्जा:</strong> हाँ! यह संदर्भ स्तर (Reference Level) पर निर्भर है। ऋणात्मक कुल ऊर्जा (जैसे पृथ्वी–उपग्रह या परमाणु में इलेक्ट्रॉन) <strong>बद्ध निकाय (Bound System)</strong> को दर्शाती है।<br>• <strong>गतिज ऊर्जा (½mv²):</strong> वास्तविक गति के लिए <strong>कभी ऋणात्मक नहीं</strong> हो सकती (सदैव ≥ 0)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>PE & Total E:</strong> Yes! Negative total energy indicates a <strong>bound system</strong> (like planets/atoms).<br>• <strong>KE = ½mv²:</strong> Can <strong>never</strong> be negative for real motion.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NEET / Lab Viva • 2D Oblique Elastic Collision of Identical Balls</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> बिलियर्ड्स (कैरम) में जब एक गतिशील गोटी ठीक समान द्रव्यमान की स्थिर गोटी से तिरछी (Oblique) प्रत्यास्थ टक्कर मारती है, तो टक्कर के बाद दोनों गोटियों के बीच का कोण कितना होता है?
+              <div class="en-block"><strong>EN:</strong> In billiards/carrom, when a moving ball makes an oblique elastic collision with an identical stationary ball, what is the angle between their velocities afterwards?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            संवेग संरक्षण (u⃗₁ = v⃗₁ + v⃗₂) तथा ऊर्जा संरक्षण (u₁² = v₁² + v₂²) दोनों को मिलाने पर <strong>v⃗₁ · v⃗₂ = 0</strong> मिलता है ⇒ दोनों गोटियाँ सदैव ठीक <strong>90° (समकोण)</strong> पर अलग होती हैं!
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Combining vector momentum and scalar KE conservation gives <strong>v⃗₁·v⃗₂ = 0</strong> ⇒ they always fly apart at exactly <strong>90°</strong>!</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व प्रैक्टिकल वाइवा उत्तर फेयर कॉपी में लिखकर याद करें।<div class="en-block">Write and memorize all 6 conceptual & viva answers in your notebook.</div></li><li>अगली क्लास में Ch 5 (कार्य, ऊर्जा और शक्ति) के 10-अंक के क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET quiz test on Ch 5 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 5: Work, Energy &amp; Power — Interactive Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch5Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch5_wep_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, w = 3, lbl = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(11, len * 0.35);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = 'bold 11px sans-serif'; ctx.fillText(lbl, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5); }
+    ctx.restore();
+  }
+
+  function syncPlayBtn(id, playing, playTxt = '▶ Play') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = playing ? '⏸ Pause' : playTxt;
+    b.className = 'sc-btn ' + (playing ? 'paused' : 'play');
+  }
+
+  // ============================================================================
+  // SIM 1: VARIABLE FORCE & RESIZABLE F–x GRAPH AREA INTEGRATOR
+  // ============================================================================
+  let vfMode = 'linear', vfProg = 0.6, vfPlaying = false;
+  function setVarPreset(m) {
+    vfMode = m;
+    if (m === 'const') { document.getElementById('vfF0').value = 25; document.getElementById('vfK').value = 0; }
+    else if (m === 'linear') { document.getElementById('vfF0').value = 10; document.getElementById('vfK').value = 3; }
+    else { document.getElementById('vfF0').value = -5; document.getElementById('vfK').value = 3; document.getElementById('vfXMax').value = 5; }
+    autoVfAxis(); drawVarForceSim();
+  }
+  function toggleVfPlay() { if (!vfPlaying && vfProg >= 1) vfProg = 0; vfPlaying = !vfPlaying; syncPlayBtn('vfPlayBtn', vfPlaying); }
+  function scrubVf(v) { vfPlaying = false; syncPlayBtn('vfPlayBtn', false); vfProg = (+v) / 100; drawVarForceSim(); }
+  function stepVf(d) { const nv = Math.max(0, Math.min(100, Math.round(vfProg * 100) + d)); document.getElementById('vfScrub').value = nv; scrubVf(nv); }
+  function syncVfSliders() { drawVarForceSim(); }
+  function evalForce(x) {
+    const f0 = +document.getElementById('vfF0').value, k = +document.getElementById('vfK').value;
+    if (vfMode === 'quad') return 3 * x * x + 2 * x - 5;
+    return f0 + k * x;
+  }
+  function evalWork(x) {
+    const f0 = +document.getElementById('vfF0').value, k = +document.getElementById('vfK').value;
+    if (vfMode === 'quad') return x * x * x + x * x - 5 * x;
+    return f0 * x + 0.5 * k * x * x;
+  }
+  function autoVfAxis() {
+    const xm = Math.max(2, +document.getElementById('vfXMax').value || 10);
+    let mF = 20;
+    for (let i = 0; i <= 20; i++) mF = Math.max(mF, Math.abs(evalForce(xm * i / 20)));
+    document.getElementById('vfFMax').value = Math.ceil(mF * 1.2);
+    drawVarForceSim();
+  }
+  function drawVarForceSim() {
+    const xm = Math.max(2, +document.getElementById('vfXMax').value || 10);
+    const fm = Math.max(10, +document.getElementById('vfFMax').value || 50);
+    const curX = vfProg * xm, curF = evalForce(curX), work = evalWork(curX);
+    document.getElementById('vfF0Val').textContent = document.getElementById('vfF0').value + ' N';
+    document.getElementById('vfKVal').textContent = 'k=' + (+document.getElementById('vfK').value).toFixed(1);
+    document.getElementById('vfCurF').textContent = curF.toFixed(1) + ' N';
+    document.getElementById('vfWork').textContent = work.toFixed(1) + ' J';
+    document.getElementById('vfScrub').value = Math.round(vfProg * 100);
+    document.getElementById('vfScrubLbl').textContent = 'x = ' + curX.toFixed(1) + ' m';
+
+    const c = document.getElementById('vfCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Top 22%: Moving Block on Track
+    const trY = 38, ox = 46, gw = c.width - ox - 18;
+    const gx = (x) => ox + (x / xm) * gw;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(ox, trY + 8, gw, 6);
+    const bx = gx(curX);
+    ctx.fillStyle = '#0ea5e9'; ctx.fillRect(bx - 12, trY - 12, 24, 20);
+    if (Math.abs(curF) > 1) drawArrow(ctx, bx, trY - 2, bx + Math.max(-44, Math.min(44, (curF / fm) * 44)), trY - 2, curF >= 0 ? '#34d399' : '#fb7185', 3);
+
+    // Bottom 74%: Resizable F–x Graph with Shaded Integral Area
+    const top = 64, bot = c.height - 24, gh = bot - top, yMin = -fm * 0.45, yMax = fm;
+    const gy = (f) => bot - ((Math.max(yMin, Math.min(yMax, f)) - yMin) / (yMax - yMin)) * gh;
+    const y0 = gy(0);
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const lx = ox + (i / 4) * gw;
+      ctx.beginPath(); ctx.moveTo(lx, top); ctx.lineTo(lx, bot); ctx.stroke();
+      ctx.fillText((xm * i / 4).toFixed(1) + 'm', lx - 10, bot + 14);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ox, top - 4); ctx.lineTo(ox, bot); ctx.moveTo(ox, y0); ctx.lineTo(ox + gw + 4, y0); ctx.stroke();
+    ctx.fillText(Math.round(yMax) + 'N', 4, top + 6); ctx.fillText('0', 22, y0 + 3);
+
+    // Shaded Area from 0 to curX (Green above 0, Red below 0)
+    const steps = 60;
+    for (let i = 0; i < steps; i++) {
+      const xA = (i / steps) * curX, xB = ((i + 1) / steps) * curX, fMid = evalForce((xA + xB) / 2);
+      ctx.fillStyle = fMid >= 0 ? 'rgba(52, 211, 153, 0.30)' : 'rgba(251, 113, 133, 0.30)';
+      ctx.beginPath(); ctx.moveTo(gx(xA), y0); ctx.lineTo(gx(xA), gy(evalForce(xA)));
+      ctx.lineTo(gx(xB), gy(evalForce(xB))); ctx.lineTo(gx(xB), y0); ctx.closePath(); ctx.fill();
+    }
+    // Curve F(x)
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const xx = (i / 60) * xm;
+      if (i === 0) ctx.moveTo(gx(xx), gy(evalForce(xx))); else ctx.lineTo(gx(xx), gy(evalForce(xx)));
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(curX), gy(curF), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(vfMode === 'quad' ? 'F(x) = 3x² + 2x − 5' : `F(x) = ${document.getElementById('vfF0').value} + ${document.getElementById('vfK').value}x`, ox + 8, top + 12);
+  }
+
+  // ============================================================================
+  // SIM 2: WORK–ENERGY THEOREM AUDIT LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let wetProg = 0.5, wetPlaying = false;
+  function toggleWetPlay() { if (!wetPlaying && wetProg >= 1) wetProg = 0; wetPlaying = !wetPlaying; syncPlayBtn('wetPlayBtn', wetPlaying); }
+  function scrubWet(v) { wetPlaying = false; syncPlayBtn('wetPlayBtn', false); wetProg = (+v) / 100; drawWetSim(); }
+  function stepWet(d) { const nv = Math.max(0, Math.min(100, Math.round(wetProg * 100) + d)); document.getElementById('wetScrub').value = nv; scrubWet(nv); }
+  function drawWetSim() {
+    const F = +document.getElementById('wetF').value, m = +document.getElementById('wetM').value, mu = +document.getElementById('wetMu').value, g = 10;
+    const fk = mu * m * g, Fnet = Math.max(0, F - fk);
+    const maxS = 20, s = wetProg * maxS;
+    const Wapp = F * s, Wfric = -Math.min(F, fk) * s, Wnet = Fnet * s;
+    const v = Math.sqrt(2 * Wnet / m);
+
+    document.getElementById('wetFVal').textContent = F + ' N';
+    document.getElementById('wetMVal').textContent = m + ' kg';
+    document.getElementById('wetMuVal').textContent = 'μₖ=' + mu.toFixed(2);
+    document.getElementById('wetParts').textContent = `+${Wapp.toFixed(0)} / ${Wfric.toFixed(0)} J`;
+    document.getElementById('wetNet').textContent = Wnet.toFixed(0) + ' J';
+    document.getElementById('wetVel').textContent = v.toFixed(1) + ' m/s';
+    document.getElementById('wetScrub').value = Math.round(wetProg * 100);
+    document.getElementById('wetScrubLbl').textContent = 's = ' + s.toFixed(1) + ' m';
+
+    const c = document.getElementById('wetCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Top: 3D Block sliding across rough floor
+    const flY = 98, x0 = 54, span = c.width - 130, bx = x0 + wetProg * span;
+    ctx.fillStyle = '#334155'; ctx.fillRect(16, flY, c.width - 32, 10);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(bx, flY - 40, 48, 40);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(bx, flY - 40, 48, 40);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(m + 'kg', bx + 11, flY - 16);
+    drawArrow(ctx, bx + 48, flY - 22, bx + 48 + Math.min(55, F * 0.9), flY - 22, '#34d399', 3, 'F=' + F);
+    if (fk > 0) drawArrow(ctx, bx, flY - 8, bx - Math.min(48, fk * 1.1), flY - 8, '#fb7185', 3, 'f=' + Math.min(F, fk).toFixed(0));
+
+    // Bottom: Horizontal Energy Audit Bars (W_app, Heat Lost |W_fric|, Final KE = W_net)
+    const maxE = Math.max(100, F * maxS);
+    const bars = [
+      { lbl: 'W_applied', val: Wapp, col: '#38bdf8' },
+      { lbl: 'Heat (|W_fric|)', val: Math.abs(Wfric), col: '#fb7185' },
+      { lbl: 'ΔKE (= W_net)', val: Wnet, col: '#34d399' }
+    ];
+    const barLeft = 122, barMaxW = c.width - barLeft - 72;
+    bars.forEach((b, i) => {
+      const y = 126 + i * 32, w = (b.val / maxE) * barMaxW;
+      ctx.fillStyle = '#131f36'; ctx.fillRect(barLeft, y, barMaxW, 20);
+      ctx.fillStyle = b.col; ctx.fillRect(barLeft, y, w, 20);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(b.lbl, 14, y + 14);
+      ctx.fillText(b.val.toFixed(0) + ' J', barLeft + w + 6, y + 14);
+    });
+  }
+
+  // ============================================================================
+  // SIM 3: 3D SPRING–MASS OSCILLATOR + RESIZABLE U(x) PARABOLA (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let spPhase = 0, spPlaying = true;
+  function toggleSpPlay() { spPlaying = !spPlaying; syncPlayBtn('spPlayBtn', spPlaying); }
+  function scrubSp(deg) { spPlaying = false; syncPlayBtn('spPlayBtn', false); spPhase = (+deg) * Math.PI / 180; drawSpringSim(); }
+  function stepSp(d) { const nv = (Math.round(spPhase * 180 / Math.PI) + d + 360) % 360; document.getElementById('spScrub').value = nv; scrubSp(nv); }
+  function autoSpAxis() {
+    const k = +document.getElementById('spK').value, A = +document.getElementById('spA').value;
+    document.getElementById('spXMax').value = Math.max(1, +(A * 1.25).toFixed(1));
+    document.getElementById('spEMax').value = Math.max(20, Math.ceil(0.5 * k * A * A * 1.25));
+    drawSpringSim();
+  }
+  function drawSpringSim() {
+    const k = +document.getElementById('spK').value, A = +document.getElementById('spA').value;
+    const xMax = Math.max(0.5, +document.getElementById('spXMax').value || 2);
+    const eMax = Math.max(20, +document.getElementById('spEMax').value || 250);
+    const x = A * Math.sin(spPhase), E = 0.5 * k * A * A, PE = 0.5 * k * x * x, KE = Math.max(0, E - PE), Fs = -k * x;
+
+    document.getElementById('spKVal').textContent = k + ' N/m';
+    document.getElementById('spAVal').textContent = A.toFixed(1) + ' m';
+    document.getElementById('spPosF').textContent = `x=${x>=0?'+':''}${x.toFixed(2)}m | F=${Fs.toFixed(0)}N`;
+    document.getElementById('spPE').textContent = PE.toFixed(1) + ' J';
+    document.getElementById('spKE').textContent = KE.toFixed(1) + ' J';
+    const deg = Math.round(((spPhase * 180 / Math.PI) % 360 + 360) % 360);
+    document.getElementById('spScrub').value = deg;
+    document.getElementById('spScrubLbl').textContent = `Phase: ${deg}°`;
+
+    const c = document.getElementById('springCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Top 36%: 3D Wall + Zig-Zag Spring + Mass Block
+    const wallX = 24, eqX = c.width * 0.27, yMid = 48;
+    const bx = eqX + (x / xMax) * (c.width * 0.19);
+    ctx.fillStyle = '#475569'; ctx.fillRect(wallX - 10, 14, 10, 62);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(wallX, yMid);
+    const coils = 12, span = Math.max(20, bx - 18 - wallX);
+    for (let i = 1; i <= coils; i++) {
+      const cx = wallX + (i / coils) * span, cy = yMid + (i % 2 === 0 ? -10 : 10);
+      ctx.lineTo(cx, i === coils ? yMid : cy);
+    }
+    ctx.stroke();
+    // Equilibrium line
+    ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(eqX, 16); ctx.lineTo(eqX, 76); ctx.stroke(); ctx.setLineDash([]);
+    // Block
+    ctx.fillStyle = '#f97316'; ctx.fillRect(bx - 18, yMid - 18, 36, 36);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(bx - 18, yMid - 18, 36, 36);
+    if (Math.abs(Fs) > 5) drawArrow(ctx, bx, yMid - 24, bx + Math.max(-44, Math.min(44, (Fs / (k * A)) * 44)), yMid - 24, '#38bdf8', 3, 'F_s');
+
+    // Bottom Left: Resizable U(x) = ½kx² Parabola
+    const gx0 = 36, gW = c.width * 0.52, gTop = 94, gBot = c.height - 22, gH = gBot - gTop;
+    const gx = (xv) => gx0 + ((xv + xMax) / (2 * xMax)) * gW;
+    const gy = (ev) => gBot - (Math.min(ev, eMax) / eMax) * gH;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gx(0), gTop); ctx.lineTo(gx(0), gBot); ctx.moveTo(gx0, gBot); ctx.lineTo(gx0 + gW, gBot); ctx.stroke();
+    // Total E line
+    ctx.strokeStyle = '#34d399'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx(-A), gy(E)); ctx.lineTo(gx(A), gy(E)); ctx.stroke(); ctx.setLineDash([]);
+    // U(x) curve
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const xv = -xMax + (i / 50) * (2 * xMax), uv = 0.5 * k * xv * xv;
+      if (i === 0) ctx.moveTo(gx(xv), gy(uv)); else ctx.lineTo(gx(xv), gy(uv));
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(x), gy(PE), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('−' + xMax + 'm', gx0, gBot + 13); ctx.fillText('0', gx(0) - 3, gBot + 13); ctx.fillText('+' + xMax + 'm', gx0 + gW - 22, gBot + 13);
+
+    // Bottom Right: Live PE, KE, Total Energy Bars!
+    const bxStart = c.width * 0.65, bBase = c.height - 22, bH = 128;
+    [{ lbl: 'PE', val: PE, col: '#facc15' }, { lbl: 'KE', val: KE, col: '#fb7185' }, { lbl: 'E', val: E, col: '#34d399' }].forEach((b, i) => {
+      const px = bxStart + i * 54, h = Math.min(bH, (b.val / Math.max(E, 1)) * bH);
+      ctx.fillStyle = '#131f36'; ctx.fillRect(px, bBase - bH, 36, bH);
+      ctx.fillStyle = b.col; ctx.fillRect(px, bBase - h, 36, h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillText(Math.round(b.val) + 'J', px + 2, bBase - h - 4);
+      ctx.fillText(b.lbl, px + 8, bBase + 13);
+    });
+  }
+
+  // ============================================================================
+  // SIM 4: 3D VERTICAL CIRCLE LOOP-THE-LOOP LAB (PLAY/PAUSE + ANGLE SCRUBBER)
+  // ============================================================================
+  let vcAng = 0, vcPlaying = true;
+  function setVcPreset(va) { document.getElementById('vcVa').value = va; vcAng = 0; vcPlaying = true; syncPlayBtn('vcPlayBtn', true); drawVcSim(); }
+  function toggleVcPlay() { vcPlaying = !vcPlaying; syncPlayBtn('vcPlayBtn', vcPlaying); }
+  function scrubVc(deg) { vcPlaying = false; syncPlayBtn('vcPlayBtn', false); vcAng = +deg; drawVcSim(); }
+  function stepVc(d) { const nv = (Math.round(vcAng) + d + 360) % 360; document.getElementById('vcScrub').value = nv; scrubVc(nv); }
+  function drawVcSim() {
+    const va = +document.getElementById('vcVa').value, R = +document.getElementById('vcR').value, g = 10, m = 0.2;
+    const vCrit = Math.sqrt(5 * g * R), vOsc = Math.sqrt(2 * g * R);
+    const th = vcAng * Math.PI / 180; // 0 = bottom A, 90 = right B, 180 = top C
+    const v2 = va * va - 2 * g * R * (1 - Math.cos(th));
+    const vNow = v2 > 0 ? Math.sqrt(v2) : 0;
+    const Tnow = (m * Math.max(0, v2)) / R + m * g * Math.cos(th);
+    const slack = Tnow < -0.01;
+
+    document.getElementById('vcVaVal').textContent = va.toFixed(1) + ' m/s';
+    document.getElementById('vcRVal').textContent = 'R=' + R.toFixed(1) + ' m';
+    document.getElementById('vcCurV').textContent = vNow.toFixed(2) + ' m/s';
+    document.getElementById('vcCurT').textContent = slack ? '0 N (SLACK!)' : Tnow.toFixed(1) + ' N';
+    document.getElementById('vcStat').textContent = va >= vCrit ? '✅ FULL 360° LOOP' : (va <= vOsc ? '🔄 OSCILLATION ONLY' : '⚠️ SLACKS IN TOP HALF');
+    document.getElementById('vcStat').style.color = va >= vCrit ? 'var(--green)' : 'var(--coral)';
+    const dInt = Math.round(vcAng % 360);
+    const tag = dInt < 20 || dInt > 340 ? ' (A)' : (Math.abs(dInt - 180) < 20 ? ' (C)' : (Math.abs(dInt - 90) < 20 ? ' (B)' : ''));
+    document.getElementById('vcScrub').value = dInt;
+    document.getElementById('vcScrubLbl').textContent = `θ = ${dInt}°${tag}`;
+
+    const c = document.getElementById('vcCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width * 0.42, cy = c.height * 0.50, rPx = 82;
+
+    // Circle track
+    ctx.strokeStyle = 'rgba(148,163,184,0.32)'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('C (Top, √gR)', cx - 34, cy - rPx - 8);
+    ctx.fillText('A (Bottom, √5gR)', cx - 44, cy + rPx + 16);
+    ctx.fillText('B', cx + rPx + 8, cy + 4);
+
+    // Bob position (th=0 at bottom -> x=cx+r sin(th), y=cy+r cos(th))
+    const bx = cx + rPx * Math.sin(th), by = cy + rPx * Math.cos(th);
+    ctx.strokeStyle = slack ? '#f43f5e' : '#e2e8f0'; ctx.lineWidth = 2.5;
+    if (slack) ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
+
+    // Live Tension T (inward) & Weight mg (downward) arrows
+    if (!slack && Tnow > 0.2) {
+      const ix = (cx - bx) / rPx, iy = (cy - by) / rPx, tLen = Math.min(68, 16 + Tnow * 3.5);
+      drawArrow(ctx, bx, by, bx + ix * tLen, by + iy * tLen, '#facc15', 3, 'T');
+    }
+    drawArrow(ctx, bx, by, bx, by + 34, '#fb7185', 2.5, 'mg');
+    const bg = ctx.createRadialGradient(bx - 3, by - 3, 2, bx, by, 10);
+    bg.addColorStop(0, '#fde047'); bg.addColorStop(1, slack ? '#e11d48' : '#0284c7');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+
+    // Right info card
+    const rx = c.width * 0.72;
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Min v_A = ${vCrit.toFixed(2)} m/s`, rx, 56);
+    ctx.fillStyle = '#34d399'; ctx.fillText(`Min v_B = ${Math.sqrt(3*g*R).toFixed(2)} m/s`, rx, 82);
+    ctx.fillStyle = '#facc15'; ctx.fillText(`Min v_C = ${Math.sqrt(g*R).toFixed(2)} m/s`, rx, 108);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillText(`T_A − T_C = ${(6*m*g).toFixed(1)} N`, rx, 142);
+  }
+
+  // ============================================================================
+  // SIM 5: CONSTANT POWER VEHICLE & RESIZABLE v–t / s–t LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let pwProg = 0.75, pwPlaying = false;
+  function togglePwPlay() { if (!pwPlaying && pwProg >= 1) pwProg = 0; pwPlaying = !pwPlaying; syncPlayBtn('pwPlayBtn', pwPlaying); }
+  function scrubPw(v) { pwPlaying = false; syncPlayBtn('pwPlayBtn', false); pwProg = (+v) / 100; drawPowSim(); }
+  function stepPw(d) { const nv = Math.max(0, Math.min(100, Math.round(pwProg * 100) + d)); document.getElementById('pwScrub').value = nv; scrubPw(nv); }
+  function autoPowAxis() {
+    const P = +document.getElementById('pwP').value, m = +document.getElementById('pwM').value;
+    const tm = Math.max(4, +document.getElementById('pwTMax').value || 12);
+    const sMax = Math.sqrt(2 * P / m) * (2 / 3) * Math.pow(tm, 1.5);
+    document.getElementById('pwSMax').value = Math.max(10, Math.ceil(sMax * 1.15));
+    drawPowSim();
+  }
+  function drawPowSim() {
+    const P = +document.getElementById('pwP').value, m = +document.getElementById('pwM').value;
+    const tMax = Math.max(4, +document.getElementById('pwTMax').value || 12);
+    const sMax = Math.max(10, +document.getElementById('pwSMax').value || 60);
+    const t = pwProg * tMax, k = Math.sqrt(2 * P / m);
+    const v = k * Math.sqrt(t), s = k * (2 / 3) * Math.pow(t, 1.5), F = v > 0.1 ? P / v : 0;
+
+    document.getElementById('pwPVal').textContent = P + ' W';
+    document.getElementById('pwMVal').textContent = m + ' kg';
+    document.getElementById('pwV').textContent = v.toFixed(1) + ' m/s';
+    document.getElementById('pwS').textContent = s.toFixed(1) + ' m';
+    document.getElementById('pwF').textContent = F.toFixed(2) + ' N';
+    document.getElementById('pwScrub').value = Math.round(pwProg * 100);
+    document.getElementById('pwScrubLbl').textContent = 't = ' + t.toFixed(1) + ' s';
+
+    const c = document.getElementById('powCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 225; ctx.clearRect(0, 0, c.width, c.height);
+
+    // Top Track: Cartoon Car
+    const ox = 46, gw = c.width - ox - 18, carX = ox + Math.min(1, s / sMax) * (gw - 28);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(ox, 38, gw, 10);
+    ctx.fillStyle = '#0ea5e9'; ctx.fillRect(carX, 20, 32, 16);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(carX + 28, 24, 4, 5);
+    ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(carX + 7, 37, 4, 0, Math.PI * 2); ctx.arc(carX + 25, 37, 4, 0, Math.PI * 2); ctx.fill();
+
+    // Bottom Dual Graphs: s(t) (Green) & v(t) (Cyan)
+    const top = 66, bot = c.height - 24, gh = bot - top, vMax = Math.max(5, k * Math.sqrt(tMax) * 1.15);
+    const gx = (tt) => ox + (tt / tMax) * gw;
+    const gyS = (sv) => bot - (Math.min(sv, sMax) / sMax) * gh;
+    const gyV = (vv) => bot - (Math.min(vv, vMax) / vMax) * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const lx = ox + (i / 4) * gw;
+      ctx.beginPath(); ctx.moveTo(lx, top); ctx.lineTo(lx, bot); ctx.stroke();
+      ctx.fillText((tMax * i / 4).toFixed(0) + 's', lx - 6, bot + 14);
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, top - 4); ctx.lineTo(ox, bot); ctx.lineTo(ox + gw, bot); ctx.stroke();
+    ctx.fillText(sMax + 'm', 4, top + 6);
+
+    // s(t) curve (Green)
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const tt = (i / 50) * tMax, sv = k * (2 / 3) * Math.pow(tt, 1.5);
+      if (i === 0) ctx.moveTo(gx(tt), gyS(sv)); else ctx.lineTo(gx(tt), gyS(sv));
+    }
+    ctx.stroke();
+    // v(t) curve (Cyan dashed)
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]); ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const tt = (i / 50) * tMax, vv = k * Math.sqrt(tt);
+      if (i === 0) ctx.moveTo(gx(tt), gyV(vv)); else ctx.lineTo(gx(tt), gyV(vv));
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx(t), gyS(s), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Green: s ∝ t^(3/2)', ox + 8, top + 12);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('Dashed Blue: v ∝ √t', ox + 130, top + 12);
+  }
+
+  // ============================================================================
+  // SIM 6: 3D ELASTIC & INELASTIC COLLISION LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let colProg = 0.5, colPlaying = false;
+  function setColPreset(m1, m2, u1, u2, e) {
+    document.getElementById('clM1').value = m1; document.getElementById('clM2').value = m2;
+    document.getElementById('clU1').value = u1; document.getElementById('clE').value = e;
+    colProg = 0; colPlaying = true; syncPlayBtn('colPlayBtn', true); drawColSim();
+  }
+  function toggleColPlay() { if (!colPlaying && colProg >= 1) colProg = 0; colPlaying = !colPlaying; syncPlayBtn('colPlayBtn', colPlaying); }
+  function scrubCol(v) { colPlaying = false; syncPlayBtn('colPlayBtn', false); colProg = (+v) / 100; drawColSim(); }
+  function stepCol(d) { const nv = Math.max(0, Math.min(100, Math.round(colProg * 100) + d)); document.getElementById('colScrub').value = nv; scrubCol(nv); }
+  function drawColSim() {
+    const m1 = +document.getElementById('clM1').value, m2 = +document.getElementById('clM2').value;
+    const u1 = +document.getElementById('clU1').value, u2 = 0, e = +document.getElementById('clE').value;
+    // General 1D collision formulas with restitution e
+    const v1 = ((m1 - e * m2) / (m1 + m2)) * u1;
+    const v2 = ((1 + e) * m1 / (m1 + m2)) * u1;
+    const keI = 0.5 * m1 * u1 * u1, keF = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2, loss = Math.max(0, keI - keF);
+
+    document.getElementById('clM1Val').textContent = m1 + ' kg';
+    document.getElementById('clM2Val').textContent = m2 + ' kg';
+    document.getElementById('clU1Val').textContent = u1 + ' m/s';
+    document.getElementById('clEVal').textContent = 'e = ' + e.toFixed(1);
+    document.getElementById('clVels').textContent = `${v1>=0?'+':''}${v1.toFixed(1)}, +${v2.toFixed(1)} m/s`;
+    document.getElementById('clKE').textContent = `${keI.toFixed(0)} → ${keF.toFixed(0)} J`;
+    document.getElementById('clLoss').textContent = loss.toFixed(1) + ' J';
+    document.getElementById('colScrub').value = Math.round(colProg * 100);
+    document.getElementById('colScrubLbl').textContent = colProg < 0.48 ? 'Before' : (colProg <= 0.52 ? '💥 Collide!' : 'After');
+
+    const c = document.getElementById('colCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 220; ctx.clearRect(0, 0, c.width, c.height);
+
+    const midX = c.width * 0.48, trY = 128;
+    const r1 = 15 + m1 * 1.4, r2 = 15 + m2 * 1.4;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(16, trY + 26, c.width - 32, 10);
+
+    let x1, x2, curV1, curV2;
+    if (colProg <= 0.5) {
+      const f = colProg / 0.5; // 0..1 approaching midX
+      x2 = midX + r2;
+      x1 = (midX - r1) - (1 - f) * (c.width * 0.36);
+      curV1 = u1; curV2 = 0;
+    } else {
+      const dt = (colProg - 0.5) / 0.5; // 0..1 post-collision
+      const scaleMove = (c.width * 0.34) / Math.max(u1, Math.abs(v2), 4);
+      x1 = (midX - r1) + v1 * dt * scaleMove;
+      x2 = (midX + r2) + v2 * dt * scaleMove;
+      curV1 = v1; curV2 = v2;
+    }
+
+    // 3D Shaded Spheres
+    const drawBall = (x, r, c1, c2, lbl, vel) => {
+      const g = ctx.createRadialGradient(x - r * 0.3, trY - r * 0.3, 2, x, trY, r);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, trY, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x, trY + 4); ctx.textAlign = 'left';
+      if (Math.abs(vel) > 0.15) drawArrow(ctx, x, trY - r - 12, x + vel * 6, trY - r - 12, vel > 0 ? '#34d399' : '#fb7185', 3, vel.toFixed(1));
+    };
+    drawBall(x1, r1, '#7dd3fc', '#0369a1', m1 + 'kg', curV1);
+    drawBall(x2, r2, '#fdba74', '#c2410c', m2 + 'kg', curV2);
+
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Total Momentum p = ${(m1*u1).toFixed(1)} kg·m/s (Constant!) | e = ${e.toFixed(1)}`, 16, 26);
+    if (colProg >= 0.48 && colProg <= 0.54) { ctx.fillStyle = '#fb7185'; ctx.font = 'bold 18px sans-serif'; ctx.fillText('💥 IMPACT!', midX - 42, 62); }
+  }
+
+  // ============================================================================
+  // SIM 7 (SLIDE 8 NEET LAB): 3D BOUNCING BALL RESTITUTION LAB (PLAY/PAUSE + SCRUBBER)
+  // ============================================================================
+  let bnProg = 0.35, bnPlaying = false;
+  function scrollToBounceSim() { document.getElementById('bounceSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function toggleBnPlay() { if (!bnPlaying && bnProg >= 1) bnProg = 0; bnPlaying = !bnPlaying; syncPlayBtn('bnPlayBtn', bnPlaying); }
+  function scrubBn(v) { bnPlaying = false; syncPlayBtn('bnPlayBtn', false); bnProg = (+v) / 100; drawBounceSim(); }
+  function stepBn(d) { const nv = Math.max(0, Math.min(100, Math.round(bnProg * 100) + d)); document.getElementById('bnScrub').value = nv; scrubBn(nv); }
+  function drawBounceSim() {
+    const H = +document.getElementById('bnH').value, e = +document.getElementById('bnE').value;
+    const h1 = e * e * H, h2 = e * e * h1, h3 = e * e * h2;
+    const dTot = H * (1 + e * e) / (1 - e * e);
+    document.getElementById('bnHVal').textContent = H + ' m';
+    document.getElementById('bnEVal').textContent = 'e = ' + e.toFixed(2);
+    document.getElementById('bnH12').textContent = `${h1.toFixed(1)} / ${h2.toFixed(1)} m`;
+    document.getElementById('bnDtot').textContent = dTot.toFixed(1) + ' m';
+    document.getElementById('bnScrub').value = Math.round(bnProg * 100);
+    document.getElementById('bnScrubLbl').textContent = 'Bounce: ' + Math.round(bnProg * 100) + '%';
+
+    const c = document.getElementById('bounceCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 185; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 28, gndY = c.height - 22, topY = 24, spanY = gndY - topY, gw = c.width - 56;
+    const toY = (m) => gndY - (m / H) * spanY;
+    ctx.fillStyle = '#065f46'; ctx.fillRect(0, gndY, c.width, 22);
+
+    // Build 4 bounce segments (0..1 normalized progress)
+    const segs = [
+      { x0: 0, x1: 0.25, yFn: (u) => H * (1 - u * u) },
+      { x0: 0.25, x1: 0.57, yFn: (u) => h1 * (1 - (2 * u - 1) ** 2) },
+      { x0: 0.57, x1: 0.82, yFn: (u) => h2 * (1 - (2 * u - 1) ** 2) },
+      { x0: 0.82, x1: 1.0, yFn: (u) => h3 * (1 - (2 * u - 1) ** 2) }
+    ];
+    ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    segs.forEach((sg, si) => {
+      for (let i = 0; i <= 24; i++) {
+        const u = i / 24, px = ox + (sg.x0 + u * (sg.x1 - sg.x0)) * gw, py = toY(sg.yFn(u));
+        if (si === 0 && i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // Peak labels
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('H=' + H + 'm', ox + 2, toY(H) - 4);
+    ctx.fillText('h₁=' + h1.toFixed(1) + 'm', ox + 0.41 * gw - 18, toY(h1) - 6);
+    ctx.fillText('h₂=' + h2.toFixed(1) + 'm', ox + 0.69 * gw - 18, toY(h2) - 6);
+
+    // Active ball at bnProg
+    let ballY = 0;
+    for (const sg of segs) {
+      if (bnProg >= sg.x0 && bnProg <= sg.x1) {
+        const u = (bnProg - sg.x0) / (sg.x1 - sg.x0);
+        ballY = sg.yFn(u); break;
+      }
+    }
+    const bx = ox + bnProg * gw, by = toY(ballY);
+    const bg = ctx.createRadialGradient(bx - 3, by - 3, 2, bx, by, 9);
+    bg.addColorStop(0, '#fef08a'); bg.addColorStop(1, '#ea580c');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ====== MASTER ANIMATION LOOP ======
+  function animLoop() {
+    if (vfPlaying && window.currentSlide === 0) {
+      vfProg += 0.008; if (vfProg >= 1) { vfProg = 1; vfPlaying = false; syncPlayBtn('vfPlayBtn', false); }
+      drawVarForceSim();
+    }
+    if (wetPlaying && window.currentSlide === 1) {
+      wetProg += 0.009; if (wetProg >= 1) { wetProg = 1; wetPlaying = false; syncPlayBtn('wetPlayBtn', false); }
+      drawWetSim();
+    }
+    if (spPlaying && window.currentSlide === 2) {
+      spPhase += 0.04; drawSpringSim();
+    }
+    if (vcPlaying && window.currentSlide === 3) {
+      const va = +document.getElementById('vcVa').value, R = +document.getElementById('vcR').value;
+      vcAng = (vcAng + Math.max(1.2, va * 0.45)) % 360;
+      drawVcSim();
+    }
+    if (pwPlaying && window.currentSlide === 4) {
+      pwProg += 0.008; if (pwProg >= 1) { pwProg = 1; pwPlaying = false; syncPlayBtn('pwPlayBtn', false); }
+      drawPowSim();
+    }
+    if (colPlaying && window.currentSlide === 5) {
+      colProg += 0.009; if (colProg >= 1) { colProg = 1; colPlaying = false; syncPlayBtn('colPlayBtn', false); }
+      drawColSim();
+    }
+    if (bnPlaying && window.currentSlide === 7) {
+      bnProg += 0.008; if (bnProg >= 1) { bnProg = 1; bnPlaying = false; syncPlayBtn('bnPlayBtn', false); }
+      drawBounceSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ====== 10 BOARD + NEET FOUNDATION MCQs ======
+  const c11Ch5QuizData = [
+    { q: "परिवर्ती बल F(x) और विस्थापन (x) के बीच खींचे गए ग्राफ के नीचे का क्षेत्रफल किसे दर्शाता है?", opts: ["त्वरण", "आवेग", "किया गया कार्य (Work Done)", "शक्ति"], ans: 2, exp: "W = ∫F(x) dx = F–x वक्र के नीचे का क्षेत्रफल।" },
+    { q: "यदि किसी पिंड का रेखीय संवेग 50% बढ़ा दिया जाए, तो उसकी गतिज ऊर्जा कितने प्रतिशत बढ़ेगी? [NEET]", opts: ["50%", "100%", "125%", "225%"], ans: 2, exp: "KE ∝ p² ⇒ (1.5)² = 2.25 ⇒ (2.25 − 1) × 100 = 125% वृद्धि।" },
+    { q: "ऊर्ध्वाधर वृत्त ठीक पूरा करने के लिए निम्नतम बिंदु पर डोरी से बँधे गोलक का न्यूनतम वेग क्या होना चाहिए? [NEET]", opts: ["√(gR)", "√(2gR)", "√(3gR)", "√(5gR)"], ans: 3, exp: "निम्नतम बिंदु A पर √(5gR), क्षैतिज B पर √(3gR) तथा शीर्ष C पर √(gR)।" },
+    { q: "बल नियतांक k की स्प्रिंग को 3 बराबर भागों में काटने पर प्रत्येक भाग का बल नियतांक होगा: [NEET]", opts: ["k/3", "k", "3k", "9k"], ans: 2, exp: "k·L = नियत ⇒ लंबाई L/3 होने पर प्रत्येक भाग का बल नियतांक 3k होगा।" },
+    { q: "निम्न में से कौन-सा बल असंरक्षी (Non-Conservative) है?", opts: ["गुरुत्वाकर्षण बल", "स्प्रिंग बल", "स्थिरवैद्युत बल", "घर्षण बल (Friction)"], ans: 3, exp: "घर्षण बल द्वारा बंद पथ में किया कार्य शून्य नहीं होता, यह असंरक्षी है।" },
+    { q: "किलोवाट-घंटा (kWh) किस भौतिक राशि का मात्रक है?", opts: ["शक्ति (Power)", "ऊर्जा (Energy)", "बल", "संवेग"], ans: 1, exp: "1 kWh = 3.6 × 10⁶ J — यह विद्युत ऊर्जा का मात्रक है।" },
+    { q: "नियत शक्ति P से विराम से चलती कार द्वारा समय t में तय विस्थापन s किसके समानुपाती होता है? [NEET]", opts: ["t^(1/2)", "t", "t^(3/2)", "t²"], ans: 2, exp: "v ∝ t^(1/2) ⇒ s = ∫v dt ∝ t^(3/2)।" },
+    { q: "पूर्णतः प्रत्यास्थ संघट्ट (Elastic Collision) के लिए प्रत्यवस्थान गुणांक (e) का मान होता है:", opts: ["0", "0.5", "1", "∞"], ans: 2, exp: "प्रत्यास्थ के लिए e = 1, पूर्णतः अप्रत्यास्थ के लिए e = 0।" },
+    { q: "16 m की ऊँचाई से गिराई गई गेंद (e = 0.5) पहले उछाल के बाद कितनी ऊँचाई तक उठेगी? [NEET]", opts: ["8 m", "4 m", "2 m", "1 m"], ans: 1, exp: "h₁ = e²H = (0.5)² × 16 = 4 m।" },
+    { q: "समान द्रव्यमान के दो गोलों के 2D तिर्यक प्रत्यास्थ संघट्ट (एक स्थिर) के बाद उनके वेगों के बीच का कोण होगा: [NEET]", opts: ["45°", "60°", "90°", "180°"], ans: 2, exp: "संवेग व KE संरक्षण से v⃗₁·v⃗₂ = 0 ⇒ ठीक 90° पर अलग होते हैं।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawVarForceSim, 40);
+    if (idx === 1) setTimeout(drawWetSim, 40);
+    if (idx === 2) setTimeout(drawSpringSim, 40);
+    if (idx === 3) setTimeout(drawVcSim, 40);
+    if (idx === 4) setTimeout(drawPowSim, 40);
+    if (idx === 5) setTimeout(drawColSim, 40);
+    if (idx === 7) setTimeout(drawBounceSim, 40);
+  };
+
+  drawVarForceSim();
+  drawWetSim();
+  drawSpringSim();
+  drawVcSim();
+  drawPowSim();
+  drawColSim();
+  drawBounceSim();
+  buildQuiz('c11Ch5Quiz', c11Ch5QuizData);
+  animLoop();
+</script>
+</body>
+</html>

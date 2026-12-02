@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Ch 3: Motion in a Plane (समतल में गति) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .comp-lab-card {
+    background: var(--panel); border: 1.5px solid var(--amber); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .comp-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 11</a>
+    <span class="ch-title" style="color:var(--cyan)">🎯 Ch 3: समतल में गति (Motion in a Plane)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">A-</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">A+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: VECTORS & PARALLELOGRAM LAW ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: सदिश-योग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: अदिश व सदिश राशियाँ, त्रिभुज व समांतर चतुर्भुज नियम (Vectors &amp; Addition)</h2>
+        <div class="en-sub">Scalars vs Vectors • Unit Vectors (î, ĵ, k̂) • Parallelogram Law &amp; Vector Subtraction</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: R = √(A² + B² + 2AB cos θ) • tan α = B sin θ / (A + B cos θ)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.1 अदिश (Scalar) व सदिश (Vector) राशियाँ व प्रकार" data-subtopic-id="c11_3_1_1">
+            <span class="box-tag">🧭 अदिश बनाम सदिश <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>अदिश (Scalar):</strong> केवल परिमाण (दूरी, चाल, द्रव्यमान, कार्य, विद्युत धारा)।<br>• <strong>सदिश (Vector):</strong> परिमाण + दिशा + <strong>सदिश योग नियम का पालन</strong> (विस्थापन, वेग, बल, संवेग)।<br>• <strong>मात्रक सदिश (Unit Vector):</strong> <span class="dim-code">Â = A⃗ / |A⃗|</span> (परिमाण = 1, केवल दिशा बताता है: î, ĵ, k̂)।</p>
+            <div class="en-block"><strong>Scalars</strong> have magnitude only; <strong>Vectors</strong> have magnitude, direction, and obey vector addition laws. Unit vector <strong>Â = A⃗/|A⃗|</strong> gives direction.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.2 समांतर चतुर्भुज नियम (Parallelogram Law — 5-Mark Board Proof)" data-subtopic-id="c11_3_1_2">
+            <span class="box-tag">📐 परिणामी सदिश (Resultant Vector R⃗ = A⃗ + B⃗)</span>
+            <div class="big-formula">R = √(A² + B² + 2AB cos θ)</div>
+            <p>• दिशा (A⃗ से कोण α): <span class="dim-code">tan α = (B sin θ) / (A + B cos θ)</span><br>• <strong>अधिकतम (θ = 0°):</strong> R_max = A + B &nbsp;|&nbsp; <strong>न्यूनतम (θ = 180°):</strong> R_min = |A − B|</p>
+          </div>
+
+          <div class="box alert" data-subtopic="3.3 सदिश व्यवकलन (Vector Subtraction: R⃗ = A⃗ − B⃗)" data-subtopic-id="c11_3_1_3">
+            <span class="box-tag">➖ सदिशों का घटाव (Subtraction = Adding −B⃗)</span>
+            <div class="big-formula" style="color:var(--coral)">|A⃗ − B⃗| = √(A² + B² − 2AB cos θ)</div>
+            <p>• यदि |A⃗| = |B⃗| = A हो, तो |A⃗ + B⃗| = <strong>2A cos(θ/2)</strong> और |A⃗ − B⃗| = <strong>2A sin(θ/2)</strong> (NEET Shortcut!)</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📐 Interactive Parallelogram Vector Addition / Subtraction Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="vecTabAdd" onclick="setVecMode('add')">➕ A⃗ + B⃗</button>
+              <button class="sim-tab" id="vecTabSub" onclick="setVecMode('sub')">➖ A⃗ − B⃗</button>
+            </div>
+          </div>
+          <div class="axis-ctrl-bar">
+            <label>📏 Grid Scale (Max N): <input type="number" id="vecMax" class="axis-num-inp" value="12" min="5" max="200" oninput="drawVecSim()"></label>
+            <button class="en-pill-btn" onclick="setVecPreset(3,4,60)">3,4 @60°</button>
+            <button class="en-pill-btn" onclick="setVecPreset(6,8,90)">6,8 @90°</button>
+            <button class="en-pill-btn" onclick="setVecPreset(5,5,120)">5,5 @120°</button>
+          </div>
+          <canvas id="vecCanvas" class="sim-canvas" style="height:240px;"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>सदिश |A⃗| (Cyan):</label><input type="range" id="vA" min="1" max="15" step="0.5" value="3" oninput="drawVecSim()"><span class="val-pill" id="vAVal">3.0 N</span></div>
+            <div class="ctrl-row"><label>सदिश |B⃗| (Green):</label><input type="range" id="vB" min="1" max="15" step="0.5" value="4" oninput="drawVecSim()"><span class="val-pill" id="vBVal">4.0 N</span></div>
+            <div class="ctrl-row"><label>कोण (Angle θ):</label><input type="range" id="vTh" min="0" max="180" step="5" value="60" oninput="drawVecSim()"><span class="val-pill" id="vThVal">60°</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>परिणामी परिमाण |R⃗|</small><strong id="vRes" style="color:var(--yellow)">6.08 N</strong></div>
+            <div class="readout-item"><small>A⃗ से कोण (α)</small><strong id="vAlpha" style="color:var(--green)">34.7°</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>R = √(A² + B² + 2AB cos θ)</strong> तथा <strong>tan α = B sin θ / (A + B cos θ)</strong>। समान सदिशों के लिए 120° पर परिणामी स्वयं A के बराबर होता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सदिश योग का समांतर चतुर्भुज नियम (Parallelogram Law) लिखें और R = √(A² + B² + 2AB cos θ) सिद्ध करें। (5-Mark Board Q!)<div class="en-block">State the Parallelogram Law of vector addition and derive R = √(A² + B² + 2AB cos θ). (5-Mark Board Q!)</div></li><li>दो बल 6 N और 8 N एक बिंदु पर 90° के कोण पर कार्य कर रहे हैं। परिणामी बल व उसकी दिशा ज्ञात करें। (उत्तर: 10 N, 53.1°)<div class="en-block">Two forces of 6 N and 8 N act at a point at 90°. Find the magnitude and direction of their resultant. (Ans: 10 N, 53.1°)</div></li><li>यदि दो समान परिमाण के सदिशों का परिणामी भी उन्हीं के बराबर हो, तो उनके बीच का कोण क्या होगा? (उत्तर: 120°)<div class="en-block">If the resultant of two equal vectors has the same magnitude as either vector, find the angle between them. (Ans: 120°)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: RESOLUTION, DOT & CROSS PRODUCT ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: घटक-गुणन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: सदिश वियोजन (Resolution), अदिश (Dot) व सदिश (Cross) गुणनफल</h2>
+        <div class="en-sub">Rectangular Components (A cos θ, A sin θ) • Dot Product (Work) • Cross Product (Torque &amp; Area)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: A·B = AB cos θ (Scalar) • |A×B| = AB sin θ (Right-Hand Thumb Rule)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.4 सदिशों का समकोणिक वियोजन (Resolution: Aₓ, Aᵧ)" data-subtopic-id="c11_3_2_1">
+            <span class="box-tag">📐 समकोणिक घटक (Rectangular Components) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Aₓ = A cos θ &nbsp;|&nbsp; Aᵧ = A sin θ</div>
+            <p><strong>याद रखने की ट्रिक:</strong> जिस अक्ष से कोण θ सटा हो, उधर हमेशा <strong>cos θ</strong> और लंबवत अक्ष पर <strong>sin θ</strong> आता है! |A⃗| = √(Aₓ² + Aᵧ²)।</p>
+            <div class="en-block"><strong>Rule:</strong> The component adjacent to angle θ takes <strong>cos θ</strong>, and the perpendicular component takes <strong>sin θ</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.5 अदिश गुणनफल (Dot Product: A⃗ · B⃗ = AB cos θ)" data-subtopic-id="c11_3_2_2">
+            <span class="box-tag">🔵 अदिश / डॉट गुणनफल (Scalar / Dot Product)</span>
+            <div class="big-formula">A⃗ · B⃗ = AB cos θ = AₓBₓ + AᵧBᵧ + A_zB_z</div>
+            <p>• î·î = ĵ·ĵ = k̂·k̂ = <strong>1</strong> | î·ĵ = ĵ·k̂ = k̂·î = <strong>0</strong><br>• <strong>लंबवत होने की शर्त (θ = 90°):</strong> <span class="dim-code">A⃗ · B⃗ = 0</span> | उदाहरण: <strong>कार्य W = F⃗·s⃗</strong></p>
+          </div>
+
+          <div class="box example" data-subtopic="3.6 सदिश गुणनफल (Cross Product: A⃗ × B⃗ = AB sin θ n̂)" data-subtopic-id="c11_3_2_3">
+            <span class="box-tag">🟠 सदिश / क्रॉस गुणनफल (Vector / Cross Product)</span>
+            <div class="big-formula">|A⃗ × B⃗| = AB sin θ = समांतर चतुर्भुज का क्षेत्रफल</div>
+            <p>• î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (चक्र उलटने पर − चिह्न!)<br>• दिशा: <strong>दाएँ हाथ के अंगूठे का नियम</strong> | उदाहरण: <strong>टॉर्क τ⃗ = r⃗ × F⃗</strong></p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡ Interactive Resolution + Dot Projection &amp; Cross Area Visualizer</span>
+          </div>
+          <canvas id="dotCrossCanvas" class="sim-canvas" style="height:245px;"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>सदिश A (परिमाण &amp; कोण):</label><input type="range" id="dcA" min="2" max="10" step="1" value="6" oninput="drawDotCross()"><span class="val-pill" id="dcAVal">6</span><input type="range" id="dcAngA" min="0" max="90" step="5" value="15" oninput="drawDotCross()"><span class="val-pill" id="dcAngAVal">15°</span></div>
+            <div class="ctrl-row"><label>सदिश B (परिमाण &amp; कोण):</label><input type="range" id="dcB" min="2" max="10" step="1" value="5" oninput="drawDotCross()"><span class="val-pill" id="dcBVal">5</span><input type="range" id="dcAngB" min="0" max="165" step="5" value="75" oninput="drawDotCross()"><span class="val-pill" id="dcAngBVal">75°</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>A का वियोजन (Aₓ, Aᵧ)</small><strong id="dcComp" style="color:var(--cyan);font-size:0.96rem;">5.8, 1.6</strong></div>
+            <div class="readout-item"><small>Dot (A·B = AB cos θ)</small><strong id="dcDot" style="color:var(--green)">15.0</strong></div>
+            <div class="readout-item"><small>Cross (Area = AB sin θ)</small><strong id="dcCross" style="color:var(--yellow)">26.0 (⊙ +k̂)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>A·B = AB cos θ</strong> (अदिश; 90° पर 0)। <strong>|A×B| = AB sin θ</strong> (समांतर चतुर्भुज का क्षेत्रफल; 0°/180° पर 0)। घटक: <strong>Aₓ = A cos θ, Aᵧ = A sin θ</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सदिश A = 3î + 4ĵ का परिमाण, X-अक्ष से कोण तथा मात्रक सदिश (Â) ज्ञात करें। (उत्तर: |A|=5, 53.1°, (3î+4ĵ)/5)<div class="en-block">Find magnitude, angle with x-axis, and unit vector Â for A = 3î + 4ĵ. (Ans: 5, 53.1°, (3î+4ĵ)/5)</div></li><li>यदि A = 2î + 3ĵ − k̂ तथा B = 4î − 2ĵ + 2k̂ हों, तो A·B तथा A×B ज्ञात करें। (उत्तर: A·B = 0, लंबवत!)<div class="en-block">If A = 2î + 3ĵ − k̂ and B = 4î − 2ĵ + 2k̂, find A·B and A×B. (Ans: A·B = 0, perpendicular!)</div></li><li>अदिश गुणनफल (Dot) और सदिश गुणनफल (Cross) में 4 मुख्य अंतर उदाहरण सहित लिखें।<div class="en-block">Write 4 key differences between Dot Product and Cross Product with physics examples.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: 2D KINEMATICS, RIVER-BOAT & RAIN-MAN ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: नदी-वर्षा 2D">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: समतल में गति, नदी–नाव तथा वर्षा–छाता समस्याएँ (2D Relative Motion)</h2>
+        <div class="en-sub">2D Vectors (r⃗, v⃗, a⃗) • River-Boat (Shortest Time vs Shortest Path) • Rain-Man Umbrella</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Shortest Time: t = d/v_b • Shortest Path: sin θ = v_r/v_b • Rain: tan θ = v_m/v_r</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.7 समतल में स्थिति, वेग व त्वरण (2D Kinematics: X व Y स्वतंत्र!)" data-subtopic-id="c11_3_3_1">
+            <span class="box-tag">🧭 2D गति का महा-सिद्धांत (X और Y की स्वतंत्रता)</span>
+            <p><strong>r⃗ = x î + y ĵ</strong> ⇒ <strong>v⃗ = vₓ î + vᵧ ĵ</strong> ⇒ <strong>a⃗ = aₓ î + aᵧ ĵ</strong><br>किसी समतल में गति को दो स्वतंत्र 1D गतियों (X-अक्ष व Y-अक्ष) में तोड़कर अलग-अलग हल किया जा सकता है!</p>
+          </div>
+
+          <div class="box formula" data-subtopic="3.8 नदी–नाव समस्या (River–Boat: Shortest Time vs Shortest Path)" data-subtopic-id="c11_3_3_2">
+            <span class="box-tag">🚣 नदी–नाव समस्या (NEET &amp; JEE Super Favorite!)</span>
+            <ul>
+              <li><strong>न्यूनतम समय (Shortest Time — धारा के लंबवत θ = 0°):</strong><br><span class="dim-code">t_min = d / v_b</span> &nbsp;|&nbsp; बहाव (Drift) = <strong>v_r × (d / v_b)</strong></li>
+              <li><strong>न्यूनतम पथ / सीधा पार (Zero Drift — धारा के विरुद्ध कोण θ पर):</strong><br><span class="dim-code">sin θ = v_r / v_b</span> (शर्त: v_b &gt; v_r) &nbsp;|&nbsp; समय t = <strong>d / √(v_b² − v_r²)</strong></li>
+            </ul>
+          </div>
+
+          <div class="box example" data-subtopic="3.9 वर्षा–छाता समस्या (Rain–Man Umbrella Problem)" data-subtopic-id="c11_3_3_3">
+            <span class="box-tag">☔ वर्षा–छाता नियम (Rain–Man Relative Velocity)</span>
+            <div class="big-formula">tan θ = v_man / v_rain &nbsp;|&nbsp; v_rel = √(v_r² + v_m²)</div>
+            <p>चलते व्यक्ति को छाता हमेशा <strong>अपनी गति की दिशा में आगे की ओर</strong> θ कोण पर झुकाना पड़ता है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚣☔ 3D Cartoon 2D Relative Motion Lab (River-Boat &amp; Rain-Man)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="r2dTab_river" onclick="setRel2DTab('river')">🚣 River–Boat</button>
+              <button class="sim-tab" id="r2dTab_rain" onclick="setRel2DTab('rain')">☔ Rain–Man</button>
+            </div>
+          </div>
+
+          <!-- RIVER CONTROLS -->
+          <div id="r2dCtrl_river">
+            <div class="axis-ctrl-bar" style="margin-bottom:6px;">
+              <label>🌊 नदी की चौड़ाई (d, m): <input type="number" id="rivW" class="axis-num-inp" value="1000" min="100" max="5000" step="100" oninput="resetRiverAnim()"></label>
+              <button class="en-pill-btn" onclick="setBoatShortestTime()">⚡ Shortest Time (0°)</button>
+              <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="setBoatShortestPath()">🎯 Zero Drift (Shortest Path)</button>
+              <button class="sbtn success" style="padding:4px 9px;" onclick="startRiverAnim()">▶ Cross</button>
+            </div>
+            <canvas id="riverCanvas" class="sim-canvas" style="height:215px;"></canvas>
+            <div class="controls" style="margin-top:6px;">
+              <div class="ctrl-row"><label>नाव की चाल (v_b) &amp; धारा (v_r):</label><input type="range" id="rivVb" min="2" max="15" step="0.5" value="4" oninput="resetRiverAnim()"><span class="val-pill" id="rivVbVal">4.0</span><input type="range" id="rivVr" min="0" max="12" step="0.5" value="3" oninput="resetRiverAnim()"><span class="val-pill" id="rivVrVal">3.0</span></div>
+              <div class="ctrl-row"><label>नाव का कोण (धारा विरुद्ध θ):</label><input type="range" id="rivAng" min="-45" max="75" step="1" value="0" oninput="resetRiverAnim()"><span class="val-pill" id="rivAngVal">0°</span></div>
+            </div>
+            <div class="readout" style="margin-top:6px;">
+              <div class="readout-item"><small>पार समय (Time)</small><strong id="rivTime" style="color:var(--cyan)">250 s</strong></div>
+              <div class="readout-item"><small>बहाव (Drift)</small><strong id="rivDrift" style="color:var(--yellow)">+750 m</strong></div>
+              <div class="readout-item"><small>नेट चाल (v_net)</small><strong id="rivNetV" style="color:var(--green)">5.0 m/s</strong></div>
+            </div>
+          </div>
+
+          <!-- RAIN-MAN CONTROLS -->
+          <div id="r2dCtrl_rain" style="display:none;">
+            <canvas id="rainCanvas" class="sim-canvas" style="height:235px;"></canvas>
+            <div class="controls" style="margin-top:6px;">
+              <div class="ctrl-row"><label>वर्षा की चाल (v_rain):</label><input type="range" id="rnVr" min="5" max="40" step="1" value="35" oninput="drawRainSim()"><span class="val-pill" id="rnVrVal">35 m/s</span></div>
+              <div class="ctrl-row"><label>व्यक्ति/साइकिल चाल (v_man):</label><input type="range" id="rnVm" min="0" max="30" step="1" value="12" oninput="drawRainSim()"><span class="val-pill" id="rnVmVal">12 m/s</span></div>
+            </div>
+            <div class="readout" style="margin-top:6px;">
+              <div class="readout-item"><small>छाते का झुकाव कोण (θ)</small><strong id="rnAng" style="color:var(--yellow)">18.9° (आगे की ओर!)</strong></div>
+              <div class="readout-item"><small>सापेक्ष वर्षा चाल (v_rel)</small><strong id="rnVrel" style="color:var(--cyan)">37.0 m/s</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>न्यूनतम समय: <strong>θ = 0°, t = d/v_b</strong>। सीधा पार (Zero Drift): <strong>sin θ = v_r/v_b</strong>। वर्षा में छाता: <strong>tan θ = v_m/v_r</strong> (गति की दिशा में आगे झुकाएं)।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>नदी पार करने में 'न्यूनतम समय (Shortest Time)' तथा 'न्यूनतम पथ (Shortest Path)' की शर्तें चित्र सहित लिखें।<div class="en-block">Explain with diagrams the conditions for Shortest Time and Shortest Path to cross a river.</div></li><li>एक व्यक्ति 4 m/s से पूर्व की ओर चल रहा है और वर्षा ऊर्ध्वाधर 4 m/s से गिर रही है। उसे छाता ऊर्ध्वाधर से कितने कोण पर झुकाना होगा? (उत्तर: 45° पूर्व की ओर)<div class="en-block">A man walks East at 4 m/s while rain falls vertically at 4 m/s. At what angle from vertical should he hold his umbrella? (Ans: 45° towards East)</div></li><li>यदि किसी कण का स्थिति सदिश r = 2t²î + 3tĵ m हो, तो t = 2 s पर वेग का परिमाण ज्ञात करें। (उत्तर: √73 ≈ 8.54 m/s)<div class="en-block">If position vector r = 2t²î + 3tĵ m, find the speed at t = 2 s. (Ans: √73 ≈ 8.54 m/s)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: OBLIQUE PROJECTILE MOTION (DYNAMIC AXES!) ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: प्रक्षेप्य गति">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: प्रक्षेप्य गति — परवलय पथ, T, H, R व 45° नियम (Oblique Projectile)</h2>
+        <div class="en-sub">Parabola Proof (5 Marks) • T, H, R Formulas • Complementary Angles • Dynamic Resizable Axes</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: T = 2u sinθ/g • H = u²sin²θ/2g • R = u²sin2θ/g • R tanθ = 4H</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.10 प्रक्षेप्य गति: क्षैतिज (u cos θ नियत) व ऊर्ध्वाधर (a = −g) घटक" data-subtopic-id="c11_3_4_1">
+            <span class="box-tag">🎯 प्रक्षेप्य गति का रहस्य (2 Independent Motions)</span>
+            <p>• <strong>क्षैतिज (X):</strong> uₓ = u cos θ (<strong>सदैव नियत</strong>, aₓ = 0)<br>• <strong>ऊर्ध्वाधर (Y):</strong> uᵧ = u sin θ (त्वरण aᵧ = <strong>−g</strong> नीचे; शीर्ष पर vᵧ = 0!)</p>
+          </div>
+
+          <div class="box formula" data-subtopic="3.11 प्रक्षेप्य पथ का परवलय समीकरण (5-Mark Step-by-Step Proof)" data-subtopic-id="c11_3_4_2">
+            <span class="box-tag">📐 परवलय समीकरण व्युत्पत्ति (Smart TV Reveal)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('projDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('projDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('projDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="projDerivBox">
+              <div class="deriv-step shown"><strong>Step 1 (X-अक्ष):</strong> x = (u cos θ)·t ⇒ <strong>t = x / (u cos θ)</strong></div>
+              <div class="deriv-step"><strong>Step 2 (Y-अक्ष):</strong> y = (u sin θ)·t − ½ g t²</div>
+              <div class="deriv-step"><strong>Step 3 (t रखने पर):</strong> <strong>y = x tan θ − [g / (2u² cos²θ)] x²</strong> (y = ax − bx² ⇒ <strong>परवलय!</strong>)</div>
+              <div class="deriv-step"><strong>NEET रूप:</strong> <span class="dim-code">y = x tan θ (1 − x / R)</span></div>
+            </div>
+          </div>
+
+          <div class="box example" data-subtopic="3.12 उड्डयन काल (T), अधिकतम ऊँचाई (H), परास (R) व 45°/पूरक कोण नियम" data-subtopic-id="c11_3_4_3">
+            <span class="box-tag">🏆 3 महा-सूत्र (T, H, R + Complementary Rule)</span>
+            <p>• <strong>T = (2u sin θ) / g</strong> &nbsp;|&nbsp; <strong>H = (u² sin²θ) / (2g)</strong> &nbsp;|&nbsp; <strong>R = (u² sin 2θ) / g</strong><br>• <strong>θ = 45°</strong> पर अधिकतम परास <strong>R_max = u²/g</strong> (= 4 H)<br>• <strong>पूरक कोण नियम:</strong> θ व (90° − θ) (जैसे 30° व 60°) पर <strong>परास R समान</strong> होती है!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚀 3D Cartoon Cannon Projectile Lab (Dynamic Resizable X/Y Axes)</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="fireProjectile()">🔥 Fire!</button>
+              <button class="sbtn amber" id="compToggleBtn" onclick="toggleCompGhost()">👻 Show (90°−θ)</button>
+            </div>
+          </div>
+
+          <!-- DYNAMIC RESIZABLE X & Y AXES -->
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Max (R, m): <input type="number" id="prXMax" class="axis-num-inp" value="120" min="10" max="5000" oninput="drawProjSim()"></label>
+            <label>📐 Y-Max (H, m): <input type="number" id="prYMax" class="axis-num-inp" value="50" min="5" max="2000" oninput="drawProjSim()"></label>
+            <button class="en-pill-btn" onclick="setProjScale(80,30)">80m</button>
+            <button class="en-pill-btn" onclick="setProjScale(200,80)">200m</button>
+            <button class="en-pill-btn" onclick="setProjScale(500,200)">500m</button>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoFitProj()">⚡ Auto Fit</button>
+          </div>
+
+          <canvas id="projCanvas" class="sim-canvas" style="height:230px;"></canvas>
+
+          <div class="controls">
+            <div class="ctrl-row"><label>प्रक्षेपण चाल (u):</label><input type="range" id="prU" min="10" max="100" step="2" value="28" oninput="resetProjSim()"><span class="val-pill" id="prUVal">28 m/s</span></div>
+            <div class="ctrl-row"><label>प्रक्षेपण कोण (θ):</label><input type="range" id="prTh" min="5" max="85" step="1" value="30" oninput="resetProjSim()"><span class="val-pill" id="prThVal">30°</span></div>
+            <div class="ctrl-row"><label>गुरुत्व (g):</label>
+              <select id="prG" class="sd-sel" style="width:auto;" onchange="resetProjSim()">
+                <option value="9.8">🌍 Earth (9.8 m/s²)</option>
+                <option value="10">🌍 NEET Easy (10 m/s²)</option>
+                <option value="1.63">🌙 Moon (1.63 m/s²)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="readout">
+            <div class="readout-item"><small>अधिकतम ऊँचाई (H)</small><strong id="prH" style="color:var(--cyan)">10.0 m</strong></div>
+            <div class="readout-item"><small>उड्डयन काल (T)</small><strong id="prT" style="color:var(--yellow)">2.86 s</strong></div>
+            <div class="readout-item"><small>क्षैतिज परास (R)</small><strong id="prR" style="color:var(--green)">69.3 m</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>प्रक्षेप्य पथ <strong>परवलय</strong> है: <strong>y = x tan θ − gx²/(2u²cos²θ)</strong>। <strong>T = 2u sinθ/g</strong>, <strong>H = u²sin²θ/2g</strong>, <strong>R = u²sin2θ/g</strong>। θ = 45° पर परास अधिकतम व <strong>R tan θ = 4H</strong>।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सिद्ध करें कि प्रक्षेप्य का पथ एक परवलय (Parabola) होता है। T, H तथा R के सूत्र व्युत्पन्न करें। (5-Mark VVI Board Q!)<div class="en-block">Prove that the trajectory of a projectile is a parabola. Derive formulas for T, H, and R. (5-Mark VVI Board Q!)</div></li><li>सिद्ध करें कि पूरक कोणों θ और (90° − θ) पर फेंके गए प्रक्षेप्यों की क्षैतिज परास (Range) समान होती है।<div class="en-block">Prove that horizontal range is identical for complementary angles of projection θ and (90° − θ).</div></li><li>एक पत्थर को 40 m/s के वेग से 45° पर फेंका जाता है। अधिकतम परास और अधिकतम ऊँचाई निकालें (g = 10 m/s²)। (उत्तर: R = 160 m, H = 40 m)<div class="en-block">A stone is thrown at 40 m/s at 45°. Find maximum range and maximum height (g = 10 m/s²). (Ans: R = 160 m, H = 40 m)</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: HORIZONTAL PROJECTILE (AIRPLANE / CLIFF DROP) ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: क्षैतिज प्रक्षेप्य">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: ऊँचाई से क्षैतिज प्रक्षेप्य — विमान से पैकेट गिराना (Horizontal Projectile)</h2>
+        <div class="en-sub">Cliff / Rescue Plane Drop • t = √(2h/g) • R = u√(2h/g) • Pilot Frame Paradox Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: t = √(2h/g) (u पर निर्भर नहीं!) • R = u·√(2h/g) • v_hit = √(u² + 2gh)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.13 ऊँचाई h से क्षैतिज प्रक्षेप्य (Horizontal Projection Formulas)" data-subtopic-id="c11_3_5_1">
+            <span class="box-tag">✈️ क्षैतिज प्रक्षेप्य के मुख्य सूत्र (uₓ = u, uᵧ = 0)</span>
+            <div class="big-formula">t = √(2h / g) &nbsp;|&nbsp; R = u · √(2h / g)</div>
+            <p>• <strong>पथ समीकरण:</strong> <span class="dim-code">y = (g / 2u²) x²</span> (अर्ध-परवलय)<br>• <strong>ज़मीन से टकराते समय चाल:</strong> <span class="dim-code">v = √(u² + g²t²) = √(u² + 2gh)</span></p>
+          </div>
+
+          <div class="box alert" data-subtopic="3.14 विमान पैकेट विरोधाभास (Airplane Drop Paradox — NEET Concept!)" data-subtopic-id="c11_3_5_2">
+            <span class="box-tag">🪂 महत्वपूर्ण कॉन्सेप्ट (Airplane Drop Paradox)</span>
+            <p>• उड़ते विमान से छोड़े गए पैकेट का क्षैतिज वेग विमान के बराबर (<strong>u</strong>) होता है!<br>• अतः गिरते समय पैकेट <strong>हमेशा ठीक विमान के नीचे</strong> रहता है:<br>&nbsp;&nbsp;– <strong>पायलट को:</strong> सीधी ऊर्ध्वाधर रेखा में गिरता दिखेगा।<br>&nbsp;&nbsp;– <strong>ज़मीन पर खड़े व्यक्ति को:</strong> परवलय (Parabola) पथ दिखेगा!</p>
+          </div>
+
+          <div class="box example" data-subtopic="3.15 एक गेंद छोड़ी + एक क्षैतिज फेंकी: दोनों एक साथ ज़मीन छुएँगी!" data-subtopic-id="c11_3_5_3">
+            <span class="box-tag">⚡ समान समय नियम (Simultaneous Landing)</span>
+            <p>उड़ान का समय <strong>t = √(2h/g)</strong> क्षैतिज वेग u पर निर्भर नहीं करता — अतः एक ही ऊँचाई से छोड़ी गई और क्षैतिज फेंकी गई दोनों गेंदें <strong>ठीक एक ही सेकंड पर</strong> ज़मीन छुएँगी!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">✈️ 3D Cartoon Rescue Plane Drop Lab (Resizable X/Y Axes)</span>
+            <div class="btn-row">
+              <button class="sbtn success" onclick="dropPlaneParcel()">📦 Drop Parcel!</button>
+              <button class="sbtn" onclick="resetPlaneAnim()">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="axis-ctrl-bar">
+            <label>📏 X-Max (m): <input type="number" id="plXMax" class="axis-num-inp" value="1200" min="50" max="5000" oninput="drawPlaneSim()"></label>
+            <label>📐 H-Max (m): <input type="number" id="plHMax" class="axis-num-inp" value="600" min="20" max="2000" oninput="drawPlaneSim()"></label>
+            <button class="en-pill-btn" style="border-color:var(--green);color:var(--green);" onclick="autoFitPlane()">⚡ Auto Fit</button>
+          </div>
+
+          <canvas id="planeCanvas" class="sim-canvas" style="height:230px;"></canvas>
+
+          <div class="controls">
+            <div class="ctrl-row"><label>विमान की ऊँचाई (h):</label><input type="range" id="plH" min="45" max="1000" step="5" value="490" oninput="resetPlaneAnim()"><span class="val-pill" id="plHVal">490 m</span></div>
+            <div class="ctrl-row"><label>विमान की चाल (u):</label><input type="range" id="plU" min="10" max="150" step="5" value="100" oninput="resetPlaneAnim()"><span class="val-pill" id="plUVal">100 m/s</span></div>
+          </div>
+
+          <div class="readout">
+            <div class="readout-item"><small>गिरने का समय t = √(2h/g)</small><strong id="plT" style="color:var(--yellow)">10.0 s</strong></div>
+            <div class="readout-item"><small>लक्ष्य से पहले दूरी (R)</small><strong id="plR" style="color:var(--green)">1000 m</strong></div>
+            <div class="readout-item"><small>टकराव चाल (v_hit)</small><strong id="plV" style="color:var(--coral)">140 m/s</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>ऊँचाई h से क्षैतिज प्रक्षेप्य के लिए <strong>t = √(2h/g)</strong>, <strong>R = u√(2h/g)</strong> तथा <strong>v_hit = √(u² + 2gh)</strong>। गिरता पैकेट सदैव ठीक विमान के नीचे रहता है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>एक मीनार की 80 m ऊँचाई से गेंद को 15 m/s के क्षैतिज वेग से फेंका जाता है। उड्डयन समय व क्षैतिज परास ज्ञात करें (g = 10 m/s²)। (उत्तर: 4 s, 60 m)<div class="en-block">A ball is projected horizontally at 15 m/s from an 80 m high tower. Find time of flight and horizontal range (g = 10 m/s²). (Ans: 4 s, 60 m)</div></li><li>चलते हुए हवाई जहाज से गिराया गया राहत पैकेट पायलट को ठीक अपने नीचे गिरता हुआ क्यों दिखता है? चित्र सहित समझाएं।<div class="en-block">Why does a relief parcel dropped from a moving airplane appear to fall straight down to the pilot? Explain with a diagram.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: UNIFORM & NON-UNIFORM CIRCULAR MOTION ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: वृत्तीय गति">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: एकसमान व असमान वृत्तीय गति (Uniform &amp; Non-Uniform Circular Motion)</h2>
+        <div class="en-sub">v = rω • Centripetal Acceleration (a_c = v²/r = ω²r) • Net Acceleration a_net = √(a_c² + a_t²)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v = rω • a_c = v²/r = ω²r = 4π²f²r • असमान गति: a = √(a_c² + a_t²)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.16 कोणीय विस्थापन (θ), कोणीय वेग (ω) व रैखिक वेग (v = rω)" data-subtopic-id="c11_3_6_1">
+            <span class="box-tag">🌀 कोणीय राशियाँ (Angular Quantities)</span>
+            <div class="big-formula">ω = dθ/dt = 2π/T = 2πf &nbsp;|&nbsp; v = r · ω</div>
+            <p>सदिश रूप: <strong>v⃗ = ω⃗ × r⃗</strong> (दिशा हमेशा स्पर्श रेखा के अनुदिश!)।</p>
+          </div>
+
+          <div class="box formula" data-subtopic="3.17 अभिकेंद्र त्वरण a_c = v²/r (Step-by-Step Vector Proof)" data-subtopic-id="c11_3_6_2">
+            <span class="box-tag">📐 अभिकेंद्र त्वरण व्युत्पत्ति (5-Mark Proof)</span>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="sbtn primary" onclick="revealNextDerivStep('ucmDerivBox')">▶ Next Step</button>
+              <button class="sbtn success" onclick="revealAllDerivSteps('ucmDerivBox', true)">👁️ Full Proof</button>
+              <button class="sbtn" onclick="revealAllDerivSteps('ucmDerivBox', false)">↺ Reset</button>
+            </div>
+            <div id="ucmDerivBox">
+              <div class="deriv-step shown"><strong>Step 1:</strong> स्थिति त्रिभुज व वेग त्रिभुज समरूप (Similar) हैं ⇒ <strong>|Δv⃗| / v = |Δr⃗| / r</strong></div>
+              <div class="deriv-step"><strong>Step 2:</strong> दोनों ओर Δt से भाग देने पर: |Δv⃗|/Δt = (v/r) · (|Δr⃗|/Δt)</div>
+              <div class="deriv-step"><strong>Step 3 (Δt → 0):</strong> <strong>a_c = (v/r) · v = v² / r = ω² r = 4π² f² r</strong> (सदैव केंद्र की ओर!)</div>
+            </div>
+          </div>
+
+          <div class="box alert" data-subtopic="3.18 असमान वृत्तीय गति (Non-Uniform UCM: a_net = √(a_c² + a_t²))" data-subtopic-id="c11_3_6_3">
+            <span class="box-tag">⚡ असमान वृत्तीय गति (जब चाल भी बदल रही हो!)</span>
+            <div class="big-formula" style="color:var(--yellow)">a_net = √(a_c² + a_t²) &nbsp;|&nbsp; a_t = dv / dt</div>
+            <p>• <strong>a_c</strong> केवल <strong>दिशा</strong> बदलता है | <strong>a_t</strong> केवल <strong>चाल</strong> बदलता है | दोनों 90° पर होते हैं!</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌀 3D Circular Motion Live Vector Simulator (v⃗, a_c, a_t, a_net)</span>
+            <div class="btn-row">
+              <button class="sbtn primary" id="ucmPlayBtn" onclick="toggleUcmPlay()">⏸ Pause</button>
+              <button class="sbtn" onclick="setUcmAt(0)">Uniform (a_t=0)</button>
+              <button class="sbtn amber" onclick="setUcmAt(2)">Non-Uniform</button>
+            </div>
+          </div>
+          <canvas id="ucmCanvas" class="sim-canvas" style="height:245px;"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>त्रिज्या (Radius r):</label><input type="range" id="ucmR" min="2" max="50" step="1" value="10" oninput="drawUcmSim()"><span class="val-pill" id="ucmRVal">10 m</span></div>
+            <div class="ctrl-row"><label>रैखिक चाल (Speed v):</label><input type="range" id="ucmV" min="2" max="30" step="1" value="10" oninput="drawUcmSim()"><span class="val-pill" id="ucmVVal">10 m/s</span></div>
+            <div class="ctrl-row"><label>स्पर्शरेखीय त्वरण (a_t):</label><input type="range" id="ucmAt" min="0" max="10" step="0.5" value="0" oninput="drawUcmSim()"><span class="val-pill" id="ucmAtVal">0.0 m/s²</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>कोणीय वेग (ω = v/r)</small><strong id="ucmW" style="color:var(--cyan)">1.00 rad/s</strong></div>
+            <div class="readout-item"><small>अभिकेंद्र (a_c = v²/r)</small><strong id="ucmAc" style="color:var(--green)">10.0 m/s²</strong></div>
+            <div class="readout-item"><small>परिणामी (a_net)</small><strong id="ucmAnet" style="color:var(--yellow)">10.0 m/s²</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>v = rω</strong> | <strong>a_c = v²/r = ω²r</strong> (केंद्र की ओर)। असमान वृत्तीय गति में <strong>a_net = √(a_c² + a_t²)</strong> जहाँ <strong>a_t = dv/dt</strong> स्पर्श रेखा के अनुदिश है।</p></div>
+        <div class="hw-box">
+      <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>एकसमान वृत्तीय गति में अभिकेंद्र त्वरण a_c = v²/r का सूत्र सदिश आरेख द्वारा व्युत्पन्न करें। (5-Mark Board Q!)<div class="en-block">Derive the expression for centripetal acceleration a_c = v²/r in uniform circular motion using vector triangles.</div></li><li>घड़ी की सेकंड सुई (लंबाई 2 cm) की नोक का कोणीय वेग ω तथा रैखिक चाल v ज्ञात करें। (उत्तर: ω = π/30 rad/s, v = 0.21 cm/s)<div class="en-block">Find the angular speed ω and linear speed v of the tip of a 2 cm long second-hand of a clock.</div></li><li>एकसमान वृत्तीय गति और असमान वृत्तीय गति में अंतर स्पष्ट करें तथा परिणामी त्वरण का सूत्र लिखें।<div class="en-block">Distinguish between uniform and non-uniform circular motion and write the net acceleration formula.</div></li></ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: NCERT SOLVED NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (Solved NCERT Numericals)</h2><div class="en-sub">Step-by-Step Bilingual Solutions + Direct Simulation Launchers</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(6)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🧮 NCERT संख्यात्मक प्रश्न (Step-by-Step + Interactive Sim Links)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch3NcertNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch3NcertNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch3NcertNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch3NcertNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT • Parallelogram Law (Resultant Force)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> दो बल <strong>A = 3 N</strong> और <strong>B = 4 N</strong> किसी बिंदु पर <strong>60°</strong> के कोण पर कार्य कर रहे हैं। उनके परिणामी बल (Resultant R) का परिमाण तथा A के साथ उसकी दिशा (α) ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> Two forces A = 3 N and B = 4 N act at a point making an angle of 60° with each other. Find the magnitude of their resultant R and its angle α with force A.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (परिमाण R):</span> R = √(A² + B² + 2AB cos θ)<br>= √(3² + 4² + 2×3×4×cos 60°) = √(9 + 16 + 24×0.5) = √37 = <strong>6.08 N</strong><br><span class='step'>Step 2 (दिशा tan α):</span> tan α = (B sin θ) / (A + B cos θ) = (4 × 0.866) / (3 + 4 × 0.5) = 3.464 / 5 = <strong>0.6928</strong><br>⇒ α = tan⁻¹(0.6928) = <strong>34.7°</strong> (A से)<br><span class='ans-final'>✅ उत्तर: R = 6.08 N | दिशा α = 34.7°</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>R = √(9 + 16 + 24×0.5) = √37 = <strong>6.08 N</strong>.<br>tan α = (4 sin 60°)/(3 + 4 cos 60°) = 3.464/5 = 0.6928 ⇒ <strong>α = 34.7°</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(0)">📐 Parallelogram Vector Lab पर देखें (Slide 1)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 4.1 • Rain–Woman Umbrella Problem</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> वर्षा ऊर्ध्वाधर नीचे की ओर <strong>35 m/s</strong> की चाल से गिर रही है। कोई महिला पूर्व से पश्चिम दिशा में <strong>12 m/s</strong> की चाल से साइकिल चला रही है। वर्षा से बचने के लिए उसे अपना छाता किस दिशा में और ऊर्ध्वाधर से कितने कोण पर रखना चाहिए?
+              <div class="en-block"><strong>EN:</strong> Rain is falling vertically with a speed of 35 m/s. A woman rides a bicycle with a speed of 12 m/s in East to West direction. What is the direction in which she should hold her umbrella?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (सापेक्ष वेग v_rw = v_r − v_w):</span> वर्षा का वेग नीचे 35 m/s, महिला पश्चिम (−X) की ओर 12 m/s ⇒ महिला के सापेक्ष वर्षा पूर्व (+X) की ओर 12 m/s व नीचे 35 m/s से आती प्रतीत होगी।<br><span class='step'>Step 2 (परिणामी चाल):</span> v_rel = √(35² + 12²) = √(1225 + 144) = √1369 = <strong>37 m/s</strong><br><span class='step'>Step 3 (छाते का कोण θ):</span> tan θ = v_w / v_r = 12 / 35 = 0.3428 ⇒ <strong>θ ≈ 18.9° (लगभग 19°)</strong> ऊर्ध्वाधर से <strong>पश्चिम की ओर (आगे झुकाकर)</strong>!<br><span class='ans-final'>✅ उत्तर: ऊर्ध्वाधर से 19° पश्चिम की ओर (v_rel = 37 m/s)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Relative speed = √(35² + 12²) = <strong>37 m/s</strong>. tan θ = 12/35 = 0.343 ⇒ <strong>θ ≈ 19°</strong> from vertical tilted towards <strong>West</strong> (direction of motion).</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2);setRel2DTab('rain')">☔ 3D Rain-Man Umbrella Lab खोलें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 4.11 • River–Swimmer Crossing (Shortest Time)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> कोई तैराक स्थिर जल में <strong>4 km/h</strong> की चाल से तैर सकता है। <strong>1 km</strong> चौड़ी नदी को पार करने में उसे कितना समय लगेगा यदि नदी <strong>3 km/h</strong> से बह रही है और वह धारा के लंबवत तैरता है? दूसरे किनारे पर पहुँचने पर वह बहाव की दिशा में कितनी दूर (Drift) बह जाएगा?
+              <div class="en-block"><strong>EN:</strong> A man can swim at 4 km/h in still water. How long does he take to cross a river 1 km wide if the river flows steadily at 3 km/h and he makes his strokes normal to the river current? How far down the river does he go when he reaches the other bank?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (पार करने का समय t):</span> लंबवत दिशा में चाल केवल तैराक की है ⇒ t = d / v_m = 1 km / 4 km/h = 0.25 hr = <strong>15 मिनट</strong><br><span class='step'>Step 2 (बहाव दूरी / Drift x):</span> x = v_r × t = 3 × 0.25 = 0.75 km = <strong>750 m</strong><br><span class='step'>Step 3 (परिणामी चाल):</span> v_net = √(4² + 3²) = <strong>5 km/h</strong><br><span class='ans-final'>✅ उत्तर: समय = 15 मिनट | Drift = 750 m | परिणामी चाल = 5 km/h</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Time t = 1/4 hr = <strong>15 min</strong>; Drift x = 3 × 0.25 = 0.75 km = <strong>750 m</strong>; Ground speed = √(4²+3²) = <strong>5 km/h</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(2);setRel2DTab('river')">🚣 3D River-Boat Lab पर देखें (Slide 3)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 4.15 • Oblique Projectile (Cricket Ball)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> क्रिकेट की किसी गेंद को क्षैतिज से <strong>30°</strong> के कोण पर <strong>28 m/s</strong> के वेग से फेंका जाता है। ज्ञात करें: (a) अधिकतम ऊँचाई (H), (b) उड्डयन काल (T), और (c) क्षैतिज परास (R)। (g = 9.8 m/s²)
+              <div class="en-block"><strong>EN:</strong> A cricket ball is thrown at a speed of 28 m/s in a direction 30° above the horizontal. Calculate: (a) maximum height, (b) time taken to return to the same level, and (c) horizontal range. (g = 9.8 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) अधिकतम ऊँचाई H:</span> (u² sin²θ) / (2g) = (28² × 0.25) / 19.6 = 196 / 19.6 = <strong>10.0 m</strong><br><span class='step'>(b) उड्डयन काल T:</span> (2u sin θ) / g = (2 × 28 × 0.5) / 9.8 = 28 / 9.8 = <strong>2.86 s</strong><br><span class='step'>(c) क्षैतिज परास R:</span> (u² sin 2θ) / g = (784 × sin 60°) / 9.8 = 80 × 0.866 = <strong>69.3 m</strong><br><span class='ans-final'>✅ उत्तर: H = 10.0 m | T = 2.86 s | R = 69.3 m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) H = 784×0.25/19.6 = <strong>10.0 m</strong>; (b) T = 28/9.8 = <strong>2.86 s</strong>; (c) R = 80×0.866 = <strong>69.3 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🎯 3D Cannon Projectile Lab खोलें (Slide 4)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 4.16 • Ceiling Hall Projectile Limit</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> किसी लंबे हॉल की छत <strong>25 m</strong> ऊँची है। वह अधिकतम क्षैतिज दूरी (Range) कितनी होगी जिसमें <strong>40 m/s</strong> की चाल से फेंकी गई कोई गेंद छत से टकराए बिना गुज़र सके? (g = 9.8 m/s²)
+              <div class="en-block"><strong>EN:</strong> The ceiling of a long hall is 25 m high. What is the maximum horizontal distance that a ball thrown with a speed of 40 m/s can go without hitting the ceiling of the hall? (g = 9.8 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (अधिकतम ऊँचाई H = 25 m से sin θ):</span><br>u² sin²θ / (2g) = 25 ⇒ sin²θ = (2 × 9.8 × 25) / 1600 = 490 / 1600 = 0.30625<br>⇒ sin θ = <strong>0.5534</strong> (θ ≈ 33.6°) | cos θ = √(1 − 0.30625) = <strong>0.8329</strong><br><span class='step'>Step 2 (परास R):</span> R = (u² × 2 sin θ cos θ) / g = (1600 × 2 × 0.5534 × 0.8329) / 9.8 = <strong>150.5 m</strong><br><span class='ans-final'>✅ उत्तर: अधिकतम क्षैतिज दूरी R = 150.5 m (θ = 33.6°)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>H = 25 ⇒ sin θ = √(490/1600) = 0.5534 (θ = 33.6°), cos θ = 0.8329.<br>R = u²(2 sin θ cos θ)/g = <strong>150.5 m</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(3)">🎯 Projectile Lab में θ=34°, u=40 चेक करें</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 4.18 • Uniform Circular Motion (Whirled Stone)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>80 cm (0.8 m)</strong> लंबे धागे के सिरे से बँधा एक पत्थर एकसमान चाल से क्षैतिज वृत्त में घुमाया जाता है। यदि पत्थर <strong>25 s में 14 चक्कर</strong> पूरा करता है, तो पत्थर के अभिकेंद्र त्वरण (a_c) का परिमाण व दिशा ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> A stone tied to the end of a string 80 cm long is whirled in a horizontal circle with a constant speed. If the stone makes 14 revolutions in 25 s, what is the magnitude and direction of acceleration of the stone?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (आवृत्ति f व कोणीय वेग ω):</span> f = 14 / 25 = <strong>0.56 Hz</strong><br>ω = 2πf = 2 × (22/7) × (14/25) = 88 / 25 = <strong>3.52 rad/s</strong><br><span class='step'>Step 2 (अभिकेंद्र त्वरण a_c = ω²r):</span> a_c = (3.52)² × 0.8 = 12.39 × 0.8 = <strong>9.91 m/s²</strong><br><span class='step'>दिशा:</span> सदैव त्रिज्या के अनुदिश <strong>वृत्त के केंद्र की ओर</strong>!<br><span class='ans-final'>✅ उत्तर: a_c = 9.91 m/s² (केंद्र की ओर)</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>f = 14/25 = 0.56 Hz ⇒ ω = 2πf = 3.52 rad/s ⇒ a_c = ω²r = (3.52)² × 0.8 = <strong>9.91 m/s²</strong> directed towards the <strong>center</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🌀 3D Circular Motion Lab खोलें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 7 होमवर्क (NCERT Practice)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>ऊपर हल किए गए सभी 6 NCERT संख्यात्मक प्रश्नों को बिना देखे कॉपी में हल करें।<div class="en-block">Solve all 6 NCERT numericals above in your notebook without looking at the solutions.</div></li><li>NCERT Ex 4.17: कोई क्रिकेटर किसी गेंद को अधिकतम 100 m क्षैतिज दूरी तक फेंक सकता है। वह उसी गेंद को ऊर्ध्वाधर कितनी अधिकतम ऊँचाई तक फेंक सकता है? (उत्तर: 50 m)<div class="en-block">A cricketer can throw a ball to a maximum horizontal distance of 100 m. How high above the ground can he throw the same ball? (Ans: 50 m)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NEET / JEE FOUNDATION + R=nH VISUAL LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NEET Lab">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D R = nH &amp; Complementary Lab)</h2><div class="en-sub">High-Yield 2D Kinematics &amp; Projectile PYQs • R tan θ = 4H Visual Proof</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(7)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="comp-lab-card" id="compSimCard">
+        <div>
+          <strong style="color:var(--yellow);font-size:1.02rem;display:block;margin-bottom:6px;">🎯 NEET Visual Lab: R tan θ = 4H &amp; Complementary Angles (θ vs 90°−θ)</strong>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:10px;">एक ही चाल से <strong>θ</strong> और <strong>(90°−θ)</strong> पर फेंके गए दोनों गोले ठीक एक ही परास R पर गिरते हैं। नीचे <strong>76° (R=H)</strong> व <strong>45° (R=4H)</strong> बटन दबाकर NEET नियम प्रत्यक्ष देखें!</p>
+          <div class="ctrl-row" style="margin-bottom:8px;">
+            <label style="min-width:110px;">कोण (Angle θ):</label>
+            <input type="range" id="cmTh" min="10" max="82" step="1" value="76" oninput="drawCompSim()">
+            <span class="val-pill" id="cmThVal">76°</span>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" onclick="setCompTh(30)">30° &amp; 60°</button>
+            <button class="sbtn success" onclick="setCompTh(45)">45° (R = 4H)</button>
+            <button class="sbtn amber" onclick="setCompTh(76)">76° (R = H!)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>अनुपात (R / H = 4 cot θ)</small><strong id="cmRatio" style="color:var(--yellow)">1.00</strong></div>
+            <div class="readout-item"><small>पूरक कोण (90°−θ)</small><strong id="cmPair" style="color:var(--cyan)">14° (समान R!)</strong></div>
+          </div>
+        </div>
+        <canvas id="compCanvas" class="sim-canvas" style="height:215px;"></canvas>
+      </div>
+
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">🔥 NEET / JEE Foundation Solved PYQs (Bilingual)</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch3NeetNums', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch3NeetNums', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch3NeetNums', true)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch3NeetNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • |A + B| = |A − B| & Dot vs Cross Product</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> (a) यदि <strong>|A + B| = |A − B|</strong> हो, तो सदिश A व B के बीच का कोण ज्ञात करें।<br>(b) यदि <strong>|A × B| = √3 (A · B)</strong> हो, तो A व B के बीच का कोण क्या होगा?
+              <div class="en-block"><strong>EN:</strong> (a) If |A + B| = |A − B|, find the angle between vectors A and B. (b) If |A × B| = √3 (A · B), find the angle between A and B.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>भाग (a):</span> दोनों पक्षों का वर्ग करने पर: A² + B² + 2AB cos θ = A² + B² − 2AB cos θ<br>⇒ 4AB cos θ = 0 ⇒ cos θ = 0 ⇒ <strong>θ = 90°</strong><br><span class='step'>भाग (b):</span> AB sin θ = √3 (AB cos θ) ⇒ tan θ = √3 ⇒ <strong>θ = 60°</strong><br><span class='ans-final'>✅ उत्तर: (a) 90° | (b) 60°</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>(a) Squaring gives 4AB cos θ = 0 ⇒ <strong>θ = 90°</strong>. (b) sin θ / cos θ = tan θ = √3 ⇒ <strong>θ = 60°</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(1)">⚡ Dot & Cross Product Lab देखें (Slide 2)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • 2D Calculus Position Vector r(t)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> किसी कण का स्थिति सदिश <strong>r(t) = 3t î + 2t² ĵ + 5 k̂</strong> (मीटर में) है। (a) वेग v(t) व त्वरण a(t) ज्ञात करें। (b) <strong>t = 1 s</strong> पर वेग का परिमाण तथा X-अक्ष के साथ कोण ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> The position of a particle is given by r(t) = 3t î + 2t² ĵ + 5 k̂ (in m). Find (a) v(t) and a(t), and (b) magnitude and direction of velocity at t = 1 s.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>(a) वेग v = dr/dt:</span> v(t) = <strong>3 î + 4t ĵ</strong> m/s (5 का अवकलन = 0)<br>त्वरण a = dv/dt = <strong>4 ĵ m/s²</strong> (+Y दिशा में नियत)<br><span class='step'>(b) t = 1 s पर वेग:</span> v(1) = 3 î + 4 ĵ ⇒ परिमाण |v| = √(3² + 4²) = <strong>5 m/s</strong><br>कोण: tan θ = v_y / v_x = 4 / 3 ⇒ <strong>θ = 53.1° (X-अक्ष से)</strong><br><span class='ans-final'>✅ उत्तर: |v(1)| = 5 m/s @ 53.1° | a = 4 ĵ m/s²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>v(t) = 3î + 4tĵ; a = 4ĵ m/s². At t = 1 s: v = 3î + 4ĵ ⇒ |v| = <strong>5 m/s</strong> at θ = tan⁻¹(4/3) = <strong>53.1°</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Projectile Range = Max Height (R = nH Trick!)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> प्रक्षेपण के किस कोण θ के लिए किसी प्रक्षेप्य की <strong>क्षैतिज परास (R)</strong> उसकी <strong>अधिकतम ऊँचाई (H)</strong> के बराबर (<strong>R = H</strong>) होगी? तथा किस कोण पर <strong>R = 4H</strong> होगा?
+              <div class="en-block"><strong>EN:</strong> At what angle of projection θ is the horizontal range R equal to the maximum height H (R = H)? Also find θ when R = 4H.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>NEET जादुई सूत्र (हमेशा याद रखें!):</span> <span class='dim-code'>R tan θ = 4 H</span> ⇒ <strong>tan θ = 4H / R</strong><br><span class='step'>केस 1 (R = H):</span> tan θ = 4 ⇒ θ = tan⁻¹(4) = <strong>76° (75.96°)</strong><br><span class='step'>केस 2 (R = 4H):</span> tan θ = 4/4 = 1 ⇒ <strong>θ = 45°</strong> (अधिकतम परास पर R = 4H!)<br><span class='ans-final'>✅ उत्तर: R = H पर θ = 76° | R = 4H पर θ = 45°</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Master identity: <strong>R tan θ = 4H</strong>. For R = H ⇒ tan θ = 4 ⇒ <strong>θ ≈ 76°</strong>. For R = 4H ⇒ tan θ = 1 ⇒ <strong>θ = 45°</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="scrollToCompSim()">🎯 ऊपर 3D R=nH & Complementary Angle Lab पर देखें!</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET / JEE PYQ • Trajectory Equation Comparison</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> किसी प्रक्षेप्य के पथ का समीकरण <strong>y = √3 x − 0.05 x²</strong> (मीटर में) है। यदि g = 10 m/s² हो, तो (a) प्रक्षेपण कोण θ, (b) प्रारंभिक वेग u, तथा (c) क्षैतिज परास R ज्ञात करें।
+              <div class="en-block"><strong>EN:</strong> The trajectory of a projectile is given by y = √3 x − 0.05 x² (in m). Taking g = 10 m/s², find (a) angle of projection θ, (b) initial speed u, and (c) horizontal range R.</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>मानक समीकरण से तुलना:</span> y = x tan θ − [g / (2u² cos²θ)] x²<br><span class='step'>(a) कोण θ:</span> tan θ = √3 ⇒ <strong>θ = 60°</strong> (अतः cos 60° = ½, cos²60° = ¼)<br><span class='step'>(b) वेग u:</span> g / (2u² cos²60°) = 0.05 ⇒ 10 / (2 × u² × 0.25) = 0.05 ⇒ 20 / u² = 0.05 ⇒ u² = 400 ⇒ <strong>u = 20 m/s</strong><br><span class='step'>(c) परास R (y = 0 रखने पर!):</span> √3 x = 0.05 x² ⇒ R = √3 / 0.05 = 20√3 = <strong>34.64 m</strong><br><span class='ans-final'>✅ उत्तर: θ = 60° | u = 20 m/s | R = 34.64 m</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Comparing with y = x tan θ − gx²/(2u²cos²θ): tan θ = √3 ⇒ <strong>θ = 60°</strong>; 20/u² = 0.05 ⇒ <strong>u = 20 m/s</strong>; setting y=0 gives R = 20√3 = <strong>34.64 m</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Relief Packet Dropped from Airplane</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> बाढ़ राहत सामग्री ले जा रहा एक हेलीकॉप्टर <strong>490 m</strong> की ऊँचाई पर <strong>100 m/s</strong> के क्षैतिज वेग से उड़ रहा है। यदि एक पैकेट गिराया जाए (g = 9.8 m/s²), तो वह कितने समय बाद और लक्ष्य से कितनी क्षैतिज दूरी पहले गिराना चाहिए?
+              <div class="en-block"><strong>EN:</strong> A relief airplane flies horizontally at a height of 490 m with speed 100 m/s. How long does a dropped food packet take to hit the ground and at what horizontal distance before the target should it be released? (g = 9.8 m/s²)</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (समय t = √(2h/g)):</span> t = √(2 × 490 / 9.8) = √(980 / 9.8) = √100 = <strong>10 s</strong><br><span class='step'>Step 2 (क्षैतिज दूरी R = u × t):</span> R = 100 × 10 = <strong>1000 m (1 km पहले!)</strong><br><span class='step'>Step 3 (टकराव चाल):</span> v_y = gt = 98 m/s ⇒ v = √(100² + 98²) = <strong>140 m/s</strong><br><span class='ans-final'>✅ उत्तर: समय = 10 s | दूरी = 1000 m (1 km) | चाल = 140 m/s</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>t = √(2×490/9.8) = <strong>10 s</strong>; Horizontal distance R = 100 × 10 = <strong>1000 m (1 km)</strong>; Impact speed = √(100²+98²) = <strong>140 m/s</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(4)">✈️ 3D Rescue Airplane Drop Lab खोलें (Slide 5)</button>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">🔥 NEET PYQ • Non-Uniform Circular Motion (Net Acceleration)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> <strong>500 m</strong> त्रिज्या के वृत्ताकार पथ पर एक कार <strong>30 m/s</strong> की चाल से चल रही है और इसकी चाल <strong>2 m/s²</strong> की दर से बढ़ रही है। कार का परिणामी त्वरण (Net Acceleration) ज्ञात कीजिए।
+              <div class="en-block"><strong>EN:</strong> A car is moving on a circular track of radius 500 m with a speed of 30 m/s. Its speed is increasing at the rate of 2 m/s². What is the net acceleration of the car?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <span class='step'>Step 1 (अभिकेंद्र त्वरण a_c):</span> a_c = v² / r = (30)² / 500 = 900 / 500 = <strong>1.8 m/s²</strong> (केंद्र की ओर)<br><span class='step'>Step 2 (स्पर्शरेखीय त्वरण a_t):</span> दिया है a_t = <strong>2.0 m/s²</strong> (स्पर्श रेखा के अनुदिश)<br><span class='step'>Step 3 (परिणामी त्वरण — दोनों 90° पर हैं!):</span><br>a_net = √(a_c² + a_t²) = √(1.8² + 2.0²) = √(3.24 + 4) = √7.24 = <strong>2.69 m/s²</strong><br><span class='ans-final'>✅ उत्तर: परिणामी त्वरण a_net = 2.69 m/s²</span>
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>a_c = v²/r = 900/500 = <strong>1.8 m/s²</strong>; a_t = <strong>2 m/s²</strong>.<br>Since a_c ⊥ a_t, a_net = √(1.8² + 2²) = √7.24 = <strong>2.69 m/s²</strong>.</div>
+            <button class="sbtn amber" style="margin-top:8px;" onclick="goSlide(5)">🌀 Circular Motion Lab में a_t बढ़ाकर देखें (Slide 6)</button>
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 8 होमवर्क (NEET Foundation)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 NEET/JEE फाउंडेशन प्रश्नों को 12 मिनट के भीतर बिना देखे हल करने का अभ्यास करें।<div class="en-block">Practice all 6 NEET/JEE Foundation PYQs within 12 minutes without peeking.</div></li><li>NEET चैलेंज: प्रक्षेप्य गति में उच्चतम बिंदु पर गतिज ऊर्जा (KE) प्रारंभिक KE का ¼ है। प्रक्षेपण कोण θ कितना होगा? (उत्तर: 60°)<div class="en-block">NEET Challenge: At the highest point of a projectile, kinetic energy is 1/4th of initial KE. Find the angle of projection θ. (Ans: 60°)</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & PARALLELOGRAM LAB VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 9: NCERT कॉन्सेप्चुअल व प्रैक्टिकल लैब वाइवा (Conceptual &amp; Lab Viva Q&amp;A)</h2><div class="en-sub">Board 2/5-Mark Answers • Parallelogram Apparatus Practical Viva</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(8)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+      <span style="font-weight:700;color:var(--yellow);font-size:0.92rem;">📘 NCERT Conceptual & Practical Parallelogram Lab Viva Answers</span>
+      <div class="btn-row">
+        <button class="sbtn global-en-btn" onclick="toggleAllEnglish(this)">🌐 हिंदी + English</button>
+        <button class="sbtn success" onclick="toggleAllSols('c11Ch3Ex', true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllSols('c11Ch3Ex', false)">🙈 छिपाएं</button>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c11Ch3Ex', false)">➕ नया प्रश्न जोड़ें</button>
+      </div>
+    </div>
+      <div class="cards-stack" id="c11Ch3Ex">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Ex 4.2 • Scalar vs Vector (Electric Current Paradox)</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q1.</strong> विद्युत धारा (Electric Current) में परिमाण और दिशा दोनों होते हैं, फिर भी यह <strong>अदिश राशि (Scalar)</strong> क्यों है?
+              <div class="en-block"><strong>EN:</strong> Electric current has both magnitude and direction, yet why is it treated as a scalar quantity?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            क्योंकि कोई राशि सदिश तभी कहलाती है जब वह <strong>सदिश योग के नियम (त्रिभुज / समांतर चतुर्भुज नियम)</strong> का पालन करे। दो तारों से आने वाली धाराएँ सामान्य बीजगणितीय योग (I₁ + I₂) से जुड़ती हैं, तारों के बीच के कोण पर निर्भर नहीं करतीं।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>A vector must obey vector addition laws (Triangle/Parallelogram law). Electric currents at a junction add algebraically regardless of the angle between wires.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Projectile Peak Velocity & Angle</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q2.</strong> प्रक्षेप्य पथ के <strong>उच्चतम बिंदु (Highest Point)</strong> पर: (a) वेग कितना होता है? (b) वेग और त्वरण के बीच का कोण कितना होता है?
+              <div class="en-block"><strong>EN:</strong> At the highest point of an oblique projectile: (a) what is the velocity? (b) what is the angle between velocity and acceleration?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>(a) वेग शून्य नहीं होता!</strong> ऊर्ध्वाधर घटक v_y = 0 हो जाता है, परंतु क्षैतिज घटक <strong>v = u cos θ</strong> बना रहता है (न्यूनतम चाल)।<br>• <strong>(b) कोण = 90°</strong> (वेग क्षैतिज दिशा में और गुरुत्वीय त्वरण g ऊर्ध्वाधर नीचे की ओर होता है)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>(a) Velocity is NOT zero</strong>; it is minimum and equals horizontal component <strong>u cos θ</strong>.<br>• <strong>(b) Angle = 90°</strong> (velocity is horizontal, gravity g is vertically downward).</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB / NEET • Why Uniform Circular Motion is Accelerated</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q3.</strong> एकसमान वृत्तीय गति (Uniform Circular Motion) में चाल नियत रहती है, फिर भी इसे <strong>त्वरित गति (Accelerated Motion)</strong> क्यों कहा जाता है?
+              <div class="en-block"><strong>EN:</strong> In uniform circular motion speed remains constant, yet why is it called an accelerated motion?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            वेग एक सदिश राशि है। वृत्ताकार पथ के प्रत्येक बिंदु पर चाल समान रहने पर भी <strong>वेग की दिशा लगातार बदलती रहती है</strong>। दिशा परिवर्तन के कारण केंद्र की ओर <strong>अभिकेंद्र त्वरण (a_c = v²/r)</strong> उत्पन्न होता है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Velocity is a vector. Although speed is constant, the <strong>direction of velocity changes continuously</strong> at every point, producing inward centripetal acceleration a_c = v²/r.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">NCERT Conceptual • Can Three Unequal Vectors Give Zero Sum?</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q4.</strong> क्या दो असमान सदिशों का योग शून्य हो सकता है? और क्या <strong>तीन असमान सदिशों</strong> का योग शून्य हो सकता है?
+              <div class="en-block"><strong>EN:</strong> Can two unequal vectors add up to zero? Can three unequal vectors add up to zero?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • <strong>दो असमान सदिश:</strong> कभी शून्य नहीं दे सकते (|A − B| ≠ 0)।<br>• <strong>तीन असमान सदिश:</strong> <strong>हाँ!</strong> यदि वे एक ही तल (Coplanar) में हों और एक <strong>बंद त्रिभुज की तीन भुजाएँ</strong> बना सकें (जैसे 3 N, 4 N, 5 N)।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• <strong>Two unequal vectors:</strong> Never.<br>• <strong>Three unequal vectors:</strong> <strong>Yes</strong>, if they are coplanar and can form the three sides of a closed triangle (e.g. 3, 4, 5).</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">Class 11 Lab Practical Viva • Parallelogram Apparatus</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q5.</strong> Physics Lab में <strong>सदिश योग के समांतर चतुर्भुज उपकरण (Gravesand's Apparatus)</strong> में घिरनियों (Pulleys) में घर्षण कम क्यों रखा जाता है और मध्य भार W का क्या कार्य है?
+              <div class="en-block"><strong>EN:</strong> In the Class 11 Physics Lab Parallelogram Apparatus (Gravesand's apparatus), why must pulleys be frictionless and what is the role of the central weight W?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            • घर्षण होने पर डोरी में तनाव (Tension) लटकाए गए भार P व Q के बराबर नहीं रहेगा और पाठ्यांक में त्रुटि आ जाएगी।<br>• मध्य में लटका भार <strong>W (या अज्ञात पत्थर)</strong> बल P और Q के परिणामी <strong>R</strong> को ठीक विपरीत दिशा में संतुलित (Equilibrant) करता है ⇒ <strong>W = R</strong>।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>• Friction causes wire tension to differ from hanging weights P & Q.<br>• The central weight W acts as the <strong>equilibrant</strong> balancing the resultant R of P and Q, so <strong>|W| = |R|</strong>.</div>
+            
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">
+              <span class="qa-tag">BSEB Exam • Why 45° Gives Maximum Range</span>
+              <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button>
+              <br><strong>Q6.</strong> गोला फेंक (Shot Put) या भाला फेंक (Javelin) के खिलाड़ी अधिकतम दूरी पाने के लिए लगभग <strong>45°</strong> के कोण पर क्यों फेंकते हैं?
+              <div class="en-block"><strong>EN:</strong> Why do javelin or shot-put athletes aim near 45° to achieve maximum horizontal distance?</div>
+            </div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            परास का सूत्र <strong>R = (u² sin 2θ) / g</strong> है। sin 2θ का अधिकतम मान <strong>1</strong> होता है जब 2θ = 90° अर्थात <strong>θ = 45°</strong> हो। अतः 45° पर परास अधिकतम (<strong>R_max = u²/g</strong>) प्राप्त होती है।
+            <div class="en-block"><strong>English Step-by-Step Solution:</strong><br>Since R = (u² sin 2θ)/g, R is maximum when sin 2θ = 1 ⇒ 2θ = 90° ⇒ <strong>θ = 45°</strong>, giving <strong>R_max = u²/g</strong>.</div>
+            
+          </div>
+        </div></div>
+      <div style="margin-top:14px;"><div class="hw-box">
+      <div class="hw-title"><span>📚 Class 9 होमवर्क (Chapter Completion)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+      <ol><li>सभी 6 कॉन्सेप्चुअल व प्रैक्टिकल लैब वाइवा (Parallelogram Apparatus) प्रश्न-उत्तर फेयर कॉपी में लिखें।<div class="en-block">Write all 6 conceptual and Parallelogram Lab Apparatus Viva answers in your fair copy.</div></li><li>अगली क्लास में Ch 3 के 10-अंक के बोर्ड + NEET क्विज़ टेस्ट की तैयारी करके आएं।<div class="en-block">Prepare for the 10-mark Board + NEET MCQ quiz test on Ch 3 in the next class.</div></li></ol>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading"><h2>Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)</h2><div class="en-sub">Class 11 Ch 3: Motion in a Plane — Interactive Assessment</div></div>
+      <div class="header-right-tools"><button class="lock-toggle" onclick="toggleSlideLock(9)"></button></div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>क्विज़ लॉक है</h3><p>अध्याय समाप्त होने पर क्विज़ अनलॉक होगा।</p></div>
+    <div class="slide-body"><div class="quiz-wrap" id="c11Ch3Quiz"></div></div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">◀</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide + 1)">▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class11_ch3_motion2d_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function drawArrow(ctx, x1, y1, x2, y2, col, width = 3, label = '') {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), hl = Math.min(12, len * 0.35);
+    ctx.save();
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = width;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (label) {
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(label, (x1 + x2) / 2 + 6, (y1 + y2) / 2 - 6);
+    }
+    ctx.restore();
+  }
+
+  let vecMode = 'add';
+  function setVecMode(m) {
+    vecMode = m;
+    document.getElementById('vecTabAdd').classList.toggle('active', m === 'add');
+    document.getElementById('vecTabSub').classList.toggle('active', m === 'sub');
+    drawVecSim();
+  }
+  function setVecPreset(a, b, th) {
+    document.getElementById('vA').value = a; document.getElementById('vB').value = b; document.getElementById('vTh').value = th;
+    drawVecSim();
+  }
+  function drawVecSim() {
+    const A = +document.getElementById('vA').value, B = +document.getElementById('vB').value;
+    const thDeg = +document.getElementById('vTh').value, th = thDeg * Math.PI / 180;
+    const maxS = Math.max(5, +document.getElementById('vecMax').value || 12);
+    document.getElementById('vAVal').textContent = A.toFixed(1) + ' N';
+    document.getElementById('vBVal').textContent = B.toFixed(1) + ' N';
+    document.getElementById('vThVal').textContent = thDeg + '°';
+
+    const sgn = vecMode === 'add' ? 1 : -1;
+    const rx = A + sgn * B * Math.cos(th), ry = sgn * B * Math.sin(th);
+    const R = Math.hypot(rx, ry), alpha = Math.atan2(ry, rx) * 180 / Math.PI;
+    document.getElementById('vRes').textContent = R.toFixed(2) + ' N';
+    document.getElementById('vAlpha').textContent = alpha.toFixed(1) + '°';
+
+    const c = document.getElementById('vecCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 240; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = c.width * 0.36, oy = vecMode === 'add' ? c.height * 0.78 : c.height * 0.52;
+    const scale = Math.min(c.width * 0.52, c.height * 0.68) / maxS;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.14)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(c.width, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, c.height); ctx.stroke();
+
+    const ax = ox + A * scale, ay = oy;
+    const bx = ox + sgn * B * Math.cos(th) * scale, by = oy - sgn * B * Math.sin(th) * scale;
+    const rxp = ox + rx * scale, ryp = oy - ry * scale;
+
+    ctx.fillStyle = vecMode === 'add' ? 'rgba(250,204,21,0.12)' : 'rgba(251,113,133,0.12)';
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ax, ay); ctx.lineTo(rxp, ryp); ctx.lineTo(bx, by); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(rxp, ryp); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
+
+    if (vecMode === 'sub') {
+      drawArrow(ctx, ox, oy, ox + B * Math.cos(th) * scale, oy - B * Math.sin(th) * scale, 'rgba(52,211,153,0.35)', 2, '+B⃗');
+    }
+    const bPrefix = vecMode === 'add' ? 'B⃗' : '−B⃗';
+    drawArrow(ctx, ox, oy, ax, ay, '#38bdf8', 3.5, `A⃗ (${A})`);
+    drawArrow(ctx, ox, oy, bx, by, vecMode === 'add' ? '#34d399' : '#fb7185', 3.5, `${bPrefix} (${B})`);
+    drawArrow(ctx, ox, oy, rxp, ryp, '#facc15', 4, 'R⃗ = ' + R.toFixed(2));
+  }
+
+  function drawDotCross() {
+    const A = +document.getElementById('dcA').value, angAD = +document.getElementById('dcAngA').value;
+    const B = +document.getElementById('dcB').value, angBD = +document.getElementById('dcAngB').value;
+    document.getElementById('dcAVal').textContent = A; document.getElementById('dcAngAVal').textContent = angAD + '°';
+    document.getElementById('dcBVal').textContent = B; document.getElementById('dcAngBVal').textContent = angBD + '°';
+    const aR = angAD * Math.PI / 180, bR = angBD * Math.PI / 180, diff = bR - aR;
+    const ax = A * Math.cos(aR), ay = A * Math.sin(aR), bx = B * Math.cos(bR), by = B * Math.sin(bR);
+    const dot = A * B * Math.cos(diff), cross = A * B * Math.sin(diff);
+
+    document.getElementById('dcComp').textContent = `Aₓ=${ax.toFixed(1)}, Aᵧ=${ay.toFixed(1)}`;
+    document.getElementById('dcDot').textContent = dot.toFixed(1) + (Math.abs(dot) < 0.05 ? ' (⊥ 90°!)' : '');
+    document.getElementById('dcCross').textContent = `${Math.abs(cross).toFixed(1)} (${cross >= 0 ? '⊙ +k̂ Out' : '⊗ −k̂ In'})`;
+
+    const c = document.getElementById('dotCrossCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 245; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = c.width * 0.42, oy = c.height * 0.80, sc = 15;
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(c.width - 20, oy); ctx.moveTo(ox, 16); ctx.lineTo(ox, c.height - 10); ctx.stroke();
+
+    ctx.fillStyle = 'rgba(250,204,21,0.18)';
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + ax*sc, oy - ay*sc);
+    ctx.lineTo(ox + (ax+bx)*sc, oy - (ay+by)*sc); ctx.lineTo(ox + bx*sc, oy - by*sc); ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ox + ax*sc, oy); ctx.lineTo(ox + ax*sc, oy - ay*sc); ctx.lineTo(ox, oy - ay*sc); ctx.stroke(); ctx.setLineDash([]);
+    drawArrow(ctx, ox, oy, ox + ax*sc, oy - ay*sc, '#38bdf8', 3.5, 'A⃗');
+    drawArrow(ctx, ox, oy, ox + bx*sc, oy - by*sc, '#34d399', 3.5, 'B⃗');
+
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Area |A×B| = ${Math.abs(cross).toFixed(1)} | Direction: ${cross >= 0 ? '⊙ Out of screen (+k̂)' : '⊗ Into screen (−k̂)'}`, 14, 22);
+  }
+
+  let r2dTab = 'river', rivProg = 0, rivRun = false, rainTick = 0;
+  function setRel2DTab(t) {
+    r2dTab = t;
+    document.getElementById('r2dTab_river').classList.toggle('active', t === 'river');
+    document.getElementById('r2dTab_rain').classList.toggle('active', t === 'rain');
+    document.getElementById('r2dCtrl_river').style.display = t === 'river' ? 'block' : 'none';
+    document.getElementById('r2dCtrl_rain').style.display = t === 'rain' ? 'block' : 'none';
+    if (t === 'river') drawRiverSim(); else drawRainSim();
+  }
+  function setBoatShortestTime() { document.getElementById('rivAng').value = 0; resetRiverAnim(); startRiverAnim(); }
+  function setBoatShortestPath() {
+    const vb = +document.getElementById('rivVb').value, vr = +document.getElementById('rivVr').value;
+    if (vr >= vb) { alert('⚠️ सीधे पार करने (Zero Drift) के लिए नाव की चाल (v_b) नदी की चाल (v_r) से अधिक होनी चाहिए!'); return; }
+    document.getElementById('rivAng').value = Math.round(Math.asin(vr / vb) * 180 / Math.PI);
+    resetRiverAnim(); startRiverAnim();
+  }
+  function startRiverAnim() { rivProg = 0; rivRun = true; }
+  function resetRiverAnim() { rivProg = 0; rivRun = false; drawRiverSim(); }
+  function drawRiverSim() {
+    const d = Math.max(100, +document.getElementById('rivW').value || 1000);
+    const vb = +document.getElementById('rivVb').value, vr = +document.getElementById('rivVr').value;
+    const angDeg = +document.getElementById('rivAng').value, ang = angDeg * Math.PI / 180;
+    document.getElementById('rivVbVal').textContent = vb.toFixed(1);
+    document.getElementById('rivVrVal').textContent = vr.toFixed(1);
+    document.getElementById('rivAngVal').textContent = angDeg + '°';
+
+    const vy = vb * Math.cos(ang), vx = vr - vb * Math.sin(ang);
+    const tCross = vy > 0.05 ? d / vy : Infinity;
+    const drift = isFinite(tCross) ? vx * tCross : 0;
+    const vNet = Math.hypot(vx, vy);
+
+    document.getElementById('rivTime').textContent = isFinite(tCross) ? tCross.toFixed(0) + ' s' : '∞';
+    document.getElementById('rivDrift').textContent = (drift >= 0 ? '+' : '') + drift.toFixed(0) + ' m';
+    document.getElementById('rivNetV').textContent = vNet.toFixed(1) + ' m/s';
+
+    const c = document.getElementById('riverCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 215; ctx.clearRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = '#065f46'; ctx.fillRect(0, 0, c.width, 32); ctx.fillRect(0, c.height - 32, c.width, 32);
+    const rg = ctx.createLinearGradient(0, 32, 0, c.height - 32);
+    rg.addColorStop(0, '#0369a1'); rg.addColorStop(0.5, '#0284c7'); rg.addColorStop(1, '#075985');
+    ctx.fillStyle = rg; ctx.fillRect(0, 32, c.width, c.height - 64);
+
+    ctx.strokeStyle = 'rgba(224,242,254,0.35)'; ctx.lineWidth = 2;
+    const shift = (rainTick * vr * 0.4) % 70;
+    for (let y = 55; y < c.height - 45; y += 34) {
+      for (let x = -40 + shift; x < c.width; x += 70) {
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 28, y); ctx.stroke();
+      }
+    }
+
+    const startX = c.width * 0.36, botY = c.height - 32, topY = 32, spanY = botY - topY;
+    const pxPerM = spanY / d;
+    const endX = Math.max(20, Math.min(c.width - 20, startX + drift * pxPerM));
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(startX, botY); ctx.lineTo(startX, topY); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(startX, botY); ctx.lineTo(endX, topY); ctx.stroke(); ctx.setLineDash([]);
+
+    const bx = startX + (endX - startX) * rivProg, by = botY - spanY * rivProg;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(-ang);
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(10, 6); ctx.lineTo(7, 14); ctx.lineTo(-7, 14); ctx.lineTo(-10, 6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 2, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('🎯 Target (0 Drift)', startX - 45, 21);
+    ctx.fillStyle = '#fde047'; ctx.fillText('River Flow v_r →', 12, 50);
+  }
+
+  function drawRainSim() {
+    const vr = +document.getElementById('rnVr').value, vm = +document.getElementById('rnVm').value;
+    const vrel = Math.hypot(vr, vm), thDeg = Math.atan2(vm, vr) * 180 / Math.PI;
+    document.getElementById('rnVrVal').textContent = vr + ' m/s';
+    document.getElementById('rnVmVal').textContent = vm + ' m/s';
+    document.getElementById('rnAng').textContent = thDeg.toFixed(1) + '° (आगे झुकाएं)';
+    document.getElementById('rnVrel').textContent = vrel.toFixed(1) + ' m/s';
+
+    const c = document.getElementById('rainCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 235; ctx.clearRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, c.height - 32, c.width, 32);
+
+    const angRad = thDeg * Math.PI / 180;
+    const dx = -Math.sin(angRad) * 26, dy = Math.cos(angRad) * 26;
+    ctx.strokeStyle = 'rgba(125,211,252,0.58)'; ctx.lineWidth = 2;
+    const dropShift = (rainTick * 4) % 40;
+    for (let i = -3; i < 16; i++) {
+      for (let j = -1; j < 6; j++) {
+        const sx = i * 44 + (dx / 26) * dropShift, sy = j * 44 + (dy / 26) * dropShift;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + dx, sy + dy); ctx.stroke();
+      }
+    }
+
+    const mx = c.width * 0.5, my = c.height - 32;
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx, my - 56, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(mx, my - 45); ctx.lineTo(mx, my - 18); ctx.stroke();
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(mx, my - 18); ctx.lineTo(mx - 10, my); ctx.moveTo(mx, my - 18); ctx.lineTo(mx + 10, my); ctx.stroke();
+
+    ctx.save();
+    ctx.translate(mx + 4, my - 42);
+    ctx.rotate(angRad);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -48); ctx.stroke();
+    ctx.fillStyle = '#f43f5e';
+    ctx.beginPath(); ctx.arc(0, -44, 34, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    drawArrow(ctx, mx + 35, my - 18, mx + 35 + vm * 2.5, my - 18, '#34d399', 3, 'v_man →');
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`☔ Umbrella Tilt θ = ${thDeg.toFixed(1)}° from vertical`, 14, 24);
+  }
+
+  let prTime = 0, prRun = false, showCompGhost = false;
+  function setProjScale(xM, yM) { document.getElementById('prXMax').value = xM; document.getElementById('prYMax').value = yM; drawProjSim(); }
+  function toggleCompGhost() {
+    showCompGhost = !showCompGhost;
+    document.getElementById('compToggleBtn').textContent = showCompGhost ? '👻 Hide (90°−θ)' : '👻 Show (90°−θ)';
+    drawProjSim();
+  }
+  function getProjParams() {
+    const u = +document.getElementById('prU').value, thD = +document.getElementById('prTh').value;
+    const g = +document.getElementById('prG').value || 9.8, th = thD * Math.PI / 180;
+    const T = (2 * u * Math.sin(th)) / g, H = (u * u * Math.sin(th) ** 2) / (2 * g), R = (u * u * Math.sin(2 * th)) / g;
+    return { u, thD, th, g, T, H, R };
+  }
+  function autoFitProj() {
+    const p = getProjParams();
+    const maxH = showCompGhost ? Math.max(p.H, (p.u*p.u*Math.cos(p.th)**2)/(2*p.g)) : p.H;
+    document.getElementById('prXMax').value = Math.max(20, Math.ceil(p.R * 1.15));
+    document.getElementById('prYMax').value = Math.max(10, Math.ceil(maxH * 1.25));
+    drawProjSim();
+  }
+  function fireProjectile() { prTime = 0; prRun = true; }
+  function resetProjSim() { prTime = getProjParams().T; prRun = false; drawProjSim(); }
+  function drawProjSim() {
+    const p = getProjParams();
+    const xMax = Math.max(10, +document.getElementById('prXMax').value || 120);
+    const yMax = Math.max(5, +document.getElementById('prYMax').value || 50);
+    document.getElementById('prUVal').textContent = p.u + ' m/s';
+    document.getElementById('prThVal').textContent = p.thD + '°';
+    document.getElementById('prH').textContent = p.H.toFixed(1) + ' m';
+    document.getElementById('prT').textContent = p.T.toFixed(2) + ' s';
+    document.getElementById('prR').textContent = p.R.toFixed(1) + ' m';
+
+    const c = document.getElementById('projCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 46, oy = c.height - 30, gw = c.width - ox - 18, gh = oy - 22;
+    const px = (x) => ox + (x / xMax) * gw, py = (y) => oy - (y / yMax) * gh;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.15)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const gx = ox + (i / 4) * gw, gy = oy - (i / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(gx, 20); ctx.lineTo(gx, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, gy); ctx.lineTo(ox + gw, gy); ctx.stroke();
+      ctx.fillText(Math.round(xMax * i / 4) + 'm', gx - 10, oy + 14);
+      ctx.fillText(Math.round(yMax * i / 4) + 'm', 4, gy + 3);
+    }
+    ctx.fillStyle = '#064e3b'; ctx.fillRect(ox, oy, gw + 10, 8);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, 16); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw + 8, oy); ctx.stroke();
+
+    if (showCompGhost) {
+      const th2 = (90 - p.thD) * Math.PI / 180, T2 = (2 * p.u * Math.sin(th2)) / p.g;
+      ctx.strokeStyle = 'rgba(167,139,250,0.75)'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const tt = (i / 60) * T2, xx = p.u * Math.cos(th2) * tt, yy = p.u * Math.sin(th2) * tt - 0.5 * p.g * tt * tt;
+        if (xx > xMax) break;
+        if (i === 0) ctx.moveTo(px(xx), py(Math.max(0, yy))); else ctx.lineTo(px(xx), py(Math.max(0, yy)));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#c4b5fd'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`👻 90°−θ = ${90 - p.thD}° (Same Range!)`, ox + 10, 26);
+    }
+
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 70; i++) {
+      const tt = (i / 70) * p.T, xx = p.u * Math.cos(p.th) * tt, yy = p.u * Math.sin(p.th) * tt - 0.5 * p.g * tt * tt;
+      if (xx > xMax) break;
+      if (i === 0) ctx.moveTo(px(xx), py(Math.max(0, yy))); else ctx.lineTo(px(xx), py(Math.max(0, yy)));
+    }
+    ctx.stroke();
+
+    ctx.save(); ctx.translate(ox, oy); ctx.rotate(-p.th);
+    ctx.fillStyle = '#64748b'; ctx.fillRect(0, -6, 24, 12);
+    ctx.restore();
+    ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+
+    const t = Math.min(prTime, p.T);
+    const bx = p.u * Math.cos(p.th) * t, by = Math.max(0, p.u * Math.sin(p.th) * t - 0.5 * p.g * t * t);
+    const vx = p.u * Math.cos(p.th), vy = p.u * Math.sin(p.th) - p.g * t;
+    if (bx <= xMax && by <= yMax) {
+      const cx = px(bx), cy = py(by);
+      drawArrow(ctx, cx, cy, cx + Math.min(36, vx * 1.1), cy, '#34d399', 2.5);
+      drawArrow(ctx, cx, cy, cx, cy - Math.max(-36, Math.min(36, vy * 1.1)), '#fb7185', 2.5);
+      const bg = ctx.createRadialGradient(cx - 3, cy - 3, 2, cx, cy, 8);
+      bg.addColorStop(0, '#fef08a'); bg.addColorStop(1, '#ea580c');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+    }
+    if (p.R > xMax || p.H > yMax) {
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('⚠️ "⚡ Auto Fit" दबाएं या Axis बढ़ाएं!', ox + 10, 42);
+    }
+  }
+
+  let plTime = 0, plRun = false;
+  function getPlaneParams() {
+    const h = +document.getElementById('plH').value, u = +document.getElementById('plU').value, g = 9.8;
+    const T = Math.sqrt(2 * h / g), R = u * T, vHit = Math.hypot(u, g * T);
+    return { h, u, g, T, R, vHit };
+  }
+  function autoFitPlane() {
+    const p = getPlaneParams();
+    document.getElementById('plXMax').value = Math.max(50, Math.ceil(p.R * 1.2));
+    document.getElementById('plHMax').value = Math.max(40, Math.ceil(p.h * 1.25));
+    drawPlaneSim();
+  }
+  function dropPlaneParcel() { plTime = 0; plRun = true; }
+  function resetPlaneAnim() { plTime = 0; plRun = false; drawPlaneSim(); }
+  function drawPlaneSim() {
+    const p = getPlaneParams();
+    const xMax = Math.max(50, +document.getElementById('plXMax').value || 1200);
+    const hMax = Math.max(20, +document.getElementById('plHMax').value || 600);
+    document.getElementById('plHVal').textContent = p.h + ' m';
+    document.getElementById('plUVal').textContent = p.u + ' m/s';
+    document.getElementById('plT').textContent = p.T.toFixed(1) + ' s';
+    document.getElementById('plR').textContent = p.R.toFixed(0) + ' m';
+    document.getElementById('plV').textContent = p.vHit.toFixed(0) + ' m/s';
+
+    const c = document.getElementById('planeCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 230; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 46, oy = c.height - 28, gw = c.width - ox - 18, gh = oy - 22;
+    const px = (x) => ox + (x / xMax) * gw, py = (y) => oy - (y / hMax) * gh;
+
+    ctx.fillStyle = '#065f46'; ctx.fillRect(0, oy, c.width, 28);
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const gx = ox + (i / 4) * gw, gy = oy - (i / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(gx, 18); ctx.lineTo(gx, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, gy); ctx.lineTo(ox + gw, gy); ctx.stroke();
+      ctx.fillText(Math.round(xMax * i / 4) + 'm', gx - 12, oy + 16);
+      ctx.fillText(Math.round(hMax * i / 4) + 'm', 4, gy + 3);
+    }
+
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const tt = (i / 50) * p.T, xx = p.u * tt, yy = Math.max(0, p.h - 0.5 * p.g * tt * tt);
+      if (xx > xMax) break;
+      if (i === 0) ctx.moveTo(px(xx), py(yy)); else ctx.lineTo(px(xx), py(yy));
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    if (p.R <= xMax) {
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('⛺', px(p.R) - 8, oy - 2);
+    }
+
+    const t = Math.min(plTime, p.T), curX = p.u * t, curY = Math.max(0, p.h - 0.5 * p.g * t * t);
+    const xPx = px(Math.min(xMax, curX)), planeY = py(Math.min(hMax, p.h)), packY = py(curY);
+    ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xPx, planeY); ctx.lineTo(xPx, packY); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath(); ctx.moveTo(xPx + 20, planeY); ctx.lineTo(xPx - 14, planeY - 6); ctx.lineTo(xPx - 18, planeY - 14); ctx.lineTo(xPx - 22, planeY - 14); ctx.lineTo(xPx - 18, planeY + 4); ctx.lineTo(xPx + 14, planeY + 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f97316'; ctx.fillRect(xPx - 6, packY - 6, 12, 12);
+    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.5; ctx.strokeRect(xPx - 6, packY - 6, 12, 12);
+  }
+
+  let ucmAng = 0, ucmPlay = true;
+  function toggleUcmPlay() { ucmPlay = !ucmPlay; document.getElementById('ucmPlayBtn').textContent = ucmPlay ? '⏸ Pause' : '▶ Play'; }
+  function setUcmAt(val) { document.getElementById('ucmAt').value = val; drawUcmSim(); }
+  function drawUcmSim() {
+    const r = +document.getElementById('ucmR').value, v = +document.getElementById('ucmV').value, at = +document.getElementById('ucmAt').value;
+    const w = v / r, ac = (v * v) / r, anet = Math.hypot(ac, at);
+    document.getElementById('ucmRVal').textContent = r + ' m';
+    document.getElementById('ucmVVal').textContent = v + ' m/s';
+    document.getElementById('ucmAtVal').textContent = at.toFixed(1) + ' m/s²';
+    document.getElementById('ucmW').textContent = w.toFixed(2) + ' rad/s';
+    document.getElementById('ucmAc').textContent = ac.toFixed(1) + ' m/s²';
+    document.getElementById('ucmAnet').textContent = anet.toFixed(1) + ' m/s²';
+
+    const c = document.getElementById('ucmCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 560; c.height = c.clientHeight || 245; ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2, rPx = 56 + (r / 50) * 44;
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+    const bx = cx + Math.cos(ucmAng) * rPx, by = cy + Math.sin(ucmAng) * rPx;
+    ctx.strokeStyle = 'rgba(203,213,225,0.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
+
+    const tx = -Math.sin(ucmAng), ty = Math.cos(ucmAng);
+    const ix = -Math.cos(ucmAng), iy = -Math.sin(ucmAng);
+    const vLen = 28 + v * 1.4, acLen = Math.min(rPx - 10, 22 + ac * 1.6), atLen = at * 5;
+
+    drawArrow(ctx, bx, by, bx + tx * vLen, by + ty * vLen, '#34d399', 3.5, 'v⃗');
+    drawArrow(ctx, bx, by, bx + ix * acLen, by + iy * acLen, '#38bdf8', 3.5, 'a_c');
+    if (at > 0) {
+      drawArrow(ctx, bx, by, bx + tx * atLen, by + ty * atLen, '#f97316', 3, 'a_t');
+      drawArrow(ctx, bx, by, bx + ix * acLen + tx * atLen, by + iy * acLen + ty * atLen, '#facc15', 3.5, 'a_net');
+    }
+    const bg = ctx.createRadialGradient(bx - 3, by - 3, 2, bx, by, 10);
+    bg.addColorStop(0, '#fde047'); bg.addColorStop(1, '#ea580c');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Green: v⃗ (Tangent)', 12, 20);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('Blue: a_c (Inward)', 12, 36);
+    if (at > 0) { ctx.fillStyle = '#facc15'; ctx.fillText('Yellow: a_net = √(a_c²+a_t²)', 12, 52); }
+  }
+
+  function scrollToCompSim() { document.getElementById('compSimCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function setCompTh(deg) { document.getElementById('cmTh').value = deg; drawCompSim(); }
+  function drawCompSim() {
+    const thD = +document.getElementById('cmTh').value, th2D = 90 - thD;
+    const th = thD * Math.PI / 180, th2 = th2D * Math.PI / 180;
+    const u = 40, g = 10, R = (u * u * Math.sin(2 * th)) / g;
+    const H1 = (u * u * Math.sin(th) ** 2) / (2 * g), H2 = (u * u * Math.sin(th2) ** 2) / (2 * g);
+    document.getElementById('cmThVal').textContent = thD + '°';
+    document.getElementById('cmRatio').textContent = (R / H1).toFixed(2) + (Math.abs(R/H1 - 1) < 0.08 ? ' (R ≈ H!)' : (Math.abs(R/H1 - 4) < 0.08 ? ' (R = 4H!)' : ''));
+    document.getElementById('cmPair').textContent = th2D + '° (समान R = ' + R.toFixed(0) + 'm)';
+
+    const c = document.getElementById('compCanvas'), ctx = c.getContext('2d');
+    c.width = c.clientWidth || 440; c.height = c.clientHeight || 215; ctx.clearRect(0, 0, c.width, c.height);
+    const ox = 36, oy = c.height - 26, gw = c.width - 60, gh = oy - 22, xMax = 170, yMax = 85;
+    const px = (x) => ox + (x / xMax) * gw, py = (y) => oy - (y / yMax) * gh;
+
+    ctx.fillStyle = '#065f46'; ctx.fillRect(0, oy, c.width, 26);
+    const plotArc = (ang, col, dash) => {
+      const T = (2 * u * Math.sin(ang)) / g;
+      ctx.strokeStyle = col; ctx.lineWidth = 3; if (dash) ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const tt = (i / 50) * T, xx = u * Math.cos(ang) * tt, yy = u * Math.sin(ang) * tt - 0.5 * g * tt * tt;
+        if (i === 0) ctx.moveTo(px(xx), py(Math.max(0, yy))); else ctx.lineTo(px(xx), py(Math.max(0, yy)));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    plotArc(th2, '#38bdf8', true);
+    plotArc(th, '#facc15', false);
+
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(px(R), oy, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Solid: θ=${thD}° (H=${H1.toFixed(0)}m)`, 14, 20);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText(`Dashed: 90°−θ=${th2D}° (H=${H2.toFixed(0)}m)`, 14, 37);
+    ctx.fillStyle = '#34d399'; ctx.fillText(`Same R = ${R.toFixed(0)}m`, Math.max(14, px(R) - 45), oy - 10);
+  }
+
+  function animLoop() {
+    rainTick += 1;
+    if (window.currentSlide === 2) {
+      if (r2dTab === 'river') {
+        if (rivRun) { rivProg += 0.01; if (rivProg >= 1) { rivProg = 1; rivRun = false; } }
+        drawRiverSim();
+      } else {
+        drawRainSim();
+      }
+    }
+    if (prRun && window.currentSlide === 3) {
+      const p = getProjParams();
+      prTime += p.T / 120;
+      if (prTime >= p.T) { prTime = p.T; prRun = false; }
+      drawProjSim();
+    }
+    if (plRun && window.currentSlide === 4) {
+      const p = getPlaneParams();
+      plTime += p.T / 130;
+      if (plTime >= p.T) { plTime = p.T; plRun = false; }
+      drawPlaneSim();
+    }
+    if (ucmPlay && window.currentSlide === 5) {
+      const r = +document.getElementById('ucmR').value, v = +document.getElementById('ucmV').value;
+      ucmAng += Math.min(0.12, Math.max(0.015, (v / r) * 0.035));
+      drawUcmSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  const c11Ch3QuizData = [
+    { q: "प्रक्षेप्य गति (Projectile Motion) का पथ कैसा होता है?", opts: ["सरल रेखा (Straight line)", "वृत्ताकार (Circular)", "परवलय (Parabola)", "अतिपरवलय (Hyperbola)"], ans: 2, exp: "y = x tan θ − gx²/(2u²cos²θ) एक द्विघात समीकरण है जो परवलय को दर्शाता है।" },
+    { q: "अधिकतम क्षैतिज परास (Maximum Range) के लिए प्रक्षेपण कोण कितना होना चाहिए?", opts: ["30°", "45°", "60°", "90°"], ans: 1, exp: "R = u² sin(2θ)/g अधिकतम तब होगा जब sin 2θ = 1 ⇒ θ = 45°।" },
+    { q: "प्रक्षेप्य पथ के उच्चतम बिंदु पर वेग और त्वरण के बीच का कोण कितना होता है? [NEET]", opts: ["0°", "45°", "90°", "180°"], ans: 2, exp: "शीर्ष पर वेग क्षैतिज (u cos θ) तथा गुरुत्वीय त्वरण g ऊर्ध्वाधर नीचे होता है ⇒ कोण = 90°।" },
+    { q: "यदि |A⃗ + B⃗| = |A⃗ − B⃗| हो, तो सदिश A⃗ और B⃗ के बीच का कोण क्या होगा? [NEET]", opts: ["0°", "45°", "90°", "180°"], ans: 2, exp: "दोनों ओर वर्ग करने पर 4AB cos θ = 0 ⇒ θ = 90°।" },
+    { q: "प्रक्षेपण के किस कोण पर क्षैतिज परास (R) अधिकतम ऊँचाई (H) के बराबर (R = H) होती है? [NEET]", opts: ["45°", "60°", "tan⁻¹(2)", "tan⁻¹(4) ≈ 76°"], ans: 3, exp: "R tan θ = 4H ⇒ R = H रखने पर tan θ = 4 ⇒ θ ≈ 76°।" },
+    { q: "यदि |A⃗ × B⃗| = √3 (A⃗ · B⃗) हो, तो A⃗ और B⃗ के बीच का कोण है: [NEET]", opts: ["30°", "45°", "60°", "90°"], ans: 2, exp: "AB sin θ = √3 AB cos θ ⇒ tan θ = √3 ⇒ θ = 60°।" },
+    { q: "एकसमान चाल से उड़ते हवाई जहाज से गिराया गया पैकेट पायलट को किस पथ पर गिरता दिखेगा?", opts: ["परवलय", "ठीक नीचे सीधी रेखा में", "आगे की ओर तिरछा", "पीछे की ओर"], ans: 1, exp: "पैकेट और जहाज दोनों का क्षैतिज वेग समान है, अतः पायलट के सापेक्ष वह ठीक नीचे सीधी रेखा में गिरता है।" },
+    { q: "30° तथा 60° के कोण पर समान चाल से फेंके गए दो प्रक्षेप्यों की क्षैतिज परासों का अनुपात क्या होगा?", opts: ["1 : 1", "1 : 2", "1 : √3", "√3 : 1"], ans: 0, exp: "30° + 60° = 90° (पूरक कोण) ⇒ दोनों की क्षैतिज परास समान (1 : 1) होगी!" },
+    { q: "एकसमान वृत्तीय गति (UCM) में निम्न में से कौन-सी राशि नियत (Constant) रहती है?", opts: ["वेग (Velocity)", "त्वरण (Acceleration)", "गतिज ऊर्जा (Kinetic Energy)", "विस्थापन"], ans: 2, exp: "वेग व त्वरण की दिशा बदलती रहती है, किंतु चाल नियत रहने से गतिज ऊर्जा (½mv²) नियत रहती है।" },
+    { q: "500 m त्रिज्या के वृत्त पर 30 m/s से चलती कार की चाल 2 m/s² से बढ़ रही है। परिणामी त्वरण क्या होगा? [NEET]", opts: ["1.8 m/s²", "2.0 m/s²", "2.69 m/s²", "3.8 m/s²"], ans: 2, exp: "a_c = 900/500 = 1.8 m/s², a_t = 2 m/s² ⇒ a_net = √(1.8² + 2²) = 2.69 m/s²।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawVecSim, 40);
+    if (idx === 1) setTimeout(drawDotCross, 40);
+    if (idx === 2) setTimeout(() => { if (r2dTab === 'river') drawRiverSim(); else drawRainSim(); }, 40);
+    if (idx === 3) setTimeout(drawProjSim, 40);
+    if (idx === 4) setTimeout(drawPlaneSim, 40);
+    if (idx === 5) setTimeout(drawUcmSim, 40);
+    if (idx === 7) setTimeout(drawCompSim, 40);
+  };
+
+  drawVecSim();
+  drawDotCross();
+  drawRiverSim();
+  drawRainSim();
+  resetProjSim();
+  drawPlaneSim();
+  drawUcmSim();
+  drawCompSim();
+  buildQuiz('c11Ch3Quiz', c11Ch3QuizData);
+  animLoop();
+</script>
+</body>
+</html>
