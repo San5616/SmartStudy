@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Physics Portal — Class 9–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .home-wrap { max-width: 1240px; width: 100%; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .hero h1 {
+    font-size: clamp(1.35rem, 2.8vw, 2.1rem); font-weight: 800; color: var(--cyan); line-height: 1.25;
+  }
+  .hero p { color: var(--muted); font-size: 0.96rem; margin-top: 5px; }
+  .class-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px;
+    scrollbar-width: none;
+  }
+  .ctab {
+    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-weight: 800;
+    font-size: 0.88rem; cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .ctab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: transparent; }
+  .ch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .ch-card {
+    background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--cyan);
+    border-radius: 18px; padding: 18px; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 12px; box-shadow: var(--shadow); transition: transform 0.18s;
+  }
+  .ch-card:hover { transform: translateY(-3px); }
+  .ch-card h2 { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-top: 6px; }
+  .ch-card h2 span { display: block; font-size: 0.94rem; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+  .ch-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; color: var(--text-soft); }
+  .btn-open {
+    display: block; text-align: center; text-decoration: none; padding: 11px 16px;
+    border-radius: 11px; font-weight: 800; font-size: 0.95rem; color: #fff;
+  }
+  .b-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+  .b-orange { background: linear-gradient(135deg, #f97316, #ea580c); }
+  .b-green { background: linear-gradient(135deg, #10b981, #059669); }
+  .b-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); }
+  .b-purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+  .feat-bar {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px;
+  }
+  .feat-item { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--text-soft); }
+  .feat-ico {
+    width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px;
+    background: rgba(56,189,248,0.14); display: grid; place-items: center; font-size: 1.15rem;
+  }
+  .soon-panel {
+    display: none; background: var(--panel); border: 2px dashed var(--border);
+    border-radius: 18px; padding: 40px 20px; text-align: center; margin-bottom: 24px;
+  }
+
+  /* Phase 2 Compact Home + Quick Search + Resume & Revision Strips */
+  .home-wrap { padding: 12px 12px 40px; }
+  .hero { padding: 12px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .hero h1 { font-size: clamp(1.12rem, 2.3vw, 1.65rem); }
+  .hero p { font-size: 0.84rem; margin-top: 2px; }
+
+  .quick-search-wrap { position: relative; flex: 1 1 280px; max-width: 440px; }
+  .quick-search-inp {
+    width: 100%; padding: 9px 14px; border-radius: 999px;
+    border: 1.5px solid var(--cyan); background: var(--sub-bg);
+    color: var(--text); font-weight: 700; font-size: 0.88rem; font-family: inherit;
+    outline: none;
+  }
+  .quick-search-inp:focus { box-shadow: 0 0 0 3px rgba(56,189,248,0.22); }
+  .search-results {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    max-height: 330px; overflow-y: auto; z-index: 500;
+    background: var(--panel); border: 1.5px solid var(--cyan);
+    border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    display: none; flex-direction: column; padding: 6px; gap: 4px;
+  }
+  .search-results.show { display: flex; }
+  .sr-item {
+    text-decoration: none; color: var(--text); padding: 8px 10px;
+    border-radius: 10px; border: 1px solid transparent; background: var(--card);
+    display: flex; flex-direction: column; gap: 2px; transition: border-color 0.12s;
+  }
+  .sr-item:hover { border-color: var(--cyan); background: var(--card-hover); }
+  .sr-item strong { font-size: 0.86rem; color: var(--cyan); }
+  .sr-item small { font-size: 0.76rem; color: var(--muted); }
+
+  .resume-bar {
+    display: none; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(14,165,233,0.14));
+    border: 1.5px solid var(--green); border-radius: 14px;
+    padding: 9px 14px; margin-bottom: 12px;
+  }
+  .resume-bar.show { display: flex; }
+
+  .rev-pin-strip {
+    display: none; flex-direction: column; gap: 6px;
+    background: rgba(250,204,21,0.09); border: 1.5px dashed var(--amber);
+    border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
+  }
+  .rev-pin-strip.show { display: flex; }
+  .rev-pin-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rev-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--amber); font-size: 0.8rem; font-weight: 700; color: var(--text);
+  }
+  .rev-chip a { color: var(--yellow); text-decoration: none; font-weight: 800; }
+  .rev-chip button { border: none; background: transparent; color: var(--green); font-weight: 800; cursor: pointer; font-size: 0.82rem; }
+
+  .admin-strip-compact {
+    width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(245,158,11,0.12));
+    border: 1.5px solid var(--amber); border-radius: 14px; padding: 9px 14px; margin-bottom: 12px;
+  }
+  .ch-grid { gap: 12px; margin-bottom: 18px; }
+  .ch-card { padding: 14px; gap: 9px; border-radius: 15px; }
+  .ch-card h2 { font-size: 1.18rem; margin-top: 4px; }
+  .ch-card ul { font-size: 0.86rem; gap: 4px; }
+  .btn-open { padding: 9px 12px; font-size: 0.88rem; }
+  /* Phase 2B: Quick Class + Section Teaching Launcher */
+  .teach-launcher {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(14, 165, 233, 0.14));
+    border: 1.5px solid var(--green);
+    border-radius: 15px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .tl-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tl-title {
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--green);
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+  .tl-sel {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.82rem;
+    font-family: inherit;
+  }
+  .tl-secs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tl-secs .sec-chip {
+    padding: 3px 8px;
+    font-size: 0.78rem;
+  }
+  .tl-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11, 18, 33, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 10px;
+  }
+  [data-theme="light"] .tl-status-row {
+    background: rgba(255, 255, 255, 0.82);
+  }
+  .tl-info {
+    font-size: 0.84rem;
+    color: var(--text);
+    line-height: 1.35;
+    flex: 1 1 220px;
+  }
+  .tl-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-left">
+    
+    <span class="ch-title" style="color:var(--cyan)">📚 Smart Physics Portal</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    
+    
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<div class="home-wrap">
+  <div class="hero">
+    <div style="flex:1 1 320px;min-width:0;">
+      <h1>मानो बैजनाथ +2 उच्च विद्यालय, कुल्हड़िया — Smart Class</h1>
+      <p>Bilingual Notes • 100+ 3D Interactive Labs • NCERT + NEET PYQs • Daily Diary</p>
+    </div>
+    <div class="quick-search-wrap">
+      <input type="text" id="globalSearchInp" class="quick-search-inp" placeholder="🔍 Search topic or lab (e.g. Bernoulli, Carnot, Beats)..." oninput="runGlobalSearch(this.value)" onfocus="runGlobalSearch(this.value)">
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- QUICK CLASS + SECTION TEACHING LAUNCHER (PER-SECTION RESUME) -->
+  <div class="teach-launcher" id="teachLauncher">
+    <div class="tl-top">
+      <span class="tl-title">🎯 अभी पढ़ाने जाएं:</span>
+      <select id="hlSession" class="tl-sel" onchange="onHomeCtxChange()" title="Session"></select>
+      <select id="hlClass" class="tl-sel" onchange="populateHomeSecChips();onHomeCtxChange()" title="Class"></select>
+      <div class="tl-secs" id="hlSecChips"></div>
+    </div>
+    <div class="tl-status-row" id="hlStatusRow">
+      <div class="tl-info">कक्षा व सेक्शन चुनें — पिछला पढ़ाया गया टॉपिक तुरंत दिखेगा।</div>
+    </div>
+  </div>
+
+  <!-- PENDING REVISION PINS STRIP -->
+  <div class="rev-pin-strip" id="revPinStrip"></div>
+
+  <!-- COMPACT ADMIN DESK -->
+  <div class="admin-only admin-strip-compact">
+    <div style="min-width:180px;">
+      <strong style="font-size:0.95rem;color:var(--yellow);">👑 Admin Desk</strong>
+      <span style="font-size:0.78rem;color:var(--text-soft);margin-left:6px;">Attendance • Diary • Photos • Weekly Tests</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a href="attendance.html" class="btn-open b-orange" style="padding:7px 12px;font-size:0.82rem;">📋 Attendance</a>
+      <a href="attendance.html#diary" class="btn-open b-blue" style="padding:7px 12px;font-size:0.82rem;">📓 Diary</a>
+      <a href="attendance.html#students" class="btn-open b-green" style="padding:7px 12px;font-size:0.82rem;">👨‍🎓 Students</a>
+      <a href="attendance.html#stars" class="btn-open b-purple" style="padding:7px 12px;font-size:0.82rem;">🏆 Stars</a>
+      <a href="attendance.html#bin" class="btn-open" style="padding:7px 10px;font-size:0.82rem;background:#be123c;">🗑️ Bin</a>
+    </div>
+  </div>
+
+  <div class="class-tabs">
+    <button class="ctab active" id="ctab_c9" onclick="showClassTab('c9', this)">📘 Class 9 Physics (5 Live)</button>
+    <button class="ctab" id="ctab_c10" onclick="showClassTab('c10', this)">📗 Class 10 Physics (Soon)</button>
+    <button class="ctab" id="ctab_c11" onclick="showClassTab('c11', this)">📙 Class 11 Physics (All 14/14 LIVE! 🎉)</button>
+    <button class="ctab" id="ctab_c12" onclick="showClassTab('c12', this)">📕 Class 12 Physics (Soon)</button>
+  </div>
+
+  <div id="tab_c9" class="ch-grid">
+    <div class="ch-card" style="border-top-color:#0ea5e9;">
+      <div>
+        <span class="qa-tag">Physics 1 • NCERT Ch 7 / 8</span>
+        <h2>गति<span>Motion</span></h2>
+      </div>
+      <ul>
+        <li>🧭 Path vs Displacement &amp; Speedometer Labs</li>
+        <li>📈 Live v-t Graph Area &amp; Circular Motion</li>
+        <li>🧮 5 Bilingual Solved Numericals + NCERT Exercise</li>
+        <li>📚 Bilingual Homework + Visual Note Upload</li>
+      </ul>
+      <a href="motion.html" class="btn-open b-blue">▶ गति खोलें (Start Motion)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#f97316;">
+      <div>
+        <span class="qa-tag">Physics 2 • NCERT Ch 8 / 9</span>
+        <h2>बल तथा गति के नियम<span style="color:#f97316;">Force &amp; Laws of Motion</span></h2>
+      </div>
+      <ul>
+        <li>🪢 Tug-of-War Balanced/Unbalanced Force Lab</li>
+        <li>🚀 Live F=ma Cart &amp; Gun Recoil Momentum Lab</li>
+        <li>🧮 5 Bilingual Solved Numericals + NCERT Exercise</li>
+        <li>📚 Bilingual Homework + Visual Note Upload</li>
+      </ul>
+      <a href="force.html" class="btn-open b-orange">▶ बल व नियम खोलें (Start Force)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#10b981;">
+      <div>
+        <span class="qa-tag">Physics 3 • NCERT Ch 9 / 10</span>
+        <h2>गुरुत्वाकर्षण<span style="color:var(--green);">Gravitation</span></h2>
+      </div>
+      <ul>
+        <li>🪐 Universal Gravity Inverse-Square Explorer</li>
+        <li>🌙 Earth vs Moon Weight + Vacuum Free-Fall Lab</li>
+        <li>🚢 Archimedes Floating/Sinking Density Tank</li>
+        <li>🧮 6 Bilingual Solved Numericals + Exercise + HW</li>
+      </ul>
+      <a href="gravitation.html" class="btn-open b-green">▶ गुरुत्वाकर्षण खोलें (Start Gravitation)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#06b6d4;">
+      <div>
+        <span class="qa-tag">Physics 4 • NCERT Ch 10 / 11</span>
+        <h2>कार्य, ऊर्जा और शक्ति<span style="color:#06b6d4;">Work, Power &amp; Energy</span></h2>
+      </div>
+      <ul>
+        <li>⚡ Coolie / Force-Angle &amp; PE↔KE Drop Labs</li>
+        <li>💡 Bihar Home Bijli Bill (kWh) Simulator</li>
+        <li>🧮 5 Bilingual Solved Numericals + NCERT Exercise</li>
+        <li>📚 Bilingual Homework + Visual Note Upload</li>
+      </ul>
+      <a href="work-power-energy.html" class="btn-open b-cyan">▶ कार्य-ऊर्जा खोलें (Start Work)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#8b5cf6;">
+      <div>
+        <span class="qa-tag">Physics 5 • NCERT Ch 11 / 12</span>
+        <h2>ध्वनि<span style="color:var(--purple);">Sound</span></h2>
+      </div>
+      <ul>
+        <li>🔊 Live TV Speaker Pitch &amp; Loudness Wave Lab</li>
+        <li>🏔️ 17.2 m Echo (with Sound) + SONAR + Human Ear</li>
+        <li>🧮 5 Bilingual Solved Numericals + NCERT Exercise</li>
+        <li>📚 Bilingual Homework + Visual Note Upload</li>
+      </ul>
+      <a href="sound.html" class="btn-open b-purple">▶ ध्वनि खोलें (Start Sound)</a>
+    </div>
+  </div>
+
+  
+  <div id="tab_c11" class="ch-grid" style="display:none;">
+    <div class="ch-card" style="border-top-color:#0ea5e9;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 1 • ● LIVE NOW</span>
+        <h2>मात्रक और मापन<span>Units and Measurements</span></h2>
+      </div>
+      <ul>
+        <li>📏 3-in-1 Vernier, Screw Gauge &amp; 3D Parallax Lab</li>
+        <li>📈 Dynamic Resizable X/Y-Axis Pendulum Graph Lab</li>
+        <li>🔥 6 NCERT + 6 NEET/JEE PYQ Numericals (with 3D Sims)</li>
+        <li>✅ 19 Tickable Sub-Topics + Officer Inspection Report</li>
+      </ul>
+      <a href="c11-ch1-units.html" class="btn-open b-blue">▶ Ch 1 खोलें (Start Ch 1)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#f97316;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 2 • ● LIVE NOW</span>
+        <h2>सरल रेखा में गति<span style="color:#f97316;">Motion in a Straight Line</span></h2>
+      </div>
+      <ul>
+        <li>📈 Triple-Synced x-t, v-t, a-t Dynamic Resizable Graphs</li>
+        <li>🛑 3D Braking Distance, Tower Gravity &amp; Dual-Track Chase Labs</li>
+        <li>🔥 6 NCERT + 6 NEET PYQs (with 3D Water-Tap Drop Lab)</li>
+        <li>✅ 19 Tickable Sub-Topics + Calculus Step-by-Step Proof</li>
+      </ul>
+      <a href="c11-ch2-motion1d.html" class="btn-open b-orange">▶ Ch 2 खोलें (Start Ch 2)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#10b981;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 3 • ● LIVE NOW</span>
+        <h2>समतल में गति<span style="color:var(--green);">Motion in a Plane</span></h2>
+      </div>
+      <ul>
+        <li>📐 Parallelogram Vector, Dot/Cross &amp; 3D River-Boat/Rain-Man Labs</li>
+        <li>🚀 3D Cannon Projectile + Rescue Plane Drop (Resizable X/Y Axes)</li>
+        <li>🔥 6 NCERT + 6 NEET PYQs (with 3D R=nH Complementary Lab)</li>
+        <li>✅ 18 Tickable Sub-Topics + Parabola &amp; UCM Step-by-Step Proofs</li>
+      </ul>
+      <a href="c11-ch3-motion2d.html" class="btn-open b-green">▶ Ch 3 खोलें (Start Ch 3)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#06b6d4;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 4 • ● LIVE NOW</span>
+        <h2>गति के नियम<span style="color:#06b6d4;">Laws of Motion</span></h2>
+      </div>
+      <ul>
+        <li>🏏 3D Impulse, Lift Scale, Atwood Pulley &amp; Friction f–F Graph Labs</li>
+        <li>⛰️ Inclined Plane Angle of Repose + 3D Banked Road Skid Lab</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch4-laws.html" class="btn-open b-cyan">▶ Ch 4 खोलें (Start Ch 4)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#8b5cf6;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 5 • ● LIVE NOW</span>
+        <h2>कार्य, ऊर्जा और शक्ति<span style="color:var(--purple);">Work, Energy and Power</span></h2>
+      </div>
+      <ul>
+        <li>📈 Variable Force ∫F dx, Work–Energy Audit &amp; 3D Spring PE↔KE Labs</li>
+        <li>🎢 Vertical Circle (√5gR) Loop, Constant Power &amp; 3D Collision Labs</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Bouncing Ball!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch5-wep.html" class="btn-open b-purple">▶ Ch 5 खोलें (Start Ch 5)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#f59e0b;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 6 • ● LIVE NOW</span>
+        <h2>कणों के निकाय व घूर्णी गति<span style="color:var(--amber);">System of Particles &amp; Rotational Motion</span></h2>
+      </div>
+      <ul>
+        <li>⚖️ 3D COM Seesaw/Boat, Torque Wrench &amp; Parallel-Axis MI Shifter</li>
+        <li>⛸️ 3D Flywheel, Ice-Skater (L=Iω) &amp; Great Rolling Race (4 Shapes!)</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Cavity Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch6-rotational.html" class="btn-open b-orange">▶ Ch 6 खोलें (Start Ch 6)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#10b981;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 7 • ● LIVE NOW</span>
+        <h2>गुरुत्वाकर्षण<span style="color:var(--green);">Gravitation</span></h2>
+      </div>
+      <ul>
+        <li>🪐 3D Kepler Elliptical Orbit, Null-Point &amp; Resizable g vs r Graph Labs</li>
+        <li>🚀 3D Potential Well, Escape Rocket &amp; Satellite K:U:E Energy Lab</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Dual-Sat Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch7-gravitation.html" class="btn-open b-green">▶ Ch 7 खोलें (Start Ch 7)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#0ea5e9;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 8 • ● LIVE NOW</span>
+        <h2>ठोसों के यांत्रिक गुण<span>Mechanical Properties of Solids</span></h2>
+      </div>
+      <ul>
+        <li>⚛️ 3D Atomic Spring Lattice, Resizable Stress–Strain Curve &amp; Searle Lab</li>
+        <li>🔷 3D Shear Cube, Deep-Sea Bulk, Thermal Rod &amp; Bridge I-Beam Sag Lab</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Self-Weight Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch8-solids.html" class="btn-open b-blue">▶ Ch 8 खोलें (Start Ch 8)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#06b6d4;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 9 • ● LIVE NOW</span>
+        <h2>तरलों के यांत्रिक गुण<span style="color:#06b6d4;">Mechanical Properties of Fluids</span></h2>
+      </div>
+      <ul>
+        <li>🚗 3D Hydraulic Lift, U-Tube, Continuity Pipe &amp; Bernoulli Venturi/Torricelli</li>
+        <li>🍯 3D Viscous Terminal Speed, Dual Bubble Paradox &amp; Capillary Rise Labs</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Drop Split Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch9-fluids.html" class="btn-open b-cyan">▶ Ch 9 खोलें (Start Ch 9)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#f97316;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 10 • ● LIVE NOW</span>
+        <h2>द्रव्य के तापीय गुण<span style="color:#f97316;">Thermal Properties of Matter</span></h2>
+      </div>
+      <ul>
+        <li>🌡️ 3D Bimetallic Strip, Water 4°C Lake, Calorimetry &amp; Phase Heating Curve</li>
+        <li>🌟 3D Composite Rod Conduction, Star Wien Spectrum &amp; Newton Cooling Labs</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Ice+Steam Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch10-thermal.html" class="btn-open b-orange">▶ Ch 10 खोलें (Start Ch 10)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#8b5cf6;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 11 • ● LIVE NOW</span>
+        <h2>ऊष्मागतिकी<span style="color:var(--purple);">Thermodynamics</span></h2>
+      </div>
+      <ul>
+        <li>🔥 3D First Law Piston, Resizable P–V Work &amp; Isothermal vs Adiabatic Labs</li>
+        <li>⚙️ 3D Cyclic Loop, 4-Stroke Carnot Engine &amp; Refrigerator COP Labs</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Work Race Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch11-thermo.html" class="btn-open b-purple">▶ Ch 11 खोलें (Start Ch 11)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#f59e0b;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 12 • ● LIVE NOW</span>
+        <h2>अणुगति सिद्धांत<span style="color:var(--amber);">Kinetic Theory of Gases</span></h2>
+      </div>
+      <ul>
+        <li>⚛️ 3D Gas Law, Molecular Pressure Box &amp; Resizable Maxwell Speed Lab</li>
+        <li>🎯 3D Molecular Modes (f=3/5/6/7), Gas Mixture γ &amp; Mean Free Path Labs</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + Dual-Gas Escape Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch12-ktg.html" class="btn-open b-orange">▶ Ch 12 खोलें (Start Ch 12)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#10b981;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 13 • ● LIVE NOW</span>
+        <h2>दोलन<span style="color:var(--green);">Oscillations &amp; SHM</span></h2>
+      </div>
+      <ul>
+        <li>🎯 3D SHM Phasor Circle, Synced x–v–a Phase &amp; Energy Parabola Labs</li>
+        <li>🕰️ 3D Spring Series/Parallel, Lift Pendulum &amp; Damped Resonance Labs</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Animation + T/12 Phasor Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch13-oscillations.html" class="btn-open b-green">▶ Ch 13 खोलें (Start Ch 13)</a>
+    </div>
+
+    <div class="ch-card" style="border-top-color:#0ea5e9;">
+      <div>
+        <span class="qa-tag">Class 11 • Ch 14 • ● LIVE NOW (Complete!)</span>
+        <h2>तरंगें<span>Waves</span></h2>
+      </div>
+      <ul>
+        <li>🌊 3D Transverse/Longitudinal Wave, Newton–Laplace &amp; Reflection Labs</li>
+        <li>🔊 3D Standing Waves, Open/Closed Organ Pipes &amp; LIVE Audible Beats Audio!</li>
+        <li>⏯️ Play/Pause + Timeline Scrubber on EVERY Lab + Resonance Tube Lab!</li>
+        <li>✅ 18 Tickable Sub-Topics + 6 NCERT + 6 NEET PYQs</li>
+      </ul>
+      <a href="c11-ch14-waves.html" class="btn-open b-blue">▶ Ch 14 खोलें (Start Ch 14)</a>
+    </div>
+  </div>
+
+  <div id="tab_soon" class="soon-panel">
+    <h2 id="soonTitle" style="color:var(--yellow);margin-bottom:8px;">Class 10 Physics — जल्द आ रहा है</h2>
+    <p style="color:var(--muted);">इसी स्मार्ट-क्लास फॉर्मेट (Live Labs + Bilingual Numericals + Visual Notes + Homework) में अगले चरण में जोड़ा जाएगा।</p>
+  </div>
+
+  <div class="feat-bar">
+    <div class="feat-item"><div class="feat-ico">☀️</div><div><strong>Day / Night + Font %</strong><br>ऊपर से थीम और टेक्स्ट साइज (70%–160%) तुरंत बदलें</div></div>
+    <div class="feat-item"><div class="feat-ico">✨</div><div><strong>Pen + Vanishing Laser</strong><br>नोट्स व फुल-स्क्रीन इमेज पर गायब होने वाला हाइलाइटर</div></div>
+    <div class="feat-item"><div class="feat-ico">🖼️</div><div><strong>Visual Notes &amp; Zoom</strong><br>अपनी नोट इमेज अपलोड करें और किसी भी बॉक्स को ⛶ ज़ूम करें</div></div>
+    <div class="feat-item"><div class="feat-ico">👑</div><div><strong>Admin Day-Lock &amp; Edit</strong><br>लॉगिन कर टेक्स्ट एडिट करें, नए प्रश्न जोड़ें और टॉपिक अनलॉक करें</div></div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'sc_home';
+  const GLOBAL_SEARCH_INDEX = [{"c": "9", "ch": "Class 9 - Motion (गति)", "f": "motion.html", "s": 0, "t": "Distance vs Displacement • Path Lab (दूरी व विस्थापन)", "k": "class 9 - motion (गति) distance vs displacement • path lab (दूरी व विस्थापन)"}, {"c": "9", "ch": "Class 9 - Motion (गति)", "f": "motion.html", "s": 1, "t": "Speed, Velocity & Speedometer Lab (चाल व वेग)", "k": "class 9 - motion (गति) speed, velocity & speedometer lab (चाल व वेग)"}, {"c": "9", "ch": "Class 9 - Motion (गति)", "f": "motion.html", "s": 2, "t": "Acceleration & Equations of Motion (त्वरण व गति समीकरण)", "k": "class 9 - motion (गति) acceleration & equations of motion (त्वरण व गति समीकरण)"}, {"c": "9", "ch": "Class 9 - Motion (गति)", "f": "motion.html", "s": 3, "t": "v-t & s-t Graphs Area Lab (ग्राफ क्षेत्रफल)", "k": "class 9 - motion (गति) v-t & s-t graphs area lab (ग्राफ क्षेत्रफल)"}, {"c": "9", "ch": "Class 9 - Motion (गति)", "f": "motion.html", "s": 4, "t": "Uniform Circular Motion Lab (एकसमान वृत्तीय गति)", "k": "class 9 - motion (गति) uniform circular motion lab (एकसमान वृत्तीय गति)"}, {"c": "9", "ch": "Class 9 - Force & Laws (बल व नियम)", "f": "force.html", "s": 0, "t": "Balanced & Unbalanced Force • Tug-of-War Lab (संतुलित बल)", "k": "class 9 - force & laws (बल व नियम) balanced & unbalanced force • tug-of-war lab (संतुलित बल)"}, {"c": "9", "ch": "Class 9 - Force & Laws (बल व नियम)", "f": "force.html", "s": 1, "t": "First Law & Inertia (जड़त्व का नियम)", "k": "class 9 - force & laws (बल व नियम) first law & inertia (जड़त्व का नियम)"}, {"c": "9", "ch": "Class 9 - Force & Laws (बल व नियम)", "f": "force.html", "s": 2, "t": "Second Law F=ma Cart Lab & Momentum (संवेग)", "k": "class 9 - force & laws (बल व नियम) second law f=ma cart lab & momentum (संवेग)"}, {"c": "9", "ch": "Class 9 - Force & Laws (बल व नियम)", "f": "force.html", "s": 3, "t": "Third Law & Gun Recoil Conservation of Momentum (क्रिया-प्रतिक्रिया)", "k": "class 9 - force & laws (बल व नियम) third law & gun recoil conservation of momentum (क्रिया-प्रतिक्रिया)"}, {"c": "9", "ch": "Class 9 - Gravitation (गुरुत्वाकर्षण)", "f": "gravitation.html", "s": 0, "t": "Universal Law of Gravitation • Inverse Square Lab (सार्वत्रिक गुरुत्वाकर्षण)", "k": "class 9 - gravitation (गुरुत्वाकर्षण) universal law of gravitation • inverse square lab (सार्वत्रिक गुरुत्वाकर्षण)"}, {"c": "9", "ch": "Class 9 - Gravitation (गुरुत्वाकर्षण)", "f": "gravitation.html", "s": 1, "t": "Free Fall, g & Earth vs Moon Weight Lab (मुक्त पतन व भार)", "k": "class 9 - gravitation (गुरुत्वाकर्षण) free fall, g & earth vs moon weight lab (मुक्त पतन व भार)"}, {"c": "9", "ch": "Class 9 - Gravitation (गुरुत्वाकर्षण)", "f": "gravitation.html", "s": 2, "t": "Thrust, Pressure & Archimedes Buoyancy Tank (उत्प्लावन व आर्किमिडीज)", "k": "class 9 - gravitation (गुरुत्वाकर्षण) thrust, pressure & archimedes buoyancy tank (उत्प्लावन व आर्किमिडीज)"}, {"c": "9", "ch": "Class 9 - Gravitation (गुरुत्वाकर्षण)", "f": "gravitation.html", "s": 3, "t": "Relative Density & Floatation (आपेक्षिक घनत्व)", "k": "class 9 - gravitation (गुरुत्वाकर्षण) relative density & floatation (आपेक्षिक घनत्व)"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 0, "t": "Class 1: कार्य क्या है? (What is Work?)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 1: कार्य क्या है? (what is work?) scientific concept of work • positive, negative &amp; zero work 🔬 live simulator: force, angle &amp; work lab c1: कार्य"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 1, "t": "Class 2: ऊर्जा और गतिज ऊर्जा (Energy &amp; Kinetic Energy)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 2: ऊर्जा और गतिज ऊर्जा (energy &amp; kinetic energy) capacity to do work • ke = ½mv² 🏎️ live simulator: mass &amp; speed vs ke c2: गतिज ऊर्जा"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 2, "t": "Class 3: स्थितिज ऊर्जा (Potential Energy = mgh)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 3: स्थितिज ऊर्जा (potential energy = mgh) energy due to position or shape • falling ball pe ↔ ke 🎢 live simulator: falling ball (pe ↔ ke) c3: स्थितिज ऊर्जा"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 3, "t": "Class 4: ऊर्जा संरक्षण का नियम (Conservation of Energy)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 4: ऊर्जा संरक्षण का नियम (conservation of energy) energy transformation • swinging pendulum 🕰️ live animation: pendulum energy conservation c4: ऊर्जा संरक्षण"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 4, "t": "Class 5: शक्ति और बिजली का बिल (Power &amp; kWh Unit)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 5: शक्ति और बिजली का बिल (power &amp; kwh unit) p = w / t • 1 hp = 746 w • 1 kwh = 3.6 × 10⁶ j 💡 home bijli bill simulator (₹7 / unit) c5: शक्ति-बिल"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 5, "t": "Class 6: हल किए गए NCERT संख्यात्मक प्रश्न (Solved Numericals)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 6: हल किए गए ncert संख्यात्मक प्रश्न (solved numericals) bilingual step-by-step solutions • work, ke &amp; kwh bill  c6: numericals"}, {"c": "9", "ch": "Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)", "f": "work-power-energy.html", "s": 7, "t": "Class 8: त्वरित अभ्यास क्विज़ (Quick Bilingual Quiz)", "k": "class 9 - work, power & energy (कार्य, ऊर्जा, शक्ति) class 8: त्वरित अभ्यास क्विज़ (quick bilingual quiz) work, power &amp; energy — exam ready mcqs  quiz"}, {"c": "9", "ch": "Class 9 - Sound (ध्वनि)", "f": "sound.html", "s": 0, "t": "Production & Propagation of Sound • Longitudinal Wave (ध्वनि संचरण)", "k": "class 9 - sound (ध्वनि) production & propagation of sound • longitudinal wave (ध्वनि संचरण)"}, {"c": "9", "ch": "Class 9 - Sound (ध्वनि)", "f": "sound.html", "s": 1, "t": "Pitch, Loudness & Live TV Speaker Wave Lab (तारत्व व प्रबलता)", "k": "class 9 - sound (ध्वनि) pitch, loudness & live tv speaker wave lab (तारत्व व प्रबलता)"}, {"c": "9", "ch": "Class 9 - Sound (ध्वनि)", "f": "sound.html", "s": 2, "t": "17.2 m Echo (with Audio), Reverberation & SONAR Lab (प्रतिध्वनि व सोनार)", "k": "class 9 - sound (ध्वनि) 17.2 m echo (with audio), reverberation & sonar lab (प्रतिध्वनि व सोनार)"}, {"c": "9", "ch": "Class 9 - Sound (ध्वनि)", "f": "sound.html", "s": 3, "t": "Human Ear & Ultrasound Applications (मानव कान व पराध्वनि)", "k": "class 9 - sound (ध्वनि) human ear & ultrasound applications (मानव कान व पराध्वनि)"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 0, "t": "Class 1: भौतिक राशियाँ, 7 SI मात्रक व कोण (SI Units, Radian &amp; Steradian)", "k": "class 11 ch 1 - units & measurements class 1: भौतिक राशियाँ, 7 si मात्रक व कोण (si units, radian &amp; steradian) fundamental vs derived • 7 si base units • plane angle (rad) &amp; solid angle (sr) 🍦 3d cartoon lab: plane angle (2d) vs solid angle (3d cone) c1: si मात्रक-कोण"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 1, "t": "Class 2: वर्नियर कैलिपर्स, स्क्रू गेज व लंबन विधि (Practical Instruments)", "k": "class 11 ch 1 - units & measurements class 2: वर्नियर कैलिपर्स, स्क्रू गेज व लंबन विधि (practical instruments) vernier callipers (0.01 cm) • screw gauge (0.01 mm) • zero error • parallax method 🔬 3-in-1 practical &amp; 3d parallax simulator c2: vernier-screw"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 2, "t": "Class 3: सार्थक अंक, पूर्णांकन व कोटिमान (Significant Figures &amp; Rounding)", "k": "class 11 ch 1 - units & measurements class 3: सार्थक अंक, पूर्णांकन व कोटिमान (significant figures &amp; rounding) 5 golden ncert rules • even/odd rule for 5 • addition vs multiplication rules 🔢 live significant figures digit-by-digit analyzer c3: सार्थक अंक"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 3, "t": "Class 4: यथार्थता, परिशुद्धता और त्रुटियों का संयोजन (Errors in Measurement)", "k": "class 11 ch 1 - units & measurements class 4: यथार्थता, परिशुद्धता और त्रुटियों का संयोजन (errors in measurement) accuracy vs precision • systematic &amp; random errors • propagation of errors 🎯 interactive dartboard &amp; power-law error lab c4: त्रुटियाँ (errors)"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 4, "t": "Class 5: विमाएँ और विमीय सूत्र (Dimensions &amp; Dimensional Formulae)", "k": "class 11 ch 1 - units & measurements class 5: विमाएँ और विमीय सूत्र (dimensions &amp; dimensional formulae) [mᵃ lᵇ tᶜ] • golden same-dimension pairs • master neet/board explorer 🧱 interactive dimensional formula explorer (16 quantities) c5: विमीय सूत्र"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 5, "t": "Class 6: विमीय विश्लेषण के 3 उपयोग व Dynamic Resizable Graph Lab", "k": "class 11 ch 1 - units & measurements class 6: विमीय विश्लेषण के 3 उपयोग व dynamic resizable graph lab homogeneity • formula check • unit conversion • derivation + customizable x/y axis graph 📈 live 3d pendulum + dynamic resizable axis graph (t² vs l) c6: विमीय उपयोग-ग्राफ"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with Live Visual Simulator)", "k": "class 11 ch 1 - units & measurements class 8: neet / jee foundation विशेष प्रश्न (with live visual simulator) high-yield pyq numericals • step-by-step tricks • 3d sphere error lab  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 1 - Units & Measurements", "f": "c11-ch1-units.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 1 - units & measurements class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 1: units &amp; measurements — interactive assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 0, "t": "Class 1: निर्देश तंत्र, पथ की लंबाई, विस्थापन तथा औसत चाल–वेग", "k": "class 11 ch 2 - motion in a straight line class 1: निर्देश तंत्र, पथ की लंबाई, विस्थापन तथा औसत चाल–वेग frame of reference • path length vs displacement • harmonic vs arithmetic mean speed 🚗 3d cartoon road lab: forward + reverse path vs displacement c1: पथ-विस्थापन"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 1, "t": "Class 2: तात्क्षणिक वेग, त्वरण व भौतिकी का कलन टूलकिट (Calculus in Physics)", "k": "class 11 ch 2 - motion in a straight line class 2: तात्क्षणिक वेग, त्वरण व भौतिकी का कलन टूलकिट (calculus in physics) v = dx/dt • a = dv/dt = v·dv/dx • secant → tangent limit + resizable axis lab 📐 interactive calculus limit lab: secant (δx/δt) → tangent (dx/dt) c2: तात्क्षणिक-कलन"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 2, "t": "Class 3: गति का ग्राफीय विश्लेषण (Triple-Synced x-t, v-t, a-t Graph Lab)", "k": "class 11 ch 2 - motion in a straight line class 3: गति का ग्राफीय विश्लेषण (triple-synced x-t, v-t, a-t graph lab) slope &amp; area rules • live animated car synced with all 3 graphs + resizable x/y axes 🎬 triple-synced x-t, v-t, a-t graph + 3d car motion lab c3: 3-graph lab"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 3, "t": "Class 4: गति के 3 समीकरण (कलन विधि), Sₙ तथा अवरोधन दूरी (Stopping Distance)", "k": "class 11 ch 2 - motion in a straight line class 4: गति के 3 समीकरण (कलन विधि), sₙ तथा अवरोधन दूरी (stopping distance) calculus derivation (5 marks) • nth second distance • reaction &amp; braking distance lab 🛑 3d highway braking &amp; stopping distance simulator c4: 3 समीकरण-ब्रेक"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 4, "t": "Class 5: गुरुत्व के अधीन गति — मुक्त पतन व ऊर्ध्वाधर प्रक्षेपण (Free Fall)", "k": "class 11 ch 2 - motion in a straight line class 5: गुरुत्व के अधीन गति — मुक्त पतन व ऊर्ध्वाधर प्रक्षेपण (free fall) sign convention (±g) • galileo's 1:3:5:7 odd ratio • 3d tower drop/throw + dynamic graph 🏢 3d cartoon tower gravity lab + resizable height-time graph c5: मुक्त पतन"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 5, "t": "Class 6: एक-विमीय आपेक्षिक वेग (Relative Velocity in 1D — Overtaking &amp; Trains)", "k": "class 11 ch 2 - motion in a straight line class 6: एक-विमीय आपेक्षिक वेग (relative velocity in 1d — overtaking &amp; trains) v_ab = v_a − v_b • same vs opposite direction • 3d dual-track chase + x-t meeting graph 🚓 3d dual-track chase / train crossing + dynamic x-t graph c6: आपेक्षिक वेग"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Water-Tap Drop Lab)", "k": "class 11 ch 2 - motion in a straight line class 8: neet / jee foundation विशेष प्रश्न (with 3d water-tap drop lab) high-yield kinematics pyqs • shortcuts • interactive galileo 1:3:5:7 tap simulator  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 2 - Motion in a Straight Line", "f": "c11-ch2-motion1d.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 2 - motion in a straight line class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 2: motion in a straight line — interactive assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 0, "t": "Class 1: अदिश व सदिश राशियाँ, त्रिभुज व समांतर चतुर्भुज नियम (Vectors &amp; Addition)", "k": "class 11 ch 3 - motion in a plane class 1: अदिश व सदिश राशियाँ, त्रिभुज व समांतर चतुर्भुज नियम (vectors &amp; addition) scalars vs vectors • unit vectors (î, ĵ, k̂) • parallelogram law &amp; vector subtraction 📐 interactive parallelogram vector addition / subtraction lab c1: सदिश-योग"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 1, "t": "Class 2: सदिश वियोजन (Resolution), अदिश (Dot) व सदिश (Cross) गुणनफल", "k": "class 11 ch 3 - motion in a plane class 2: सदिश वियोजन (resolution), अदिश (dot) व सदिश (cross) गुणनफल rectangular components (a cos θ, a sin θ) • dot product (work) • cross product (torque &amp; area) ⚡ interactive resolution + dot projection &amp; cross area visualizer c2: घटक-गुणन"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 2, "t": "Class 3: समतल में गति, नदी–नाव तथा वर्षा–छाता समस्याएँ (2D Relative Motion)", "k": "class 11 ch 3 - motion in a plane class 3: समतल में गति, नदी–नाव तथा वर्षा–छाता समस्याएँ (2d relative motion) 2d vectors (r⃗, v⃗, a⃗) • river-boat (shortest time vs shortest path) • rain-man umbrella 🚣☔ 3d cartoon 2d relative motion lab (river-boat &amp; rain-man) c3: नदी-वर्षा 2d"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 3, "t": "Class 4: प्रक्षेप्य गति — परवलय पथ, T, H, R व 45° नियम (Oblique Projectile)", "k": "class 11 ch 3 - motion in a plane class 4: प्रक्षेप्य गति — परवलय पथ, t, h, r व 45° नियम (oblique projectile) parabola proof (5 marks) • t, h, r formulas • complementary angles • dynamic resizable axes 🚀 3d cartoon cannon projectile lab (dynamic resizable x/y axes) c4: प्रक्षेप्य गति"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 4, "t": "Class 5: ऊँचाई से क्षैतिज प्रक्षेप्य — विमान से पैकेट गिराना (Horizontal Projectile)", "k": "class 11 ch 3 - motion in a plane class 5: ऊँचाई से क्षैतिज प्रक्षेप्य — विमान से पैकेट गिराना (horizontal projectile) cliff / rescue plane drop • t = √(2h/g) • r = u√(2h/g) • pilot frame paradox lab ✈️ 3d cartoon rescue plane drop lab (resizable x/y axes) c5: क्षैतिज प्रक्षेप्य"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 5, "t": "Class 6: एकसमान व असमान वृत्तीय गति (Uniform &amp; Non-Uniform Circular Motion)", "k": "class 11 ch 3 - motion in a plane class 6: एकसमान व असमान वृत्तीय गति (uniform &amp; non-uniform circular motion) v = rω • centripetal acceleration (a_c = v²/r = ω²r) • net acceleration a_net = √(a_c² + a_t²) 🌀 3d circular motion live vector simulator (v⃗, a_c, a_t, a_net) c6: वृत्तीय गति"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D R = nH &amp; Complementary Lab)", "k": "class 11 ch 3 - motion in a plane class 8: neet / jee foundation विशेष प्रश्न (with 3d r = nh &amp; complementary lab) high-yield 2d kinematics &amp; projectile pyqs • r tan θ = 4h visual proof  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 3 - Motion in a Plane", "f": "c11-ch3-motion2d.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 3 - motion in a plane class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 3: motion in a plane — interactive assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 0, "t": "Class 1: जड़त्व, न्यूटन के 3 नियम, संवेग तथा आवेग (Newton's Laws &amp; Impulse)", "k": "class 11 ch 4 - laws of motion class 1: जड़त्व, न्यूटन के 3 नियम, संवेग तथा आवेग (newton's laws &amp; impulse) inertia • f = dp/dt = ma • impulse j = f·δt = δp • interactive play/pause + scrubber lab 🏏 3d cricket bat–ball impulse &amp; resizable f–t graph lab c1: नियम-आवेग"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 1, "t": "Class 2: संवेग संरक्षण (बंदूक/रॉकेट) तथा लिफ्ट में आभासी भार (Apparent Weight)", "k": "class 11 ch 4 - laws of motion class 2: संवेग संरक्षण (बंदूक/रॉकेट) तथा लिफ्ट में आभासी भार (apparent weight) law of conservation of momentum • recoil velocity • lift scale (g+a, g−a, free fall = 0) 🛗🔫 3d cartoon lift &amp; gun recoil simulator c2: संवेग-लिफ्ट"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 2, "t": "Class 3: मुक्त पिंड आरेख (FBD), संतुलन व एटवुड पुली मशीन (Atwood &amp; Pulley)", "k": "class 11 ch 4 - laws of motion class 3: मुक्त पिंड आरेख (fbd), संतुलन व एटवुड पुली मशीन (atwood &amp; pulley) lami's theorem • tension in strings • atwood machine &amp; table–pulley fbd lab ⚙️ 3d pulley &amp; live fbd force-arrow simulator c3: fbd-पुली"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 3, "t": "Class 4: घर्षण बल — स्थैतिक, सीमांत, गतिक व लोटनिक घर्षण (Friction &amp; f–F Graph)", "k": "class 11 ch 4 - laws of motion class 4: घर्षण बल — स्थैतिक, सीमांत, गतिक व लोटनिक घर्षण (friction &amp; f–f graph) static (self-adjusting) • limiting (μₛn) • kinetic (μₖn) • dynamic resizable f vs f graph 📦 3d push-box &amp; dynamic resizable friction graph (f vs f) c4: घर्षण (friction)"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 4, "t": "Class 5: आनत तल (Inclined Plane), घर्षण कोण व विराम कोण (Angle of Repose)", "k": "class 11 ch 4 - laws of motion class 5: आनत तल (inclined plane), घर्षण कोण व विराम कोण (angle of repose) mg sin θ vs mg cos θ • angle of repose (tan θ_r = μₛ) • interactive ramp scrubber lab ⛰️ 3d inclined plane fbd &amp; angle-of-repose simulator c5: आनत तल"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 5, "t": "Class 6: वृत्ताकार मोड़ पर कार की गति व सड़कों का बंकन (Banking of Roads)", "k": "class 11 ch 4 - laws of motion class 6: वृत्ताकार मोड़ पर कार की गति व सड़कों का बंकन (banking of roads) level road (√μrg) • banked road optimum speed (√rg tan θ) • max safe speed v_max 🏎️ 3d banked road cross-section + car turning skid lab c6: सड़क बंकन"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D 3-Block Contact Lab)", "k": "class 11 ch 4 - laws of motion class 8: neet / jee foundation विशेष प्रश्न (with 3d 3-block contact lab) high-yield laws of motion pyqs • 3-block contact force visualizer (play/pause + scrubber)  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 4 - Laws of Motion", "f": "c11-ch4-laws.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 4 - laws of motion class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 4: laws of motion — interactive assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 0, "t": "Class 1: नियत व परिवर्ती बल द्वारा कार्य (Work by Constant &amp; Variable Force)", "k": "class 11 ch 5 - work, energy & power class 1: नियत व परिवर्ती बल द्वारा कार्य (work by constant &amp; variable force) w = f⃗·s⃗ = fs cos θ • variable force w = ∫ f(x) dx = area under f–x graph 📈 3d variable force &amp; resizable f–x area integrator lab c1: कार्य-परिवर्ती बल"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 1, "t": "Class 2: गतिज ऊर्जा, संवेग संबंध तथा कार्य–ऊर्जा प्रमेय (Work–Energy Theorem)", "k": "class 11 ch 5 - work, energy & power class 2: गतिज ऊर्जा, संवेग संबंध तथा कार्य–ऊर्जा प्रमेय (work–energy theorem) ke = ½mv² = p²/(2m) • w_net = δke (calculus proof) • rough floor energy audit lab ⚡ 3d work–energy theorem live audit lab (w_app + w_fric = δke) c2: कार्य-ऊर्जा प्रमेय"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 2, "t": "Class 3: संरक्षी बल, स्थितिज ऊर्जा तथा स्प्रिंग की प्रत्यास्थ ऊर्जा (Spring PE Lab)", "k": "class 11 ch 5 - work, energy & power class 3: संरक्षी बल, स्थितिज ऊर्जा तथा स्प्रिंग की प्रत्यास्थ ऊर्जा (spring pe lab) f = −du/dx • equilibrium types • hooke's law f = −kx &amp; u = ½kx² + play/pause scrubber 🌀 3d spring–mass oscillator + resizable u(x) parabola &amp; pe↔ke bars c3: संरक्षी-स्प्रिंग"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 3, "t": "Class 4: ऊर्ध्वाधर वृत्त में गति (Motion in a Vertical Circle — Loop-the-Loop)", "k": "class 11 ch 5 - work, energy & power class 4: ऊर्ध्वाधर वृत्त में गति (motion in a vertical circle — loop-the-loop) critical speeds (√5gr, √3gr, √gr) • tension t_a − t_c = 6mg • play/pause + angle scrubber 🎢 3d vertical circle loop-the-loop &amp; live tension lab c4: ऊर्ध्वाधर वृत्त"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 4, "t": "Class 5: शक्ति, दक्षता तथा नियत शक्ति से गति (Power &amp; Constant-Power Motion)", "k": "class 11 ch 5 - work, energy & power class 5: शक्ति, दक्षता तथा नियत शक्ति से गति (power &amp; constant-power motion) p = w/t = f⃗·v⃗ • efficiency η = p_out/p_in • constant power: v ∝ t^(1/2), s ∝ t^(3/2) 🚗 3d constant-power vehicle &amp; resizable v–t, s–t graph lab c5: शक्ति (power)"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 5, "t": "Class 6: संघट्ट — प्रत्यास्थ, अप्रत्यास्थ व 2D टक्कर (Elastic &amp; Inelastic Collisi", "k": "class 11 ch 5 - work, energy & power class 6: संघट्ट — प्रत्यास्थ, अप्रत्यास्थ व 2d टक्कर (elastic &amp; inelastic collisions) restitution (e) • 1d elastic formulas (5-mark proof) • momentum &amp; ke conservation lab 🎱 3d elastic &amp; inelastic collision simulator (e = 0 to 1) c6: संघट्ट (collisions)"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Bouncing Ball Restitution Lab)", "k": "class 11 ch 5 - work, energy & power class 8: neet / jee foundation विशेष प्रश्न (with 3d bouncing ball restitution lab) high-yield wep &amp; collision pyqs • interactive hₙ = e²ⁿh &amp; total distance simulator  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 5 - Work, Energy & Power", "f": "c11-ch5-wep.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 5 - work, energy & power class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 5: work, energy &amp; power — interactive assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 0, "t": "Class 1: द्रव्यमान केंद्र (Center of Mass) व बाह्य बल में इसकी गति", "k": "class 11 ch 6 - rotational motion class 1: द्रव्यमान केंद्र (center of mass) व बाह्य बल में इसकी गति x_cm = ∑mᵢxᵢ/m • two-particle ratio (m₁r₁ = m₂r₂) • man-on-boat com fixed lab ⚖️🚣 3d center-of-mass seesaw &amp; man-on-boat lab c1: द्रव्यमान केंद्र"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 1, "t": "Class 2: घूर्णी गतिकी, बल आघूर्ण (Torque) तथा दृढ़ पिंड का संतुलन", "k": "class 11 ch 6 - rotational motion class 2: घूर्णी गतिकी, बल आघूर्ण (torque) तथा दृढ़ पिंड का संतुलन ω = ω₀ + αt • τ⃗ = r⃗ × f⃗ = rf sin θ • couple &amp; mechanical equilibrium 🔧 3d spanner / wrench torque lab (f, r, θ &amp; live rotation) c2: बल आघूर्ण (torque)"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 2, "t": "Class 3: जड़त्व आघूर्ण (Moment of Inertia), घूर्णन त्रिज्या व अक्ष प्रमेय", "k": "class 11 ch 6 - rotational motion class 3: जड़त्व आघूर्ण (moment of inertia), घूर्णन त्रिज्या व अक्ष प्रमेय i = ∑mᵢrᵢ² = mk² • parallel (i_cm + md²) &amp; perpendicular (i_x + i_y) theorems 🔄 3d moment of inertia &amp; parallel-axis shifter (i = i_cm + md²) c3: जड़त्व आघूर्ण (mi)"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 3, "t": "Class 4: घूर्णी गतिकी (τ = Iα), घूर्णी गतिज ऊर्जा व फ्लाईव्हील (Flywheel Lab)", "k": "class 11 ch 6 - rotational motion class 4: घूर्णी गतिकी (τ = iα), घूर्णी गतिज ऊर्जा व फ्लाईव्हील (flywheel lab) τ = iα proof • k_rot = ½iω² • power p = τω • linear vs rotational analogy ⚙️ 3d flywheel &amp; rope-pull dynamics simulator (τ = fr = iα) c4: τ=iα व फ्लाईव्हील"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 4, "t": "Class 5: कोणीय संवेग (Angular Momentum) व संरक्षण का नियम (Ice-Skater Lab)", "k": "class 11 ch 6 - rotational motion class 5: कोणीय संवेग (angular momentum) व संरक्षण का नियम (ice-skater lab) l⃗ = r⃗ × p⃗ = iω⃗ • τ⃗ = dl⃗/dt • i₁ω₁ = i₂ω₂ (ke = l²/2i increases!) ⛸️ 3d rotating turntable / ice-skater conservation of l lab c5: कोणीय संवेग"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 5, "t": "Class 6: शुद्ध लोटनिक गति (Pure Rolling) व महान लोटनिक दौड़ (Rolling Race!)", "k": "class 11 ch 6 - rotational motion class 6: शुद्ध लोटनिक गति (pure rolling) व महान लोटनिक दौड़ (rolling race!) v_cm = rω • k_tot = ½mv²(1 + k²/r²) • incline acceleration a = g sin θ / (1 + k²/r²) 🏁 3d great rolling race: solid sphere vs disc vs hollow sphere vs ring c6: लोटनिक गति"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Cut-Out Cavity COM Lab)", "k": "class 11 ch 6 - rotational motion class 8: neet / jee foundation विशेष प्रश्न (with 3d cut-out cavity com lab) high-yield rotational mechanics pyqs • interactive cavity com shift (−r/6) lab  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 6 - Rotational Motion", "f": "c11-ch6-rotational.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 6 - rotational motion class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 6: system of particles &amp; rotational motion — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 0, "t": "Class 1: केप्लर के ग्रहों की गति के तीनों नियम (Kepler's Laws of Planetary Motion)", "k": "class 11 ch 7 - gravitation class 1: केप्लर के ग्रहों की गति के तीनों नियम (kepler's laws of planetary motion) law of orbits (ellipse) • law of areas (da/dt = l/2m) • law of periods (t² ∝ a³) 🪐 3d elliptical kepler orbit &amp; equal-area sweeper lab c1: केप्लर नियम"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 1, "t": "Class 2: न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम व शून्य बिंदु (Null Point Lab)", "k": "class 11 ch 7 - gravitation class 2: न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम व शून्य बिंदु (null point lab) f = gm₁m₂/r² • vector form • superposition • earth–moon null point explorer 🧲 3d two-body gravity &amp; null-point explorer c2: न्यूटन नियम-null"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 2, "t": "Class 3: गुरुत्वीय त्वरण g का मान व ऊँचाई, गहराई तथा घूर्णन से परिवर्तन", "k": "class 11 ch 7 - gravitation class 3: गुरुत्वीय त्वरण g का मान व ऊँचाई, गहराई तथा घूर्णन से परिवर्तन g = gm/r² = (4/3)πρgr • altitude g_h • depth g_d • earth rotation + dynamic g vs r graph 🌍 3d earth probe &amp; dynamic resizable g vs r graph (center → space) c3: g में परिवर्तन"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 3, "t": "Class 4: गुरुत्वीय क्षेत्र, गुरुत्वीय विभव (V) व स्थितिज ऊर्जा (U = −GMm/r)", "k": "class 11 ch 7 - gravitation class 4: गुरुत्वीय क्षेत्र, गुरुत्वीय विभव (v) व स्थितिज ऊर्जा (u = −gmm/r) v = −gm/r • u = −gmm/r • exact lifting work δu = mgh/(1 + h/r) • potential well lab 🕳️ 3d gravity potential well (u = −gmm/r) &amp; exact work audit lab c4: विभव-स्थितिज ऊर्जा"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 4, "t": "Class 5: पलायन वेग (Escape Velocity = 11.2 km/s) व ब्लैक होल त्रिज्या", "k": "class 11 ch 7 - gravitation class 5: पलायन वेग (escape velocity = 11.2 km/s) व ब्लैक होल त्रिज्या v_e = √(2gm/r) = √(2gr) • residual speed √(v²−v_e²) • 3d planet rocket launch lab 🚀 3d escape velocity rocket launch lab (earth / moon / mars) c5: पलायन वेग"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 5, "t": "Class 6: कृत्रिम उपग्रह — कक्षीय वेग, ऊर्जा, भू-स्थायी उपग्रह व भारहीनता", "k": "class 11 ch 7 - gravitation class 6: कृत्रिम उपग्रह — कक्षीय वेग, ऊर्जा, भू-स्थायी उपग्रह व भारहीनता v_o = √(gm/r) • v_e = √2 v_o • e = −k = u/2 • geostationary (36,000 km) &amp; polar orbits 🛰️ 3d earth satellite orbit &amp; live k : u : e energy bar lab c6: उपग्रह-ऊर्जा"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Dual-Satellite Kepler Lab)", "k": "class 11 ch 7 - gravitation class 8: neet / jee foundation विशेष प्रश्न (with 3d dual-satellite kepler lab) high-yield gravitation pyqs • interactive r₁ vs r₂ orbital period &amp; speed comparator  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 7 - Gravitation", "f": "c11-ch7-gravitation.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 7 - gravitation class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 7: gravitation — part 1 final assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 0, "t": "Class 1: प्रत्यास्थता, सुघट्यता, प्रतिबल (Stress) तथा विकृति (Strain)", "k": "class 11 ch 8 - mechanical properties of solids class 1: प्रत्यास्थता, सुघट्यता, प्रतिबल (stress) तथा विकृति (strain) spring-ball atomic model • longitudinal, shearing &amp; hydraulic stress/strain lab ⚛️ 3d atomic spring-ball lattice deformer lab c1: प्रतिबल-विकृति"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 1, "t": "Class 2: हुक का नियम (Hooke's Law) व प्रतिबल–विकृति वक्र (Stress–Strain Curve)", "k": "class 11 ch 8 - mechanical properties of solids class 2: हुक का नियम (hooke's law) व प्रतिबल–विकृति वक्र (stress–strain curve) proportional limit (a) • yield point (b) • ultimate strength (d) • ductile vs brittle vs elastomer 📈 interactive stress–strain curve &amp; specimen fracture lab c2: हुक-ग्राफ"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 2, "t": "Class 3: यंग प्रत्यास्थता गुणांक (Young's Modulus Y) व सर्ल का उपकरण", "k": "class 11 ch 8 - mechanical properties of solids class 3: यंग प्रत्यास्थता गुणांक (young's modulus y) व सर्ल का उपकरण y = fl/(aδl) = mgl/(πr²δl) • steel vs copper vs rubber • 3d searle's apparatus lab 🔬 3d searle's wire stretching &amp; load–extension graph lab c3: यंग गुणांक (y)"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 3, "t": "Class 4: अपरूपण गुणांक (G), आयतन गुणांक (B) तथा प्वासों अनुपात (Poisson's Ratio)", "k": "class 11 ch 8 - mechanical properties of solids class 4: अपरूपण गुणांक (g), आयतन गुणांक (b) तथा प्वासों अनुपात (poisson's ratio) g = f/(aθ) • b = −δp/(δv/v) • compressibility k = 1/b • y = 2g(1+σ) = 3b(1−2σ) 🔷🌊 3d shear cube (g) &amp; deep-sea bulk compression (b) lab c4: g, b व प्वासों σ"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 4, "t": "Class 5: प्रत्यास्थ स्थितिज ऊर्जा (u = ½σε) तथा ऊष्मीय प्रतिबल (Thermal Stress)", "k": "class 11 ch 8 - mechanical properties of solids class 5: प्रत्यास्थ स्थितिज ऊर्जा (u = ½σε) तथा ऊष्मीय प्रतिबल (thermal stress) elastic energy density proof • 50% heat loss rule • clamped rod thermal force f = yaαδt ⚡🔥 3d elastic energy area &amp; thermal stress clamped rod lab c5: ऊर्जा-ऊष्मीय प्रतिबल"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 5, "t": "Class 6: प्रत्यास्थता के अभियांत्रिकी अनुप्रयोग (I-Beam, Crane Rope &amp; Mountains)", "k": "class 11 ch 8 - mechanical properties of solids class 6: प्रत्यास्थता के अभियांत्रिकी अनुप्रयोग (i-beam, crane rope &amp; mountains) beam bending δ = wl³/(4ybd³) • i-section girders • max mountain height (~10 km) 🌉 3d bridge beam sagging simulator (flat vs on-edge vs i-beam) c6: i-बीम व पुल"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Composite &amp; Self-Weight Wire", "k": "class 11 ch 8 - mechanical properties of solids class 8: neet / jee foundation विशेष प्रश्न (with 3d composite &amp; self-weight wire lab) high-yield elasticity pyqs • interactive series wire &amp; self-weight elongation lab  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 8 - Mechanical Properties of Solids", "f": "c11-ch8-solids.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 8 - mechanical properties of solids class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 8: mechanical properties of solids — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 0, "t": "Class 1: तरल दाब, गहराई का प्रभाव, पास्कल का नियम व हाइड्रोलिक लिफ्ट", "k": "class 11 ch 9 - mechanical properties of fluids class 1: तरल दाब, गहराई का प्रभाव, पास्कल का नियम व हाइड्रोलिक लिफ्ट p = p_a + ρgh • hydrostatic paradox • pascal's law (f₂/a₂ = f₁/a₁) • u-tube manometer 🚗🧪 3d hydraulic car lift &amp; u-tube manometer lab c1: पास्कल-दाब"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 1, "t": "Class 2: धारा रेखीय व विक्षुब्ध प्रवाह, अविरतता समीकरण तथा रेनॉल्ड्स संख्या", "k": "class 11 ch 9 - mechanical properties of fluids class 2: धारा रेखीय व विक्षुब्ध प्रवाह, अविरतता समीकरण तथा रेनॉल्ड्स संख्या streamline vs turbulent • equation of continuity (a₁v₁ = a₂v₂) • reynolds number (r_e) 🚰 3d pipe continuity &amp; live particle flow simulator (a₁v₁ = a₂v₂) c2: अविरतता-प्रवाह"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 2, "t": "Class 3: बरनौली का प्रमेय (Bernoulli), वेंचुरीमापी तथा टॉरिसेली का बहिःस्राव नियम", "k": "class 11 ch 9 - mechanical properties of fluids class 3: बरनौली का प्रमेय (bernoulli), वेंचुरीमापी तथा टॉरिसेली का बहिःस्राव नियम p + ½ρv² + ρgh = const (5-mark proof) • venturimeter • torricelli v = √2gh &amp; max range 🌊💦 3d venturi manometer pipe &amp; torricelli tank range lab c3: बरनौली-टॉरिसेली"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 3, "t": "Class 4: श्यानता (Viscosity), स्टोक का नियम तथा सीमांत वेग (Terminal Velocity)", "k": "class 11 ch 9 - mechanical properties of fluids class 4: श्यानता (viscosity), स्टोक का नियम तथा सीमांत वेग (terminal velocity) f = −ηa(dv/dx) • stokes f = 6πηrv • terminal speed v_t = 2r²(ρ−σ)g/(9η) + resizable v–t graph 🍯 3d viscous jar falling ball + dynamic resizable v–t terminal velocity lab c4: श्यानता-स्टोक"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 4, "t": "Class 5: पृष्ठ तनाव (Surface Tension), पृष्ठ ऊर्जा व आधिक्य दाब (Excess Pressure)", "k": "class 11 ch 9 - mechanical properties of fluids class 5: पृष्ठ तनाव (surface tension), पृष्ठ ऊर्जा व आधिक्य दाब (excess pressure) s = f/l = e/δa • drop (2s/r) vs soap bubble (4s/r) • connected dual bubbles paradox lab 🫧 3d connected soap bubbles paradox &amp; wire-frame film lab c5: पृष्ठ तनाव"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 5, "t": "Class 6: स्पर्श कोण (Angle of Contact) तथा केशिकत्व — आरोहण सूत्र (Capillary Rise)", "k": "class 11 ch 9 - mechanical properties of fluids class 6: स्पर्श कोण (angle of contact) तथा केशिकत्व — आरोहण सूत्र (capillary rise) concave (θ &lt; 90°) vs convex (θ &gt; 90°) • ascent formula h = 2s cos θ/(ρgr) • zurin's law 🌡️ 3d capillary tube rise/fall lab (water vs mercury • zurin's law) c6: केशिकत्व (capillarity)"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Drop Split &amp; Coalesce Lab)", "k": "class 11 ch 9 - mechanical properties of fluids class 8: neet / jee foundation विशेष प्रश्न (with 3d drop split &amp; coalesce lab) high-yield fluid mechanics pyqs • interactive n^(1/3) energy &amp; n^(2/3) terminal speed lab  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 9 - Mechanical Properties of Fluids", "f": "c11-ch9-fluids.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 9 - mechanical properties of fluids class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 9: mechanical properties of fluids — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 0, "t": "Class 1: ताप पैमाने, ऊष्मीय प्रसार (α, β, γ) व जल का असंगत प्रसार (4°C)", "k": "class 11 ch 10 - thermal properties of matter class 1: ताप पैमाने, ऊष्मीय प्रसार (α, β, γ) व जल का असंगत प्रसार (4°c) c/5 = (f−32)/9 • α : β : γ = 1 : 2 : 3 • bimetallic strip &amp; frozen lake 4°c lab 🌡️🐟 3d bimetallic strip &amp; anomalous water 4°c density lab c1: ताप व प्रसार"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 1, "t": "Class 2: विशिष्ट ऊष्मा धारिता (Specific Heat) तथा कैलोरीमिति (Calorimetry)", "k": "class 11 ch 10 - thermal properties of matter class 2: विशिष्ट ऊष्मा धारिता (specific heat) तथा कैलोरीमिति (calorimetry) q = mcδt • molar specific heat (c_p, c_v) • principle of calorimetry (heat lost = heat gained) 🧪 3d calorimetry mixing chamber &amp; equilibrium convergence lab c2: कैलोरीमिति"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 2, "t": "Class 3: अवस्था परिवर्तन, गुप्त ऊष्मा (Latent Heat), पुनर्हिमायन व तापन वक्र", "k": "class 11 ch 10 - thermal properties of matter class 3: अवस्था परिवर्तन, गुप्त ऊष्मा (latent heat), पुनर्हिमायन व तापन वक्र q = ml • l_f = 80 cal/g • l_v = 540 cal/g • regelation • interactive phase heating curve 🧊💧💨 3d ice → water → steam phase change &amp; resizable heating curve c3: गुप्त ऊष्मा"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 3, "t": "Class 4: ऊष्मा स्थानांतरण — चालन (Conduction), ऊष्मीय प्रतिरोध व संयुक्त छड़ें", "k": "class 11 ch 10 - thermal properties of matter class 4: ऊष्मा स्थानांतरण — चालन (conduction), ऊष्मीय प्रतिरोध व संयुक्त छड़ें fourier's law h = kaδt/l • thermal resistance r = l/ka • series &amp; parallel composite rods 🔥❄️ 3d composite rod thermal conduction &amp; junction temp lab c4: ऊष्मा चालन"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 4, "t": "Class 5: ऊष्मीय विकिरण, किरचॉफ नियम, वीन विस्थापन नियम तथा स्टीफन नियम", "k": "class 11 ch 10 - thermal properties of matter class 5: ऊष्मीय विकिरण, किरचॉफ नियम, वीन विस्थापन नियम तथा स्टीफन नियम blackbody • kirchhoff (e = a) • wien's law (λ_m t = b) • stefan–boltzmann (h = eσat⁴) 🌟 3d glowing star color &amp; resizable wien blackbody spectrum lab c5: विकिरण-स्टीफन"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 5, "t": "Class 6: न्यूटन का शीतलन नियम (Newton's Law of Cooling) व प्रैक्टिकल ग्राफ", "k": "class 11 ch 10 - thermal properties of matter class 6: न्यूटन का शीतलन नियम (newton's law of cooling) व प्रैक्टिकल ग्राफ −dt/dt = k(t − t₀) • derivation from stefan's law • average form shortcut &amp; coffee lab ☕ 3d hot coffee cup &amp; resizable exponential cooling curve lab c6: न्यूटन शीतलन"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Ice + Steam Mixing Lab)", "k": "class 11 ch 10 - thermal properties of matter class 8: neet / jee foundation विशेष प्रश्न (with 3d ice + steam mixing lab) high-yield thermal physics pyqs • interactive 0°c ice + 100°c steam final state solver  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 10 - Thermal Properties of Matter", "f": "c11-ch10-thermal.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 10 - thermal properties of matter class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 10: thermal properties of matter — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 0, "t": "Class 1: ऊष्मीय साम्य, शून्यवाँ नियम, आंतरिक ऊर्जा तथा प्रथम नियम (First Law)", "k": "class 11 ch 11 - thermodynamics class 1: ऊष्मीय साम्य, शून्यवाँ नियम, आंतरिक ऊर्जा तथा प्रथम नियम (first law) zeroth law (temp) • internal energy u (state function) • δq = δu + pδv + 3d piston lab 🔥 3d gas piston–cylinder first law audit lab (δq = δu + w) c1: शून्यवाँ-प्रथम नियम"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 1, "t": "Class 2: मेयर संबंध (C_p − C_v = R) तथा समदाबी, समआयतनी व समतापी प्रक्रम", "k": "class 11 ch 11 - thermodynamics class 2: मेयर संबंध (c_p − c_v = r) तथा समदाबी, समआयतनी व समतापी प्रक्रम mayer's 5-mark proof • isobaric • isochoric (w=0) • isothermal (w = nrt ln v₂/v₁) + resizable p–v lab 📈 interactive resizable p–v work area lab (w = ∫p dv) c2: मेयर-समतापी"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 2, "t": "Class 3: रुद्धोष्म प्रक्रम (Adiabatic Process) — समीकरण, कार्य व समतापी से तुलना", "k": "class 11 ch 11 - thermodynamics class 3: रुद्धोष्म प्रक्रम (adiabatic process) — समीकरण, कार्य व समतापी से तुलना δq = 0 • pv^γ = const • tv^(γ−1) = const • w = (p₁v₁−p₂v₂)/(γ−1) • slope = γ × isothermal 📉 isothermal vs adiabatic steepness &amp; temp drop lab c3: रुद्धोष्म प्रक्रम"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 3, "t": "Class 4: चक्रीय प्रक्रम (Cyclic Process) व ऊष्मागतिकी का द्वितीय नियम (2nd Law)", "k": "class 11 ch 11 - thermodynamics class 4: चक्रीय प्रक्रम (cyclic process) व ऊष्मागतिकी का द्वितीय नियम (2nd law) δu_cycle = 0 • net work = loop area (cw +ve, ccw −ve) • kelvin–planck &amp; clausius statements 🔄 3d cyclic p–v loop tracer (rectangle / triangle • cw vs ccw) c4: चक्रीय-द्वितीय नियम"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 4, "t": "Class 5: ऊष्मा इंजन (Heat Engine), कार्नोट चक्र (Carnot Cycle) व कार्नोट प्रमेय", "k": "class 11 ch 11 - thermodynamics class 5: ऊष्मा इंजन (heat engine), कार्नोट चक्र (carnot cycle) व कार्नोट प्रमेय η = w/q₁ = 1 − q₂/q₁ • ideal carnot η = 1 − t₂/t₁ (5-mark proof) • live 4-stroke lab ⚙️ 3d carnot 4-stroke p–v cycle &amp; live energy flow simulator c5: कार्नोट इंजन"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 5, "t": "Class 6: प्रशीतक (Refrigerator) तथा ऊष्मा पंप (Heat Pump) का कार्य गुणांक (COP)", "k": "class 11 ch 11 - thermodynamics class 6: प्रशीतक (refrigerator) तथा ऊष्मा पंप (heat pump) का कार्य गुणांक (cop) q₁ = q₂ + w • β = q₂/w = t₂/(t₁ − t₂) • β = (1 − η)/η • heat pump cop = 1 + β ❄️🔥 3d refrigerator &amp; heat pump energy flow simulator c6: प्रशीतक (cop)"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Process Work Ranking Lab)", "k": "class 11 ch 11 - thermodynamics class 8: neet / jee foundation विशेष प्रश्न (with 3d process work ranking lab) high-yield thermodynamics pyqs • isobaric vs isothermal vs adiabatic work comparator  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 11 - Thermodynamics", "f": "c11-ch11-thermo.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 11 - thermodynamics class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 11: thermodynamics — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 0, "t": "Class 1: गैसों का व्यवहार, बॉयल–चार्ल्स नियम तथा आदर्श गैस समीकरण (PV = nRT)", "k": "class 11 ch 12 - kinetic theory of gases class 1: गैसों का व्यवहार, बॉयल–चार्ल्स नियम तथा आदर्श गैस समीकरण (pv = nrt) boyle's law • charles' law • pv = nrt = nk_b t • real vs ideal gas convergence (high t, low p) 🌡️ 3d gas law explorer (boyle p–v, charles v–t &amp; real gas pv/nt) c1: आदर्श गैस नियम"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 1, "t": "Class 2: अणुगति सिद्धांत, गैस दाब की व्युत्पत्ति (P = ⅓ρv_rms²) व ताप की व्याख्या", "k": "class 11 ch 12 - kinetic theory of gases class 2: अणुगति सिद्धांत, गैस दाब की व्युत्पत्ति (p = ⅓ρv_rms²) व ताप की व्याख्या ktg postulates • pressure derivation (5-mark proof) • kinetic temp e = (3/2)k_b t • 3d box lab ⚛️ 3d molecular pressure box &amp; wall collision counter lab c2: अणुगति व दाब"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 2, "t": "Class 3: मैक्सवेल–बोल्ट्ज़मान वेग वितरण — v_rms, v_avg व v_mp चालें", "k": "class 11 ch 12 - kinetic theory of gases class 3: मैक्सवेल–बोल्ट्ज़मान वेग वितरण — v_rms, v_avg व v_mp चालें v_rms = √(3rt/m) • v_avg = √(8rt/πm) • v_mp = √(2rt/m) • resizable maxwell curve lab 📊 dynamic resizable maxwell–boltzmann speed distribution lab c3: वेग वितरण (rms)"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 3, "t": "Class 4: स्वातंत्र्य कोटियाँ (Degrees of Freedom f) व ऊर्जा समविभाजन नियम", "k": "class 11 ch 12 - kinetic theory of gases class 4: स्वातंत्र्य कोटियाँ (degrees of freedom f) व ऊर्जा समविभाजन नियम ½k_b t per mode • monatomic (f=3) • diatomic (f=5 / 7) • polyatomic (f=6) • γ = 1 + 2/f ⚛️ 3d molecular modes visualizer (translate, rotate &amp; vibrate!) c4: स्वातंत्र्य कोटि"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 4, "t": "Class 5: ठोसों की विशिष्ट ऊष्मा (ड्यूलॉग–पेटिट 3R), जल (9R) व गैसों का मिश्रण", "k": "class 11 ch 12 - kinetic theory of gases class 5: ठोसों की विशिष्ट ऊष्मा (ड्यूलॉग–पेटिट 3r), जल (9r) व गैसों का मिश्रण dulong–petit law (c = 3r) • water (9r) • gas mixture c_v,mix &amp; γ_mix calculator lab 🧪 3d gas mixture chamber (he + o₂) &amp; solid 3d lattice vibrator c5: ठोस-मिश्रण"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 5, "t": "Class 6: माध्य मुक्त पथ (Mean Free Path λ), टक्कर आवृत्ति व विश्रांति काल", "k": "class 11 ch 12 - kinetic theory of gases class 6: माध्य मुक्त पथ (mean free path λ), टक्कर आवृत्ति व विश्रांति काल λ = 1/(√2 π n d²) = k_b t/(√2 π d² p) (5-mark proof) • collision frequency • 3d zigzag chamber 🎯 3d mean free path zigzag collision chamber lab c6: माध्य मुक्त पथ"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Dual-Gas RMS vs Escape Speed Lab", "k": "class 11 ch 12 - kinetic theory of gases class 8: neet / jee foundation विशेष प्रश्न (with 3d dual-gas rms vs escape speed lab) high-yield ktg pyqs • compare h₂ vs o₂ speeds &amp; moon/earth atmospheric retention  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 12 - Kinetic Theory of Gases", "f": "c11-ch12-ktg.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 12 - kinetic theory of gases class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 12: kinetic theory of gases — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 0, "t": "Class 1: आवर्ती व दोलनी गति, सरल आवर्त गति (SHM) तथा संदर्भ वृत्त (Phasor Circle)", "k": "class 11 ch 13 - oscillations & shm class 1: आवर्ती व दोलनी गति, सरल आवर्त गति (shm) तथा संदर्भ वृत्त (phasor circle) f = −kx • a = −ω²x • reference circle projection x = a cos(ωt + φ) • amplitude &amp; phase 🎯 3d shm reference circle (phasor) &amp; live sine wave lab c1: आवर्ती व shm"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 1, "t": "Class 2: SHM में वेग (v), त्वरण (a) तथा कलांतर (Phase Differences: π/2 व π)", "k": "class 11 ch 13 - oscillations & shm class 2: shm में वेग (v), त्वरण (a) तथा कलांतर (phase differences: π/2 व π) v = ±ω√(a² − x²) • a = −ω²x • triple-synced x–t, v–t, a–t dynamic phase graph lab 📈 triple-synced x(t), v(t), a(t) phase lead comparator lab c2: वेग व त्वरण"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 2, "t": "Class 3: सरल आवर्त गति में ऊर्जा — गतिज (K), स्थितिज (U) व कुल ऊर्जा (E = ½kA²)", "k": "class 11 ch 13 - oscillations & shm class 3: सरल आवर्त गति में ऊर्जा — गतिज (k), स्थितिज (u) व कुल ऊर्जा (e = ½ka²) u = ½kx² • k = ½k(a²−x²) • e = ½ka² (5-mark proof) • energy frequency = 2f • k = u at a/√2 ⚡ 3d shm energy parabola (u, k, e vs x) &amp; live bar audit lab c3: shm में ऊर्जा"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 3, "t": "Class 4: स्प्रिंग–ब्लॉक दोलक, स्प्रिंग को काटना तथा श्रेणी–समानांतर संयोजन", "k": "class 11 ch 13 - oscillations & shm class 4: स्प्रिंग–ब्लॉक दोलक, स्प्रिंग को काटना तथा श्रेणी–समानांतर संयोजन t = 2π√(m/k) • spring cutting (k ∝ 1/l) • series vs parallel springs • reduced mass μ 🌀 3d spring–block oscillator &amp; series vs parallel lab c4: स्प्रिंग दोलक"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 4, "t": "Class 5: सरल लोलक (Simple Pendulum), सेकंड लोलक व त्वरित लिफ्ट में आवर्तकाल", "k": "class 11 ch 13 - oscillations & shm class 5: सरल लोलक (simple pendulum), सेकंड लोलक व त्वरित लिफ्ट में आवर्तकाल t = 2π√(l/g) (5-mark proof) • seconds pendulum (l ≈ 1 m) • lift g_eff = g ± a • infinite l (84.6 min) 🕰️ 3d simple pendulum &amp; gravity / accelerating lift lab c5: सरल लोलक"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 5, "t": "Class 6: मुक्त, अवमंदित (Damped), प्रणोदित (Forced) दोलन तथा अनुनाद (Resonance)", "k": "class 11 ch 13 - oscillations & shm class 6: मुक्त, अवमंदित (damped), प्रणोदित (forced) दोलन तथा अनुनाद (resonance) damping force f_d = −bv • exponential decay a(t) = a₀e^(−bt/2m) • forced resonance (ω_d = ω₀) 📉🔊 3d damped decay &amp; sharp resonance peak curve lab c6: अवमंदित-अनुनाद"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D SHM Time-Fraction Phasor Lab)", "k": "class 11 ch 13 - oscillations & shm class 8: neet / jee foundation विशेष प्रश्न (with 3d shm time-fraction phasor lab) high-yield oscillations pyqs • why 0 → a/2 takes t/12 while a/2 → a takes t/6!  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 13 - Oscillations & SHM", "f": "c11-ch13-oscillations.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 13 - oscillations & shm class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 13: oscillations — assessment  quiz (10)"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 0, "t": "Class 1: अनुप्रस्थ व अनुदैर्ध्य तरंगें तथा प्रगामी तरंग समीकरण (Progressive Wave)", "k": "class 11 ch 14 - waves class 1: अनुप्रस्थ व अनुदैर्ध्य तरंगें तथा प्रगामी तरंग समीकरण (progressive wave) transverse vs longitudinal • y(x,t) = a sin(kx − ωt + φ) • k = 2π/λ • v = ω/k = fλ 🌊 3d transverse &amp; longitudinal progressive wave lab c1: प्रगामी तरंग"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 1, "t": "Class 2: प्रगामी तरंग की चाल — डोरी (√T/μ), न्यूटन सूत्र व लाप्लास संशोधन", "k": "class 11 ch 14 - waves class 2: प्रगामी तरंग की चाल — डोरी (√t/μ), न्यूटन सूत्र व लाप्लास संशोधन string v = √(t/μ) • newton's isothermal (280 m/s) vs laplace's adiabatic (331 m/s) • temp &amp; humidity 🔊🎸 3d sound speed (newton vs laplace) &amp; stretched string lab c2: चाल व लाप्लास"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 2, "t": "Class 3: तरंगों का अध्यारोपण (Superposition), व्यतिकरण व परिसीमा परावर्तन", "k": "class 11 ch 14 - waves class 3: तरंगों का अध्यारोपण (superposition), व्यतिकरण व परिसीमा परावर्तन y = y₁ + y₂ • resultant amplitude √(a₁²+a₂²+2a₁a₂cosφ) • fixed end (π phase flip!) vs free end 🌊🪞 3d wave interference &amp; boundary reflection (fixed vs free) lab c3: अध्यारोपण-परावर्तन"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 3, "t": "Class 4: अप्रगामी तरंगें (Standing Waves) तथा तनी डोरी के संनादी (String Harmonics)", "k": "class 11 ch 14 - waves class 4: अप्रगामी तरंगें (standing waves) तथा तनी डोरी के संनादी (string harmonics) y = 2a sin(kx) cos(ωt) • nodes (n) &amp; antinodes (a) • f_n = (n/2l)√(t/μ) • live string audio! 🎻 3d vibrating string harmonics (nodes &amp; antinodes) + live audio c4: अप्रगामी-डोरी"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 4, "t": "Class 5: ऑर्गन पाइप (बंद व खुला वायु स्तंभ) तथा अंत्य-संशोधन (End Correction)", "k": "class 11 ch 14 - waves class 5: ऑर्गन पाइप (बंद व खुला वायु स्तंभ) तथा अंत्य-संशोधन (end correction) closed pipe (only odd 1:3:5, v/4l) • open pipe (all 1:2:3, v/2l) • end correction e = 0.6r + audio! 🎺 3d closed vs open organ pipe standing wave &amp; audio lab c5: ऑर्गन पाइप"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 5, "t": "Class 6: विस्पंद (Beats) — गणितीय विश्लेषण, मोम–तनाव नियम व लाइव ध्वनि प्रयोग!", "k": "class 11 ch 14 - waves class 6: विस्पंद (beats) — गणितीय विश्लेषण, मोम–तनाव नियम व लाइव ध्वनि प्रयोग! f_beat = |f₁ − f₂| (5-mark proof) • max audible beats (~10 hz) • live smart tv beats audio synthesizer! 🔊 live audible beats synthesizer (f₁ vs f₂ on smart tv speakers!) c6: विस्पंद (beats)"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 7, "t": "Class 8: NEET / JEE Foundation विशेष प्रश्न (with 3D Resonance Tube Practical Lab)", "k": "class 11 ch 14 - waves class 8: neet / jee foundation विशेष प्रश्न (with 3d resonance tube practical lab) high-yield waves pyqs • interactive water-column resonance finder (l₁ = 16 cm, l₂ = 50 cm, e = 1 cm)  c8: neet lab"}, {"c": "11", "ch": "Class 11 Ch 14 - Waves", "f": "c11-ch14-waves.html", "s": 9, "t": "Class 10: त्वरित अभ्यास क्विज़ (Board + NEET Foundation 10 MCQs)", "k": "class 11 ch 14 - waves class 10: त्वरित अभ्यास क्विज़ (board + neet foundation 10 mcqs) class 11 ch 14: waves — final chapter assessment  quiz (10)"}];
+
+  function runGlobalSearch(q) {
+    const box = document.getElementById('globalSearchResults');
+    if (!box) return;
+    const term = String(q || '').toLowerCase().trim();
+    if (term.length < 2) { box.classList.remove('show'); box.innerHTML = ''; return; }
+    const words = term.split(/\s+/).filter(Boolean);
+    const hits = GLOBAL_SEARCH_INDEX.filter(it => words.every(w => it.k.includes(w))).slice(0, 12);
+    if (hits.length === 0) {
+      box.innerHTML = '<div style="padding:10px;font-size:0.84rem;color:var(--muted);text-align:center;">कोई मिलता टॉपिक/लैब नहीं मिला।</div>';
+    } else {
+      box.innerHTML = hits.map(it => `
+        <a class="sr-item" href="${it.f}#slide=${it.s}">
+          <strong>Class ${it.c} • ${it.t}</strong>
+          <small>${it.ch} — Slide ${it.s + 1}</small>
+        </a>`).join('');
+    }
+    box.classList.add('show');
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.quick-search-wrap')) {
+      const b = document.getElementById('globalSearchResults');
+      if (b) b.classList.remove('show');
+    }
+  });
+
+  const CHAPTER_TO_FILE = {
+    'Class 9 - Motion (गति)': 'motion.html',
+    'Class 9 - Force & Laws (बल व नियम)': 'force.html',
+    'Class 9 - Gravitation (गुरुत्वाकर्षण)': 'gravitation.html',
+    'Class 9 - Work, Power & Energy (कार्य, ऊर्जा, शक्ति)': 'work-power-energy.html',
+    'Class 9 - Sound (ध्वनि)': 'sound.html',
+    'Class 11 - Units & Measurements (मात्रक और मापन)': 'c11-ch1-units.html',
+    'Class 11 - Motion in a Straight Line (सरल रेखा में गति)': 'c11-ch2-motion1d.html',
+    'Class 11 - Motion in a Plane (समतल में गति)': 'c11-ch3-motion2d.html',
+    'Class 11 - Laws of Motion (गति के नियम)': 'c11-ch4-laws.html',
+    'Class 11 - Work, Energy & Power (कार्य, ऊर्जा और शक्ति)': 'c11-ch5-wep.html',
+    'Class 11 - Rotational Motion (घूर्णी गति)': 'c11-ch6-rotational.html',
+    'Class 11 - Gravitation (गुरुत्वाकर्षण)': 'c11-ch7-gravitation.html',
+    'Class 11 - Mechanical Properties of Solids': 'c11-ch8-solids.html',
+    'Class 11 - Mechanical Properties of Fluids': 'c11-ch9-fluids.html',
+    'Class 11 - Thermal Properties of Matter': 'c11-ch10-thermal.html',
+    'Class 11 - Thermodynamics (ऊष्मागतिकी)': 'c11-ch11-thermo.html',
+    'Class 11 - Kinetic Theory (अणुगति सिद्धांत)': 'c11-ch12-ktg.html',
+    'Class 11 - Oscillations (दोलन)': 'c11-ch13-oscillations.html',
+    'Class 11 - Waves (तरंगें)': 'c11-ch14-waves.html'
+  };
+
+  function getHomeConfig() {
+    if (window.SmartDB && typeof SmartDB.getConfig === 'function') return SmartDB.getConfig();
+    try {
+      const c = JSON.parse(localStorage.getItem('sc_school_config') || 'null');
+      if (c && c.sections) return c;
+    } catch (e) {}
+    return { sessions: ['2026-27', '2027-28'], activeSession: '2026-27', sections: { '9': ['A', 'B', 'C'], '10': ['A', 'B', 'C'], '11-Sci': ['A', 'B'], '12-Sci': ['A', 'B'] } };
+  }
+
+  function initHomeLauncher() {
+    const cfg = getHomeConfig();
+    const sSel = document.getElementById('hlSession'), cSel = document.getElementById('hlClass');
+    if (!sSel || !cSel) return;
+    sSel.innerHTML = (cfg.sessions || ['2026-27']).map(s => `<option value="${s}">${s}</option>`).join('');
+    sSel.value = localStorage.getItem('sc_last_sess') || cfg.activeSession || '2026-27';
+    const classes = Object.keys(cfg.sections || { '9': ['A', 'B', 'C'] });
+    cSel.innerHTML = classes.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+    cSel.value = localStorage.getItem('sc_last_cls') || classes[0];
+    populateHomeSecChips();
+    renderHomeLauncherStatus(false);
+    renderRevisionPins();
+  }
+
+  function populateHomeSecChips() {
+    const cfg = getHomeConfig(), cls = document.getElementById('hlClass').value;
+    const secs = (cfg.sections && cfg.sections[cls]) ? cfg.sections[cls] : ['A'];
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('sc_last_secs_arr') || '[]'); } catch (e) {}
+    const wrap = document.getElementById('hlSecChips');
+    wrap.innerHTML = secs.map((s, i) => {
+      const on = saved.includes(s) || (saved.every(x => !secs.includes(x)) && i === 0);
+      return `<label class="sec-chip${on ? ' checked' : ''}"><input type="checkbox" value="${s}" ${on ? 'checked' : ''} onchange="this.parentElement.classList.toggle('checked',this.checked);onHomeCtxChange()"> ${s}</label>`;
+    }).join('');
+  }
+
+  function getHomeSelectedSecs() {
+    const arr = Array.from(document.querySelectorAll('#hlSecChips input:checked')).map(i => i.value);
+    return arr.length ? arr : ['A'];
+  }
+
+  function onHomeCtxChange() {
+    const sess = document.getElementById('hlSession').value;
+    const cls = document.getElementById('hlClass').value;
+    const secs = getHomeSelectedSecs();
+    localStorage.setItem('sc_last_sess', sess);
+    localStorage.setItem('sc_last_cls', cls);
+    localStorage.setItem('sc_last_secs_arr', JSON.stringify(secs));
+    renderHomeLauncherStatus(true);
+  }
+
+  function renderHomeLauncherStatus(syncTab) {
+    const sess = document.getElementById('hlSession').value;
+    const cls = document.getElementById('hlClass').value;
+    const secs = getHomeSelectedSecs();
+    const primarySec = secs[0];
+
+    // Auto-sync chapter tab below when user switches Class in launcher
+    if (syncTab) {
+      const tabMap = { '9': 'c9', '10': 'c10', '11-Sci': 'c11', '12-Sci': 'c12' };
+      const tid = tabMap[cls];
+      const tbtn = tid && document.getElementById('ctab_' + tid);
+      if (tbtn) showClassTab(tid, tbtn);
+    }
+
+    // 1. Check section-specific last taught record in sc_section_last_map
+    let rec = null;
+    try {
+      const map = JSON.parse(localStorage.getItem('sc_section_last_map') || '{}');
+      rec = map[`${sess}|${cls}|${primarySec}`] || null;
+    } catch (e) {}
+
+    // 2. Fallback to Attendance / Diary logs for that exact Class + Section
+    if (!rec) {
+      try {
+        const logs = JSON.parse(localStorage.getItem('sc_attendance') || '[]')
+          .filter(a => a.Session === sess && String(a.Class) === String(cls) &&
+            String(a.Sections || a.Section || '').split('+').map(x => x.trim()).includes(primarySec))
+          .sort((a, b) => String((b.Date || '') + (b.Period || '')).localeCompare(String((a.Date || '') + (a.Period || ''))));
+        if (logs.length > 0) {
+          const latest = logs[0];
+          rec = {
+            chapter: latest.Chapter || 'Class Log',
+            url: CHAPTER_TO_FILE[latest.Chapter] || '',
+            slideIdx: 0,
+            topic: latest.Topic_Taught || latest.Chapter || '',
+            date: latest.Date || ''
+          };
+        }
+      } catch (e) {}
+    }
+
+    const row = document.getElementById('hlStatusRow');
+    if (!row) return;
+    const badge = `<span style="color:var(--yellow);font-weight:800;">Class ${cls}-${secs.join('+')}</span>`;
+    if (rec && rec.url) {
+      const slideTag = typeof rec.slideIdx === 'number' ? ` • Slide ${rec.slideIdx + 1}` : '';
+      row.innerHTML = `
+        <div class="tl-info">
+          ${badge} — पिछला: <strong style="color:var(--cyan);">${rec.chapter}</strong>${slideTag}
+          ${rec.topic ? `<div style="font-size:0.78rem;color:var(--text-soft);">📖 ${String(rec.topic).slice(0, 78)}${rec.date ? ` <span style="color:var(--muted);">(${rec.date})</span>` : ''}</div>` : ''}
+        </div>
+        <div class="tl-actions">
+          <a href="${rec.url}#slide=${rec.slideIdx || 0}" class="btn-open b-green" style="padding:6px 12px;font-size:0.8rem;">▶ वहीं से जारी रखें</a>
+          <a href="attendance.html#att" class="btn-open b-orange" style="padding:6px 11px;font-size:0.8rem;">📋 Attendance</a>
+        </div>`;
+    } else {
+      const defUrl = cls === '11-Sci' ? 'c11-ch1-units.html' : (cls === '9' ? 'motion.html' : '');
+      row.innerHTML = `
+        <div class="tl-info">
+          ${badge} — <span style="color:var(--muted);">अभी कोई पिछला टॉपिक दर्ज नहीं है। नीचे से कोई भी अध्याय शुरू करें!</span>
+        </div>
+        <div class="tl-actions">
+          ${defUrl ? `<a href="${defUrl}" class="btn-open b-blue" style="padding:6px 12px;font-size:0.8rem;">▶ Ch 1 शुरू करें</a>` : ''}
+          <a href="attendance.html#att" class="btn-open b-orange" style="padding:6px 11px;font-size:0.8rem;">📋 Attendance</a>
+        </div>`;
+    }
+  }
+
+  function renderRevisionPins() {
+    try {
+      const pins = JSON.parse(localStorage.getItem('sc_revision_pins') || '[]');
+      const strip = document.getElementById('revPinStrip');
+      if (strip) {
+        if (!pins.length) { strip.classList.remove('show'); return; }
+        strip.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:var(--yellow);font-size:0.86rem;">📌 Pending Revision Warm-Up (${pins.length})</strong>
+            <small style="color:var(--muted);font-size:0.74rem;">Tap topic to open • Tap ✅ when revised</small>
+          </div>
+          <div class="rev-pin-row">
+            ${pins.map(p => `<span class="rev-chip"><a href="${p.url}">📌 ${p.label}</a><button title="Mark Revised" onclick="dismissRevPin('${p.id}')">✅</button></span>`).join('')}
+          </div>`;
+        strip.classList.add('show');
+      }
+    } catch (e) {}
+  }
+  function dismissRevPin(id) {
+    try {
+      const pins = JSON.parse(localStorage.getItem('sc_revision_pins') || '[]').filter(p => p.id !== id);
+      localStorage.setItem('sc_revision_pins', JSON.stringify(pins));
+      renderRevisionPins();
+    } catch (e) {}
+  }
+  window.onCloudPulled = function () { initHomeLauncher(); };
+  window.addEventListener('load', initHomeLauncher);
+
+  function showClassTab(id, btn) {
+    document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const c9 = document.getElementById('tab_c9');
+    const c11 = document.getElementById('tab_c11');
+    const soon = document.getElementById('tab_soon');
+    c9.style.display = id === 'c9' ? 'grid' : 'none';
+    c11.style.display = id === 'c11' ? 'grid' : 'none';
+    if (id === 'c9' || id === 'c11') { soon.style.display = 'none'; }
+    else {
+      soon.style.display = 'block';
+      const names = { c10:'Class 10 Physics', c12:'Class 12 Physics' };
+      document.getElementById('soonTitle').textContent = names[id] + ' — जल्द जुड़ने वाला है (Coming Next)';
+    }
+  }
+</script>
+<script src="smartclass.js"></script>
+</body>
+</html>
