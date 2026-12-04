@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Ch 3: Electricity (विद्युत) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .elec-chips {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+  }
+  .elec-chip {
+    background: var(--panel-2); border: 1.5px solid var(--border); color: var(--text);
+    border-radius: 999px; padding: 4px 10px; font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+  }
+  .elec-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+  .elec-chip.active {
+    background: linear-gradient(135deg, #f97316, #eab308);
+    color: #fff; border-color: transparent; box-shadow: 0 2px 10px rgba(249,115,22,0.45);
+  }
+  .elec-inspect {
+    margin-top: 8px; padding: 9px 12px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(249,115,22,0.14), rgba(14,165,233,0.12));
+    border: 1.5px solid rgba(251,146,60,0.45);
+    font-size: 0.84rem; line-height: 1.48;
+  }
+  .elec-inspect .ei-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 800; color: var(--yellow); margin-bottom: 3px; font-size: 0.9rem;
+  }
+  .sym-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px;
+  }
+  @media (max-width: 720px) { .sym-grid { grid-template-columns: repeat(2, 1fr); } }
+  .sym-tile {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 5px 7px; text-align: center; font-size: 0.74rem;
+  }
+  .sym-tile svg { width: 100%; height: 32px; display: block; margin: 0 auto 2px; }
+  .sym-tile strong { color: var(--cyan); display: block; font-size: 0.73rem; }
+  .opt-lab-card {
+    background: var(--panel); border: 1.5px solid var(--purple); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .opt-lab-card { grid-template-columns: 1fr; } }
+  .app-toggle-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  }
+  .app-pill {
+    padding: 5px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 0.76rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .app-pill.on {
+    background: rgba(16,185,129,0.22); border-color: var(--green); color: var(--green);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 10</a>
+    <span class="ch-title" style="color:#f97316">⚡ Ch 3: विद्युत (Electricity)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: CHARGE, CURRENT & POTENTIAL DIFFERENCE ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: धारा व विभवांतर">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: विद्युत आवेश, विद्युत धारा (I = Q/t) तथा विभवांतर (V = W/Q)</h2>
+        <div class="en-sub">Electric Charge (Q = ne) • Electric Current (1 A) • Potential Difference (1 V) • Ammeter (Series) vs Voltmeter (Parallel)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Q = ne | I = Q/t (A) | V = W/Q (V) | 1 C = 6.25 × 10¹⁸ e⁻</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.1 विद्युत आवेश (Q = ne), SI मात्रक कूलॉम (C) व 1 C में इलेक्ट्रॉनों की संख्या" data-subtopic-id="c10_3_1_1">
+            <span class="box-tag">⚛️ विद्युत आवेश (Electric Charge — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Q = n · e &nbsp;|&nbsp; e = 1.6 × 10⁻¹⁹ C</div>
+            <ul>
+              <li><strong>SI मात्रक:</strong> <strong>कूलॉम (Coulomb, C)</strong>। आवेश दो प्रकार के: धनात्मक (+) व ऋणात्मक (−)।</li>
+              <li><strong>1 कूलॉम आवेश में इलेक्ट्रॉन:</strong> <span class="dim-code">n = Q / e = 1 / (1.6 × 10⁻¹⁹) = 6.25 × 10¹⁸</span> इलेक्ट्रॉन (NCERT VVI!)।</li>
+            </ul>
+            <div class="en-block"><strong>Electric Charge (Q = ne):</strong> SI unit is Coulomb (C). Charge on 1 electron e = 1.6 × 10⁻¹⁹ C. Number of electrons in 1 C = 6.25 × 10¹⁸.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.2 विद्युत धारा (I = Q/t), 1 ऐम्पियर की परिभाषा व ऐमीटर (श्रेणीक्रम)" data-subtopic-id="c10_3_1_2">
+            <span class="box-tag">⚡ विद्युत धारा (Electric Current) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = Q / t &nbsp;|&nbsp; 1 A = 1 C / 1 s</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी चालक से एकांक समय में प्रवाहित होने वाले विद्युत आवेश की दर को <strong>विद्युत धारा (I)</strong> कहते हैं। SI मात्रक = <strong>ऐम्पियर (A)</strong>।</li>
+              <li><strong>दिशा (Direction):</strong> परंपरागत धारा की दिशा <strong>धनात्मक (+) से ऋणात्मक (−)</strong> (अर्थात् <strong>इलेक्ट्रॉनों के प्रवाह की विपरीत दिशा</strong>) मानी जाती है।</li>
+              <li><strong>ऐमीटर (Ammeter):</strong> धारा मापने का यंत्र — सदैव परिपथ में <strong>श्रेणीक्रम (Series)</strong> में जोड़ा जाता है (बहुत कम प्रतिरोध)। <span class="dim-code">1 mA = 10⁻³ A, 1 μA = 10⁻⁶ A</span>।</li>
+            </ul>
+            <div class="en-block"><strong>Current (I = Q/t):</strong> Rate of flow of charge. SI unit: Ampere (A). Conventional current flows + to − (opposite to electron flow). Measured by <strong>Ammeter</strong> connected in <strong>Series</strong>.</div>
+          </div>
+
+          <div class="box example" data-subtopic="3.3 विद्युत विभव, विभवांतर (V = W/Q), 1 वोल्ट व वोल्टमीटर (पार्श्वक्रम)" data-subtopic-id="c10_3_1_3">
+            <span class="box-tag">🔋 विभवांतर (Potential Difference) व वोल्टमीटर <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = W / Q &nbsp;|&nbsp; 1 V = 1 J / 1 C</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> एकांक धनावेश (1 C) को एक बिंदु से दूसरे बिंदु तक ले जाने में किया गया कार्य <strong>विभवांतर (V)</strong> कहलाता है। SI मात्रक = <strong>वोल्ट (V)</strong>।</li>
+              <li><strong>1 वोल्ट (1 V):</strong> यदि 1 कूलॉम आवेश को ले जाने में <strong>1 जूल</strong> कार्य करना पड़े, तो विभवांतर 1 वोल्ट होता है।</li>
+              <li><strong>वोल्टमीटर (Voltmeter):</strong> विभवांतर मापने का यंत्र — सदैव <strong>पार्श्वक्रम (Parallel)</strong> में जोड़ा जाता है (अत्यधिक उच्च प्रतिरोध)।</li>
+            </ul>
+            <div class="en-block"><strong>Potential Difference (V = W/Q):</strong> Work done per unit charge. SI unit: Volt (1 V = 1 J/C). Measured by <strong>Voltmeter</strong> connected in <strong>Parallel</strong> across the component.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡ 3D Electric Circuit, Electron Flow &amp; Meters Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="c1SwBtn" onclick="toggleC1Switch()">🔌 Key: CLOSED</button>
+              <button class="sim-tab active" id="c1FlowBtn" onclick="toggleC1Flow()">🔵 e⁻ + 🟡 I</button>
+            </div>
+          </div>
+          <canvas id="c1Canvas" class="sim-canvas" style="height:255px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="c1PlayBtn" onclick="toggleC1Play()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepC1(-8)">⏮</button>
+            <input type="range" id="c1Scrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubC1(this.value)">
+            <button class="sc-btn" onclick="stepC1(8)">⏭</button>
+            <span class="sc-lbl" id="c1ScrubLbl">Phase: 0%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>बैटरी वोल्टेज V (Volt):</label><input type="range" id="c1Volt" min="2" max="12" step="1" value="6" oninput="drawC1Sim()"><span class="val-pill" id="c1VoltVal">6 V</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>Ammeter (Series)</small><strong id="c1Amp" style="color:var(--green)">1.20 A</strong></div>
+            <div class="readout-item"><small>Voltmeter (Parallel)</small><strong id="c1Vlt" style="color:var(--yellow)">6.00 V</strong></div>
+            <div class="readout-item"><small>10s में आवेश Q = It</small><strong id="c1Chg" style="color:var(--cyan)">12.0 C</strong></div>
+          </div>
+          <div class="elec-chips" id="c1PartChips"></div>
+          <div class="elec-inspect" id="c1InspectCard"></div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>Q = ne</strong> (1 C = 6.25×10¹⁸ e⁻) | <strong>I = Q/t</strong> (SI: ऐम्पियर A, यंत्र: <strong>ऐमीटर — श्रेणीक्रम</strong>) | <strong>V = W/Q</strong> (SI: वोल्ट V, यंत्र: <strong>वोल्टमीटर — पार्श्वक्रम</strong>)। परंपरागत धारा (+) से (−) और इलेक्ट्रॉन (−) से (+) बहते हैं।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>विद्युत धारा के मात्रक (1 ऐम्पियर) तथा विभवांतर के मात्रक (1 वोल्ट) की परिभाषा लिखें। (NCERT Ex)<div class="en-block">Define the unit of electric current (1 Ampere) and potential difference (1 Volt).</div></li>
+            <li>1 कूलॉम आवेश की रचना करने वाले इलेक्ट्रॉनों की संख्या परिकलित कीजिए। (उत्तर: 6.25 × 10¹⁸)<div class="en-block">Calculate the number of electrons constituting one coulomb of charge. (Ans: 6.25 × 10¹⁸)</div></li>
+            <li>ऐमीटर व वोल्टमीटर में 3 मुख्य अंतर सारणी बनाकर लिखें।<div class="en-block">Write 3 key differences between an ammeter and a voltmeter in tabular form.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: OHM'S LAW, SYMBOLS & V-I GRAPH ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: ओम का नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: विद्युत परिपथ प्रतीक, ओम का नियम (V = IR) व V–I ग्राफ</h2>
+        <div class="en-sub">Circuit Diagram Symbols • Ohm's Law (5-Mark Proof &amp; Activity) • Resistance (1 Ω) • Slope of V–I Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: V ∝ I ⇒ V = IR | R = V/I (Ω) | V–I ग्राफ का ढाल = प्रतिरोध R</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.4 ओम का नियम (Ohm's Law: V = IR) — कथन, शर्त (नियत ताप) व सत्यापन" data-subtopic-id="c10_3_2_1">
+            <span class="box-tag">📜 ओम का नियम (5-Mark Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V ∝ I &nbsp;⇒&nbsp; V = I · R &nbsp;&nbsp;(नियत ताप पर)</div>
+            <ul>
+              <li><strong>कथन:</strong> यदि किसी चालक का <strong>ताप समान (Constant Temperature)</strong> रहे, तो उसके सिरों के बीच विभवांतर (V) उसमें प्रवाहित धारा (I) के <strong>समानुपाती</strong> होता है।</li>
+              <li><strong>प्रायोगिक सत्यापन:</strong> 1, 2, 3, 4 सेलों को बारी-बारी जोड़कर हर बार V व I मापें — प्रत्येक बार अनुपात <strong>V/I = नियत (R)</strong> आता है और V–I ग्राफ <strong>मूल बिंदु से सीधी रेखा</strong> बनता है!</li>
+            </ul>
+            <div class="en-block"><strong>Ohm's Law:</strong> At constant temperature, potential difference V across a metallic conductor is directly proportional to current I flowing through it (V = IR). V–I graph is a straight line passing through the origin.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.5 प्रतिरोध (R = V/I), 1 ओम (1 Ω) की परिभाषा व धारा नियंत्रक (Rheostat)" data-subtopic-id="c10_3_2_2">
+            <span class="box-tag">🛑 प्रतिरोध (Resistance) व V–I ग्राफ का ढाल <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रतिरोध (R):</strong> चालक का वह गुण जो आवेश प्रवाह का <strong>विरोध</strong> करता है। SI मात्रक = <strong>ओम (Ω)</strong>।</li>
+              <li><strong>1 ओम (1 Ω):</strong> यदि किसी चालक के सिरों पर <strong>1 V</strong> विभवांतर लगाने से <strong>1 A</strong> धारा बहे, तो प्रतिरोध 1 Ω होगा (<span class="dim-code">1 Ω = 1 V / 1 A</span>)।</li>
+              <li><strong>बोर्ड ट्रिक:</strong> यदि Y-अक्ष पर V और X-अक्ष पर I हो, तो <strong>ढाल (Slope) = V/I = R</strong> (अधिक झुकी रेखा = अधिक प्रतिरोध)। यदि अक्ष पलट दें (I–V ग्राफ), तो ढाल = 1/R!</li>
+            </ul>
+            <div class="en-block">Resistance opposes current flow (SI unit: Ohm Ω, 1 Ω = 1 V/A). On a V–I graph, slope = ΔV/ΔI = R. A Rheostat varies resistance to control current without changing battery voltage.</div>
+          </div>
+
+          <div class="box example" data-subtopic="3.6 विद्युत परिपथ आरेख के प्रमुख NCERT प्रतीक (Circuit Symbols)" data-subtopic-id="c10_3_2_3">
+            <span class="box-tag">📐 प्रमुख परिपथ प्रतीक (NCERT Table 12.1) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="sym-grid">
+              <div class="sym-tile"><svg viewBox="0 0 80 30"><line x1="8" y1="15" x2="34" y2="15" stroke="#38bdf8" stroke-width="2"/><line x1="34" y1="5" x2="34" y2="25" stroke="#facc15" stroke-width="2.5"/><line x1="44" y1="10" x2="44" y2="20" stroke="#f87171" stroke-width="3.5"/><line x1="44" y1="15" x2="72" y2="15" stroke="#38bdf8" stroke-width="2"/></svg><strong>सेल (Cell)</strong></div>
+              <div class="sym-tile"><svg viewBox="0 0 80 30"><line x1="6" y1="15" x2="22" y2="15" stroke="#38bdf8" stroke-width="2"/><polyline points="22,15 27,6 35,24 43,6 51,24 57,15" fill="none" stroke="#fb923c" stroke-width="2.2"/><line x1="57" y1="15" x2="74" y2="15" stroke="#38bdf8" stroke-width="2"/></svg><strong>प्रतिरोधक (R)</strong></div>
+              <div class="sym-tile"><svg viewBox="0 0 80 30"><line x1="6" y1="15" x2="22" y2="15" stroke="#38bdf8" stroke-width="2"/><polyline points="22,15 27,7 35,23 43,7 51,23 57,15" fill="none" stroke="#fb923c" stroke-width="2"/><line x1="57" y1="15" x2="74" y2="15" stroke="#38bdf8" stroke-width="2"/><line x1="25" y1="26" x2="56" y2="4" stroke="#4ade80" stroke-width="2"/></svg><strong>धारा नियंत्रक</strong></div>
+              <div class="sym-tile"><svg viewBox="0 0 80 30"><line x1="8" y1="15" x2="32" y2="15" stroke="#38bdf8" stroke-width="2"/><path d="M32,8 Q37,15 32,22" fill="none" stroke="#facc15" stroke-width="2"/><path d="M48,8 Q43,15 48,22" fill="none" stroke="#facc15" stroke-width="2"/><circle cx="40" cy="15" r="2.8" fill="#4ade80"/><line x1="48" y1="15" x2="72" y2="15" stroke="#38bdf8" stroke-width="2"/></svg><strong>बंद कुंजी (ON)</strong></div>
+              <div class="sym-tile"><svg viewBox="0 0 80 30"><line x1="8" y1="15" x2="28" y2="15" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="15" r="11" fill="none" stroke="#4ade80" stroke-width="2"/><text x="40" y="19" fill="#4ade80" font-size="12" font-weight="800" text-anchor="middle">A</text><line x1="52" y1="15" x2="72" y2="15" stroke="#38bdf8" stroke-width="2"/></svg><strong>ऐमीटर (Series)</strong></div>
+              <div class="sym-tile"><svg viewBox="0 0 80 30"><line x1="8" y1="15" x2="28" y2="15" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="15" r="11" fill="none" stroke="#facc15" stroke-width="2"/><text x="40" y="19" fill="#facc15" font-size="12" font-weight="800" text-anchor="middle">V</text><line x1="52" y1="15" x2="72" y2="15" stroke="#38bdf8" stroke-width="2"/></svg><strong>वोल्टमीटर (∥)</strong></div>
+            </div>
+            <div class="en-block">Standard NCERT symbols: Cell, Battery (combo of cells), Fixed Resistor, Variable Resistor (Rheostat), Plug Key (Open/Closed), Ammeter (A), Voltmeter (V), Bulb.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 3D Ohm's Law Bench &amp; Live V–I Graph Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab" id="ohmR_2" onclick="setOhmR(2)">R = 2 Ω</button>
+              <button class="sim-tab active" id="ohmR_5" onclick="setOhmR(5)">R = 5 Ω</button>
+              <button class="sim-tab" id="ohmR_10" onclick="setOhmR(10)">R = 10 Ω</button>
+            </div>
+          </div>
+          <canvas id="ohmCanvas" class="sim-canvas" style="height:245px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="ohmPlayBtn" onclick="toggleOhmPlay()">▶ Sweep V</button>
+            <button class="sc-btn" onclick="stepOhm(-1.5)">⏮</button>
+            <input type="range" id="ohmScrub" class="sc-range" min="0" max="12" step="0.5" value="6" oninput="scrubOhm(this.value)">
+            <button class="sc-btn" onclick="stepOhm(1.5)">⏭</button>
+            <span class="sc-lbl" id="ohmScrubLbl">V = 6.0 V</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>प्रतिरोध R (Ω):</label><input type="range" id="ohmRes" min="1" max="15" step="1" value="5" oninput="drawOhmSim()"><span class="val-pill" id="ohmResVal">5 Ω</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विभवांतर V</small><strong id="ohmVOut" style="color:var(--yellow)">6.0 V</strong></div>
+            <div class="readout-item"><small>धारा I = V/R</small><strong id="ohmIOut" style="color:var(--green)">1.20 A</strong></div>
+            <div class="readout-item"><small>ढाल (Slope V/I)</small><strong id="ohmSOut" style="color:var(--cyan)">5.0 Ω (नियत!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook — 5-Mark Board Q!)</div><p><strong>ओम का नियम:</strong> नियत ताप पर <strong>V ∝ I ⇒ V = IR</strong>। प्रतिरोध का SI मात्रक <strong>ओम (Ω = V/A)</strong> है। V–I ग्राफ मूल बिंदु से जाने वाली <strong>सीधी रेखा</strong> है जिसका ढाल = <strong>प्रतिरोध R</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>ओम का नियम लिखिए तथा इसके प्रायोगिक सत्यापन का नामांकित परिपथ आरेख व V–I ग्राफ बनाइए। (5-Mark VVI!)<div class="en-block">State Ohm's Law and explain its experimental verification with circuit diagram and V–I graph.</div></li>
+            <li>यदि किसी परिपथ में 12 V की बैटरी से 2.4 A की धारा बहती है, तो चालक का प्रतिरोध कितना होगा? (उत्तर: 5 Ω)<div class="en-block">A 12 V battery sends a current of 2.4 A through a conductor. Find its resistance. (Ans: 5 Ω)</div></li>
+            <li>NCERT सारणी के 8 प्रमुख विद्युत परिपथ प्रतीक (सेल, बैटरी, कुंजी, बल्ब, प्रतिरोधक, धारा नियंत्रक, ऐमीटर, वोल्टमीटर) कॉपी में बनाएं।<div class="en-block">Draw 8 standard NCERT electric circuit symbols in your notebook.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: FACTORS AFFECTING RESISTANCE & RESISTIVITY ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: प्रतिरोधकता ρ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: प्रतिरोध को प्रभावित करने वाले 4 कारक तथा प्रतिरोधकता (R = ρ L / A)</h2>
+        <div class="en-sub">Factors Affecting Resistance (L, A, Material, Temp) • Resistivity (Ω·m) • Alloys vs Pure Metals • Wire Stretching (n²R)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: R = ρ L/A | ρ का SI मात्रक = Ω·m | तार खींचकर n गुना करने पर R' = n²R</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.7 प्रतिरोध को प्रभावित करने वाले 4 कारक व सूत्र R = ρ L / A" data-subtopic-id="c10_3_3_1">
+            <span class="box-tag">📏 प्रतिरोध के 4 कारक (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R = ρ · (L / A) &nbsp;&nbsp;(जहाँ A = πr²)</div>
+            <ul>
+              <li><strong>1. लंबाई (L):</strong> <span class="dim-code">R ∝ L</span> (लंबा तार → अधिक टक्कर → अधिक प्रतिरोध)।</li>
+              <li><strong>2. अनुप्रस्थ काट क्षेत्रफल (A):</strong> <span class="dim-code">R ∝ 1/A</span> (मोटा तार → कम प्रतिरोध; पतला तार → अधिक प्रतिरोध)।</li>
+              <li><strong>3. पदार्थ की प्रकृति (ρ):</strong> ताँबा/चाँदी का R कम, नाइक्रोम का R अधिक।</li>
+              <li><strong>4. तापमान (T):</strong> धातुओं का ताप बढ़ने पर प्रतिरोध <strong>बढ़ता</strong> है।</li>
+            </ul>
+            <div class="en-block">Resistance depends on: (1) Length (R ∝ L), (2) Cross-sectional area (R ∝ 1/A), (3) Nature of material (ρ), and (4) Temperature (increases with T for metals). Formula: R = ρL/A.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.8 वैद्युत प्रतिरोधकता (Resistivity ρ) — मात्रक Ω·m व L, A से स्वतंत्रता" data-subtopic-id="c10_3_3_2">
+            <span class="box-tag">🧪 प्रतिरोधकता (Resistivity ρ) के स्वर्णिम तथ्य <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>SI मात्रक:</strong> <span class="dim-code">ओम-मीटर (Ω·m)</span>।</li>
+              <li><strong>सबसे बड़ा Board ट्रिक:</strong> प्रतिरोधकता (ρ) तार की <strong>लंबाई (L) या मोटाई (A) पर निर्भर नहीं करती!</strong> यह केवल <strong>पदार्थ और तापमान</strong> पर निर्भर करती है।</li>
+              <li><strong>श्रेष्ठतम चालक:</strong> <strong>चाँदी (Silver, ρ = 1.60 × 10⁻⁸ Ω·m)</strong> सबसे कम प्रतिरोधकता; संचरण तारों में सस्ते व सुचालक <strong>ताँबा (Cu) व एल्यूमिनियम (Al)</strong> प्रयुक्त होते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Resistivity (ρ, unit Ω·m):</strong> Characteristic property of a material — independent of length or thickness! Silver has the lowest resistivity (1.60 × 10⁻⁸ Ω·m); Copper &amp; Aluminium are used for transmission lines.</div>
+          </div>
+
+          <div class="box example" data-subtopic="3.9 मिश्रधातुओं (नाइक्रोम) का तापन युक्तियों में उपयोग व तार खींचने का नियम (n²R)" data-subtopic-id="c10_3_3_3">
+            <span class="box-tag">🔥 मिश्रधातु (Alloys) क्यों? + तार खींचने की ट्रिक <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>टोस्टर व इस्तरी में मिश्रधातु (नाइक्रोम) क्यों?</strong> (1) इनकी प्रतिरोधकता शुद्ध धातुओं से <strong>बहुत अधिक</strong> होती है, (2) उच्च ताप पर इनका <strong>शीघ्र उपचयन (दहन / Oxidation) नहीं</strong> होता।<br>• <strong>NTSE / Board सुपर-ट्रिक:</strong> यदि किसी तार को खींचकर लंबाई <strong>n गुना</strong> कर दें (आयतन नियत ⇒ A घटकर A/n), तो नया प्रतिरोध <span class="dim-code">R' = n² · R</span> हो जाता है! (दोगुना खींचने पर R = 4 गुना!)।</p>
+            <div class="en-block">Alloys (like Nichrome) are used in heating devices because they have high resistivity and do not oxidise (burn) easily at high temperatures. Stretching a wire to n times its length makes R' = n²R!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔬 3D Wire Atomic Lattice &amp; R = ρL/A Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="mat_cu" onclick="setWireMat('cu')">🟠 Copper</button>
+              <button class="sim-tab" id="mat_ni" onclick="setWireMat('ni')">🔥 Nichrome</button>
+              <button class="sim-tab" id="mat_w" onclick="setWireMat('w')">💡 Tungsten</button>
+            </div>
+          </div>
+          <canvas id="wireCanvas" class="sim-canvas" style="height:235px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="wPlayBtn" onclick="toggleWPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepW(-10)">⏮</button>
+            <input type="range" id="wScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubW(this.value)">
+            <button class="sc-btn" onclick="stepW(10)">⏭</button>
+            <span class="sc-lbl" id="wScrubLbl">Drift: 0%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>लंबाई L (m):</label><input type="range" id="wireL" min="1" max="10" step="0.5" value="4" oninput="drawWireSim()"><span class="val-pill" id="wireLVal">4.0 m</span></div>
+            <div class="ctrl-row"><label>मोटाई / क्षेत्रफल A (mm²):</label><input type="range" id="wireA" min="0.5" max="5" step="0.5" value="2" oninput="drawWireSim()"><span class="val-pill" id="wireAVal">2.0 mm²</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रतिरोधकता ρ</small><strong id="wRhoOut" style="color:var(--yellow)">1.62×10⁻⁸ Ω·m</strong></div>
+            <div class="readout-item"><small>कुल प्रतिरोध R</small><strong id="wROut" style="color:var(--coral)">0.032 Ω</strong></div>
+            <div class="readout-item"><small>प्रवाह स्थिति</small><strong id="wStatOut" style="color:var(--green)">सुगम प्रवाह</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>R = ρ L/A</strong>। प्रतिरोधकता <strong>ρ का SI मात्रक Ω·m</strong> है और यह केवल <strong>पदार्थ व ताप</strong> पर निर्भर करती है। तार को खींचकर <strong>n गुना</strong> लंबा करने पर नया प्रतिरोध <strong>R' = n²R</strong> हो जाता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>किसी चालक का प्रतिरोध किन-किन कारकों पर निर्भर करता है? प्रतिरोधकता (ρ) की परिभाषा व SI मात्रक लिखें। (NCERT VVI)<div class="en-block">On what factors does the resistance of a conductor depend? Define resistivity and state its SI unit.</div></li>
+            <li>विद्युत टोस्टरों तथा विद्युत इस्तरियों के तापन अवयव शुद्ध धातु के न बनाकर किसी मिश्रधातु (नाइक्रोम) के क्यों बनाए जाते हैं?<div class="en-block">Why are coils of electric toasters and electric irons made of an alloy rather than a pure metal?</div></li>
+            <li>समान पदार्थ के दो तारों में एक मोटा और एक पतला है — समान स्रोत से जोड़ने पर किसमें धारा आसानी से प्रवाहित होगी और क्यों?<div class="en-block">Will current flow more easily through a thick wire or a thin wire of the same material when connected to the same source? Why?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: SERIES & PARALLEL COMBINATION ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: श्रेणी व पार्श्वक्रम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: प्रतिरोधकों का संयोजन — श्रेणीक्रम (Series) तथा पार्श्वक्रम (Parallel)</h2>
+        <div class="en-sub">Series (Rs = R1+R2+R3) • Parallel (1/Rp = 1/R1+1/R2+1/R3) • 5-Mark Board Proofs • Domestic Parallel Wiring</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: श्रेणी में I समान (R_s = R₁+R₂+R₃) | पार्श्व में V समान (1/R_p = 1/R₁+1/R₂+1/R₃)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.10 श्रेणीक्रम संयोजन (Series): Rs = R1 + R2 + R3 (5-Mark Proof)" data-subtopic-id="c10_3_4_1">
+            <span class="box-tag">🔗 1. श्रेणीक्रम संयोजन (Series — 5-Mark Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R_s = R₁ + R₂ + R₃</div>
+            <ul>
+              <li><strong>विशेषताएँ:</strong> प्रत्येक प्रतिरोधक से <strong>समान धारा (I)</strong> बहती है, जबकि कुल विभवांतर बँट जाता है (<span class="dim-code">V = V₁ + V₂ + V₃</span>)।</li>
+              <li><strong>व्युत्पत्ति:</strong> ओम के नियम से V = IR_s, V₁ = IR₁, V₂ = IR₂, V₃ = IR₃ ⇒ <span class="dim-code">IR_s = IR₁ + IR₂ + IR₃ ⇒ R_s = R₁ + R₂ + R₃</span>।</li>
+              <li><strong>परिणाम:</strong> तुल्य प्रतिरोध R_s सदैव <strong>सबसे बड़े प्रतिरोध से भी अधिक</strong> होता है (अधिकतम प्रतिरोध के लिए श्रेणीक्रम)।</li>
+            </ul>
+            <div class="en-block"><strong>Series Combination:</strong> Same current I flows through all; voltage divides (V = V₁+V₂+V₃). Thus R_s = R₁ + R₂ + R₃. Equivalent resistance is always greater than the largest individual resistance.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.11 पार्श्वक्रम संयोजन (Parallel): 1/Rp = 1/R1 + 1/R2 + 1/R3 (5-Mark Proof)" data-subtopic-id="c10_3_4_2">
+            <span class="box-tag">🔀 2. पार्श्वक्रम संयोजन (Parallel — 5-Mark Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">1/R_p = 1/R₁ + 1/R₂ + 1/R₃ &nbsp;(दो हेतु: R_p = R₁R₂/(R₁+R₂))</div>
+            <ul>
+              <li><strong>विशेषताएँ:</strong> प्रत्येक प्रतिरोधक के सिरों पर <strong>विभवांतर (V) समान</strong> होता है, जबकि कुल धारा बँट जाती है (<span class="dim-code">I = I₁ + I₂ + I₃</span>)।</li>
+              <li><strong>व्युत्पत्ति:</strong> <span class="dim-code">V/R_p = V/R₁ + V/R₂ + V/R₃ ⇒ 1/R_p = 1/R₁ + 1/R₂ + 1/R₃</span>।</li>
+              <li><strong>परिणाम:</strong> तुल्य प्रतिरोध R_p सदैव <strong>सबसे छोटे प्रतिरोध से भी कम</strong> होता है (न्यूनतम प्रतिरोध के लिए पार्श्वक्रम)।</li>
+            </ul>
+            <div class="en-block"><strong>Parallel Combination:</strong> Same voltage V across every branch; total current splits (I = I₁+I₂+I₃). Thus 1/R_p = 1/R₁ + 1/R₂ + 1/R₃. Equivalent resistance is less than the smallest resistor.</div>
+          </div>
+
+          <div class="box example" data-subtopic="3.12 घरेलू परिपथों में पार्श्वक्रम (Parallel) को वरीयता क्यों दी जाती है? (4 लाभ)" data-subtopic-id="c10_3_4_3">
+            <span class="box-tag">🏠 घरों में पार्श्वक्रम (Parallel) क्यों? (NCERT VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>① यदि <strong>एक उपकरण खराब/फ्यूज</strong> हो जाए, तो बाकी उपकरण चलते रहते हैं (श्रेणीक्रम में सब बंद हो जाते हैं!)।<br>② हर उपकरण को पूरा <strong>220 V</strong> मिलता है और अलग-अलग <strong>स्विच</strong> लगाया जा सकता है।<br>③ बल्ब, पंखे, हीटर को उनकी आवश्यकता के अनुसार <strong>अलग-अलग धारा (I)</strong> मिल पाती है।<br>④ कुल परिपथ प्रतिरोध <strong>कम</strong> रहता है।</p>
+            <div class="en-block">Domestic wiring uses Parallel circuits because: (1) If one appliance fails, others keep working, (2) Each gets full 220 V &amp; an independent switch, (3) Each draws its own required current, (4) Lower total resistance.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">💡 3D Series vs Parallel Bulb &amp; Fault Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="spTab_ser" onclick="setSpMode('series')">🔗 Series</button>
+              <button class="sim-tab" id="spTab_par" onclick="setSpMode('parallel')">🔀 Parallel</button>
+              <button class="sim-tab" id="spFaultBtn" onclick="toggleSpFault()">💥 Fuse Bulb 2</button>
+            </div>
+          </div>
+          <canvas id="spCanvas" class="sim-canvas" style="height:235px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="spPlayBtn" onclick="toggleSpPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepSp(-8)">⏮</button>
+            <input type="range" id="spScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubSp(this.value)">
+            <button class="sc-btn" onclick="stepSp(8)">⏭</button>
+            <span class="sc-lbl" id="spScrubLbl">Flow: 0%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>R₁ (Ω):</label><input type="range" id="spR1" min="2" max="20" step="1" value="6" oninput="drawSpSim()"><span class="val-pill" id="spR1Val">6 Ω</span></div>
+            <div class="ctrl-row"><label>R₂ (Ω) &amp; R₃ (Ω):</label><input type="range" id="spR2" min="2" max="20" step="1" value="6" oninput="drawSpSim()"><span class="val-pill" id="spR2Val">6 Ω, 6 Ω</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>तुल्य प्रतिरोध R_eq</small><strong id="spReq" style="color:var(--yellow)">18.0 Ω</strong></div>
+            <div class="readout-item"><small>कुल धारा I (12 V पर)</small><strong id="spItot" style="color:var(--green)">0.67 A</strong></div>
+            <div class="readout-item"><small>बल्ब चमक / स्थिति</small><strong id="spGlow" style="color:var(--cyan)">धीमी (वोल्टेज बँटा)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook — 5-Mark Board Proofs!)</div><p><strong>श्रेणीक्रम:</strong> I समान, V = V₁+V₂+V₃ ⇒ <strong>R_s = R₁ + R₂ + R₃</strong>।<br><strong>पार्श्वक्रम:</strong> V समान, I = I₁+I₂+I₃ ⇒ <strong>1/R_p = 1/R₁ + 1/R₂ + 1/R₃</strong>। घरों में सदैव <strong>पार्श्वक्रम</strong> उपयोग होता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>तीन प्रतिरोधकों R₁, R₂, R₃ के (a) श्रेणीक्रम व (b) पार्श्वक्रम संयोजन के तुल्य प्रतिरोध का व्यंजक चित्र सहित सिद्ध कीजिए। (5-Mark VVI!)<div class="en-block">Derive the equivalent resistance formula for three resistors in (a) series and (b) parallel with neat circuit diagrams.</div></li>
+            <li>घरेलू विद्युत परिपथों में श्रेणीक्रम संयोजन का उपयोग क्यों नहीं किया जाता? (NCERT Ex)<div class="en-block">Why is the series arrangement not used for domestic circuits?</div></li>
+            <li>2 Ω, 3 Ω तथा 6 Ω के तीन प्रतिरोधकों को कैसे संयोजित करें कि कुल प्रतिरोध (a) 4 Ω और (b) 1 Ω मिले? (NCERT Ex)<div class="en-block">How can three resistors of 2 Ω, 3 Ω, and 6 Ω be connected to give a total resistance of (a) 4 Ω and (b) 1 Ω?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: JOULE'S HEATING EFFECT & APPLICATIONS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: जूल का तापन नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: विद्युत धारा का तापीय प्रभाव — जूल का नियम (H = I²Rt), बल्ब व फ्यूज</h2>
+        <div class="en-sub">Joule's Law of Heating (H = I²Rt = VIt = V²t/R) • Tungsten Bulb (3380°C) • Nichrome Heater • Electric Safety Fuse</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: H = I²Rt = VIt = V²t/R | टंगस्टन गलनांक = 3380°C | फ्यूज = श्रेणीक्रम</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.13 जूल का तापन नियम (Joule's Law: H = I²Rt) — कथन व व्युत्पत्ति" data-subtopic-id="c10_3_5_1">
+            <span class="box-tag">🔥 जूल का तापन नियम (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">H = I² · R · t &nbsp;=&nbsp; V · I · t &nbsp;=&nbsp; (V²/R) · t</div>
+            <ul>
+              <li><strong>व्युत्पत्ति:</strong> आवेश Q को V विभवांतर से प्रवाहित करने में कार्य <span class="dim-code">W = VQ = V(It)</span>। ओम के नियम (V = IR) से यह संपूर्ण कार्य ऊष्मा में बदलता है: <strong>H = (IR)It = I²Rt</strong> (SI मात्रक: <strong>जूल, J</strong>)।</li>
+              <li><strong>जूल के तीन नियम:</strong> किसी प्रतिरोधक में उत्पन्न ऊष्मा (1) <strong>I²</strong> के समानुपाती, (2) <strong>R</strong> के समानुपाती, तथा (3) समय <strong>t</strong> के समानुपाती होती है।</li>
+            </ul>
+            <div class="en-block"><strong>Joule's Law of Heating:</strong> Heat produced H = I²Rt is directly proportional to (1) square of current (I²), (2) resistance (R), and (3) time (t).</div>
+          </div>
+
+          <div class="box" data-subtopic="3.14 विद्युत बल्ब में टंगस्टन तंतु (3380°C) व निष्क्रिय गैसें (N₂, Ar)" data-subtopic-id="c10_3_5_2">
+            <span class="box-tag">💡 विद्युत बल्ब (Incandescent Bulb — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>टंगस्टन (Tungsten, W) ही क्यों?</strong> इसका <strong>गलनांक अत्यंत उच्च (3380°C)</strong> होता है और प्रतिरोधकता अधिक होती है — अतः श्वेत-तप्त (White-hot) होकर भी नहीं पिघलता।</li>
+              <li><strong>बल्ब में नाइट्रोजन (N₂) व आर्गन (Ar) क्यों भरते हैं?</strong> ये <strong>रासायनिक रूप से अक्रिय (Inert)</strong> गैसें हैं जो टंगस्टन तंतु के उपचयन (ऑक्सीकरण) को रोककर उसकी <strong>आयु बढ़ाती</strong> हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Tungsten</strong> is used for bulb filaments due to its extremely high melting point (3380°C). Chemically inactive gases like <strong>Nitrogen &amp; Argon</strong> are filled to prolong filament life by preventing oxidation.</div>
+          </div>
+
+          <div class="box example" data-subtopic="3.15 विद्युत फ्यूज (Electric Fuse) — संरचना, श्रेणीक्रम संयोजन व अनुमतांक (Rating)" data-subtopic-id="c10_3_5_3">
+            <span class="box-tag">🛡️ विद्युत फ्यूज (Safety Fuse — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>कार्य सिद्धांत:</strong> जूल के तापीय प्रभाव पर आधारित सुरक्षा युक्ति।<br>• <strong>गुण:</strong> टिन व सीसा (Sn–Pb) जैसी मिश्रधातु से बना तार जिसका <strong>उच्च प्रतिरोध व निम्न गलनांक (Low Melting Point)</strong> होता है।<br>• <strong>संयोजन:</strong> सदैव मुख्य तार (Live Wire) के साथ <strong>श्रेणीक्रम (Series)</strong> में जोड़ा जाता है। लघुपथन (Short Circuit) या अतिभारण (Overload) पर अधिक धारा आते ही तार पिघलकर परिपथ तोड़ देता है (मानक रेटिंग: <span class="dim-code">1 A, 2 A, 3 A, 5 A, 10 A, 15 A</span>)।</p>
+            <div class="en-block"><strong>Electric Fuse</strong> is a safety device connected in <strong>series</strong> using a low melting point alloy wire. If current exceeds the rated value (1 A–15 A), the wire melts and breaks the circuit to protect appliances.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔥 3D Joule Heating, Bulb &amp; Safety Fuse Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="jhTab_coil" onclick="setJhMode('coil')">🔥 Nichrome Coil</button>
+              <button class="sim-tab" id="jhTab_bulb" onclick="setJhMode('bulb')">💡 Tungsten Bulb</button>
+              <button class="sim-tab" id="jhTab_fuse" onclick="setJhMode('fuse')">🛡️ 5A Fuse Test</button>
+            </div>
+          </div>
+          <canvas id="jhCanvas" class="sim-canvas" style="height:240px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="jhPlayBtn" onclick="toggleJhPlay()">▶ Heat Up</button>
+            <button class="sc-btn" onclick="stepJh(-5)">⏮</button>
+            <input type="range" id="jhScrub" class="sc-range" min="1" max="60" step="1" value="10" oninput="scrubJh(this.value)">
+            <button class="sc-btn" onclick="stepJh(5)">⏭</button>
+            <span class="sc-lbl" id="jhScrubLbl">t = 10 s</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>विद्युत धारा I (Ampere):</label><input type="range" id="jhCurr" min="1" max="8" step="0.5" value="3" oninput="drawJhSim()"><span class="val-pill" id="jhCurrVal">3.0 A</span></div>
+            <div class="ctrl-row"><label>प्रतिरोध R (Ω):</label><input type="range" id="jhRes" min="2" max="20" step="1" value="10" oninput="drawJhSim()"><span class="val-pill" id="jhResVal">10 Ω</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>ऊष्मा दर P = I²R</small><strong id="jhPow" style="color:var(--yellow)">90 W</strong></div>
+            <div class="readout-item"><small>कुल ऊष्मा H = I²Rt</small><strong id="jhHeat" style="color:#fb923c">900 J</strong></div>
+            <div class="readout-item"><small>स्थिति / सुरक्षा</small><strong id="jhStat" style="color:var(--green)">🔥 लाल-तप्त (Safe)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>जूल का नियम:</strong> <strong>H = I²Rt = VIt = V²t/R</strong>। बल्ब का तंतु = <strong>टंगस्टन (गलनांक 3380°C)</strong> + <strong>N₂/Ar</strong> गैस। विद्युत फ्यूज = <strong>निम्न गलनांक</strong> मिश्रधातु, सदैव <strong>श्रेणीक्रम</strong> में।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>जूल का तापन नियम लिखिए तथा H = I²Rt सूत्र व्युत्पन्न कीजिए। इसके तीन व्यावहारिक उपयोग लिखें। (5-Mark VVI)<div class="en-block">State Joule's law of heating, derive H = I²Rt, and list three practical applications.</div></li>
+            <li>विद्युत लैंपों के तंतुओं के निर्माण में प्रायः एकमात्र टंगस्टन का ही उपयोग क्यों किया जाता है? तथा बल्ब में निष्क्रिय गैस क्यों भरी जाती है?<div class="en-block">Why is tungsten used almost exclusively for filament of electric lamps? Why are inert gases filled in bulbs?</div></li>
+            <li>किसी विद्युत हीटर की डोरी (Cord) क्यों उत्तप्त नहीं होती, जबकि उसका तापन अवयव (Heating Element) उत्तप्त होकर चमकने लगता है? (NCERT)<div class="en-block">Why does the cord of an electric heater not glow while the heating element does?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ELECTRIC POWER & COMMERCIAL UNIT (kWh / BILL) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: शक्ति व बिजली बिल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: विद्युत शक्ति (P = VI = I²R = V²/R) तथा व्यावसायिक मात्रक (1 kWh = 3.6×10⁶ J)</h2>
+        <div class="en-sub">Electric Power (Watt) • Bulb Resistance (R = V²/P) • 1 kWh = 1 Unit = 3.6 × 10⁶ J • Bihar Bijli Bill Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P = VI = I²R = V²/R | 1 kWh = 1 Unit = 3.6 × 10⁶ J | 1 HP = 746 W</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.16 विद्युत शक्ति के तीनों सूत्र (P = VI = I²R = V²/R) व 1 वाट की परिभाषा" data-subtopic-id="c10_3_6_1">
+            <span class="box-tag">⚡ विद्युत शक्ति (Electric Power — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P = W/t = V·I = I²R = V²/R</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी विद्युत परिपथ में ऊर्जा के उपभुक्त होने की दर को <strong>विद्युत शक्ति (P)</strong> कहते हैं। SI मात्रक = <strong>वाट (W)</strong>।</li>
+              <li><strong>1 वाट (1 W):</strong> यदि 1 V विभवांतर पर 1 A धारा प्रवाहित हो, तो शक्ति <span class="dim-code">1 W = 1 V × 1 A = 1 J/s</span>।</li>
+              <li><strong>अन्य मात्रक:</strong> <span class="dim-code">1 kW = 1000 W</span>, <span class="dim-code">1 अश्वशक्ति (1 HP) = 746 W</span>।</li>
+            </ul>
+            <div class="en-block"><strong>Electric Power:</strong> Rate of consumption of electrical energy. P = VI = I²R = V²/R. SI unit: Watt (1 W = 1 V·A = 1 J/s). 1 kW = 1000 W; 1 HP = 746 W.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.17 विद्युत ऊर्जा का व्यावसायिक मात्रक (1 kWh = 1 Unit = 3.6 × 10⁶ J) सिद्ध करना" data-subtopic-id="c10_3_6_2">
+            <span class="box-tag">💡 1 किलोवाट-घंटा (1 kWh = 1 Unit — VVI Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J</div>
+            <ul>
+              <li><strong>व्यावसायिक मात्रक:</strong> <strong>किलोवाट-घंटा (kWh)</strong> — इसे ही आम भाषा में बिजली की <strong>1 यूनिट</strong> कहते हैं।</li>
+              <li><strong>बिजली बिल का सीधा सूत्र:</strong><br>
+                <span class="dim-code">यूनिट (kWh) = [कुल वाट (W) × घंटे/दिन × दिन] / 1000</span><br>
+                <span class="dim-code">कुल बिल (₹) = यूनिट × दर (₹ प्रति यूनिट)</span>।</li>
+            </ul>
+            <div class="en-block"><strong>Commercial Unit of Energy:</strong> 1 kilowatt-hour (1 kWh = 1 Unit) = 1000 W × 3600 s = 3.6 × 10⁶ Joules. Units = (Watts × Hours × Days) / 1000.</div>
+          </div>
+
+          <div class="box example" data-subtopic="3.18 बल्ब रेटिंग (R = V²/P) तथा 100 W बनाम 60 W बल्ब चमक ट्रिक (NTSE/Board!)" data-subtopic-id="c10_3_6_3">
+            <span class="box-tag">🌟 बल्ब चमक महा-ट्रिक (100 W vs 60 W!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>बल्ब का प्रतिरोध:</strong> <span class="dim-code">R = V² / P</span> ⇒ <strong>कम वाट (60 W) के बल्ब का प्रतिरोध अधिक</strong> होता है और <strong>अधिक वाट (100 W) का प्रतिरोध कम</strong>!<br>• <strong>पार्श्वक्रम (घर की वायरिंग, V समान):</strong> <span class="dim-code">P = V²/R</span> ⇒ <strong>100 W वाला बल्ब अधिक चमकेगा!</strong><br>• <strong>श्रेणीक्रम (I समान):</strong> <span class="dim-code">P = I²R</span> ⇒ जिसका R अधिक, वह अधिक चमकेगा ⇒ <strong>60 W वाला बल्ब अधिक चमकेगा!</strong></p>
+            <div class="en-block">Since R = V²/P, a 60 W bulb has HIGHER resistance than a 100 W bulb. In Parallel (same V), 100 W glows brighter; in Series (same I, P = I²R), the 60 W bulb glows brighter!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏠 3D Smart Home Meter &amp; Bihar Bijli Bill Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" onclick="setBillPreset('normal')">🏡 Home</button>
+              <button class="sim-tab" onclick="setBillPreset('summer')">☀️ Summer AC</button>
+            </div>
+          </div>
+          <canvas id="billCanvas" class="sim-canvas" style="height:210px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="bPlayBtn" onclick="toggleBPlay()">⏸ Meter</button>
+            <button class="sc-btn" onclick="stepB(-2)">⏮</button>
+            <input type="range" id="bHours" class="sc-range" min="1" max="24" step="1" value="8" oninput="drawBillSim()">
+            <button class="sc-btn" onclick="stepB(2)">⏭</button>
+            <span class="sc-lbl" id="bHoursLbl">8 घंटे/दिन</span>
+          </div>
+          <div class="app-toggle-row" id="appToggleRow">
+            <button class="app-pill on" data-w="40" onclick="toggleApp(this)">💡 4×LED (40W)</button>
+            <button class="app-pill on" data-w="150" onclick="toggleApp(this)">🌀 2×Fan (150W)</button>
+            <button class="app-pill on" data-w="400" onclick="toggleApp(this)">🧊 Fridge (400W)</button>
+            <button class="app-pill" data-w="1500" onclick="toggleApp(this)">❄️ AC/Heater (1500W)</button>
+          </div>
+          <div class="controls" style="margin-top:6px;">
+            <div class="ctrl-row"><label>दर (₹ प्रति यूनिट):</label><input type="range" id="bRate" min="3" max="10" step="0.5" value="6" oninput="drawBillSim()"><span class="val-pill" id="bRateVal">₹6.0 / Unit</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>कुल लोड (Watts)</small><strong id="bLoadOut" style="color:var(--yellow)">590 W</strong></div>
+            <div class="readout-item"><small>30 दिन की यूनिट</small><strong id="bUnitOut" style="color:var(--cyan)">141.6 kWh</strong></div>
+            <div class="readout-item"><small>मासिक बिल (30 दिन)</small><strong id="bCostOut" style="color:var(--green)">₹850</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>P = VI = I²R = V²/R</strong> (SI: वाट W)। <strong>1 kWh = 1 यूनिट = 3.6 × 10⁶ J</strong>। यूनिट = <strong>(वाट × घंटे × दिन) / 1000</strong>। पार्श्वक्रम में अधिक वाट का बल्ब और श्रेणीक्रम में कम वाट का बल्ब अधिक चमकता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>सिद्ध कीजिए कि 1 kWh = 3.6 × 10⁶ J। विद्युत शक्ति के तीनों सूत्र लिखें। (Bihar Board VVI)<div class="en-block">Prove that 1 kWh = 3.6 × 10⁶ J. Write all three formulas for electric power.</div></li>
+            <li>एक 220 V, 100 W के विद्युत बल्ब को 110 V पर प्रचालित करने पर उसके द्वारा उपभुक्त शक्ति कितनी होगी? (NCERT Ex, उत्तर: 25 W)<div class="en-block">An electric bulb is rated 220 V and 100 W. When operated on 110 V, what will be the power consumed? (Ans: 25 W)</div></li>
+            <li>आपके घर के 4 बल्ब (प्रत्येक 15 W) व 2 पंखे (प्रत्येक 70 W) रोज 10 घंटे चलते हैं। ₹6/यूनिट की दर से 30 दिन का बिल निकालें। (उत्तर: ₹360)<div class="en-block">Calculate the 30-day bill at ₹6/unit for 4 bulbs (15 W each) and 2 fans (70 W each) used 10 hours daily. (Ans: ₹360)</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT हल (6)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: NCERT के 6 हल किए गए संख्यात्मक प्रश्न (Solved Board Numericals)</h2>
+        <div class="en-sub">Charge Q=It • Work W=VQ • Series Lamp • Parallel 5/10/30 Ω • Joule Heating • Refrigerator Monthly Bill</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: समय हमेशा सेकंड (s) में बदलें (बिजली बिल छोड़कर जहाँ घंटे h होते हैं!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 12.1</span> 1. किसी विद्युत बल्ब के तंतु में से 0.5 A विद्युत धारा 10 मिनट तक प्रवाहित होती है। परिपथ से प्रवाहित विद्युत आवेश का परिमाण ज्ञात कीजिए। <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">A current of 0.5 A is drawn by a filament of an electric bulb for 10 minutes. Find the amount of electric charge that flows through the circuit.</div>
+          <div class="qa-a">
+            <strong>दिया है:</strong> I = 0.5 A, समय t = 10 मिनट = 10 × 60 = <strong>600 s</strong>।<br>
+            सूत्र: <strong>Q = I × t = 0.5 × 600 = 300 C</strong> (कूलॉम)।
+            <button class="jump-sim-btn" onclick="goSlide(0)">⚡ 3D Circuit Lab देखें</button>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 12.2</span> 2. 12 V विभवांतर के दो बिंदुओं के बीच 2 C आवेश को ले जाने में कितना कार्य किया जाता है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">How much work is done in moving a charge of 2 C across two points having a potential difference 12 V?</div>
+          <div class="qa-a">
+            <strong>दिया है:</strong> V = 12 V, Q = 2 C।<br>
+            सूत्र: <strong>W = V × Q = 12 × 2 = 24 J</strong> (जूल)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 12.7 (Series)</span> 3. एक विद्युत लैंप (R₁ = 20 Ω) तथा एक चालक (R₂ = 4 Ω) को 6 V की बैटरी से श्रेणीक्रम में जोड़ा गया है। (a) कुल प्रतिरोध, (b) परिपथ में धारा, तथा (c) लैंप व चालक के सिरों पर विभवांतर ज्ञात करें। <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">An electric lamp of 20 Ω and a conductor of 4 Ω are connected in series to a 6 V battery. Calculate (a) total resistance, (b) current, and (c) potential difference across each.</div>
+          <div class="qa-a">
+            (a) श्रेणीक्रम में कुल प्रतिरोध: <strong>R_s = 20 + 4 = 24 Ω</strong>।<br>
+            (b) कुल धारा: <strong>I = V / R_s = 6 / 24 = 0.25 A</strong>।<br>
+            (c) लैंप पर विभवांतर: <strong>V₁ = I × R₁ = 0.25 × 20 = 5 V</strong>; चालक पर विभवांतर: <strong>V₂ = 0.25 × 4 = 1 V</strong> (जाँच: 5 + 1 = 6 V ✓)।
+            <button class="jump-sim-btn" onclick="goSlide(3)">💡 Series/Parallel Lab देखें</button>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 12.8 (Parallel)</span> 4. तीन प्रतिरोधक R₁ = 5 Ω, R₂ = 10 Ω तथा R₃ = 30 Ω को 12 V की बैटरी से पार्श्वक्रम में जोड़ा गया है। प्रत्येक में धारा, कुल धारा व कुल प्रतिरोध ज्ञात करें। <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">Three resistors 5 Ω, 10 Ω, and 30 Ω are connected in parallel to a 12 V battery. Find current in each resistor, total current, and total resistance.</div>
+          <div class="qa-a">
+            पार्श्वक्रम में सब पर V = 12 V समान है:<br>
+            I₁ = 12/5 = <strong>2.4 A</strong>, I₂ = 12/10 = <strong>1.2 A</strong>, I₃ = 12/30 = <strong>0.4 A</strong>।<br>
+            कुल धारा: <strong>I = 2.4 + 1.2 + 0.4 = 4.0 A</strong>।<br>
+            तुल्य प्रतिरोध: <strong>1/R_p = 1/5 + 1/10 + 1/30 = (6+3+1)/30 = 10/30 = 1/3 ⇒ R_p = 3 Ω</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 12.11 (Joule)</span> 5. किसी 4 Ω प्रतिरोधक से प्रति सेकंड 100 J ऊष्मा उत्पन्न हो रही है। प्रतिरोधक के सिरों पर विभवांतर ज्ञात कीजिए। <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">100 J of heat is produced each second in a 4 Ω resistance. Find the potential difference across the resistor.</div>
+          <div class="qa-a">
+            <strong>दिया है:</strong> H = 100 J, R = 4 Ω, t = 1 s।<br>
+            सूत्र H = I²Rt ⇒ I = √(H / Rt) = √(100 / 4) = √25 = <strong>5 A</strong>।<br>
+            विभवांतर: <strong>V = I × R = 5 × 4 = 20 V</strong>। (सीधे V²/R = 100 ⇒ V² = 400 ⇒ V = 20 V!)
+            <button class="jump-sim-btn" onclick="goSlide(4)">🔥 3D Joule Lab देखें</button>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 12.13 (Bill)</span> 6. 400 W अनुमत का कोई विद्युत रेफ्रिजरेटर 8 घंटे/दिन चलाया जाता है। ₹3.00 प्रति kWh की दर से इसे 30 दिन तक चलाने के लिए ऊर्जा का मूल्य क्या है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">An electric refrigerator rated 400 W operates 8 hour/day. What is the cost of the energy to operate it for 30 days at ₹3.00 per kWh?</div>
+          <div class="qa-a">
+            कुल ऊर्जा (यूनिट) = <strong>(400 W × 8 h × 30 दिन) / 1000 = 96,000 / 1000 = 96 kWh (यूनिट)</strong>।<br>
+            कुल मूल्य = <strong>96 × ₹3.00 = ₹288</strong>।
+            <button class="jump-sim-btn" onclick="goSlide(5)">🏠 Smart Bill Lab में जाँचें</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: BIHAR BOARD + NTSE FOUNDATION LAB & 6 PYQs ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Board-NTSE Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: Bihar Board + NTSE Foundation विशेष प्रश्न (with 3D Wire-Stretch &amp; Network Lab!)</h2>
+        <div class="en-sub">Wire Stretching (n²R) • Mixed Resistor Networks • Bulb Brightness • Parallel Count &amp; Fuse Rating</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ ट्रिक: तार खींचने पर R' = n²R | n समान प्रतिरोध: R_s/R_p = n² | बल्ब R = V²/P</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="opt-lab-card">
+        <div>
+          <div class="sim-head" style="margin-bottom:8px;">
+            <span class="sim-title">🔧 3D Wire Stretch (R' = n²R) Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" onclick="setStretchN(2)">2× (4R)</button>
+              <button class="sim-tab" onclick="setStretchN(3)">3× (9R)</button>
+              <button class="sim-tab" onclick="setStretchN(0.5)">½ Fold (R/4)</button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>प्रारंभिक प्रतिरोध R₀ (Ω):</label><input type="range" id="stR0" min="2" max="20" step="2" value="4" oninput="drawStretchLab()"><span class="val-pill" id="stR0Val">4 Ω</span></div>
+            <div class="ctrl-row"><label>खींचने का गुणक (n × L):</label><input type="range" id="stN" min="0.5" max="4" step="0.5" value="2" oninput="drawStretchLab()"><span class="val-pill" id="stNVal">n = 2.0×</span></div>
+          </div>
+          <div class="readout" style="margin-top:8px;">
+            <div class="readout-item"><small>नया क्षेत्रफल A'</small><strong id="stAOut" style="color:var(--cyan)">A / 2.0</strong></div>
+            <div class="readout-item"><small>नया प्रतिरोध R' = n²R₀</small><strong id="stROut" style="color:var(--yellow)">16.0 Ω</strong></div>
+            <div class="readout-item"><small>प्रतिरोधकता ρ</small><strong style="color:var(--green)">अपरिवर्तित!</strong></div>
+          </div>
+        </div>
+        <div>
+          <canvas id="stretchCanvas" class="sim-canvas" style="height:190px;"></canvas>
+        </div>
+      </div>
+
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Bihar Board VVI</span> 1. 4 Ω प्रतिरोध के किसी तार को खींचकर उसकी लंबाई दोगुनी कर दी जाती है। तार का नया प्रतिरोध व नई प्रतिरोधकता क्या होगी?</div>
+          <div class="qa-a">खींचने पर आयतन (V = AL) नियत रहता है ⇒ L' = 2L होने पर A' = A/2।<br>अतः नया प्रतिरोध <strong>R' = n²R = 2² × 4 = 16 Ω</strong>। पदार्थ वही होने से <strong>प्रतिरोधकता (ρ) अपरिवर्तित</strong> रहेगी!</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 11</span> 2. आप 6 Ω प्रतिरोध के तीन प्रतिरोधकों को किस प्रकार संयोजित करेंगे कि प्राप्त संयोजन का तुल्य प्रतिरोध (i) 9 Ω, (ii) 4 Ω हो?</div>
+          <div class="qa-a">(i) <strong>9 Ω के लिए:</strong> दो 6 Ω को पार्श्वक्रम में जोड़ें (R_p = 6/2 = 3 Ω), फिर तीसरे 6 Ω को इसके <strong>श्रेणीक्रम</strong> में जोड़ दें ⇒ 3 + 6 = <strong>9 Ω</strong>।<br>(ii) <strong>4 Ω के लिए:</strong> दो 6 Ω को श्रेणीक्रम में जोड़ें (R_s = 6+6 = 12 Ω), फिर तीसरे 6 Ω को इसके <strong>पार्श्वक्रम</strong> में जोड़ें ⇒ (12×6)/(12+6) = 72/18 = <strong>4 Ω</strong>।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 10</span> 3. 176 Ω प्रतिरोध के कितने प्रतिरोधकों को पार्श्वक्रम में संयोजित करें कि 220 V के विद्युत स्रोत से संयोजन पर 5 A विद्युत धारा प्रवाहित हो?</div>
+          <div class="qa-a">आवश्यक कुल प्रतिरोध: R_eq = V / I = 220 / 5 = <strong>44 Ω</strong>।<br>यदि n प्रतिरोधक पार्श्वक्रम में हैं: R_eq = R / n ⇒ 44 = 176 / n ⇒ <strong>n = 176 / 44 = 4 प्रतिरोधक</strong>।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NTSE Foundation</span> 4. समान प्रतिरोध R के 5 बराबर टुकड़े करके उन्हें पार्श्वक्रम में जोड़ा जाता है। यदि तुल्य प्रतिरोध R' है, तो R / R' अनुपात क्या होगा? (NCERT Ex 1)</div>
+          <div class="qa-a">प्रत्येक टुकड़े का प्रतिरोध = R/5। इन्हें पार्श्वक्रम में जोड़ने पर R' = (R/5)/5 = R/25 ⇒ <strong>R / R' = 25</strong> (सूत्र: n² = 5² = 25)।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Board PYQ</span> 5. एक 1 kW की विद्युत इस्तरी 220 V पर कार्य करती है। इसके लिए 3 A, 5 A या 10 A में से कितने अनुमतांक का फ्यूज लगाना चाहिए?</div>
+          <div class="qa-a">I = P / V = 1000 / 220 = <strong>4.54 A</strong>। चूँकि धारा 4.54 A है, अतः ठीक ऊपर का सुरक्षित मानक फ्यूज = <strong>5 A</strong> लगाया जाएगा (3 A तुरंत जल जाएगा)।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NTSE Trick</span> 6. दो बल्ब (220 V, 100 W) व (220 V, 60 W) को (a) पार्श्वक्रम व (b) श्रेणीक्रम में 220 V से जोड़ने पर कौन अधिक चमकेगा?</div>
+          <div class="qa-a">R = V²/P ⇒ <strong>R₆₀ > R₁₀₀</strong>।<br>(a) <strong>पार्श्वक्रम में:</strong> V समान (P = V²/R) ⇒ <strong>100 W बल्ब</strong> अधिक चमकेगा।<br>(b) <strong>श्रेणीक्रम में:</strong> I समान (P = I²R) ⇒ अधिक प्रतिरोध वाला <strong>60 W बल्ब</strong> अधिक चमकेगा!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT EXERCISES & BOARD VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT व Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बिहार बोर्ड परीक्षा विशेष प्रश्न-उत्तर (Board Viva &amp; Long Answers)</h2>
+        <div class="en-sub">5-Mark Exam Answers • Conceptual Reasoning • Ohm's Law Practical Lab Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ओम नियम, श्रेणी-पार्श्वक्रम व्युत्पत्ति व जूल नियम 5-अंक के सबसे महत्वपूर्ण प्रश्न!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Practical Viva</span> 1. ओम के नियम के प्रैक्टिकल में धारा नियंत्रक (Rheostat) का क्या कार्य है और धारा बहुत अधिक देर तक क्यों नहीं प्रवाहित करते?</div>
+          <div class="qa-a">धारा नियंत्रक परिपथ में प्रतिरोध बदलकर V व I के अलग-अलग रीडिंग लेने के काम आता है। धारा अधिक देर तक प्रवाहित करने पर तार <strong>गर्म</strong> हो जाएगा, जिससे उसका प्रतिरोध बढ़ जाएगा और ओम का नियम (नियत ताप की शर्त) लागू नहीं रहेगा।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex</span> 2. विद्युत हीटर की डोरी (Cord) क्यों नहीं चमकती जबकि उसका तापन अवयव (Heating Element) लाल होकर चमकने लगता है?</div>
+          <div class="qa-a">दोनों श्रेणीक्रम में जुड़े होने से दोनों में <strong>समान धारा (I)</strong> बहती है। तापन अवयव (नाइक्रोम) का प्रतिरोध बहुत अधिक होता है, अतः H = I²Rt के अनुसार उसमें अत्यधिक ऊष्मा उत्पन्न होती है; जबकि ताँबे की डोरी का प्रतिरोध अत्यंत कम होने से वह गर्म नहीं होती।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Board VVI</span> 3. ऐमीटर को सदैव श्रेणीक्रम में व वोल्टमीटर को सदैव पार्श्वक्रम में क्यों जोड़ा जाता है?</div>
+          <div class="qa-a"><strong>ऐमीटर</strong> का प्रतिरोध अत्यंत कम होता है ताकि श्रेणीक्रम में जुड़कर यह परिपथ की संपूर्ण धारा को बिना घटाए माप सके। <strong>वोल्टमीटर</strong> का प्रतिरोध अत्यंत उच्च होता है ताकि पार्श्वक्रम में जुड़कर यह स्वयं नगण्य धारा ले और दोनों बिंदुओं के बीच सही विभवांतर मापे।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex</span> 4. विद्युत संचरण (Transmission Lines) के लिए प्रायः कॉपर तथा एल्यूमिनियम के तारों का उपयोग क्यों किया जाता है?</div>
+          <div class="qa-a">कॉपर (Cu) व एल्यूमिनियम (Al) की <strong>प्रतिरोधकता (ρ) बहुत कम</strong> होती है, अतः वे विद्युत के उत्तम सुचालक हैं और ऊर्जा की ऊष्मा हानि (I²Rt) न्यूनतम होती है। साथ ही ये चाँदी की तुलना में काफी सस्ते व तन्य होते हैं।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Conceptual VVI</span> 5. यदि किसी परिपथ में विभवांतर को आधा कर दिया जाए और प्रतिरोध को नियत रखा जाए, तो विद्युत धारा पर क्या प्रभाव पड़ेगा?</div>
+          <div class="qa-a">ओम के नियम (I = V/R) के अनुसार, R नियत होने पर धारा I विभवांतर V के समानुपाती होती है। अतः विभवांतर आधा करने पर धारा भी <strong>आधी (I/2)</strong> रह जाएगी।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">5-Mark Board Q</span> 6. प्रतिरोध तथा प्रतिरोधकता (Resistance vs Resistivity) में 4 मुख्य अंतर लिखें।</div>
+          <div class="qa-a">(1) प्रतिरोध का मात्रक <strong>Ω</strong>, प्रतिरोधकता का <strong>Ω·m</strong>। (2) प्रतिरोध लंबाई L व क्षेत्रफल A पर निर्भर करता है, जबकि प्रतिरोधकता <strong>L व A से स्वतंत्र</strong> है। (3) R = V/I, जबकि ρ = RA/L। (4) एक ही धातु के मोटे व पतले तार का R अलग होता है, पर ρ समान रहता है।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NCERT 10 MCQs)</h2>
+        <div class="en-sub">Class 10 Ch 3: Electricity • Interactive Quiz (Poll Mode Supported!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">🎯 लक्ष्य: 10/10 — Poll Mode चालू कर स्मार्ट TV पर क्लास वोटिंग कराएं!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="c10Ch3Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class10_ch3_electricity_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCanvas(id) {
+    const c = document.getElementById(id);
+    if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 240;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+
+  // ==================== SIM 1: 3D ELECTRIC CIRCUIT, ELECTRON DRIFT & METERS ====================
+  let c1Closed = true, c1BothFlow = true, c1Playing = true, c1Phase = 0, c1SelPart = 'battery';
+  const C1_PARTS = [
+    { id: 'battery', label: '🔋 बैटरी (Cell/Battery)', tag: 'Source of V', hi: 'विभवांतर (V) उत्पन्न करती है जिससे मुक्त इलेक्ट्रॉन परिपथ में प्रवाहित होते हैं।' },
+    { id: 'ammeter', label: '🟢 ऐमीटर (Ammeter)', tag: 'Series (Low R)', hi: 'विद्युत धारा (I) को ऐम्पियर (A) में मापता है — सदैव श्रेणीक्रम में जुड़ता है।' },
+    { id: 'voltmeter', label: '🟡 वोल्टमीटर (Voltmeter)', tag: 'Parallel (High R)', hi: 'प्रतिरोधक के दोनों सिरों के बीच विभवांतर (V) मापता है — सदैव पार्श्वक्रम में जुड़ता है।' },
+    { id: 'resistor', label: '🔥 प्रतिरोधक (Resistor 5 Ω)', tag: 'Opposes I', hi: 'धारा के मार्ग में अवरोध उत्पन्न करता है (R = V/I = 5 Ω)।' },
+    { id: 'key', label: '🔌 प्लग कुंजी (Plug Key)', tag: 'ON / OFF', hi: 'बंद कुंजी परिपथ को पूर्ण करती है; खुली कुंजी से धारा शून्य (0 A) हो जाती है।' }
+  ];
+
+  function buildC1Chips() {
+    const w = document.getElementById('c1PartChips'); if (!w) return;
+    w.innerHTML = C1_PARTS.map(p =>
+      `<button class="elec-chip ${p.id === c1SelPart ? 'active' : ''}" id="c1ch_${p.id}" onclick="selectC1Part('${p.id}')">${p.label}</button>`
+    ).join('');
+    updateC1Inspect();
+  }
+  function selectC1Part(id) {
+    c1SelPart = id;
+    C1_PARTS.forEach(p => { const el = document.getElementById('c1ch_' + p.id); if (el) el.classList.toggle('active', p.id === id); });
+    updateC1Inspect(); drawC1Sim();
+  }
+  function updateC1Inspect() {
+    const p = C1_PARTS.find(x => x.id === c1SelPart) || C1_PARTS[0];
+    const card = document.getElementById('c1InspectCard'); if (!card) return;
+    card.innerHTML = `<div class="ei-head"><span>${p.label}</span><span style="font-size:0.72rem;color:var(--cyan);">${p.tag}</span></div><div>${p.hi}</div>`;
+  }
+  function toggleC1Switch() {
+    c1Closed = !c1Closed;
+    const b = document.getElementById('c1SwBtn');
+    b.textContent = c1Closed ? '🔌 Key: CLOSED' : '🔌 Key: OPEN';
+    b.classList.toggle('active', c1Closed);
+    drawC1Sim();
+  }
+  function toggleC1Flow() {
+    c1BothFlow = !c1BothFlow;
+    document.getElementById('c1FlowBtn').textContent = c1BothFlow ? '🔵 e⁻ + 🟡 I' : '🟡 Only I (+)';
+    drawC1Sim();
+  }
+  function toggleC1Play() {
+    c1Playing = !c1Playing;
+    const b = document.getElementById('c1PlayBtn');
+    b.textContent = c1Playing ? '⏸ Pause' : '▶ Play';
+    b.classList.toggle('paused', c1Playing);
+  }
+  function scrubC1(v) { c1Playing = false; document.getElementById('c1PlayBtn').textContent = '▶ Play'; c1Phase = parseFloat(v); drawC1Sim(); }
+  function stepC1(d) { c1Phase = (c1Phase + d + 100) % 100; document.getElementById('c1Scrub').value = Math.round(c1Phase); drawC1Sim(); }
+
+  function drawC1Sim() {
+    const p = prepCanvas('c1Canvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const V = parseFloat(document.getElementById('c1Volt').value) || 6;
+    const R = 5;
+    const I = c1Closed ? (V / R) : 0;
+    document.getElementById('c1VoltVal').textContent = `${V} V`;
+    document.getElementById('c1Amp').textContent = `${I.toFixed(2)} A`;
+    document.getElementById('c1Vlt').textContent = `${(c1Closed ? V : 0).toFixed(2)} V`;
+    document.getElementById('c1Chg').textContent = `${(I * 10).toFixed(1)} C`;
+    document.getElementById('c1ScrubLbl').textContent = `Phase: ${Math.round(c1Phase)}%`;
+
+    // Dark studio lab backdrop
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.7);
+    bg.addColorStop(0, '#10203a'); bg.addColorStop(1, '#060c1a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Main loop coordinates
+    const L = w * 0.13, Rt = w * 0.87, T = 44, B = h - 42;
+    const midX = w * 0.50;
+
+    // Draw 3D metallic copper wire loop
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 5;
+    ctx.strokeRect(L, T, Rt - L, B - T);
+    ctx.strokeStyle = c1Closed ? '#38bdf8' : '#475569'; ctx.lineWidth = 2;
+    ctx.strokeRect(L, T, Rt - L, B - T);
+
+    // Parallel Voltmeter branch above bottom resistor
+    const rL = midX - 58, rR = midX + 58, vmY = B - 64;
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(rL - 14, B); ctx.lineTo(rL - 14, vmY); ctx.lineTo(rR + 14, vmY); ctx.lineTo(rR + 14, B); ctx.stroke();
+
+    // 1. 3D BATTERY (Top center)
+    const batW = 74, batH = 30;
+    ctx.save();
+    if (c1SelPart === 'battery') { ctx.shadowColor = '#facc15'; ctx.shadowBlur = 16; }
+    const bG = ctx.createLinearGradient(midX - 37, T - 15, midX - 37, T + 15);
+    bG.addColorStop(0, '#334155'); bG.addColorStop(0.5, '#0f172a'); bG.addColorStop(1, '#1e293b');
+    ctx.fillStyle = bG; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(midX - 37, T - 15, 56, batH, 5); ctx.fill(); ctx.stroke();
+    // Copper positive cap on right!
+    const capG = ctx.createLinearGradient(midX + 19, T - 15, midX + 19, T + 15);
+    capG.addColorStop(0, '#fde68a'); capG.addColorStop(0.5, '#d97706'); capG.addColorStop(1, '#92400e');
+    ctx.fillStyle = capG;
+    ctx.beginPath(); ctx.roundRect(midX + 19, T - 15, 18, batH, [0, 5, 5, 0]); ctx.fill();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 12px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`−   ${V}V   +`, midX, T + 4);
+    ctx.restore();
+
+    // 2. 3D AMMETER (Right vertical side — Series!)
+    const amY = (T + B) * 0.5;
+    ctx.save();
+    if (c1SelPart === 'ammeter') { ctx.shadowColor = '#4ade80'; ctx.shadowBlur = 16; }
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(Rt - 36, amY - 22, 72, 44, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#052e16'; ctx.fillRect(Rt - 29, amY - 14, 58, 22);
+    ctx.fillStyle = '#4ade80'; ctx.font = '800 12px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`${I.toFixed(2)}A`, Rt, amY + 1);
+    ctx.fillStyle = '#bbf7d0'; ctx.font = '700 9px sans-serif';
+    ctx.fillText('Ammeter (S)', Rt, amY + 18);
+    ctx.restore();
+
+    // 3. 3D PLUG KEY SWITCH (Left vertical side)
+    ctx.save();
+    if (c1SelPart === 'key') { ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 14; }
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(L - 12, amY - 22, 24, 44);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.arc(L, amY - 18, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(L, amY + 18, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = c1Closed ? '#4ade80' : '#f87171'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(L, amY + 18);
+    if (c1Closed) ctx.lineTo(L, amY - 18); else ctx.lineTo(L - 22, amY - 12);
+    ctx.stroke();
+    ctx.fillStyle = c1Closed ? '#4ade80' : '#f87171'; ctx.font = '800 9.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(c1Closed ? 'Key ON' : 'Key OFF', L + 14, amY + 4);
+    ctx.restore();
+
+    // 4. 3D GLOWING RESISTOR COIL (Bottom center)
+    ctx.save();
+    ctx.fillStyle = '#071022'; ctx.fillRect(rL, B - 16, rR - rL, 32);
+    const heatAlpha = Math.min(1, I / 2.4);
+    ctx.strokeStyle = c1Closed ? `rgb(251, ${Math.round(180 - heatAlpha * 110)}, 60)` : '#94a3b8';
+    ctx.lineWidth = 3.2;
+    if (c1Closed || c1SelPart === 'resistor') { ctx.shadowColor = '#f97316'; ctx.shadowBlur = 6 + heatAlpha * 14; }
+    ctx.beginPath(); ctx.moveTo(rL, B);
+    const coils = 7, cw = (rR - rL) / coils;
+    for (let i = 0; i < coils; i++) {
+      ctx.lineTo(rL + i * cw + cw * 0.25, B - 13);
+      ctx.lineTo(rL + i * cw + cw * 0.75, B + 13);
+    }
+    ctx.lineTo(rR, B); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fed7aa'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Resistor (R = 5 Ω)', midX, B + 26);
+    ctx.restore();
+
+    // 5. 3D VOLTMETER (Parallel above Resistor!)
+    ctx.save();
+    if (c1SelPart === 'voltmeter') { ctx.shadowColor = '#facc15'; ctx.shadowBlur = 16; }
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(midX - 42, vmY - 21, 84, 42, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1e1b08'; ctx.fillRect(midX - 34, vmY - 14, 68, 20);
+    ctx.fillStyle = '#fde047'; ctx.font = '800 12px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`${(c1Closed ? V : 0).toFixed(2)}V`, midX, vmY + 1);
+    ctx.fillStyle = '#fef08a'; ctx.font = '700 8.8px sans-serif';
+    ctx.fillText('Voltmeter (∥)', midX, vmY + 17);
+    ctx.restore();
+
+    // 6. ANIMATED FLOW: Yellow Conventional Current (+ -> -, Clockwise) & Blue Electrons (- -> +, Counter-Clockwise!)
+    if (c1Closed) {
+      const perim = 2 * ((Rt - L) + (B - T));
+      function ptOnLoop(dist) {
+        let d = ((dist % perim) + perim) % perim;
+        const w1 = Rt - L, h1 = B - T;
+        if (d < w1) return { x: L + d, y: T, dx: 1, dy: 0 };
+        d -= w1;
+        if (d < h1) return { x: Rt, y: T + d, dx: 0, dy: 1 };
+        d -= h1;
+        if (d < w1) return { x: Rt - d, y: B, dx: -1, dy: 0 };
+        d -= w1;
+        return { x: L, y: B - d, dx: 0, dy: -1 };
+      }
+      const nDots = 14;
+      for (let i = 0; i < nDots; i++) {
+        // Conventional current I (Clockwise, Golden arrows)
+        const dI = ((i / nDots) + c1Phase / 100) * perim;
+        const pi = ptOnLoop(dI);
+        if (Math.abs(pi.x - midX) > 42 || pi.y !== T) {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(pi.x, pi.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        // Electrons e- (Counter-Clockwise, Cyan glowing dots)
+        if (c1BothFlow) {
+          const dE = ((i / nDots) - c1Phase / 100) * perim;
+          const pe = ptOnLoop(dE);
+          if (Math.abs(pe.x - midX) > 42 || pe.y !== T) {
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(pe.x + pe.dy * 6, pe.y - pe.dx * 6, 2.7, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+    }
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '700 9.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('🟡 धारा I (+ → −)  |  🔵 इलेक्ट्रॉन e⁻ (− → +)', 10, 16);
+  }
+
+  // ==================== SIM 2: OHM'S LAW & LIVE V-I GRAPH ====================
+  let ohmV = 6, ohmPlaying = false, ohmDir = 1;
+  function setOhmR(r) {
+    document.getElementById('ohmRes').value = r;
+    [2, 5, 10].forEach(k => { const b = document.getElementById('ohmR_' + k); if (b) b.classList.toggle('active', k === r); });
+    drawOhmSim();
+  }
+  function toggleOhmPlay() {
+    ohmPlaying = !ohmPlaying;
+    const b = document.getElementById('ohmPlayBtn');
+    b.textContent = ohmPlaying ? '⏸ Pause' : '▶ Sweep V';
+    b.classList.toggle('paused', ohmPlaying);
+  }
+  function scrubOhm(v) { ohmPlaying = false; document.getElementById('ohmPlayBtn').textContent = '▶ Sweep V'; ohmV = parseFloat(v); drawOhmSim(); }
+  function stepOhm(d) { ohmV = Math.max(0, Math.min(12, ohmV + d)); document.getElementById('ohmScrub').value = ohmV; drawOhmSim(); }
+
+  function drawOhmSim() {
+    const p = prepCanvas('ohmCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const R = parseFloat(document.getElementById('ohmRes').value) || 5;
+    const I = ohmV / R;
+    document.getElementById('ohmScrubLbl').textContent = `V = ${ohmV.toFixed(1)} V`;
+    document.getElementById('ohmResVal').textContent = `${R} Ω`;
+    document.getElementById('ohmVOut').textContent = `${ohmV.toFixed(1)} V`;
+    document.getElementById('ohmIOut').textContent = `${I.toFixed(2)} A`;
+    document.getElementById('ohmSOut').textContent = `${R.toFixed(1)} Ω (नियत!)`;
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // Left: 3D Cell Stack (1 to 4 cells) + Digital Meter
+    const leftW = w * 0.38;
+    const cells = Math.max(1, Math.min(4, Math.ceil(ohmV / 3)));
+    ctx.fillStyle = '#94a3b8'; ctx.font = '800 10.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`🔋 सक्रिय सेल: ${cells} (${ohmV.toFixed(1)} V)`, leftW * 0.5, 22);
+    for (let k = 0; k < 4; k++) {
+      const cy = 40 + k * 42, active = k < cells && ohmV > 0;
+      ctx.fillStyle = active ? '#1e3a8a' : '#1e293b';
+      ctx.strokeStyle = active ? '#38bdf8' : '#475569'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(22, cy, leftW - 44, 30, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = active ? '#facc15' : '#64748b';
+      ctx.fillRect(leftW - 22, cy + 7, 6, 16);
+      ctx.fillStyle = active ? '#fff' : '#64748b'; ctx.font = '700 10px monospace';
+      ctx.fillText(`Cell ${k + 1} (3V)`, leftW * 0.5, cy + 19);
+    }
+    ctx.fillStyle = '#4ade80'; ctx.font = '800 12px monospace';
+    ctx.fillText(`I = V/R = ${I.toFixed(2)} A`, leftW * 0.5, h - 14);
+
+    // Right: Crisp Live V vs I Straight Line Graph!
+    const gx0 = leftW + 44, gy0 = h - 34, gw = w - gx0 - 20, gh = h - 62;
+    const maxI = 6.0, maxV = 12.0;
+
+    // Grid
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)'; ctx.lineWidth = 1;
+    for (let i = 1; i <= 6; i++) {
+      const x = gx0 + (i / 6) * gw;
+      ctx.beginPath(); ctx.moveTo(x, gy0); ctx.lineTo(x, gy0 - gh); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 9px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${i}A`, x, gy0 + 13);
+    }
+    for (let v = 2; v <= 12; v += 2) {
+      const y = gy0 - (v / maxV) * gh;
+      ctx.beginPath(); ctx.moveTo(gx0, y); ctx.lineTo(gx0 + gw, y); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 9px monospace'; ctx.textAlign = 'right';
+      ctx.fillText(`${v}V`, gx0 - 6, y + 3);
+    }
+    // Axes
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx0, gy0 - gh - 6); ctx.lineTo(gx0, gy0); ctx.lineTo(gx0 + gw + 6, gy0); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('I (Ampere) →', gx0 + gw * 0.5, h - 5);
+    ctx.save(); ctx.translate(gx0 - 30, gy0 - gh * 0.5); ctx.rotate(-Math.PI / 2);
+    ctx.fillText('V (Volt) →', 0, 0); ctx.restore();
+
+    // Reference faint lines for R = 2, 5, 10
+    [2, 5, 10].forEach(rr => {
+      const endI = Math.min(maxI, maxV / rr), endV = endI * rr;
+      ctx.strokeStyle = rr === R ? 'rgba(250,204,21,0.35)' : 'rgba(148,163,184,0.22)';
+      ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + (endI / maxI) * gw, gy0 - (endV / maxV) * gh); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    // Active glowing Ohm's Law Line
+    const curI = Math.min(maxI, I), curV = curI * R;
+    const px = gx0 + (curI / maxI) * gw, py = gy0 - (curV / maxV) * gh;
+    ctx.save();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.2; ctx.shadowColor = '#facc15'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(px, py); ctx.stroke();
+    ctx.restore();
+
+    // Drop projection dashes + point
+    ctx.strokeStyle = 'rgba(74,222,128,0.75)'; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(px, gy0); ctx.lineTo(px, py); ctx.lineTo(gx0, py); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`(${I.toFixed(1)}A, ${ohmV.toFixed(1)}V)`, Math.min(w - 86, px + 7), Math.max(20, py - 6));
+  }
+
+  // ==================== SIM 3: 3D WIRE ATOMIC LATTICE & R = rho*L/A ====================
+  let wireMat = 'cu', wPlaying = true, wPhase = 0;
+  const MAT_DATA = {
+    cu: { name: 'Copper', rho: 1.62e-8, lbl: '1.62×10⁻⁸ Ω·m', col1: '#f97316', col2: '#9a3412', atom: '#fb923c', density: 1 },
+    ni: { name: 'Nichrome', rho: 100e-8, lbl: '100×10⁻⁸ Ω·m', col1: '#a855f7', col2: '#4c1d95', atom: '#f43f5e', density: 2.6 },
+    w:  { name: 'Tungsten', rho: 5.2e-8, lbl: '5.20×10⁻⁸ Ω·m', col1: '#94a3b8', col2: '#334155', atom: '#e2e8f0', density: 1.6 }
+  };
+  function setWireMat(m) {
+    wireMat = m;
+    ['cu', 'ni', 'w'].forEach(k => document.getElementById('mat_' + k).classList.toggle('active', k === m));
+    drawWireSim();
+  }
+  function toggleWPlay() {
+    wPlaying = !wPlaying;
+    const b = document.getElementById('wPlayBtn');
+    b.textContent = wPlaying ? '⏸ Pause' : '▶ Play';
+    b.classList.toggle('paused', wPlaying);
+  }
+  function scrubW(v) { wPlaying = false; document.getElementById('wPlayBtn').textContent = '▶ Play'; wPhase = parseFloat(v); drawWireSim(); }
+  function stepW(d) { wPhase = (wPhase + d + 100) % 100; document.getElementById('wScrub').value = Math.round(wPhase); drawWireSim(); }
+
+  function drawWireSim() {
+    const p = prepCanvas('wireCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const L = parseFloat(document.getElementById('wireL').value) || 4;
+    const A = parseFloat(document.getElementById('wireA').value) || 2; // mm²
+    const mat = MAT_DATA[wireMat];
+    const R = mat.rho * L / (A * 1e-6);
+
+    document.getElementById('wireLVal').textContent = `${L.toFixed(1)} m`;
+    document.getElementById('wireAVal').textContent = `${A.toFixed(1)} mm²`;
+    document.getElementById('wRhoOut').textContent = mat.lbl;
+    document.getElementById('wROut').textContent = R < 0.1 ? `${R.toFixed(3)} Ω` : `${R.toFixed(2)} Ω`;
+    document.getElementById('wStatOut').textContent = R > 1.2 ? '⚠️ उच्च अवरोध (तापन!)' : (R > 0.15 ? 'मध्यम प्रतिरोध' : '✓ सुगम प्रवाह');
+    document.getElementById('wStatOut').style.color = R > 1.2 ? 'var(--coral)' : (R > 0.15 ? 'var(--yellow)' : 'var(--green)');
+    document.getElementById('wScrubLbl').textContent = `Drift: ${Math.round(wPhase)}%`;
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // 3D Cylindrical Wire scaled dynamically by L and A!
+    const cy = h * 0.50;
+    const wireLenPx = Math.min(w - 76, 90 + L * 36);
+    const wireRadPx = 18 + Math.sqrt(A) * 20;
+    const x0 = (w - wireLenPx) * 0.5, x1 = x0 + wireLenPx;
+
+    // 3D Cylinder body gradient
+    const cylG = ctx.createLinearGradient(x0, cy - wireRadPx, x0, cy + wireRadPx);
+    cylG.addColorStop(0, mat.col2); cylG.addColorStop(0.28, mat.col1); cylG.addColorStop(0.72, mat.col2); cylG.addColorStop(1, '#0f172a');
+    ctx.fillStyle = cylG; ctx.globalAlpha = 0.38;
+    ctx.fillRect(x0, cy - wireRadPx, wireLenPx, wireRadPx * 2);
+    ctx.globalAlpha = 1;
+    // Cylinder outlines + 3D end caps
+    ctx.strokeStyle = mat.col1; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, cy - wireRadPx); ctx.lineTo(x1, cy - wireRadPx);
+    ctx.moveTo(x0, cy + wireRadPx); ctx.lineTo(x1, cy + wireRadPx); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.beginPath(); ctx.ellipse(x0, cy, 10, wireRadPx, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(56,189,248,0.18)';
+    ctx.beginPath(); ctx.ellipse(x1, cy, 10, wireRadPx, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Vibrating 3D Lattice Atoms inside the cutaway cylinder
+    const cols = Math.max(4, Math.round(L * (mat.density > 1.5 ? 2.2 : 1.5)));
+    const rows = Math.max(2, Math.round(wireRadPx / 16));
+    for (let i = 1; i <= cols; i++) {
+      for (let j = 0; j < rows; j++) {
+        const ax = x0 + (i / (cols + 1)) * wireLenPx;
+        const ay = cy - wireRadPx * 0.68 + (rows > 1 ? (j / (rows - 1)) * wireRadPx * 1.36 : wireRadPx * 0.68);
+        const vib = Math.sin(wPhase * 0.4 + i * 2 + j * 3) * (mat.density > 1.5 ? 2.8 : 1.2);
+        const aG = ctx.createRadialGradient(ax - 1.5, ay - 1.5, 1, ax, ay, 5.5);
+        aG.addColorStop(0, '#fff'); aG.addColorStop(0.5, mat.atom); aG.addColorStop(1, '#451a03');
+        ctx.fillStyle = aG;
+        ctx.beginPath(); ctx.arc(ax + vib, ay - vib * 0.6, 5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Drifting glowing blue electrons + collision sparks (more sparks when Nichrome!)
+    const nEl = Math.round(6 + A * 3);
+    for (let k = 0; k < nEl; k++) {
+      const u = ((k / nEl) + (wPhase / 100) * (1.2 / mat.density)) % 1;
+      const ex = x0 + u * wireLenPx;
+      const ey = cy + Math.sin(k * 2.7 + u * 8) * (wireRadPx * 0.68);
+      ctx.fillStyle = '#38bdf8'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 7;
+      ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, Math.PI * 2); ctx.fill();
+      if (mat.density > 1.5 && ((k + Math.floor(wPhase / 5)) % 4 === 0)) {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.shadowBlur = 0;
+
+    // Dimension Callouts (L and A)
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x0, cy - wireRadPx - 16); ctx.lineTo(x1, cy - wireRadPx - 16); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 11px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`⟷ लंबाई L = ${L.toFixed(1)} m`, w * 0.5, cy - wireRadPx - 22);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText(`अनुप्रस्थ काट A = ${A.toFixed(1)} mm²`, x1 - 12, cy + wireRadPx + 18);
+  }
+
+  // ==================== SIM 4: 3D SERIES VS PARALLEL BULB & FAULT LAB ====================
+  let spMode = 'series', spFault = false, spPlaying = true, spPhase = 0;
+  function setSpMode(m) {
+    spMode = m;
+    document.getElementById('spTab_ser').classList.toggle('active', m === 'series');
+    document.getElementById('spTab_par').classList.toggle('active', m === 'parallel');
+    drawSpSim();
+  }
+  function toggleSpFault() {
+    spFault = !spFault;
+    const b = document.getElementById('spFaultBtn');
+    b.classList.toggle('active', spFault);
+    b.textContent = spFault ? '🔧 Fix Bulb 2' : '💥 Fuse Bulb 2';
+    drawSpSim();
+  }
+  function toggleSpPlay() {
+    spPlaying = !spPlaying;
+    const b = document.getElementById('spPlayBtn');
+    b.textContent = spPlaying ? '⏸ Pause' : '▶ Play';
+    b.classList.toggle('paused', spPlaying);
+  }
+  function scrubSp(v) { spPlaying = false; document.getElementById('spPlayBtn').textContent = '▶ Play'; spPhase = parseFloat(v); drawSpSim(); }
+  function stepSp(d) { spPhase = (spPhase + d + 100) % 100; document.getElementById('spScrub').value = Math.round(spPhase); drawSpSim(); }
+
+  function drawSpSim() {
+    const p = prepCanvas('spCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const R1 = parseFloat(document.getElementById('spR1').value) || 6;
+    const R2 = parseFloat(document.getElementById('spR2').value) || 6;
+    const R3 = R2;
+    const V = 12;
+
+    document.getElementById('spR1Val').textContent = `${R1} Ω`;
+    document.getElementById('spR2Val').textContent = `${R2} Ω, ${R3} Ω`;
+    document.getElementById('spScrubLbl').textContent = `Flow: ${Math.round(spPhase)}%`;
+
+    let Req = 0, Itot = 0;
+    if (spMode === 'series') {
+      if (spFault) { Req = Infinity; Itot = 0; }
+      else { Req = R1 + R2 + R3; Itot = V / Req; }
+    } else {
+      const inv = (1 / R1) + (spFault ? 0 : 1 / R2) + (1 / R3);
+      Req = 1 / inv; Itot = V / Req;
+    }
+
+    document.getElementById('spReq').textContent = isFinite(Req) ? `${Req.toFixed(2)} Ω` : '∞ (टूटा!)';
+    document.getElementById('spItot').textContent = `${Itot.toFixed(2)} A`;
+    const gEl = document.getElementById('spGlow');
+    if (spFault && spMode === 'series') { gEl.textContent = '❌ सभी बल्ब बुझ गए!'; gEl.style.color = 'var(--coral)'; }
+    else if (spFault && spMode === 'parallel') { gEl.textContent = '✓ B₁ व B₃ पूरी चमक से चालू!'; gEl.style.color = 'var(--green)'; }
+    else if (spMode === 'series') { gEl.textContent = 'धीमी चमक (V बँटा)'; gEl.style.color = 'var(--yellow)'; }
+    else { gEl.textContent = '🌟 पूर्ण चमक (सबको 12 V!)'; gEl.style.color = 'var(--green)'; }
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // Helper: 3D Glowing Light Bulb
+    function drawBulb(x, y, powerW, label, fused) {
+      const br = fused ? 0 : Math.min(1, powerW / 18);
+      if (br > 0.05) {
+        const g = ctx.createRadialGradient(x, y, 2, x, y, 22 + br * 22);
+        g.addColorStop(0, `rgba(254, 240, 138, ${0.45 + br * 0.55})`);
+        g.addColorStop(0.5, `rgba(250, 204, 21, ${br * 0.45})`);
+        g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 22 + br * 22, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = fused ? 'rgba(71,85,105,0.4)' : `rgba(254,249,195,${0.25 + br * 0.72})`;
+      ctx.strokeStyle = fused ? '#ef4444' : '#fde047'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (fused) {
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(x - 7, y - 7); ctx.lineTo(x + 7, y + 7); ctx.moveTo(x + 7, y - 7); ctx.lineTo(x - 7, y + 7); ctx.stroke();
+      }
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '800 9.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(label, x, y + 25);
+    }
+
+    // Battery on left
+    const bx = 46, cy = h * 0.52;
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx - 18, cy - 34, 36, 68, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.font = '800 11px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('12V', bx, cy + 4);
+
+    if (spMode === 'series') {
+      const L = bx + 18, Rt = w - 34, T = 44, B = h - 38;
+      ctx.strokeStyle = spFault ? '#475569' : '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(bx, cy - 34); ctx.lineTo(bx, T); ctx.lineTo(Rt, T); ctx.lineTo(Rt, B); ctx.lineTo(bx, B); ctx.lineTo(bx, cy + 34); ctx.stroke();
+
+      const xs = [L + (Rt - L) * 0.22, L + (Rt - L) * 0.52, L + (Rt - L) * 0.82];
+      const Rs = [R1, R2, R3];
+      xs.forEach((x, i) => {
+        const pw = Itot * Itot * Rs[i];
+        drawBulb(x, T, pw, `B${i+1}(${Rs[i]}Ω • ${(Itot*Rs[i]).toFixed(1)}V)`, spFault && i === 1);
+      });
+      if (!spFault) {
+        for (let k = 0; k < 8; k++) {
+          const u = ((k / 8) + spPhase / 100) % 1;
+          const x = bx + u * (Rt - bx);
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(x, B, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = '800 10.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(spFault ? '⚠️ एक बल्ब फ्यूज ⇒ पूरा परिपथ बंद (I = 0 A)!' : `समान धारा I = ${Itot.toFixed(2)} A | विभवांतर बँट गया!`, (bx + Rt) * 0.5, B - 12);
+    } else {
+      const jL = 128, jR = w - 48;
+      const ys = [46, h * 0.50, h - 46];
+      const Rs = [R1, R2, R3];
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      // Main rails from battery
+      ctx.beginPath(); ctx.moveTo(bx, cy - 34); ctx.lineTo(bx, ys[0]); ctx.lineTo(jL, ys[0]);
+      ctx.moveTo(bx, cy + 34); ctx.lineTo(bx, ys[2]); ctx.lineTo(jR, ys[2]);
+      ctx.moveTo(jL, ys[0]); ctx.lineTo(jL, ys[2]);
+      ctx.moveTo(jR, ys[0]); ctx.lineTo(jR, ys[2]); ctx.stroke();
+
+      ys.forEach((y, i) => {
+        const isF = spFault && i === 1;
+        const brI = isF ? 0 : V / Rs[i];
+        ctx.strokeStyle = isF ? '#475569' : '#38bdf8'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(jL, y); ctx.lineTo(jR, y); ctx.stroke();
+        drawBulb((jL + jR) * 0.5, y, V * brI, `B${i+1}(${Rs[i]}Ω • ${brI.toFixed(1)}A)`, isF);
+        if (!isF) {
+          for (let k = 0; k < 4; k++) {
+            const u = ((k / 4) + (spPhase / 100) * (1 + brI * 0.25)) % 1;
+            ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(jL + u * (jR - jL), y, 3, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      });
+    }
+  }
+
+  // ==================== SIM 5: 3D JOULE HEATING, TUNGSTEN BULB & 5A SAFETY FUSE ====================
+  let jhMode = 'coil', jhTime = 10, jhPlaying = false;
+  function setJhMode(m) {
+    jhMode = m;
+    ['coil', 'bulb', 'fuse'].forEach(k => document.getElementById('jhTab_' + k).classList.toggle('active', k === m));
+    drawJhSim();
+  }
+  function toggleJhPlay() {
+    jhPlaying = !jhPlaying;
+    const b = document.getElementById('jhPlayBtn');
+    b.textContent = jhPlaying ? '⏸ Pause' : '▶ Heat Up';
+    b.classList.toggle('paused', jhPlaying);
+  }
+  function scrubJh(v) { jhPlaying = false; document.getElementById('jhPlayBtn').textContent = '▶ Heat Up'; jhTime = parseFloat(v); drawJhSim(); }
+  function stepJh(d) { jhTime = Math.max(1, Math.min(60, jhTime + d)); document.getElementById('jhScrub').value = jhTime; drawJhSim(); }
+
+  function drawJhSim() {
+    const p = prepCanvas('jhCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const I = parseFloat(document.getElementById('jhCurr').value) || 3;
+    const R = parseFloat(document.getElementById('jhRes').value) || 10;
+    const fuseBlown = (jhMode === 'fuse' && I > 5.0);
+    const P = fuseBlown ? 0 : (I * I * R);
+    const H = fuseBlown ? 0 : (P * jhTime);
+
+    document.getElementById('jhCurrVal').textContent = `${I.toFixed(1)} A`;
+    document.getElementById('jhResVal').textContent = `${R} Ω`;
+    document.getElementById('jhScrubLbl').textContent = `t = ${Math.round(jhTime)} s`;
+    document.getElementById('jhPow').textContent = `${P.toFixed(0)} W`;
+    document.getElementById('jhHeat').textContent = H >= 1000 ? `${(H/1000).toFixed(2)} kJ` : `${H.toFixed(0)} J`;
+
+    const st = document.getElementById('jhStat');
+    if (fuseBlown) { st.textContent = '💥 5A फ्यूज पिघला! (Safe)'; st.style.color = 'var(--coral)'; }
+    else if (jhMode === 'fuse') { st.textContent = `✓ सुरक्षित (${I.toFixed(1)}A ≤ 5A)`; st.style.color = 'var(--green)'; }
+    else if (jhMode === 'bulb') { st.textContent = I >= 4 ? '🌟 श्वेत-तप्त (2500°C)' : '💡 पीली चमक'; st.style.color = 'var(--yellow)'; }
+    else { st.textContent = P > 250 ? '🔥 तेज लाल-तप्त (Heater)' : '🌡️ हल्का गर्म'; st.style.color = '#fb923c'; }
+
+    ctx.fillStyle = '#070e1c'; ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.50;
+    const glow = Math.min(1, (I * I * R) / 450);
+
+    if (jhMode === 'coil') {
+      // 3D Ceramic base + Red-Hot Nichrome Spiral Heating Coil
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.ellipse(cx, cy + 48, 120, 26, 0, 0, Math.PI * 2); ctx.fill();
+      // Rising heat shimmer waves
+      if (glow > 0.15) {
+        ctx.strokeStyle = `rgba(251,146,60,${0.18 + glow * 0.35})`; ctx.lineWidth = 2;
+        for (let k = -2; k <= 2; k++) {
+          const x = cx + k * 34;
+          ctx.beginPath();
+          for (let y = 0; y < 50; y += 6) {
+            ctx.lineTo(x + Math.sin(y * 0.25 + jhTime * 0.8 + k) * 6, cy - 22 - y);
+          }
+          ctx.stroke();
+        }
+      }
+      // Glowing Nichrome Rings
+      [78, 52, 26].forEach((rad, i) => {
+        ctx.save();
+        ctx.strokeStyle = `rgb(255, ${Math.round(210 - glow * 130)}, ${Math.round(140 - glow * 120)})`;
+        ctx.lineWidth = 8; ctx.shadowColor = '#f97316'; ctx.shadowBlur = 6 + glow * 26;
+        ctx.beginPath(); ctx.ellipse(cx, cy + 28 - i * 8, rad, rad * 0.32, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+      ctx.fillStyle = '#fed7aa'; ctx.font = '800 11px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`नाइक्रोम कॉइल (H = I²Rt = ${H >= 1000 ? (H/1000).toFixed(1)+' kJ' : H.toFixed(0)+' J'})`, cx, 22);
+    } else if (jhMode === 'bulb') {
+      // 3D Glass Incandescent Bulb + Tungsten Filament
+      const g = ctx.createRadialGradient(cx, cy - 14, 6, cx, cy - 14, 48 + glow * 68);
+      g.addColorStop(0, `rgba(255,255,230,${0.4 + glow * 0.6})`);
+      g.addColorStop(0.5, `rgba(250,204,21,${glow * 0.45})`);
+      g.addColorStop(1, 'rgba(250,204,21,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy - 14, 48 + glow * 68, 0, Math.PI * 2); ctx.fill();
+
+      // Bulb glass envelope
+      ctx.fillStyle = 'rgba(226,232,240,0.12)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy - 18, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Metal screw base
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(cx - 22, cy + 32, 44, 34);
+      ctx.fillStyle = '#475569'; ctx.fillRect(cx - 14, cy + 66, 28, 10);
+      // Coiled Tungsten filament
+      ctx.strokeStyle = glow > 0.6 ? '#ffffff' : '#fde047'; ctx.lineWidth = 3;
+      ctx.shadowColor = '#fde047'; ctx.shadowBlur = 8 + glow * 20;
+      ctx.beginPath(); ctx.moveTo(cx - 12, cy + 32); ctx.lineTo(cx - 18, cy - 14);
+      for (let k = 0; k < 6; k++) ctx.lineTo(cx - 18 + (k + 0.5) * 6, cy - 26 + (k % 2 ? 12 : 0));
+      ctx.lineTo(cx + 18, cy - 14); ctx.lineTo(cx + 12, cy + 32); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#e0f2fe'; ctx.font = '800 10.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('टंगस्टन तंतु (गलनांक 3380°C) + N₂/Ar अक्रिय गैस', cx, 20);
+    } else {
+      // 3D Glass Cartridge Safety Fuse (Rated 5A!)
+      const fL = cx - 95, fR = cx + 95;
+      // End metallic caps
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(fL - 36, cy - 28, 36, 56); ctx.fillRect(fR, cy - 28, 36, 56);
+      // Glass tube
+      ctx.fillStyle = 'rgba(186,230,253,0.12)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+      ctx.fillRect(fL, cy - 24, fR - fL, 48); ctx.strokeRect(fL, cy - 24, fR - fL, 48);
+
+      if (!fuseBlown) {
+        const hot = Math.min(1, I / 5);
+        ctx.strokeStyle = hot > 0.75 ? '#fb923c' : '#e2e8f0'; ctx.lineWidth = 2.6;
+        ctx.shadowColor = '#f97316'; ctx.shadowBlur = hot * 14;
+        ctx.beginPath(); ctx.moveTo(fL, cy); ctx.lineTo(fR, cy); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#4ade80'; ctx.font = '800 11px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`5 A सुरक्षा फ्यूज — धारा ${I.toFixed(1)} A (सुरक्षित — 5 A से बढ़ाकर टेस्ट करें!)`, cx, 24);
+      } else {
+        // Snapped melted wire with glowing sparks!
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(fL, cy); ctx.lineTo(cx - 20, cy + 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(fR, cy); ctx.lineTo(cx + 20, cy - 4); ctx.stroke();
+        for (let s = 0; s < 10; s++) {
+          const ang = (s / 10) * Math.PI * 2 + jhTime * 0.2;
+          const sr = 8 + (s % 3) * 8;
+          ctx.fillStyle = s % 2 ? '#fde047' : '#f97316';
+          ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * sr, cy + Math.sin(ang) * sr, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#f87171'; ctx.font = '800 11.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`💥 अतिभारण (${I.toFixed(1)} A > 5 A)! फ्यूज तार पिघलकर टूट गया — उपकरण सुरक्षित!`, cx, 24);
+      }
+    }
+  }
+
+  // ==================== SIM 6: 3D SMART HOME METER & BIHAR BIJLI BILL LAB ====================
+  let bPlaying = true, bDiskAng = 0;
+  function toggleApp(btn) { btn.classList.toggle('on'); drawBillSim(); }
+  function setBillPreset(mode) {
+    const btns = Array.from(document.querySelectorAll('#appToggleRow .app-pill'));
+    btns.forEach((b, i) => b.classList.toggle('on', mode === 'summer' ? true : i < 3));
+    document.getElementById('bHours').value = mode === 'summer' ? 10 : 8;
+    drawBillSim();
+  }
+  function toggleBPlay() {
+    bPlaying = !bPlaying;
+    const b = document.getElementById('bPlayBtn');
+    b.textContent = bPlaying ? '⏸ Meter' : '▶ Meter';
+    b.classList.toggle('paused', bPlaying);
+  }
+  function stepB(d) {
+    const el = document.getElementById('bHours');
+    el.value = Math.max(1, Math.min(24, (+el.value || 8) + d));
+    drawBillSim();
+  }
+
+  function drawBillSim() {
+    const p = prepCanvas('billCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const hrs = parseFloat(document.getElementById('bHours').value) || 8;
+    const rate = parseFloat(document.getElementById('bRate').value) || 6;
+    let totalW = 0;
+    document.querySelectorAll('#appToggleRow .app-pill.on').forEach(b => totalW += (+b.dataset.w || 0));
+
+    const units30 = (totalW * hrs * 30) / 1000;
+    const cost30 = units30 * rate;
+    document.getElementById('bHoursLbl').textContent = `${hrs} घंटे/दिन`;
+    document.getElementById('bRateVal').textContent = `₹${rate.toFixed(1)} / Unit`;
+    document.getElementById('bLoadOut').textContent = `${totalW} W`;
+    document.getElementById('bUnitOut').textContent = `${units30.toFixed(1)} kWh`;
+    document.getElementById('bCostOut').textContent = `₹${Math.round(cost30)}`;
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // 3D Digital Smart Energy Meter on Left
+    const mx = 22, my = 18, mw = w * 0.48, mh = h - 36;
+    const mG = ctx.createLinearGradient(mx, my, mx, my + mh);
+    mG.addColorStop(0, '#1e293b'); mG.addColorStop(1, '#0f172a');
+    ctx.fillStyle = mG; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 12); ctx.fill(); ctx.stroke();
+
+    // LCD Screen
+    ctx.fillStyle = '#064e3b'; ctx.fillRect(mx + 14, my + 24, mw - 28, 44);
+    ctx.fillStyle = '#4ade80'; ctx.font = '800 18px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`${units30.toFixed(1)} kWh`, mx + mw * 0.5, my + 52);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '700 9.5px sans-serif';
+    ctx.fillText('BIHAR SMART METER (220V AC)', mx + mw * 0.5, my + 16);
+
+    // Spinning Metal Disc Indicator (speed ∝ totalW!)
+    const discY = my + 102;
+    ctx.fillStyle = '#334155'; ctx.fillRect(mx + 22, discY - 6, mw - 44, 12);
+    const markX = mx + 26 + ((Math.sin(bDiskAng) * 0.5 + 0.5) * (mw - 56));
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(markX, discY - 5, 10, 10);
+    ctx.fillStyle = '#fde047'; ctx.font = '700 9.5px monospace';
+    ctx.fillText(`I = ${(totalW / 220).toFixed(2)} A | ${(totalW / 1000).toFixed(2)} kW`, mx + mw * 0.5, my + mh - 14);
+
+    // Right: Formula Breakdown Card
+    const rx = mx + mw + 16, rw = w - rx - 16;
+    ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(rx, my, rw, mh, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 11.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('🧾 मासिक बिजली बिल गणना:', rx + 12, my + 24);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 10.5px monospace';
+    ctx.fillText(`P = ${totalW} W`, rx + 12, my + 48);
+    ctx.fillText(`t = ${hrs} h × 30 दिन`, rx + 12, my + 68);
+    ctx.fillText(`E = (${totalW}×${hrs}×30)/1000`, rx + 12, my + 90);
+    ctx.fillStyle = '#38bdf8'; ctx.font = '800 12px monospace';
+    ctx.fillText(`  = ${units30.toFixed(1)} Units (kWh)`, rx + 12, my + 112);
+    ctx.fillStyle = '#4ade80'; ctx.font = '800 14px monospace';
+    ctx.fillText(`बिल = ₹${Math.round(cost30)} / माह`, rx + 12, my + mh - 18);
+  }
+
+  // ==================== SIM 7 (SLIDE 8): 3D WIRE STRETCHING LAB (R' = n²R) ====================
+  function setStretchN(n) { document.getElementById('stN').value = n; drawStretchLab(); }
+  function drawStretchLab() {
+    const p = prepCanvas('stretchCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const R0 = parseFloat(document.getElementById('stR0').value) || 4;
+    const n = parseFloat(document.getElementById('stN').value) || 2;
+    const Rn = n * n * R0;
+
+    document.getElementById('stR0Val').textContent = `${R0} Ω`;
+    document.getElementById('stNVal').textContent = `n = ${n.toFixed(1)}×`;
+    document.getElementById('stAOut').textContent = n >= 1 ? `A / ${n.toFixed(1)}` : `${(1/n).toFixed(1)} × A`;
+    document.getElementById('stROut').textContent = `${Rn.toFixed(1)} Ω`;
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // Original wire (Top)
+    const baseL = 95, baseH = 28;
+    const y1 = 56, x0 = 26;
+    const g1 = ctx.createLinearGradient(x0, y1 - baseH/2, x0, y1 + baseH/2);
+    g1.addColorStop(0, '#fed7aa'); g1.addColorStop(0.5, '#ea580c'); g1.addColorStop(1, '#7c2d12');
+    ctx.fillStyle = g1; ctx.beginPath(); ctx.roundRect(x0, y1 - baseH/2, baseL, baseH, 6); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '800 10.5px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`मूल तार: L, A  ⇒  R₀ = ${R0} Ω`, x0, y1 - baseH/2 - 8);
+
+    // Stretched / Folded wire (Bottom — Volume conserved!)
+    const newL = Math.min(w - 52, baseL * n);
+    const newH = Math.max(6, Math.min(54, baseH / n));
+    const y2 = 138;
+    const g2 = ctx.createLinearGradient(x0, y2 - newH/2, x0, y2 + newH/2);
+    g2.addColorStop(0, '#fde047'); g2.addColorStop(0.5, '#f59e0b'); g2.addColorStop(1, '#92400e');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.roundRect(x0, y2 - newH/2, newL, newH, Math.min(6, newH/2)); ctx.fill();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 11px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(`नया तार (${n}L, A/${n})  ⇒  R' = n²R₀ = ${Rn.toFixed(1)} Ω`, x0, y2 - newH/2 - 10);
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  function animLoop() {
+    if (window.currentSlide === 0 && c1Playing && c1Closed) {
+      const V = parseFloat(document.getElementById('c1Volt').value) || 6;
+      c1Phase = (c1Phase + 0.18 + V * 0.05) % 100;
+      document.getElementById('c1Scrub').value = Math.round(c1Phase);
+      drawC1Sim();
+    }
+    if (window.currentSlide === 1 && ohmPlaying) {
+      ohmV += ohmDir * 0.08;
+      if (ohmV >= 12) ohmDir = -1;
+      if (ohmV <= 0) ohmDir = 1;
+      document.getElementById('ohmScrub').value = ohmV.toFixed(1);
+      drawOhmSim();
+    }
+    if (window.currentSlide === 2 && wPlaying) {
+      wPhase = (wPhase + 0.45) % 100;
+      document.getElementById('wScrub').value = Math.round(wPhase);
+      drawWireSim();
+    }
+    if (window.currentSlide === 3 && spPlaying) {
+      spPhase = (spPhase + 0.55) % 100;
+      document.getElementById('spScrub').value = Math.round(spPhase);
+      drawSpSim();
+    }
+    if (window.currentSlide === 4 && jhPlaying) {
+      jhTime += 0.25;
+      if (jhTime > 60) jhTime = 1;
+      document.getElementById('jhScrub').value = Math.round(jhTime);
+      drawJhSim();
+    }
+    if (window.currentSlide === 5 && bPlaying) {
+      let tw = 0;
+      document.querySelectorAll('#appToggleRow .app-pill.on').forEach(b => tw += (+b.dataset.w || 0));
+      bDiskAng += 0.02 + tw * 0.00012;
+      drawBillSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10-MCQ BIHAR BOARD + NCERT QUIZ ====================
+  const c10Ch3QuizData = [
+    { q: "विद्युत धारा (Electric Current) का SI मात्रक क्या होता है? [Bihar Board VVI]", opts: ["कूलॉम (C)", "वोल्ट (V)", "ऐम्पियर (A)", "ओम (Ω)"], ans: 2, exp: "विद्युत धारा I = Q/t का SI मात्रक ऐम्पियर (A = C/s) है।" },
+    { q: "विद्युत प्रतिरोधकता (Resistivity ρ) का SI मात्रक होता है: [Bihar Board VVI]", opts: ["ओम (Ω)", "ओम-मीटर (Ω·m)", "ओम/मीटर", "वाट (W)"], ans: 1, exp: "R = ρL/A से ρ = RA/L ⇒ मात्रक = Ω·m²/m = ओम-मीटर (Ω·m)।" },
+    { q: "1 किलोवाट-घंटा (1 kWh / 1 यूनिट) कितने जूल के बराबर होता है? [NCERT VVI]", opts: ["3.6 × 10⁵ J", "3.6 × 10⁶ J", "3.6 × 10⁷ J", "1000 J"], ans: 1, exp: "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J।" },
+    { q: "निम्नलिखित में से कौन-सा पद विद्युत परिपथ में विद्युत शक्ति (Power) को निरूपित नहीं करता? [NCERT Ex]", opts: ["I²R", "IR²", "VI", "V²/R"], ans: 1, exp: "विद्युत शक्ति के तीनों सही सूत्र P = VI = I²R = V²/R हैं; IR² शक्ति का सूत्र नहीं है।" },
+    { q: "वोल्टमीटर को विद्युत परिपथ में किस क्रम में जोड़ा जाता है? [Bihar Board]", opts: ["श्रेणीक्रम (Series)", "पार्श्वक्रम (Parallel)", "दोनों में", "किसी में नहीं"], ans: 1, exp: "विभवांतर मापने हेतु वोल्टमीटर सदैव पार्श्वक्रम में तथा धारा हेतु ऐमीटर सदैव श्रेणीक्रम में जुड़ता है।" },
+    { q: "किसी विद्युत बल्ब का अनुमतांक 220 V ; 100 W है। जब इसे 110 V पर प्रचालित करते हैं, तब इसके द्वारा उपभुक्त शक्ति कितनी होती है? [NCERT Ex]", opts: ["100 W", "75 W", "50 W", "25 W"], ans: 3, exp: "R = V²/P = 220²/100 = 484 Ω। अब 110 V पर P' = 110²/484 = 25 W (वोल्टेज आधा ⇒ शक्ति 1/4)!" },
+    { q: "विद्युत बल्ब का तंतु (Filament) किस धातु का बना होता है? [Bihar Board]", opts: ["ताँबा", "नाइक्रोम", "टंगस्टन (Tungsten)", "एल्यूमिनियम"], ans: 2, exp: "टंगस्टन का गलनांक अत्यंत उच्च (3380°C) होने के कारण बल्ब का तंतु टंगस्टन का बनता है।" },
+    { q: "प्रतिरोध R के किसी तार के टुकड़े को पाँच बराबर भागों में काटकर पार्श्वक्रम में जोड़ने पर तुल्य प्रतिरोध R' है। R/R' का मान होगा: [NCERT Ex]", opts: ["1/25", "1/5", "5", "25"], ans: 3, exp: "प्रत्येक भाग = R/5; पाँचों पार्श्वक्रम में R' = R/25 ⇒ R/R' = 25।" },
+    { q: "विद्युत फ्यूज विद्युत धारा के किस सिद्धांत पर कार्य करता है? [Bihar Board VVI]", opts: ["ऊष्मीय प्रभाव (Heating Effect)", "चुंबकीय प्रभाव", "रासायनिक प्रभाव", "इनमें से कोई नहीं"], ans: 0, exp: "फ्यूज जूल के ऊष्मीय प्रभाव (H = I²Rt) पर कार्य करता है — अधिक धारा आने पर तार पिघल जाता है।" },
+    { q: "2 Ω, 3 Ω तथा 5 Ω के तीन प्रतिरोधकों को श्रेणीक्रम में जोड़ने पर तुल्य प्रतिरोध होगा:", opts: ["1 Ω", "5 Ω", "10 Ω", "30 Ω"], ans: 2, exp: "श्रेणीक्रम में R_s = R₁ + R₂ + R₃ = 2 + 3 + 5 = 10 Ω।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawC1Sim, 40);
+    if (idx === 1) setTimeout(drawOhmSim, 40);
+    if (idx === 2) setTimeout(drawWireSim, 40);
+    if (idx === 3) setTimeout(drawSpSim, 40);
+    if (idx === 4) setTimeout(drawJhSim, 40);
+    if (idx === 5) setTimeout(drawBillSim, 40);
+    if (idx === 7) setTimeout(drawStretchLab, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  buildC1Chips();
+  drawC1Sim();
+  drawOhmSim();
+  drawWireSim();
+  drawSpSim();
+  drawJhSim();
+  drawBillSim();
+  drawStretchLab();
+  buildQuiz('c10Ch3Quiz', c10Ch3QuizData);
+  animLoop();
+</script>
+</body>
+</html>

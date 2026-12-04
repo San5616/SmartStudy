@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Ch 2: Human Eye &amp; Colourful World (मानव नेत्र तथा रंगबिरंगा संसार) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .eye-part-chips {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+  }
+  .eye-chip {
+    background: var(--panel-2); border: 1.5px solid var(--border); color: var(--text);
+    border-radius: 999px; padding: 4px 9px; font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+  }
+  .eye-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+  .eye-chip.active {
+    background: linear-gradient(135deg, #0ea5e9, #10b981);
+    color: #fff; border-color: transparent; box-shadow: 0 2px 10px rgba(14,165,233,0.45);
+  }
+  .eye-inspect-card {
+    margin-top: 8px; padding: 9px 12px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(16,185,129,0.12));
+    border: 1.5px solid rgba(56,189,248,0.45);
+    font-size: 0.84rem; line-height: 1.48;
+  }
+  .eye-inspect-card .ei-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 800; color: var(--cyan); margin-bottom: 3px; font-size: 0.9rem;
+  }
+  .eye-inspect-card .ei-badge {
+    font-size: 0.72rem; background: rgba(250,204,21,0.18); color: var(--yellow);
+    border: 1px solid rgba(250,204,21,0.4); border-radius: 999px; padding: 1px 8px; font-weight: 800;
+  }
+  .visual-plate-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-plate-row { grid-template-columns: 1fr; } }
+  .mini-3d-plate {
+    background: linear-gradient(180deg, #0b1224, #0f1b33);
+    border: 1.2px solid rgba(56,189,248,0.32); border-radius: 12px;
+    padding: 8px 10px; text-align: center;
+  }
+  .mini-3d-plate svg { width: 100%; height: 68px; display: block; margin: 0 auto 4px; }
+  .mini-3d-plate small { color: #cbd5e1; font-size: 0.75rem; font-weight: 700; display: block; }
+  .opt-lab-card {
+    background: var(--panel); border: 1.5px solid var(--purple); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .opt-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 10</a>
+    <span class="ch-title" style="color:var(--green)">👁️ Ch 2: मानव नेत्र तथा रंगबिरंगा संसार (Human Eye)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: 3D HUMAN EYE ANATOMY (DETAILED MARK VIEW) ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: 3D मानव नेत्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: मानव नेत्र की 3D संरचना व कार्यप्रणाली (Human Eye — 3D Detailed Mark View)</h2>
+        <div class="en-sub">Eyeball (~2.3 cm) • Cornea • Iris &amp; Pupil • Crystalline Lens • Ciliary Muscles • Retina (Rods &amp; Cones) • Optic Nerve</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: व्यास ≈ 2.3 cm | प्रतिबिंब: वास्तविक व उल्टा (Retina पर) | शंकु = रंग, शलाका = तीव्रता</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.1 मानव नेत्र का गोलक (~2.3 cm), कॉर्निया, परितारिका (Iris) व पुतली (Pupil)" data-subtopic-id="c10_2_1_1">
+            <span class="box-tag">👁️ नेत्र का अग्र भाग (Front Parts — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>नेत्र गोलक (Eyeball):</strong> लगभग गोलाकार, व्यास <span class="dim-code">≈ 2.3 cm</span>।</li>
+              <li><strong>कॉर्निया (Cornea / स्वच्छमंडल):</strong> सामने की पतली पारदर्शी झिल्ली — प्रकाश का <strong>अधिकांश अपवर्तन (Max Refraction)</strong> यहीं होता है!</li>
+              <li><strong>परितारिका (Iris):</strong> गहरा पेशीय डायफ्राम जो <strong>पुतली के साइज को नियंत्रित</strong> करता है (आँख का रंग इसी से होता है)।</li>
+              <li><strong>पुतली (Pupil):</strong> प्रवेश करने वाले प्रकाश की <strong>मात्रा नियंत्रित</strong> करती है (तेज धूप में सिकुड़ती, अँधेरे में फैलती है)।</li>
+            </ul>
+            <div class="en-block"><strong>Anterior Eye:</strong> Eyeball diameter ≈ 2.3 cm. Light enters through transparent <strong>Cornea</strong> (where maximum refraction occurs). Coloured muscular <strong>Iris</strong> controls size of the <strong>Pupil</strong>, which regulates the amount of light entering the eye.</div>
+          </div>
+
+          <div class="box example" data-subtopic="2.2 अभिनेत्र लेंस (Crystalline Lens), पक्ष्माभी पेशियाँ व जलीय/काचाभ द्रव" data-subtopic-id="c10_2_1_2">
+            <span class="box-tag">🔎 लेंस व पेशियाँ (Lens &amp; Humours) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>अभिनेत्र लेंस (Crystalline Lens):</strong> रेशेदार जेलीवत प्रोटीन से बना <strong>प्राकृतिक उत्तल लेंस</strong> — केवल फोकस दूरी का सूक्ष्म समायोजन (Fine Adjustment) करता है।<br>• <strong>पक्ष्माभी पेशियाँ (Ciliary Muscles):</strong> लेंस की वक्रता व फोकस दूरी बदलती हैं।<br>• <strong>जलीय द्रव (Aqueous) व काचाभ द्रव (Vitreous):</strong> नेत्र को गोलाकार आकार व दबाव प्रदान करते हैं।</p>
+            <div class="en-block"><strong>Crystalline Lens</strong> is a flexible fibrous jelly-like convex lens held by <strong>Ciliary Muscles</strong> (which alter its curvature &amp; focal length). <strong>Aqueous &amp; Vitreous Humours</strong> maintain eyeball shape and pressure.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.3 दृष्टिपटल (Retina), शलाका/शंकु, पीत/अंध बिंदु व दृक् तंत्रिका (Optic Nerve)" data-subtopic-id="c10_2_1_3">
+            <span class="box-tag">🧠 दृष्टिपटल (Retina) व प्रतिबिंब निर्माण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Retina पर प्रतिबिंब = वास्तविक व उल्टा (Real &amp; Inverted)</div>
+            <ul>
+              <li><strong>दृष्टिपटल (Retina):</strong> कोमल प्रकाश-सुग्राही पर्दा — इसमें <strong>शंकु (Cones → रंग पहचान)</strong> व <strong>शलाका (Rods → मंद प्रकाश की तीव्रता)</strong> कोशिकाएँ होती हैं।</li>
+              <li><strong>पीत बिंदु (Yellow Spot / Fovea):</strong> सबसे स्पष्ट प्रतिबिंब बनता है।</li>
+              <li><strong>अंध बिंदु (Blind Spot):</strong> जहाँ <strong>दृक् तंत्रिका (Optic Nerve)</strong> निकलती है — यहाँ कोई प्रकाश-सुग्राही कोशिका नहीं होती (प्रतिबिंब नहीं बनता)।</li>
+            </ul>
+            <div class="en-block"><strong>Retina</strong> acts as the light-sensitive screen containing <strong>Cones</strong> (colour vision) and <strong>Rods</strong> (dim light intensity). It converts light into electrical signals sent via <strong>Optic Nerve</strong> to the brain, which interprets the real, inverted image as erect!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">👁️ 3D Detailed Marked Human Eye Studio</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="eyeView_all" onclick="setEyeView('all')">🏷️ All 12 Marks</button>
+              <button class="sim-tab" id="eyeView_focus" onclick="setEyeView('focus')">🔍 Focus Part</button>
+              <button class="sim-tab active" id="eyeRaysBtn" onclick="toggleEyeRays()">💡 Rays ON</button>
+            </div>
+          </div>
+          <canvas id="eye3dCanvas" class="sim-canvas" style="height:285px;cursor:pointer;" title="किसी भी भाग पर क्लिक करके डिटेल देखें!"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="eyePlayBtn" onclick="toggleEyePlay()">▶ 3D Orbit</button>
+            <button class="sc-btn" onclick="stepEye(-5)">⏮</button>
+            <input type="range" id="eyeTiltScrub" class="sc-range" min="-24" max="24" step="1" value="6" oninput="scrubEyeTilt(this.value)">
+            <button class="sc-btn" onclick="stepEye(5)">⏭</button>
+            <span class="sc-lbl" id="eyeTiltLbl">3D Tilt: +6°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row">
+              <label>प्रकाश तीव्रता (Pupil Test):</label>
+              <input type="range" id="eyeLightRng" min="10" max="100" step="2" value="55" oninput="drawEye3D()">
+              <span class="val-pill" id="eyeLightVal">सामान्य (55%)</span>
+            </div>
+          </div>
+          <div class="eye-part-chips" id="eyePartChips"></div>
+          <div class="eye-inspect-card" id="eyeInspectCard">
+            <div class="ei-head"><span>👆 किसी भी भाग पर टैप करें या ऊपर का चिप चुनें</span><span class="ei-badge">12 Marked Parts</span></div>
+            <div>3D कट-अवे व्यू में हर अंग का नाम, तीर व बिहार बोर्ड मुख्य कार्य लाइव दिखता है।</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook — 5-Mark Diagram!)</div><p>मानव नेत्र का व्यास <strong>≈ 2.3 cm</strong>। प्रकाश <strong>कॉर्निया → जलीय द्रव → पुतली → अभिनेत्र लेंस → काचाभ द्रव → रेटिना</strong> तक पहुँचता है। रेटिना पर <strong>वास्तविक व उल्टा</strong> प्रतिबिंब बनता है जिसे <strong>दृक् तंत्रिका</strong> मस्तिष्क को भेजकर सीधा अनुभव कराती है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>मानव नेत्र का स्वच्छ नामांकित चित्र (Detailed Marked Diagram) बनाइए तथा कॉर्निया, परितारिका, पुतली, अभिनेत्र लेंस व रेटिना के कार्य लिखें।<div class="en-block">Draw a neatly labelled diagram of the human eye and write the functions of cornea, iris, pupil, crystalline lens, and retina.</div></li>
+            <li>तेज धूप से अँधेरे कमरे में प्रवेश करने पर कुछ सेकंड तक वस्तुएँ स्पष्ट क्यों नहीं दिखतीं? (पुतली का समायोजन समझाएं)<div class="en-block">Why can we not see clearly for a few seconds when entering a dim room from bright sunlight?</div></li>
+            <li>शंकु (Cones) व शलाका (Rods) कोशिकाओं तथा पीत बिंदु व अंध बिंदु में अंतर लिखें।<div class="en-block">Differentiate between cones &amp; rods, and yellow spot &amp; blind spot.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: POWER OF ACCOMMODATION & NEAR/FAR POINT ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: समंजन क्षमता">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: नेत्र की समंजन क्षमता, निकट बिंदु (25 cm) व दूर बिंदु (∞)</h2>
+        <div class="en-sub">Power of Accommodation • Ciliary Muscle Action • Least Distance of Distinct Vision (D = 25 cm) • Binocular 180° Vision</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: निकट बिंदु D = 25 cm | दूर बिंदु = ∞ (अनंत) | दृष्टि परास = 25 cm से ∞</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.4 समंजन क्षमता (Power of Accommodation) की परिभाषा व क्रियाविधि" data-subtopic-id="c10_2_2_1">
+            <span class="box-tag">🎯 समंजन क्षमता (NCERT VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>परिभाषा:</strong> अभिनेत्र लेंस की वह क्षमता जिसके कारण वह अपनी <strong>फोकस दूरी (f) को समायोजित</strong> करके पास तथा दूर दोनों वस्तुओं का स्पष्ट प्रतिबिंब रेटिना पर बना लेता है, <strong>समंजन क्षमता (Power of Accommodation)</strong> कहलाती है।</p>
+            <table class="mini-tbl" style="margin-top:6px;">
+              <thead><tr><th>वस्तु की स्थिति</th><th>पक्ष्माभी पेशियाँ (Ciliary)</th><th>अभिनेत्र लेंस</th><th>फोकस दूरी (f)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>दूर की वस्तु (∞)</strong></td><td>शिथिल (Relaxed)</td><td><strong>पतला (Thin)</strong></td><td><strong>अधिकतम (बढ़ती है)</strong></td></tr>
+                <tr><td><strong>पास की वस्तु (25 cm)</strong></td><td>सिकुड़ती हैं (Contracted)</td><td><strong>मोटा / उभरा (Thick)</strong></td><td><strong>न्यूनतम (घटती है)</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="en-block"><strong>Power of Accommodation:</strong> Ability of the eye lens to adjust its focal length via ciliary muscles. Far object → muscles relax → lens thins → f increases. Near object → muscles contract → lens thickens → f decreases.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.5 निकट बिंदु (25 cm), दूर बिंदु (∞) व दृष्टि परास (Range of Vision)" data-subtopic-id="c10_2_2_2">
+            <span class="box-tag">📏 निकट बिंदु व दूर बिंदु (Board Favourite MCQ!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">निकट बिंदु (Near Point, D) = 25 cm &nbsp;|&nbsp; दूर बिंदु (Far Point) = ∞</div>
+            <ul>
+              <li><strong>स्पष्ट दर्शन की अल्पतम दूरी (25 cm):</strong> वह न्यूनतम दूरी जहाँ रखी वस्तु बिना किसी तनाव के सुस्पष्ट देखी जा सके। 25 cm से पास लाने पर पेशियाँ और नहीं सिकुड़ सकतीं, अतः प्रतिबिंब धुँधला हो जाता है।</li>
+              <li><strong>दृष्टि परास (Range of Vision):</strong> सामान्य युवा नेत्र के लिए <strong>25 cm से अनंत (∞)</strong> तक।</li>
+              <li><strong>दृष्टि निर्बंध (Persistence of Vision):</strong> प्रतिबिंब रेटिना पर <span class="dim-code">1/16 सेकंड</span> तक बना रहता है (सिनेमा इसी सिद्धांत पर चलता है)।</li>
+            </ul>
+            <div class="en-block">For a normal young adult eye: Near point = 25 cm, Far point = infinity (∞), Range of vision = 25 cm to ∞. Persistence of vision = 1/16 s.</div>
+          </div>
+
+          <div class="box example" data-subtopic="2.6 दो नेत्र होने के लाभ (180° दृष्टि क्षेत्र व 3D गहराई) तथा नेत्रदान" data-subtopic-id="c10_2_2_3">
+            <span class="box-tag">👀 दो नेत्रों का महत्व (NCERT Box!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>एक आँख का क्षैतिज दृष्टि क्षेत्र:</strong> लगभग <span class="dim-code">150°</span>।<br>• <strong>दोनों आँखों का क्षैतिज दृष्टि क्षेत्र:</strong> लगभग <span class="dim-code">180°</span>।<br>• <strong>त्रिविमीय (3D) गहराई ज्ञान:</strong> दोनों आँखें कुछ सेंटीमीटर दूर होने से थोड़े अलग चित्र बनाती हैं, जिससे मस्तिष्क दूरी व गहराई का सही अनुमान लगाता है।<br>• <strong>नेत्रदान (Eye Donation):</strong> मृत्यु के <strong>4–6 घंटे</strong> के भीतर कॉर्निया निकाला जाता है; एक जोड़ी नेत्र 2 से 4 कॉर्नियल दृष्टिहीनों को रोशनी दे सकते हैं।</p>
+            <div class="en-block">One eye gives ~150° horizontal field of view; two eyes expand it to ~180° and provide 3D stereoscopic depth perception. Donated eyes must be removed within 4–6 hours after death.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎯 3D Accommodation &amp; Lens Bulging Animator</span>
+            <div class="sim-tabs">
+              <button class="sim-tab" onclick="setAccDist(300)">🏔️ Far (∞)</button>
+              <button class="sim-tab active" onclick="setAccDist(60)">📖 Mid</button>
+              <button class="sim-tab" onclick="setAccDist(25)">📱 25 cm</button>
+              <button class="sim-tab" onclick="setAccDist(12)">⚠️ 12 cm Blur</button>
+            </div>
+          </div>
+          <canvas id="accCanvas" class="sim-canvas" style="height:240px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="accPlayBtn" onclick="toggleAccPlay()">▶ Animate</button>
+            <button class="sc-btn" onclick="stepAcc(-10)">⏮</button>
+            <input type="range" id="accScrub" class="sc-range" min="10" max="300" step="1" value="60" oninput="scrubAcc(this.value)">
+            <button class="sc-btn" onclick="stepAcc(10)">⏭</button>
+            <span class="sc-lbl" id="accScrubLbl">u = 60 cm</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>पक्ष्माभी पेशियाँ</small><strong id="accMusc" style="color:var(--yellow)">मध्यम तनाव</strong></div>
+            <div class="readout-item"><small>लेंस वक्रता / f</small><strong id="accLens" style="color:var(--cyan)">f = 2.22 cm</strong></div>
+            <div class="readout-item"><small>रेटिना पर प्रतिबिंब</small><strong id="accImg" style="color:var(--green)">✓ स्पष्ट (Sharp)</strong></div>
+          </div>
+          <div class="visual-plate-row">
+            <div class="mini-3d-plate">
+              <svg viewBox="0 0 120 68">
+                <defs><radialGradient id="gLensThin" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/></radialGradient></defs>
+                <line x1="8" y1="22" x2="55" y2="22" stroke="#facc15" stroke-width="2"/>
+                <line x1="8" y1="46" x2="55" y2="46" stroke="#facc15" stroke-width="2"/>
+                <ellipse cx="56" cy="34" rx="5.5" ry="22" fill="url(#gLensThin)" stroke="#e0f2fe" stroke-width="1.2"/>
+                <line x1="57" y1="22" x2="108" y2="34" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="57" y1="46" x2="108" y2="34" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="108" cy="34" r="3.5" fill="#4ade80"/>
+              </svg>
+              <small>दूर (∞): पतला लेंस, अधिक f</small>
+            </div>
+            <div class="mini-3d-plate">
+              <svg viewBox="0 0 120 68">
+                <defs><radialGradient id="gLensThick" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></radialGradient></defs>
+                <circle cx="14" cy="34" r="3" fill="#facc15"/>
+                <line x1="14" y1="34" x2="56" y2="18" stroke="#facc15" stroke-width="2"/>
+                <line x1="14" y1="34" x2="56" y2="50" stroke="#facc15" stroke-width="2"/>
+                <ellipse cx="56" cy="34" rx="11" ry="21" fill="url(#gLensThick)" stroke="#fef3c7" stroke-width="1.2"/>
+                <line x1="56" y1="18" x2="108" y2="34" stroke="#fb923c" stroke-width="2"/>
+                <line x1="56" y1="50" x2="108" y2="34" stroke="#fb923c" stroke-width="2"/>
+                <circle cx="108" cy="34" r="3.5" fill="#4ade80"/>
+              </svg>
+              <small>पास (25 cm): मोटा लेंस, कम f</small>
+            </div>
+            <div class="mini-3d-plate">
+              <svg viewBox="0 0 120 68">
+                <path d="M 60 56 L 12 22 A 54 54 0 0 1 108 22 Z" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="1.4"/>
+                <circle cx="52" cy="54" r="4.5" fill="#38bdf8"/><circle cx="68" cy="54" r="4.5" fill="#38bdf8"/>
+                <text x="60" y="34" fill="#fde047" font-size="11" font-weight="800" text-anchor="middle">180° (2 Eyes)</text>
+              </svg>
+              <small>1 आँख = 150° | 2 आँख = 180°</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>समंजन क्षमता:</strong> पक्ष्माभी पेशियों द्वारा अभिनेत्र लेंस की फोकस दूरी बदलने की क्षमता। सामान्य नेत्र का <strong>निकट बिंदु = 25 cm</strong> तथा <strong>दूर बिंदु = अनंत (∞)</strong> होता है। दो नेत्रों से क्षैतिज दृष्टि क्षेत्र <strong>180°</strong> व 3D गहराई का बोध होता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>नेत्र की समंजन क्षमता से क्या अभिप्राय है? दूर और पास की वस्तु देखते समय पक्ष्माभी पेशियों व लेंस में क्या परिवर्तन होता है? (NCERT Ex)<div class="en-block">What is meant by power of accommodation of the eye? Explain ciliary muscle &amp; lens changes for distant vs nearby objects.</div></li>
+            <li>हम 25 cm से कम दूरी पर रखी पुस्तक को स्पष्ट क्यों नहीं पढ़ पाते?<div class="en-block">Why can a normal eye not see clearly objects placed closer than 25 cm?</div></li>
+            <li>शिकार करने वाले जंतुओं (बाघ/मानव) के नेत्र सामने और शिकार बनने वाले जंतुओं (हिरण) के नेत्र सिर के पार्श्व में क्यों होते हैं?<div class="en-block">Why do predators have eyes in front while prey animals have eyes on opposite sides of the head?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: DEFECTS OF VISION & CORRECTION ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: दृष्टि दोष व चश्मा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: दृष्टि दोष तथा उनका संशोधन — निकट, दीर्घ, जरा-दूरदृष्टिता व मोतियाबिंद</h2>
+        <div class="en-sub">Myopia (Concave Lens) • Hypermetropia (Convex Lens) • Presbyopia (Bifocal Lens) • Cataract (Surgery)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ ट्रिक: "निकट → अवतल (3→4 अक्षर)" | "दूर → उत्तल (2→3 अक्षर)"</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.7 निकट-दृष्टि दोष (Myopia): लक्षण, 2 कारण व अवतल लेंस द्वारा निवारण" data-subtopic-id="c10_2_3_1">
+            <span class="box-tag">🔵 1. निकट-दृष्टि दोष (Myopia — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>लक्षण:</strong> निकट की वस्तु स्पष्ट दिखती है, परंतु <strong>दूर की वस्तु धुँधली</strong> दिखती है। दूर बिंदु अनंत से कम होकर पास आ जाता है।</li>
+              <li><strong>प्रतिबिंब कहाँ बनता है?</strong> रेटिना के <strong>सामने (In front of Retina)</strong>।</li>
+              <li><strong>दो कारण:</strong> (1) अभिनेत्र लेंस की वक्रता का अत्यधिक होना (f कम), (2) नेत्र गोलक का लंबा हो जाना।</li>
+              <li><strong>निवारण:</strong> उपयुक्त क्षमता का <strong>अवतल लेंस (Concave / Diverging Lens, P = −ve)</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Myopia (Near-sightedness):</strong> Can see near clearly, distant objects blurry; image forms <strong>in front of retina</strong>. Causes: excessive curvature of eye lens or elongation of eyeball. Corrected by <strong>Concave lens (−D)</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.8 दीर्घ-दृष्टि दोष (Hypermetropia): लक्षण, 2 कारण व उत्तल लेंस द्वारा निवारण" data-subtopic-id="c10_2_3_2">
+            <span class="box-tag">🟠 2. दीर्घ-दृष्टि दोष (Hypermetropia — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>लक्षण:</strong> दूर की वस्तु स्पष्ट दिखती है, परंतु <strong>निकट की वस्तु धुँधली</strong> दिखती है। निकट बिंदु 25 cm से दूर खिसक जाता है।</li>
+              <li><strong>प्रतिबिंब कहाँ बनता है?</strong> रेटिना के <strong>पीछे (Behind Retina)</strong>।</li>
+              <li><strong>दो कारण:</strong> (1) अभिनेत्र लेंस की फोकस दूरी का अत्यधिक हो जाना, (2) नेत्र गोलक का छोटा हो जाना।</li>
+              <li><strong>निवारण:</strong> उपयुक्त क्षमता का <strong>उत्तल लेंस (Convex / Converging Lens, P = +ve)</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Hypermetropia (Far-sightedness):</strong> Can see distant clearly, nearby blurry; image forms <strong>behind retina</strong>. Causes: focal length too long or eyeball too small. Corrected by <strong>Convex lens (+D)</strong>.</div>
+          </div>
+
+          <div class="box example" data-subtopic="2.9 जरा-दूरदृष्टिता (Presbyopia — द्विफोकसी लेंस) व मोतियाबिंद (Cataract)" data-subtopic-id="c10_2_3_3">
+            <span class="box-tag">🟣 3. जरा-दूरदृष्टिता व मोतियाबिंद (Age-Related) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>जरा-दूरदृष्टिता (Presbyopia):</strong> आयु बढ़ने पर पक्ष्माभी पेशियाँ दुर्बल व लेंस का लचीलापन कम होने से समंजन क्षमता घट जाती है।<br>• <strong>निवारण — द्विफोकसी लेंस (Bifocal Lens):</strong> ऊपरी भाग = <strong>अवतल (दूर देखने हेतु)</strong>, निचला भाग = <strong>उत्तल (पास पढ़ने हेतु)</strong>।<br>• <strong>मोतियाबिंद (Cataract):</strong> बुढ़ापे में लेंस दूधिया/धुँधला हो जाता है — इसका निवारण केवल <strong>शल्य चिकित्सा (Surgery)</strong> से होता है।</p>
+            <div class="en-block"><strong>Presbyopia</strong> occurs with aging due to weakened ciliary muscles &amp; reduced lens flexibility; corrected by <strong>Bifocal lens</strong> (upper = concave for distance, lower = convex for reading). <strong>Cataract</strong> (cloudy milky lens) is cured only by surgery.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">👓 3D Eye Defect &amp; Spectacle Lens Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="defTab_myo" onclick="setDefMode('myopia')">🔵 Myopia</button>
+              <button class="sim-tab" id="defTab_hyp" onclick="setDefMode('hyper')">🟠 Hypermetropia</button>
+              <button class="sim-tab" id="defTab_pres" onclick="setDefMode('presby')">🟣 Bifocal</button>
+            </div>
+          </div>
+          <canvas id="defCanvas" class="sim-canvas" style="height:245px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="defPlayBtn" onclick="toggleDefPlay()">▶ Slide Lens</button>
+            <button class="sc-btn" onclick="toggleDefLens()" id="defLensBtn" style="background:rgba(16,185,129,0.22);color:var(--green);border-color:var(--green);">👓 Lens: ON</button>
+            <input type="range" id="defScrub" class="sc-range" min="0" max="100" step="2" value="100" oninput="scrubDef(this.value)">
+            <span class="sc-lbl" id="defScrubLbl">चश्मा: 100%</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label id="defParamLbl">दोष की तीव्रता / पावर:</label><input type="range" id="defSev" min="1" max="5" step="0.5" value="2.5" oninput="drawDefSim()"><span class="val-pill" id="defSevVal">−2.5 D</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>बिना चश्मे फोकस</small><strong id="defRaw" style="color:var(--red)">रेटिना के पहले</strong></div>
+            <div class="readout-item"><small>उपचार लेंस</small><strong id="defFix" style="color:var(--cyan)">अवतल (−D)</strong></div>
+            <div class="readout-item"><small>चश्मे के साथ</small><strong id="defRes" style="color:var(--green)">✓ रेटिना पर स्पष्ट</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook — याद रखने की पक्की ट्रिक!)</div><p><strong>निकट-दृष्टि (Myopia):</strong> प्रतिबिंब रेटिना के पहले → <strong>अवतल लेंस (−D)</strong>।<br><strong>दीर्घ-दृष्टि (Hypermetropia):</strong> प्रतिबिंब रेटिना के पीछे → <strong>उत्तल लेंस (+D)</strong>।<br><strong>जरा-दूरदृष्टिता (Presbyopia):</strong> <strong>द्विफोकसी लेंस</strong> (ऊपर अवतल, नीचे उत्तल)। <strong>मोतियाबिंद:</strong> शल्य चिकित्सा।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>निकट-दृष्टि दोष (Myopia) व दीर्घ-दृष्टि दोष (Hypermetropia) के कारण, दोषयुक्त नेत्र व संशोधित नेत्र के किरण आरेख बनाएं। (5-Mark VVI!)<div class="en-block">State causes and draw ray diagrams showing defective and corrected eyes for Myopia and Hypermetropia.</div></li>
+            <li>जरा-दूरदृष्टिता क्या है? द्विफोकसी लेंस में ऊपरी व निचले भाग में कौन-से लेंस लगे होते हैं?<div class="en-block">What is presbyopia? Which lenses are used in the upper and lower parts of a bifocal lens?</div></li>
+            <li>मोतियाबिंद (Cataract) क्या है और इसका उपचार कैसे किया जाता है?<div class="en-block">What is cataract and how is it corrected?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: PRISM REFRACTION & DISPERSION ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: प्रिज्म व वर्ण विक्षेपण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: काँच के प्रिज्म से प्रकाश का अपवर्तन, विचलन कोण व वर्ण विक्षेपण (VIBGYOR)</h2>
+        <div class="en-sub">Triangular Glass Prism (∠A, ∠i, ∠e, ∠D) • Dispersion of White Light • VIBGYOR Spectrum • Newton's Recombination</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: लाल (Red) सबसे कम झुकता (λ max) | बैंगनी (Violet) सबसे अधिक झुकता (λ min)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.10 काँच के प्रिज्म से अपवर्तन: प्रिज्म कोण A, निर्गत कोण e व विचलन कोण D" data-subtopic-id="c10_2_4_1">
+            <span class="box-tag">🔺 त्रिभुजाकार प्रिज्म की संरचना व अपवर्तन <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>काँच के प्रिज्म में <strong>2 त्रिभुजाकार आधार</strong> तथा <strong>3 आयताकार पार्श्व पृष्ठ</strong> होते हैं। दो पार्श्व फलकों के बीच का कोण <strong>प्रिज्म कोण (∠A ≈ 60°)</strong> कहलाता है।</li>
+              <li>काँच के स्लैब के विपरीत, प्रिज्म के फलक समांतर नहीं होते — अतः निर्गत किरण <strong>आधार (Base) की ओर झुक</strong> जाती है।</li>
+              <li>आपतित किरण (आगे बढ़ाने पर) और निर्गत किरण (पीछे बढ़ाने पर) के बीच का कोण <strong>विचलन कोण (Angle of Deviation, ∠D)</strong> कहलाता है: <span class="dim-code">∠i + ∠e = ∠A + ∠D</span>।</li>
+            </ul>
+            <div class="en-block">A triangular glass prism has 2 triangular bases &amp; 3 rectangular lateral surfaces inclined at prism angle A. Unlike a glass slab, the emergent ray bends towards the base by Angle of Deviation D (i + e = A + D).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.11 श्वेत प्रकाश का वर्ण विक्षेपण (Dispersion) व स्पेक्ट्रम (VIBGYOR / बैजानीहपीनाला)" data-subtopic-id="c10_2_4_2">
+            <span class="box-tag">🌈 वर्ण विक्षेपण व VIBGYOR नियम (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">बै जा नी ह पी ना ला &nbsp;↔&nbsp; V I B G Y O R</div>
+            <ul>
+              <li><strong>वर्ण विक्षेपण (Dispersion):</strong> श्वेत प्रकाश का प्रिज्म से गुजरकर अपने <strong>7 अवयवी रंगों</strong> में विभक्त होना। इन 7 रंगों के बैंड को <strong>स्पेक्ट्रम (वर्णक्रम)</strong> कहते हैं।</li>
+              <li><strong>कारण:</strong> काँच में विभिन्न रंगों की <strong>चाल अलग-अलग</strong> होती है (निर्वात में सबकी चाल समान = 3×10⁸ m/s)।</li>
+              <li><strong>लाल रंग (Red, λ ≈ 700 nm):</strong> काँच में चाल सर्वाधिक → <strong>सबसे कम झुकता</strong> (स्पेक्ट्रम में सबसे ऊपर)।</li>
+              <li><strong>बैंगनी रंग (Violet, λ ≈ 400 nm):</strong> काँच में चाल सबसे कम → <strong>सबसे अधिक झुकता</strong> (स्पेक्ट्रम में सबसे नीचे)।</li>
+            </ul>
+            <div class="en-block"><strong>Dispersion:</strong> Splitting of white light into 7 colours (VIBGYOR) because different wavelengths travel at different speeds in glass. Red (longest λ, fastest) bends least; Violet (shortest λ, slowest) bends most.</div>
+          </div>
+
+          <div class="box example" data-subtopic="2.12 न्यूटन का द्वैत प्रिज्म पुनर्संयोजन प्रयोग (Newton's Recombination Experiment)" data-subtopic-id="c10_2_4_3">
+            <span class="box-tag">🔄 आइजैक न्यूटन का पुनर्संयोजन प्रयोग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>न्यूटन ने पहले प्रिज्म के सामने एक <strong>दूसरा समान प्रिज्म उल्टा (Inverted)</strong> रख दिया। पहले प्रिज्म से बने सभी 7 रंग दूसरे उल्टे प्रिज्म से गुजरकर <strong>पुनः श्वेत प्रकाश (White Light)</strong> बन गए — इससे सिद्ध हुआ कि <strong>सूर्य का प्रकाश 7 रंगों से मिलकर बना है</strong> (प्रिज्म रंग पैदा नहीं करता!)।</p>
+            <div class="en-block">Isaac Newton placed an identical <strong>inverted second prism</strong> in front of the first. The 7 colours recombined into a beam of white light, proving sunlight is made of 7 colours.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌈 3D Glass Prism Dispersion &amp; Newton Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="prTab_disp" onclick="setPrMode('disp')">🌈 Single Prism VIBGYOR</button>
+              <button class="sim-tab" id="prTab_newt" onclick="setPrMode('newton')">🔄 Newton Twin Prism</button>
+            </div>
+          </div>
+          <canvas id="prismCanvas" class="sim-canvas" style="height:245px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="prPlayBtn" onclick="togglePrPlay()">▶ Sweep ∠i</button>
+            <button class="sc-btn" onclick="stepPr(-3)">⏮</button>
+            <input type="range" id="prScrub" class="sc-range" min="25" max="75" step="1" value="48" oninput="scrubPr(this.value)">
+            <button class="sc-btn" onclick="stepPr(3)">⏭</button>
+            <span class="sc-lbl" id="prScrubLbl">∠i = 48°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>प्रिज्म काँच अपवर्तनांक (n):</label><input type="range" id="prN" min="1.40" max="1.80" step="0.05" value="1.52" oninput="drawPrismSim()"><span class="val-pill" id="prNVal">Crown Glass (1.52)</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>आपतन / निर्गत</small><strong id="prIE" style="color:var(--yellow)">i=48° • e=50°</strong></div>
+            <div class="readout-item"><small>विचलन ∠D (Red)</small><strong id="prDR" style="color:#f87171">36.2° (कम)</strong></div>
+            <div class="readout-item"><small>विचलन ∠D (Violet)</small><strong id="prDV" style="color:#c084fc">41.8° (अधिक)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>प्रिज्म संबंध: <strong>∠i + ∠e = ∠A + ∠D</strong>। वर्णक्रम क्रम: <strong>VIBGYOR (बैजानीहपीनाला)</strong>। <strong>लाल रंग</strong> की तरंगदैर्घ्य सर्वाधिक → विचलन न्यूनतम; <strong>बैंगनी रंग</strong> की तरंगदैर्घ्य न्यूनतम → विचलन सर्वाधिक।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>काँच के प्रिज्म द्वारा श्वेत प्रकाश के वर्ण विक्षेपण का स्वच्छ नामांकित चित्र बनाएं तथा समझाएं कि लाल रंग सबसे कम और बैंगनी सबसे अधिक क्यों झुकता है?<div class="en-block">Draw a labelled diagram of dispersion of white light through a glass prism and explain why red bends least and violet bends most.</div></li>
+            <li>न्यूटन के द्वैत प्रिज्म पुनर्संयोजन (Recombination) प्रयोग का चित्र सहित वर्णन करें।<div class="en-block">Explain Newton's recombination of spectrum of white light with a labelled diagram.</div></li>
+            <li>काँच के आयताकार स्लैब से वर्ण विक्षेपण क्यों नहीं दिखाई देता, जबकि प्रिज्म से दिखाई देता है?<div class="en-block">Why does a rectangular glass slab not show dispersion while a triangular prism does?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: RAINBOW & ATMOSPHERIC REFRACTION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: इंद्रधनुष व अपवर्तन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: इंद्रधनुष का निर्माण तथा वायुमंडलीय अपवर्तन (Rainbow &amp; Atmospheric Refraction)</h2>
+        <div class="en-sub">3 Phenomena in Rainbow • Twinkling of Stars vs Steady Planets • Advance Sunrise (+2 min) &amp; Delayed Sunset (+2 min)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: इंद्रधनुष = अपवर्तन + विक्षेपण + आंतरिक परावर्तन | दिन लंबा = +4 मिनट!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.13 इंद्रधनुष (Rainbow) का निर्माण — 3 प्रकाशीय घटनाएँ व सूर्य की विपरीत दिशा" data-subtopic-id="c10_2_5_1">
+            <span class="box-tag">🌈 इंद्रधनुष कैसे बनता है? (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>इंद्रधनुष सदैव <strong>सूर्य के विपरीत दिशा (Opposite to Sun)</strong> में वर्षा के पश्चात दिखाई देता है। वर्षा की छोटी बूँदें <strong>सूक्ष्म प्रिज्म</strong> की भाँति कार्य करती हैं।</li>
+              <li><strong>तीनों क्रमबद्ध घटनाएँ (जरूर याद रखें!):</strong><br>
+                ① <strong>अपवर्तन व वर्ण विक्षेपण (Refraction &amp; Dispersion)</strong> — बूँद में प्रवेश करते समय,<br>
+                ② <strong>आंतरिक परावर्तन (Internal Reflection)</strong> — बूँद की पिछली दीवार से,<br>
+                ③ <strong>पुनः अपवर्तन (Refraction)</strong> — बूँद से बाहर निकलते समय।</li>
+              <li>प्राथमिक इंद्रधनुष में <strong>लाल रंग ऊपर (42°)</strong> और <strong>बैंगनी नीचे (40°)</strong> होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Rainbow</strong> always forms opposite to the Sun when water droplets act like tiny prisms via: (1) Refraction &amp; Dispersion, (2) Internal Reflection, and (3) Refraction again on exit.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.14 तारों का टिमटिमाना (Twinkling of Stars) व ग्रहों का न टिमटिमाना" data-subtopic-id="c10_2_5_2">
+            <span class="box-tag">✨ तारे क्यों टिमटिमाते हैं, ग्रह क्यों नहीं? (NCERT VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>वायुमंडलीय अपवर्तन:</strong> पृथ्वी के वायुमंडल में नीचे की ओर आने पर वायु की <strong>सघनता व अपवर्तनांक बढ़ता</strong> जाता है, जिससे तारे का प्रकाश बार-बार अभिलंब की ओर मुड़ता है — तारा वास्तविक स्थिति से <strong>थोड़ा ऊपर</strong> दिखता है।</li>
+              <li><strong>तारे क्यों टिमटिमाते हैं?</strong> तारे बहुत दूर होने से <strong>बिंदु-स्रोत (Point Source)</strong> हैं। वायुमंडल की बदलती परतों से आँख में आने वाले प्रकाश की मात्रा घटती-बढ़ती रहती है।</li>
+              <li><strong>ग्रह क्यों नहीं टिमटिमाते?</strong> ग्रह पृथ्वी के बहुत पास होने से <strong>विस्तृत स्रोत (Extended Source)</strong> (अनेक बिंदु स्रोतों का समूह) हैं — सभी का औसत परिवर्तन <strong>शून्य</strong> हो जाता है!</li>
+            </ul>
+            <div class="en-block">Stars are distant <strong>point sources</strong>; shifting atmospheric refractive index causes fluctuating brightness (twinkling). Planets are closer <strong>extended sources</strong> (collection of many point sources), so variations average out to zero!</div>
+          </div>
+
+          <div class="box example" data-subtopic="2.15 अग्रिम सूर्योदय (2 min पहले) तथा विलंबित सूर्यास्त (2 min बाद) = +4 min" data-subtopic-id="c10_2_5_3">
+            <span class="box-tag">🌅 4 मिनट लंबा दिन (Advance Sunrise &amp; Delayed Sunset) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>वायुमंडलीय अपवर्तन के कारण सूर्य वास्तविक सूर्योदय से लगभग <strong>2 मिनट पूर्व</strong> दिखाई देने लगता है तथा वास्तविक सूर्यास्त के लगभग <strong>2 मिनट पश्चात</strong> तक दिखता रहता है।<br>→ कुल अतिरिक्त दिन की अवधि = <span class="dim-code">2 + 2 = 4 मिनट</span>! इसी कारण सूर्योदय/सूर्यास्त के समय सूर्य थोड़ा <strong>चपटा (Flattened)</strong> दिखता है।</p>
+            <div class="en-block">Due to atmospheric refraction, the Sun appears visible ~2 minutes before actual sunrise and ~2 minutes after actual sunset — adding <strong>4 extra minutes</strong> to daylight!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌧️ 3D Raindrop Rainbow &amp; ✨ Atmosphere Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="atmTab_rb" onclick="setAtmMode('rainbow')">🌈 3D Raindrop</button>
+              <button class="sim-tab" id="atmTab_star" onclick="setAtmMode('star')">✨ Star &amp; Sunrise</button>
+            </div>
+          </div>
+          <canvas id="atmCanvas" class="sim-canvas" style="height:250px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="atmPlayBtn" onclick="toggleAtmPlay()">▶ Animate</button>
+            <button class="sc-btn" onclick="stepAtm(-5)">⏮</button>
+            <input type="range" id="atmScrub" class="sc-range" min="0" max="100" step="1" value="65" oninput="scrubAtm(this.value)">
+            <button class="sc-btn" onclick="stepAtm(5)">⏭</button>
+            <span class="sc-lbl" id="atmScrubLbl">Progress: 65%</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="atmL1">घटना 1 (प्रवेश)</small><strong id="atmV1" style="color:var(--yellow)">अपवर्तन + विक्षेपण</strong></div>
+            <div class="readout-item"><small id="atmL2">घटना 2 (अंदर)</small><strong id="atmV2" style="color:var(--cyan)">आंतरिक परावर्तन</strong></div>
+            <div class="readout-item"><small id="atmL3">निर्गत कोण</small><strong id="atmV3" style="color:var(--green)">Red 42° | Violet 40°</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>इंद्रधनुष के 3 चरण: <strong>(1) अपवर्तन व विक्षेपण → (2) आंतरिक परावर्तन → (3) पुनः अपवर्तन</strong>। वायुमंडलीय अपवर्तन के 3 प्रभाव: <strong>तारों का टिमटिमाना</strong>, तारों की <strong>आभासी ऊँची स्थिति</strong>, और <strong>+2 min अग्रिम सूर्योदय / +2 min विलंबित सूर्यास्त (+4 min)</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>तारे क्यों टिमटिमाते हैं, जबकि ग्रह नहीं टिमटिमाते? स्पष्ट व्याख्या कीजिए। (NCERT Ex VVI!)<div class="en-block">Explain why stars twinkle while planets do not twinkle.</div></li>
+            <li>वर्षा की एक बूँद के भीतर इंद्रधनुष निर्माण का स्वच्छ किरण आरेख बनाएं तथा तीनों प्रकाशीय घटनाओं के नाम लिखें।<div class="en-block">Draw a labelled ray diagram showing rainbow formation in a raindrop and name the three optical phenomena involved.</div></li>
+            <li>सूर्योदय के समय सूर्य वास्तविक क्षितिज से नीचे होने पर भी 2 मिनट पहले क्यों दिखाई देता है?<div class="en-block">Why is the Sun visible about 2 minutes before actual sunrise?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: SCATTERING OF LIGHT (TYNDALL, BLUE SKY, RED SUNSET) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: प्रकाश का प्रकीर्णन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: प्रकाश का प्रकीर्णन — टिंडल प्रभाव, नीला आकाश व लाल सूर्योदय/सूर्यास्त</h2>
+        <div class="en-sub">Tyndall Effect (Colloids) • Rayleigh Scattering (I ∝ 1/λ⁴) • Blue Sky vs Black Space • Red Sunset &amp; Danger Signals</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: प्रकीर्णन I ∝ 1/λ⁴ | अंतरिक्ष यात्री को आकाश = काला | खतरे का सिग्नल = लाल</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.16 टिंडल प्रभाव (Tyndall Effect) व प्रकीर्णित रंग का कणों के साइज पर निर्भरता" data-subtopic-id="c10_2_6_1">
+            <span class="box-tag">🔦 टिंडल प्रभाव (Colloidal Scattering) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>टिंडल प्रभाव:</strong> कोलाइडी कणों (धुआँ, धूल, जल की सूक्ष्म बूँदें) द्वारा प्रकाश के प्रकीर्णन से <strong>प्रकाश का मार्ग दृश्यमान (Visible Beam)</strong> हो जाना। उदाहरण: धुएँ वाले कमरे के छोटे छेद से धूप की किरण या घने जंगल के वितान (Canopy) से प्रकाश पुंज।</li>
+              <li><strong>कणों के आकार का नियम (NCERT VVI!):</strong><br>
+                • <strong>अत्यंत सूक्ष्म कण (वायु अणु):</strong> मुख्यतः <strong>नीला प्रकाश</strong> प्रकीर्णित करते हैं।<br>
+                • <strong>बड़े कण:</strong> लंबी तरंगदैर्घ्य (लाल) प्रकीर्णित करते हैं।<br>
+                • <strong>बहुत बड़े कण (बादल की बूँदें):</strong> सभी रंग बराबर प्रकीर्णित → <strong>बादल श्वेत (White)</strong> दिखते हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Tyndall Effect:</strong> Visibility of light path due to scattering by colloidal particles. Very fine particles scatter mainly blue; very large particles (cloud droplets) scatter all wavelengths equally → white clouds!</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.17 स्वच्छ आकाश का नीला रंग तथा अंतरिक्ष यात्री को आकाश काला क्यों दिखता है?" data-subtopic-id="c10_2_6_2">
+            <span class="box-tag">🌌 रेले प्रकीर्णन नियम व नीला आकाश (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">प्रकीर्णन तीव्रता I ∝ 1 / λ⁴ &nbsp;&nbsp;(λ_red ≈ 1.8 × λ_blue)</div>
+            <ul>
+              <li><strong>नीला आकाश:</strong> वायुमंडल के सूक्ष्म अणु छोटी तरंगदैर्घ्य वाले <strong>नीले प्रकाश</strong> को लाल की तुलना में बहुत अधिक (≈ 10 गुना) प्रकीर्णित करते हैं, जो हमारी आँखों में प्रवेश करता है।</li>
+              <li><strong>अंतरिक्ष यात्री को आकाश काला क्यों दिखता है?</strong> अंतरिक्ष/चंद्रमा पर <strong>कोई वायुमंडल नहीं</strong> है → प्रकाश का कोई प्रकीर्णन नहीं होता → आकाश <strong>काला (Black)</strong> दिखता है।</li>
+            </ul>
+            <div class="en-block">By Rayleigh's law (I ∝ 1/λ⁴), fine air molecules scatter shorter blue wavelengths far more strongly than red → blue sky. Without an atmosphere in space, there is no scattering → sky appears <strong>dark/black</strong> to astronauts.</div>
+          </div>
+
+          <div class="box example" data-subtopic="2.18 सूर्योदय/सूर्यास्त पर सूर्य का रक्ताभ (लाल) दिखना व खतरे के सिग्नल लाल क्यों?" data-subtopic-id="c10_2_6_3">
+            <span class="box-tag">🚦 रक्ताभ सूर्य व लाल खतरे का सिग्नल <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>सूर्योदय/सूर्यास्त पर सूर्य लाल:</strong> क्षितिज के पास सूर्य का प्रकाश वायुमंडल की <strong>अधिक मोटी परत (लंबी दूरी)</strong> से गुजरता है → अधिकांश नीला प्रकाश रास्ते में ही प्रकीर्णित होकर बिखर जाता है → केवल लंबी तरंगदैर्घ्य वाला <strong>लाल प्रकाश</strong> आँख तक पहुँचता है! (दोपहर में छोटी दूरी → सूर्य श्वेत)।<br>• <strong>खतरे के सिग्नल लाल क्यों?</strong> लाल रंग की तरंगदैर्घ्य अधिकतम होने से कोहरे/धुएँ में <strong>सबसे कम प्रकीर्णित</strong> होता है और दूर से स्पष्ट दिखता है।</p>
+            <div class="en-block">At sunrise/sunset, sunlight travels a longer atmospheric path so blue scatters away leaving mainly red. Danger signals are red because red has the longest wavelength and scatters the least in fog/smoke.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌅 3D Rayleigh Scattering &amp; Tyndall Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="scTab_sun" onclick="setScMode('sun')">☀️ Noon ↔ Sunset</button>
+              <button class="sim-tab" id="scTab_tyn" onclick="setScMode('tyndall')">🔦 Tyndall Beaker</button>
+            </div>
+          </div>
+          <canvas id="scatCanvas" class="sim-canvas" style="height:250px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="scPlayBtn" onclick="toggleScPlay()">▶ Sunset</button>
+            <button class="sc-btn" onclick="stepSc(-6)">⏮</button>
+            <input type="range" id="scScrub" class="sc-range" min="0" max="90" step="1" value="15" oninput="scrubSc(this.value)">
+            <button class="sc-btn" onclick="stepSc(6)">⏭</button>
+            <span class="sc-lbl" id="scScrubLbl">सूर्य कोण: 15°</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="scL1">वायुमंडल पथ</small><strong id="scV1" style="color:var(--yellow)">लंबा (3.4×)</strong></div>
+            <div class="readout-item"><small id="scL2">प्रकीर्णित रंग</small><strong id="scV2" style="color:var(--cyan)">नीला बिखरा!</strong></div>
+            <div class="readout-item"><small id="scL3">आँख तक पहुँचा रंग</small><strong id="scV3" style="color:#f87171">रक्ताभ लाल</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>टिंडल प्रभाव:</strong> कोलाइडी कणों से प्रकाश मार्ग चमकना। <strong>रेले नियम:</strong> प्रकीर्णन <strong>∝ 1/λ⁴</strong>। इसी कारण स्वच्छ आकाश <strong>नीला</strong>, सूर्योदय/सूर्यास्त पर सूर्य <strong>रक्ताभ लाल</strong>, खतरे के सिग्नल <strong>लाल</strong> तथा अंतरिक्ष यात्री को आकाश <strong>काला</strong> दिखता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>स्वच्छ आकाश का रंग नीला क्यों होता है, जबकि किसी अंतरिक्ष यात्री को आकाश काला क्यों प्रतीत होता है? (NCERT Ex VVI!)<div class="en-block">Why is the colour of the clear sky blue, whereas the sky appears dark instead of blue to an astronaut?</div></li>
+            <li>सूर्योदय के समय सूर्य रक्ताभ (लाल) क्यों प्रतीत होता है, जबकि दोपहर में श्वेत दिखता है?<div class="en-block">Why does the Sun appear reddish early in the morning but white at noon?</div></li>
+            <li>खतरे के संकेत का प्रकाश लाल रंग का क्यों बनाया जाता है? टिंडल प्रभाव के दो दैनिक उदाहरण लिखें।<div class="en-block">Why are danger signal lights red in colour? Give two daily examples of the Tyndall effect.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT हल (6)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: NCERT के 6 हल किए गए संख्यात्मक प्रश्न (Solved Spectacle Power Numericals)</h2>
+        <div class="en-sub">Myopia Far Point • Hypermetropia Near Point • Presbyopia Bifocal Power • Lens Formula (1/v − 1/u = 1/f)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ ट्रिक: Myopia ⇒ f = −(Far Point) | Hypermetropia ⇒ u = −25 cm, v = −(Near Point)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 5 (Myopia)</span> 1. किसी निकट-दृष्टि दोष से पीड़ित व्यक्ति का दूर बिंदु नेत्र के सामने 80 cm दूरी पर है। इस दोष को संशोधित करने के लिए आवश्यक लेंस की प्रकृति तथा क्षमता क्या होगी? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">The far point of a myopic person is 80 cm in front of the eye. What is the nature and power of the lens required to correct the problem?</div>
+          <div class="qa-a">
+            <strong>दिया है:</strong> दूर की वस्तु के लिए <strong>u = −∞</strong>, प्रतिबिंब दूर बिंदु पर बनना चाहिए अतः <strong>v = −80 cm</strong>।<br>
+            लेंस सूत्र: <strong>1/f = 1/v − 1/u = 1/(−80) − 1/(−∞) = −1/80 − 0</strong> ⇒ <strong>f = −80 cm = −0.8 m</strong>।<br>
+            क्षमता: <strong>P = 1/f(m) = 1/(−0.8) = −1.25 D</strong>।<br>
+            <strong>उत्तर:</strong> <strong>−1.25 D क्षमता का अवतल (Concave) लेंस</strong>।
+            <button class="jump-sim-btn" onclick="goSlide(7)">🩺 Eye Doctor Lab में जाँचें</button>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 6 (Hypermetropia)</span> 2. किसी दीर्घ-दृष्टि दोषयुक्त नेत्र का निकट बिंदु 1 m है। इस दोष को संशोधित करने के लिए आवश्यक लेंस की क्षमता क्या होगी? (सामान्य निकट बिंदु = 25 cm) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">The near point of a hypermetropic eye is 1 m. What is the power of the lens required to correct this defect? Assume near point of normal eye is 25 cm.</div>
+          <div class="qa-a">
+            <strong>दिया है:</strong> वस्तु सामान्य निकट बिंदु पर <strong>u = −25 cm</strong>, आभासी प्रतिबिंब 1 m पर बनेगा अतः <strong>v = −100 cm</strong>।<br>
+            लेंस सूत्र: <strong>1/f = 1/v − 1/u = 1/(−100) − 1/(−25) = −1/100 + 4/100 = +3/100</strong>।<br>
+            ⇒ <strong>f = +100/3 cm = +1/3 m ≈ +33.3 cm</strong>।<br>
+            क्षमता: <strong>P = 1/f(m) = +3.0 D</strong>।<br>
+            <strong>उत्तर:</strong> <strong>+3.0 D क्षमता का उत्तल (Convex) लेंस</strong>।
+            <button class="jump-sim-btn" onclick="goSlide(7)">🩺 Eye Doctor Lab में जाँचें</button>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 3 (Bifocal)</span> 3. किसी व्यक्ति को अपनी दूर की दृष्टि संशोधित करने के लिए −5.5 D तथा निकट की दृष्टि संशोधित करने के लिए +1.5 D क्षमता के लेंस की आवश्यकता है। दोनों की फोकस दूरी ज्ञात कीजिए। <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">A person needs a lens of power −5.5 D for distant vision and +1.5 D for near vision. Find the focal length of each lens.</div>
+          <div class="qa-a">
+            (i) <strong>दूर की दृष्टि हेतु (P₁ = −5.5 D):</strong> <strong>f₁ = 1/P₁ = 1/(−5.5) = −0.1818 m = −18.2 cm</strong> (अवतल लेंस)।<br>
+            (ii) <strong>निकट की दृष्टि हेतु (P₂ = +1.5 D):</strong> <strong>f₂ = 1/P₂ = 1/(+1.5) = +0.667 m = +66.7 cm</strong> (उत्तल लेंस)।<br>
+            <strong>नोट:</strong> इस व्यक्ति को <strong>जरा-दूरदृष्टिता (Presbyopia)</strong> है — इसे <strong>द्विफोकसी लेंस</strong> चाहिए।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex 2 (Myopia)</span> 4. किसी निकट-दृष्टि दोष से पीड़ित व्यक्ति 1.2 m से अधिक दूरी पर रखी वस्तुओं को सुस्पष्ट नहीं देख सकता। इस दोष को दूर करने हेतु प्रयुक्त संशोधक लेंस किस प्रकार व कितनी क्षमता का होना चाहिए? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">A person with a myopic eye cannot see objects beyond 1.2 m distinctly. What should be the type and power of the corrective lens used to restore proper vision?</div>
+          <div class="qa-a">
+            दूर बिंदु = 1.2 m ⇒ <strong>u = −∞</strong>, <strong>v = −1.2 m</strong>।<br>
+            लेंस सूत्र से: <strong>f = −1.2 m</strong>।<br>
+            क्षमता: <strong>P = 1/(−1.2) = −0.83 D</strong> (लगभग −5/6 D)।<br>
+            <strong>उत्तर:</strong> <strong>−0.83 D का अवतल (Concave) लेंस</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Board VVI (Hypermetropia)</span> 5. एक दीर्घ-दृष्टि दोषयुक्त व्यक्ति 50 cm से कम दूरी की पुस्तक स्पष्ट नहीं पढ़ पाता। 25 cm पर रखी पुस्तक पढ़ने के लिए उसे किस क्षमता का लेंस लगाना होगा? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">A hypermetropic person cannot read a book closer than 50 cm. Find the power of lens required to read clearly at 25 cm.</div>
+          <div class="qa-a">
+            <strong>u = −25 cm</strong>, <strong>v = −50 cm</strong>।<br>
+            <strong>1/f = 1/(−50) − 1/(−25) = (−1 + 2)/50 = +1/50</strong> ⇒ <strong>f = +50 cm = +0.5 m</strong>।<br>
+            क्षमता: <strong>P = 1/(+0.5) = +2.0 D</strong> (उत्तल लेंस)।
+            <button class="jump-sim-btn" onclick="goSlide(2)">👓 3D Defect Lab देखें</button>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Prism Numerical</span> 6. एक समबाहु प्रिज्म (∠A = 60°) पर प्रकाश किरण ∠i = 48° पर आपतित होती है तथा ∠e = 50° पर निर्गत होती है। विचलन कोण ∠D ज्ञात कीजिए। <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <div class="en-block">A ray is incident at ∠i = 48° on an equilateral prism (∠A = 60°) and emerges at ∠e = 50°. Calculate the angle of deviation ∠D.</div>
+          <div class="qa-a">
+            प्रिज्म सूत्र: <strong>∠i + ∠e = ∠A + ∠D</strong>।<br>
+            48° + 50° = 60° + ∠D ⇒ 98° = 60° + ∠D ⇒ <strong>∠D = 38°</strong>।
+            <button class="jump-sim-btn" onclick="goSlide(3)">🌈 3D Prism Lab देखें</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: BIHAR BOARD + NTSE FOUNDATION LAB & 6 PYQs ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Eye Doctor Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: Bihar Board + NTSE Foundation विशेष प्रश्न (with 3D Eye Doctor Prescription Lab!)</h2>
+        <div class="en-sub">Interactive Spectacle Power Calculator • Optical Defect PYQs • Dispersion &amp; Scattering Tricks</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Myopia में u = −∞, v = −x | Hypermetropia में u = −25 cm, v = −y</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="opt-lab-card">
+        <div>
+          <div class="sim-head" style="margin-bottom:8px;">
+            <span class="sim-title">🩺 3D Eye Doctor Prescription Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="docTab_myo" onclick="setDocMode('myo')">🔵 Myopia (Far Pt)</button>
+              <button class="sim-tab" id="docTab_hyp" onclick="setDocMode('hyp')">🟠 Hyper (Near Pt)</button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label id="docDistLbl">रोगी का दूर बिंदु (cm):</label><input type="range" id="docDist" min="40" max="250" step="10" value="80" oninput="drawDocLab()"><span class="val-pill" id="docDistVal">80 cm</span></div>
+          </div>
+          <div class="readout" style="margin-top:8px;">
+            <div class="readout-item"><small>फोकस दूरी (f)</small><strong id="docF" style="color:var(--yellow)">−80.0 cm</strong></div>
+            <div class="readout-item"><small>चश्मे की क्षमता (P)</small><strong id="docP" style="color:var(--green)">−1.25 D</strong></div>
+            <div class="readout-item"><small>प्रिस्क्रिप्शन</small><strong id="docType" style="color:var(--cyan)">अवतल लेंस</strong></div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">📌 <strong>डॉक्टर सूत्र:</strong> Myopia में <code>P = −100 / x(cm)</code>, Hypermetropia में <code>P = 4 − 100/y(cm)</code> — तुरंत चश्मे का नंबर निकालें!</p>
+        </div>
+        <div>
+          <canvas id="docCanvas" class="sim-canvas" style="height:195px;"></canvas>
+        </div>
+      </div>
+
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Bihar Board PYQ</span> 1. यदि किसी छात्र के चश्मे की क्षमता −2.0 D है, तो उसे कौन-सा दृष्टि दोष है और उसका दूर बिंदु कितना है?</div>
+          <div class="qa-a">ऋणात्मक क्षमता (−) ⇒ <strong>अवतल लेंस</strong> ⇒ <strong>निकट-दृष्टि दोष (Myopia)</strong>।<br>f = 1/P = 1/(−2.0) = −0.5 m = −50 cm ⇒ उसका <strong>दूर बिंदु = 50 cm</strong> है।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NTSE Foundation</span> 2. एक दीर्घ-दृष्टि दोष वाले व्यक्ति के चश्मे की क्षमता +2.5 D है। उसके नेत्र का निकट बिंदु ज्ञात कीजिए।</div>
+          <div class="qa-a">1/f(m) = +2.5 D ⇒ f = +40 cm। u = −25 cm।<br>लेंस सूत्र: 1/v = 1/f + 1/u = 1/40 − 1/25 = (5 − 8)/200 = −3/200 ⇒ <strong>v = −66.7 cm</strong> (निकट बिंदु = <strong>66.7 cm</strong>)।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Exemplar</span> 3. यदि पृथ्वी पर वायुमंडल न होता तो दिन की लंबाई पर क्या प्रभाव पड़ता?</div>
+          <div class="qa-a">वायुमंडलीय अपवर्तन न होने से अग्रिम सूर्योदय (+2 min) और विलंबित सूर्यास्त (+2 min) समाप्त हो जाते — अतः दिन लगभग <strong>4 मिनट छोटा</strong> हो जाता तथा आकाश <strong>काला</strong> दिखता!</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Board PYQ</span> 4. दोपहर के समय सूर्य श्वेत क्यों दिखाई देता है, जबकि सूर्योदय/सूर्यास्त पर लाल?</div>
+          <div class="qa-a">दोपहर में सूर्य ठीक सिर के ऊपर होने से प्रकाश को वायुमंडल की <strong>सबसे छोटी दूरी</strong> तय करनी पड़ती है, अतः नीले/बैंगनी रंग का बहुत कम प्रकीर्णन होता है और लगभग सभी रंग मिलकर <strong>श्वेत</strong> दिखते हैं।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NTSE Trick</span> 5. निर्वात (Vacuum) में प्रिज्म रखने पर क्या वर्ण विक्षेपण होगा? यदि प्रिज्म को जल में डुबो दें तो क्या होगा?</div>
+          <div class="qa-a">निर्वात में रखे काँच के प्रिज्म में <strong>विक्षेपण होगा</strong> (क्योंकि काँच में सभी रंगों की चाल भिन्न है)। परंतु काँच के प्रिज्म को जल में डुबोने पर सापेक्ष अपवर्तनांक घट जाने से विक्षेपण (स्पेक्ट्रम की चौड़ाई) <strong>कम हो जाएगी</strong>।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Board VVI</span> 6. सामान्य नेत्र के लिए अभिनेत्र लेंस की अधिकतम व न्यूनतम क्षमता का अंतर (समंजन परास) लगभग कितना होता है?</div>
+          <div class="qa-a">अनंत से 25 cm तक फोकस करने में आवश्यक अतिरिक्त क्षमता ΔP = 1/0.25 m = <strong>+4 डायोप्टर (4 D)</strong>। यही सामान्य युवा नेत्र की समंजन क्षमता (≈ 4 D) है।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT EXERCISES & BOARD VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT व Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बिहार बोर्ड परीक्षा विशेष प्रश्न-उत्तर (Board Viva &amp; Long Answers)</h2>
+        <div class="en-sub">5-Mark Exam Answers • Conceptual Reasoning • Practical Prism &amp; Eye Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: दीर्घ उत्तरीय (5 Marks) में स्वच्छ नामांकित चित्र (Detailed Marks) अनिवार्य!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">5-Mark Board VVI</span> 1. मानव नेत्र का नामांकित चित्र बनाइए तथा इसके प्रमुख भागों (कॉर्निया, परितारिका, पुतली, अभिनेत्र लेंस, पक्ष्माभी पेशियाँ, रेटिना व दृक् तंत्रिका) का वर्णन कीजिए।</div>
+          <div class="qa-a"><strong>परीक्षा लेखन विधि:</strong> (1) सबसे पहले Slide 1 में दिखाया गया 3D कट-अवे चित्र (गोलक 2.3 cm, कॉर्निया, आइरिस, पुतली, लेंस, सिलियरी पेशियाँ, रेटिना, अंध बिंदु, दृक् तंत्रिका) साफ-साफ तीर सहित बनाएं। (2) प्रत्येक भाग का 1–2 पंक्ति में कार्य लिखें और अंत में लिखें कि रेटिना पर वास्तविक व उल्टा प्रतिबिंब बनता है जिसे मस्तिष्क सीधा पढ़ता है।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex</span> 2. जब हम नेत्र से किसी वस्तु की दूरी को बढ़ा देते हैं, तो नेत्र में प्रतिबिंब-दूरी (v) का क्या होता है?</div>
+          <div class="qa-a"><strong>प्रतिबिंब-दूरी (v) अपरिवर्तित (समान) रहती है!</strong> क्योंकि लेंस से रेटिना की दूरी सदैव स्थिर (~2.3 cm) होती है। वस्तु की दूरी बदलने पर पक्ष्माभी पेशियाँ लेंस की <strong>फोकस दूरी (f)</strong> को स्वतः बदलकर प्रतिबिंब को ठीक रेटिना पर ही बनाए रखती हैं।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">NCERT Ex</span> 3. एक विद्यार्थी अंतिम पंक्ति में बैठकर ब्लैकबोर्ड पढ़ने में कठिनाई अनुभव करता है। उसे कौन-सा दोष है व इसे कैसे संशोधित किया जा सकता है?</div>
+          <div class="qa-a">उसे दूर का बोर्ड साफ नहीं दिख रहा → <strong>निकट-दृष्टि दोष (Myopia)</strong>। इसका संशोधन उपयुक्त फोकस दूरी के <strong>अवतल लेंस (Concave Lens)</strong> के चश्मे द्वारा किया जाता है।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Conceptual VVI</span> 4. धुएँ या कोहरे के बीच से कार की हेडलाइट का मार्ग चमकता हुआ क्यों दिखता है?</div>
+          <div class="qa-a">कोहरे की जल बूँदें व धुएँ के कण <strong>कोलाइडी विलयन</strong> बनाते हैं, जो प्रकाश को चारों ओर प्रकीर्णित कर देते हैं। इसी <strong>टिंडल प्रभाव (Tyndall Effect)</strong> के कारण प्रकाश का पथ दृश्यमान हो जाता है।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Practical Viva</span> 5. प्रिज्म प्रयोग (Glass Prism Practical) में आपतन कोण (i) बढ़ाने पर विचलन कोण (D) कैसे बदलता है?</div>
+          <div class="qa-a">प्रारंभ में आपतन कोण i बढ़ाने पर विचलन कोण D <strong>घटता</strong> है, एक विशेष मान पर <strong>न्यूनतम विचलन (D_min)</strong> पर पहुँचता है (जब ∠i = ∠e होता है), और उसके बाद i और बढ़ाने पर D पुनः <strong>बढ़ने</strong> लगता है (U-आकार का ग्राफ)।</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q"><span class="qa-tag">Board VVI</span> 6. स्वच्छ आकाश नीला क्यों दिखता है, जबकि बादल श्वेत (सफेद) क्यों दिखते हैं?</div>
+          <div class="qa-a">वायुमंडल के अत्यंत सूक्ष्म अणु केवल छोटी तरंगदैर्घ्य वाले <strong>नीले रंग</strong> को प्रबलता से प्रकीर्णित करते हैं (आकाश नीला)। इसके विपरीत, बादलों की जल बूँदें प्रकाश की तरंगदैर्घ्य से बहुत बड़ी होती हैं, अतः वे <strong>सभी सातों रंगों को बराबर</strong> प्रकीर्णित कर देती हैं — जिनका संयोजन <strong>श्वेत (White)</strong> दिखता है।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NCERT 10 MCQs)</h2>
+        <div class="en-sub">Class 10 Ch 2: Human Eye &amp; Colourful World • Interactive Quiz (Poll Mode Supported!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">🎯 लक्ष्य: 10/10 — Poll Mode चालू कर स्मार्ट TV पर क्लास वोटिंग कराएं!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="c10Ch2Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class10_ch2_eye_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  // =========================================================================
+  // INTERACTIVE 3D SIMULATIONS (ALL WITH PLAY/PAUSE + TIMELINE SCRUBBER!)
+  // =========================================================================
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCanvas(id) {
+    const c = document.getElementById(id);
+    if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 240;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+
+  // ==================== SIM 1: 3D DETAILED MARKED HUMAN EYE STUDIO ====================
+  let eyeView = 'all'; // 'all' or 'focus'
+  let eyeShowRays = true;
+  let eyeTilt = 6; // -24 to +24 deg
+  let eyePlaying = false, eyeDir = 1;
+  let eyeSelectedPart = 'cornea';
+  let eyePulseT = 0;
+
+  const EYE_PARTS = [
+    { id: 'cornea',  num: 1,  side: 'L', slot: 0, label: 'Cornea (कॉर्निया)', short: '1. Cornea',
+      hi: 'आँख के सामने की पतली पारदर्शी झिल्ली — प्रकाश का अधिकांश अपवर्तन (Max Refraction) यहीं होता है।',
+      en: 'Transparent front dome where maximum refraction of light takes place.',
+      tag: 'Max Refraction' },
+    { id: 'aqueous', num: 2,  side: 'L', slot: 1, label: 'Aqueous Humour (जलीय द्रव)', short: '2. Aqueous',
+      hi: 'कॉर्निया व लेंस के बीच भरा नमकीन पारदर्शी द्रव — कॉर्निया को पोषण व आँसू देता है।',
+      en: 'Clear watery fluid between cornea & lens; maintains front pressure & nourishes cornea.',
+      tag: 'Front Chamber' },
+    { id: 'iris',    num: 3,  side: 'L', slot: 2, label: 'Iris (परितारिका)', short: '3. Iris',
+      hi: 'गहरा रंगीन पेशीय डायफ्राम जो पुतली (Pupil) के आकार को नियंत्रित करता है।',
+      en: 'Coloured muscular diaphragm that controls the size of the pupil.',
+      tag: 'Controls Pupil' },
+    { id: 'pupil',   num: 4,  side: 'L', slot: 3, label: 'Pupil (पुतली)', short: '4. Pupil',
+      hi: 'आइरिस के बीच काला छिद्र — नेत्र में प्रवेश करने वाले प्रकाश की मात्रा को नियंत्रित करता है।',
+      en: 'Central dark opening that regulates the amount of light entering the eye.',
+      tag: 'Light Control' },
+    { id: 'lens',    num: 5,  side: 'L', slot: 4, label: 'Crystalline Lens (अभिनेत्र लेंस)', short: '5. Eye Lens',
+      hi: 'रेशेदार जेलीवत प्रोटीन से बना प्राकृतिक उत्तल लेंस — फोकस दूरी का सूक्ष्म समायोजन करता है।',
+      en: 'Flexible jelly-like convex lens providing fine focal adjustment onto retina.',
+      tag: 'Convex Lens' },
+    { id: 'ciliary', num: 6,  side: 'L', slot: 5, label: 'Ciliary Muscles (पक्ष्माभी पेशियाँ)', short: '6. Ciliary',
+      hi: 'लेंस को पकड़कर उसकी मोटाई व फोकस दूरी बदलती हैं — इसी से समंजन क्षमता (Accommodation) मिलती है।',
+      en: 'Hold and alter curvature/focal length of eye lens for power of accommodation.',
+      tag: 'Accommodation' },
+    { id: 'sclera',  num: 7,  side: 'R', slot: 0, label: 'Sclera (श्वेतपटल)', short: '7. Sclera',
+      hi: 'नेत्र का सबसे बाहरी सफ़ेद, कठोर सुरक्षात्मक आवरण जो गोलक (~2.3 cm) को सुरक्षा देता है।',
+      en: 'Tough white outer protective fibrous layer of the eyeball (~2.3 cm diameter).',
+      tag: 'Outer Shield' },
+    { id: 'choroid', num: 8,  side: 'R', slot: 1, label: 'Choroid (रक्तक पटल)', short: '8. Choroid',
+      hi: 'रक्त वाहिकाओं से भरी गहरी मध्य परत — अतिरिक्त प्रकाश सोखकर आंतरिक परावर्तन रोकती है।',
+      en: 'Dark vascular middle layer that absorbs stray light and prevents internal reflection.',
+      tag: 'Dark Layer' },
+    { id: 'retina',  num: 9,  side: 'R', slot: 2, label: 'Retina (दृष्टिपटल)', short: '9. Retina',
+      hi: 'प्रकाश-सुग्राही आंतरिक पर्दा जहाँ वास्तविक व उल्टा प्रतिबिंब बनता है (शंकु = रंग, शलाका = तीव्रता)।',
+      en: 'Light-sensitive inner screen (Cones & Rods) where real & inverted image forms.',
+      tag: 'Image Screen' },
+    { id: 'vitreous',num: 10, side: 'R', slot: 3, label: 'Vitreous Humour (काचाभ द्रव)', short: '10. Vitreous',
+      hi: 'लेंस और रेटिना के बीच भरा पारदर्शी जेली जैसा द्रव जो नेत्र गोलक का गोल आकार बनाए रखता है।',
+      en: 'Transparent gel filling the main posterior cavity to keep eyeball spherical.',
+      tag: 'Main Cavity' },
+    { id: 'fovea',   num: 11, side: 'R', slot: 4, label: 'Yellow Spot / Fovea (पीत बिंदु)', short: '11. Fovea',
+      hi: 'रेटिना के केंद्र में सर्वाधिक शंकु कोशिकाओं वाला बिंदु — यहाँ सबसे स्पष्ट प्रतिबिंब बनता है।',
+      en: 'Central pit of retina packed with cones giving sharpest vision.',
+      tag: 'Sharpest Vision' },
+    { id: 'optic',   num: 12, side: 'R', slot: 5, label: 'Blind Spot & Optic Nerve (अंध बिंदु व दृक् तंत्रिका)', short: '12. Optic Nerve',
+      hi: 'अंध बिंदु पर कोई प्रतिबिंब नहीं बनता; यहीं से दृक् तंत्रिका विद्युत सिग्नल मस्तिष्क को भेजती है।',
+      en: 'Optic nerve exits at Blind Spot (no photoreceptors) carrying electrical signals to brain.',
+      tag: 'To Brain' }
+  ];
+
+  let eyeAnchorMap = {};
+
+  function buildEyeChips() {
+    const wrap = document.getElementById('eyePartChips');
+    if (!wrap) return;
+    wrap.innerHTML = EYE_PARTS.map(p =>
+      `<button class="eye-chip ${p.id === eyeSelectedPart ? 'active' : ''}" id="echip_${p.id}" onclick="selectEyePart('${p.id}')">${p.short}</button>`
+    ).join('');
+    updateEyeInspectCard();
+  }
+
+  function updateEyeInspectCard() {
+    const p = EYE_PARTS.find(x => x.id === eyeSelectedPart) || EYE_PARTS[0];
+    const card = document.getElementById('eyeInspectCard');
+    if (!card) return;
+    card.innerHTML = `
+      <div class="ei-head"><span>#${p.num} ${p.label}</span><span class="ei-badge">⭐ ${p.tag}</span></div>
+      <div><strong>हिंदी:</strong> ${p.hi}<br><span style="color:var(--muted);font-size:0.78rem;"><strong>EN:</strong> ${p.en}</span></div>
+    `;
+  }
+
+  function selectEyePart(id) {
+    eyeSelectedPart = id;
+    EYE_PARTS.forEach(p => {
+      const el = document.getElementById('echip_' + p.id);
+      if (el) el.classList.toggle('active', p.id === id);
+    });
+    updateEyeInspectCard();
+    drawEye3D();
+  }
+
+  function setEyeView(v) {
+    eyeView = v;
+    document.getElementById('eyeView_all').classList.toggle('active', v === 'all');
+    document.getElementById('eyeView_focus').classList.toggle('active', v === 'focus');
+    drawEye3D();
+  }
+
+  function toggleEyeRays() {
+    eyeShowRays = !eyeShowRays;
+    const btn = document.getElementById('eyeRaysBtn');
+    btn.classList.toggle('active', eyeShowRays);
+    btn.textContent = eyeShowRays ? '💡 Rays ON' : '💡 Rays OFF';
+    drawEye3D();
+  }
+
+  function toggleEyePlay() {
+    eyePlaying = !eyePlaying;
+    const btn = document.getElementById('eyePlayBtn');
+    btn.textContent = eyePlaying ? '⏸ Pause 3D' : '▶ 3D Orbit';
+    btn.classList.toggle('paused', eyePlaying);
+  }
+  function scrubEyeTilt(v) {
+    eyePlaying = false;
+    document.getElementById('eyePlayBtn').textContent = '▶ 3D Orbit';
+    document.getElementById('eyePlayBtn').classList.remove('paused');
+    eyeTilt = parseFloat(v);
+    drawEye3D();
+  }
+  function stepEye(d) {
+    eyeTilt = Math.max(-24, Math.min(24, eyeTilt + d));
+    document.getElementById('eyeTiltScrub').value = eyeTilt;
+    drawEye3D();
+  }
+
+  function drawEye3D() {
+    const p = prepCanvas('eye3dCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const lightPct = parseFloat(document.getElementById('eyeLightRng').value) || 55;
+    document.getElementById('eyeLightVal').textContent =
+      lightPct > 72 ? `तेज धूप (${lightPct}% • पुतली छोटी)` :
+      (lightPct < 35 ? `अँधेरा (${lightPct}% • पुतली बड़ी)` : `सामान्य (${lightPct}%)`);
+    document.getElementById('eyeTiltLbl').textContent = `3D Tilt: ${eyeTilt >= 0 ? '+' : ''}${Math.round(eyeTilt)}°`;
+
+    // Studio dark 3D backdrop
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.5, w * 0.65);
+    bg.addColorStop(0, '#10203a'); bg.addColorStop(0.6, '#091224'); bg.addColorStop(1, '#040812');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Subtle 3D studio grid lines
+    ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 20; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // 3D Geometry centered nicely with space on left & right for 12 crisp textbook labels
+    const cx = w * 0.50;
+    const cy = h * 0.48;
+    const R = Math.min(w * 0.195, h * 0.365, 92);
+    const tiltRad = eyeTilt * Math.PI / 180;
+    const dx3 = Math.sin(tiltRad) * R * 0.24; // 3D parallax shift of anterior structures!
+    const squish = Math.cos(tiltRad * 0.7);
+
+    // 1. OPTIC NERVE (3D shaded cylinder exiting right-lower posterior)
+    const nerveAngle = 0.22;
+    const nx0 = cx + R * 0.92 * Math.cos(nerveAngle), ny0 = cy + R * 0.92 * Math.sin(nerveAngle);
+    const nx1 = cx + R * 1.48, ny1 = cy + R * 0.40;
+    ctx.save();
+    // Outer sclera sheath of optic nerve
+    const nGrad = ctx.createLinearGradient(nx0, ny0 - 15, nx0, ny0 + 18);
+    nGrad.addColorStop(0, '#f8fafc'); nGrad.addColorStop(0.45, '#fde68a'); nGrad.addColorStop(1, '#94a3b8');
+    ctx.fillStyle = nGrad;
+    ctx.beginPath();
+    ctx.moveTo(nx0 - 4, ny0 - 13);
+    ctx.quadraticCurveTo(nx0 + 18, ny0 - 10, nx1, ny1 - 11);
+    ctx.lineTo(nx1, ny1 + 12);
+    ctx.quadraticCurveTo(nx0 + 16, ny0 + 14, nx0 - 6, ny0 + 14);
+    ctx.closePath(); ctx.fill();
+    // Inner golden nerve fibers + red/blue vessels
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(nx0 - 6, ny0 + 1); ctx.quadraticCurveTo((nx0 + nx1)/2, ny0 + 4, nx1, ny1 + 1); ctx.stroke();
+    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(nx0 - 6, ny0 + 4); ctx.quadraticCurveTo((nx0 + nx1)/2, ny0 + 8, nx1, ny1 + 4); ctx.stroke();
+    ctx.restore();
+
+    // 2. OUTER 3D SCLERA SPHERE SHELL (glossy 3D white ball)
+    ctx.save();
+    const sclGrad = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.35, R * 0.12, cx, cy, R * 1.08);
+    sclGrad.addColorStop(0, '#ffffff');
+    sclGrad.addColorStop(0.55, '#e2e8f0');
+    sclGrad.addColorStop(0.88, '#94a3b8');
+    sclGrad.addColorStop(1, '#475569');
+    ctx.fillStyle = sclGrad;
+    ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+    ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI * 0.72, Math.PI * 0.72); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+    // 3. CHOROID LAYER (crimson-brown vascular ring)
+    const chGrad = ctx.createRadialGradient(cx, cy, R * 0.65, cx, cy, R * 0.93);
+    chGrad.addColorStop(0, '#991b1b'); chGrad.addColorStop(0.85, '#dc2626'); chGrad.addColorStop(1, '#7f1d1d');
+    ctx.fillStyle = chGrad;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.915, -Math.PI * 0.70, Math.PI * 0.70); ctx.closePath(); ctx.fill();
+
+    // 4. RETINA LAYER (warm golden-amber photo-receptor inner shell)
+    const retGrad = ctx.createRadialGradient(cx + R * 0.12, cy, R * 0.2, cx, cy, R * 0.87);
+    retGrad.addColorStop(0, '#fed7aa'); retGrad.addColorStop(0.65, '#fb923c'); retGrad.addColorStop(0.92, '#ea580c'); retGrad.addColorStop(1, '#facc15');
+    ctx.fillStyle = retGrad;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.855, -Math.PI * 0.68, Math.PI * 0.68); ctx.closePath(); ctx.fill();
+
+    // 5. VITREOUS HUMOUR CAVITY (3D deep translucent amber-pink globe)
+    const vitGrad = ctx.createRadialGradient(cx - R * 0.08 + dx3 * 0.3, cy - R * 0.16, R * 0.08, cx + R * 0.06, cy, R * 0.82);
+    vitGrad.addColorStop(0, 'rgba(255, 237, 213, 0.92)');
+    vitGrad.addColorStop(0.45, 'rgba(249, 168, 117, 0.88)');
+    vitGrad.addColorStop(0.82, 'rgba(194, 65, 12, 0.88)');
+    vitGrad.addColorStop(1, 'rgba(124, 45, 18, 0.95)');
+    ctx.fillStyle = vitGrad;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.81, -Math.PI * 0.67, Math.PI * 0.67); ctx.closePath(); ctx.fill();
+
+    // Organic Retinal Blood Vessels branching from Blind Spot
+    const blindX = cx + R * 0.77 * Math.cos(nerveAngle), blindY = cy + R * 0.77 * Math.sin(nerveAngle);
+    ctx.strokeStyle = 'rgba(185, 28, 28, 0.55)'; ctx.lineWidth = 1.25;
+    const branches = [
+      [[-24, -22], [-48, -42]], [[-18, -32], [-30, -56]], [[-28, -4], [-55, -14]],
+      [[-20, 18], [-45, 36]], [[-14, 28], [-25, 48]]
+    ];
+    branches.forEach(([m, e]) => {
+      ctx.beginPath(); ctx.moveTo(blindX, blindY);
+      ctx.quadraticCurveTo(blindX + m[0] * (R/85), blindY + m[1] * (R/85), blindX + e[0] * (R/85), blindY + e[1] * (R/85));
+      ctx.stroke();
+    });
+
+    // Fovea (Yellow Spot) glowing depression on optical axis
+    const foveaX = cx + R * 0.805, foveaY = cy;
+    const fovG = ctx.createRadialGradient(foveaX, foveaY, 1, foveaX, foveaY, 9);
+    fovG.addColorStop(0, '#fef08a'); fovG.addColorStop(0.6, '#f59e0b'); fovG.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = fovG; ctx.beginPath(); ctx.arc(foveaX, foveaY, 9, 0, Math.PI * 2); ctx.fill();
+
+    // Blind Spot disc
+    ctx.fillStyle = '#fef3c7';
+    ctx.beginPath(); ctx.ellipse(blindX, blindY, 3.5, 6.5, nerveAngle, 0, Math.PI * 2); ctx.fill();
+
+    // 6. PROTRUDING 3D CORNEA DOME & AQUEOUS HUMOUR (Left anterior)
+    const frontX = cx - R * 0.62 + dx3 * 0.65;
+    const corneaTipX = cx - R * 1.15 + dx3;
+    // Aqueous Humour translucent blue-crystal fill
+    const aqGrad = ctx.createRadialGradient(corneaTipX + R * 0.28, cy - R * 0.14, 4, frontX, cy, R * 0.68);
+    aqGrad.addColorStop(0, 'rgba(186, 230, 253, 0.72)');
+    aqGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.34)');
+    aqGrad.addColorStop(1, 'rgba(14, 165, 233, 0.18)');
+    ctx.fillStyle = aqGrad;
+    ctx.beginPath();
+    ctx.moveTo(frontX, cy - R * 0.66);
+    ctx.bezierCurveTo(corneaTipX - R * 0.05, cy - R * 0.42, corneaTipX - R * 0.05, cy + R * 0.42, frontX, cy + R * 0.66);
+    ctx.closePath(); ctx.fill();
+
+    // Cornea glass dome outer rim + specular glossy streak
+    ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(frontX, cy - R * 0.67);
+    ctx.bezierCurveTo(corneaTipX - R * 0.06, cy - R * 0.42, corneaTipX - R * 0.06, cy + R * 0.42, frontX, cy + R * 0.67);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.82)'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(frontX - 4, cy - R * 0.56);
+    ctx.bezierCurveTo(corneaTipX + 4, cy - R * 0.32, corneaTipX + 4, cy - R * 0.05, corneaTipX + 10, cy + R * 0.05);
+    ctx.stroke();
+
+    // 7. CILIARY MUSCLES & SUSPENSORY LIGAMENTS (Top & Bottom)
+    const lensX = cx - R * 0.48 + dx3 * 0.48;
+    const lensRy = R * 0.36;
+    const lensRx = R * 0.17 * squish;
+    // Ciliary bodies (crimson sculpted wedges)
+    ctx.fillStyle = '#be123c';
+    ctx.beginPath();
+    ctx.moveTo(frontX + 2, cy - R * 0.66);
+    ctx.lineTo(lensX + 12, cy - R * 0.64);
+    ctx.lineTo(lensX + 5, cy - lensRy - 9);
+    ctx.lineTo(frontX + 4, cy - lensRy - 11);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(frontX + 2, cy + R * 0.66);
+    ctx.lineTo(lensX + 12, cy + R * 0.64);
+    ctx.lineTo(lensX + 5, cy + lensRy + 9);
+    ctx.lineTo(frontX + 4, cy + lensRy + 11);
+    ctx.closePath(); ctx.fill();
+
+    // Suspensory fibers (delicate white threads)
+    ctx.strokeStyle = 'rgba(241, 245, 249, 0.72)'; ctx.lineWidth = 1;
+    for (let k = -3; k <= 3; k += 2) {
+      ctx.beginPath(); ctx.moveTo(lensX + k, cy - lensRy - 9); ctx.lineTo(lensX + k * 0.7, cy - lensRy + 1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lensX + k, cy + lensRy + 9); ctx.lineTo(lensX + k * 0.7, cy + lensRy - 1); ctx.stroke();
+    }
+
+    // 8. 3D CRYSTALLINE LENS (glossy biconvex crystal)
+    const lGrad = ctx.createRadialGradient(lensX - lensRx * 0.35, cy - lensRy * 0.25, 2, lensX, cy, lensRy);
+    lGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+    lGrad.addColorStop(0.35, 'rgba(186, 230, 253, 0.85)');
+    lGrad.addColorStop(0.85, 'rgba(56, 189, 248, 0.58)');
+    lGrad.addColorStop(1, 'rgba(14, 116, 144, 0.78)');
+    ctx.fillStyle = lGrad;
+    ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(lensX, cy, Math.max(8, lensRx), lensRy, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // 9. 3D COLOURED IRIS & LIVE-ADAPTING PUPIL
+    const irisX = frontX - R * 0.14 + dx3 * 0.22;
+    const pupilHalfH = R * (0.29 - (lightPct / 100) * 0.19); // Bright light -> small pupil!
+    const irisOuterH = R * 0.52;
+    // Upper iris segment
+    const irGradTop = ctx.createLinearGradient(irisX, cy - irisOuterH, irisX, cy - pupilHalfH);
+    irGradTop.addColorStop(0, '#1e3a8a'); irGradTop.addColorStop(0.55, '#0284c7'); irGradTop.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = irGradTop;
+    ctx.beginPath(); ctx.roundRect(irisX - 5.5, cy - irisOuterH, 11, irisOuterH - pupilHalfH, 5); ctx.fill();
+    // Lower iris segment
+    const irGradBot = ctx.createLinearGradient(irisX, cy + pupilHalfH, irisX, cy + irisOuterH);
+    irGradBot.addColorStop(0, '#f59e0b'); irGradBot.addColorStop(0.45, '#0284c7'); irGradBot.addColorStop(1, '#1e3a8a');
+    ctx.fillStyle = irGradBot;
+    ctx.beginPath(); ctx.roundRect(irisX - 5.5, cy + pupilHalfH, 11, irisOuterH - pupilHalfH, 5); ctx.fill();
+
+    // Pupil opening dark indicator glow
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+    ctx.fillRect(irisX - 3.5, cy - pupilHalfH + 1, 7, pupilHalfH * 2 - 2);
+    ctx.restore();
+
+    // 10. ANIMATED LIGHT RAYS + RETINA IMAGE + OPTIC NERVE ELECTRICAL PULSES
+    if (eyeShowRays) {
+      const raySpread = Math.min(pupilHalfH * 0.82, R * 0.22);
+      const startX = corneaTipX - 38;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.88)'; ctx.lineWidth = 2;
+      [-raySpread, 0, raySpread].forEach(dy => {
+        ctx.beginPath();
+        ctx.moveTo(startX, cy + dy * 1.25);
+        ctx.lineTo(corneaTipX + 4, cy + dy * 1.12);
+        ctx.lineTo(lensX, cy + dy * 0.85);
+        ctx.lineTo(foveaX, cy);
+        ctx.stroke();
+      });
+      // Glowing focal spot on Retina (Yellow Spot)
+      const glowR = 5 + 2 * Math.sin(eyePulseT * 0.12);
+      const spG = ctx.createRadialGradient(foveaX, cy, 1, foveaX, cy, glowR * 2);
+      spG.addColorStop(0, '#ffffff'); spG.addColorStop(0.4, '#fde047'); spG.addColorStop(1, 'rgba(250,204,21,0)');
+      ctx.fillStyle = spG; ctx.beginPath(); ctx.arc(foveaX, cy, glowR * 2, 0, Math.PI * 2); ctx.fill();
+
+      // Animated electric nerve impulses racing along Optic Nerve!
+      for (let k = 0; k < 3; k++) {
+        const t = ((eyePulseT * 0.018) + k * 0.33) % 1;
+        const px = nx0 + (nx1 - nx0) * t;
+        const py = ny0 + (ny1 - ny0) * t;
+        ctx.fillStyle = '#38bdf8';
+        ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      ctx.restore();
+    }
+
+    // 11. 2.3 cm DIAMETER CALIPER SCALE AT BOTTOM
+    const calY = cy + R + 17;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(corneaTipX, calY); ctx.lineTo(cx + R, calY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(corneaTipX, calY - 4); ctx.lineTo(corneaTipX, calY + 4);
+    ctx.moveTo(cx + R, calY - 4); ctx.lineTo(cx + R, calY + 4); ctx.stroke();
+    ctx.fillStyle = '#0b1224'; ctx.fillRect(cx - 48, calY - 9, 96, 16);
+    ctx.fillStyle = '#7dd3fc'; ctx.font = '800 10.5px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('⟷ व्यास ≈ 2.3 cm', cx, calY + 3);
+
+    // 12. EXACT ANATOMICAL ANCHOR COORDINATES FOR DETAILED MARK VIEW
+    eyeAnchorMap = {
+      cornea:   { x: corneaTipX + 3,        y: cy - R * 0.30 },
+      aqueous:  { x: (corneaTipX + irisX)/2,y: cy - R * 0.16 },
+      iris:     { x: irisX,                 y: cy - (irisOuterH + pupilHalfH)/2 },
+      pupil:    { x: irisX,                 y: cy },
+      lens:     { x: lensX,                 y: cy + lensRy * 0.38 },
+      ciliary:  { x: lensX + 4,             y: cy + lensRy + 12 },
+      sclera:   { x: cx + R * 0.18,         y: cy - R * 0.96 },
+      choroid:  { x: cx + R * 0.48,         y: cy - R * 0.77 },
+      retina:   { x: cx + R * 0.74,         y: cy - R * 0.42 },
+      vitreous: { x: cx + R * 0.22,         y: cy + R * 0.06 },
+      fovea:    { x: foveaX,                y: cy },
+      optic:    { x: (nx0 + nx1) * 0.52,    y: (ny0 + ny1) * 0.52 }
+    };
+
+    // Draw Detailed Mark Callout Leader Lines & Labels
+    const leftX = 8, rightX = w - 8;
+    const topY = 18, stepY = (h - 38) / 5.2;
+
+    EYE_PARTS.forEach(part => {
+      const anc = eyeAnchorMap[part.id];
+      const isSel = (part.id === eyeSelectedPart);
+      if (eyeView === 'focus' && !isSel) {
+        // subtle dim pin dot in focus mode
+        ctx.fillStyle = 'rgba(148,163,184,0.45)';
+        ctx.beginPath(); ctx.arc(anc.x, anc.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        return;
+      }
+      const ly = topY + part.slot * stepY;
+      const isL = part.side === 'L';
+      const elbowX = isL ? Math.min(anc.x - 12, w * 0.26) : Math.max(anc.x + 12, w * 0.74);
+      const labelEdgeX = isL ? Math.min(w * 0.24, elbowX - 4) : Math.max(w * 0.76, elbowX + 4);
+
+      ctx.save();
+      ctx.strokeStyle = isSel ? '#38bdf8' : 'rgba(226, 232, 240, 0.62)';
+      ctx.lineWidth = isSel ? 2.1 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(anc.x, anc.y);
+      ctx.lineTo(elbowX, ly);
+      ctx.lineTo(labelEdgeX, ly);
+      ctx.stroke();
+
+      // Anchor pin dot (pulsing halo if selected!)
+      if (isSel) {
+        const pr = 6 + 3 * Math.sin(eyePulseT * 0.14);
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(anc.x, anc.y, pr, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = isSel ? '#fde047' : '#38bdf8';
+      ctx.beginPath(); ctx.arc(anc.x, anc.y, isSel ? 3.8 : 2.6, 0, Math.PI * 2); ctx.fill();
+
+      // Label text pill
+      ctx.font = (isSel ? '800 10.5px' : '700 9.5px') + ' Plus Jakarta Sans, Noto Sans Devanagari, sans-serif';
+      const txt = `${part.num}. ${part.label.split(' (')[0]}`;
+      const tw = ctx.measureText(txt).width;
+      const bx = isL ? leftX : rightX - tw - 10;
+      ctx.fillStyle = isSel ? 'rgba(14, 165, 233, 0.92)' : 'rgba(15, 23, 42, 0.82)';
+      ctx.strokeStyle = isSel ? '#fde047' : 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = isSel ? 1.4 : 0.9;
+      ctx.beginPath(); ctx.roundRect(bx, ly - 8.5, tw + 10, 17, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = isSel ? '#ffffff' : '#e2e8f0';
+      ctx.textAlign = 'left';
+      ctx.fillText(txt, bx + 5, ly + 3.5);
+      ctx.restore();
+    });
+  }
+
+  // Click directly on the 3D Eye Canvas to inspect the nearest anatomical part!
+  (function bindEyeClick() {
+    const c = document.getElementById('eye3dCanvas');
+    if (!c) return;
+    c.addEventListener('click', (e) => {
+      const rect = c.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let best = null, bestD = 9999;
+      EYE_PARTS.forEach(part => {
+        const a = eyeAnchorMap[part.id];
+        if (!a) return;
+        const d = Math.hypot(mx - a.x, my - a.y);
+        if (d < bestD) { bestD = d; best = part.id; }
+      });
+      if (best && bestD < 52) selectEyePart(best);
+    });
+  })();
+
+  // ==================== SIM 2: 3D ACCOMMODATION ANIMATOR ====================
+  let accDist = 60, accPlaying = false, accDir = -1;
+  function setAccDist(d) {
+    accPlaying = false;
+    document.getElementById('accPlayBtn').textContent = '▶ Animate';
+    document.getElementById('accPlayBtn').classList.remove('paused');
+    accDist = d;
+    document.getElementById('accScrub').value = d;
+    drawAccSim();
+  }
+  function toggleAccPlay() {
+    accPlaying = !accPlaying;
+    const b = document.getElementById('accPlayBtn');
+    b.textContent = accPlaying ? '⏸ Pause' : '▶ Animate';
+    b.classList.toggle('paused', accPlaying);
+  }
+  function scrubAcc(v) { setAccDist(parseFloat(v)); }
+  function stepAcc(d) { setAccDist(Math.max(10, Math.min(300, accDist + d))); }
+
+  function drawAccSim() {
+    const p = prepCanvas('accCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#091224'; ctx.fillRect(0, 0, w, h);
+
+    document.getElementById('accScrubLbl').textContent = accDist >= 290 ? 'u = ∞ (अनंत)' : `u = ${Math.round(accDist)} cm`;
+
+    const eyeCx = w * 0.72, cy = h * 0.52, R = Math.min(h * 0.36, 74);
+    const lensX = eyeCx - R * 0.56, retX = eyeCx + R * 0.84;
+
+    // Clamped accommodation (cannot contract past 25 cm!)
+    const effDist = Math.max(25, accDist);
+    // Thin at 300 (bulge=0), max thick at 25 (bulge=1)
+    const bulge = Math.max(0, Math.min(1, (1/effDist - 1/300) / (1/25 - 1/300)));
+    const f_cm = 1 / (1/2.3 + 1/effDist); // lens-to-retina ~2.3 cm
+    const isBlur = accDist < 25;
+
+    // Map object X visually on left side
+    const frac = (Math.log(accDist) - Math.log(10)) / (Math.log(300) - Math.log(10));
+    const objX = (lensX - 24) - frac * (lensX - 58);
+
+    // Draw optical axis
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.stroke(); ctx.setLineDash([]);
+
+    // Draw 3D eyeball shell
+    const sclG = ctx.createRadialGradient(eyeCx - 20, cy - 22, 8, eyeCx, cy, R);
+    sclG.addColorStop(0, '#f8fafc'); sclG.addColorStop(0.85, '#94a3b8'); sclG.addColorStop(1, '#475569');
+    ctx.fillStyle = sclG; ctx.beginPath(); ctx.arc(eyeCx, cy, R, 0, Math.PI * 2); ctx.fill();
+
+    // Inner vitreous & retina
+    const vitG = ctx.createRadialGradient(eyeCx, cy, 8, eyeCx, cy, R * 0.86);
+    vitG.addColorStop(0, '#fed7aa'); vitG.addColorStop(0.75, '#c2410c'); vitG.addColorStop(1, '#7c2d12');
+    ctx.fillStyle = vitG; ctx.beginPath(); ctx.arc(eyeCx, cy, R * 0.85, 0, Math.PI * 2); ctx.fill();
+
+    // Ciliary muscles (glow red/orange when contracted!)
+    ctx.fillStyle = bulge > 0.65 ? '#ef4444' : '#f43f5e';
+    const mThick = 7 + bulge * 7;
+    ctx.fillRect(lensX - 5, cy - R * 0.72, 10, mThick);
+    ctx.fillRect(lensX - 5, cy + R * 0.72 - mThick, 10, mThick);
+
+    // 3D Crystalline Lens (physically bulges thicker as object gets closer!)
+    const lRx = 7 + bulge * 10;
+    const lRy = R * (0.46 - bulge * 0.06);
+    const lG = ctx.createRadialGradient(lensX - 3, cy - 8, 2, lensX, cy, lRy);
+    lG.addColorStop(0, '#ffffff'); lG.addColorStop(0.5, '#7dd3fc'); lG.addColorStop(1, '#0369a1');
+    ctx.fillStyle = lG; ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(lensX, cy, lRx, lRy, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Draw glowing Object (Arrow / Book)
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(objX, cy + 28); ctx.lineTo(objX, cy - 28); ctx.stroke();
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.moveTo(objX, cy - 34); ctx.lineTo(objX - 6, cy - 22); ctx.lineTo(objX + 6, cy - 22); ctx.closePath(); ctx.fill();
+    ctx.font = '700 10.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(accDist >= 290 ? 'दूर (∞)' : `${Math.round(accDist)} cm`, objX, cy + 44);
+
+    // Focus point: locked on Retina if u >= 25 cm, pushes BEHIND Retina if u < 25 cm!
+    const focusX = isBlur ? retX + (25 - accDist) * 2.1 : retX;
+    ctx.strokeStyle = isBlur ? '#f87171' : '#fde047'; ctx.lineWidth = 2;
+    [-lRy * 0.65, 0, lRy * 0.65].forEach(dy => {
+      ctx.beginPath();
+      if (accDist >= 290) {
+        ctx.moveTo(18, cy + dy); ctx.lineTo(lensX, cy + dy);
+      } else {
+        ctx.moveTo(objX, cy); ctx.lineTo(lensX, cy + dy);
+      }
+      ctx.lineTo(focusX, cy);
+      ctx.stroke();
+    });
+
+    // Retina focal dot / blur disc
+    ctx.fillStyle = isBlur ? 'rgba(248,113,113,0.85)' : '#4ade80';
+    ctx.beginPath(); ctx.arc(retX, cy, isBlur ? 9 : 4.5, 0, Math.PI * 2); ctx.fill();
+
+    // Annotations
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 10.5px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(isBlur ? '⚠️ धुँधला! (रेटिना के पीछे)' : '✓ रेटिना पर तीक्ष्ण फोकस', eyeCx, cy - R - 10);
+
+    // Update readouts
+    document.getElementById('accMusc').textContent = bulge < 0.2 ? 'शिथिल (Relaxed)' : (bulge > 0.78 ? 'अधिकतम सिकुड़ी!' : 'मध्यम सिकुड़ी');
+    document.getElementById('accLens').textContent = (bulge < 0.2 ? 'पतला' : (bulge > 0.78 ? 'मोटा' : 'मध्यम')) + ` • f=${f_cm.toFixed(2)} cm`;
+    const im = document.getElementById('accImg');
+    im.textContent = isBlur ? '❌ धुँधला (<25 cm)' : '✓ स्पष्ट (Sharp)';
+    im.style.color = isBlur ? 'var(--red)' : 'var(--green)';
+  }
+
+  // ==================== SIM 3: 3D EYE DEFECTS & SPECTACLE LENS LAB ====================
+  let defMode = 'myopia', defLensPct = 100, defPlaying = false, defDir = 1;
+  function setDefMode(m) {
+    defMode = m;
+    ['myo','hyp','pres'].forEach(k => document.getElementById('defTab_'+k).classList.remove('active'));
+    document.getElementById('defTab_' + (m === 'myopia' ? 'myo' : (m === 'hyper' ? 'hyp' : 'pres'))).classList.add('active');
+    drawDefSim();
+  }
+  function toggleDefLens() {
+    defPlaying = false;
+    defLensPct = defLensPct > 50 ? 0 : 100;
+    document.getElementById('defScrub').value = defLensPct;
+    drawDefSim();
+  }
+  function toggleDefPlay() {
+    defPlaying = !defPlaying;
+    const b = document.getElementById('defPlayBtn');
+    b.textContent = defPlaying ? '⏸ Pause' : '▶ Slide Lens';
+    b.classList.toggle('paused', defPlaying);
+  }
+  function scrubDef(v) {
+    defPlaying = false; defLensPct = parseFloat(v); drawDefSim();
+  }
+
+  function drawDefSim() {
+    const p = prepCanvas('defCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#091224'; ctx.fillRect(0, 0, w, h);
+
+    const sev = parseFloat(document.getElementById('defSev').value) || 2.5;
+    const frac = defLensPct / 100;
+    document.getElementById('defScrubLbl').textContent = `चश्मा: ${Math.round(defLensPct)}%`;
+    const lb = document.getElementById('defLensBtn');
+    lb.textContent = defLensPct > 50 ? '👓 Lens: ON' : '👓 Lens: OFF';
+    lb.style.color = defLensPct > 50 ? 'var(--green)' : 'var(--red)';
+
+    const eyeCx = w * 0.70, cy = h * 0.52;
+    const baseR = Math.min(h * 0.35, 72);
+    const R_x = defMode === 'myopia' ? baseR * 1.10 : (defMode === 'hyper' ? baseR * 0.90 : baseR);
+    const R_y = baseR;
+    const eyeLensX = eyeCx - R_x * 0.56;
+    const retX = eyeCx + R_x * 0.85;
+    const specX = eyeCx - R_x - 42;
+
+    // Draw 3D eyeball (elongated for Myopia, short for Hypermetropia!)
+    const sclG = ctx.createRadialGradient(eyeCx - 16, cy - 20, 8, eyeCx, cy, R_x);
+    sclG.addColorStop(0, '#f8fafc'); sclG.addColorStop(0.85, '#94a3b8'); sclG.addColorStop(1, '#475569');
+    ctx.fillStyle = sclG; ctx.beginPath(); ctx.ellipse(eyeCx, cy, R_x, R_y, 0, 0, Math.PI * 2); ctx.fill();
+    const vitG = ctx.createRadialGradient(eyeCx, cy, 8, eyeCx, cy, R_x * 0.86);
+    vitG.addColorStop(0, '#fed7aa'); vitG.addColorStop(0.75, '#c2410c'); vitG.addColorStop(1, '#7c2d12');
+    ctx.fillStyle = vitG; ctx.beginPath(); ctx.ellipse(eyeCx, cy, R_x * 0.85, R_y * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Eye crystalline lens
+    ctx.fillStyle = 'rgba(186,230,253,0.85)'; ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(eyeLensX, cy, 9, R_y * 0.42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Corrective Spectacle Lens sliding in from top based on frac!
+    const lensSlideY = cy - (1 - frac) * 110;
+    if (frac > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, frac * 1.2);
+      if (defMode === 'myopia') {
+        // Blue 3D Concave Lens
+        ctx.fillStyle = 'rgba(56,189,248,0.42)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(specX - 10, lensSlideY - 46); ctx.lineTo(specX + 10, lensSlideY - 46);
+        ctx.quadraticCurveTo(specX + 2, lensSlideY, specX + 10, lensSlideY + 46);
+        ctx.lineTo(specX - 10, lensSlideY + 46);
+        ctx.quadraticCurveTo(specX - 2, lensSlideY, specX - 10, lensSlideY - 46);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (defMode === 'hyper') {
+        // Amber 3D Convex Lens
+        ctx.fillStyle = 'rgba(251,146,60,0.45)'; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(specX, lensSlideY, 11, 46, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        // Bifocal Lens (Upper Concave Blue + Lower Convex Amber)
+        ctx.fillStyle = 'rgba(56,189,248,0.42)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(specX - 9, lensSlideY - 46, 18, 45, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(251,146,60,0.45)'; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(specX - 9, lensSlideY + 1, 18, 45, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('अवतल', specX, lensSlideY - 22); ctx.fillText('उत्तल', specX, lensSlideY + 26);
+      }
+      ctx.restore();
+    }
+
+    // Ray tracing
+    const rawFocusX = defMode === 'myopia' ? retX - (18 + sev * 7) :
+                      (defMode === 'hyper' ? retX + (14 + sev * 6) : retX + (12 + sev * 4));
+    const currFocusX = rawFocusX + (retX - rawFocusX) * frac;
+    const isFixed = Math.abs(currFocusX - retX) < 3.5;
+
+    ctx.strokeStyle = isFixed ? '#fde047' : '#fb7185'; ctx.lineWidth = 2;
+    [-26, 0, 26].forEach(dy => {
+      ctx.beginPath();
+      if (defMode === 'myopia') {
+        ctx.moveTo(16, cy + dy);
+        ctx.lineTo(specX, cy + dy);
+        const divY = dy * (1 + 0.16 * frac);
+        ctx.lineTo(eyeLensX, cy + divY);
+        ctx.lineTo(currFocusX, cy);
+      } else {
+        const srcX = 28;
+        ctx.moveTo(srcX, cy);
+        ctx.lineTo(specX, cy + dy * 0.85);
+        const convY = dy * (1.08 - 0.22 * frac);
+        ctx.lineTo(eyeLensX, cy + convY);
+        ctx.lineTo(currFocusX, cy);
+      }
+      ctx.stroke();
+    });
+
+    // Focus dot
+    ctx.fillStyle = isFixed ? '#4ade80' : '#ef4444';
+    ctx.beginPath(); ctx.arc(currFocusX, cy, 5, 0, Math.PI * 2); ctx.fill();
+    // Retina marker
+    ctx.fillStyle = '#fde047'; ctx.font = '700 10px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Retina', retX + 14, cy - 12);
+    ctx.fillStyle = isFixed ? '#4ade80' : '#fca5a5';
+    ctx.fillText(isFixed ? '✓ संशोधित (रेटिना पर स्पष्ट!)' : (defMode === 'myopia' ? '❌ रेटिना के पहले फोकस' : '❌ रेटिना के पीछे फोकस'), eyeCx, cy - R_y - 11);
+
+    // Update UI Readouts
+    if (defMode === 'myopia') {
+      document.getElementById('defSevVal').textContent = `−${sev.toFixed(1)} D`;
+      document.getElementById('defRaw').textContent = 'रेटिना के पहले';
+      document.getElementById('defFix').textContent = `अवतल (−${sev.toFixed(1)} D)`;
+    } else if (defMode === 'hyper') {
+      document.getElementById('defSevVal').textContent = `+${sev.toFixed(1)} D`;
+      document.getElementById('defRaw').textContent = 'रेटिना के पीछे';
+      document.getElementById('defFix').textContent = `उत्तल (+${sev.toFixed(1)} D)`;
+    } else {
+      document.getElementById('defSevVal').textContent = `−${sev.toFixed(1)} / +${(sev*0.6).toFixed(1)} D`;
+      document.getElementById('defRaw').textContent = 'पास व दूर दोनों धुँधले';
+      document.getElementById('defFix').textContent = 'द्विफोकसी (Bifocal)';
+    }
+    const rs = document.getElementById('defRes');
+    rs.textContent = isFixed ? '✓ रेटिना पर स्पष्ट' : '⚠️ चश्मा लगाएं!';
+    rs.style.color = isFixed ? 'var(--green)' : 'var(--red)';
+  }
+
+  // ==================== SIM 4: 3D PRISM DISPERSION & NEWTON RECOMBINATION ====================
+  let prMode = 'disp', prInc = 48, prPlaying = false, prDir = 1;
+  const VIBGYOR = [
+    { name: 'Red',    col: '#ef4444', dn: -0.025 },
+    { name: 'Orange', col: '#f97316', dn: -0.016 },
+    { name: 'Yellow', col: '#facc15', dn: -0.006 },
+    { name: 'Green',  col: '#22c55e', dn:  0.005 },
+    { name: 'Blue',   col: '#3b82f6', dn:  0.016 },
+    { name: 'Indigo', col: '#6366f1', dn:  0.025 },
+    { name: 'Violet', col: '#a855f7', dn:  0.036 }
+  ];
+
+  function setPrMode(m) {
+    prMode = m;
+    document.getElementById('prTab_disp').classList.toggle('active', m === 'disp');
+    document.getElementById('prTab_newt').classList.toggle('active', m === 'newton');
+    drawPrismSim();
+  }
+  function togglePrPlay() {
+    prPlaying = !prPlaying;
+    const b = document.getElementById('prPlayBtn');
+    b.textContent = prPlaying ? '⏸ Pause' : '▶ Sweep ∠i';
+    b.classList.toggle('paused', prPlaying);
+  }
+  function scrubPr(v) { prPlaying = false; prInc = parseFloat(v); drawPrismSim(); }
+  function stepPr(d) { prInc = Math.max(25, Math.min(75, prInc + d)); document.getElementById('prScrub').value = prInc; drawPrismSim(); }
+
+  function drawPrismSim() {
+    const p = prepCanvas('prismCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#060c1a'; ctx.fillRect(0, 0, w, h);
+
+    const nBase = parseFloat(document.getElementById('prN').value) || 1.52;
+    document.getElementById('prScrubLbl').textContent = `∠i = ${Math.round(prInc)}°`;
+    document.getElementById('prNVal').textContent = nBase > 1.62 ? `Flint (${nBase.toFixed(2)})` : `Crown (${nBase.toFixed(2)})`;
+
+    const A = 60 * Math.PI / 180;
+    const iRad = prInc * Math.PI / 180;
+
+    // Helper for prism exit angle
+    function calcPrism(n) {
+      const sinR1 = Math.sin(iRad) / n;
+      const r1 = Math.asin(Math.min(0.99, sinR1));
+      const r2 = A - r1;
+      const sinE = n * Math.sin(r2);
+      const e = Math.asin(Math.min(0.995, Math.max(-0.995, sinE)));
+      const D = (iRad + e - A) * 180 / Math.PI;
+      return { r1, r2, eDeg: e * 180 / Math.PI, D };
+    }
+
+    const rRes = calcPrism(nBase - 0.025);
+    const vRes = calcPrism(nBase + 0.036);
+    document.getElementById('prIE').textContent = `i=${Math.round(prInc)}° • e=${rRes.eDeg.toFixed(0)}°`;
+    document.getElementById('prDR').textContent = `${rRes.D.toFixed(1)}° (कम)`;
+    document.getElementById('prDV').textContent = `${vRes.D.toFixed(1)}° (अधिक)`;
+
+    // Draw 3D glass prism 1
+    const p1Cx = prMode === 'newton' ? w * 0.36 : w * 0.44;
+    const pCy = h * 0.56, pS = Math.min(h * 0.62, 138);
+    const top1 = { x: p1Cx, y: pCy - pS * 0.58 };
+    const bl1  = { x: p1Cx - pS * 0.52, y: pCy + pS * 0.36 };
+    const br1  = { x: p1Cx + pS * 0.52, y: pCy + pS * 0.36 };
+
+    // Glass 3D prism gradient
+    function draw3DPrism(t, bl, br) {
+      const g = ctx.createLinearGradient(bl.x, t.y, br.x, br.y);
+      g.addColorStop(0, 'rgba(186,230,253,0.34)');
+      g.addColorStop(0.5, 'rgba(56,189,248,0.16)');
+      g.addColorStop(1, 'rgba(125,211,252,0.38)');
+      ctx.fillStyle = g; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(bl.x, bl.y); ctx.lineTo(br.x, br.y); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // 3D beveled edge highlight
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(t.x, t.y + 5); ctx.lineTo(bl.x + 8, bl.y - 4); ctx.stroke();
+    }
+    draw3DPrism(top1, bl1, br1);
+
+    // Entry point on left face
+    const entX = (top1.x + bl1.x) * 0.52, entY = (top1.y + bl1.y) * 0.52;
+    const incSlope = Math.tan((30 - (prInc - 45) * 0.65) * Math.PI / 180);
+    const srcX = 16, srcY = entY + (entX - srcX) * incSlope;
+
+    // White incident beam with soft glow
+    ctx.save();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+    ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(srcX, srcY); ctx.lineTo(entX, entY); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#f8fafc'; ctx.font = '700 10px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('श्वेत प्रकाश (White)', 14, Math.max(18, srcY - 12));
+
+    if (prMode === 'disp') {
+      // Screen on right
+      const scrX = w - 34;
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.fillRect(scrX, 22, 16, h - 44); ctx.strokeRect(scrX, 22, 16, h - 44);
+
+      // 7 dispersed VIBGYOR rays
+      VIBGYOR.forEach((c, idx) => {
+        const res = calcPrism(nBase + c.dn);
+        const exitT = 0.44 + idx * 0.042;
+        const exX = top1.x + (br1.x - top1.x) * exitT;
+        const exY = top1.y + (br1.y - top1.y) * exitT;
+        const outAngle = ((res.D - 34) * 0.95 + idx * 2.6) * Math.PI / 180;
+        const hitY = exY + Math.tan(outAngle) * (scrX - exX);
+
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(entX, entY); ctx.lineTo(exX, exY); ctx.lineTo(scrX, hitY); ctx.stroke();
+        ctx.fillStyle = c.col; ctx.fillRect(scrX + 2, hitY - 4, 12, 8);
+      });
+      ctx.fillStyle = '#f87171'; ctx.font = '800 10.5px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('R (लाल — कम झुकाव)', scrX - 6, 48);
+      ctx.fillStyle = '#c084fc';
+      ctx.fillText('V (बैंगनी — अधिक झुकाव)', scrX - 6, h - 22);
+    } else {
+      // Second inverted prism!
+      const p2Cx = w * 0.64;
+      const bot2 = { x: p2Cx, y: pCy + pS * 0.42 };
+      const tl2  = { x: p2Cx - pS * 0.52, y: pCy - pS * 0.52 };
+      const tr2  = { x: p2Cx + pS * 0.52, y: pCy - pS * 0.52 };
+      draw3DPrism(bot2, tl2, tr2);
+
+      const recombX = (tr2.x + bot2.x) * 0.52, recombY = (tr2.y + bot2.y) * 0.52;
+      VIBGYOR.forEach((c, idx) => {
+        const t = 0.40 + idx * 0.045;
+        const ex1X = top1.x + (br1.x - top1.x) * t, ex1Y = top1.y + (br1.y - top1.y) * t;
+        const in2X = tl2.x + (bot2.x - tl2.x) * (0.28 + idx * 0.065);
+        const in2Y = tl2.y + (bot2.y - tl2.y) * (0.28 + idx * 0.065);
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(entX, entY); ctx.lineTo(ex1X, ex1Y); ctx.lineTo(in2X, in2Y); ctx.lineTo(recombX, recombY); ctx.stroke();
+      });
+      // Recombined White Beam exiting right!
+      ctx.save();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.5; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.moveTo(recombX, recombY); ctx.lineTo(w - 16, recombY - 12); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#4ade80'; ctx.font = '800 10.5px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('✓ पुनः श्वेत प्रकाश (White!)', w - 12, recombY - 22);
+    }
+  }
+
+  // ==================== SIM 5: 3D RAINDROP RAINBOW & ATMOSPHERIC REFRACTION ====================
+  let atmMode = 'rainbow', atmProg = 65, atmPlaying = false;
+  function setAtmMode(m) {
+    atmMode = m;
+    document.getElementById('atmTab_rb').classList.toggle('active', m === 'rainbow');
+    document.getElementById('atmTab_star').classList.toggle('active', m === 'star');
+    drawAtmSim();
+  }
+  function toggleAtmPlay() {
+    atmPlaying = !atmPlaying;
+    const b = document.getElementById('atmPlayBtn');
+    b.textContent = atmPlaying ? '⏸ Pause' : '▶ Animate';
+    b.classList.toggle('paused', atmPlaying);
+  }
+  function scrubAtm(v) { atmPlaying = false; atmProg = parseFloat(v); drawAtmSim(); }
+  function stepAtm(d) { atmProg = Math.max(0, Math.min(100, atmProg + d)); document.getElementById('atmScrub').value = atmProg; drawAtmSim(); }
+
+  function drawAtmSim() {
+    const p = prepCanvas('atmCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+    document.getElementById('atmScrubLbl').textContent = `Progress: ${Math.round(atmProg)}%`;
+
+    if (atmMode === 'rainbow') {
+      // 3D Glistening Water Droplet!
+      const cx = w * 0.56, cy = h * 0.50, R = Math.min(h * 0.37, 82);
+      const dG = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.34, R * 0.08, cx, cy, R);
+      dG.addColorStop(0, 'rgba(224,242,254,0.88)');
+      dG.addColorStop(0.35, 'rgba(56,189,248,0.28)');
+      dG.addColorStop(0.85, 'rgba(14,116,144,0.45)');
+      dG.addColorStop(1, 'rgba(186,230,253,0.72)');
+      ctx.fillStyle = dG; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Glossy specular crescent
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.ellipse(cx - R * 0.34, cy - R * 0.38, R * 0.22, R * 0.11, -0.6, 0, Math.PI * 2); ctx.fill();
+
+      // Key points
+      const inPt = { x: cx - R * 0.86, y: cy - R * 0.50 };
+      const src  = { x: 18, y: inPt.y - 26 };
+      const reflR = { x: cx + R * 0.94, y: cy - R * 0.06 };
+      const reflV = { x: cx + R * 0.90, y: cy + R * 0.22 };
+      const outR  = { x: cx - R * 0.62, y: cy + R * 0.78 };
+      const outV  = { x: cx - R * 0.76, y: cy + R * 0.64 };
+      const endR  = { x: 24, y: h - 18 };
+      const endV  = { x: 24, y: h - 44 };
+
+      const pr = atmProg / 100;
+      function lerp(a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; }
+
+      // Step 1: Sunlight entering (0..0.33)
+      const t1 = Math.min(1, pr / 0.33);
+      const p1 = lerp(src, inPt, t1);
+      ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.shadowColor = '#fff'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(src.x, src.y); ctx.lineTo(p1.x, p1.y); ctx.stroke(); ctx.restore();
+
+      // Step 2: Internal dispersion (0.33..0.66)
+      if (pr > 0.33) {
+        const t2 = Math.min(1, (pr - 0.33) / 0.33);
+        const p2R = lerp(inPt, reflR, t2), p2V = lerp(inPt, reflV, t2);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(inPt.x, inPt.y); ctx.lineTo(p2R.x, p2R.y); ctx.stroke();
+        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(inPt.x, inPt.y); ctx.lineTo(p2V.x, p2V.y); ctx.stroke();
+      }
+      // Step 3: Internal Reflection + Emergent Rainbow (0.66..1.0)
+      if (pr > 0.66) {
+        const t3 = Math.min(1, (pr - 0.66) / 0.34);
+        const p3R = t3 < 0.5 ? lerp(reflR, outR, t3*2) : lerp(outR, endR, (t3-0.5)*2);
+        const p3V = t3 < 0.5 ? lerp(reflV, outV, t3*2) : lerp(outV, endV, (t3-0.5)*2);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(reflR.x, reflR.y);
+        if (t3 >= 0.5) { ctx.lineTo(outR.x, outR.y); ctx.lineTo(p3R.x, p3R.y); } else { ctx.lineTo(p3R.x, p3R.y); }
+        ctx.stroke();
+        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(reflV.x, reflV.y);
+        if (t3 >= 0.5) { ctx.lineTo(outV.x, outV.y); ctx.lineTo(p3V.x, p3V.y); } else { ctx.lineTo(p3V.x, p3V.y); }
+        ctx.stroke();
+      }
+
+      // Labels
+      ctx.fillStyle = '#fde047'; ctx.font = '800 10px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('☀️ सूर्य प्रकाश', 16, src.y - 6);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillText('① अपवर्तन + विक्षेपण', inPt.x - 108, inPt.y + 18);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('② आंतरिक परावर्तन', reflR.x + 10, reflR.y + 6);
+      ctx.fillStyle = '#f87171'; ctx.fillText('Red (42°)', 22, h - 4);
+      ctx.fillStyle = '#c084fc'; ctx.fillText('Violet (40°)', 86, h - 38);
+
+      document.getElementById('atmL1').textContent = 'घटना 1 (प्रवेश)';
+      document.getElementById('atmV1').textContent = 'अपवर्तन + विक्षेपण';
+      document.getElementById('atmL2').textContent = 'घटना 2 (अंदर)';
+      document.getElementById('atmV2').textContent = 'आंतरिक परावर्तन';
+      document.getElementById('atmL3').textContent = 'निर्गत कोण';
+      document.getElementById('atmV3').textContent = 'Red 42° | Violet 40°';
+    } else {
+      // Atmospheric Refraction: Layered Earth Atmosphere + Twinkling Star + Early Sunrise
+      const eCx = w * 0.5, eCy = h + 150, eR = 205;
+      // 4 atmospheric density rings
+      [56, 40, 25, 12].forEach((dr, i) => {
+        ctx.strokeStyle = `rgba(56,189,248,${0.12 + i*0.09})`; ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.arc(eCx, eCy, eR + dr, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      });
+      // Earth surface
+      ctx.fillStyle = '#065f46'; ctx.beginPath(); ctx.arc(eCx, eCy, eR, Math.PI * 1.15, Math.PI * 1.85); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Observer on Earth top
+      const obsX = eCx, obsY = eCy - eR;
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(obsX, obsY - 12, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(obsX, obsY - 8); ctx.lineTo(obsX, obsY); ctx.stroke();
+      // Horizon line
+      ctx.strokeStyle = 'rgba(248,113,113,0.65)'; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(20, obsY - 10); ctx.lineTo(w - 20, obsY - 10); ctx.stroke(); ctx.setLineDash([]);
+
+      // Real Sun BELOW horizon (left) vs Apparent Sun ABOVE horizon!
+      const realSun = { x: 54, y: obsY + 26 };
+      const appSun  = { x: 64, y: obsY - 38 };
+      ctx.fillStyle = 'rgba(249,115,22,0.45)'; ctx.beginPath(); ctx.arc(realSun.x, realSun.y, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.shadowColor = '#facc15'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(appSun.x, appSun.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+
+      // Curved refracted light ray from real sun to observer
+      ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(realSun.x, realSun.y); ctx.quadraticCurveTo(w * 0.28, obsY - 22, obsX, obsY - 10); ctx.stroke();
+      // Dashed straight line to apparent Sun
+      ctx.strokeStyle = 'rgba(250,204,21,0.75)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(obsX, obsY - 10); ctx.lineTo(appSun.x, appSun.y); ctx.stroke(); ctx.setLineDash([]);
+
+      // Twinkling Star on right side (oscillating brightness with atmProg!)
+      const tw = 0.45 + 0.55 * Math.abs(Math.sin(atmProg * 0.25));
+      const realStar = { x: w - 64, y: 84 }, appStar = { x: w - 76, y: 34 };
+      ctx.fillStyle = `rgba(255,255,255,${tw})`;
+      ctx.beginPath(); ctx.arc(appStar.x, appStar.y, 4 + 3 * tw, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(148,163,184,0.6)';
+      ctx.beginPath(); ctx.arc(realStar.x, realStar.y, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(realStar.x, realStar.y); ctx.quadraticCurveTo(w * 0.70, 82, obsX, obsY - 10); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226,232,240,0.5)'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(obsX, obsY - 10); ctx.lineTo(appStar.x, appStar.y); ctx.stroke(); ctx.setLineDash([]);
+
+      ctx.fillStyle = '#fde047'; ctx.font = '700 10px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('आभासी सूर्य (+2 min पहले)', 14, appSun.y - 18);
+      ctx.fillStyle = '#fb923c'; ctx.fillText('वास्तविक सूर्य (क्षितिज के नीचे)', 14, realSun.y + 24);
+      ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'right';
+      ctx.fillText('✨ आभासी तारा (ऊपर + टिमटिमाना)', w - 12, 22);
+
+      document.getElementById('atmL1').textContent = 'अग्रिम सूर्योदय';
+      document.getElementById('atmV1').textContent = '+2 मिनट पहले';
+      document.getElementById('atmL2').textContent = 'विलंबित सूर्यास्त';
+      document.getElementById('atmV2').textContent = '+2 मिनट बाद';
+      document.getElementById('atmL3').textContent = 'कुल अतिरिक्त दिन';
+      document.getElementById('atmV3').textContent = '+4 मिनट / दिन';
+    }
+  }
+
+  // ==================== SIM 6: 3D RAYLEIGH SCATTERING & TYNDALL LAB ====================
+  let scMode = 'sun', scElev = 15, scPlaying = false, scDir = -1;
+  function setScMode(m) {
+    scMode = m;
+    document.getElementById('scTab_sun').classList.toggle('active', m === 'sun');
+    document.getElementById('scTab_tyn').classList.toggle('active', m === 'tyndall');
+    drawScatSim();
+  }
+  function toggleScPlay() {
+    scPlaying = !scPlaying;
+    const b = document.getElementById('scPlayBtn');
+    b.textContent = scPlaying ? '⏸ Pause' : '▶ Sunset';
+    b.classList.toggle('paused', scPlaying);
+  }
+  function scrubSc(v) { scPlaying = false; scElev = parseFloat(v); drawScatSim(); }
+  function stepSc(d) { scElev = Math.max(0, Math.min(90, scElev + d)); document.getElementById('scScrub').value = scElev; drawScatSim(); }
+
+  function drawScatSim() {
+    const p = prepCanvas('scatCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    document.getElementById('scScrubLbl').textContent = scMode === 'sun' ? `सूर्य कोण: ${Math.round(scElev)}°` : `कोलाइड सघनता: ${Math.round(scElev)}%`;
+
+    if (scMode === 'sun') {
+      // Sky color dynamically shifts from Deep Blue (Noon) to Warm Orange-Red (Sunset)!
+      const t = scElev / 90; // 0 = sunset, 1 = noon
+      const skyG = ctx.createLinearGradient(0, 0, 0, h);
+      skyG.addColorStop(0, t > 0.4 ? '#0284c7' : '#1e1b4b');
+      skyG.addColorStop(0.65, t > 0.4 ? '#38bdf8' : '#ea580c');
+      skyG.addColorStop(1, t > 0.4 ? '#7dd3fc' : '#dc2626');
+      ctx.fillStyle = skyG; ctx.fillRect(0, 0, w, h);
+
+      // Curved Atmosphere Dome + Earth
+      const obsX = w * 0.50, obsY = h - 30;
+      ctx.fillStyle = '#064e3b'; ctx.fillRect(0, obsY, w, 30);
+      ctx.strokeStyle = 'rgba(224,242,254,0.45)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.arc(obsX, obsY + 40, 130, Math.PI, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+      // Sun position along arc
+      const ang = Math.PI + (scElev / 90) * (Math.PI / 2);
+      const orbitR = Math.min(w * 0.42, h * 0.78);
+      const sunX = obsX + Math.cos(ang) * orbitR;
+      const sunY = obsY + Math.sin(ang) * orbitR;
+
+      // Path length multiplier
+      const pathMult = 1 + 2.8 * Math.pow(1 - t, 1.5);
+      const sunCol = t < 0.25 ? '#ef4444' : (t < 0.55 ? '#fb923c' : '#fef08a');
+
+      // Sunlight beam to observer
+      ctx.strokeStyle = sunCol; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(obsX, obsY - 12); ctx.stroke();
+
+      // Scattered blue sparkles along atmospheric path!
+      const dots = Math.round(5 + (1 - t) * 18);
+      for (let k = 1; k <= dots; k++) {
+        const u = k / (dots + 1);
+        const bx = sunX + (obsX - sunX) * u, by = sunY + (obsY - 12 - sunY) * u;
+        ctx.strokeStyle = 'rgba(96,165,250,0.85)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.sin(k*2.1)*18, by - 14); ctx.stroke();
+        ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.arc(bx, by, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Glowing Sun orb
+      ctx.save(); ctx.fillStyle = sunCol; ctx.shadowColor = sunCol; ctx.shadowBlur = 22;
+      ctx.beginPath(); ctx.arc(sunX, sunY, 17, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+      // Observer
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(obsX, obsY - 14, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(obsX - 2, obsY - 9, 4, 9);
+      ctx.font = '800 10.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('प्रेक्षक (Observer)', obsX, obsY + 18);
+
+      document.getElementById('scL1').textContent = 'वायुमंडल पथ';
+      document.getElementById('scV1').textContent = t > 0.65 ? `छोटा (${pathMult.toFixed(1)}×)` : `लंबा (${pathMult.toFixed(1)}×)`;
+      document.getElementById('scL2').textContent = 'नीले का प्रकीर्णन';
+      document.getElementById('scV2').textContent = t > 0.65 ? 'कम (सीधा पथ)' : 'अत्यधिक बिखराव!';
+      document.getElementById('scL3').textContent = 'सूर्य का रंग';
+      const v3 = document.getElementById('scV3');
+      v3.textContent = t > 0.65 ? 'श्वेत (White Noon)' : (t > 0.30 ? 'नारंगी (Orange)' : 'रक्ताभ लाल (Red!)');
+      v3.style.color = sunCol;
+    } else {
+      // Tyndall Effect Lab: Torch -> True Solution (No Beam) -> Colloid Milk-Water (Glowing Beam!)
+      ctx.fillStyle = '#050a14'; ctx.fillRect(0, 0, w, h);
+      const cy = h * 0.54;
+      // Torch
+      ctx.fillStyle = '#475569'; ctx.fillRect(14, cy - 16, 42, 32);
+      ctx.fillStyle = '#fde047'; ctx.fillRect(54, cy - 14, 6, 28);
+
+      // Beaker 1: True Solution (Salt Water)
+      const b1X = w * 0.24, bW = w * 0.26, bH = 110;
+      ctx.fillStyle = 'rgba(56,189,248,0.14)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+      ctx.fillRect(b1X, cy - 55, bW, bH); ctx.strokeRect(b1X, cy - 55, bW, bH);
+
+      // Beaker 2: Colloid (Milk + Water)
+      const b2X = w * 0.58;
+      const collAlpha = 0.12 + (scElev / 90) * 0.35;
+      ctx.fillStyle = `rgba(226,232,240,${collAlpha})`; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.fillRect(b2X, cy - 55, bW, bH); ctx.strokeRect(b2X, cy - 55, bW, bH);
+
+      // Light beam outside beakers (faint) & BRIGHT inside Colloid!
+      ctx.fillStyle = 'rgba(253,224,71,0.16)'; ctx.fillRect(60, cy - 10, b1X - 60, 20);
+      // Inside True solution: invisible!
+      ctx.fillStyle = 'rgba(253,224,71,0.04)'; ctx.fillRect(b1X, cy - 10, bW, 20);
+      // Between beakers
+      ctx.fillStyle = 'rgba(253,224,71,0.16)'; ctx.fillRect(b1X + bW, cy - 10, b2X - (b1X + bW), 20);
+      // Inside Colloid: BRIGHT TYNDALL CONE!
+      const tyG = ctx.createLinearGradient(b2X, cy - 16, b2X, cy + 16);
+      tyG.addColorStop(0, 'rgba(250,204,21,0)');
+      tyG.addColorStop(0.5, `rgba(253,224,71,${0.35 + (scElev/90)*0.6})`);
+      tyG.addColorStop(1, 'rgba(250,204,21,0)');
+      ctx.fillStyle = tyG; ctx.fillRect(b2X, cy - 16, bW, 32);
+
+      // Glowing colloidal particles inside Beaker 2
+      for (let i = 0; i < 24; i++) {
+        const px = b2X + 8 + ((i * 37) % Math.max(20, bW - 16));
+        const py = cy - 12 + ((i * 19) % 24);
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 10.5px Noto Sans Devanagari, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('सच्चा विलयन (नमक+जल)', b1X + bW/2, cy - 64);
+      ctx.fillText('❌ मार्ग अदृश्य', b1X + bW/2, cy + 72);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('कोलाइड (दूध की बूँदें+जल)', b2X + bW/2, cy - 64);
+      ctx.fillText('✨ टिंडल प्रभाव (मार्ग दृश्य!)', b2X + bW/2, cy + 72);
+
+      document.getElementById('scL1').textContent = 'सच्चा विलयन';
+      document.getElementById('scV1').textContent = 'प्रकीर्णन नहीं';
+      document.getElementById('scL2').textContent = 'कोलाइडी विलयन';
+      document.getElementById('scV2').textContent = '✨ टिंडल पुंज चमकदार!';
+      document.getElementById('scL3').textContent = 'कण आकार';
+      document.getElementById('scV3').textContent = '1 nm – 1000 nm';
+    }
+  }
+
+  // ==================== SIM 7 (SLIDE 8): 3D EYE DOCTOR PRESCRIPTION LAB ====================
+  let docMode = 'myo';
+  function setDocMode(m) {
+    docMode = m;
+    document.getElementById('docTab_myo').classList.toggle('active', m === 'myo');
+    document.getElementById('docTab_hyp').classList.toggle('active', m === 'hyp');
+    const sl = document.getElementById('docDist');
+    if (m === 'myo') {
+      document.getElementById('docDistLbl').textContent = 'रोगी का दूर बिंदु (cm):';
+      sl.min = 40; sl.max = 250; sl.value = 80;
+    } else {
+      document.getElementById('docDistLbl').textContent = 'रोगी का निकट बिंदु (cm):';
+      sl.min = 35; sl.max = 200; sl.value = 100;
+    }
+    drawDocLab();
+  }
+
+  function drawDocLab() {
+    const p = prepCanvas('docCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    const d = parseFloat(document.getElementById('docDist').value) || 80;
+    document.getElementById('docDistVal').textContent = `${d} cm`;
+
+    let f_cm, P_D, typeTxt, lensCol;
+    if (docMode === 'myo') {
+      f_cm = -d;
+      P_D = 100 / f_cm;
+      typeTxt = 'अवतल (Concave)';
+      lensCol = '#38bdf8';
+    } else {
+      // 1/f = 1/(-d) - 1/(-25) = (d - 25)/(25*d)
+      f_cm = (25 * d) / (d - 25);
+      P_D = 100 / f_cm;
+      typeTxt = 'उत्तल (Convex)';
+      lensCol = '#fb923c';
+    }
+    document.getElementById('docF').textContent = `${f_cm > 0 ? '+' : ''}${f_cm.toFixed(1)} cm`;
+    document.getElementById('docP').textContent = `${P_D > 0 ? '+' : ''}${P_D.toFixed(2)} D`;
+    document.getElementById('docType').textContent = typeTxt;
+
+    // Visual 3D prescription card + eye schematic
+    const cy = h * 0.54, eyeCx = w * 0.74, R = 52, specX = eyeCx - R - 34;
+    // Eyeball
+    const g = ctx.createRadialGradient(eyeCx - 12, cy - 12, 6, eyeCx, cy, R);
+    g.addColorStop(0, '#f8fafc'); g.addColorStop(0.85, '#94a3b8'); g.addColorStop(1, '#475569');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(eyeCx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#c2410c'; ctx.beginPath(); ctx.arc(eyeCx, cy, R * 0.82, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.ellipse(eyeCx - R * 0.55, cy, 7, 22, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Spectacle lens
+    ctx.fillStyle = docMode === 'myo' ? 'rgba(56,189,248,0.4)' : 'rgba(251,146,60,0.45)';
+    ctx.strokeStyle = lensCol; ctx.lineWidth = 2;
+    if (docMode === 'myo') {
+      ctx.beginPath();
+      ctx.moveTo(specX - 8, cy - 34); ctx.lineTo(specX + 8, cy - 34);
+      ctx.quadraticCurveTo(specX + 1, cy, specX + 8, cy + 34);
+      ctx.lineTo(specX - 8, cy + 34);
+      ctx.quadraticCurveTo(specX - 1, cy, specX - 8, cy - 34);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.ellipse(specX, cy, 9, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    // Rays focusing cleanly on Retina
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+    [-18, 0, 18].forEach(dy => {
+      ctx.beginPath();
+      if (docMode === 'myo') {
+        ctx.moveTo(16, cy + dy); ctx.lineTo(specX, cy + dy);
+        ctx.lineTo(eyeCx - R * 0.55, cy + dy * 1.15);
+      } else {
+        ctx.moveTo(30, cy); ctx.lineTo(specX, cy + dy * 0.85);
+        ctx.lineTo(eyeCx - R * 0.55, cy + dy * 0.85);
+      }
+      ctx.lineTo(eyeCx + R * 0.82, cy);
+      ctx.stroke();
+    });
+    ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(eyeCx + R * 0.82, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+    // Prescription Banner Top
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '800 12px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`Rx: ${P_D > 0 ? '+' : ''}${P_D.toFixed(2)} D (${typeTxt})`, 14, 24);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(docMode === 'myo' ? `u = −∞, v = −${d} cm ⇒ f = −${d} cm` : `u = −25 cm, v = −${d} cm ⇒ f = +${f_cm.toFixed(1)} cm`, 14, 42);
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  function animLoop() {
+    eyePulseT++;
+    if (window.currentSlide === 0) {
+      if (eyePlaying) {
+        eyeTilt += eyeDir * 0.35;
+        if (eyeTilt >= 24) eyeDir = -1;
+        if (eyeTilt <= -24) eyeDir = 1;
+        document.getElementById('eyeTiltScrub').value = Math.round(eyeTilt);
+      }
+      drawEye3D();
+    }
+    if (accPlaying && window.currentSlide === 1) {
+      accDist += accDir * 2.2;
+      if (accDist <= 12) accDir = 1;
+      if (accDist >= 300) accDir = -1;
+      document.getElementById('accScrub').value = Math.round(accDist);
+      drawAccSim();
+    }
+    if (defPlaying && window.currentSlide === 2) {
+      defLensPct += defDir * 1.4;
+      if (defLensPct >= 100) defDir = -1;
+      if (defLensPct <= 0) defDir = 1;
+      document.getElementById('defScrub').value = Math.round(defLensPct);
+      drawDefSim();
+    }
+    if (prPlaying && window.currentSlide === 3) {
+      prInc += prDir * 0.45;
+      if (prInc >= 75) prDir = -1;
+      if (prInc <= 25) prDir = 1;
+      document.getElementById('prScrub').value = Math.round(prInc);
+      drawPrismSim();
+    }
+    if (atmPlaying && window.currentSlide === 4) {
+      atmProg += 0.7;
+      if (atmProg > 100) atmProg = 0;
+      document.getElementById('atmScrub').value = Math.round(atmProg);
+      drawAtmSim();
+    }
+    if (scPlaying && window.currentSlide === 5) {
+      scElev += scDir * 0.55;
+      if (scElev <= 0) scDir = 1;
+      if (scElev >= 90) scDir = -1;
+      document.getElementById('scScrub').value = Math.round(scElev);
+      drawScatSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10-MCQ BIHAR BOARD + NCERT QUIZ ====================
+  const c10Ch2QuizData = [
+    { q: "मानव नेत्र के किस भाग पर किसी वस्तु का प्रतिबिंब बनता है? [Bihar Board VVI]", opts: ["कॉर्निया", "परितारिका (Iris)", "पुतली (Pupil)", "दृष्टिपटल (Retina)"], ans: 3, exp: "नेत्र के दृष्टिपटल (Retina) पर वस्तु का वास्तविक तथा उल्टा प्रतिबिंब बनता है।" },
+    { q: "सामान्य दृष्टि के वयस्क के लिए सुस्पष्ट दर्शन की अल्पतम दूरी (निकट बिंदु) होती है लगभग: [NCERT]", opts: ["25 m", "2.5 cm", "25 cm", "2.5 m"], ans: 2, exp: "सामान्य युवा नेत्र के लिए स्पष्ट दर्शन की न्यूनतम दूरी 25 cm (तथा दूर बिंदु अनंत ∞) होती है।" },
+    { q: "अभिनेत्र लेंस की फोकस दूरी में परिवर्तन किसके द्वारा किया जाता है? [NCERT]", opts: ["पुतली द्वारा", "दृष्टिपटल द्वारा", "पक्ष्माभी पेशियों (Ciliary muscles) द्वारा", "परितारिका द्वारा"], ans: 2, exp: "पक्ष्माभी पेशियाँ लेंस को पतला या मोटा करके उसकी फोकस दूरी बदलती हैं (समंजन क्षमता)।" },
+    { q: "निकट-दृष्टि दोष (Myopia) के निवारण के लिए किस लेंस का उपयोग किया जाता है? [Bihar Board]", opts: ["उत्तल लेंस", "अवतल लेंस", "द्विफोकसी लेंस", "बेलनाकार लेंस"], ans: 1, exp: "निकट-दृष्टि दोष में प्रतिबिंब रेटिना के पहले बनता है, जिसे अपसारित करने हेतु अवतल (Concave) लेंस लगाते हैं।" },
+    { q: "दीर्घ-दृष्टि दोष (Hypermetropia) से पीड़ित व्यक्ति को कौन-सा चश्मा दिया जाता है? [Bihar Board]", opts: ["अवतल लेंस (−D)", "उत्तल लेंस (+D)", "समतल काँच", "प्रिज्म"], ans: 1, exp: "दीर्घ-दृष्टि दोष में प्रतिबिंब रेटिना के पीछे बनता है, अतः अभिसारी उत्तल लेंस (+D) प्रयुक्त होता है।" },
+    { q: "श्वेत प्रकाश जब प्रिज्म से गुजरता है, तो किस रंग का विचलन सबसे कम होता है? [Bihar Board]", opts: ["बैंगनी (Violet)", "नीला (Blue)", "हरा (Green)", "लाल (Red)"], ans: 3, exp: "लाल रंग की तरंगदैर्घ्य सर्वाधिक (≈ 700 nm) होने के कारण यह सबसे कम झुकता है, जबकि बैंगनी सबसे अधिक झुकता है।" },
+    { q: "तारों के टिमटिमाने (Twinkling of Stars) का मुख्य कारण क्या है? [NCERT]", opts: ["प्रकाश का परावर्तन", "वायुमंडलीय अपवर्तन", "प्रकाश का प्रकीर्णन", "वर्ण विक्षेपण"], ans: 1, exp: "पृथ्वी के वायुमंडल की बदलती परतों से होने वाले लगातार वायुमंडलीय अपवर्तन के कारण तारे टिमटिमाते हैं।" },
+    { q: "वायुमंडलीय अपवर्तन के कारण सूर्य वास्तविक सूर्योदय से कितना पहले और सूर्यास्त के कितना बाद तक दिखता है?", opts: ["1 min पहले, 1 min बाद", "2 min पहले, 2 min बाद (+4 min)", "5 min पहले, 5 min बाद", "10 min पहले"], ans: 1, exp: "सूर्य 2 मिनट पहले दिखता है और 2 मिनट बाद तक दिखता रहता है — कुल +4 मिनट दिन लंबा होता है।" },
+    { q: "अंतरिक्ष यात्री को आकाश का रंग कैसा प्रतीत होता है? [Bihar Board VVI]", opts: ["नीला", "लाल", "श्वेत", "काला (Black)"], ans: 3, exp: "अंतरिक्ष में कोई वायुमंडल न होने से प्रकाश का प्रकीर्णन नहीं होता, अतः आकाश काला दिखता है।" },
+    { q: "नेत्र में प्रवेश करने वाले प्रकाश की मात्रा को कौन नियंत्रित करता है? [Bihar Board]", opts: ["पुतली (Pupil)", "दृष्टिपटल (Retina)", "कॉर्निया", "दृक् तंत्रिका"], ans: 0, exp: "परितारिका (Iris) पुतली के आकार को बदलती है और पुतली (Pupil) प्रवेश करने वाले प्रकाश की मात्रा नियंत्रित करती है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawEye3D, 40);
+    if (idx === 1) setTimeout(drawAccSim, 40);
+    if (idx === 2) setTimeout(drawDefSim, 40);
+    if (idx === 3) setTimeout(drawPrismSim, 40);
+    if (idx === 4) setTimeout(drawAtmSim, 40);
+    if (idx === 5) setTimeout(drawScatSim, 40);
+    if (idx === 7) setTimeout(drawDocLab, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  buildEyeChips();
+  drawEye3D();
+  drawAccSim();
+  drawDefSim();
+  drawPrismSim();
+  drawAtmSim();
+  drawScatSim();
+  drawDocLab();
+  buildQuiz('c10Ch2Quiz', c10Ch2QuizData);
+  animLoop();
+</script>
+</body>
+</html>

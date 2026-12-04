@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Ch 1: Light — Reflection &amp; Refraction (प्रकाश — परावर्तन तथा अपवर्तन) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .opt-lab-card {
+    background: var(--panel); border: 1.5px solid var(--purple); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .opt-lab-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 10</a>
+    <span class="ch-title" style="color:var(--cyan)">🔦 Ch 1: प्रकाश — परावर्तन व अपवर्तन (Light)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: REFLECTION & SPHERICAL MIRRORS ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: परावर्तन-दर्पण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: प्रकाश का परावर्तन, समतल दर्पण तथा गोलीय दर्पण (Reflection &amp; Mirrors)</h2>
+        <div class="en-sub">Laws of Reflection (∠i = ∠r) • Plane Mirror • Concave &amp; Convex Mirrors • R = 2f</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ∠i = ∠r | c = 3×10⁸ m/s | R = 2f | f = R/2</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.1 प्रकाश के परावर्तन के 2 नियम (Laws of Reflection)" data-subtopic-id="c10_1_1_1">
+            <span class="box-tag">🪞 परावर्तन के दो नियम (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>नियम 1:</strong> आपतन कोण (<strong>∠i</strong>) सदैव परावर्तन कोण (<strong>∠r</strong>) के बराबर होता है (<span class="dim-code">∠i = ∠r</span>)।</li>
+              <li><strong>नियम 2:</strong> आपतित किरण, परावर्तित किरण तथा आपतन बिंदु पर अभिलंब (Normal) <strong>तीनों एक ही तल</strong> में होते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Laws of Reflection:</strong> (1) Angle of incidence equals angle of reflection (∠i = ∠r). (2) Incident ray, reflected ray, and normal at the point of incidence all lie in the same plane. Valid for ALL reflecting surfaces (plane or curved).</div>
+          </div>
+
+          <div class="box example" data-subtopic="1.2 समतल दर्पण के गुण (Plane Mirror Properties)" data-subtopic-id="c10_1_1_2">
+            <span class="box-tag">🖼️ समतल दर्पण द्वारा बना प्रतिबिंब <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• सदैव <strong>आभासी (Virtual) व सीधा (Erect)</strong> बनता है।<br>• प्रतिबिंब का आकार वस्तु के <strong>बराबर</strong> और दूरी भी बराबर (<strong>v = u</strong>) होती है।<br>• <strong>पार्श्व व्युत्क्रमण (Lateral Inversion):</strong> बायाँ भाग दायाँ दिखता है (जैसे AMBULANCE उल्टा लिखा होता है)।</p>
+            <div class="en-block">Plane mirror always forms a virtual, erect, same-sized, laterally inverted image at the same distance behind the mirror as the object is in front.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.3 गोलीय दर्पण (अवतल/उत्तल) व संबंध R = 2f" data-subtopic-id="c10_1_1_3">
+            <span class="box-tag">📐 गोलीय दर्पण के मुख्य पद व सूत्र <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R = 2f &nbsp;|&nbsp; f = R / 2</div>
+            <p>• <strong>अवतल दर्पण (Concave):</strong> परावर्तक तल अंदर धँसा (अभिसारी / Converging)।<br>• <strong>उत्तल दर्पण (Convex):</strong> परावर्तक तल बाहर उभरा (अपसारी / Diverging)।<br>• <strong>ध्रुव (P), वक्रता केंद्र (C), मुख्य फोकस (F):</strong> छोटे द्वारक के लिए फोकस दूरी, वक्रता त्रिज्या की आधी होती है।</p>
+            <div class="en-block">For spherical mirrors of small aperture, Radius of Curvature R = 2f (focal length). Concave converges parallel rays at real focus F; convex diverges rays appearing from virtual focus F.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪞 3D Reflection Protractor &amp; Spherical Focus Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="rfTab_plane" onclick="setRfMode('plane')">📐 Plane ∠i=∠r</button>
+              <button class="sim-tab" id="rfTab_conc" onclick="setRfMode('concave')">🥣 Concave Focus</button>
+              <button class="sim-tab" id="rfTab_conv" onclick="setRfMode('convex')">🔵 Convex Focus</button>
+            </div>
+          </div>
+          <canvas id="refCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="rfPlayBtn" onclick="toggleRfPlay()">▶ Sweep</button>
+            <button class="sc-btn" onclick="stepRf(-5)">⏮</button>
+            <input type="range" id="rfScrub" class="sc-range" min="10" max="80" step="1" value="40" oninput="scrubRf(this.value)">
+            <button class="sc-btn" onclick="stepRf(5)">⏭</button>
+            <span class="sc-lbl" id="rfScrubLbl">∠i = 40°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>वक्रता त्रिज्या R (cm):</label><input type="range" id="rfRad" min="10" max="40" step="2" value="24" oninput="drawRefSim()"><span class="val-pill" id="rfRadVal">R = 24 cm</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>आपतन कोण ∠i</small><strong id="rfI" style="color:var(--yellow)">40°</strong></div>
+            <div class="readout-item"><small>परावर्तन कोण ∠r</small><strong id="rfR" style="color:var(--green)">40°</strong></div>
+            <div class="readout-item"><small>फोकस दूरी f = R/2</small><strong id="rfF" style="color:var(--cyan)">12 cm</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>परावर्तन के 2 नियम: (1) <strong>∠i = ∠r</strong>, (2) आपतित किरण, परावर्तित किरण व अभिलंब एक ही तल में। गोलीय दर्पण में <strong>R = 2f</strong> (या <strong>f = R/2</strong>)।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>प्रकाश के परावर्तन के दोनों नियम नामांकित चित्र सहित लिखें।<div class="en-block">State both laws of reflection of light with a neatly labelled ray diagram.</div></li>
+            <li>अवतल दर्पण के मुख्य फोकस (Principal Focus) की परिभाषा लिखें। एक गोलीय दर्पण की वक्रता त्रिज्या 20 cm है, इसकी फोकस दूरी क्या होगी? (उत्तर: 10 cm)<div class="en-block">Define principal focus of a concave mirror. The radius of curvature of a spherical mirror is 20 cm. What is its focal length? (Ans: 10 cm)</div></li>
+            <li>समतल दर्पण द्वारा बने प्रतिबिंब की 4 विशेषताएँ लिखें।<div class="en-block">Write 4 characteristics of the image formed by a plane mirror.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: SPHERICAL MIRROR RAY DIAGRAMS ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: किरण आरेख">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: गोलीय दर्पणों द्वारा प्रतिबिंब निर्माण — सभी 6 + 2 किरण आरेख व उपयोग</h2>
+        <div class="en-sub">4 Ray Rules • All 6 Concave Mirror Cases &amp; 2 Convex Mirror Cases • Daily Uses</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: अवतल = 5 वास्तविक + 1 आभासी (P–F के बीच) | उत्तल = सदैव आभासी, सीधा व छोटा!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.4 किरण आरेख बनाने के 4 स्वर्णिम नियम (4 Ray Rules)" data-subtopic-id="c10_1_2_1">
+            <span class="box-tag">✏️ 4 किरण नियम (कोई भी 2 किरणें चुनें!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>Rule 1:</strong> मुख्य अक्ष के समानांतर किरण → परावर्तन के बाद <strong>F से गुजरती</strong> (या आती प्रतीत) है।</li>
+              <li><strong>Rule 2:</strong> <strong>F से जाने वाली</strong> किरण → मुख्य अक्ष के <strong>समानांतर</strong> हो जाती है।</li>
+              <li><strong>Rule 3:</strong> <strong>C से जाने वाली</strong> किरण → उसी पथ पर <strong>वापस लौटती</strong> है (अभिलंबवत!)।</li>
+              <li><strong>Rule 4:</strong> <strong>ध्रुव P</strong> पर तिर्यक किरण → समान कोण (∠i = ∠r) पर परावर्तित होती है।</li>
+            </ul>
+            <div class="en-block">Ray parallel to axis passes through F; ray through F becomes parallel; ray through C retraces its path; ray at pole P reflects symmetrically (∠i = ∠r).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.5 अवतल दर्पण की 6 स्थितियाँ व उत्तल दर्पण की 2 स्थितियाँ (Table)" data-subtopic-id="c10_1_2_2">
+            <span class="box-tag">📊 अवतल दर्पण प्रतिबिंब सारणी (Board 5-Mark!)</span>
+            <table class="dim-table">
+              <thead><tr><th>वस्तु (Object)</th><th>प्रतिबिंब (Image)</th><th>आकार व प्रकृति</th></tr></thead>
+              <tbody>
+                <tr><td>1. अनंत (∞) पर</td><td>F पर</td><td>बिंदुवत, वास्तविक–उल्टा</td></tr>
+                <tr><td>2. C से परे</td><td>F व C के बीच</td><td>छोटा, वास्तविक–उल्टा</td></tr>
+                <tr><td>3. C पर</td><td>C पर ही</td><td>समान आकार, वास्तविक–उल्टा</td></tr>
+                <tr><td>4. C व F के बीच</td><td>C से परे</td><td>बड़ा (विवर्धित), वास्तविक–उल्टा</td></tr>
+                <tr><td>5. F पर</td><td>अनंत (∞) पर</td><td>अत्यधिक बड़ा, वास्तविक–उल्टा</td></tr>
+                <tr><td><strong>6. P व F के बीच ★</strong></td><td><strong>दर्पण के पीछे</strong></td><td><strong>बड़ा, आभासी व सीधा!</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box example" data-subtopic="1.6 अवतल व उत्तल दर्पण के दैनिक उपयोग (Board VVI Uses)" data-subtopic-id="c10_1_2_3">
+            <span class="box-tag">🚗 दैनिक जीवन में उपयोग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>• <strong>अवतल दर्पण:</strong> टॉर्च/वाहन हेडलाइट (समानांतर पुंज), शेविंग दर्पण (P–F के बीच बड़ा सीधा चेहरा), दंत चिकित्सक, सौर भट्टी।<br>• <strong>उत्तल दर्पण:</strong> वाहनों का <strong>पश्च-दृश्य (Rear-View / Side Mirror)</strong> — क्योंकि यह सदैव सीधा प्रतिबिंब बनाता है और इसका <strong>दृष्टि क्षेत्र (Field of View)</strong> बहुत बड़ा होता है!</p>
+            <div class="en-block">Concave: torches, headlights, shaving mirrors, dentists, solar furnaces. Convex: rear-view mirrors in vehicles because they always give an erect image and a wider field of view.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔭 Live Spherical Mirror Ray-Diagram Studio</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="mrTab_conc" onclick="setMrType('concave')">🥣 अवतल (Concave)</button>
+              <button class="sim-tab" id="mrTab_conv" onclick="setMrType('convex')">🔵 उत्तल (Convex)</button>
+            </div>
+          </div>
+          <canvas id="mirrorRayCanvas" class="sim-canvas" style="height:235px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="mrPlayBtn" onclick="toggleMrPlay()">▶ Slide Object</button>
+            <button class="sc-btn" onclick="stepMr(-2)">⏮</button>
+            <input type="range" id="mrU" class="sc-range" min="6" max="54" step="1" value="34" oninput="scrubMr(this.value)">
+            <button class="sc-btn" onclick="stepMr(2)">⏭</button>
+            <span class="sc-lbl" id="mrULbl">u = −34 cm</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>फोकस दूरी |f| (cm):</label><input type="range" id="mrF" min="10" max="20" step="1" value="14" oninput="drawMirrorRay()"><span class="val-pill" id="mrFVal">f = −14 cm</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रतिबिंब दूरी v</small><strong id="mrV" style="color:var(--cyan)">−23.8 cm</strong></div>
+            <div class="readout-item"><small>आवर्धन m</small><strong id="mrM" style="color:var(--yellow)">−0.70×</strong></div>
+            <div class="readout-item"><small>प्रकृति (Nature)</small><strong id="mrNat" style="color:var(--green);font-size:0.86rem;">वास्तविक, उल्टा, छोटा</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>अवतल दर्पण में वस्तु <strong>P व F के बीच</strong> रखने पर ही <strong>आभासी, सीधा व बड़ा</strong> प्रतिबिंब बनता है (शेविंग दर्पण)। उत्तल दर्पण हर स्थिति में <strong>आभासी, सीधा व छोटा</strong> प्रतिबिंब बनाता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>अवतल दर्पण के लिए वस्तु की 3 स्थितियों — (a) C पर, (b) C व F के बीच, (c) P व F के बीच — के स्वच्छ किरण आरेख बनाएं।<div class="en-block">Draw neat ray diagrams for a concave mirror when object is at: (a) C, (b) between C and F, (c) between P and F.</div></li>
+            <li>हम वाहनों में उत्तल दर्पण को पश्च-दृश्य (Rear-View) दर्पण के रूप में वरीयता क्यों देते हैं? (NCERT VVI)<div class="en-block">Why do we prefer a convex mirror as a rear-view mirror in vehicles?</div></li>
+            <li>अवतल दर्पण के 3 तथा उत्तल दर्पण के 2 व्यावहारिक उपयोग लिखें।<div class="en-block">List 3 practical uses of concave mirrors and 2 uses of convex mirrors.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: SIGN CONVENTION, MIRROR FORMULA & MAGNIFICATION ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: दर्पण सूत्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: नयी कार्तीय चिह्न परिपाटी, दर्पण सूत्र तथा आवर्धन (Mirror Formula &amp; m)</h2>
+        <div class="en-sub">New Cartesian Sign Convention • 1/v + 1/u = 1/f • Magnification m = h'/h = −v/u</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: 1/v + 1/u = 1/f | m = h'/h = −v/u | u सदैव (−)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box alert" data-subtopic="1.7 नयी कार्तीय चिह्न परिपाटी (New Cartesian Sign Convention)" data-subtopic-id="c10_1_3_1">
+            <span class="box-tag">➕➖ चिह्न परिपाटी के 4 महा-नियम (Numericals की चाबी!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>सभी दूरियाँ <strong>ध्रुव (P)</strong> से मापी जाती हैं; वस्तु सदैव <strong>बाईं ओर</strong> रखी जाती है ⇒ <span class="dim-code">u सदैव ऋणात्मक (−)</span>!</li>
+              <li>आपतित प्रकाश की दिशा में (दाईं ओर) = <strong>(+)</strong>; विपरीत (बाईं ओर) = <strong>(−)</strong>।</li>
+              <li>मुख्य अक्ष के ऊपर (सीधा) = <strong>(+)</strong>; नीचे (उल्टा) = <strong>(−)</strong>।</li>
+              <li><strong>गोल्डन ट्रिक:</strong> अवतल दर्पण की <strong>f = (−)</strong> | उत्तल दर्पण की <strong>f = (+)</strong>!</li>
+            </ul>
+            <div class="en-block">All distances measured from Pole P. Object is always on left ⇒ u is always negative (−). Concave mirror focal length f is (−); Convex mirror f is (+). Above axis (+), below axis (−).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.8 दर्पण सूत्र: 1/v + 1/u = 1/f (Mirror Formula)" data-subtopic-id="c10_1_3_2">
+            <span class="box-tag">📐 दर्पण सूत्र (Mirror Formula)</span>
+            <div class="big-formula">1/v + 1/u = 1/f &nbsp;|&nbsp; v = (u · f) / (u − f)</div>
+            <p>जहाँ u = बिंब (वस्तु) दूरी, v = प्रतिबिंब दूरी, f = फोकस दूरी। (सदैव चिह्न सहित मान रखें!)</p>
+          </div>
+
+          <div class="box example" data-subtopic="1.9 रैखिक आवर्धन: m = h'/h = −v/u (Magnification Decoding)" data-subtopic-id="c10_1_3_3">
+            <span class="box-tag">🔍 आवर्धन (m) को देखते ही पहचानें! (Board Favorite!)</span>
+            <div class="big-formula">m = h' / h = −v / u</div>
+            <p>• <strong>m ऋणात्मक (−)</strong> ⇒ प्रतिबिंब <strong>वास्तविक व उल्टा (Real &amp; Inverted)</strong>!<br>• <strong>m धनात्मक (+)</strong> ⇒ प्रतिबिंब <strong>आभासी व सीधा (Virtual &amp; Erect)</strong>!<br>• <strong>|m| &gt; 1</strong> (बड़ा), <strong>|m| = 1</strong> (बराबर — समतल दर्पण में m = +1), <strong>|m| &lt; 1</strong> (छोटा)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📈 Mirror Formula Live v–u Graph &amp; Sign Audit Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="mfTab_conc" onclick="setMfType('concave')">🥣 Concave (f&lt;0)</button>
+              <button class="sim-tab" id="mfTab_conv" onclick="setMfType('convex')">🔵 Convex (f&gt;0)</button>
+            </div>
+          </div>
+          <canvas id="mfCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="mfPlayBtn" onclick="toggleMfPlay()">▶ Sweep u</button>
+            <button class="sc-btn" onclick="stepMf(-2)">⏮</button>
+            <input type="range" id="mfU" class="sc-range" min="5" max="60" step="1" value="30" oninput="scrubMf(this.value)">
+            <button class="sc-btn" onclick="stepMf(2)">⏭</button>
+            <span class="sc-lbl" id="mfULbl">u = −30 cm</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>फोकस |f| (cm) व वस्तु ऊँचाई h (cm):</label><input type="range" id="mfF" min="8" max="24" step="1" value="15" oninput="drawMfSim()"><span class="val-pill" id="mfFVal">f=−15</span><input type="range" id="mfH" min="1" max="8" step="0.5" value="4" oninput="drawMfSim()"><span class="val-pill" id="mfHVal">h=+4cm</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रतिबिंब v</small><strong id="mfV" style="color:var(--cyan)">−30.0 cm</strong></div>
+            <div class="readout-item"><small>आवर्धन m = −v/u</small><strong id="mfM" style="color:var(--yellow)">−1.00</strong></div>
+            <div class="readout-item"><small>प्रतिबिंब ऊँचाई h'</small><strong id="mfHp" style="color:var(--green)">−4.0 cm</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>दर्पण सूत्र: <strong>1/v + 1/u = 1/f</strong>, आवर्धन <strong>m = h'/h = −v/u</strong>। <strong>u सदैव (−)</strong>, अवतल <strong>f (−)</strong>, उत्तल <strong>f (+)</strong>। समतल दर्पण का आवर्धन <strong>m = +1</strong> होता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>समतल दर्पण द्वारा उत्पन्न आवर्धन +1 है। इसका क्या अर्थ है? (NCERT Board VVI)<div class="en-block">The magnification produced by a plane mirror is +1. What does this mean?</div></li>
+            <li>एक अवतल दर्पण की फोकस दूरी 15 cm है। इसके सामने 30 cm दूर रखी 4 cm ऊँची वस्तु के प्रतिबिंब की स्थिति, प्रकृति व आकार ज्ञात करें। (उत्तर: v = −30 cm, h' = −4 cm)<div class="en-block">An object 4 cm high is placed 30 cm in front of a concave mirror of f = 15 cm. Find image position, nature, and size. (Ans: v = −30 cm, h' = −4 cm)</div></li>
+            <li>नयी कार्तीय चिह्न परिपाटी के 4 नियम चित्र बनाकर लिखें।<div class="en-block">State 4 rules of New Cartesian Sign Convention with a neat diagram.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: REFRACTION, GLASS SLAB & SNELL'S LAW ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: अपवर्तन-स्नेल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: प्रकाश का अपवर्तन, काँच का स्लैब, स्नेल का नियम व अपवर्तनांक (Refraction)</h2>
+        <div class="en-sub">Bending of Light • Rectangular Glass Slab (Lateral Shift) • Snell's Law (sin i / sin r = n₂₁) • n = c/v</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: sin i / sin r = n₂₁ | n = c/v | n_diamond = 2.42</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.10 प्रकाश का अपवर्तन: विरल से सघन व सघन से विरल (Refraction Rules)" data-subtopic-id="c10_1_4_1">
+            <span class="box-tag">🌊 अपवर्तन (Refraction) क्यों होता है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>अलग-अलग पारदर्शी माध्यमों में प्रकाश की <strong>चाल बदलने</strong> से वह अपने मार्ग से मुड़ जाता है:</p>
+            <ul>
+              <li><strong>विरल → सघन (Rarer → Denser):</strong> चाल घटती है ⇒ किरण <strong>अभिलंब की ओर</strong> झुकती है (∠r &lt; ∠i)।</li>
+              <li><strong>सघन → विरल (Denser → Rarer):</strong> चाल बढ़ती है ⇒ किरण <strong>अभिलंब से दूर</strong> हटती है (∠r &gt; ∠i)।</li>
+            </ul>
+            <div class="en-block">Refraction occurs due to change in speed of light in different media. Rarer → Denser: bends TOWARDS normal; Denser → Rarer: bends AWAY from normal.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.11 स्नेल का नियम (Snell's Law) व निरपेक्ष अपवर्तनांक (n = c / v)" data-subtopic-id="c10_1_4_2">
+            <span class="box-tag">📐 स्नेल का नियम व अपवर्तनांक (Board VVI!)</span>
+            <div class="big-formula">sin i / sin r = n₂₁ = n₂ / n₁ = v₁ / v₂ &nbsp;|&nbsp; n = c / v</div>
+            <p>• <strong>निरपेक्ष अपवर्तनांक (n = c/v)</strong> मात्रकहीन व विमाहीन है (c = 3×10⁸ m/s)।<br>• मान याद रखें: वायु ≈ <strong>1.0003</strong>, जल = <strong>1.33</strong>, क्राउन काँच = <strong>1.50</strong>, <strong>हीरा = 2.42</strong> (सबसे अधिक ⇒ प्रकाश सबसे धीमा!)।</p>
+          </div>
+
+          <div class="box example" data-subtopic="1.12 काँच के स्लैब द्वारा अपवर्तन व पार्श्व विस्थापन (Lateral Displacement)" data-subtopic-id="c10_1_4_3">
+            <span class="box-tag">🧱 आयताकार काँच का स्लैब (Glass Slab) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>काँच के स्लैब के दो समानांतर पृष्ठों से अपवर्तन के बाद <strong>निर्गत किरण (Emergent Ray)</strong>, आपतित किरण के <strong>समानांतर</strong> निकलती है (<strong>∠i = ∠e</strong>), पर थोड़ी किनारे खिसक जाती है — इसे <strong>पार्श्व विस्थापन (Lateral Displacement)</strong> कहते हैं।</p>
+            <div class="en-block">Through a rectangular glass slab, the emergent ray is parallel to the incident ray (∠e = ∠i) because the two opposite faces are parallel, producing a sideways shift called Lateral Displacement.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">💎 3D Snell's Law &amp; Glass Slab Lateral Shift Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="snTab_intf" onclick="setSnMode('interface')">🌊 Air → Medium</button>
+              <button class="sim-tab" id="snTab_slab" onclick="setSnMode('slab')">🧱 Glass Slab (∠i=∠e)</button>
+            </div>
+          </div>
+          <canvas id="snellCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="snPlayBtn" onclick="toggleSnPlay()">▶ Sweep ∠i</button>
+            <button class="sc-btn" onclick="stepSn(-5)">⏮</button>
+            <input type="range" id="snI" class="sc-range" min="5" max="80" step="1" value="45" oninput="scrubSn(this.value)">
+            <button class="sc-btn" onclick="stepSn(5)">⏭</button>
+            <span class="sc-lbl" id="snILbl">∠i = 45°</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row">
+              <label>माध्यम अपवर्तनांक n:</label>
+              <input type="range" id="snN" min="1.00" max="2.42" step="0.01" value="1.50" oninput="drawSnellSim()">
+              <span class="val-pill" id="snNVal">n=1.50 (Glass)</span>
+            </div>
+            <div class="btn-row">
+              <button class="sbtn" onclick="setSnPreset(1.33)">💧 जल (1.33)</button>
+              <button class="sbtn" onclick="setSnPreset(1.50)">🪟 काँच (1.50)</button>
+              <button class="sbtn amber" onclick="setSnPreset(2.42)">💎 हीरा (2.42)</button>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>अपवर्तन कोण ∠r</small><strong id="snR" style="color:var(--green)">28.1°</strong></div>
+            <div class="readout-item"><small>माध्यम में चाल v = c/n</small><strong id="snV" style="color:var(--cyan)">2.00×10⁸ m/s</strong></div>
+            <div class="readout-item"><small>sin i / sin r</small><strong id="snRatio" style="color:var(--yellow)">1.50</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>स्नेल का नियम: <strong>sin i / sin r = n₂₁</strong>। निरपेक्ष अपवर्तनांक <strong>n = c / v</strong> (मात्रकहीन)। हीरे का अपवर्तनांक <strong>2.42</strong> का अर्थ है कि हीरे में प्रकाश की चाल निर्वात का <strong>1/2.42</strong> गुना है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>प्रकाश के अपवर्तन के दोनों नियम (स्नेल के नियम सहित) लिखें तथा काँच के स्लैब का किरण आरेख बनाएं।<div class="en-block">State both laws of refraction (including Snell's law) and draw the ray diagram for a rectangular glass slab.</div></li>
+            <li>हीरे का अपवर्तनांक 2.42 है। इस कथन का क्या अभिप्राय है? (NCERT VVI)<div class="en-block">The refractive index of diamond is 2.42. What is the meaning of this statement?</div></li>
+            <li>प्रकाश वायु से 1.50 अपवर्तनांक वाले काँच की प्लेट में प्रवेश करता है। काँच में प्रकाश की चाल कितनी है? (c = 3×10⁸ m/s) (उत्तर: 2×10⁸ m/s)<div class="en-block">Light enters from air to glass having refractive index 1.50. What is the speed of light in the glass? (Ans: 2×10⁸ m/s)</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SPHERICAL LENSES & RAY DIAGRAMS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: गोलीय लेंस">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: गोलीय लेंस (उत्तल व अवतल) तथा लेंसों द्वारा सभी 6 + 2 किरण आरेख</h2>
+        <div class="en-sub">Convex (Converging) vs Concave (Diverging) Lens • Optical Centre O • All 6+2 Ray Diagrams</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: उत्तल लेंस (अभिसारी) = 5 वास्तविक + 1 आभासी (O–F₁) | अवतल लेंस = सदैव आभासी व छोटा!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.13 उत्तल (अभिसारी) बनाम अवतल (अपसारी) लेंस व प्रकाशिक केंद्र O" data-subtopic-id="c10_1_5_1">
+            <span class="box-tag">🔎 दो प्रकार के गोलीय लेंस <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>उत्तल लेंस (Convex / Converging):</strong> बीच से मोटा, किनारों से पतला — समानांतर किरणों को <strong>F₂ पर केंद्रित</strong> करता है।</li>
+              <li><strong>अवतल लेंस (Concave / Diverging):</strong> बीच से पतला, किनारों से मोटा — किरणों को <strong>फैलाता</strong> है।</li>
+              <li><strong>प्रकाशिक केंद्र (Optical Centre O):</strong> O से गुजरने वाली किरण <strong>बिना किसी विचलन</strong> के सीधी निकल जाती है!</li>
+            </ul>
+            <div class="en-block">Convex lens is thicker at the middle and converges light; concave lens is thinner at the middle and diverges light. A ray passing through optical centre O goes undeviated.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.14 उत्तल लेंस की सभी 6 स्थितियाँ (Convex Lens Image Table)" data-subtopic-id="c10_1_5_2">
+            <span class="box-tag">📊 उत्तल लेंस प्रतिबिंब सारणी (Board VVI!)</span>
+            <table class="dim-table">
+              <thead><tr><th>वस्तु की स्थिति</th><th>प्रतिबिंब स्थिति</th><th>आकार व प्रकृति</th></tr></thead>
+              <tbody>
+                <tr><td>1. अनंत (∞) पर</td><td>F₂ पर</td><td>बिंदुवत, वास्तविक–उल्टा</td></tr>
+                <tr><td>2. 2F₁ से परे</td><td>F₂ व 2F₂ के बीच</td><td>छोटा, वास्तविक–उल्टा</td></tr>
+                <tr><td>3. 2F₁ पर</td><td>2F₂ पर</td><td>समान आकार, वास्तविक–उल्टा</td></tr>
+                <tr><td>4. F₁ व 2F₁ के बीच</td><td>2F₂ से परे</td><td>बड़ा (प्रोजेक्टर), वास्तविक–उल्टा</td></tr>
+                <tr><td>5. F₁ पर</td><td>अनंत (∞) पर</td><td>अत्यधिक बड़ा, वास्तविक–उल्टा</td></tr>
+                <tr><td><strong>6. O व F₁ के बीच ★</strong></td><td><strong>वस्तु की ही ओर</strong></td><td><strong>बड़ा, आभासी–सीधा (Magnifier!)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box example" data-subtopic="1.15 अवतल लेंस द्वारा प्रतिबिंब (सदैव आभासी, सीधा व छोटा)" data-subtopic-id="c10_1_5_3">
+            <span class="box-tag">👓 अवतल लेंस का विशेष नियम</span>
+            <p>अवतल लेंस के सामने वस्तु कहीं भी रखी हो, प्रतिबिंब सदैव <strong>O तथा F₁ के बीच (वस्तु की ही ओर)</strong>, <strong>आभासी, सीधा तथा वस्तु से छोटा</strong> बनता है! (निकट-दृष्टि दोष / Myopia के चश्मे में प्रयुक्त)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔎 Live Convex &amp; Concave Lens Ray-Diagram Studio</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="lnTab_conv" onclick="setLnType('convex')">🔎 उत्तल (Convex)</button>
+              <button class="sim-tab" id="lnTab_conc" onclick="setLnType('concave')">👓 अवतल (Concave)</button>
+            </div>
+          </div>
+          <canvas id="lensRayCanvas" class="sim-canvas" style="height:235px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="lnPlayBtn" onclick="toggleLnPlay()">▶ Slide Object</button>
+            <button class="sc-btn" onclick="stepLn(-2)">⏮</button>
+            <input type="range" id="lnU" class="sc-range" min="6" max="50" step="1" value="32" oninput="scrubLn(this.value)">
+            <button class="sc-btn" onclick="stepLn(2)">⏭</button>
+            <span class="sc-lbl" id="lnULbl">u = −32 cm</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>फोकस दूरी |f| (cm):</label><input type="range" id="lnF" min="8" max="20" step="1" value="14" oninput="drawLensRay()"><span class="val-pill" id="lnFVal">f = +14 cm</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>प्रतिबिंब v</small><strong id="lnV" style="color:var(--cyan)">+24.9 cm</strong></div>
+            <div class="readout-item"><small>आवर्धन m = +v/u</small><strong id="lnM" style="color:var(--yellow)">−0.78×</strong></div>
+            <div class="readout-item"><small>प्रकृति (Nature)</small><strong id="lnNat" style="color:var(--green);font-size:0.86rem;">वास्तविक, उल्टा, छोटा</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>उत्तल लेंस जब वस्तु <strong>O व F₁ के बीच</strong> हो तो <strong>आवर्धक लेंस (Magnifying Glass)</strong> की तरह बड़ा, आभासी व सीधा प्रतिबिंब बनाता है। अवतल लेंस सदैव <strong>आभासी, सीधा व छोटा</strong> प्रतिबिंब देता है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>उत्तल लेंस व अवतल लेंस में 4 मुख्य अंतर उदाहरण सहित लिखें।<div class="en-block">Write 4 main differences between convex and concave lenses with examples.</div></li>
+            <li>उत्तल लेंस के लिए वस्तु (a) 2F₁ पर, (b) O व F₁ के बीच होने पर स्वच्छ किरण आरेख बनाएं।<div class="en-block">Draw neat ray diagrams for a convex lens when the object is at (a) 2F₁, (b) between O and F₁.</div></li>
+            <li>किसी शब्दकोश के छोटे अक्षरों को पढ़ने के लिए आप किस लेंस का चुनाव करेंगे और क्यों? (NCERT)<div class="en-block">Which lens would you prefer while reading small letters in a dictionary and why?</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: LENS FORMULA, MAGNIFICATION & POWER OF LENS ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: लेंस सूत्र-क्षमता">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: लेंस सूत्र, लेंस आवर्धन तथा लेंस की क्षमता — डायोप्टर (Lens Formula &amp; Power)</h2>
+        <div class="en-sub">Lens Formula (1/v − 1/u = 1/f) • Magnification (m = +v/u) • Power P = 1/f (Dioptre) • Combination P = P₁ + P₂</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: 1/v − 1/u = 1/f | m = +v/u | P = 1/f(m) = 100/f(cm) (D) | P = P₁ + P₂</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.16 लेंस सूत्र (1/v − 1/u = 1/f) व आवर्धन (m = +v/u)" data-subtopic-id="c10_1_6_1">
+            <span class="box-tag">📐 लेंस सूत्र व आवर्धन (Mirror से अंतर याद रखें!)</span>
+            <div class="big-formula">1/v − 1/u = 1/f &nbsp;|&nbsp; m = h' / h = +v / u</div>
+            <p>• <strong>दर्पण सूत्र में (+)</strong> और आवर्धन में <strong>(−v/u)</strong> होता है; <strong>लेंस सूत्र में (−)</strong> और आवर्धन में <strong>(+v/u)</strong> होता है!<br>• <strong>चिह्न:</strong> उत्तल लेंस की <strong>f = (+)</strong>, अवतल लेंस की <strong>f = (−)</strong>, और <strong>u सदैव (−)</strong>।</p>
+          </div>
+
+          <div class="box alert" data-subtopic="1.17 लेंस की क्षमता (Power P = 1/f) व 1 डायोप्टर (1 D) की परिभाषा" data-subtopic-id="c10_1_6_2">
+            <span class="box-tag">👓 लेंस की क्षमता — Board 2-Mark VVI! <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P = 1 / f(m) = 100 / f(cm) &nbsp;(SI मात्रक: डायोप्टर D = m⁻¹)</div>
+            <ul>
+              <li><strong>1 डायोप्टर (1 D):</strong> उस लेंस की क्षमता जिसकी फोकस दूरी <strong>1 मीटर (100 cm)</strong> हो।</li>
+              <li><strong>उत्तल लेंस</strong> की क्षमता <strong>धनात्मक (+D)</strong> तथा <strong>अवतल लेंस</strong> की क्षमता <strong>ऋणात्मक (−D)</strong> होती है।</li>
+            </ul>
+            <div class="en-block">Power of a lens is the reciprocal of its focal length in metres: P = 1/f (SI unit: Dioptre, D). 1 D is the power of a lens whose focal length is 1 m. Convex: +D; Concave: −D.</div>
+          </div>
+
+          <div class="box example" data-subtopic="1.18 संपर्क में रखे लेंसों की संयोजन क्षमता: P = P₁ + P₂" data-subtopic-id="c10_1_6_3">
+            <span class="box-tag">➕ लेंस संयोजन (Optician Prescription Rule)</span>
+            <div class="big-formula">P_net = P₁ + P₂ + P₃ + … &nbsp;|&nbsp; 1/F = 1/f₁ + 1/f₂</div>
+            <p>यदि +2.0 D (उत्तल) और −0.5 D (अवतल) लेंस सटाकर रखें, तो कुल क्षमता <strong>P = +1.5 D</strong> (उत्तल की भाँति कार्य करेगा!)।</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">👓 3D Lens Power (Dioptre) &amp; Combination Optical Bench</span>
+          </div>
+          <canvas id="powCanvas" class="sim-canvas" style="height:225px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="pwPlayBtn" onclick="togglePwPlay()">▶ Sweep P₁</button>
+            <button class="sc-btn" onclick="stepPw(-0.5)">⏮</button>
+            <input type="range" id="pwP1" class="sc-range" min="-5" max="5" step="0.5" value="2.5" oninput="scrubPw(this.value)">
+            <button class="sc-btn" onclick="stepPw(0.5)">⏭</button>
+            <span class="sc-lbl" id="pwP1Lbl">P₁ = +2.5 D</span>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>दूसरा लेंस P₂ (Dioptre):</label><input type="range" id="pwP2" min="-5" max="5" step="0.5" value="-1.0" oninput="drawPowSim()"><span class="val-pill" id="pwP2Val">P₂ = −1.0 D</span></div>
+            <div class="btn-row">
+              <button class="sbtn" onclick="setPwPreset(2.0, 0)">Single +2D</button>
+              <button class="sbtn" onclick="setPwPreset(-2.0, 0)">Single −2D</button>
+              <button class="sbtn primary" onclick="setPwPreset(3.0, -3.0)">Glass Plate (0 D!)</button>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>कुल क्षमता P = P₁+P₂</small><strong id="pwNet" style="color:var(--yellow)">+1.5 D</strong></div>
+            <div class="readout-item"><small>संयुक्त फोकस f = 100/P</small><strong id="pwF" style="color:var(--cyan)">+66.7 cm</strong></div>
+            <div class="readout-item"><small>संयोजन व्यवहार</small><strong id="pwType" style="color:var(--green);font-size:0.86rem;">अभिसारी (Convex)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p>लेंस सूत्र: <strong>1/v − 1/u = 1/f</strong>, आवर्धन <strong>m = +v/u</strong>। क्षमता <strong>P = 1/f(m) = 100/f(cm)</strong> (मात्रक: <strong>डायोप्टर D</strong>)। उत्तल <strong>(+D)</strong>, अवतल <strong>(−D)</strong>। संयोजन: <strong>P = P₁ + P₂</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 6 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>लेंस की क्षमता की 1 डायोप्टर (1 D) परिभाषा लिखें। (NCERT Board VVI)<div class="en-block">Define 1 dioptre of power of a lens.</div></li>
+            <li>उस लेंस की फोकस दूरी ज्ञात करें जिसकी क्षमता −2.0 D है। यह किस प्रकार का लेंस है? (उत्तर: −50 cm, अवतल लेंस)<div class="en-block">Find the focal length of a lens of power −2.0 D. What type of lens is this? (Ans: −50 cm, Concave lens)</div></li>
+            <li>कोई डॉक्टर +1.5 D क्षमता का संशोधक लेंस निर्धारित करता है। लेंस की फोकस दूरी ज्ञात करें। क्या यह अभिसारी है या अपसारी? (उत्तर: +66.7 cm, अभिसारी/उत्तल)<div class="en-block">A doctor has prescribed a corrective lens of power +1.5 D. Find its focal length. Is it converging or diverging? (Ans: +66.7 cm, Converging)</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: NCERT Num">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: NCERT के 6 सबसे महत्वपूर्ण हल किए गए संख्यात्मक प्रश्न (Solved Numericals)</h2>
+        <div class="en-sub">Bilingual Step-by-Step Board Numericals • Mirror Formula, Refractive Index, Lens Formula &amp; Power</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+        <div class="btn-row">
+          <button class="sbtn primary" onclick="toggleAllSols('c10Ch1Nums', true)">👁️ सभी हल दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('c10Ch1Nums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+        </div>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c10Ch1Nums', true)">➕ नया Numerical जोड़ें</button>
+      </div>
+
+      <div class="cards-stack" id="c10Ch1Nums">
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Ex 9.1 • Board VVI</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> किसी ऑटोमोबाइल में पीछे का दृश्य देखने के लिए उपयोग होने वाले उत्तल दर्पण की वक्रता त्रिज्या 3.00 m है। यदि एक बस इस दर्पण से 5.00 m की दूरी पर है, तो प्रतिबिंब की स्थिति, प्रकृति तथा साइज ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> A convex mirror used for rear-view on an automobile has a radius of curvature of 3.00 m. If a bus is located at 5.00 m from this mirror, find the position, nature and size of the image.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है (उत्तल दर्पण):</span> R = +3.00 m ⇒ f = R/2 = +1.50 m, u = −5.00 m<br>
+            <span class="step">सूत्र (Mirror Formula):</span> 1/v + 1/u = 1/f ⇒ 1/v = 1/1.50 − 1/(−5.00) = 1/1.50 + 1/5.00 = (5.00 + 1.50)/7.50 = 6.50/7.50<br>
+            <span class="step">गणना:</span> v = +7.50 / 6.50 = <strong>+1.15 m</strong> (दर्पण के पीछे)<br>
+            <span class="step">आवर्धन:</span> m = −v/u = −(1.15)/(−5.00) = <strong>+0.23</strong><br>
+            <div class="ans-final">उत्तर: दर्पण के पीछे 1.15 m पर • आभासी, सीधा तथा वस्तु से छोटा (0.23 गुना)</div>
+            <div class="en-block"><strong>EN:</strong> v = +1.15 m (behind mirror), m = +0.23 ⇒ Virtual, erect, and smaller in size by a factor of 0.23.</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Ex 9.2 • Board 5-Mark</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> कोई 4.0 cm साइज का बिंब किसी 15.0 cm फोकस दूरी के अवतल दर्पण से 25.0 cm दूरी पर रखा है। दर्पण से कितनी दूरी पर पर्दा रखा जाए कि स्पष्ट प्रतिबिंब प्राप्त हो? प्रतिबिंब की प्रकृति तथा साइज ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> An object 4.0 cm in size is placed at 25.0 cm in front of a concave mirror of focal length 15.0 cm. At what distance should a screen be placed to obtain a sharp image? Find nature and size.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है (अवतल दर्पण):</span> h = +4.0 cm, u = −25.0 cm, f = −15.0 cm<br>
+            <span class="step">दर्पण सूत्र:</span> 1/v = 1/f − 1/u = 1/(−15) − 1/(−25) = −1/15 + 1/25 = (−5 + 3)/75 = −2/75<br>
+            <span class="step">प्रतिबिंब दूरी:</span> v = −75/2 = <strong>−37.5 cm</strong> (पर्दा दर्पण के सामने 37.5 cm पर रखें)<br>
+            <span class="step">आकार:</span> h' = −(v/u)·h = −(−37.5 / −25.0) × 4.0 = <strong>−6.0 cm</strong><br>
+            <div class="ans-final">उत्तर: v = −37.5 cm • वास्तविक, उल्टा तथा आवर्धित (6.0 cm ऊँचा)</div>
+            <div class="en-block"><strong>EN:</strong> Screen at 37.5 cm in front of mirror; image is real, inverted, and enlarged (h' = −6.0 cm).</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Intext • Magnification</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> कोई अवतल दर्पण अपने सामने 10 cm दूरी पर रखे किसी बिंब का तीन गुना आवर्धित (बड़ा) वास्तविक प्रतिबिंब बनाता है। प्रतिबिंब दर्पण से कितनी दूरी पर है?<div class="en-block"><strong>EN:</strong> A concave mirror produces three times magnified real image of an object placed at 10 cm in front of it. Where is the image located?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है:</span> u = −10 cm, वास्तविक प्रतिबिंब के लिए m = −3 (ऋणात्मक!)<br>
+            <span class="step">सूत्र:</span> m = −v/u ⇒ −3 = −v / (−10) ⇒ −3 = v / 10 ⇒ v = <strong>−30 cm</strong><br>
+            <div class="ans-final">उत्तर: प्रतिबिंब दर्पण के सामने 30 cm की दूरी पर बनेगा (v = −30 cm)</div>
+            <div class="en-block"><strong>EN:</strong> For real image m = −3. Using m = −v/u ⇒ v = −30 cm (30 cm in front of the mirror).</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Ex 9.3 • Concave Lens</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> किसी अवतल लेंस की फोकस दूरी 15 cm है। बिंब को लेंस से कितनी दूरी पर रखें कि इसका प्रतिबिंब लेंस से 10 cm दूरी पर बने? लेंस द्वारा उत्पन्न आवर्धन भी ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> A concave lens has focal length of 15 cm. At what distance should the object be placed so that it forms an image at 10 cm from the lens? Also find the magnification.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है (अवतल लेंस सदैव आभासी प्रतिबिंब बाईं ओर बनाता है):</span> f = −15 cm, v = −10 cm<br>
+            <span class="step">लेंस सूत्र:</span> 1/v − 1/u = 1/f ⇒ 1/u = 1/v − 1/f = 1/(−10) − 1/(−15) = −1/10 + 1/15 = (−3 + 2)/30 = −1/30<br>
+            <span class="step">वस्तु दूरी:</span> u = <strong>−30 cm</strong><br>
+            <span class="step">आवर्धन:</span> m = v/u = (−10)/(−30) = <strong>+1/3 ≈ +0.33</strong><br>
+            <div class="ans-final">उत्तर: वस्तु लेंस से 30 cm दूर • m = +0.33 (आभासी, सीधा व एक-तिहाई आकार)</div>
+            <div class="en-block"><strong>EN:</strong> Object at 30 cm in front of lens (u = −30 cm); m = +0.33 (virtual, erect, one-third size).</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Ex 9.4 • Convex Lens</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> कोई 2.0 cm लंबा बिंब 10 cm फोकस दूरी के किसी उत्तल लेंस के मुख्य अक्ष के लंबवत रखा है। बिंब की लेंस से दूरी 15 cm है। प्रतिबिंब की प्रकृति, स्थिति तथा साइज ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> A 2.0 cm tall object is placed perpendicular to the principal axis of a convex lens of focal length 10 cm at a distance of 15 cm. Find nature, position and size of the image.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है (उत्तल लेंस):</span> h = +2.0 cm, f = +10 cm, u = −15 cm<br>
+            <span class="step">लेंस सूत्र:</span> 1/v = 1/f + 1/u = 1/10 + 1/(−15) = (3 − 2)/30 = +1/30 ⇒ v = <strong>+30 cm</strong><br>
+            <span class="step">आवर्धन व ऊँचाई:</span> m = v/u = (+30)/(−15) = <strong>−2</strong> ⇒ h' = m·h = −2 × 2.0 = <strong>−4.0 cm</strong><br>
+            <div class="ans-final">उत्तर: लेंस के दूसरी ओर 30 cm पर • वास्तविक, उल्टा तथा दोगुना बड़ा (4.0 cm)</div>
+            <div class="en-block"><strong>EN:</strong> v = +30 cm (other side of lens), m = −2, h' = −4.0 cm (real, inverted, twice the size).</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Exercise • Power &amp; Focal Length</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> दो लेंस जिनकी क्षमताएँ क्रमशः +3.5 D तथा −1.5 D हैं, एक-दूसरे के संपर्क में रखे गए हैं। इस संयोजन की कुल क्षमता तथा संयुक्त फोकस दूरी ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> Two lenses of power +3.5 D and −1.5 D are placed in contact. Find the net power and focal length of the combination.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">संयुक्त क्षमता:</span> P = P₁ + P₂ = +3.5 D + (−1.5 D) = <strong>+2.0 D</strong><br>
+            <span class="step">संयुक्त फोकस दूरी:</span> f = 100 / P = 100 / (+2.0) = <strong>+50 cm = +0.5 m</strong><br>
+            <div class="ans-final">उत्तर: P = +2.0 D, f = +50 cm (अभिसारी / उत्तल लेंस की तरह कार्य करेगा)</div>
+            <div class="en-block"><strong>EN:</strong> Net Power P = +2.0 D, Focal length f = +0.5 m = +50 cm (acts as a converging lens).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: BOARD + NTSE FOUNDATION LAB & 6 PYQs ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Board-NTSE Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: Bihar Board + NTSE Foundation विशेष प्रश्न (with 3D Apparent Depth Coin Lab!)</h2>
+        <div class="en-sub">Apparent Depth (h_app = h_real / n) • High-Yield Board &amp; Olympiad Numericals</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="opt-lab-card">
+        <div>
+          <span class="box-tag" style="color:var(--purple);">🪙 3D पानी में सिक्का ऊपर क्यों दिखता है? (Apparent Depth Lab)</span>
+          <p style="font-size:0.95rem;line-height:1.5;margin-bottom:8px;">अपवर्तन के कारण पानी की बाल्टी में पड़ा सिक्का या पेंसिल अपनी वास्तविक गहराई से <strong>ऊपर उठा हुआ</strong> दिखाई देता है: <span class="dim-code">h_app = h_real / n</span></p>
+          <div class="controls">
+            <div class="ctrl-row"><label>वास्तविक गहराई h (cm):</label><input type="range" id="adH" min="10" max="60" step="2" value="40" oninput="drawAppDepth()"><span class="val-pill" id="adHVal">40 cm</span></div>
+            <div class="ctrl-row"><label>द्रव अपवर्तनांक n:</label><input type="range" id="adN" min="1.00" max="2.00" step="0.01" value="1.33" oninput="drawAppDepth()"><span class="val-pill" id="adNVal">1.33 (Water)</span></div>
+          </div>
+          <div class="readout" style="margin-top:8px;">
+            <div class="readout-item"><small>आभासी गहराई h_app</small><strong id="adApp" style="color:var(--green)">30.1 cm</strong></div>
+            <div class="readout-item"><small>ऊपर उठाव (Shift)</small><strong id="adShift" style="color:var(--yellow)">9.9 cm</strong></div>
+          </div>
+        </div>
+        <canvas id="appDepthCanvas" class="sim-canvas" style="height:230px;"></canvas>
+      </div>
+
+      <div class="section-toolbar">
+        <div class="btn-row">
+          <button class="sbtn primary" onclick="toggleAllSols('c10Ch1Pyq', true)">👁️ सभी हल दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('c10Ch1Pyq', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+        </div>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c10Ch1Pyq', true)">➕ नया PYQ जोड़ें</button>
+      </div>
+
+      <div class="cards-stack" id="c10Ch1Pyq">
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">Bihar Board PYQ</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> 5 cm लंबाई का कोई बिंब 30 cm वक्रता त्रिज्या के किसी उत्तल दर्पण के सामने 20 cm दूरी पर रखा गया है। प्रतिबिंब की स्थिति, प्रकृति तथा साइज ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> An object 5.0 cm in length is placed at 20 cm in front of a convex mirror of radius of curvature 30 cm. Find position, nature and size of the image.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है:</span> R = +30 cm ⇒ f = +15 cm, u = −20 cm, h = +5 cm<br>
+            <span class="step">गणना:</span> 1/v = 1/15 − 1/(−20) = 1/15 + 1/20 = 7/60 ⇒ v = +60/7 = <strong>+8.57 cm</strong><br>
+            <span class="step">आकार:</span> h' = −(v/u)·h = −(8.57 / −20) × 5 = <strong>+2.14 cm</strong><br>
+            <div class="ans-final">उत्तर: दर्पण के पीछे 8.57 cm पर • आभासी, सीधा व छोटा (2.14 cm)</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NTSE Foundation</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> पानी से भरी 40 cm गहरी बाल्टी की तली में पड़ा सिक्का ऊपर से देखने पर कितना ऊपर उठा दिखाई देगा? (n_water = 4/3)<div class="en-block"><strong>EN:</strong> A coin at the bottom of a 40 cm deep bucket filled with water (n = 4/3) appears raised by how much when viewed normally?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">सूत्र:</span> आभासी गहराई h_app = h / n = 40 / (4/3) = <strong>30 cm</strong><br>
+            <span class="step">ऊपर उठाव (Shift):</span> Δh = h − h_app = 40 − 30 = <strong>10 cm</strong><br>
+            <div class="ans-final">उत्तर: सिक्का 10 cm ऊपर उठा दिखाई देगा (30 cm की गहराई पर)</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Ex 10 • Board VVI</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> 5 cm लंबा कोई बिंब 10 cm फोकस दूरी के किसी अभिसारी (उत्तल) लेंस से 25 cm दूरी पर रखा जाता है। प्रतिबिंब की स्थिति, साइज तथा प्रकृति ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> An object 5 cm high is held 25 cm away from a converging lens of focal length 10 cm. Find position, size and nature of the image.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">दिया है:</span> h = +5 cm, f = +10 cm, u = −25 cm<br>
+            <span class="step">लेंस सूत्र:</span> 1/v = 1/10 + 1/(−25) = (5 − 2)/50 = +3/50 ⇒ v = +50/3 = <strong>+16.67 cm</strong><br>
+            <span class="step">आकार:</span> h' = (v/u)·h = (+16.67 / −25) × 5 = <strong>−3.33 cm</strong><br>
+            <div class="ans-final">उत्तर: दूसरी ओर 16.67 cm पर • वास्तविक, उल्टा व छोटा (3.33 cm)</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">Board Special • Half-Covered Lens</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> यदि किसी उत्तल लेंस का आधा भाग काले कागज़ से ढक दिया जाए, तो क्या वह वस्तु का पूरा प्रतिबिंब बनाएगा? प्रतिबिंब पर क्या प्रभाव पड़ेगा?<div class="en-block"><strong>EN:</strong> Will a convex lens form a complete image if half of it is covered with black paper? What happens to the image?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <strong>हाँ! पूरा प्रतिबिंब बनेगा</strong>, क्योंकि वस्तु के हर बिंदु से किरणें लेंस के खुले आधे भाग से भी होकर जाती हैं। केवल प्रतिबिंब की <strong>चमक (Intensity / Brightness) आधी</strong> हो जाएगी!<br>
+            <div class="ans-final">उत्तर: पूरा प्रतिबिंब बनेगा, परंतु उसकी तीव्रता (चमक) कम (आधी) हो जाएगी!</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NTSE • Relative Refractive Index</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> वायु के सापेक्ष जल का अपवर्तनांक 4/3 तथा काँच का 3/2 है। जल के सापेक्ष काँच का अपवर्तनांक (n_gw) ज्ञात कीजिए।<div class="en-block"><strong>EN:</strong> Refractive indices of water and glass w.r.t. air are 4/3 and 3/2. Find the refractive index of glass w.r.t. water.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">सूत्र:</span> n_gw = n_g / n_w = (3/2) / (4/3) = (3/2) × (3/4) = <strong>9/8 = 1.125</strong><br>
+            <div class="ans-final">उत्तर: जल के सापेक्ष काँच का अपवर्तनांक = 9/8 = 1.125</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">Board PYQ • Virtual Magnification</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> एक उत्तल लेंस किसी सुई का वास्तविक तथा उल्टा प्रतिबिंब लेंस से 50 cm दूर बनाता है। यदि प्रतिबिंब का साइज सुई के साइज के बराबर है, तो सुई लेंस से कितनी दूर है तथा लेंस की क्षमता क्या है?<div class="en-block"><strong>EN:</strong> A convex lens forms a real, inverted, same-sized image of a needle at 50 cm from it. Find needle position and power of the lens.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <span class="step">समान आकार का वास्तविक प्रतिबिंब ⇒ वस्तु 2F पर है:</span> v = +50 cm ⇒ u = <strong>−50 cm</strong>, 2f = 50 cm ⇒ f = +25 cm = +0.25 m<br>
+            <span class="step">लेंस की क्षमता:</span> P = 100 / f(cm) = 100 / 25 = <strong>+4.0 D</strong><br>
+            <div class="ans-final">उत्तर: सुई 50 cm सामने (u = −50 cm) • लेंस की क्षमता P = +4.0 D</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & BOARD VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Viva-NCERT">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बिहार बोर्ड महत्वपूर्ण प्रश्नोत्तर (Conceptual &amp; Viva Q&amp;A)</h2>
+        <div class="en-sub">Bilingual Board Short &amp; Long Answers • Quick Oral Revision</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>अगली क्लास में अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="section-toolbar">
+        <div class="btn-row">
+          <button class="sbtn primary" onclick="toggleAllSols('c10Ch1Viva', true)">👁️ सभी उत्तर दिखाएं</button>
+          <button class="sbtn" onclick="toggleAllSols('c10Ch1Viva', false)">🙈 सभी उत्तर छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+        </div>
+        <button class="sbtn amber admin-only" onclick="openAddQaModal('c10Ch1Viva', false)">➕ नया Q&amp;A जोड़ें</button>
+      </div>
+
+      <div class="cards-stack" id="c10Ch1Viva">
+        <div class="qa-card">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">Board 2-Mark VVI</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> वास्तविक प्रतिबिंब (Real Image) तथा आभासी प्रतिबिंब (Virtual Image) में 3 मुख्य अंतर लिखें।<div class="en-block"><strong>EN:</strong> Write 3 key differences between a Real Image and a Virtual Image.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            (1) <strong>वास्तविक प्रतिबिंब</strong> किरणों के वास्तव में मिलने से बनता है, जबकि <strong>आभासी</strong> मिलती हुई प्रतीत होने से।<br>
+            (2) वास्तविक को <strong>पर्दे पर प्राप्त</strong> किया जा सकता है; आभासी को पर्दे पर नहीं।<br>
+            (3) वास्तविक सदैव <strong>उल्टा (Inverted)</strong> होता है; आभासी सदैव <strong>सीधा (Erect)</strong> होता है।
+            <div class="en-block"><strong>EN:</strong> Real image: rays actually meet, can be obtained on screen, always inverted. Virtual image: rays appear to meet, cannot be caught on screen, always erect.</div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Intext</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> बिना छुए आप समतल, अवतल तथा उत्तल दर्पण की पहचान कैसे करेंगे?<div class="en-block"><strong>EN:</strong> How will you distinguish between a plane, concave, and convex mirror without touching them?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            अपना चेहरा दर्पण के बहुत पास ले जाएं:<br>
+            • यदि प्रतिबिंब <strong>समान आकार व सीधा</strong> हो ⇒ <strong>समतल दर्पण</strong>।<br>
+            • यदि प्रतिबिंब <strong>बड़ा व सीधा</strong> दिखे ⇒ <strong>अवतल दर्पण</strong>।<br>
+            • यदि प्रतिबिंब <strong>छोटा व सीधा</strong> दिखे ⇒ <strong>उत्तल दर्पण</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">Board VVI</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> मोटरगाड़ियों की हेडलाइट तथा सर्चलाइट में अवतल दर्पण का उपयोग क्यों किया जाता है?<div class="en-block"><strong>EN:</strong> Why are concave mirrors used in vehicle headlights and searchlights?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            बल्ब को अवतल दर्पण के <strong>मुख्य फोकस (F)</strong> पर रखा जाता है। परावर्तन के बाद किरणें <strong>शक्तिशाली समानांतर प्रकाश पुंज (Parallel Beam)</strong> के रूप में बहुत दूर तक सड़क को रोशन करती हैं।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Conceptual</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> पानी में आंशिक रूप से डूबी पेंसिल मुड़ी हुई क्यों प्रतीत होती है?<div class="en-block"><strong>EN:</strong> Why does a pencil partly immersed in water appear bent at the water surface?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            <strong>प्रकाश के अपवर्तन</strong> के कारण! पानी (सघन माध्यम) के अंदर पेंसिल के सिरे से आने वाली किरणें वायु (विरल माध्यम) में प्रवेश करते समय <strong>अभिलंब से दूर हट जाती हैं</strong>, जिससे डूबा हुआ हिस्सा ऊपर उठा व मुड़ा हुआ दिखाई देता है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">NCERT Table Q</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> आपको केरोसिन (n = 1.44), तारपीन (n = 1.47) तथा जल (n = 1.33) दिए गए हैं। इनमें से किसमें प्रकाश सबसे अधिक तीव्र गति से चलता है?<div class="en-block"><strong>EN:</strong> You are given kerosene (1.44), turpentine (1.47) and water (1.33). In which of these does light travel fastest?</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            चूँकि <strong>v = c / n</strong> (अर्थात् v ∝ 1/n), जिसका अपवर्तनांक <strong>सबसे कम</strong> होगा उसमें चाल सबसे अधिक होगी। अतः <strong>जल (n = 1.33)</strong> में प्रकाश सबसे तेज़ चलेगा!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top"><div class="qa-q"><span class="qa-tag">Board 5-Mark Proof</span><button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> अवतल दर्पण के लिए सिद्ध कीजिए कि f = R/2 (या R = 2f) होता है।<div class="en-block"><strong>EN:</strong> Prove that f = R/2 (or R = 2f) for a concave mirror of small aperture.</div></div><button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">
+            (1) मुख्य अक्ष के समानांतर आपतित किरण AB परावर्तन के बाद फोकस F से गुजरती है। CM अभिलंब है।<br>
+            (2) परावर्तन नियम से ∠i = ∠r, तथा एकांतर कोण से ∠i = ∠MCF ⇒ <strong>∠r = ∠MCF</strong>।<br>
+            (3) अतः ΔMFC समद्विबाहु है ⇒ <strong>MF = FC</strong>।<br>
+            (4) छोटे द्वारक के लिए M ध्रुव P के निकट है ⇒ MF ≈ PF ⇒ <strong>PF = FC</strong>।<br>
+            (5) चूँकि PC = PF + FC = 2 PF ⇒ <strong>R = 2f</strong> (या <strong>f = R/2</strong>) सिद्ध हुआ!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NCERT 10 MCQs)</h2>
+        <div class="en-sub">Class 10 Ch 1: Light — Reflection &amp; Refraction • Interactive Quiz (Poll Mode Supported!)</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>चैप्टर समाप्त होने पर अनलॉक होगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-wrap" id="c10Ch1Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class10_ch1_light_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  // =========================================================================
+  // INTERACTIVE OPTICS LABS (SMART-TV SAFE CANVAS API)
+  // =========================================================================
+
+  function fitCanvas(cv, defH) {
+    const w = cv.clientWidth || 560;
+    const h = cv.clientHeight || defH || 225;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    return { ctx: cv.getContext('2d'), w, h };
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // ------ LAB 1: REFLECTION PROTRACTOR & SPHERICAL FOCUS ------
+  let rfMode = 'plane', rfPlaying = false, rfDir = 1;
+  function setRfMode(m) {
+    rfMode = m;
+    ['plane', 'conc', 'conv'].forEach(k => {
+      const b = document.getElementById('rfTab_' + k);
+      if (b) b.classList.toggle('active', (k === 'plane' && m === 'plane') || (k === 'conc' && m === 'concave') || (k === 'conv' && m === 'convex'));
+    });
+    drawRefSim();
+  }
+  function toggleRfPlay() {
+    rfPlaying = !rfPlaying;
+    const b = document.getElementById('rfPlayBtn');
+    b.textContent = rfPlaying ? '⏸ Pause' : '▶ Sweep';
+    b.className = 'sc-btn ' + (rfPlaying ? 'paused' : 'play');
+  }
+  function scrubRf(v) { document.getElementById('rfScrub').value = v; drawRefSim(); }
+  function stepRf(d) {
+    const s = document.getElementById('rfScrub');
+    s.value = Math.max(10, Math.min(80, Number(s.value) + d));
+    drawRefSim();
+  }
+  function drawRefSim() {
+    const cv = document.getElementById('refCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 225);
+    const deg = Number(document.getElementById('rfScrub').value);
+    const Rcm = Number(document.getElementById('rfRad').value);
+    const fcm = Rcm / 2;
+    document.getElementById('rfScrubLbl').textContent = '∠i = ' + deg + '°';
+    document.getElementById('rfRadVal').textContent = 'R = ' + Rcm + ' cm';
+    document.getElementById('rfI').textContent = deg + '°';
+    document.getElementById('rfR').textContent = deg + '°';
+    document.getElementById('rfF').textContent = fcm.toFixed(1) + ' cm';
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+
+    if (rfMode === 'plane') {
+      const cx = w * 0.5, my = h * 0.78;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(w * 0.12, my); ctx.lineTo(w * 0.88, my); ctx.stroke();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      for (let x = w * 0.14; x < w * 0.88; x += 12) {
+        ctx.beginPath(); ctx.moveTo(x, my + 2); ctx.lineTo(x - 7, my + 12); ctx.stroke();
+      }
+      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(cx, my); ctx.lineTo(cx, 22); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, my, 65, Math.PI, 0); ctx.stroke();
+      const rad = deg * Math.PI / 180, len = Math.min(w * 0.4, my - 24);
+      const ix = cx - len * Math.sin(rad), iy = my - len * Math.cos(rad);
+      const rx = cx + len * Math.sin(rad), ry = my - len * Math.cos(rad);
+      drawArrow(ctx, ix, iy, cx, my, '#facc15', 3);
+      drawArrow(ctx, cx, my, rx, ry, '#34d399', 3);
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, my, 42, -Math.PI / 2 - rad, -Math.PI / 2); ctx.stroke();
+      ctx.strokeStyle = '#34d399';
+      ctx.beginPath(); ctx.arc(cx, my, 48, -Math.PI / 2, -Math.PI / 2 + rad); ctx.stroke();
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('अभिलंब (Normal)', cx - 44, 16);
+      ctx.fillStyle = '#facc15'; ctx.fillText('आपतित किरण (i=' + deg + '°)', Math.max(10, ix - 20), Math.max(28, iy - 6));
+      ctx.fillStyle = '#34d399'; ctx.fillText('परावर्तित किरण (r=' + deg + '°)', Math.min(w - 145, rx - 35), Math.max(28, ry - 6));
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('समतल दर्पण (Plane Mirror)', cx - 72, my + 28);
+    } else {
+      const cy = h * 0.5, px = rfMode === 'concave' ? w * 0.72 : w * 0.52;
+      const scale = Math.min(w * 0.28 / 40, 5.2);
+      const rPx = Math.max(70, Rcm * scale), fPx = rPx / 2;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy); ctx.stroke();
+      const arcSpan = 0.52;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      if (rfMode === 'concave') {
+        const cxC = px - rPx;
+        ctx.beginPath(); ctx.arc(cxC, cy, rPx, -arcSpan, arcSpan); ctx.stroke();
+        const fx = px - fPx;
+        [ [px, 'P'], [fx, 'F'], [cxC, 'C'] ].forEach(([x, lbl]) => {
+          ctx.fillStyle = lbl === 'F' ? '#facc15' : '#38bdf8';
+          ctx.beginPath(); ctx.arc(x, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText(lbl, x - 4, cy + 18);
+        });
+        [-58, -32, 32, 58].forEach(dy => {
+          const hitX = cxC + Math.sqrt(Math.max(1, rPx * rPx - dy * dy));
+          drawArrow(ctx, 24, cy + dy, hitX, cy + dy, '#facc15', 2);
+          const dx = fx - hitX, ddy = cy - (cy + dy);
+          drawArrow(ctx, hitX, cy + dy, hitX + dx * 1.45, cy + dy + ddy * 1.45, '#34d399', 2);
+        });
+        ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('अवतल दर्पण: समानांतर किरणें वास्तविक फोकस F पर मिलती हैं (R = 2f)', 18, 20);
+      } else {
+        const cxC = px + rPx, fx = px + fPx;
+        ctx.beginPath(); ctx.arc(cxC, cy, rPx, Math.PI - arcSpan, Math.PI + arcSpan); ctx.stroke();
+        [ [px, 'P'], [fx, 'F'], [cxC, 'C'] ].forEach(([x, lbl]) => {
+          ctx.fillStyle = lbl === 'F' ? '#facc15' : '#38bdf8';
+          ctx.beginPath(); ctx.arc(x, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText(lbl, x - 4, cy + 18);
+        });
+        [-55, -28, 28, 55].forEach(dy => {
+          const hitX = cxC - Math.sqrt(Math.max(1, rPx * rPx - dy * dy));
+          drawArrow(ctx, 24, cy + dy, hitX, cy + dy, '#facc15', 2);
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250,204,21,0.5)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(fx, cy); ctx.lineTo(hitX, cy + dy); ctx.stroke(); ctx.restore();
+          const dx = hitX - fx, ddy = (cy + dy) - cy;
+          drawArrow(ctx, hitX, cy + dy, hitX + dx * 1.35, cy + dy + ddy * 1.35, '#34d399', 2);
+        });
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('उत्तल दर्पण: किरणें आभासी फोकस F से फैलती प्रतीत होती हैं (R = 2f)', 18, 20);
+      }
+    }
+  }
+
+  // ------ LAB 2: SPHERICAL MIRROR LIVE RAY-DIAGRAM STUDIO ------
+  let mrType = 'concave', mrPlaying = false, mrDir = -1;
+  function setMrType(t) {
+    mrType = t;
+    document.getElementById('mrTab_conc').classList.toggle('active', t === 'concave');
+    document.getElementById('mrTab_conv').classList.toggle('active', t === 'convex');
+    drawMirrorRay();
+  }
+  function toggleMrPlay() {
+    mrPlaying = !mrPlaying;
+    const b = document.getElementById('mrPlayBtn');
+    b.textContent = mrPlaying ? '⏸ Pause' : '▶ Slide Object';
+    b.className = 'sc-btn ' + (mrPlaying ? 'paused' : 'play');
+  }
+  function scrubMr(v) { document.getElementById('mrU').value = v; drawMirrorRay(); }
+  function stepMr(d) {
+    const s = document.getElementById('mrU');
+    s.value = Math.max(6, Math.min(54, Number(s.value) + d));
+    drawMirrorRay();
+  }
+  function drawMirrorRay() {
+    const cv = document.getElementById('mirrorRayCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 235);
+    const uAbs = Number(document.getElementById('mrU').value);
+    const fAbs = Number(document.getElementById('mrF').value);
+    const u = -uAbs, f = mrType === 'concave' ? -fAbs : fAbs;
+
+    document.getElementById('mrULbl').textContent = 'u = −' + uAbs + ' cm';
+    document.getElementById('mrFVal').textContent = 'f = ' + (f > 0 ? '+' : '−') + fAbs + ' cm';
+
+    let v, m, nat;
+    if (Math.abs(u - f) < 0.25) {
+      v = Infinity; m = Infinity; nat = 'अनंत (∞) पर • अत्यधिक बड़ा!';
+    } else {
+      v = (u * f) / (u - f);
+      m = -v / u;
+      const sz = Math.abs(m) > 1.05 ? 'बड़ा' : (Math.abs(m) < 0.95 ? 'छोटा' : 'समान आकार');
+      nat = (m < 0 ? 'वास्तविक, उल्टा, ' : 'आभासी, सीधा, ') + sz;
+    }
+    document.getElementById('mrV').textContent = isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(1) + ' cm' : '∞ (अनंत)';
+    document.getElementById('mrM').textContent = isFinite(m) ? (m > 0 ? '+' : '') + m.toFixed(2) + '×' : '∞';
+    document.getElementById('mrNat').textContent = nat;
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.56, px = w * 0.62, sc = Math.min(w * 0.52 / 56, 5.2);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(10, cy); ctx.lineTo(w - 10, cy); ctx.stroke();
+
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    if (mrType === 'concave') {
+      ctx.moveTo(px - 10, cy - 78); ctx.quadraticCurveTo(px + 10, cy, px - 10, cy + 78);
+    } else {
+      ctx.moveTo(px + 10, cy - 78); ctx.quadraticCurveTo(px - 10, cy, px + 10, cy + 78);
+    }
+    ctx.stroke();
+
+    const fx = px + f * sc, cxPt = px + 2 * f * sc;
+    ctx.font = 'bold 11px sans-serif';
+    [ [px, 'P', '#38bdf8'], [fx, 'F', '#facc15'], [cxPt, 'C', '#a78bfa'] ].forEach(([x, lbl, col]) => {
+      if (x > 8 && x < w - 8) {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, cy, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(lbl, x - 4, cy + 16);
+      }
+    });
+
+    const ox = px + u * sc, oh = 44;
+    drawArrow(ctx, ox, cy, ox, cy - oh, '#facc15', 3);
+    ctx.fillStyle = '#facc15'; ctx.fillText('वस्तु', ox - 12, cy - oh - 6);
+
+    drawArrow(ctx, ox, cy - oh, px, cy - oh, '#fb7185', 2);
+    if (isFinite(v)) {
+      const ix = px + v * sc;
+      const ih = Math.max(-85, Math.min(85, oh * m));
+      const clampedIx = Math.max(14, Math.min(w - 14, ix));
+      if (mrType === 'concave') {
+        const dx1 = fx - px, dy1 = cy - (cy - oh);
+        drawArrow(ctx, px, cy - oh, px + dx1 * 2.4, cy - oh + dy1 * 2.4, '#fb7185', 1.8);
+      } else {
+        const dx1 = px - fx, dy1 = (cy - oh) - cy;
+        drawArrow(ctx, px, cy - oh, px + dx1 * 1.8, cy - oh + dy1 * 1.8, '#fb7185', 1.8);
+      }
+      drawArrow(ctx, ox, cy - oh, px, cy, '#34d399', 2);
+      const dx2 = px - ox, dy2 = cy - (cy - oh);
+      drawArrow(ctx, px, cy, px - dx2 * 1.6, cy + dy2 * 1.6, '#34d399', 1.8);
+
+      if (v > 0) {
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250,204,21,0.65)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(px, cy - oh); ctx.lineTo(clampedIx, cy - ih); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(clampedIx, cy - ih); ctx.stroke();
+        ctx.restore();
+      }
+      if (ix > 10 && ix < w - 10) {
+        const imgCol = v > 0 ? '#38bdf8' : '#34d399';
+        if (v > 0) { ctx.save(); ctx.setLineDash([4, 3]); }
+        drawArrow(ctx, ix, cy, ix, cy - ih, imgCol, 3);
+        if (v > 0) ctx.restore();
+        ctx.fillStyle = imgCol;
+        ctx.fillText('प्रतिबिंब', ix - 18, ih >= 0 ? cy - ih - 6 : cy - ih + 14);
+      }
+    } else {
+      const dx1 = fx - px, dy1 = cy - (cy - oh);
+      drawArrow(ctx, px, cy - oh, px + dx1 * 2.8, cy - oh + dy1 * 2.8, '#fb7185', 2);
+      drawArrow(ctx, ox, cy - oh, px, cy, '#34d399', 2);
+      drawArrow(ctx, px, cy, px + dx1 * 2.8, cy + dy1 * 2.8, '#34d399', 2);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('समानांतर किरणें → अनंत (∞) पर प्रतिबिंब!', 18, 22);
+    }
+  }
+
+  // ------ LAB 3: MIRROR FORMULA v–u GRAPH & SIGN AUDIT ------
+  let mfType = 'concave', mfPlaying = false, mfDir = -1;
+  function setMfType(t) {
+    mfType = t;
+    document.getElementById('mfTab_conc').classList.toggle('active', t === 'concave');
+    document.getElementById('mfTab_conv').classList.toggle('active', t === 'convex');
+    drawMfSim();
+  }
+  function toggleMfPlay() {
+    mfPlaying = !mfPlaying;
+    const b = document.getElementById('mfPlayBtn');
+    b.textContent = mfPlaying ? '⏸ Pause' : '▶ Sweep u';
+    b.className = 'sc-btn ' + (mfPlaying ? 'paused' : 'play');
+  }
+  function scrubMf(v) { document.getElementById('mfU').value = v; drawMfSim(); }
+  function stepMf(d) {
+    const s = document.getElementById('mfU');
+    s.value = Math.max(5, Math.min(60, Number(s.value) + d));
+    drawMfSim();
+  }
+  function drawMfSim() {
+    const cv = document.getElementById('mfCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 225);
+    const uAbs = Number(document.getElementById('mfU').value);
+    const fAbs = Number(document.getElementById('mfF').value);
+    const objH = Number(document.getElementById('mfH').value);
+    const u = -uAbs, f = mfType === 'concave' ? -fAbs : fAbs;
+
+    document.getElementById('mfULbl').textContent = 'u = −' + uAbs + ' cm';
+    document.getElementById('mfFVal').textContent = 'f=' + (f > 0 ? '+' : '−') + fAbs;
+    document.getElementById('mfHVal').textContent = 'h=+' + objH + 'cm';
+
+    const nearF = Math.abs(u - f) < 0.3;
+    const v = nearF ? Infinity : (u * f) / (u - f);
+    const m = nearF ? Infinity : -v / u;
+    const hp = nearF ? Infinity : m * objH;
+
+    document.getElementById('mfV').textContent = isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(1) + ' cm' : '∞';
+    document.getElementById('mfM').textContent = isFinite(m) ? (m > 0 ? '+' : '') + m.toFixed(2) : '∞';
+    document.getElementById('mfHp').textContent = isFinite(hp) ? (hp > 0 ? '+' : '') + hp.toFixed(1) + ' cm' : '∞';
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+    const padL = 48, padR = 18, padT = 18, padB = 30;
+    const gw = w - padL - padR, gh = h - padT - padB;
+    const mapX = (ua) => padL + (ua / 65) * gw;
+    const mapY = (vv) => padT + ((40 - vv) / 100) * gh;
+
+    const y0 = mapY(0);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250,204,21,0.45)';
+    ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(w - padR, y0); ctx.stroke();
+    if (mfType === 'concave') {
+      const xf = mapX(fAbs);
+      ctx.strokeStyle = 'rgba(251,113,133,0.5)';
+      ctx.beginPath(); ctx.moveTo(xf, padT); ctx.lineTo(xf, h - padB); ctx.stroke();
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('|u|=f', xf + 3, padT + 12);
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    let started = false;
+    for (let ua = 2; ua <= 64; ua += 0.5) {
+      const uu = -ua;
+      if (Math.abs(uu - f) < 0.8) { started = false; continue; }
+      const vv = (uu * f) / (uu - f);
+      if (vv < -60 || vv > 40) { started = false; continue; }
+      const x = mapX(ua), y = mapY(vv);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    if (isFinite(v) && v >= -60 && v <= 40) {
+      const px = mapX(uAbs), py = mapY(v);
+      ctx.fillStyle = v > 0 ? '#34d399' : '#facc15';
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('(' + uAbs + ', ' + v.toFixed(1) + ')', Math.min(w - 92, px + 8), Math.max(padT + 12, py - 6));
+    }
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('v (+आभासी)', 6, padT + 10);
+    ctx.fillText('v=0', 18, y0 + 4);
+    ctx.fillText('v (−वास्तविक)', 4, h - padB - 4);
+    ctx.fillText('वस्तु दूरी |u| (cm) →', w * 0.44, h - 8);
+  }
+
+  // ------ LAB 4: SNELL'S LAW & GLASS SLAB ------
+  let snMode = 'interface', snPlaying = false, snDir = 1;
+  function setSnMode(m) {
+    snMode = m;
+    document.getElementById('snTab_intf').classList.toggle('active', m === 'interface');
+    document.getElementById('snTab_slab').classList.toggle('active', m === 'slab');
+    drawSnellSim();
+  }
+  function setSnPreset(val) { document.getElementById('snN').value = val; drawSnellSim(); }
+  function toggleSnPlay() {
+    snPlaying = !snPlaying;
+    const b = document.getElementById('snPlayBtn');
+    b.textContent = snPlaying ? '⏸ Pause' : '▶ Sweep ∠i';
+    b.className = 'sc-btn ' + (snPlaying ? 'paused' : 'play');
+  }
+  function scrubSn(v) { document.getElementById('snI').value = v; drawSnellSim(); }
+  function stepSn(d) {
+    const s = document.getElementById('snI');
+    s.value = Math.max(5, Math.min(80, Number(s.value) + d));
+    drawSnellSim();
+  }
+  function drawSnellSim() {
+    const cv = document.getElementById('snellCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 225);
+    const iDeg = Number(document.getElementById('snI').value);
+    const n = Number(document.getElementById('snN').value);
+    const iRad = iDeg * Math.PI / 180;
+    const rRad = Math.asin(Math.min(0.999, Math.sin(iRad) / n));
+    const rDeg = rRad * 180 / Math.PI;
+    const vMed = 3.0 / n;
+    const mName = n < 1.1 ? 'Air' : (n < 1.4 ? 'Water' : (n < 1.8 ? 'Glass' : 'Diamond'));
+
+    document.getElementById('snILbl').textContent = '∠i = ' + iDeg + '°';
+    document.getElementById('snNVal').textContent = 'n=' + n.toFixed(2) + ' (' + mName + ')';
+    document.getElementById('snR').textContent = rDeg.toFixed(1) + '°';
+    document.getElementById('snV').textContent = vMed.toFixed(2) + '×10⁸ m/s';
+    document.getElementById('snRatio').textContent = n.toFixed(2);
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+
+    if (snMode === 'interface') {
+      const cy = h * 0.48, cx = w * 0.5;
+      ctx.fillStyle = n > 2.0 ? 'rgba(167,139,250,0.22)' : 'rgba(56,189,248,0.22)';
+      ctx.fillRect(0, cy, w, h - cy);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx, 12); ctx.lineTo(cx, h - 12); ctx.stroke(); ctx.restore();
+      const L = Math.min(cy - 14, h - cy - 14) / Math.max(0.25, Math.cos(iRad));
+      const len1 = Math.min(L, w * 0.44);
+      const x1 = cx - len1 * Math.sin(iRad), y1 = cy - len1 * Math.cos(iRad);
+      const len2 = Math.min((h - cy - 14) / Math.cos(rRad), w * 0.44);
+      const x2 = cx + len2 * Math.sin(rRad), y2 = cy + len2 * Math.cos(rRad);
+      drawArrow(ctx, x1, y1, cx, cy, '#facc15', 3);
+      drawArrow(ctx, cx, cy, x2, y2, '#34d399', 3);
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('विरल माध्यम: वायु (n₁ = 1.00)', 14, 22);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('सघन माध्यम: ' + mName + ' (n₂ = ' + n.toFixed(2) + ')', 14, h - 12);
+      ctx.fillStyle = '#facc15'; ctx.fillText('∠i = ' + iDeg + '°', cx - 64, cy - 28);
+      ctx.fillStyle = '#34d399'; ctx.fillText('∠r = ' + rDeg.toFixed(1) + '°', cx + 10, cy + 44);
+    } else {
+      const topY = h * 0.28, botY = h * 0.72, slabH = botY - topY;
+      ctx.fillStyle = 'rgba(56,189,248,0.22)';
+      ctx.fillRect(w * 0.14, topY, w * 0.72, slabH);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.strokeRect(w * 0.14, topY, w * 0.72, slabH);
+
+      const xA = w * 0.36, inLen = 58;
+      const x0 = xA - inLen * Math.sin(iRad), y0 = topY - inLen * Math.cos(iRad);
+      const xB = xA + slabH * Math.tan(rRad);
+      const xC = xB + inLen * Math.sin(iRad), yC = botY + inLen * Math.cos(iRad);
+      const straightX = xA + (slabH + inLen * Math.cos(iRad)) * Math.tan(iRad);
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(xA, topY); ctx.lineTo(straightX, yC); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath(); ctx.moveTo(xA, topY - 34); ctx.lineTo(xA, topY + 38); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xB, botY - 34); ctx.lineTo(xB, botY + 38); ctx.stroke();
+      ctx.restore();
+
+      drawArrow(ctx, x0, y0, xA, topY, '#facc15', 3);
+      drawArrow(ctx, xA, topY, xB, botY, '#38bdf8', 3);
+      drawArrow(ctx, xB, botY, xC, yC, '#34d399', 3);
+
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('आपतित (∠i=' + iDeg + '°)', 14, 22);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('निर्गत किरण (∠e=' + iDeg + '° ∥ आपतित) • पार्श्व विस्थापन!', 14, h - 8);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText('काँच का स्लैब (n=' + n.toFixed(2) + ')', w * 0.62, topY + 24);
+    }
+  }
+
+  // ------ LAB 5: CONVEX & CONCAVE LENS LIVE RAY STUDIO ------
+  let lnType = 'convex', lnPlaying = false, lnDir = -1;
+  function setLnType(t) {
+    lnType = t;
+    document.getElementById('lnTab_conv').classList.toggle('active', t === 'convex');
+    document.getElementById('lnTab_conc').classList.toggle('active', t === 'concave');
+    drawLensRay();
+  }
+  function toggleLnPlay() {
+    lnPlaying = !lnPlaying;
+    const b = document.getElementById('lnPlayBtn');
+    b.textContent = lnPlaying ? '⏸ Pause' : '▶ Slide Object';
+    b.className = 'sc-btn ' + (lnPlaying ? 'paused' : 'play');
+  }
+  function scrubLn(v) { document.getElementById('lnU').value = v; drawLensRay(); }
+  function stepLn(d) {
+    const s = document.getElementById('lnU');
+    s.value = Math.max(6, Math.min(50, Number(s.value) + d));
+    drawLensRay();
+  }
+  function drawLensRay() {
+    const cv = document.getElementById('lensRayCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 235);
+    const uAbs = Number(document.getElementById('lnU').value);
+    const fAbs = Number(document.getElementById('lnF').value);
+    const u = -uAbs, f = lnType === 'convex' ? fAbs : -fAbs;
+
+    document.getElementById('lnULbl').textContent = 'u = −' + uAbs + ' cm';
+    document.getElementById('lnFVal').textContent = 'f = ' + (f > 0 ? '+' : '−') + fAbs + ' cm';
+
+    let v, m, nat;
+    if (Math.abs(u + f) < 0.25) {
+      v = Infinity; m = Infinity; nat = 'अनंत (∞) पर • अत्यधिक बड़ा!';
+    } else {
+      v = (u * f) / (u + f);
+      m = v / u;
+      const sz = Math.abs(m) > 1.05 ? 'बड़ा' : (Math.abs(m) < 0.95 ? 'छोटा' : 'समान आकार');
+      nat = (m < 0 ? 'वास्तविक, उल्टा, ' : 'आभासी, सीधा, ') + sz;
+    }
+    document.getElementById('lnV').textContent = isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(1) + ' cm' : '∞';
+    document.getElementById('lnM').textContent = isFinite(m) ? (m > 0 ? '+' : '') + m.toFixed(2) + '×' : '∞';
+    document.getElementById('lnNat').textContent = nat;
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.54, ox0 = w * 0.5, sc = Math.min(w * 0.44 / 52, 4.6);
+
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(10, cy); ctx.lineTo(w - 10, cy); ctx.stroke();
+
+    ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    if (lnType === 'convex') {
+      ctx.moveTo(ox0, cy - 76); ctx.quadraticCurveTo(ox0 + 18, cy, ox0, cy + 76);
+      ctx.quadraticCurveTo(ox0 - 18, cy, ox0, cy - 76);
+    } else {
+      ctx.moveTo(ox0 - 14, cy - 76); ctx.lineTo(ox0 + 14, cy - 76);
+      ctx.quadraticCurveTo(ox0 + 4, cy, ox0 + 14, cy + 76); ctx.lineTo(ox0 - 14, cy + 76);
+      ctx.quadraticCurveTo(ox0 - 4, cy, ox0 - 14, cy - 76);
+    }
+    ctx.fill(); ctx.stroke();
+
+    ctx.font = 'bold 10px sans-serif';
+    [ [ox0, 'O', '#e2e8f0'], [ox0 - fAbs * sc, 'F₁', '#facc15'], [ox0 - 2 * fAbs * sc, '2F₁', '#a78bfa'],
+      [ox0 + fAbs * sc, 'F₂', '#facc15'], [ox0 + 2 * fAbs * sc, '2F₂', '#a78bfa'] ].forEach(([x, lbl, col]) => {
+      if (x > 8 && x < w - 8) {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, cy, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(lbl, x - 7, cy + 15);
+      }
+    });
+
+    const obX = ox0 + u * sc, oh = 42;
+    drawArrow(ctx, obX, cy, obX, cy - oh, '#facc15', 3);
+    ctx.fillStyle = '#facc15'; ctx.fillText('वस्तु', obX - 12, cy - oh - 6);
+
+    drawArrow(ctx, obX, cy - oh, ox0, cy - oh, '#fb7185', 2);
+    const slopeO = oh / (ox0 - obX);
+    drawArrow(ctx, obX, cy - oh, w - 16, cy + slopeO * (w - 16 - ox0), '#34d399', 2);
+
+    if (isFinite(v)) {
+      const ix = ox0 + v * sc, ih = Math.max(-80, Math.min(80, oh * m));
+      if (lnType === 'convex') {
+        const f2x = ox0 + fAbs * sc;
+        const sl1 = (cy - (cy - oh)) / (f2x - ox0);
+        drawArrow(ctx, ox0, cy - oh, w - 16, cy - oh + sl1 * (w - 16 - ox0), '#fb7185', 1.8);
+      } else {
+        const f1x = ox0 - fAbs * sc;
+        const sl1 = ((cy - oh) - cy) / (ox0 - f1x);
+        drawArrow(ctx, ox0, cy - oh, w - 16, cy - oh + sl1 * (w - 16 - ox0), '#fb7185', 1.8);
+      }
+      if (v < 0) {
+        const clIx = Math.max(14, Math.min(w - 14, ix));
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250,204,21,0.65)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(ox0, cy - oh); ctx.lineTo(clIx, cy - ih); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox0, cy); ctx.lineTo(clIx, cy - ih); ctx.stroke();
+        ctx.restore();
+      }
+      if (ix > 10 && ix < w - 10) {
+        const col = v < 0 ? '#38bdf8' : '#34d399';
+        if (v < 0) { ctx.save(); ctx.setLineDash([4, 3]); }
+        drawArrow(ctx, ix, cy, ix, cy - ih, col, 3);
+        if (v < 0) ctx.restore();
+        ctx.fillStyle = col; ctx.fillText('प्रतिबिंब', ix - 16, ih >= 0 ? cy - ih - 6 : cy - ih + 14);
+      }
+    } else {
+      const f2x = ox0 + fAbs * sc, sl1 = oh / (f2x - ox0);
+      drawArrow(ctx, ox0, cy - oh, w - 16, cy - oh + sl1 * (w - 16 - ox0), '#fb7185', 2);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('समानांतर निर्गत किरणें → अनंत (∞) पर प्रतिबिंब!', 18, 22);
+    }
+  }
+
+  // ------ LAB 6: LENS POWER & COMBINATION OPTICAL BENCH ------
+  let pwPlaying = false, pwDir = 1;
+  function togglePwPlay() {
+    pwPlaying = !pwPlaying;
+    const b = document.getElementById('pwPlayBtn');
+    b.textContent = pwPlaying ? '⏸ Pause' : '▶ Sweep P₁';
+    b.className = 'sc-btn ' + (pwPlaying ? 'paused' : 'play');
+  }
+  function scrubPw(v) { document.getElementById('pwP1').value = v; drawPowSim(); }
+  function stepPw(d) {
+    const s = document.getElementById('pwP1');
+    s.value = Math.max(-5, Math.min(5, Number(s.value) + d));
+    drawPowSim();
+  }
+  function setPwPreset(p1, p2) {
+    document.getElementById('pwP1').value = p1;
+    document.getElementById('pwP2').value = p2;
+    drawPowSim();
+  }
+  function drawPowSim() {
+    const cv = document.getElementById('powCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 225);
+    const p1 = Number(document.getElementById('pwP1').value);
+    const p2 = Number(document.getElementById('pwP2').value);
+    const pNet = p1 + p2;
+
+    document.getElementById('pwP1Lbl').textContent = 'P₁ = ' + (p1 >= 0 ? '+' : '') + p1.toFixed(1) + ' D';
+    document.getElementById('pwP2Val').textContent = 'P₂ = ' + (p2 >= 0 ? '+' : '') + p2.toFixed(1) + ' D';
+    document.getElementById('pwNet').textContent = (pNet >= 0 ? '+' : '') + pNet.toFixed(1) + ' D';
+    document.getElementById('pwF').textContent = Math.abs(pNet) < 0.05 ? '∞ (समतल प्लेट)' : (pNet > 0 ? '+' : '') + (100 / pNet).toFixed(1) + ' cm';
+    document.getElementById('pwType').textContent = Math.abs(pNet) < 0.05 ? 'समतल काँच (0 D)' : (pNet > 0 ? 'अभिसारी (Convex)' : 'अपसारी (Concave)');
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.5, lx = w * 0.42;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.stroke();
+
+    const drawMiniLens = (x, p, col) => {
+      if (Math.abs(p) < 0.05) return;
+      ctx.fillStyle = col; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (p > 0) {
+        ctx.moveTo(x, cy - 68); ctx.quadraticCurveTo(x + 14, cy, x, cy + 68);
+        ctx.quadraticCurveTo(x - 14, cy, x, cy - 68);
+      } else {
+        ctx.moveTo(x - 9, cy - 68); ctx.lineTo(x + 9, cy - 68);
+        ctx.quadraticCurveTo(x + 2, cy, x + 9, cy + 68); ctx.lineTo(x - 9, cy + 68);
+        ctx.quadraticCurveTo(x - 2, cy, x - 9, cy - 68);
+      }
+      ctx.fill(); ctx.stroke();
+    };
+    drawMiniLens(lx - 8, p1, 'rgba(56,189,248,0.28)');
+    drawMiniLens(lx + 10, p2, 'rgba(167,139,250,0.28)');
+
+    [-52, -26, 26, 52].forEach(dy => {
+      drawArrow(ctx, 22, cy + dy, lx, cy + dy, '#facc15', 2);
+      if (Math.abs(pNet) < 0.05) {
+        drawArrow(ctx, lx, cy + dy, w - 20, cy + dy, '#34d399', 2);
+      } else if (pNet > 0) {
+        const fPx = Math.max(40, Math.min(w - lx - 24, 240 / pNet));
+        const fx = lx + fPx;
+        const dx = fx - lx, ddy = cy - (cy + dy);
+        drawArrow(ctx, lx, cy + dy, lx + dx * 1.35, cy + dy + ddy * 1.35, '#34d399', 2);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(fx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 11px sans-serif'; ctx.fillText('F_net', fx - 14, cy + 18);
+      } else {
+        const fPx = Math.max(40, Math.min(lx - 24, 240 / Math.abs(pNet)));
+        const fx = lx - fPx;
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(fx, cy); ctx.lineTo(lx, cy + dy); ctx.stroke(); ctx.restore();
+        const dx = lx - fx, ddy = (cy + dy) - cy;
+        drawArrow(ctx, lx, cy + dy, lx + dx * 1.5, cy + dy + ddy * 1.5, '#fb7185', 2);
+        ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(fx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 11px sans-serif'; ctx.fillText('F_net', fx - 14, cy + 18);
+      }
+    });
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('P_net = (' + (p1>=0?'+':'') + p1.toFixed(1) + ') + (' + (p2>=0?'+':'') + p2.toFixed(1) + ') = ' + (pNet>=0?'+':'') + pNet.toFixed(1) + ' D', 16, 20);
+  }
+
+  // ------ LAB 7 (SLIDE 8): APPARENT DEPTH (COIN IN BUCKET) ------
+  function drawAppDepth() {
+    const cv = document.getElementById('appDepthCanvas'); if (!cv) return;
+    const { ctx, w, h } = fitCanvas(cv, 230);
+    const hReal = Number(document.getElementById('adH').value);
+    const n = Number(document.getElementById('adN').value);
+    const hApp = hReal / n, shift = hReal - hApp;
+    document.getElementById('adHVal').textContent = hReal + ' cm';
+    document.getElementById('adNVal').textContent = n.toFixed(2) + (n < 1.05 ? ' (Air)' : (n < 1.4 ? ' (Water)' : ' (Dense)'));
+    document.getElementById('adApp').textContent = hApp.toFixed(1) + ' cm';
+    document.getElementById('adShift').textContent = shift.toFixed(1) + ' cm';
+
+    ctx.fillStyle = '#070f1f'; ctx.fillRect(0, 0, w, h);
+    const surfY = h * 0.34, botY = h * 0.88, tankH = botY - surfY;
+    const coinX = w * 0.36;
+    const appY = surfY + tankH / n;
+
+    ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fillRect(w * 0.12, surfY, w * 0.76, tankH);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.12, surfY - 8); ctx.lineTo(w * 0.12, botY); ctx.lineTo(w * 0.88, botY); ctx.lineTo(w * 0.88, surfY - 8);
+    ctx.stroke();
+    ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(w * 0.12, surfY); ctx.lineTo(w * 0.88, surfY); ctx.stroke();
+
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(coinX, botY - 5, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(52,211,153,0.75)'; ctx.beginPath(); ctx.ellipse(coinX, appY - 4, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+    const hitX = coinX + 54, eyeX = coinX + 115, eyeY = 26;
+    drawArrow(ctx, coinX, botY - 6, hitX, surfY, '#facc15', 2.2);
+    drawArrow(ctx, hitX, surfY, eyeX, eyeY, '#34d399', 2.2);
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(hitX, surfY); ctx.lineTo(coinX, appY - 4); ctx.stroke(); ctx.restore();
+
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('👁️', eyeX - 6, eyeY + 4);
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillStyle = '#facc15'; ctx.fillText('असली सिक्का (' + hReal + ' cm)', coinX + 24, botY - 4);
+    ctx.fillStyle = '#34d399'; ctx.fillText('आभासी सिक्का (' + hApp.toFixed(1) + ' cm)', coinX + 24, appY);
+    ctx.fillStyle = '#fb7185'; ctx.fillText('↑ Shift = ' + shift.toFixed(1) + ' cm', w * 0.14, (appY + botY) * 0.5);
+  }
+
+  // ------ MASTER ANIMATION LOOP ------
+  function animLoop() {
+    if (rfPlaying) {
+      const s = document.getElementById('rfScrub');
+      let v = Number(s.value) + rfDir * 0.6;
+      if (v >= 80) { v = 80; rfDir = -1; } else if (v <= 10) { v = 10; rfDir = 1; }
+      s.value = Math.round(v); drawRefSim();
+    }
+    if (mrPlaying) {
+      const s = document.getElementById('mrU');
+      let v = Number(s.value) + mrDir * 0.35;
+      if (v >= 54) { v = 54; mrDir = -1; } else if (v <= 6) { v = 6; mrDir = 1; }
+      s.value = Math.round(v); drawMirrorRay();
+    }
+    if (mfPlaying) {
+      const s = document.getElementById('mfU');
+      let v = Number(s.value) + mfDir * 0.35;
+      if (v >= 60) { v = 60; mfDir = -1; } else if (v <= 5) { v = 5; mfDir = 1; }
+      s.value = Math.round(v); drawMfSim();
+    }
+    if (snPlaying) {
+      const s = document.getElementById('snI');
+      let v = Number(s.value) + snDir * 0.5;
+      if (v >= 80) { v = 80; snDir = -1; } else if (v <= 5) { v = 5; snDir = 1; }
+      s.value = Math.round(v); drawSnellSim();
+    }
+    if (lnPlaying) {
+      const s = document.getElementById('lnU');
+      let v = Number(s.value) + lnDir * 0.35;
+      if (v >= 50) { v = 50; lnDir = -1; } else if (v <= 6) { v = 6; lnDir = 1; }
+      s.value = Math.round(v); drawLensRay();
+    }
+    if (pwPlaying) {
+      const s = document.getElementById('pwP1');
+      let v = Number(s.value) + pwDir * 0.08;
+      if (v >= 5) { v = 5; pwDir = -1; } else if (v <= -5) { v = -5; pwDir = 1; }
+      s.value = (Math.round(v * 2) / 2).toFixed(1); drawPowSim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ------ 10-MCQ BIHAR BOARD + NCERT QUIZ ------
+  const c10Ch1QuizData = [
+    { q: "निम्न में से कौन-सा पदार्थ लेंस बनाने के लिए प्रयुक्त नहीं किया जा सकता? [NCERT]", opts: ["जल", "काँच", "प्लास्टिक", "मिट्टी (Clay)"], ans: 3, exp: "मिट्टी अपारदर्शी (Opaque) होती है, इससे प्रकाश आर-पार नहीं जा सकता।" },
+    { q: "किसी बिंब का अवतल दर्पण द्वारा बना प्रतिबिंब आभासी, सीधा तथा बिंब से बड़ा पाया गया। वस्तु की स्थिति कहाँ होनी चाहिए? [NCERT VVI]", opts: ["मुख्य फोकस तथा वक्रता केंद्र के बीच", "वक्रता केंद्र पर", "वक्रता केंद्र से परे", "दर्पण के ध्रुव तथा मुख्य फोकस के बीच"], ans: 3, exp: "अवतल दर्पण में केवल P तथा F के बीच वस्तु रखने पर ही आभासी, सीधा व बड़ा प्रतिबिंब बनता है।" },
+    { q: "किसी बिंब का वास्तविक तथा समान साइज का प्रतिबिंब प्राप्त करने के लिए बिंब को उत्तल लेंस के सामने कहाँ रखें? [NCERT]", opts: ["लेंस के मुख्य फोकस पर", "फोकस दूरी की दोगुनी दूरी (2F₁) पर", "अनंत पर", "प्रकाशिक केंद्र व फोकस के बीच"], ans: 1, exp: "उत्तल लेंस में 2F₁ पर वस्तु रखने से 2F₂ पर समान आकार का वास्तविक व उल्टा प्रतिबिंब बनता है।" },
+    { q: "गोलीय दर्पण की फोकस दूरी (f) तथा वक्रता त्रिज्या (R) के बीच सही संबंध है: [Bihar Board]", opts: ["R = f/2", "f = 2R", "f = R/2", "f = R"], ans: 2, exp: "फोकस दूरी वक्रता त्रिज्या की आधी होती है: f = R/2 (या R = 2f)।" },
+    { q: "किसी गोलीय दर्पण तथा किसी पतले गोलीय लेंस दोनों की फोकस दूरियाँ −15 cm हैं। दर्पण तथा लेंस संभवतः हैं: [NCERT]", opts: ["दोनों अवतल", "दोनों उत्तल", "दर्पण अवतल तथा लेंस उत्तल", "दर्पण उत्तल तथा लेंस अवतल"], ans: 0, exp: "नयी कार्तीय चिह्न परिपाटी में अवतल दर्पण और अवतल लेंस दोनों की फोकस दूरी ऋणात्मक (−) होती है।" },
+    { q: "वाहनों में पश्च-दृश्य (Side Mirror) के रूप में किस दर्पण का उपयोग होता है? [Bihar Board]", opts: ["अवतल दर्पण", "उत्तल दर्पण", "समतल दर्पण", "परवलयिक दर्पण"], ans: 1, exp: "उत्तल दर्पण सदैव सीधा प्रतिबिंब और बहुत बड़ा दृष्टि क्षेत्र (Wide Field of View) देता है।" },
+    { q: "लेंस की क्षमता का SI मात्रक क्या है? [Bihar Board VVI]", opts: ["मीटर (m)", "सेंटीमीटर (cm)", "डायोप्टर (D)", "वाट (W)"], ans: 2, exp: "लेंस की क्षमता P = 1/f(m) का SI मात्रक डायोप्टर (D = m⁻¹) है।" },
+    { q: "निर्वात में प्रकाश की चाल कितनी होती है? [Bihar Board]", opts: ["3 × 10⁶ m/s", "3 × 10⁸ m/s", "3 × 10⁸ km/s", "2 × 10⁸ m/s"], ans: 1, exp: "निर्वात/वायु में प्रकाश की चाल c = 3 × 10⁸ m/s (= 3 लाख km/s) होती है।" },
+    { q: "सबसे अधिक अपवर्तनांक (2.42) निम्न में से किस पदार्थ का होता है? [NCERT]", opts: ["जल", "काँच", "बर्फ", "हीरा (Diamond)"], ans: 3, exp: "हीरे का अपवर्तनांक सबसे अधिक (2.42) है, इसलिए इसमें प्रकाश की चाल सबसे कम होती है।" },
+    { q: "यदि किसी उत्तल लेंस की फोकस दूरी +50 cm है, तो उसकी क्षमता होगी: [Bihar Board]", opts: ["+2 D", "−2 D", "+0.5 D", "+5 D"], ans: 0, exp: "P = 100 / f(cm) = 100 / (+50) = +2 D।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawRefSim, 40);
+    if (idx === 1) setTimeout(drawMirrorRay, 40);
+    if (idx === 2) setTimeout(drawMfSim, 40);
+    if (idx === 3) setTimeout(drawSnellSim, 40);
+    if (idx === 4) setTimeout(drawLensRay, 40);
+    if (idx === 5) setTimeout(drawPowSim, 40);
+    if (idx === 7) setTimeout(drawAppDepth, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawRefSim();
+  drawMirrorRay();
+  drawMfSim();
+  drawSnellSim();
+  drawLensRay();
+  drawPowSim();
+  drawAppDepth();
+  buildQuiz('c10Ch1Quiz', c10Ch1QuizData);
+  animLoop();
+</script>
+</body>
+</html>
