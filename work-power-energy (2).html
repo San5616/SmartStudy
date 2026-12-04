@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Ch 4: कार्य, ऊर्जा और शक्ति (Work, Power &amp; Energy) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 58px; display: block; margin: 0 auto 3px; }
+  .v-card .v-ico { font-size: 1.55rem; line-height: 1.1; display: block; margin-bottom: 2px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(250,204,21,0.14), rgba(56,189,248,0.11));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .speed-row {
+    display: inline-flex; gap: 4px; align-items: center;
+  }
+  .spd-btn {
+    padding: 3px 7px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .spd-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+
+  .dev-board {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+  }
+  @media (max-width: 560px) { .dev-board { grid-template-columns: repeat(2, 1fr); } }
+  .dev-btn {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 8px 6px; text-align: center; cursor: pointer; color: var(--text);
+    font-family: inherit; transition: all 0.16s ease;
+  }
+  .dev-btn:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .dev-btn.active {
+    background: linear-gradient(135deg, rgba(250,204,21,0.22), rgba(16,185,129,0.2));
+    border-color: var(--yellow); box-shadow: 0 0 14px rgba(250,204,21,0.35);
+  }
+  .dev-btn .d-ico { font-size: 1.55rem; display: block; }
+  .dev-btn strong { display: block; font-size: 0.8rem; color: var(--cyan); }
+  .dev-btn small { display: block; font-size: 0.69rem; color: var(--muted); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; }
+  .app-tile {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 6px 7px; text-align: center; cursor: pointer; transition: all 0.15s;
+  }
+  .app-tile.on { border-color: var(--amber); background: rgba(245,158,11,0.16); }
+  .app-tile .name { font-weight: 800; font-size: 0.78rem; color: var(--text); }
+  .app-tile .watt { font-size: 0.71rem; color: var(--cyan); font-weight: 700; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .rev-card {
+    background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--cyan);
+    border-radius: 15px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .rev-card.amber { border-top-color: var(--amber); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 1.04rem; color: var(--yellow); margin-bottom: 8px; }
+  .rev-card li { margin-bottom: 5px; font-size: 0.94rem; line-height: 1.48; }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:#06b6d4">⚡ कार्य, ऊर्जा और शक्ति (Work, Power &amp; Energy)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: WORK (कार्य) ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: कार्य">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: कार्य क्या है? — वैज्ञानिक संकल्पना व प्रकार (Work &amp; Its Types)</h2>
+        <div class="en-sub">Scientific Concept of Work • W = F · s · cos θ • Positive (0°), Zero (90° Coolie) &amp; Negative (180°) Work</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: W = F · s · cos θ | SI मात्रक: जूल (1 J = 1 N·m) | अदिश राशि</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.1 कार्य की वैज्ञानिक परिभाषा व 2 आवश्यक शर्तें (F ≠ 0 तथा s ≠ 0)" data-subtopic-id="wpe_1_1">
+            <span class="box-tag">⚙️ कार्य की वैज्ञानिक संकल्पना (Scientific Work) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>विज्ञान में कार्य तभी माना जाता है जब <strong>दोनों शर्तें</strong> एक साथ पूरी हों:</p>
+            <ul>
+              <li><strong>शर्त 1:</strong> वस्तु पर कोई <strong>बल (F)</strong> लगना चाहिए।</li>
+              <li><strong>शर्त 2:</strong> वस्तु बल की दिशा में कुछ <strong>विस्थापित (s)</strong> होनी चाहिए।</li>
+            </ul>
+            <div class="tip-pill"><strong>💡 याद रखें:</strong> किसी दीवार को धक्का देकर थक जाने या घंटों किताब लेकर खड़े रहने पर विस्थापन <strong>s = 0</strong> होता है, अतः विज्ञान में कार्य <strong>शून्य (0 J)</strong> है!</div>
+            <div class="en-block"><strong>Scientific Work:</strong> Two conditions must hold simultaneously: (1) A force F acts on the object, and (2) The object gets displaced (s ≠ 0) in the direction of force.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.2 कार्य का सूत्र (W = F·s·cos θ), SI मात्रक जूल (1 J) व अदिश राशि" data-subtopic-id="wpe_1_2">
+            <span class="box-tag">📐 सूत्र व 1 जूल की परिभाषा (Formula &amp; 1 Joule) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">W = F · s · cos θ &nbsp;|&nbsp; 1 J = 1 N × 1 m</div>
+            <ul>
+              <li><strong>1 जूल (1 J):</strong> जब <strong>1 N</strong> बल किसी वस्तु को बल की दिशा में <strong>1 m</strong> विस्थापित करे, तो किया गया कार्य 1 जूल होता है।</li>
+              <li><strong>राशि प्रकार:</strong> कार्य एक <strong>अदिश राशि (Scalar)</strong> है — इसमें केवल परिमाण होता है, दिशा नहीं।</li>
+            </ul>
+            <div class="en-block"><strong>Formula:</strong> W = F·s·cos θ. SI unit is <strong>Joule (J)</strong>. 1 J = work done by 1 N force displacing an object by 1 m along its direction. Work is a scalar quantity.</div>
+          </div>
+
+          <div class="box example" data-subtopic="4.3 कार्य के 3 प्रकार: धनात्मक (0°), शून्य (90° कुली) तथा ऋणात्मक (180° घर्षण)" data-subtopic-id="wpe_1_3">
+            <span class="box-tag">🎯 कार्य के 3 प्रकार — विज़ुअल चार्ट (3 Types of Work) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip">
+              <div class="v-card" style="border-color:var(--green);">
+                <svg viewBox="0 0 120 56">
+                  <rect x="34" y="22" width="38" height="24" rx="5" fill="#10b981"/>
+                  <line x1="74" y1="30" x2="108" y2="30" stroke="#4ade80" stroke-width="3"/>
+                  <polygon points="112,30 103,25 103,35" fill="#4ade80"/>
+                  <line x1="34" y1="50" x2="102" y2="50" stroke="#38bdf8" stroke-width="2.2"/>
+                  <polygon points="106,50 98,46 98,54" fill="#38bdf8"/>
+                  <text x="53" y="38" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">0°</text>
+                </svg>
+                <strong style="color:var(--green);">धनात्मक (+ve)</strong>
+                F व s एक ही दिशा (ट्रॉली धकेलना)
+              </div>
+              <div class="v-card" style="border-color:var(--cyan);">
+                <svg viewBox="0 0 120 56">
+                  <rect x="44" y="24" width="32" height="20" rx="4" fill="#0ea5e9"/>
+                  <line x1="60" y1="24" x2="60" y2="6" stroke="#fde047" stroke-width="3"/>
+                  <polygon points="60,2 55,10 65,10" fill="#fde047"/>
+                  <line x1="44" y1="50" x2="102" y2="50" stroke="#38bdf8" stroke-width="2.2"/>
+                  <polygon points="106,50 98,46 98,54" fill="#38bdf8"/>
+                  <text x="60" y="38" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">90°</text>
+                </svg>
+                <strong style="color:var(--cyan);">शून्य (0 J)</strong>
+                F ⊥ s (सिर पर बोझ लिए कुली)
+              </div>
+              <div class="v-card" style="border-color:var(--coral);">
+                <svg viewBox="0 0 120 56">
+                  <rect x="46" y="22" width="38" height="24" rx="5" fill="#f43f5e"/>
+                  <line x1="44" y1="30" x2="12" y2="30" stroke="#fb7185" stroke-width="3"/>
+                  <polygon points="8,30 17,25 17,35" fill="#fb7185"/>
+                  <line x1="46" y1="50" x2="106" y2="50" stroke="#38bdf8" stroke-width="2.2"/>
+                  <polygon points="110,50 102,46 102,54" fill="#38bdf8"/>
+                  <text x="65" y="38" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">180°</text>
+                </svg>
+                <strong style="color:var(--coral);">ऋणात्मक (−ve)</strong>
+                F व s विपरीत (ब्रेक / घर्षण बल)
+              </div>
+            </div>
+            <div class="en-block"><strong>Positive (0°):</strong> Force along motion. <strong>Zero (90°):</strong> Coolie walking horizontally (cos 90° = 0). <strong>Negative (180°):</strong> Friction / brakes opposing motion.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎬 3D Rotatable Work Arena (Drag 3D View!)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="wPre0" onclick="setWorkPreset(0)">👦 +ve (0°)</button>
+              <button class="sim-tab" id="wPre90" onclick="setWorkPreset(90)">🧳 Coolie (90°)</button>
+              <button class="sim-tab" id="wPre180" onclick="setWorkPreset(180)">🚗 Brake (180°)</button>
+            </div>
+          </div>
+          <canvas id="workCanvas" class="sim-canvas" style="height:245px;cursor:grab;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="wPlayBtn" onclick="toggleWPlay()">⏸ Pause</button>
+            <button class="sc-btn" onclick="stepW(-10)">⏮</button>
+            <input type="range" id="wScrub" class="sc-range" min="0" max="100" step="1" value="35" oninput="scrubW(this.value)">
+            <button class="sc-btn" onclick="stepW(10)">⏭</button>
+            <div class="speed-row">
+              <button class="spd-btn" id="wSpd025" onclick="setWSpd(0.25)">0.25x</button>
+              <button class="spd-btn" id="wSpd05" onclick="setWSpd(0.5)">0.5x</button>
+              <button class="spd-btn active" id="wSpd1" onclick="setWSpd(1)">1x</button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>बल F (Newton):</label><input type="range" id="wF" min="5" max="50" step="5" value="20" oninput="drawWorkSim()"><span class="val-pill" id="wFVal">20 N</span></div>
+            <div class="ctrl-row"><label>कोण θ (F व s के बीच):</label><input type="range" id="wAng" min="0" max="180" step="15" value="0" oninput="drawWorkSim()"><span class="val-pill" id="wAngVal">0°</span></div>
+            <div class="ctrl-row"><label>🔄 3D कैमरा झुकाव (Tilt):</label><input type="range" id="wTilt" min="-26" max="26" step="2" value="10" oninput="drawWorkSim()"><span class="val-pill" id="wTiltVal">10° 3D</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>विस्थापन s</small><strong id="wSOut" style="color:var(--cyan)">3.5 m</strong></div>
+            <div class="readout-item"><small>किया गया कार्य W</small><strong id="wWOut" style="color:var(--green)">+70.0 J</strong></div>
+            <div class="readout-item"><small>कार्य प्रकार</small><strong id="wTypeOut" style="color:var(--yellow)">धनात्मक (+)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>W = F · s · cos θ</strong> (SI मात्रक = <strong>जूल, J</strong>; अदिश राशि)। <strong>0° ⇒ धनात्मक</strong>, <strong>90° (कुली) ⇒ शून्य (0 J)</strong>, <strong>180° (घर्षण) ⇒ ऋणात्मक</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 1 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>धनात्मक, ऋणात्मक और शून्य कार्य के 2-2 दैनिक उदाहरण लिखें।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box"><strong>उत्तर:</strong> धनात्मक — ट्रॉली धकेलना, गेंद गिरना; ऋणात्मक — ब्रेक/घर्षण बल, गेंद ऊपर फेंकने पर गुरुत्व; शून्य — सिर पर बोझ लिए क्षैतिज चलना, वृत्तीय गति में अभिकेंद्र बल।</div>
+              <div class="en-block">Write 2 daily-life examples each of positive, negative, and zero work.</div>
+            </li>
+            <li>एक 15 N बल किसी बॉक्स को अपनी दिशा में 6 m खिसकाता है। किया गया कार्य ज्ञात करें।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box"><strong>उत्तर:</strong> W = F × s = 15 × 6 = <strong>90 J</strong>।</div>
+              <div class="en-block">A 15 N force moves a box by 6 m in its direction. Find work done.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: KINETIC ENERGY (गतिज ऊर्जा) ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: गतिज ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: ऊर्जा और गतिज ऊर्जा (Energy &amp; Kinetic Energy = ½mv²)</h2>
+        <div class="en-sub">Capacity to Do Work • KE Examples (Cheetah, Car, Football, River) • Derivation of KE = ½mv² • 2v ⇒ 4× KE Rule</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: KE = ½mv² | वेग 2× ⇒ KE = 4× | वेग 3× ⇒ KE = 9× | W = ΔKE</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.4 ऊर्जा की परिभाषा, SI मात्रक (जूल) व गतिज ऊर्जा के दैनिक उदाहरण" data-subtopic-id="wpe_2_1">
+            <span class="box-tag">⚡ ऊर्जा व गतिज ऊर्जा (Kinetic Energy) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>ऊर्जा:</strong> कार्य करने की क्षमता को <strong>ऊर्जा</strong> कहते हैं (SI मात्रक = <strong>जूल, J</strong>; 1 kJ = 1000 J)।<br>
+            <strong>गतिज ऊर्जा (KE):</strong> किसी वस्तु में उसकी <strong>गति (Motion)</strong> के कारण निहित ऊर्जा।</p>
+            <div class="visual-strip four">
+              <div class="v-card"><span class="v-ico">🐆</span><strong>दौड़ता चीता</strong>तेज़ गति = उच्च KE</div>
+              <div class="v-card"><span class="v-ico">🏎️</span><strong>चलती कार</strong>भारी + तेज़ = विशाल KE</div>
+              <div class="v-card"><span class="v-ico">⚽</span><strong>लुढ़कती गेंद</strong>किक से मिली KE</div>
+              <div class="v-card"><span class="v-ico">🌊</span><strong>बहता जल</strong>टरबाइन घुमाता है</div>
+            </div>
+            <div class="en-block"><strong>Energy:</strong> Capacity to do work (SI unit: Joule). <strong>Kinetic Energy</strong> is energy possessed due to motion (e.g. sprinting cheetah, speeding car, rolling football, flowing water).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.5 गतिज ऊर्जा का सूत्र व्युत्पत्ति (KE = ½mv²) — 5-Mark Board Derivation" data-subtopic-id="wpe_2_2">
+            <span class="box-tag">📐 सूत्र व्युत्पत्ति (KE = ½mv² Derivation — Exam VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">KE = ½ m v² &nbsp;|&nbsp; W = ½ m(v² − u²)</div>
+            <ul>
+              <li>विराम (u = 0) से m द्रव्यमान पर F = ma बल लगाने पर s दूरी बाद वेग v होता है।</li>
+              <li>गति के तीसरे समीकरण से: v² − 0 = 2as ⇒ s = frac(v²,2a)।</li>
+              <li>अतः कार्य W = F × s = (ma) × frac(v²,2a) = ½mv² = KE ✓</li>
+            </ul>
+            <div class="en-block">Starting from rest (u = 0), W = F·s = (ma)·(v²/2a) = ½mv². Work done equals change in KE: W = ½m(v² − u²).</div>
+          </div>
+
+          <div class="box example" data-subtopic="4.6 द्रव्यमान (m) व वेग (v) का KE पर प्रभाव — वेग दोगुना तो KE चार गुना!" data-subtopic-id="wpe_2_3">
+            <span class="box-tag">🚀 सुपर-ट्रिक: वेग 2× करने पर KE 4× क्यों? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="tip-pill"><strong>💡 याद रखें (Board MCQ):</strong> चूँकि KE ∝ v² है —<br>
+            • वेग <strong>दोगुना (2v)</strong> करने पर KE <strong>4 गुना</strong> हो जाती है!<br>
+            • वेग <strong>तिगुना (3v)</strong> करने पर KE <strong>9 गुना</strong> और <strong>आधा (v/2)</strong> करने पर <strong>¼</strong> रह जाती है!</div>
+            <div class="en-block">Since KE ∝ v², doubling velocity makes KE <strong>4 times</strong>; tripling velocity makes KE <strong>9 times</strong>; halving makes it <strong>one-fourth</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏎️ 3D Kinetic Energy &amp; Block Impact Track</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="kSprCar" onclick="setKeSprite('car')">🏎️ Car</button>
+              <button class="sim-tab" id="kSprChe" onclick="setKeSprite('cheetah')">🐆 Cheetah</button>
+              <button class="sim-tab" id="kSprBall" onclick="setKeSprite('ball')">⚽ Ball</button>
+            </div>
+          </div>
+          <canvas id="keCanvas" class="sim-canvas" style="height:240px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="kPlayBtn" onclick="launchKeSim()">🚀 Launch</button>
+            <button class="sc-btn" onclick="stepKe(-8)">⏮</button>
+            <input type="range" id="kScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubKe(this.value)">
+            <button class="sc-btn" onclick="stepKe(8)">⏭</button>
+            <div class="speed-row">
+              <button class="spd-btn" id="kSpd025" onclick="setKSpd(0.25)">0.25x</button>
+              <button class="spd-btn" id="kSpd05" onclick="setKSpd(0.5)">0.5x</button>
+              <button class="spd-btn active" id="kSpd1" onclick="setKSpd(1)">1x</button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label>द्रव्यमान m (kg):</label><input type="range" id="kM" min="1" max="10" step="1" value="2" oninput="resetAndDrawKe()"><span class="val-pill" id="kMVal">2 kg</span></div>
+            <div class="ctrl-row"><label>वेग v (m/s) — 2× करके देखें!:</label><input type="range" id="kV" min="2" max="12" step="2" value="4" oninput="resetAndDrawKe()"><span class="val-pill" id="kVVal">4 m/s</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>गतिज ऊर्जा KE = ½mv²</small><strong id="kEOut" style="color:var(--yellow)">16 J</strong></div>
+            <div class="readout-item"><small>लकड़ी ब्लॉक खिसका</small><strong id="kSlideOut" style="color:var(--green)">1.6 m</strong></div>
+            <div class="readout-item"><small>अनुपात (v² प्रभाव)</small><strong id="kRatioOut" style="color:var(--cyan)">Base 1×</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>KE = ½mv²</strong> (SI मात्रक = जूल)। द्रव्यमान दोगुना ⇒ KE <strong>2×</strong>; वेग दोगुना ⇒ KE <strong>4×</strong>; वेग तिगुना ⇒ KE <strong>9×</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 2 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>सिद्ध कीजिए कि गतिशील वस्तु की गतिज ऊर्जा KE = ½mv² होती है।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ संकेत देखें</button>
+              <div class="hw-ans-box">W = F·s = (ma)·(v²/2a) = ½mv² (u = 0 लेकर)।</div>
+              <div class="en-block">Derive the formula KE = ½mv² for a moving body.</div>
+            </li>
+            <li>यदि किसी 4 kg वस्तु का वेग 5 m/s से बढ़ाकर 10 m/s कर दिया जाए, तो इसकी गतिज ऊर्जा कितनी से कितनी हो जाएगी?
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box"><strong>उत्तर:</strong> पहले KE₁ = ½×4×5² = <strong>50 J</strong>; बाद में KE₂ = ½×4×10² = <strong>200 J</strong> (ठीक <strong>4 गुना</strong>!)।</div>
+              <div class="en-block">If velocity of a 4 kg object doubles from 5 m/s to 10 m/s, find initial and final KE.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: POTENTIAL ENERGY (स्थितिज ऊर्जा) ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: स्थितिज ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: स्थितिज ऊर्जा — गुरुत्वीय (PE = mgh) व प्रत्यास्थ (Bow / Spring)</h2>
+        <div class="en-sub">Stored Energy Due to Position or Shape • Path-Independence of mgh • Click-to-Drop Ball, Bow &amp; Spring with Sound!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: PE = mgh | पथ (Path) पर निर्भर नहीं, केवल ऊँचाई h पर!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.7 स्थितिज ऊर्जा की परिभाषा — स्थिति (ऊँचाई) व आकृति (धनुष/स्प्रिंग) के कारण संचित ऊर्जा" data-subtopic-id="wpe_3_1">
+            <span class="box-tag">🏹 स्थितिज ऊर्जा (Potential Energy = संचित ऊर्जा) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>किसी वस्तु में उसकी <strong>स्थिति (Position/Height)</strong> अथवा <strong>आकृति में परिवर्तन (Shape/Stretch)</strong> के कारण संचित ऊर्जा को <strong>स्थितिज ऊर्जा (PE)</strong> कहते हैं।</p>
+            <div class="visual-strip four">
+              <div class="v-card"><span class="v-ico">🏹</span><strong>खींचा धनुष</strong>प्रत्यास्थ PE</div>
+              <div class="v-card"><span class="v-ico">🌀</span><strong>दबी स्प्रिंग</strong>खिलौना कार चाबी</div>
+              <div class="v-card"><span class="v-ico">💧</span><strong>बांध का जल</strong>ऊँचाई पर संचित PE</div>
+              <div class="v-card"><span class="v-ico">🏀</span><strong>छत पर गेंद</strong>गुरुत्वीय PE = mgh</div>
+            </div>
+            <div class="en-block"><strong>Potential Energy:</strong> Energy stored due to height (Gravitational PE) or deformation/stretch (Elastic PE like stretched bow or compressed spring).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.8 गुरुत्वीय स्थितिज ऊर्जा (PE = mgh) की व्युत्पत्ति व पथ से स्वतंत्रता" data-subtopic-id="wpe_3_2">
+            <span class="box-tag">📏 गुरुत्वीय स्थितिज ऊर्जा (Gravitational PE = mgh) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">PE = W = F × h = m · g · h</div>
+            <ul>
+              <li>वस्तु को h ऊँचाई तक उठाने के लिए न्यूनतम बल = वस्तु का भार (F = mg)।</li>
+              <li><strong>बोर्ड महत्वपूर्ण नियम:</strong> गुरुत्व के विरुद्ध किया गया कार्य (mgh) <strong>रास्ते (Path — सीधा या सीढ़ी/टेढ़ा) पर निर्भर नहीं करता</strong>, केवल प्रारंभिक व अंतिम <strong>ऊँचाई h</strong> पर निर्भर करता है!</li>
+            </ul>
+            <div class="en-block"><strong>PE = mgh:</strong> Work done against gravity depends ONLY on vertical height difference h, NOT on the path taken (straight or stairs).</div>
+          </div>
+
+          <div class="box example" data-subtopic="4.9 गतिज ऊर्जा (KE) तथा स्थितिज ऊर्जा (PE) में 4 मुख्य अंतर" data-subtopic-id="wpe_3_3">
+            <span class="box-tag">⚖️ गतिज बनाम स्थितिज ऊर्जा (KE vs PE) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>आधार</th><th>गतिज ऊर्जा (KE)</th><th>स्थितिज ऊर्जा (PE)</th></tr>
+              <tr><td><strong>कारण</strong></td><td>वस्तु की <strong>गति</strong> के कारण</td><td><strong>स्थिति या आकृति</strong> के कारण</td></tr>
+              <tr><td><strong>सूत्र</strong></td><td>KE = ½mv²</td><td>PE = mgh</td></tr>
+              <tr><td><strong>विराम पर</strong></td><td>सदैव <strong>शून्य (0 J)</strong></td><td>अधिकतम हो सकती है</td></tr>
+            </table>
+            <div class="en-block">KE is due to motion (zero at rest, ½mv²); PE is due to position/shape (can be maximum at rest, mgh).</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏀🏹🌀 3-in-1 Click-to-Act PE Lab (with Sound!)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="pModeBall" onclick="setPeMode('ball')">🏀 Bounce</button>
+              <button class="sim-tab" id="pModeBow" onclick="setPeMode('bow')">🏹 Bow</button>
+              <button class="sim-tab" id="pModeSpr" onclick="setPeMode('spring')">🌀 Spring</button>
+            </div>
+          </div>
+          <canvas id="peCanvas" class="sim-canvas" style="height:240px;cursor:pointer;" onclick="triggerPeAction()" title="Click to Drop / Shoot / Launch!"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="pActBtn" onclick="triggerPeAction()">🎯 Drop / Shoot!</button>
+            <button class="sc-btn" id="pPauseBtn" onclick="togglePePause()">⏸</button>
+            <input type="range" id="pScrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubPe(this.value)">
+            <div class="speed-row">
+              <button class="spd-btn" id="pSpd025" onclick="setPSpd(0.25)">0.25x</button>
+              <button class="spd-btn" id="pSpd05" onclick="setPSpd(0.5)">0.5x</button>
+              <button class="spd-btn active" id="pSpd1" onclick="setPSpd(1)">1x</button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="ctrl-row"><label id="pParamLbl">ऊँचाई h / खिंचाव:</label><input type="range" id="pParam" min="2" max="20" step="1" value="12" oninput="resetPeSim()"><span class="val-pill" id="pParamVal">12 m</span></div>
+            <div class="ctrl-row"><label>द्रव्यमान m (kg):</label><input type="range" id="pMass" min="1" max="10" step="1" value="2" oninput="resetPeSim()"><span class="val-pill" id="pMassVal">2 kg</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>स्थितिज ऊर्जा (PE)</small><strong id="pPeOut" style="color:var(--cyan)">240 J</strong></div>
+            <div class="readout-item"><small>गतिज ऊर्जा (KE)</small><strong id="pKeOut" style="color:var(--yellow)">0 J</strong></div>
+            <div class="readout-item"><small>कुल ऊर्जा (PE+KE)</small><strong id="pTotOut" style="color:var(--green)">240 J (नियत!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>PE = mgh</strong> (जहाँ g ≈ 9.8 या 10 m/s²) — केवल ऊँचाई h पर निर्भर, रास्ते पर नहीं। खींचा धनुष व दबी स्प्रिंग <strong>प्रत्यास्थ स्थितिज ऊर्जा</strong> के उदाहरण हैं।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 3 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>10 kg द्रव्यमान की एक वस्तु को धरती से 6 m की ऊँचाई तक उठाया गया। इसमें विद्यमान स्थितिज ऊर्जा ज्ञात करें (g = 9.8 m/s²)। (NCERT Ex 11.5)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box"><strong>उत्तर:</strong> PE = mgh = 10 × 9.8 × 6 = <strong>588 J</strong>।</div>
+              <div class="en-block">Find energy possessed by a 10 kg object at height 6 m above ground (g = 9.8 m/s²).</div>
+            </li>
+            <li>गतिज ऊर्जा और स्थितिज ऊर्जा में 3 मुख्य अंतर उदाहरण सहित लिखें।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ संकेत देखें</button>
+              <div class="hw-ans-box">कारण (गति बनाम स्थिति/आकृति), सूत्र (½mv² बनाम mgh), विराम अवस्था पर मान (0 बनाम अधिकतम)।</div>
+              <div class="en-block">Write 3 key differences between Kinetic and Potential energy with examples.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: CONSERVATION & CLICKABLE ENERGY TRANSFORMATIONS ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: ऊर्जा संरक्षण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: ऊर्जा संरक्षण का नियम तथा ऊर्जा रूपांतरण (Conservation &amp; Transformations)</h2>
+        <div class="en-sub">Law of Conservation of Energy (PE + KE = Constant) • Interactive Click-to-Act Device Soundboard • Swinging Pendulum</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ऊर्जा न उत्पन्न, न नष्ट — केवल रूप बदलती है | PE + KE = नियतांक</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.10 ऊर्जा संरक्षण का नियम (Law of Conservation of Energy: PE + KE = नियत)" data-subtopic-id="wpe_4_1">
+            <span class="box-tag">♻️ ऊर्जा संरक्षण का नियम (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">यांत्रिक ऊर्जा = PE + KE = mgh + ½mv² = नियतांक</div>
+            <p><strong>कथन:</strong> ऊर्जा को न तो <strong>उत्पन्न</strong> किया जा सकता है और न ही <strong>नष्ट</strong> किया जा सकता है; इसे केवल <strong>एक रूप से दूसरे रूप में रूपांतरित</strong> किया जा सकता है। रूपांतरण से पहले और बाद में कुल ऊर्जा सदैव <strong>अचर (Constant)</strong> रहती है।</p>
+            <div class="en-block"><strong>Law of Conservation of Energy:</strong> Energy can neither be created nor destroyed; it can only be transformed from one form to another. Total energy always remains constant.</div>
+          </div>
+
+          <div class="box" data-subtopic="4.11 मुक्त पतन (Free Fall) में 3 बिंदुओं (शीर्ष, मध्य, तल) पर ऊर्जा संरक्षण का प्रमाण" data-subtopic-id="wpe_4_2">
+            <span class="box-tag">⬇️ मुक्त पतन में कुल ऊर्जा नियत (Proof Table) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>स्थिति</th><th>PE (mgh)</th><th>KE (½mv²)</th><th>कुल ऊर्जा</th></tr>
+              <tr><td><strong>शीर्ष (Top, h)</strong></td><td>अधिकतम (mgh)</td><td>0 J (u = 0)</td><td><strong>mgh</strong></td></tr>
+              <tr><td><strong>मध्य (h/2)</strong></td><td>½ mgh</td><td>½ mgh</td><td><strong>mgh</strong></td></tr>
+              <tr><td><strong>ठीक ज़मीन पर</strong></td><td>0 J (h = 0)</td><td>अधिकतम (mgh)</td><td><strong>mgh</strong></td></tr>
+            </table>
+            <div class="en-block">During free fall, PE decreases while KE increases by the exact same amount so PE + KE = mgh at every point!</div>
+          </div>
+
+          <div class="box example" data-subtopic="4.12 प्रमुख उपकरणों में ऊर्जा रूपांतरण (बल्ब, स्पीकर, माइक, सोलर, बैटरी, जनित्र)" data-subtopic-id="wpe_4_3">
+            <span class="box-tag">🎛️ उपकरण पर टैप करें और लाइव देखें! (Click Devices on Right ▶) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>💡 विद्युत बल्ब:</strong> विद्युत → प्रकाश + ऊष्मा &nbsp;|&nbsp; <strong>📢 स्पीकर/हॉर्न:</strong> विद्युत → ध्वनि</li>
+              <li><strong>🎤 माइक्रोफ़ोन:</strong> ध्वनि → विद्युत &nbsp;|&nbsp; <strong>☀️ सोलर सेल:</strong> प्रकाश → विद्युत</li>
+              <li><strong>🔋 बैटरी/सेल:</strong> रासायनिक → विद्युत &nbsp;|&nbsp; <strong>⚙️ मोटर/पंखा:</strong> विद्युत → यांत्रिक</li>
+            </ul>
+            <div class="en-block">Bulb: Electrical→Light+Heat | Speaker: Electrical→Sound | Mic: Sound→Electrical | Solar: Light→Electrical | Battery: Chemical→Electrical | Motor: Electrical→Mechanical.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🎛️ Interactive Device Soundboard &amp; 3D Pendulum</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="c4ModeDev" onclick="setC4Mode('devices')">🎛️ Tap Devices (Sound!)</button>
+              <button class="sim-tab" id="c4ModePen" onclick="setC4Mode('pendulum')">🕰️ 3D Pendulum</button>
+            </div>
+          </div>
+          <canvas id="consCanvas" class="sim-canvas" style="height:210px;"></canvas>
+          <div id="devBoardWrap">
+            <div class="dev-board">
+              <button type="button" class="dev-btn active" id="dev_bulb" onclick="activateDevice('bulb')"><span class="d-ico">💡</span><strong>Bulb जलाएँ</strong><small>विद्युत → प्रकाश+ऊष्मा</small></button>
+              <button type="button" class="dev-btn" id="dev_speaker" onclick="activateDevice('speaker')"><span class="d-ico">📢</span><strong>Speaker बजाएँ</strong><small>विद्युत → ध्वनि 🔊</small></button>
+              <button type="button" class="dev-btn" id="dev_fan" onclick="activateDevice('fan')"><span class="d-ico">🌀</span><strong>Fan चलाएँ</strong><small>विद्युत → यांत्रिक</small></button>
+              <button type="button" class="dev-btn" id="dev_solar" onclick="activateDevice('solar')"><span class="d-ico">☀️</span><strong>Solar Panel</strong><small>प्रकाश → विद्युत</small></button>
+              <button type="button" class="dev-btn" id="dev_battery" onclick="activateDevice('battery')"><span class="d-ico">🔋</span><strong>Battery</strong><small>रासायनिक → विद्युत</small></button>
+              <button type="button" class="dev-btn" id="dev_mic" onclick="activateDevice('mic')"><span class="d-ico">🎤</span><strong>Microphone</strong><small>ध्वनि → विद्युत</small></button>
+            </div>
+          </div>
+          <div id="penCtrlWrap" style="display:none;">
+            <div class="play-scrubber-bar">
+              <button class="sc-btn play" id="penPlayBtn" onclick="togglePenPlay()">⏸ Pause</button>
+              <button class="sc-btn" onclick="stepPen(-10)">⏮</button>
+              <input type="range" id="penScrub" class="sc-range" min="-45" max="45" step="1" value="35" oninput="scrubPen(this.value)">
+              <button class="sc-btn" onclick="stepPen(10)">⏭</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="penSpd025" onclick="setPenSpd(0.25)">0.25x</button>
+                <button class="spd-btn" id="penSpd05" onclick="setPenSpd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="penSpd1" onclick="setPenSpd(1)">1x</button>
+              </div>
+            </div>
+          </div>
+          <div class="readout" style="margin-top:6px;">
+            <div class="readout-item"><small id="c4Lbl1">इनपुट ऊर्जा</small><strong id="c4Out1" style="color:var(--cyan)">विद्युत ऊर्जा</strong></div>
+            <div class="readout-item"><small id="c4Lbl2">आउटपुट ऊर्जा</small><strong id="c4Out2" style="color:var(--yellow)">प्रकाश + ऊष्मा</strong></div>
+            <div class="readout-item"><small>नियम जाँच</small><strong id="c4Out3" style="color:var(--green)">ऊर्जा संरक्षित ✓</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>ऊर्जा संरक्षण नियम:</strong> ऊर्जा न बनाई जा सकती है, न नष्ट की जा सकती है — केवल रूप बदलती है। हर बिंदु पर <strong>PE + KE = नियतांक</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 4 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>निम्न में ऊर्जा रूपांतरण लिखें: (a) लाउडस्पीकर, (b) जनरेटर, (c) इलेक्ट्रिक हीटर, (d) बैटरी।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">(a) विद्युत → ध्वनि, (b) यांत्रिक → विद्युत, (c) विद्युत → ऊष्मा, (d) रासायनिक → विद्युत।</div>
+              <div class="en-block">State energy transformation in: (a) Loudspeaker, (b) Generator, (c) Heater, (d) Battery.</div>
+            </li>
+            <li>यदि 200 J स्थितिज ऊर्जा वाली गेंद को छत से छोड़ा जाए, तो ठीक आधी ऊँचाई पर उसकी PE व KE कितनी होगी?
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box"><strong>उत्तर:</strong> आधी ऊँचाई पर PE = <strong>100 J</strong> तथा KE = <strong>100 J</strong> (कुल = 200 J नियत!)।</div>
+              <div class="en-block">A ball with 200 J PE is dropped from a roof. Find its PE and KE at halfway down.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: POWER & COMMERCIAL UNIT (शक्ति व बिजली बिल) ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: शक्ति व बिल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: कार्य करने की दर — शक्ति (P = W/t) व व्यावसायिक मात्रक (1 kWh = 3.6×10⁶ J)</h2>
+        <div class="en-sub">Rate of Doing Work (Watt &amp; Horsepower) • Two-Climber Power Race • Bihar Home Bijli Bill Simulator</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P = W/t (वाट W) | 1 HP = 746 W | 1 kWh = 1 Unit = 3.6 × 10⁶ J</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.13 शक्ति (Power: P = W/t), 1 वाट की परिभाषा व 1 अश्वशक्ति (1 HP = 746 W)" data-subtopic-id="wpe_5_1">
+            <span class="box-tag">⚡ शक्ति (Power — कार्य करने की दर) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P = W / t = E / t &nbsp;|&nbsp; 1 W = 1 J / 1 s</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> कार्य करने की दर (या ऊर्जा रूपांतरण की दर) को <strong>शक्ति (Power)</strong> कहते हैं।</li>
+              <li><strong>1 वाट (1 W):</strong> यदि कोई अभिकर्ता <strong>1 सेकंड</strong> में <strong>1 जूल</strong> कार्य करे, तो उसकी शक्ति 1 वाट होगी।</li>
+              <li><strong>बड़े मात्रक:</strong> 1 kW = 1000 W | 1 अश्वशक्ति (1 HP) = 746 W।</li>
+            </ul>
+            <div class="en-block"><strong>Power (P = W/t):</strong> Rate of doing work. SI unit: Watt (1 W = 1 J/s). 1 kW = 1000 W; 1 HP = 746 W.</div>
+          </div>
+
+          <div class="box" data-subtopic="4.14 ऊर्जा का व्यावसायिक मात्रक (1 kWh = 1 Unit = 3.6 × 10⁶ J — 5-Mark Proof)" data-subtopic-id="wpe_5_2">
+            <span class="box-tag">💡 1 किलोवाट-घंटा (1 kWh = 1 यूनिट — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J</div>
+            <ul>
+              <li>जूल बहुत छोटा मात्रक है, अतः घरों व उद्योगों में विद्युत ऊर्जा <strong>किलोवाट-घंटा (kWh)</strong> में मापी जाती है — इसी को बिजली बिल की <strong>1 यूनिट</strong> कहते हैं।</li>
+              <li><strong>सावधान:</strong> kWh <strong>ऊर्जा (Energy)</strong> का मात्रक है, शक्ति (Power) का नहीं!</li>
+            </ul>
+            <div class="en-block"><strong>Commercial Unit of Energy:</strong> 1 kWh = 1 Unit = 1000 W × 3600 s = 3.6 × 10⁶ J. Remember: kWh is a unit of <strong>Energy</strong>, not Power!</div>
+          </div>
+
+          <div class="box example" data-subtopic="4.15 घरेलू बिजली बिल गणना सूत्र: यूनिट = (वाट × घंटे × दिन) / 1000" data-subtopic-id="wpe_5_3">
+            <span class="box-tag">🧾 बिहार घरेलू बिजली बिल का आसान सूत्र <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="tip-pill"><strong>यूनिट (kWh) = (कुल वाट × घंटे/दिन × दिन) / 1000</strong><br><strong>कुल बिल (₹) = कुल यूनिट × ₹ प्रति यूनिट</strong></div>
+            <div class="en-block">Units (kWh) = (Total Watts × Hours/day × Days) / 1000. Bill (₹) = Units × Rate per unit.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪜💡 Power Climber Race &amp; Bihar Bijli Bill Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="p5ModeBill" onclick="setP5Mode('bill')">💡 Bijli Bill</button>
+              <button class="sim-tab" id="p5ModeRace" onclick="setP5Mode('race')">🪜 Power Race</button>
+            </div>
+          </div>
+          <canvas id="powCanvas" class="sim-canvas" style="height:195px;"></canvas>
+          <div id="p5BillWrap">
+            <div class="app-grid" id="p5AppGrid"></div>
+            <div class="controls" style="margin-top:6px;">
+              <div class="ctrl-row"><label>रोज उपयोग (घंटे/दिन):</label><input type="range" id="p5Hrs" min="1" max="20" step="1" value="6" oninput="drawPowSim()"><span class="val-pill" id="p5HrsVal">6 h/day</span></div>
+              <div class="ctrl-row"><label>दर (₹ प्रति यूनिट):</label><input type="range" id="p5Rate" min="4" max="10" step="1" value="7" oninput="drawPowSim()"><span class="val-pill" id="p5RateVal">₹7/Unit</span></div>
+            </div>
+          </div>
+          <div id="p5RaceWrap" style="display:none;">
+            <div class="play-scrubber-bar">
+              <button class="sc-btn play" id="rPlayBtn" onclick="startPowerRace()">🏁 Start Race</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="rSpd05" onclick="setRSpd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="rSpd1" onclick="setRSpd(1)">1x</button>
+              </div>
+              <span class="sc-lbl" id="rTimeLbl">t = 0.0 s</span>
+            </div>
+            <div class="controls" style="margin-top:6px;">
+              <div class="ctrl-row"><label>छात्र A समय (तेज़):</label><input type="range" id="rTA" min="4" max="15" step="1" value="6" oninput="drawPowSim()"><span class="val-pill" id="rTAVal">6 s</span></div>
+              <div class="ctrl-row"><label>छात्र B समय (धीमा):</label><input type="range" id="rTB" min="8" max="25" step="1" value="15" oninput="drawPowSim()"><span class="val-pill" id="rTBVal">15 s</span></div>
+            </div>
+          </div>
+          <div class="readout" style="margin-top:6px;">
+            <div class="readout-item"><small id="p5L1">कुल लोड</small><strong id="p5O1" style="color:var(--cyan)">490 W</strong></div>
+            <div class="readout-item"><small id="p5L2">30 दिन यूनिट</small><strong id="p5O2" style="color:var(--yellow)">88.2 kWh</strong></div>
+            <div class="readout-item"><small id="p5L3">मासिक बिल</small><strong id="p5O3" style="color:var(--green)">₹617</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>P = W/t</strong> (SI: वाट W; <strong>1 HP = 746 W</strong>)। <strong>1 kWh = 1 यूनिट = 3.6 × 10⁶ J</strong> (ऊर्जा का व्यावसायिक मात्रक)।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 5 होमवर्क (Homework)</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>एक 60 W का विद्युत बल्ब प्रतिदिन 6 घंटे जलता है। एक दिन में कितनी यूनिट बिजली खर्च होगी? (NCERT Ex 11.9)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box"><strong>उत्तर:</strong> यूनिट = (60 × 6) / 1000 = <strong>0.36 यूनिट (kWh)</strong>।</div>
+              <div class="en-block">A 60 W bulb is used 6 hours daily. Calculate units of energy consumed in 1 day.</div>
+            </li>
+            <li>सिद्ध कीजिए कि 1 kWh = 3.6 × 10⁶ J।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">1 kWh = 1 kW × 1 h = 1000 W × 3600 s = 36,00,000 J = <strong>3.6 × 10⁶ J</strong>।</div>
+              <div class="en-block">Prove that 1 kWh = 3.6 × 10⁶ J.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ONE-PAGER QUICK REVISION (त्वरित पुनरावृत्ति) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: त्वरित पुनरावृत्ति शीट (Quick One-Page Revision &amp; Exam Cheat-Sheet)</h2>
+        <div class="en-sub">All Master Formulas • Golden Traps • 1-Minute Board Exam Recap Before Numericals</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(8)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>📐 सभी प्रमुख सूत्र (All Master Formulas)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>कार्य (Work):</strong> W = F · s · cos θ (SI: जूल, 1 J = 1 N·m)</li>
+            <li><strong>गतिज ऊर्जा (KE):</strong> KE = ½mv² | कार्य–ऊर्जा प्रमेय: W = ½m(v² − u²)</li>
+            <li><strong>स्थितिज ऊर्जा (PE):</strong> PE = mgh (g ≈ 9.8 या 10 m/s²)</li>
+            <li><strong>यांत्रिक ऊर्जा संरक्षण:</strong> PE + KE = mgh + ½mv² = नियतांक</li>
+            <li><strong>शक्ति (Power):</strong> P = W/t = E/t (SI: वाट, 1 W = 1 J/s)</li>
+            <li><strong>व्यावसायिक मात्रक:</strong> 1 kWh = 1 Unit = 3.6 × 10⁶ J | 1 HP = 746 W</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>💡 बोर्ड परीक्षा महा-ट्रिक्स (Exam Traps!)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>कुली / वृत्तीय गति:</strong> θ = 90° ⇒ W = 0 J (चाहे बोझ कितना भी भारी हो!)।</li>
+            <li><strong>वेग दोगुना (2v):</strong> KE सदैव <strong>4 गुना</strong> हो जाती है (3v ⇒ 9×)!</li>
+            <li><strong>रास्ते से स्वतंत्रता:</strong> PE = mgh केवल ऊँचाई h पर निर्भर है, टेढ़े-मेढ़े पथ पर नहीं।</li>
+            <li><strong>kWh बनाम kW:</strong> <strong>kW</strong> शक्ति का मात्रक है, जबकि <strong>kWh (यूनिट)</strong> <strong>ऊर्जा</strong> का मात्रक है!</li>
+            <li><strong>km/h → m/s:</strong> संख्या को <strong>5/18</strong> से गुणा करें (उदा: 36 km/h = 10 m/s)!</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 1-लाइनर रैपिड फायर (Rapid-Fire Viva)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>कार्य व ऊर्जा दोनों का SI मात्रक?</strong> जूल (Joule, J) — दोनों <strong>अदिश</strong> हैं।</li>
+            <li><strong>जब गेंद छत से गिरती है?</strong> PE घटती है, KE बढ़ती है, पर <strong>PE + KE नियत</strong> रहता है।</li>
+            <li><strong>बांध के रुके पानी में कौन-सी ऊर्जा?</strong> गुरुत्वीय स्थितिज ऊर्जा (PE)।</li>
+            <li><strong>खींचे गए धनुष की डोरी में?</strong> प्रत्यास्थ स्थितिज ऊर्जा (Elastic PE)।</li>
+            <li><strong>कम समय में वही कार्य ⇒</strong> अधिक शक्ति (P ∝ 1/t)।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: हल किए गए NCERT संख्यात्मक प्रश्न (6 Bilingual Solved Numericals)</h2>
+        <div class="en-sub">Step-by-Step Board Numericals • Work, Lifting, KE, Work–Energy Theorem, Power &amp; Electricity Bill</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('wpeNums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('wpeNums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('wpeNums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="wpeNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 11.1</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> किसी वस्तु पर 7 N का बल लगता है। बल की दिशा में विस्थापन 8 m है। किया गया कार्य ज्ञात कीजिए।<div class="en-block">A force of 7 N acts on an object. The displacement is 8 m in the direction of force. Find work done.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: F = 7 N, s = 8 m।<br>सूत्र: W = F × s = 7 × 8 = <strong>56 J</strong>।<div class="en-block">W = F × s = 7 × 8 = <strong>56 J</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 11.2</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> एक कुली 15 kg का बोझ धरती से 1.5 m ऊपर उठाकर अपने सिर पर रखता है। उसके द्वारा बोझे पर किए गए कार्य का परिकलन कीजिए (g = 10 m/s²)।<div class="en-block">A porter lifts a luggage of 15 kg from the ground and puts it on his head 1.5 m above. Calculate the work done (g = 10 m/s²).</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: m = 15 kg, h = 1.5 m, g = 10 m/s²।<br>W = mgh = 15 × 10 × 1.5 = <strong>225 J</strong>।<div class="en-block">W = mgh = 15 × 10 × 1.5 = <strong>225 J</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 11.3</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> 15 kg द्रव्यमान की एक वस्तु 4 m/s के एकसमान वेग से गतिशील है। वस्तु की गतिज ऊर्जा कितनी होगी?<div class="en-block">An object of mass 15 kg is moving with a uniform velocity of 4 m/s. What is its kinetic energy?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">KE = ½mv² = ½ × 15 × 4² = ½ × 15 × 16 = <strong>120 J</strong>।<div class="en-block">KE = ½ × 15 × 16 = <strong>120 J</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 11.4 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> यदि किसी कार का द्रव्यमान 1500 kg है, तो उसके वेग को 30 km/h से 60 km/h तक बढ़ाने में कितना कार्य करना पड़ेगा?<div class="en-block">Find the work to be done to increase the velocity of a 1500 kg car from 30 km/h to 60 km/h.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            u = 30 × (5/18) = 25/3 m/s | v = 60 × (5/18) = 50/3 m/s।<br>
+            KE₁ = ½ × 1500 × (25/3)² = 52083.3 J<br>
+            KE₂ = ½ × 1500 × (50/3)² = 208333.3 J<br>
+            अतः आवश्यक कार्य W = KE₂ − KE₁ = <strong>156250 J = 156.25 kJ</strong>।
+            <div class="en-block">W = ΔKE = 208333.3 − 52083.3 = <strong>156,250 J (156.25 kJ)</strong>.</div>
+          </div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 11.8 • Power</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> 50 kg द्रव्यमान का एक लड़का 45 सीढ़ियाँ 9 s में दौड़कर चढ़ता है। यदि प्रत्येक सीढ़ी की ऊँचाई 15 cm हो, तो उसकी शक्ति ज्ञात करें (g = 10 m/s²)।<div class="en-block">A 50 kg boy runs up a staircase of 45 steps in 9 s. If each step is 15 cm high, find his power (g = 10 m/s²).</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">कुल ऊँचाई h = 45 × 15 cm = 675 cm = 6.75 m।<br>P = mgh/t = (50 × 10 × 6.75)/9 = 3375/9 = <strong>375 W</strong>।<div class="en-block">h = 6.75 m ⇒ P = (50×10×6.75)/9 = <strong>375 W</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q20 • Bill</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> 500 W की 4 युक्तियाँ प्रतिदिन 10 घंटे उपयोग में लाई जाती हैं। इनके द्वारा 1 दिन में व्यय ऊर्जा kWh (यूनिट) में ज्ञात करें।<div class="en-block">Find the energy in kWh consumed in 10 hours by four devices of power 500 W each.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">कुल शक्ति P = 4 × 500 = 2000 W = 2 kW।<br>व्यय ऊर्जा E = P × t = 2 kW × 10 h = <strong>20 kWh (20 यूनिट)</strong>।<div class="en-block">Total Power = 2 kW ⇒ Energy = 2 × 10 = <strong>20 kWh (20 Units)</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NCERT EXERCISE Q&A ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NCERT Ex">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: NCERT अभ्यास प्रश्न (Bilingual Conceptual Exam Q&amp;A)</h2>
+        <div class="en-sub">Board Exam Theory Questions • Tap "👁️ हल देखें" to Reveal Answer</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('wpeEx', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('wpeEx', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('wpeEx', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>NCERT Ex लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="wpeEx">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Intext</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> विज्ञान के अनुसार कार्य होने की दो आवश्यक शर्तें क्या हैं? किसी उपग्रह द्वारा पृथ्वी की वृत्ताकार परिक्रमा में गुरुत्व बल द्वारा किया गया कार्य कितना होता है?<div class="en-block">State two conditions for work to be done. How much work is done by gravity on a satellite orbiting Earth in a circle?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">(1) वस्तु पर बल लगना चाहिए, (2) वस्तु में विस्थापन होना चाहिए। उपग्रह पर गुरुत्व बल सदैव गति (विस्थापन) के <strong>लंबवत (90°)</strong> लगता है, अतः किया गया कार्य <strong>शून्य (0 J)</strong> होता है।<div class="en-block">Force must act and displacement must occur. For a circular satellite orbit, gravity is at 90° to motion ⇒ Work = <strong>0 J</strong>.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> जब कोई सरल लोलक (Pendulum) दोलन करता है, तो ऊर्जा का रूपांतरण कैसे होता है और वह अंततः विराम में क्यों आ जाता है? क्या यह ऊर्जा संरक्षण का उल्लंघन है?<div class="en-block">Describe energy transformations in a swinging pendulum. Why does it eventually stop? Does this violate conservation of energy?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">चरम बिंदुओं पर <strong>PE अधिकतम</strong> और मध्य बिंदु पर <strong>KE अधिकतम</strong> होती है। वायु के घर्षण (प्रतिरोध) के कारण यांत्रिक ऊर्जा धीरे-धीरे <strong>ऊष्मा ऊर्जा</strong> में बदलकर वायुमंडल में मिल जाती है — अतः यह ऊर्जा संरक्षण का उल्लंघन <strong>नहीं</strong> है।<div class="en-block">PE ↔ KE continuously. Air resistance converts mechanical energy into heat, so total energy is still conserved (no violation).</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> मुक्त रूप से गिरता एक पिंड धरती पर पहुँचने पर रुक जाता है। इसकी गतिज ऊर्जा का क्या होता है?<div class="en-block">A freely falling object eventually stops on reaching the ground. What happens to its kinetic energy?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">ज़मीन से टकराने पर इसकी संपूर्ण गतिज ऊर्जा मुख्यतः <strong>ऊष्मा ऊर्जा (Heat)</strong>, <strong>ध्वनि ऊर्जा (Sound)</strong> तथा पिंड/भूमि की आकृति में सूक्ष्म परिवर्तन (विकृति) में रूपांतरित हो जाती है।<div class="en-block">Upon impact, KE transforms into <strong>heat energy</strong>, <strong>sound energy</strong>, and slight deformation of ground/object.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> 1 वाट (1 W) शक्ति को परिभाषित कीजिए। ऊर्जा के व्यावसायिक मात्रक (1 kWh) व जूल में संबंध लिखें।<div class="en-block">Define 1 Watt of power. State the relation between the commercial unit of energy (1 kWh) and Joule.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">यदि 1 सेकंड में 1 जूल कार्य किया जाए, तो शक्ति <strong>1 वाट (1 W = 1 J/s)</strong> होती है।<br>संबंध: 1 kWh = 1000 W × 3600 s = <strong>3.6 × 10⁶ J</strong>।<div class="en-block">1 W = 1 J/s. Commercial unit: 1 kWh = <strong>3.6 × 10⁶ J</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 10-MCQ QUIZ (POLL MODE SUPPORTED!) ==================== -->
+  <section class="slide" data-slide="8" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: त्वरित अभ्यास क्विज़ (10 Bilingual MCQs — Poll Mode Ready!)</h2>
+        <div class="en-sub">Work, Power &amp; Energy • Turn ON Poll Mode for Smart TV Classroom Voting!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">🎯 लक्ष्य: 10/10 — Poll Mode चालू करें और बच्चों से वोटिंग कराएँ!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="wpeQuiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class9_work_locks_v3';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 240;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+
+  // Shared WebAudio Sound Effects (Bounce, Twang, Horn/Speaker, Pop, Thud)
+  let _sfxAc = null;
+  function getSfxAc() {
+    if (!_sfxAc) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) _sfxAc = new AC();
+    }
+    if (_sfxAc && _sfxAc.state === 'suspended') _sfxAc.resume().catch(() => {});
+    return _sfxAc;
+  }
+  function playTone(type, freq1, freq2, dur, vol = 0.18) {
+    try {
+      const ac = getSfxAc(); if (!ac) return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq1, ac.currentTime);
+      if (freq2) o.frequency.exponentialRampToValueAtTime(freq2, ac.currentTime + dur);
+      g.gain.setValueAtTime(vol, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+
+  // ==================== SLIDE 1: 3D ROTATABLE WORK ARENA ====================
+  let wPlaying = true, wProg = 35, wSpd = 1, wDragging = false, wDragX = 0;
+  function setWorkPreset(deg) {
+    document.getElementById('wAng').value = deg;
+    [0, 90, 180].forEach(d => { const b = document.getElementById('wPre' + d); if (b) b.classList.toggle('active', d === deg); });
+    drawWorkSim();
+  }
+  function toggleWPlay() {
+    wPlaying = !wPlaying;
+    document.getElementById('wPlayBtn').textContent = wPlaying ? '⏸ Pause' : '▶ Play';
+  }
+  function scrubW(v) { wPlaying = false; document.getElementById('wPlayBtn').textContent = '▶ Play'; wProg = Number(v); drawWorkSim(); }
+  function stepW(d) { wPlaying = false; document.getElementById('wPlayBtn').textContent = '▶ Play'; wProg = (wProg + d + 100) % 100; document.getElementById('wScrub').value = Math.round(wProg); drawWorkSim(); }
+  function setWSpd(s) {
+    wSpd = s;
+    [['wSpd025', 0.25], ['wSpd05', 0.5], ['wSpd1', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s));
+  }
+
+  function drawWorkSim() {
+    const p = prepCv('workCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const F = Number(document.getElementById('wF').value);
+    const deg = Number(document.getElementById('wAng').value);
+    const tilt = Number(document.getElementById('wTilt').value);
+    document.getElementById('wFVal').textContent = F + ' N';
+    document.getElementById('wAngVal').textContent = deg + '°';
+    document.getElementById('wTiltVal').textContent = tilt + '° 3D';
+
+    const sMax = 10;
+    const sCur = (wProg / 100) * sMax;
+    const rad = deg * Math.PI / 180;
+    const W = F * sCur * Math.cos(rad);
+
+    // Dark studio backdrop with 3D perspective floor
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1428'); bg.addColorStop(1, '#10213d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const floorY = h * 0.72 + tilt * 0.45;
+    const skewX = tilt * 1.4;
+    ctx.fillStyle = '#17253f';
+    ctx.beginPath();
+    ctx.moveTo(20 + skewX, floorY - 22); ctx.lineTo(w - 20 + skewX, floorY - 22);
+    ctx.lineTo(w - 10, floorY + 34); ctx.lineTo(10, floorY + 34);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 1.4; ctx.stroke();
+
+    // Meter scale ticks on track
+    const xStart = 76, xEnd = w - 92;
+    const bx = xStart + (wProg / 100) * (xEnd - xStart);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center';
+    for (let m = 0; m <= 10; m += 2) {
+      const tx = xStart + (m / 10) * (xEnd - xStart);
+      ctx.fillText(m + 'm', tx, floorY + 24);
+    }
+
+    // 3D Extruded Box (with pseudo-3D top & side faces shifted by tilt!)
+    const bw = 58, bh = 42, depthX = tilt * 0.65, depthY = -14;
+    const by = floorY - bh;
+    // Top face
+    ctx.fillStyle = deg === 90 ? '#38bdf8' : (deg > 90 ? '#fb7185' : '#34d399');
+    ctx.beginPath();
+    ctx.moveTo(bx - bw/2, by); ctx.lineTo(bx + bw/2, by);
+    ctx.lineTo(bx + bw/2 + depthX, by + depthY); ctx.lineTo(bx - bw/2 + depthX, by + depthY);
+    ctx.closePath(); ctx.fill();
+    // Side face
+    ctx.fillStyle = deg === 90 ? '#0369a1' : (deg > 90 ? '#be123c' : '#047857');
+    ctx.beginPath();
+    const sideX = depthX >= 0 ? bx + bw/2 : bx - bw/2;
+    ctx.moveTo(sideX, by); ctx.lineTo(sideX + depthX, by + depthY);
+    ctx.lineTo(sideX + depthX, by + bh + depthY); ctx.lineTo(sideX, by + bh);
+    ctx.closePath(); ctx.fill();
+    // Front face
+    ctx.fillStyle = deg === 90 ? '#0284c7' : (deg > 90 ? '#e11d48' : '#10b981');
+    ctx.fillRect(bx - bw/2, by, bw, bh);
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.strokeRect(bx - bw/2, by, bw, bh);
+    ctx.fillStyle = '#fff'; ctx.font = '800 18px sans-serif';
+    ctx.fillText(deg === 90 ? '🧳' : (deg === 180 ? '🚗' : '📦'), bx, by + 27);
+
+    // Displacement arrow s
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(xStart, floorY + 8); ctx.lineTo(bx, floorY + 8); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.font = '800 11px sans-serif';
+    ctx.fillText('s = ' + sCur.toFixed(1) + ' m →', (xStart + bx) / 2, floorY + 4);
+
+    // Force Vector F at angle deg
+    const fLen = 42 + F * 1.1;
+    const fx = bx + Math.cos(rad) * fLen;
+    const fy = (by + bh / 2) - Math.sin(rad) * fLen;
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(bx, by + bh / 2); ctx.lineTo(fx, fy); ctx.stroke();
+    const angA = Math.atan2(fy - (by + bh / 2), fx - bx);
+    ctx.save(); ctx.translate(fx, fy); ctx.rotate(angA);
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-6, -5); ctx.lineTo(-6, 5); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 12px sans-serif';
+    ctx.fillText('F = ' + F + ' N (' + deg + '°)', fx, fy - 10);
+
+    document.getElementById('wSOut').textContent = sCur.toFixed(1) + ' m';
+    document.getElementById('wWOut').textContent = (W > 0.1 ? '+' : '') + W.toFixed(1) + ' J';
+    document.getElementById('wWOut').style.color = Math.abs(W) < 0.1 ? 'var(--cyan)' : (W > 0 ? 'var(--green)' : 'var(--coral)');
+    document.getElementById('wTypeOut').textContent = Math.abs(W) < 0.1 ? 'शून्य कार्य (0 J)' : (W > 0 ? 'धनात्मक (+ve)' : 'ऋणात्मक (−ve)');
+  }
+
+  // Drag-to-rotate 3D tilt on Work Canvas
+  const wcEl = document.getElementById('workCanvas');
+  if (wcEl) {
+    wcEl.addEventListener('pointerdown', (e) => { wDragging = true; wDragX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!wDragging) return;
+      const dx = e.clientX - wDragX; wDragX = e.clientX;
+      const inp = document.getElementById('wTilt');
+      inp.value = Math.max(-26, Math.min(26, Number(inp.value) + dx * 0.4));
+      drawWorkSim();
+    });
+    window.addEventListener('pointerup', () => { wDragging = false; });
+  }
+
+  // ==================== SLIDE 2: 3D KE IMPACT TRACK (CHEETAH / CAR / BALL) ====================
+  let kSprite = 'car', kRunning = false, kProg = 0, kSpd = 1, kHitSoundPlayed = false;
+  function setKeSprite(s) {
+    kSprite = s;
+    [['kSprCar','car'],['kSprChe','cheetah'],['kSprBall','ball']].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s));
+    drawKeSim();
+  }
+  function setKSpd(s) {
+    kSpd = s;
+    [['kSpd025',0.25],['kSpd05',0.5],['kSpd1',1]].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === s));
+  }
+  function launchKeSim() {
+    kProg = 0; kRunning = true; kHitSoundPlayed = false;
+    playTone('triangle', 220, 440, 0.12, 0.12);
+    drawKeSim();
+  }
+  function resetAndDrawKe() { kRunning = false; kProg = 0; kHitSoundPlayed = false; document.getElementById('kScrub').value = 0; drawKeSim(); }
+  function scrubKe(v) { kRunning = false; kProg = Number(v); drawKeSim(); }
+  function stepKe(d) { kRunning = false; kProg = Math.max(0, Math.min(100, kProg + d)); document.getElementById('kScrub').value = Math.round(kProg); drawKeSim(); }
+
+  function drawKeSim() {
+    const p = prepCv('keCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const m = Number(document.getElementById('kM').value);
+    const v = Number(document.getElementById('kV').value);
+    document.getElementById('kMVal').textContent = m + ' kg';
+    document.getElementById('kVVal').textContent = v + ' m/s';
+
+    const KE = 0.5 * m * v * v;
+    const maxSlidePx = Math.min(w * 0.44, (KE / 720) * (w * 0.44) + 18);
+    const hitP = 42;
+    const impactX = w * 0.46;
+
+    ctx.fillStyle = '#091326'; ctx.fillRect(0, 0, w, h);
+    const floorY = h * 0.72;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(14, floorY, w - 28, 12);
+
+    // Position of actor & target block
+    let actorX = 48 + Math.min(1, kProg / hitP) * (impactX - 78);
+    let blockX = impactX;
+    if (kProg > hitP) {
+      const t = (kProg - hitP) / (100 - hitP);
+      const ease = 1 - Math.pow(1 - t, 2);
+      blockX = impactX + ease * maxSlidePx;
+      actorX = impactX - 30 + ease * 18;
+      if (kRunning && !kHitSoundPlayed) { kHitSoundPlayed = true; playTone('sawtooth', 160, 55, 0.16, 0.2); }
+    }
+
+    // Speed motion streaks behind actor
+    if (kProg > 2 && kProg < hitP + 5) {
+      ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.lineWidth = 2.4;
+      for (let i = 0; i < Math.min(6, Math.ceil(v / 2)); i++) {
+        ctx.beginPath(); ctx.moveTo(actorX - 24, floorY - 12 - i * 6); ctx.lineTo(actorX - 24 - v * 3.2, floorY - 12 - i * 6); ctx.stroke();
+      }
+    }
+
+    // Wooden target block
+    ctx.fillStyle = '#b45309'; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 1.6;
+    ctx.fillRect(blockX, floorY - 40, 38, 40); ctx.strokeRect(blockX, floorY - 40, 38, 40);
+    ctx.fillStyle = '#fff'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Block', blockX + 19, floorY - 17);
+
+    // Distance arrow showing block slide
+    if (blockX > impactX + 4) {
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(impactX, floorY + 26); ctx.lineTo(blockX, floorY + 26); ctx.stroke();
+      ctx.fillStyle = '#4ade80'; ctx.font = '800 11px sans-serif';
+      ctx.fillText('खिसकाव ∝ KE = ' + (KE / 10).toFixed(1) + ' m', (impactX + blockX) / 2, floorY + 42);
+    }
+
+    // Sprite actor (flipped rightwards for emoji!)
+    ctx.save();
+    ctx.translate(actorX, floorY - 10);
+    if (kSprite === 'car' || kSprite === 'cheetah') ctx.scale(-1, 1);
+    ctx.font = '38px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(kSprite === 'car' ? '🏎️' : (kSprite === 'cheetah' ? '🐆' : '⚽'), 0, 0);
+    ctx.restore();
+
+    // Top energy bar
+    const barW = Math.min(w - 60, (KE / 720) * (w - 60));
+    ctx.fillStyle = 'rgba(250,204,21,0.16)'; ctx.fillRect(30, 18, w - 60, 16);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(30, 18, barW, 16);
+    ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('KE = ½ × ' + m + ' × ' + v + '² = ' + KE.toFixed(0) + ' J', 36, 30);
+
+    document.getElementById('kEOut').textContent = KE.toFixed(0) + ' J';
+    document.getElementById('kSlideOut').textContent = (KE / 10).toFixed(1) + ' m';
+    const ratio = ((v / 4) * (v / 4)).toFixed(2);
+    document.getElementById('kRatioOut').textContent = ratio + '× (v² नियम)';
+  }
+
+  // ==================== SLIDE 3: 3-IN-1 POTENTIAL ENERGY LAB (BALL / BOW / SPRING) ====================
+  let peMode = 'ball', peRunning = false, peProg = 0, peSpd = 1, peBounced = false;
+  function setPeMode(m) {
+    peMode = m; peRunning = false; peProg = 0; peBounced = false;
+    [['pModeBall','ball'],['pModeBow','bow'],['pModeSpr','spring']].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === m));
+    document.getElementById('pParamLbl').textContent = m === 'ball' ? 'ऊँचाई h (m):' : (m === 'bow' ? 'डोरी खिंचाव (cm):' : 'स्प्रिंग संपीडन (cm):');
+    document.getElementById('pActBtn').textContent = m === 'ball' ? '🏀 Drop Ball!' : (m === 'bow' ? '🏹 Release Arrow!' : '🚀 Launch Block!');
+    drawPeSim();
+  }
+  function setPSpd(s) {
+    peSpd = s;
+    [['pSpd025',0.25],['pSpd05',0.5],['pSpd1',1]].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === s));
+  }
+  function triggerPeAction() {
+    peProg = 0; peRunning = true; peBounced = false;
+    if (peMode === 'bow') playTone('triangle', 340, 140, 0.2, 0.22);
+    if (peMode === 'spring') playTone('sine', 180, 520, 0.18, 0.2);
+    drawPeSim();
+  }
+  function togglePePause() { peRunning = !peRunning; }
+  function resetPeSim() { peRunning = false; peProg = 0; document.getElementById('pScrub').value = 0; drawPeSim(); }
+  function scrubPe(v) { peRunning = false; peProg = Number(v); drawPeSim(); }
+
+  function drawPeSim() {
+    const p = prepCv('peCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const param = Number(document.getElementById('pParam').value);
+    const m = Number(document.getElementById('pMass').value);
+    document.getElementById('pParamVal').textContent = param + (peMode === 'ball' ? ' m' : ' cm');
+    document.getElementById('pMassVal').textContent = m + ' kg';
+
+    ctx.fillStyle = '#081224'; ctx.fillRect(0, 0, w, h);
+    let totE = m * 10 * param, curPE = totE, curKE = 0;
+
+    if (peMode === 'ball') {
+      const floorY = h - 24, topY = 34;
+      const dropH = (param / 20) * (floorY - topY - 24);
+      const startY = floorY - 18 - dropH;
+      // Realistic fall + bounce curve over peProg [0..100]
+      let hFrac = 1;
+      if (peProg <= 50) {
+        const t = peProg / 50;
+        hFrac = 1 - t * t;
+      } else {
+        if (peRunning && !peBounced) { peBounced = true; playTone('sine', 240, 95, 0.16, 0.25); }
+        const t = (peProg - 50) / 50; // rises back up
+        hFrac = 1 - Math.pow(1 - t, 2);
+      }
+      curPE = totE * hFrac; curKE = totE - curPE;
+      const by = floorY - 18 - hFrac * dropH;
+
+      // Tower + Floor
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(16, floorY, w - 32, 10);
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(w * 0.28, startY); ctx.lineTo(w * 0.28, floorY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#7dd3fc'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('h = ' + (hFrac * param).toFixed(1) + ' m', w * 0.28 - 44, (by + floorY) / 2);
+
+      // 3D Glowing Ball
+      const bg = ctx.createRadialGradient(w * 0.28 - 5, by - 5, 3, w * 0.28, by, 18);
+      bg.addColorStop(0, '#fef08a'); bg.addColorStop(0.5, '#f97316'); bg.addColorStop(1, '#9a3412');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(w * 0.28, by, 17, 0, Math.PI * 2); ctx.fill();
+
+      // Right-side Live Energy Bars (PE, KE, Total)
+      const bx0 = w * 0.56, maxBH = h - 72;
+      const drawBar = (x, val, col, lbl) => {
+        const bh = Math.max(4, (val / Math.max(1, totE)) * maxBH);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(x, 34, 38, maxBH);
+        ctx.fillStyle = col; ctx.fillRect(x, 34 + maxBH - bh, 38, bh);
+        ctx.fillStyle = '#fff'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, x + 19, h - 18);
+        ctx.fillText(Math.round(val) + 'J', x + 19, 26);
+      };
+      drawBar(bx0, curPE, '#38bdf8', 'PE');
+      drawBar(bx0 + 54, curKE, '#facc15', 'KE');
+      drawBar(bx0 + 108, totE, '#34d399', 'Total');
+    } else if (peMode === 'bow') {
+      totE = 0.5 * 4 * param * param;
+      const cy = h / 2, bowX = 110;
+      const pull = (1 - Math.min(1, peProg / 25)) * (16 + param * 2.2);
+      const released = peProg > 22;
+      const arrowX = released ? (bowX + ((peProg - 22) / 78) * (w - 170)) : (bowX - pull);
+      curPE = released ? 0 : totE; curKE = totE - curPE;
+
+      // Wooden bow curve
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(bowX, cy - 72); ctx.quadraticCurveTo(bowX + 46, cy, bowX, cy + 72); ctx.stroke();
+      // Bowstring
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bowX, cy - 72); ctx.lineTo(bowX - pull, cy); ctx.lineTo(bowX, cy + 72); ctx.stroke();
+      // Arrow
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(arrowX, cy); ctx.lineTo(arrowX + 76, cy); ctx.stroke();
+      ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.moveTo(arrowX + 86, cy); ctx.lineTo(arrowX + 72, cy - 7); ctx.lineTo(arrowX + 72, cy + 7); ctx.closePath(); ctx.fill();
+      // Target board
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(w - 36, cy - 42, 12, 84);
+      ctx.fillStyle = '#fff'; ctx.fillRect(w - 36, cy - 20, 12, 40);
+      ctx.fillStyle = '#7dd3fc'; ctx.font = '800 12px "Noto Sans Devanagari", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(released ? '🏹 प्रत्यास्थ PE ──▶ तीर की गतिज ऊर्जा (KE)!' : '🏹 खींची डोरी में संचित प्रत्यास्थ PE — छोड़ने के लिए क्लिक करें!', w / 2, 24);
+    } else {
+      totE = 0.5 * 5 * param * param;
+      const floorY = h * 0.72, wallX = 36;
+      const released = peProg > 15;
+      const comp = released ? 0 : (param * 2.4);
+      const sprEnd = 135 - comp;
+      const blkX = released ? (135 + ((peProg - 15) / 85) * (w - 210)) : sprEnd;
+      curPE = released ? 0 : totE; curKE = totE - curPE;
+
+      ctx.fillStyle = '#334155'; ctx.fillRect(20, 48, 16, floorY - 48); ctx.fillRect(20, floorY, w - 40, 10);
+      // Coil spring
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.2; ctx.beginPath();
+      const coils = 8, seg = (sprEnd - wallX) / coils;
+      ctx.moveTo(wallX, floorY - 22);
+      for (let i = 0; i < coils; i++) {
+        ctx.lineTo(wallX + i * seg + seg * 0.25, floorY - 38);
+        ctx.lineTo(wallX + i * seg + seg * 0.75, floorY - 6);
+      }
+      ctx.lineTo(sprEnd, floorY - 22); ctx.stroke();
+      // Block
+      ctx.fillStyle = '#f97316'; ctx.fillRect(blkX, floorY - 44, 44, 44);
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(m + ' kg', blkX + 22, floorY - 18);
+      ctx.fillStyle = '#fde047'; ctx.font = '800 12px "Noto Sans Devanagari", sans-serif';
+      ctx.fillText(released ? '🚀 स्प्रिंग की प्रत्यास्थ PE ──▶ ब्लॉक की KE!' : '🌀 दबी हुई स्प्रिंग में प्रत्यास्थ PE संचित है — क्लिक करें!', w / 2, 26);
+    }
+
+    document.getElementById('pPeOut').textContent = Math.round(curPE) + ' J';
+    document.getElementById('pKeOut').textContent = Math.round(curKE) + ' J';
+    document.getElementById('pTotOut').textContent = Math.round(totE) + ' J (नियत!)';
+  }
+
+  // ==================== SLIDE 4: CLICKABLE DEVICE SOUNDBOARD & 3D PENDULUM ====================
+  let c4Mode = 'devices', curDev = 'bulb', c4Tick = 0, penPlaying = true, penAng = 35, penSpd = 1, penDir = 1;
+  const DEV_INFO = {
+    bulb:    { inE: 'विद्युत ऊर्जा', outE: 'प्रकाश + ऊष्मा', title: '💡 विद्युत बल्ब चमक रहा है!', col: '#facc15' },
+    speaker: { inE: 'विद्युत ऊर्जा', outE: 'ध्वनि ऊर्जा 🔊', title: '📢 लाउडस्पीकर ध्वनि तरंगें निकाल रहा है!', col: '#38bdf8' },
+    fan:     { inE: 'विद्युत ऊर्जा', outE: 'यांत्रिक (घूर्णन) ऊर्जा', title: '🌀 बिजली का पंखा घूम रहा है!', col: '#34d399' },
+    solar:   { inE: 'सौर (प्रकाश) ऊर्जा', outE: 'विद्युत ऊर्जा ⚡', title: '☀️ सोलर पैनल धूप से बिजली बना रहा है!', col: '#fbbf24' },
+    battery: { inE: 'रासायनिक ऊर्जा', outE: 'विद्युत ऊर्जा ⚡', title: '🔋 बैटरी की रासायनिक ऊर्जा धारा बना रही है!', col: '#f97316' },
+    mic:     { inE: 'ध्वनि ऊर्जा 🎙️', outE: 'विद्युत संकेत ⚡', title: '🎤 माइक्रोफ़ोन आवाज़ को विद्युत सिग्नल बना रहा है!', col: '#a78bfa' }
+  };
+
+  function setC4Mode(m) {
+    c4Mode = m;
+    document.getElementById('c4ModeDev').classList.toggle('active', m === 'devices');
+    document.getElementById('c4ModePen').classList.toggle('active', m === 'pendulum');
+    document.getElementById('devBoardWrap').style.display = m === 'devices' ? 'block' : 'none';
+    document.getElementById('penCtrlWrap').style.display = m === 'pendulum' ? 'block' : 'none';
+    drawConsSim();
+  }
+  function activateDevice(d) {
+    curDev = d;
+    Object.keys(DEV_INFO).forEach(k => { const el = document.getElementById('dev_' + k); if (el) el.classList.toggle('active', k === d); });
+    if (d === 'speaker') { playTone('sawtooth', 440, 587, 0.25, 0.18); setTimeout(() => playTone('triangle', 587, 659, 0.25, 0.16), 140); }
+    else if (d === 'bulb') playTone('sine', 520, 620, 0.12, 0.1);
+    else if (d === 'fan') playTone('triangle', 140, 260, 0.22, 0.14);
+    else if (d === 'mic') playTone('sine', 330, 660, 0.18, 0.13);
+    else playTone('sine', 420, 540, 0.14, 0.12);
+    drawConsSim();
+  }
+  function togglePenPlay() { penPlaying = !penPlaying; document.getElementById('penPlayBtn').textContent = penPlaying ? '⏸ Pause' : '▶ Play'; }
+  function scrubPen(v) { penPlaying = false; document.getElementById('penPlayBtn').textContent = '▶ Play'; penAng = Number(v); drawConsSim(); }
+  function stepPen(d) { penPlaying = false; document.getElementById('penPlayBtn').textContent = '▶ Play'; penAng = Math.max(-45, Math.min(45, penAng + d)); document.getElementById('penScrub').value = Math.round(penAng); drawConsSim(); }
+  function setPenSpd(s) { penSpd = s; [['penSpd025',0.25],['penSpd05',0.5],['penSpd1',1]].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawConsSim() {
+    const p = prepCv('consCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#081122'; ctx.fillRect(0, 0, w, h);
+
+    if (c4Mode === 'devices') {
+      const info = DEV_INFO[curDev];
+      const cx = w / 2, cy = h * 0.54;
+      // Glowing aura
+      const pulse = 0.75 + 0.25 * Math.sin(c4Tick * 0.12);
+      const rg = ctx.createRadialGradient(cx, cy, 8, cx, cy, 78 * pulse);
+      rg.addColorStop(0, info.col + '88'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cx, cy, 78 * pulse, 0, Math.PI * 2); ctx.fill();
+
+      // Animated Device Specific Effect
+      if (curDev === 'speaker' || curDev === 'mic') {
+        for (let i = 0; i < 4; i++) {
+          const r = ((c4Tick * 2 + i * 24) % 92) + 18;
+          ctx.strokeStyle = `rgba(56,189,248,${(1 - r / 110).toFixed(2)})`; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(cx, cy, r, -0.8, 0.8); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI - 0.8, Math.PI + 0.8); ctx.stroke();
+        }
+      } else if (curDev === 'fan') {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(c4Tick * 0.22);
+        for (let b = 0; b < 3; b++) {
+          ctx.rotate((Math.PI * 2) / 3);
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath(); ctx.ellipse(26, 0, 26, 9, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else if (curDev === 'bulb') {
+        for (let r = 0; r < 12; r++) {
+          const a = (r / 12) * Math.PI * 2 + c4Tick * 0.02;
+          ctx.strokeStyle = 'rgba(250,204,21,0.75)'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 32, cy + Math.sin(a) * 32);
+          ctx.lineTo(cx + Math.cos(a) * (48 + 10 * pulse), cy + Math.sin(a) * (48 + 10 * pulse)); ctx.stroke();
+        }
+      } else if (curDev === 'solar') {
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5;
+        for (let k = -2; k <= 2; k++) {
+          const off = (c4Tick * 2) % 30;
+          ctx.beginPath(); ctx.moveTo(cx + k * 24 - 45 + off, 24 + off); ctx.lineTo(cx + k * 24 - 28 + off, 42 + off); ctx.stroke();
+        }
+      }
+
+      if (curDev !== 'fan') {
+        ctx.font = '50px sans-serif'; ctx.textAlign = 'center';
+        const icoMap = { bulb: '💡', speaker: '📢', solar: '☀️', battery: '🔋', mic: '🎤' };
+        ctx.fillText(icoMap[curDev], cx, cy + 16);
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = '800 13px "Noto Sans Devanagari", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(info.title, cx, 22);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px "Noto Sans Devanagari", sans-serif';
+      ctx.fillText(info.inE + '  ══▶  ' + info.outE, cx, h - 14);
+
+      document.getElementById('c4Lbl1').textContent = 'इनपुट ऊर्जा';
+      document.getElementById('c4Lbl2').textContent = 'आउटपुट ऊर्जा';
+      document.getElementById('c4Out1').textContent = info.inE;
+      document.getElementById('c4Out2').textContent = info.outE;
+      document.getElementById('c4Out3').textContent = 'रूपांतरण सक्रिय ✓';
+    } else {
+      // 3D Swinging Pendulum
+      const pivX = w * 0.36, pivY = 22, L = h - 66;
+      const rad = penAng * Math.PI / 180;
+      const bx = pivX + Math.sin(rad) * L, by = pivY + Math.cos(rad) * L;
+      const maxH = 1 - Math.cos(45 * Math.PI / 180);
+      const curH = 1 - Math.cos(rad);
+      const pePct = Math.round((curH / maxH) * 100), kePct = 100 - pePct;
+
+      // Support + Swing Arc
+      ctx.fillStyle = '#475569'; ctx.fillRect(pivX - 45, 14, 90, 8);
+      ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(pivX, pivY, L, Math.PI / 2 - 0.78, Math.PI / 2 + 0.78); ctx.stroke(); ctx.setLineDash([]);
+      // String + Golden 3D Bob
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(pivX, pivY); ctx.lineTo(bx, by); ctx.stroke();
+      const bg = ctx.createRadialGradient(bx - 5, by - 5, 2, bx, by, 17);
+      bg.addColorStop(0, '#fef9c3'); bg.addColorStop(0.5, '#eab308'); bg.addColorStop(1, '#854d0e');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill();
+
+      // Right Bars
+      const rx = w * 0.68, mh = h - 64;
+      [[rx, pePct, '#38bdf8', 'PE'], [rx + 46, kePct, '#facc15', 'KE'], [rx + 92, 100, '#34d399', 'Total']].forEach(([x, v, c, l]) => {
+        const bh = Math.max(4, (v / 100) * mh);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(x, 28, 32, mh);
+        ctx.fillStyle = c; ctx.fillRect(x, 28 + mh - bh, 32, bh);
+        ctx.fillStyle = '#fff'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(l, x + 16, h - 14); ctx.fillText(v + '%', x + 16, 20);
+      });
+
+      document.getElementById('c4Lbl1').textContent = 'स्थितिज ऊर्जा (PE)';
+      document.getElementById('c4Lbl2').textContent = 'गतिज ऊर्जा (KE)';
+      document.getElementById('c4Out1').textContent = pePct + ' J';
+      document.getElementById('c4Out2').textContent = kePct + ' J';
+      document.getElementById('c4Out3').textContent = '100 J (नियत!)';
+    }
+  }
+
+  // ==================== SLIDE 5: POWER CLIMBER RACE & BIHAR BIJLI BILL ====================
+  const P5_APPS = [
+    { ico: '💡', name: '4×LED', w: 40, on: true },
+    { ico: '🌀', name: '2×Fan', w: 150, on: true },
+    { ico: '📺', name: 'Smart TV', w: 100, on: true },
+    { ico: '🧊', name: 'Fridge', w: 200, on: true },
+    { ico: '🔥', name: 'Heater/AC', w: 1500, on: false }
+  ];
+  let p5Mode = 'bill', rPlaying = false, rTime = 0, rSpd = 1, discAng = 0;
+
+  function buildP5Grid() {
+    const g = document.getElementById('p5AppGrid'); if (!g) return;
+    g.innerHTML = P5_APPS.map((a, i) => `
+      <div class="app-tile ${a.on ? 'on' : ''}" id="p5t_${i}" onclick="toggleP5App(${i})">
+        <div>${a.ico}</div><div class="name">${a.name}</div><div class="watt">${a.w} W</div>
+      </div>`).join('');
+  }
+  function toggleP5App(i) {
+    P5_APPS[i].on = !P5_APPS[i].on;
+    document.getElementById('p5t_' + i).classList.toggle('on', P5_APPS[i].on);
+    drawPowSim();
+  }
+  function setP5Mode(m) {
+    p5Mode = m;
+    document.getElementById('p5ModeBill').classList.toggle('active', m === 'bill');
+    document.getElementById('p5ModeRace').classList.toggle('active', m === 'race');
+    document.getElementById('p5BillWrap').style.display = m === 'bill' ? 'block' : 'none';
+    document.getElementById('p5RaceWrap').style.display = m === 'race' ? 'block' : 'none';
+    drawPowSim();
+  }
+  function startPowerRace() { rTime = 0; rPlaying = true; playTone('triangle', 520, 780, 0.14, 0.14); drawPowSim(); }
+  function setRSpd(s) { rSpd = s; [['rSpd05',0.5],['rSpd1',1]].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawPowSim() {
+    const p = prepCv('powCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#081122'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 'bill') {
+      const totW = P5_APPS.reduce((s, a) => s + (a.on ? a.w : 0), 0);
+      const hrs = Number(document.getElementById('p5Hrs').value);
+      const rate = Number(document.getElementById('p5Rate').value);
+      document.getElementById('p5HrsVal').textContent = hrs + ' h/day';
+      document.getElementById('p5RateVal').textContent = '₹' + rate + '/Unit';
+
+      const units30 = (totW * hrs * 30) / 1000;
+      const bill = Math.round(units30 * rate);
+
+      // 3D Bihar Smart Energy Meter
+      const mx = 22, my = 16, mw = w * 0.46, mh = h - 32;
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.fillRect(mx, my, mw, mh); ctx.strokeRect(mx, my, mw, mh);
+      ctx.fillStyle = '#064e3b'; ctx.fillRect(mx + 14, my + 24, mw - 28, 42);
+      ctx.fillStyle = '#4ade80'; ctx.font = '800 18px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(units30.toFixed(1) + ' kWh', mx + mw / 2, my + 51);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 9.5px sans-serif';
+      ctx.fillText('BIHAR SMART METER (220V)', mx + mw / 2, my + 16);
+      // Spinning disc
+      const dy = my + 92;
+      ctx.fillStyle = '#334155'; ctx.fillRect(mx + 22, dy, mw - 44, 10);
+      const dotX = mx + 26 + ((Math.sin(discAng) * 0.5 + 0.5) * (mw - 56));
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(dotX, dy, 10, 10);
+      ctx.fillStyle = '#fde047'; ctx.font = '700 10px monospace';
+      ctx.fillText('Load: ' + (totW / 1000).toFixed(2) + ' kW', mx + mw / 2, my + mh - 14);
+
+      // Right calculation box
+      const rx = mx + mw + 16, rw = w - rx - 16;
+      ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = 'rgba(250,204,21,0.45)';
+      ctx.fillRect(rx, my, rw, mh); ctx.strokeRect(rx, my, rw, mh);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#fde047'; ctx.font = '800 11.5px "Noto Sans Devanagari", sans-serif';
+      ctx.fillText('🧾 मासिक बिल गणना:', rx + 10, my + 22);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '700 10.5px monospace';
+      ctx.fillText('P = ' + totW + ' W', rx + 10, my + 46);
+      ctx.fillText('E = (' + totW + '×' + hrs + '×30)/1000', rx + 10, my + 68);
+      ctx.fillStyle = '#38bdf8'; ctx.font = '800 12px monospace';
+      ctx.fillText('  = ' + units30.toFixed(1) + ' Units', rx + 10, my + 90);
+      ctx.fillStyle = '#4ade80'; ctx.font = '800 14px monospace';
+      ctx.fillText('बिल = ₹' + bill + ' / माह', rx + 10, my + mh - 18);
+
+      document.getElementById('p5L1').textContent = 'कुल लोड';
+      document.getElementById('p5L2').textContent = '30 दिन यूनिट';
+      document.getElementById('p5L3').textContent = 'मासिक बिल';
+      document.getElementById('p5O1').textContent = totW + ' W';
+      document.getElementById('p5O2').textContent = units30.toFixed(1) + ' kWh';
+      document.getElementById('p5O3').textContent = '₹' + bill;
+    } else {
+      const tA = Number(document.getElementById('rTA').value);
+      const tB = Number(document.getElementById('rTB').value);
+      document.getElementById('rTAVal').textContent = tA + ' s';
+      document.getElementById('rTBVal').textContent = tB + ' s';
+      document.getElementById('rTimeLbl').textContent = 't = ' + rTime.toFixed(1) + ' s';
+
+      // Both climbers: m = 50 kg, h = 6 m => Work = 3000 J!
+      const W = 3000, pA = W / tA, pB = W / tB;
+      const fA = Math.min(1, rTime / tA), fB = Math.min(1, rTime / tB);
+
+      // Draw stairs on left & right halves
+      [[24, w * 0.44, fA, '#34d399', 'छात्र A (' + Math.round(pA) + ' W)'],
+       [w * 0.54, w * 0.42, fB, '#fb923c', 'छात्र B (' + Math.round(pB) + ' W)']].forEach(([sx, sw, frac, col, lbl]) => {
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let st = 0; st < 6; st++) {
+          const x1 = sx + (st / 6) * sw, y1 = h - 24 - (st / 6) * (h - 68);
+          const x2 = sx + ((st + 1) / 6) * sw, y2 = h - 24 - ((st + 1) / 6) * (h - 68);
+          ctx.moveTo(x1, y1); ctx.lineTo(x2, y1); ctx.lineTo(x2, y2);
+        }
+        ctx.stroke();
+        const px = sx + frac * sw, py = h - 32 - frac * (h - 68);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏃', px, py + 5);
+        ctx.fillStyle = col; ctx.font = '800 11px "Noto Sans Devanagari", sans-serif';
+        ctx.fillText(lbl, sx + sw / 2, 20);
+      });
+
+      document.getElementById('p5L1').textContent = 'दोनों का कार्य (W)';
+      document.getElementById('p5L2').textContent = 'छात्र A शक्ति';
+      document.getElementById('p5L3').textContent = 'छात्र B शक्ति';
+      document.getElementById('p5O1').textContent = '3000 J (समान!)';
+      document.getElementById('p5O2').textContent = Math.round(pA) + ' W (' + (pA / 746).toFixed(2) + ' HP)';
+      document.getElementById('p5O3').textContent = Math.round(pB) + ' W';
+    }
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  function animLoop() {
+    if (window.currentSlide === 0 && wPlaying) {
+      wProg = (wProg + 0.45 * wSpd) % 100;
+      document.getElementById('wScrub').value = Math.round(wProg);
+      drawWorkSim();
+    }
+    if (window.currentSlide === 1 && kRunning) {
+      kProg += 1.3 * kSpd;
+      if (kProg >= 100) { kProg = 100; kRunning = false; }
+      document.getElementById('kScrub').value = Math.round(kProg);
+      drawKeSim();
+    }
+    if (window.currentSlide === 2 && peRunning) {
+      peProg += 1.25 * peSpd;
+      if (peProg >= 100) {
+        if (peMode === 'ball') { peProg = 0; peBounced = false; }
+        else { peProg = 100; peRunning = false; }
+      }
+      document.getElementById('pScrub').value = Math.round(peProg);
+      drawPeSim();
+    }
+    if (window.currentSlide === 3) {
+      c4Tick++;
+      if (c4Mode === 'pendulum' && penPlaying) {
+        penAng += penDir * 1.15 * penSpd;
+        if (penAng >= 45) penDir = -1;
+        if (penAng <= -45) penDir = 1;
+        document.getElementById('penScrub').value = Math.round(penAng);
+      }
+      drawConsSim();
+    }
+    if (window.currentSlide === 4) {
+      if (p5Mode === 'bill') {
+        const tw = P5_APPS.reduce((s, a) => s + (a.on ? a.w : 0), 0);
+        discAng += 0.02 + tw * 0.00012;
+        drawPowSim();
+      } else if (rPlaying) {
+        rTime += 0.05 * rSpd;
+        const maxT = Math.max(Number(document.getElementById('rTA').value), Number(document.getElementById('rTB').value));
+        if (rTime >= maxT) { rTime = maxT; rPlaying = false; }
+        drawPowSim();
+      }
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10-MCQ QUIZ ====================
+  const wpeQuizData = [
+    { q: "कार्य (Work) का SI मात्रक क्या होता है? [Bihar Board VVI]", opts: ["न्यूटन (N)", "वाट (W)", "जूल (J)", "पास्कल (Pa)"], ans: 2, exp: "कार्य W = F·s का SI मात्रक जूल (1 J = 1 N·m) होता है।" },
+    { q: "एक कुली अपने सिर पर 20 kg का बोझ रखकर समतल प्लेटफ़ॉर्म पर 10 m चलता है। गुरुत्व के विरुद्ध किया गया कार्य कितना होगा? [NCERT VVI]", opts: ["200 J", "2000 J", "100 J", "0 J (शून्य)"], ans: 3, exp: "बल ऊपर की ओर और विस्थापन क्षैतिज (θ = 90°) है, अतः W = Fs cos 90° = 0 J!" },
+    { q: "यदि किसी गतिमान वस्तु का वेग दोगुना (2v) कर दिया जाए, तो उसकी गतिज ऊर्जा हो जाएगी: [Board VVI]", opts: ["आधी", "दोगुनी", "चार गुनी (4×)", "अपरिवर्तित"], ans: 2, exp: "KE = ½mv² ⇒ KE ∝ v², अतः वेग दोगुना करने पर KE = 2² = 4 गुनी हो जाती है।" },
+    { q: "1 किलोवाट-घंटा (1 kWh / 1 यूनिट) कितने जूल के बराबर होता है? [NCERT VVI]", opts: ["3.6 × 10⁴ J", "3.6 × 10⁵ J", "3.6 × 10⁶ J", "3.6 × 10⁷ J"], ans: 2, exp: "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J।" },
+    { q: "किलोवाट-घंटा (kWh) किस भौतिक राशि का मात्रक है? [Board Trick!]", opts: ["शक्ति (Power)", "ऊर्जा (Energy)", "बल (Force)", "संवेग (Momentum)"], ans: 1, exp: "kW शक्ति का मात्रक है, लेकिन kWh ऊर्जा का व्यावसायिक मात्रक है।" },
+    { q: "1 अश्वशक्ति (1 Horsepower, HP) बराबर होती है:", opts: ["546 W", "646 W", "746 W", "1000 W"], ans: 2, exp: "1 HP = 746 वाट (W)।" },
+    { q: "किसी बांध में रुके हुए पानी तथा खींचे हुए धनुष में कौन-सी ऊर्जा संचित होती है?", opts: ["गतिज ऊर्जा", "स्थितिज ऊर्जा (PE)", "ध्वनि ऊर्जा", "प्रकाश ऊर्जा"], ans: 1, exp: "ऊँचाई या खिंचाव/आकृति के कारण संचित ऊर्जा स्थितिज ऊर्जा (Potential Energy) कहलाती है।" },
+    { q: "लाउडस्पीकर (Loudspeaker) किस ऊर्जा को किस ऊर्जा में रूपांतरित करता है?", opts: ["ध्वनि → विद्युत", "विद्युत → ध्वनि", "यांत्रिक → विद्युत", "रासायनिक → प्रकाश"], ans: 1, exp: "लाउडस्पीकर विद्युत ऊर्जा को ध्वनि ऊर्जा में बदलता है (जबकि माइक्रोफ़ोन ध्वनि को विद्युत में)।" },
+    { q: "मुक्त रूप से गिरते हुए पिंड की कुल यांत्रिक ऊर्जा (PE + KE):", opts: ["लगातार घटती है", "लगातार बढ़ती है", "हर बिंदु पर नियत (Constant) रहती है", "शून्य हो जाती है"], ans: 2, exp: "ऊर्जा संरक्षण नियम के अनुसार PE घटती है व KE उतनी ही बढ़ती है, अतः कुल ऊर्जा सदैव नियत रहती है।" },
+    { q: "यदि किसी वस्तु पर लगने वाला बल व विस्थापन विपरीत दिशा (180°) में हों, तो कार्य होता है:", opts: ["धनात्मक", "ऋणात्मक (Negative)", "शून्य", "अनंत"], ans: 1, exp: "cos 180° = −1 ⇒ W = −F·s (ऋणात्मक कार्य, जैसे घर्षण/ब्रेक बल)।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawWorkSim, 40);
+    if (idx === 1) setTimeout(drawKeSim, 40);
+    if (idx === 2) setTimeout(drawPeSim, 40);
+    if (idx === 3) setTimeout(drawConsSim, 40);
+    if (idx === 4) setTimeout(drawPowSim, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  buildP5Grid();
+  drawWorkSim();
+  drawKeSim();
+  drawPeSim();
+  drawConsSim();
+  drawPowSim();
+  buildQuiz('wpeQuiz', wpeQuizData);
+  animLoop();
+</script>
+</body>
+</html>
