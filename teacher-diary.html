@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>बिहार सरकार शिक्षक डायरी (Teacher Diary &amp; Activity Log) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  /* ===== BILINGUAL PRIORITY TYPOGRAPHY SYSTEM ===== */
+  .bi { display: inline-flex; flex-direction: column; line-height: 1.28; gap: 1px; vertical-align: middle; }
+  .bi-inline { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  body.lang-hi-en .bi-hi { font-size: 1em; font-weight: 800; order: 1; }
+  body.lang-hi-en .bi-en { font-size: 0.72em; font-weight: 600; opacity: 0.72; order: 2; }
+  body.lang-en-hi .bi-en { font-size: 1em; font-weight: 800; order: 1; }
+  body.lang-en-hi .bi-hi { font-size: 0.72em; font-weight: 600; opacity: 0.74; order: 2; }
+  body.lang-hi-only .bi-hi { font-size: 1em; font-weight: 800; }
+  body.lang-hi-only .bi-en { display: none !important; }
+  body.lang-en-only .bi-en { font-size: 1em; font-weight: 800; }
+  body.lang-en-only .bi-hi { display: none !important; }
+
+  .td-wrap { max-width: 1260px; width: 100%; margin: 0 auto; padding: 10px 12px 60px; }
+  .auth-gate {
+    max-width: 520px; margin: 56px auto; background: var(--panel);
+    border: 2px dashed var(--amber); border-radius: 20px; padding: 36px 24px;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .auth-gate h2 { color: var(--yellow); margin: 10px 0 8px; }
+  .auth-gate p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; line-height: 1.6; }
+  .admin-content-wrap { display: none; }
+  .admin-mode .admin-content-wrap { display: block; }
+  .admin-mode .auth-gate { display: none; }
+
+  /* Official Bihar Govt Header Banner */
+  .govt-banner {
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(245,158,11,0.14));
+    border: 1.5px solid var(--amber); border-radius: 15px;
+    padding: 11px 15px; margin-bottom: 10px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .govt-banner-left { display: flex; align-items: center; gap: 11px; }
+  .govt-seal {
+    width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #fde047, #f59e0b); color: #0f172a;
+    display: grid; place-items: center; font-size: 1.5rem; font-weight: 900;
+    border: 2px solid #fff; box-shadow: 0 4px 12px rgba(245,158,11,0.35);
+  }
+  .lang-bar {
+    display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    background: var(--sub-bg); padding: 4px 6px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .lang-btn {
+    padding: 5px 10px; border-radius: 8px; border: 1px solid transparent;
+    background: transparent; color: var(--text-soft); font-size: 0.78rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .lang-btn.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+
+  /* Special Day Banner */
+  .sday-banner {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(250,204,21,0.16));
+    border: 1.5px solid var(--green); border-radius: 13px; padding: 9px 14px; margin-bottom: 10px;
+  }
+  .sday-banner.show { display: flex; }
+
+  /* Main Tabs */
+  .td-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+  .td-tab {
+    padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-weight: 800; font-size: 0.84rem;
+    cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
+  }
+  .td-tab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: transparent; }
+
+  .sub-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sub-pill {
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--sub-bg); color: var(--text-soft); font-size: 0.78rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .sub-pill.active { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: transparent; }
+
+  .td-pane { display: none; }
+  .td-pane.active { display: block; animation: fadeIn 0.18s ease; }
+  .secA-sub { display: none; }
+  .secA-sub.active { display: block; }
+
+  .panel-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
+    padding: 13px 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 11px;
+  }
+  .panel-head h3 { margin: 0; color: var(--yellow); font-size: 1rem; }
+
+  /* Profile Grid (A1) */
+  .prof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+  .pf-field { background: var(--sub-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .pf-field.missing { border-color: var(--amber); background: rgba(245,158,11,0.08); }
+  .pf-field label { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 4px; }
+  .pf-field input, .pf-field select, .pf-field textarea {
+    width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-weight: 700; font-size: 0.88rem; font-family: inherit;
+  }
+
+  /* Official Diary Tables */
+  .dtbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; }
+  .dtbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 680px; }
+  .dtbl th, .dtbl td { border: 1px solid var(--border); padding: 6px 7px; text-align: left; vertical-align: top; }
+  .dtbl th { background: rgba(14,165,233,0.16); color: var(--yellow); font-weight: 800; }
+  .dtbl input, .dtbl select, .dtbl textarea {
+    width: 100%; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--sub-bg); color: var(--text); font-size: 0.82rem; font-family: inherit;
+  }
+  .dtbl textarea { min-height: 52px; resize: vertical; }
+
+  /* Translator Mini Bar */
+  .tr-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: rgba(14,165,233,0.10); border: 1px dashed var(--cyan);
+    border-radius: 11px; padding: 7px 10px; margin-bottom: 10px;
+  }
+  .tr-mini-btn {
+    padding: 3px 8px; border-radius: 999px; border: 1px solid var(--cyan);
+    background: rgba(14,165,233,0.14); color: var(--cyan); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .tr-mini-btn:hover { background: var(--cyan); color: #070d19; }
+
+  /* Reflection Grid (Section D) */
+  .refl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+  @media (max-width: 820px) { .refl-grid { grid-template-columns: 1fr; } }
+  .refl-box {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  }
+  .preset-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .preset-chip {
+    padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .preset-chip:hover { border-color: var(--green); color: var(--green); }
+
+  /* Activity Timeline */
+  .eod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .eod-card {
+    background: var(--sub-bg); border: 1px solid var(--border); border-top: 3px solid var(--cyan);
+    border-radius: 11px; padding: 9px 10px; text-align: center;
+  }
+  .eod-card small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+  .eod-card strong { font-size: 1.35rem; color: var(--yellow); }
+  .act-log-item {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+    background: var(--sub-bg); border: 1px solid var(--border); border-left: 4px solid var(--cyan);
+    border-radius: 10px; padding: 8px 11px; margin-bottom: 7px; font-size: 0.86rem;
+  }
+  .act-log-item.Attendance { border-left-color: var(--green); }
+  .act-log-item.Diary { border-left-color: var(--amber); }
+  .act-log-item.Stars { border-left-color: var(--purple); }
+  .act-log-item.Content { border-left-color: #f43f5e; }
+
+  /* Physical Copy Helper Box */
+  .copy-paper-sheet {
+    background: #fffbeb; color: #1e293b; border: 2px solid #d97706; border-radius: 12px;
+    padding: 14px; font-size: 0.86rem; line-height: 1.5;
+  }
+  .copy-paper-sheet table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .copy-paper-sheet th, .copy-paper-sheet td { border: 1px solid #94a3b8; padding: 5px 7px; text-align: left; }
+  .copy-paper-sheet th { background: #fef3c7; color: #78350f; }
+
+  /* Appendices */
+  .portal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+  .portal-tile {
+    background: var(--sub-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .portal-tile a { color: var(--cyan); font-weight: 800; text-decoration: none; font-size: 0.86rem; }
+  .help-pill {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: var(--sub-bg); border: 1px solid var(--border); border-left: 4px solid var(--coral);
+    border-radius: 10px; padding: 8px 11px;
+  }
+  .help-dial {
+    padding: 5px 11px; border-radius: 999px; background: var(--coral); color: #fff;
+    text-decoration: none; font-weight: 800; font-size: 0.82rem; white-space: nowrap;
+  }
+
+  .sup-photo-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--cyan); cursor: pointer; }
+
+  /* Official A4 Print Formatting */
+  .print-only-hdr, .print-only-ftr { display: none; }
+  @media print {
+    .topbar, .td-tabs, .sub-pills, .no-print, .tr-bar, .lang-bar, .sday-banner, .preset-chips, .modal-bg, .auth-gate { display: none !important; }
+    body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
+    .td-wrap { max-width: 100%; padding: 0; }
+    .panel-card { border: 1px solid #333 !important; box-shadow: none !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+    .print-only-hdr {
+      display: block !important; text-align: center; border-bottom: 2px solid #000;
+      padding-bottom: 6px; margin-bottom: 10px; color: #000;
+    }
+    .print-only-ftr {
+      display: flex !important; justify-content: space-between; margin-top: 26px;
+      padding-top: 8px; border-top: 1px dashed #444; font-weight: 700; color: #000;
+    }
+    .dtbl { min-width: 0 !important; font-size: 10.5px !important; }
+    .dtbl th { background: #f1f5f9 !important; color: #000 !important; border: 1px solid #333 !important; }
+    .dtbl td { border: 1px solid #333 !important; color: #000 !important; }
+    .dtbl input, .dtbl select, .dtbl textarea, .pf-field input, .pf-field select, .pf-field textarea, .refl-box textarea {
+      border: none !important; background: transparent !important; color: #000 !important;
+      padding: 1px !important; resize: none !important;
+    }
+    .pf-field, .refl-box { border: 1px solid #666 !important; background: #fff !important; color: #000 !important; }
+    .bi-hi, .bi-en { color: #000 !important; }
+  }
+</style>
+</head>
+<body class="lang-hi-en">
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Portal</a>
+    <span class="ch-title" style="color:var(--yellow)">📘 बिहार सरकार शिक्षक डायरी &amp; Activity Log</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="sync-pill offline" id="syncStatusPill" onclick="SmartDB.pushQueue(false)">📱 Local</button>
+    <a href="attendance.html" class="tbtn" style="text-decoration:none;">📋 Attendance</a>
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+  </div>
+</div>
+
+<div class="td-wrap">
+  <!-- ADMIN-ONLY AUTH GATE -->
+  <div class="auth-gate">
+    <div style="font-size:3rem;">📘🔐</div>
+    <h2>शिक्षक डायरी — Admin Login आवश्यक है</h2>
+    <p>बिहार सरकार (शिक्षा विभाग) शिक्षक डायरी (Section A–E), विशेष सहयोग छात्र सूची, निरीक्षण टिप्पणी व दैनिक Activity Log केवल अधिकृत शिक्षक (Admin) के लिए सुरक्षित हैं।</p>
+    <button class="sbtn primary" style="padding:12px 24px;font-size:1rem;" onclick="openTeacherModal()">🔑 Secure Admin Login</button>
+  </div>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <div class="admin-content-wrap">
+    <!-- PRINT-ONLY OFFICIAL BIHAR GOVT HEADER -->
+    <div class="print-only-hdr" id="printOfficialHeader"></div>
+
+    <!-- TOP GOVERNMENT BANNER + BILINGUAL PRIORITY SWITCHER -->
+    <div class="govt-banner no-print">
+      <div class="govt-banner-left">
+        <div class="govt-seal">🏛️</div>
+        <div>
+          <div style="font-size:1.05rem;color:var(--yellow);">
+            <span class="bi"><span class="bi-hi">शिक्षा विभाग, बिहार सरकार — डिजिटल शिक्षक डायरी (104 पृष्ठ)</span><span class="bi-en">Department of Education, Government of Bihar — Official Teacher Diary</span></span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;" id="bannerSchoolLine">मानो बैजनाथ +2 उच्च विद्यालय, कुल्हड़िया • UDISE: 10290404007</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <div class="lang-bar" title="भाषा प्राथमिकता बदलें (Switch Display & Print Language)">
+          <button class="lang-btn active" id="lb_hi_en" onclick="setDiaryLang('lang-hi-en')">🇮🇳 हिंदी <small>(EN छोटा)</small></button>
+          <button class="lang-btn" id="lb_en_hi" onclick="setDiaryLang('lang-en-hi')">🇬🇧 English <small>(HI छोटा)</small></button>
+          <button class="lang-btn" id="lb_hi" onclick="setDiaryLang('lang-hi-only')">🇮🇳 केवल हिंदी</button>
+          <button class="lang-btn" id="lb_en" onclick="setDiaryLang('lang-en-only')">🇬🇧 EN Only</button>
+        </div>
+        <button class="sbtn primary" onclick="printActiveSection()">🖨️ Print A4</button>
+        <button class="sbtn success" onclick="saveDiaryNow(true)">💾 Save &amp; Sync</button>
+      </div>
+    </div>
+
+    <!-- TODAY'S SPECIAL DAY SMART ALERT (AUTO FROM DIARY CALENDAR) -->
+    <div class="sday-banner no-print" id="specialDayBanner"></div>
+
+    <!-- QUICK LIVE HI <-> EN TRANSLATOR BAR -->
+    <div class="tr-bar no-print">
+      <strong style="color:var(--cyan);font-size:0.8rem;">🌐 Quick Hi ⇄ En Translator:</strong>
+      <input type="text" id="quickTrInp" class="m-input" style="flex:1;min-width:190px;margin:0;padding:5px 9px;font-size:0.84rem;" placeholder="हिंदी या English वाक्य लिखें और 1 क्लिक में अनुवाद करें...">
+      <button class="sbtn primary" style="padding:5px 9px;font-size:0.76rem;" onclick="runQuickTranslate('hi|en')">🇮🇳→🇬🇧 Hi→En</button>
+      <button class="sbtn amber" style="padding:5px 9px;font-size:0.76rem;" onclick="runQuickTranslate('en|hi')">🇬🇧→🇮🇳 En→Hi</button>
+      <button class="sbtn" style="padding:5px 8px;font-size:0.76rem;" onclick="copyQuickTr()">📋</button>
+      <span style="border-left:1px solid var(--border);height:20px;margin:0 2px;"></span>
+      <button class="tr-mini-btn" onclick="translateFocusedField('hi|en',false)" title="Translate currently selected Diary field Hindi to English">✨ Active Box: Hi→En</button>
+      <button class="tr-mini-btn" onclick="translateFocusedField('en|hi',false)" title="Translate currently selected Diary field English to Hindi">✨ Active Box: En→Hi</button>
+      <button class="tr-mini-btn" style="border-color:var(--green);color:var(--green);" onclick="translateFocusedField('auto',true)" title="Keep BOTH Hindi & English in active field">🌐 Both (Hi+En)</button>
+      <span id="quickTrStatus" style="font-size:0.74rem;color:var(--green);"></span>
+    </div>
+
+    <!-- MAIN DIARY SECTION TABS -->
+    <div class="td-tabs no-print">
+      <button class="td-tab active" id="tab_activity" onclick="switchDiaryTab('activity', this)">📜 Activity Log &amp; Today</button>
+      <button class="td-tab" id="tab_secA" onclick="switchDiaryTab('secA', this)">📘 Section A: One-Time (A1–A16)</button>
+      <button class="td-tab" id="tab_secB" onclick="switchDiaryTab('secB', this)">📅 Section B: Weekly (44 Weeks)</button>
+      <button class="td-tab" id="tab_secC" onclick="switchDiaryTab('secC', this)">📊 Section C: Monthly Review</button>
+      <button class="td-tab" id="tab_secD" onclick="switchDiaryTab('secD', this)">💭 Section D: Reflection</button>
+      <button class="td-tab" id="tab_secE" onclick="switchDiaryTab('secE', this)">🏛️ Section E: Supervision</button>
+      <button class="td-tab" id="tab_app" onclick="switchDiaryTab('app', this)">📚 कैलेंडर, पोर्टल व हेल्पलाइन</button>
+    </div>
+
+    <!-- ==================== TAB 0: DAILY ACTIVITY LOG & END-OF-DAY SUMMARY ==================== -->
+    <div id="pane_activity" class="td-pane active">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">📊 आज का सारांश (End-of-Day Summary)</span><span class="bi-en">Daily Teaching &amp; Portal Activity Overview</span></span></h3>
+          <div class="btn-row no-print">
+            <input type="date" id="actDateFilter" class="m-input" style="width:auto;margin:0;padding:5px 9px;font-size:0.82rem;" onchange="renderActivityLogTab()">
+            <button class="sbtn" onclick="setActDateOffset(0)">आज (Today)</button>
+            <button class="sbtn" onclick="setActDateOffset(-1)">कल (Yesterday)</button>
+            <button class="sbtn" onclick="setActDateAll()">सभी (All)</button>
+            <button class="sbtn success" onclick="shareEodWhatsApp()">📲 WA EOD Summary</button>
+          </div>
+        </div>
+        <div class="eod-grid" id="eodStatsGrid"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;" class="no-print">
+          <select id="actCatFilter" class="sd-sel" style="width:auto;padding:6px 10px;" onchange="renderActivityLogTab()">
+            <option value="ALL">सभी श्रेणियाँ (All Categories)</option>
+            <option value="Attendance">📋 Attendance &amp; Class Log</option>
+            <option value="Subtopic">✅ Sub-Topics Ticked</option>
+            <option value="Diary">📘 Teacher Diary Edits</option>
+            <option value="Stars">⭐ Stars Awarded</option>
+            <option value="Marks">📝 Test Marks</option>
+            <option value="Lab">🔬 Physics Lab</option>
+            <option value="Content">✏️ Portal Content / Locks</option>
+            <option value="Homework">📚 Homework Shared</option>
+            <option value="Manual">📝 Manual Notes</option>
+          </select>
+          <input type="text" id="manualLogInp" class="m-input" style="flex:1;min-width:200px;margin:0;padding:6px 10px;font-size:0.84rem;" placeholder="कोई कस्टम कार्य / बैठक / चेतना सत्र लॉग जोड़ें...">
+          <button class="sbtn primary" onclick="addManualActivityLog()">➕ Log जोड़ें</button>
+          <button class="sbtn" onclick="exportDiaryJson()">💾 Export Diary (.json)</button>
+          <label class="sbtn" style="cursor:pointer;">📂 Import<input type="file" accept=".json" style="display:none" onchange="importDiaryJson(this)"></label>
+        </div>
+        <div id="activityTimelineList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: SECTION A (ONE-TIME ENTRY A1–A16) ==================== -->
+    <div id="pane_secA" class="td-pane">
+      <div class="sub-pills no-print">
+        <button class="sub-pill active" onclick="switchSecASub('A1', this)">A1: शिक्षक प्रोफाइल</button>
+        <button class="sub-pill" onclick="switchSecASub('A2', this)">A2: कक्षा–विषय आवंटन</button>
+        <button class="sub-pill" onclick="switchSecASub('A3', this)">A3: साप्ताहिक समय-सारणी</button>
+        <button class="sub-pill" onclick="switchSecASub('A5', this)">A5: अकादमिक कैलेंडर</button>
+        <button class="sub-pill" onclick="switchSecASub('A6', this)">A6: परीक्षा कार्यक्रम</button>
+        <button class="sub-pill" onclick="switchSecASub('A7', this)">A7: वार्षिक पाठ्यक्रम</button>
+        <button class="sub-pill" onclick="switchSecASub('A11', this)">A11: मासिक LO मैपिंग</button>
+        <button class="sub-pill" onclick="switchSecASub('A15', this)">A15: विशेष सहयोग छात्र</button>
+      </div>
+
+      <!-- A1: TEACHER PROFILE -->
+      <div id="secA_A1" class="secA-sub active">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A1. शिक्षक प्रोफाइल (पृष्ठ 1/104)</span><span class="bi-en">Section A1: Teacher Profile (One-time Entry at Start of Session)</span></span></h3>
+            <span style="font-size:0.78rem;color:var(--amber);" id="a1MissingHint"></span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;background:var(--sub-bg);padding:10px;border-radius:12px;border:1px solid var(--border);">
+            <img id="a1PhotoImg" src="" alt="Teacher" style="width:72px;height:72px;border-radius:12px;object-fit:cover;border:2px solid var(--amber);display:none;">
+            <div id="a1PhotoPh" style="width:72px;height:72px;border-radius:12px;background:var(--card);border:2px dashed var(--amber);display:grid;place-items:center;font-size:1.8rem;">👨‍🏫</div>
+            <div style="flex:1;min-width:200px;">
+              <span class="bi"><span class="bi-hi">शिक्षक का पासपोर्ट फ़ोटो</span><span class="bi-en">Teacher Passport Photo (Auto-compressed ~30KB)</span></span>
+              <div class="btn-row no-print" style="margin-top:6px;">
+                <label class="sbtn primary" style="cursor:pointer;padding:5px 10px;font-size:0.78rem;">📷 Upload Photo<input type="file" accept="image/*" style="display:none" onchange="handleA1Photo(this)"></label>
+                <button class="sbtn danger" style="padding:5px 9px;font-size:0.78rem;" onclick="clearA1Photo()">✖ Remove</button>
+              </div>
+            </div>
+          </div>
+          <div class="prof-grid" id="a1ProfileGrid"></div>
+          <div style="margin-top:11px;padding:9px 12px;border-radius:10px;background:var(--sub-bg);border-left:4px solid var(--green);font-size:0.84rem;">
+            <span class="bi"><span class="bi-hi">घोषणा: मैं कक्षा में सीखने की प्रक्रिया को बेहतर बनाने के लिए इस डायरी को एक शैक्षणिक योजना, निष्पादन एवं समीक्षा अभिलेख के रूप में नियमित रखूँगा/रखूँगी।</span><span class="bi-en">Declaration: I shall maintain this diary as an academic planning, execution and review record for improving classroom learning.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- A2: CLASSES & SUBJECTS ALLOTTED -->
+      <div id="secA_A2" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A2. कक्षा एवं विषय आवंटन (पृष्ठ 2/104)</span><span class="bi-en">Section A2: Classes and Subjects Allotted</span></span></h3>
+            <div class="btn-row no-print">
+              <button class="sbtn amber" onclick="syncA2StudentCounts()">🔄 Sync Student Counts</button>
+              <button class="sbtn success" onclick="addA2Row()">➕ Row जोड़ें</button>
+            </div>
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th>#</th>
+                <th><span class="bi"><span class="bi-hi">कक्षा</span><span class="bi-en">Class</span></span></th>
+                <th><span class="bi"><span class="bi-hi">सेक्शन</span><span class="bi-en">Section</span></span></th>
+                <th><span class="bi"><span class="bi-hi">विषय</span><span class="bi-en">Subject</span></span></th>
+                <th><span class="bi"><span class="bi-hi">साप्ताहिक घंटी</span><span class="bi-en">Periods/Week</span></span></th>
+                <th><span class="bi"><span class="bi-hi">छात्र संख्या</span><span class="bi-en">No. of Students</span></span></th>
+                <th><span class="bi"><span class="bi-hi">टिप्पणी</span><span class="bi-en">Remarks</span></span></th>
+                <th class="no-print">Del</th>
+              </tr></thead>
+              <tbody id="a2Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- A3: WEEKLY TIMETABLE -->
+      <div id="secA_A3" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A3. साप्ताहिक समय-सारणी (पृष्ठ 3/104)</span><span class="bi-en">Section A3: Weekly Timetable (P1–P8 + Remedial/Club)</span></span></h3>
+            <span style="font-size:0.78rem;color:var(--muted);">Note: समय-सारणी में कोई भी परिवर्तन प्रधानाध्यापक (HM) से प्रमाणित कराएँ।</span>
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th><span class="bi"><span class="bi-hi">दिन</span><span class="bi-en">Day</span></span></th>
+                <th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th>
+                <th><span class="bi"><span class="bi-hi">उपचारात्मक/क्लब</span><span class="bi-en">Remedial/Club</span></span></th>
+              </tr></thead>
+              <tbody id="a3Body"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:9px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <label class="sec-chip" id="a3HmChip"><input type="checkbox" id="a3HmCert" onchange="saveA3Meta()"> ✅ HM द्वारा प्रमाणित (Certified by HM)</label>
+            <input type="date" id="a3HmDate" class="m-input" style="width:auto;margin:0;padding:5px 8px;font-size:0.82rem;" onchange="saveA3Meta()">
+          </div>
+        </div>
+      </div>
+
+      <!-- A5: ACADEMIC CALENDAR -->
+      <div id="secA_A5" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A5. अकादमिक कैलेंडर (पृष्ठ 5/104)</span><span class="bi-en">Section A5: Month-wise Academic Calendar (April–March)</span></span></h3>
+            <button class="sbtn amber no-print" onclick="loadSampleA5Calendar()">⚡ Load Bihar Physics Sample</button>
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th><span class="bi"><span class="bi-hi">माह</span><span class="bi-en">Month</span></span></th>
+                <th><span class="bi"><span class="bi-hi">कार्य दिवस</span><span class="bi-en">Working Days</span></span></th>
+                <th><span class="bi"><span class="bi-hi">प्रमुख शैक्षणिक कार्य</span><span class="bi-en">Major Academic Tasks</span></span></th>
+                <th><span class="bi"><span class="bi-hi">परीक्षा / आकलन</span><span class="bi-en">Tests / Assessments</span></span></th>
+                <th><span class="bi"><span class="bi-hi">उपचारात्मक / संवर्धन</span><span class="bi-en">Remedial / Enrichment</span></span></th>
+                <th><span class="bi"><span class="bi-hi">टिप्पणी</span><span class="bi-en">Remarks</span></span></th>
+              </tr></thead>
+              <tbody id="a5Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- A6: EXAM SCHEDULE & SCHOOL EVENTS -->
+      <div id="secA_A6" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A6. परीक्षा व विद्यालयी कार्यक्रम (पृष्ठ 6/104)</span><span class="bi-en">Section A6: Examination Schedule and School Events</span></span></h3>
+            <button class="sbtn success no-print" onclick="addA6Row()">➕ Event जोड़ें</button>
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th>#</th>
+                <th><span class="bi"><span class="bi-hi">तिथि / अवधि</span><span class="bi-en">Date / Period</span></span></th>
+                <th><span class="bi"><span class="bi-hi">परीक्षा / कार्यक्रम</span><span class="bi-en">Exam / Event</span></span></th>
+                <th><span class="bi"><span class="bi-hi">कक्षा</span><span class="bi-en">Class</span></span></th>
+                <th><span class="bi"><span class="bi-hi">विषय / थीम</span><span class="bi-en">Subject / Theme</span></span></th>
+                <th><span class="bi"><span class="bi-hi">शिक्षक का दायित्व</span><span class="bi-en">Teacher Responsibility</span></span></th>
+                <th><span class="bi"><span class="bi-hi">टिप्पणी</span><span class="bi-en">Remarks</span></span></th>
+                <th class="no-print">Del</th>
+              </tr></thead>
+              <tbody id="a6Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- A7: ANNUAL SYLLABUS DISTRIBUTION -->
+      <div id="secA_A7" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A7. वार्षिक पाठ्यक्रम वितरण (पृष्ठ 7–10/104)</span><span class="bi-en">Section A7: Annual Syllabus Distribution</span></span></h3>
+            <div class="btn-row no-print">
+              <select id="a7ClassSel" class="sd-sel" style="width:auto;" onchange="renderA7Table()">
+                <option value="9">Class 9 (Physics)</option>
+                <option value="10">Class 10 (Physics)</option>
+                <option value="11-Sci">Class 11-Sci (Physics)</option>
+                <option value="12-Sci" selected>Class 12-Sci (Physics)</option>
+              </select>
+              <button class="sbtn amber" onclick="autoFillA7Syllabus()">⚡ Auto-Fill Physics Chapters</button>
+              <button class="sbtn success" onclick="addA7Row()">➕ Chapter जोड़ें</button>
+            </div>
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th><span class="bi"><span class="bi-hi">माह</span><span class="bi-en">Month</span></span></th>
+                <th><span class="bi"><span class="bi-hi">इकाई / अध्याय</span><span class="bi-en">Unit / Chapter</span></span></th>
+                <th><span class="bi"><span class="bi-hi">मुख्य अधिगम प्रतिफल</span><span class="bi-en">Key Learning Outcomes</span></span></th>
+                <th><span class="bi"><span class="bi-hi">नियोजित घंटी</span><span class="bi-en">Periods</span></span></th>
+                <th><span class="bi"><span class="bi-hi">आकलन / गतिविधि</span><span class="bi-en">Assessment / Activity</span></span></th>
+                <th><span class="bi"><span class="bi-hi">लक्ष्य तिथि</span><span class="bi-en">Target Date</span></span></th>
+                <th><span class="bi"><span class="bi-hi">वास्तविक पूर्णता</span><span class="bi-en">Actual Completion</span></span></th>
+                <th class="no-print">Del</th>
+              </tr></thead>
+              <tbody id="a7Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- A11: MONTHLY SYLLABUS & LO MAPPING -->
+      <div id="secA_A11" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A11. मासिक पाठ्यक्रम एवं अधिगम प्रतिफल मैपिंग (पृष्ठ 11–14/104)</span><span class="bi-en">Section A11: Monthly Syllabus &amp; Learning Outcome Mapping</span></span></h3>
+            <div class="btn-row no-print">
+              <select id="a11MonthSel" class="sd-sel" style="width:auto;" onchange="renderA11Table()"></select>
+              <select id="a11ClassSel" class="sd-sel" style="width:auto;" onchange="renderA11Table()">
+                <option value="9">Class 9</option><option value="10">Class 10</option>
+                <option value="11-Sci">Class 11-Sci</option><option value="12-Sci" selected>Class 12-Sci</option>
+              </select>
+              <button class="sbtn success" onclick="addA11Row()">➕ Week Row</button>
+            </div>
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th><span class="bi"><span class="bi-hi">सप्ताह</span><span class="bi-en">Week</span></span></th>
+                <th><span class="bi"><span class="bi-hi">अध्याय / विषय</span><span class="bi-en">Topic / Chapter</span></span></th>
+                <th><span class="bi"><span class="bi-hi">सरल अधिगम प्रतिफल</span><span class="bi-en">Student-Friendly LO</span></span></th>
+                <th><span class="bi"><span class="bi-hi">शिक्षण विधि</span><span class="bi-en">Pedagogy</span></span></th>
+                <th><span class="bi"><span class="bi-hi">TLM / ICT</span><span class="bi-en">TLM / ICT</span></span></th>
+                <th><span class="bi"><span class="bi-hi">रचनात्मक आकलन</span><span class="bi-en">Formative Assessment</span></span></th>
+                <th><span class="bi"><span class="bi-hi">उपचारात्मक जुड़ाव</span><span class="bi-en">Remedial Linkage</span></span></th>
+                <th><span class="bi"><span class="bi-hi">स्थिति</span><span class="bi-en">Status</span></span></th>
+                <th class="no-print">Del</th>
+              </tr></thead>
+              <tbody id="a11Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- A15: STUDENTS IN NEED OF SPECIAL ACADEMIC SUPPORT -->
+      <div id="secA_A15" class="secA-sub">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3><span class="bi"><span class="bi-hi">A15. विशेष अकादमिक सहयोग वाले विद्यार्थी (पृष्ठ 15–16/104)</span><span class="bi-en">Section A15: Students in Need of Special Academic Support</span></span></h3>
+            <div class="btn-row no-print">
+              <button class="sbtn amber" onclick="autoDetectA15Students()">⚡ Auto-Detect (Marks &lt;40% / 3d+ Abs)</button>
+              <button class="sbtn success" onclick="addA15Row()">➕ Student जोड़ें</button>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--cyan);margin-bottom:8px;" class="no-print">
+            💡 <strong>सम्मानजनक भाषा टिप:</strong> हमेशा "संख्यात्मक अभ्यास / सूत्र सुदृढ़ीकरण / नियमित उपस्थिति सहयोग आवश्यक" जैसे सकारात्मक शैक्षणिक शब्द ही लिखें।
+          </div>
+          <div class="dtbl-wrap">
+            <table class="dtbl">
+              <thead><tr>
+                <th>#</th>
+                <th><span class="bi"><span class="bi-hi">विद्यार्थी का नाम</span><span class="bi-en">Student Name</span></span></th>
+                <th><span class="bi"><span class="bi-hi">कक्षा / सेक्शन</span><span class="bi-en">Class / Sec</span></span></th>
+                <th><span class="bi"><span class="bi-hi">दक्षता अंतराल</span><span class="bi-en">Competency Gap</span></span></th>
+                <th><span class="bi"><span class="bi-hi">प्रमाण (टेस्ट/कॉपी/मौखिक)</span><span class="bi-en">Evidence</span></span></th>
+                <th><span class="bi"><span class="bi-hi">नियोजित सहयोग</span><span class="bi-en">Support Planned</span></span></th>
+                <th><span class="bi"><span class="bi-hi">समीक्षा तिथि</span><span class="bi-en">Review Date</span></span></th>
+                <th><span class="bi"><span class="bi-hi">अभिभावक संपर्क</span><span class="bi-en">Parent Contacted</span></span></th>
+                <th><span class="bi"><span class="bi-hi">प्रगति</span><span class="bi-en">Progress</span></span></th>
+                <th class="no-print">Del</th>
+              </tr></thead>
+              <tbody id="a15Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: SECTION B — WEEKLY PLANNING (44 WEEKS) ==================== -->
+    <div id="pane_secB" class="td-pane">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">Section B: साप्ताहिक योजना (पृष्ठ 17–60/104)</span><span class="bi-en">Weekly Planning (Week 1 to Week 44 — Plan Before Week, Review at Week End)</span></span></h3>
+          <div class="btn-row no-print">
+            <select id="secBWeekSel" class="sd-sel" style="width:auto;" onchange="renderSecB()"></select>
+            <button class="sbtn amber" onclick="autoPullSecBFromAttendance()">⚡ इस सप्ताह की क्लासेस से भरें</button>
+            <button class="sbtn primary" onclick="openPhysicalCopyHelper('B')">📋 Copy-to-Paper View</button>
+            <button class="sbtn success" onclick="addSecBRow()">➕ Row जोड़ें</button>
+          </div>
+        </div>
+
+        <div class="prof-grid" style="margin-bottom:10px;">
+          <div class="pf-field"><label><span class="bi"><span class="bi-hi">दिनांक से (From)</span><span class="bi-en">Week Start Date</span></span></label><input type="date" id="secBFrom" onchange="saveSecBMeta()"></div>
+          <div class="pf-field"><label><span class="bi"><span class="bi-hi">दिनांक तक (To)</span><span class="bi-en">Week End Date</span></span></label><input type="date" id="secBTo" onchange="saveSecBMeta()"></div>
+          <div class="pf-field"><label><span class="bi"><span class="bi-hi">शिक्षक हस्ताक्षर (Initial)</span><span class="bi-en">Teacher Initial</span></span></label><input type="text" id="secBTInit" placeholder="S.K." onchange="saveSecBMeta()"></div>
+          <div class="pf-field"><label><span class="bi"><span class="bi-hi">प्रधानाध्यापक (HM Initial)</span><span class="bi-en">HM Initial</span></span></label><input type="text" id="secBHmInit" placeholder="HM" onchange="saveSecBMeta()"></div>
+        </div>
+
+        <div class="dtbl-wrap">
+          <table class="dtbl">
+            <thead><tr>
+              <th><span class="bi"><span class="bi-hi">कक्षा</span><span class="bi-en">Class</span></span></th>
+              <th><span class="bi"><span class="bi-hi">विषय</span><span class="bi-en">Subject</span></span></th>
+              <th><span class="bi"><span class="bi-hi">अध्याय / प्रकरण</span><span class="bi-en">Chapter / Topic</span></span></th>
+              <th><span class="bi"><span class="bi-hi">अधिगम प्रतिफल</span><span class="bi-en">Learning Outcomes</span></span></th>
+              <th><span class="bi"><span class="bi-hi">नियोजित गतिविधि / विधि</span><span class="bi-en">Activities / Pedagogy</span></span></th>
+              <th><span class="bi"><span class="bi-hi">TLM / ICT</span><span class="bi-en">TLM / ICT</span></span></th>
+              <th><span class="bi"><span class="bi-hi">आकलन योजना</span><span class="bi-en">Assessment Plan</span></span></th>
+              <th><span class="bi"><span class="bi-hi">उपचारात्मक फोकस</span><span class="bi-en">Remedial Focus</span></span></th>
+              <th class="no-print">Del</th>
+            </tr></thead>
+            <tbody id="secBBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:11px;background:var(--sub-bg);border:1px solid var(--border);border-radius:11px;padding:10px 12px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <strong style="color:var(--yellow);"><span class="bi"><span class="bi-hi">साप्ताहिक समापन टिप्पणी: पाठ्यक्रम पूर्ण?</span><span class="bi-en">Weekly Closing Note: Syllabus Completed?</span></span></strong>
+            <select id="secBClosingStatus" class="sd-sel" style="width:auto;" onchange="saveSecBMeta()">
+              <option value="Yes">✅ हाँ (Yes)</option>
+              <option value="Partial">⚠️ आंशिक (Partial)</option>
+              <option value="No">❌ नहीं (No)</option>
+            </select>
+            <input type="text" id="secBClosingReason" class="m-input" style="flex:1;min-width:220px;margin:0;" placeholder="कमी का कारण (Reason if shortfall — उदा: अवकाश / बोर्ड ड्यूटी / पुनरावृत्ति)" onchange="saveSecBMeta()">
+            <button class="tr-mini-btn no-print" onclick="translateInputField('secBClosingReason','hi|en')">Hi→En</button>
+            <button class="tr-mini-btn no-print" onclick="translateInputField('secBClosingReason','en|hi')">En→Hi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: SECTION C — MONTHLY ACADEMIC REVIEW ==================== -->
+    <div id="pane_secC" class="td-pane">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">Section C: मासिक अकादमिक समीक्षा (पृष्ठ 61–84/104)</span><span class="bi-en">Monthly Academic Review (Page 1: Syllabus &amp; % | Page 2: Remedial &amp; Enrichment)</span></span></h3>
+          <div class="btn-row no-print">
+            <select id="secCMonthSel" class="sd-sel" style="width:auto;" onchange="renderSecC()"></select>
+            <button class="sbtn amber" onclick="autoFillSecCFromPortal()">⚡ Auto-Fill % &amp; Toppers</button>
+            <button class="sbtn primary" onclick="openPhysicalCopyHelper('C')">📋 Copy-to-Paper View</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <span style="font-size:0.84rem;color:var(--cyan);font-weight:800;">📅 Review Meeting Date:</span>
+          <input type="date" id="secCDate" class="m-input" style="width:auto;margin:0;padding:5px 9px;" onchange="saveSecCMeta()">
+          <button class="sbtn success no-print" onclick="addSecCP1Row()">➕ Page-1 Row</button>
+          <button class="sbtn success no-print" onclick="addSecCP2Row()">➕ Page-2 Row</button>
+        </div>
+
+        <h4 style="color:var(--cyan);margin:8px 0 6px;"><span class="bi"><span class="bi-hi">पृष्ठ-1: पाठ्यक्रम, आकलन एवं पूर्णता प्रतिशत</span><span class="bi-en">Page 1: Syllabus Planned vs Completed, Assessment &amp; % Completion</span></span></h4>
+        <div class="dtbl-wrap" style="margin-bottom:14px;">
+          <table class="dtbl">
+            <thead><tr>
+              <th><span class="bi"><span class="bi-hi">कक्षा</span><span class="bi-en">Class</span></span></th>
+              <th><span class="bi"><span class="bi-hi">विषय</span><span class="bi-en">Subject</span></span></th>
+              <th><span class="bi"><span class="bi-hi">नियोजित पाठ्यक्रम</span><span class="bi-en">Syllabus Planned</span></span></th>
+              <th><span class="bi"><span class="bi-hi">पूर्ण पाठ्यक्रम</span><span class="bi-en">Syllabus Completed</span></span></th>
+              <th><span class="bi"><span class="bi-hi">आयोजित आकलन</span><span class="bi-en">Assessment Conducted</span></span></th>
+              <th><span class="bi"><span class="bi-hi">% पूर्ण</span><span class="bi-en">% Done</span></span></th>
+              <th><span class="bi"><span class="bi-hi">कमी का कारण</span><span class="bi-en">Reason for Shortfall</span></span></th>
+              <th><span class="bi"><span class="bi-hi">HM टिप्पणी</span><span class="bi-en">HM Remarks</span></span></th>
+              <th class="no-print">Del</th>
+            </tr></thead>
+            <tbody id="secCP1Body"></tbody>
+          </table>
+        </div>
+
+        <h4 style="color:var(--green);margin:10px 0 6px;"><span class="bi"><span class="bi-hi">पृष्ठ-2: अधिगम अंतराल, उपचारात्मक कार्य एवं संवर्धन</span><span class="bi-en">Page 2: Learning Gaps, Remedial Action &amp; Enrichment for Advanced Learners</span></span></h4>
+        <div class="dtbl-wrap">
+          <table class="dtbl">
+            <thead><tr>
+              <th><span class="bi"><span class="bi-hi">कक्षा / विषय</span><span class="bi-en">Class / Subject</span></span></th>
+              <th><span class="bi"><span class="bi-hi">पाए गए अधिगम अंतराल</span><span class="bi-en">Learning Gaps Found</span></span></th>
+              <th><span class="bi"><span class="bi-hi">सहयोग हेतु छात्र</span><span class="bi-en">Students Needing Support</span></span></th>
+              <th><span class="bi"><span class="bi-hi">उपचारात्मक कार्रवाई</span><span class="bi-en">Remedial Action</span></span></th>
+              <th><span class="bi"><span class="bi-hi">सुधार का प्रमाण</span><span class="bi-en">Evidence of Improvement</span></span></th>
+              <th><span class="bi"><span class="bi-hi">मेधावी छात्र संवर्धन</span><span class="bi-en">Enrichment (Advanced)</span></span></th>
+              <th><span class="bi"><span class="bi-hi">शिक्षक कार्रवाई</span><span class="bi-en">Teacher Action Taken</span></span></th>
+              <th class="no-print">Del</th>
+            </tr></thead>
+            <tbody id="secCP2Body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: SECTION D — SHORT TEACHER REFLECTION ==================== -->
+    <div id="pane_secD" class="td-pane">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">Section D: संक्षिप्त शिक्षक चिंतन (पृष्ठ 85–96/104)</span><span class="bi-en">Short Monthly Teacher Reflection (Brief &amp; Action-Oriented — Max 4–5 Lines/Box)</span></span></h3>
+          <div class="btn-row no-print">
+            <select id="secDMonthSel" class="sd-sel" style="width:auto;" onchange="renderSecD()"></select>
+            <button class="sbtn primary" onclick="openPhysicalCopyHelper('D')">📋 Copy-to-Paper View</button>
+          </div>
+        </div>
+
+        <div class="refl-grid" id="secDGrid"></div>
+
+        <div style="margin-top:11px;background:var(--sub-bg);border:1px solid var(--border);border-radius:11px;padding:10px 12px;">
+          <label style="color:var(--cyan);font-weight:800;font-size:0.84rem;display:block;margin-bottom:5px;">
+            <span class="bi"><span class="bi-hi">प्रधानाध्यापक / मेंटर की टिप्पणी</span><span class="bi-en">HM / Academic Mentor Remark</span></span>
+          </label>
+          <input type="text" id="secDHmRemark" class="m-input" style="margin:0;" placeholder="HM / Mentor remark..." onchange="saveSecD()">
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: SECTION E — SUPERVISION & REMARKS ==================== -->
+    <div id="pane_secE" class="td-pane">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">Section E: पर्यवेक्षण एवं टिप्पणी (पृष्ठ 97–104/104)</span><span class="bi-en">Supervision &amp; Remarks (HM, Academic Mentor / DLO &amp; General Notes)</span></span></h3>
+          <div class="btn-row no-print">
+            <select id="secECatSel" class="sd-sel" style="width:auto;" onchange="renderSecE()">
+              <option value="HM">प्रधानाध्यापक पर्यवेक्षण (HM Remarks — P 1–3)</option>
+              <option value="DLO">अकादमिक मार्गदर्शक / DLO (Mentor/DLO — P 4–6)</option>
+              <option value="GEN">सामान्य टिप्पणियाँ (General Notes — P 7–8)</option>
+            </select>
+            <button class="sbtn success" onclick="addSecERow()">➕ नई टिप्पणी जोड़ें</button>
+          </div>
+        </div>
+
+        <div class="dtbl-wrap">
+          <table class="dtbl">
+            <thead><tr>
+              <th><span class="bi"><span class="bi-hi">तिथि</span><span class="bi-en">Date</span></span></th>
+              <th><span class="bi"><span class="bi-hi">आगंतुक / अधिकारी का नाम</span><span class="bi-en">Visitor / Officer Name</span></span></th>
+              <th><span class="bi"><span class="bi-hi">अवलोकन / टिप्पणी</span><span class="bi-en">Observation / Remark</span></span></th>
+              <th><span class="bi"><span class="bi-hi">सुझाई गई कार्रवाई</span><span class="bi-en">Action Suggested</span></span></th>
+              <th><span class="bi"><span class="bi-hi">शिक्षक द्वारा की गई कार्रवाई</span><span class="bi-en">Teacher Action Taken</span></span></th>
+              <th><span class="bi"><span class="bi-hi">हस्ताक्षर / फ़ोटो प्रमाण</span><span class="bi-en">Signature / Photo Proof</span></span></th>
+              <th class="no-print">Del</th>
+            </tr></thead>
+            <tbody id="secEBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: APPENDICES — SPECIAL DAYS, PORTALS & HELPLINES ==================== -->
+    <div id="pane_app" class="td-pane">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">🗓️ विशेष दिवस कैलेंडर एवं चेतना सत्र गाइड (जनवरी–दिसंबर)</span><span class="bi-en">Official Bihar Education Dept Special Days Calendar</span></span></h3>
+          <select id="calMonthFilter" class="sd-sel no-print" style="width:auto;" onchange="renderSpecialDaysTable()">
+            <option value="ALL">सभी 12 माह (All Months)</option>
+            <option value="1">जनवरी (Jan)</option><option value="2">फ़रवरी (Feb)</option><option value="3">मार्च (Mar)</option>
+            <option value="4">अप्रैल (Apr)</option><option value="5">मई (May)</option><option value="6">जून (Jun)</option>
+            <option value="7">जुलाई (Jul)</option><option value="8">अगस्त (Aug)</option><option value="9">सितंबर (Sep)</option>
+            <option value="10">अक्टूबर (Oct)</option><option value="11">नवंबर (Nov)</option><option value="12">दिसंबर (Dec)</option>
+          </select>
+        </div>
+        <div class="dtbl-wrap">
+          <table class="dtbl">
+            <thead><tr>
+              <th><span class="bi"><span class="bi-hi">तिथि</span><span class="bi-en">Date</span></span></th>
+              <th><span class="bi"><span class="bi-hi">विशेष दिवस</span><span class="bi-en">Special Day</span></span></th>
+              <th><span class="bi"><span class="bi-hi">चेतना सत्र / गतिविधि सुझाव</span><span class="bi-en">Morning Assembly / Activity Idea</span></span></th>
+            </tr></thead>
+            <tbody id="specialDaysBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">🌐 उपयोगी डिजिटल संसाधन — राष्ट्रीय (14) व बिहार सरकार (10) पोर्टल</span><span class="bi-en">Official National &amp; Bihar Govt Educational Portals</span></span></h3>
+        </div>
+        <h4 style="color:var(--cyan);margin-bottom:7px;">🇮🇳 राष्ट्रीय पोर्टल (National Portals)</h4>
+        <div class="portal-grid" id="natPortalsGrid" style="margin-bottom:14px;"></div>
+        <h4 style="color:var(--amber);margin-bottom:7px;">🏛️ बिहार सरकार के शैक्षणिक पोर्टल (Bihar Govt Portals)</h4>
+        <div class="portal-grid" id="bihPortalsGrid"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3><span class="bi"><span class="bi-hi">🚨 आपातकालीन हेल्पलाइन एवं विद्यालय स्तरीय अधिकारी संपर्क</span><span class="bi-en">Emergency Helplines &amp; School-Level Department Contacts</span></span></h3>
+        </div>
+        <div class="portal-grid" id="emergencyHelplinesGrid" style="margin-bottom:14px;"></div>
+        <h4 style="color:var(--yellow);margin-bottom:8px;"><span class="bi"><span class="bi-hi">विद्यालय स्तर पर उपयोगी विभागीय संपर्क (संपादित करें)</span><span class="bi-en">School-Level Useful Contacts (DEO / DPO / BEO / CRC / HM / Police / PHC)</span></span></h4>
+        <div class="prof-grid" id="schoolContactsGrid"></div>
+      </div>
+    </div>
+
+    <!-- PRINT-ONLY OFFICIAL SIGNATURE FOOTER -->
+    <div class="print-only-ftr">
+      <div>शिक्षक का हस्ताक्षर (Teacher Signature)</div>
+      <div>प्रधानाध्यापक का हस्ताक्षर व मुहर (Headmaster Signature &amp; Seal)</div>
+    </div>
+  </div>
+</div>
+
+<!-- COPY-TO-PHYSICAL-DIARY HELPER MODAL -->
+<div class="modal-bg" id="copyPaperModal">
+  <div class="spotlight-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap;">
+      <strong style="color:var(--yellow);">📋 Copy-to-Physical-Diary View (हूबहू कागज़ की डायरी में उतारने हेतु)</strong>
+      <div class="btn-row">
+        <button class="sbtn primary" onclick="copyPaperTextToClipboard()">📋 Copy Text</button>
+        <button class="sbtn danger" onclick="closeModal('copyPaperModal')">✖ Close</button>
+      </div>
+    </div>
+    <div id="copyPaperBody" class="copy-paper-sheet"></div>
+  </div>
+</div>
+
+<script>const STORAGE_KEY = 'sc_bihar_diary_page';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DIARY_LS_KEY = 'sc_bihar_diary_v1';
+  const MONTHS_LIST = [
+    { key: 'April', hi: 'अप्रैल', en: 'April' }, { key: 'May', hi: 'मई', en: 'May' },
+    { key: 'June', hi: 'जून', en: 'June' }, { key: 'July', hi: 'जुलाई', en: 'July' },
+    { key: 'August', hi: 'अगस्त', en: 'August' }, { key: 'September', hi: 'सितंबर', en: 'September' },
+    { key: 'October', hi: 'अक्टूबर', en: 'October' }, { key: 'November', hi: 'नवंबर', en: 'November' },
+    { key: 'December', hi: 'दिसंबर', en: 'December' }, { key: 'January', hi: 'जनवरी', en: 'January' },
+    { key: 'February', hi: 'फ़रवरी', en: 'February' }, { key: 'March', hi: 'मार्च', en: 'March' }
+  ];
+  const DAYS_LIST = [
+    { key: 'Mon', hi: 'सोमवार', en: 'Monday' }, { key: 'Tue', hi: 'मंगलवार', en: 'Tuesday' },
+    { key: 'Wed', hi: 'बुधवार', en: 'Wednesday' }, { key: 'Thu', hi: 'गुरुवार', en: 'Thursday' },
+    { key: 'Fri', hi: 'शुक्रवार', en: 'Friday' }, { key: 'Sat', hi: 'शनिवार', en: 'Saturday' }
+  ];
+
+  // Official 36 Special Days from Teacher_Diary.pdf
+  const SPECIAL_DAYS = [
+    { m: 1, d: 11, dateHi: '11 जनवरी', dateEn: '11 Jan', hi: 'द्वितीय प्रधानमंत्री श्री लाल बहादुर शास्त्री पुण्यतिथि', en: 'Lal Bahadur Shastri Death Anniversary', tip: 'जय जवान जय किसान व सादगी पर 2 मिनट चर्चा' },
+    { m: 1, d: 12, dateHi: '12 जनवरी', dateEn: '12 Jan', hi: 'राष्ट्रीय युवा दिवस (स्वामी विवेकानंद जयंती)', en: 'National Youth Day (Swami Vivekananda)', tip: '"उठो, जागो और लक्ष्य प्राप्ति तक मत रुको" — प्रेरणा संवाद' },
+    { m: 1, d: 15, dateHi: '15 जनवरी', dateEn: '15 Jan', hi: 'भारतीय थल सेना दिवस', en: 'Indian Army Day', tip: 'सैनिकों का अनुशासन व विज्ञान-प्रौद्योगिकी योगदान' },
+    { m: 1, d: 23, dateHi: '23 जनवरी', dateEn: '23 Jan', hi: 'पराक्रम दिवस (नेताजी सुभाष चंद्र बोस जयंती)', en: 'Parakram Diwas (Netaji Subhas Chandra Bose)', tip: 'नेताजी के जीवन व साहस पर चेतना सत्र' },
+    { m: 1, d: 24, dateHi: '24 जनवरी', dateEn: '24 Jan', hi: 'राष्ट्रीय बालिका दिवस', en: 'National Girl Child Day', tip: 'विज्ञान क्षेत्र में भारतीय महिला वैज्ञानिकों (टेसी थॉमस, कल्पना चावला) पर चर्चा' },
+    { m: 1, d: 26, dateHi: '26 जनवरी', dateEn: '26 Jan', hi: 'गणतंत्र दिवस', en: 'Republic Day', tip: 'झंडोत्तोलन, संवैधानिक मूल्यों व वैज्ञानिक दृष्टिकोण (Article 51A-h) पर संबोधन' },
+    { m: 1, d: 30, dateHi: '30 जनवरी', dateEn: '30 Jan', hi: 'शहीद दिवस (महात्मा गांधी स्मृति)', en: 'Martyrs\' Day (Mahatma Gandhi)', tip: 'दो मिनट का मौन व सत्य-अहिंसा संवाद' },
+    { m: 2, d: 4, dateHi: '4 फ़रवरी', dateEn: '4 Feb', hi: 'विश्व कैंसर दिवस', en: 'World Cancer Day', tip: 'स्वास्थ्य जागरूकता व रेडियोथेरेपी (गामा किरणें) का परिचय' },
+    { m: 2, d: 28, dateHi: '28 फ़रवरी', dateEn: '28 Feb', hi: 'राष्ट्रीय विज्ञान दिवस (रमन प्रभाव)', en: 'National Science Day (C.V. Raman)', tip: 'रमन प्रभाव, प्रकाश प्रकीर्णन व स्कूल विज्ञान प्रदर्शनी!' },
+    { m: 3, d: 8, dateHi: '8 मार्च', dateEn: '8 Mar', hi: 'अंतर्राष्ट्रीय महिला दिवस', en: 'International Women\'s Day', tip: 'मैरी क्यूरी व महिला वैज्ञानिकों के योगदान पर भाषण' },
+    { m: 3, d: 22, dateHi: '22 मार्च', dateEn: '22 Mar', hi: 'बिहार दिवस एवं विश्व जल दिवस', en: 'Bihar Diwas & World Water Day', tip: 'बिहार की गौरवशाली शैक्षणिक विरासत व जल संरक्षण शपथ' },
+    { m: 4, d: 7, dateHi: '7 अप्रैल', dateEn: '7 Apr', hi: 'विश्व स्वास्थ्य दिवस', en: 'World Health Day', tip: 'संतुलित आहार, स्वच्छता व स्वास्थ्य जागरूकता' },
+    { m: 4, d: 14, dateHi: '14 अप्रैल', dateEn: '14 Apr', hi: 'डॉ. बी. आर. अम्बेडकर जयंती', en: 'Dr. B. R. Ambedkar Jayanti', tip: 'शिक्षा, समानता और संविधान निर्माण पर विचार' },
+    { m: 4, d: 18, dateHi: '18 अप्रैल', dateEn: '18 Apr', hi: 'विश्व विरासत दिवस', en: 'World Heritage Day', tip: 'नालंदा, विक्रमशिला व भारतीय धरोहरों का संरक्षण' },
+    { m: 4, d: 22, dateHi: '22 अप्रैल', dateEn: '22 Apr', hi: 'विश्व पृथ्वी दिवस', en: 'Earth Day', tip: 'पर्यावरण, सौर ऊर्जा व हरित विद्यालय अभियान' },
+    { m: 4, d: 23, dateHi: '23 अप्रैल', dateEn: '23 Apr', hi: 'वीर कुंवर सिंह जयंती', en: 'Veer Kunwar Singh Jayanti', tip: 'भोजपुर/जगदीशपुर के अमर सेनानी वीर कुंवर सिंह जी की वीरगाथा' },
+    { m: 4, d: 24, dateHi: '24 अप्रैल', dateEn: '24 Apr', hi: 'पंचायती राज दिवस', en: 'National Panchayati Raj Day', tip: 'स्थानीय स्वशासन व सामुदायिक सहभागिता' },
+    { m: 4, d: 30, dateHi: '30 अप्रैल', dateEn: '30 Apr', hi: 'राष्ट्रीय बाल श्रम निषेध दिवस', en: 'National Anti-Child Labour Day', tip: 'शिक्षा का अधिकार (RTE) व बाल सुरक्षा' },
+    { m: 5, d: 1, dateHi: '1 मई', dateEn: '1 May', hi: 'अंतर्राष्ट्रीय श्रम दिवस', en: 'International Labour Day', tip: 'श्रम की गरिमा व कौशल विकास' },
+    { m: 5, d: 11, dateHi: '11 मई', dateEn: '11 May', hi: 'राष्ट्रीय प्रौद्योगिकी दिवस', en: 'National Technology Day', tip: 'पोखरण, ISRO व आधुनिक भौतिकी नवाचार पर चर्चा' },
+    { m: 6, d: 5, dateHi: '5 जून', dateEn: '5 Jun', hi: 'विश्व पर्यावरण दिवस', en: 'World Environment Day', tip: 'वृक्षारोपण व नवीकरणीय ऊर्जा (Ch 5 / Ch 14) संदेश' },
+    { m: 6, d: 12, dateHi: '12 जून', dateEn: '12 Jun', hi: 'विश्व बाल श्रम निषेध दिवस', en: 'World Day Against Child Labour', tip: 'हर बच्चे के लिए विद्यालय व शिक्षा जागरूकता' },
+    { m: 6, d: 18, dateHi: '18 जून', dateEn: '18 Jun', hi: 'अनुग्रह नारायण सिंह जयंती', en: 'Anugrah Narayan Sinha Jayanti', tip: 'बिहार विभूति के योगदान का स्मरण' },
+    { m: 6, d: 21, dateHi: '21 जून', dateEn: '21 Jun', hi: 'अंतर्राष्ट्रीय योग दिवस', en: 'International Yoga Day', tip: 'विद्यालय परिसर में सामूहिक योगाभ्यास व एकाग्रता' },
+    { m: 7, d: 11, dateHi: '11 जुलाई', dateEn: '11 Jul', hi: 'विश्व जनसंख्या दिवस', en: 'World Population Day', tip: 'संसाधन प्रबंधन व सतत विकास' },
+    { m: 7, d: 26, dateHi: '26 जुलाई', dateEn: '26 Jul', hi: 'कारगिल विजय दिवस', en: 'Kargil Vijay Diwas', tip: 'वीर शहीदों को श्रद्धांजलि' },
+    { m: 7, d: 29, dateHi: '29 जुलाई', dateEn: '29 Jul', hi: 'विश्व बाघ दिवस', en: 'International Tiger Day', tip: 'वन्यजीव संरक्षण (वाल्मीकि टाइगर रिज़र्व, बिहार)' },
+    { m: 8, d: 15, dateHi: '15 अगस्त', dateEn: '15 Aug', hi: 'स्वतंत्रता दिवस', en: 'Independence Day', tip: 'ध्वजारोहण, देशभक्ति व विज्ञान-आधारित भारत निर्माण' },
+    { m: 8, d: 29, dateHi: '29 अगस्त', dateEn: '29 Aug', hi: 'राष्ट्रीय खेल दिवस (मेजर ध्यानचंद जयंती)', en: 'National Sports Day', tip: 'खेलों में भौतिकी (प्रक्षेप्य, संवेग व घर्षण) और फिटनेस' },
+    { m: 9, d: 5, dateHi: '5 सितंबर', dateEn: '5 Sep', hi: 'शिक्षक दिवस (डॉ. सर्वपल्ली राधाकृष्णन जयंती)', en: 'Teachers\' Day', tip: 'गुरु-शिष्य संवाद व आदर्श विद्यार्थी सम्मान' },
+    { m: 9, d: 8, dateHi: '8 सितंबर', dateEn: '8 Sep', hi: 'अंतर्राष्ट्रीय साक्षरता दिवस', en: 'International Literacy Day', tip: 'डिजिटल साक्षरता व पठन संस्कृति' },
+    { m: 9, d: 14, dateHi: '14 सितंबर', dateEn: '14 Sep', hi: 'हिंदी दिवस', en: 'Hindi Diwas', tip: 'विज्ञान शिक्षण में सरल हिंदी व द्विभाषी शब्दावली का महत्व' },
+    { m: 9, d: 16, dateHi: '16 सितंबर', dateEn: '16 Sep', hi: 'विश्व ओजोन दिवस', en: 'World Ozone Day', tip: 'ओज़ोन परत, UV विकिरण सुरक्षा (Class 12 Ch 8 EM Waves)' },
+    { m: 9, d: 21, dateHi: '21 सितंबर', dateEn: '21 Sep', hi: 'अंतरराष्ट्रीय शांति दिवस', en: 'International Day of Peace', tip: 'सद्भाव, सहयोग व शांति संदेश' },
+    { m: 9, d: 22, dateHi: '22 सितंबर', dateEn: '22 Sep', hi: 'विश्व राइनो दिवस', en: 'World Rhino Day', tip: 'जैव विविधता संरक्षण' },
+    { m: 10, d: 2, dateHi: '2 अक्टूबर', dateEn: '2 Oct', hi: 'गांधी जयंती एवं लाल बहादुर शास्त्री जयंती (+ वन्य प्राणी सप्ताह 2–8 Oct)', en: 'Gandhi & Shastri Jayanti', tip: 'स्वच्छता अभियान, स्वावलंबन व वन्य प्राणी संरक्षण' },
+    { m: 10, d: 4, dateHi: '4 अक्टूबर', dateEn: '4 Oct', hi: 'विश्व पशु कल्याण दिवस', en: 'World Animal Day', tip: 'जीव-दया व पारिस्थितिकी संतुलन' },
+    { m: 10, d: 5, dateHi: '5 अक्टूबर', dateEn: '5 Oct', hi: 'राष्ट्रीय डॉल्फिन दिवस', en: 'National Dolphin Day', tip: 'गंगा डॉल्फिन (बिहार की शान) व नदी स्वच्छता' },
+    { m: 10, d: 8, dateHi: '8 अक्टूबर', dateEn: '8 Oct', hi: 'भारतीय वायु सेना दिवस', en: 'Indian Air Force Day', tip: 'वायुगतिकी (बर्नौली सिद्धांत) व वायुसेना गौरव' },
+    { m: 10, d: 10, dateHi: '10 अक्टूबर', dateEn: '10 Oct', hi: 'विश्व मानसिक स्वास्थ्य दिवस', en: 'World Mental Health Day', tip: 'परीक्षा तनाव प्रबंधन व सकारात्मक सोच' },
+    { m: 10, d: 15, dateHi: '15 अक्टूबर', dateEn: '15 Oct', hi: 'विश्व छात्र दिवस (डॉ. ए.पी.जे. अब्दुल कलाम जयंती)', en: 'World Students\' Day (Dr. APJ Abdul Kalam)', tip: 'मिसाइल मैन, रॉकेट प्रणोदन (न्यूटन तृतीय नियम) व बड़े सपने!' },
+    { m: 10, d: 31, dateHi: '31 अक्टूबर', dateEn: '31 Oct', hi: 'राष्ट्रीय एकता दिवस (सरदार पटेल जयंती)', en: 'National Unity Day', tip: 'राष्ट्रीय एकता शपथ व अखंड भारत' },
+    { m: 11, d: 11, dateHi: '11 नवंबर', dateEn: '11 Nov', hi: 'राष्ट्रीय शिक्षा दिवस (मौलाना अबुल कलाम आज़ाद जयंती)', en: 'National Education Day', tip: 'गुणवत्तापूर्ण शिक्षा व विद्यालय संकल्प' },
+    { m: 11, d: 14, dateHi: '14 नवंबर', dateEn: '14 Nov', hi: 'बाल दिवस (पं. जवाहरलाल नेहरू जयंती)', en: 'Children\'s Day', tip: 'बाल मेला, विज्ञान क्विज़ व रोचक प्रयोग' },
+    { m: 11, d: 20, dateHi: '20 नवंबर', dateEn: '20 Nov', hi: 'अंतर्राष्ट्रीय बाल अधिकार दिवस', en: 'World Children\'s Day', tip: 'बाल अधिकार व सुरक्षित विद्यालय' },
+    { m: 11, d: 26, dateHi: '26 नवंबर', dateEn: '26 Nov', hi: 'संविधान दिवस', en: 'Constitution Day', tip: 'संविधान की प्रस्तावना का सामूहिक वाचन' },
+    { m: 12, d: 1, dateHi: '1 दिसंबर', dateEn: '1 Dec', hi: 'विश्व एड्स दिवस', en: 'World AIDS Day', tip: 'स्वास्थ्य व वैज्ञानिक जागरूकता' },
+    { m: 12, d: 3, dateHi: '3 दिसंबर', dateEn: '3 Dec', hi: 'विश्व दिव्यांग दिवस, मेधा दिवस (डॉ. राजेंद्र प्रसाद जयंती)', en: 'Medha Diwas (Dr. Rajendra Prasad) & Disability Day', tip: 'बिहार के मेधावी विद्यार्थियों का सम्मान व समावेशी शिक्षा' },
+    { m: 12, d: 4, dateHi: '4 दिसंबर', dateEn: '4 Dec', hi: 'भारतीय नौसेना दिवस', en: 'Indian Navy Day', tip: 'पनडुब्बी (आर्किमिडीज सिद्धांत) व SONAR विज्ञान' },
+    { m: 12, d: 10, dateHi: '10 दिसंबर', dateEn: '10 Dec', hi: 'मानव अधिकार दिवस', en: 'Human Rights Day', tip: 'समानता, सम्मान और नागरिक कर्तव्य' },
+    { m: 12, d: 22, dateHi: '22 दिसंबर', dateEn: '22 Dec', hi: 'राष्ट्रीय गणित दिवस (श्रीनिवास रामानुजन जयंती)', en: 'National Mathematics Day (Ramanujan)', tip: 'गणित व भौतिकी का गहरा संबंध + संख्यात्मक क्विज़' },
+    { m: 12, d: 25, dateHi: '25 दिसंबर', dateEn: '25 Dec', hi: 'क्रिसमस डे', en: 'Christmas Day', tip: 'प्रेम, भाईचारा व सद्भाव' }
+  ];
+
+  const NAT_PORTALS = [
+    ['DIKSHA', 'https://diksha.gov.in', 'ई-कंटेंट, QR आधारित पुस्तकें एवं शिक्षक प्रशिक्षण'],
+    ['NCERT', 'https://ncert.nic.in', 'पाठ्यपुस्तक, पाठ्यक्रम एवं शिक्षण सामग्री'],
+    ['ePathshala', 'https://epathshala.ncert.gov.in/', 'NCERT eBooks एवं डिजिटल सामग्री'],
+    ['NIPUN Bharat', 'https://nipunbharat.education.gov.in', 'FLN संसाधन'],
+    ['PM eVIDYA', 'https://pmevidya.education.gov.in', 'डिजिटल शिक्षा'],
+    ['SWAYAM', 'https://swayam.gov.in', 'ऑनलाइन पाठ्यक्रम'],
+    ['SWAYAM PRABHA', 'https://swayamprabha.gov.in', 'DTH शिक्षा चैनल'],
+    ['NDLI', 'https://ndl.iitkgp.ac.in', 'लाखों डिजिटल पुस्तकें एवं शोध सामग्री'],
+    ['NIOS', 'https://www.nios.ac.in', 'मुक्त एवं दूरस्थ शिक्षा'],
+    ['CBSE Academic', 'https://cbseacademic.nic.in', 'शिक्षकों हेतु अकादमिक संसाधन'],
+    ['NCTE', 'https://web.ncte.gov.in/en', 'शिक्षक शिक्षा एवं मानक'],
+    ['UDISE+', 'https://udiseplus.gov.in', 'विद्यालय एवं शिक्षा संबंधी आँकड़े'],
+    ['APAAR', 'https://apaar.education.gov.in', 'छात्र Academic ID एवं डिजिटल रिकॉर्ड'],
+    ['PARAKH', 'https://parakh.ncert.gov.in', 'राष्ट्रीय मूल्यांकन एवं आकलन']
+  ];
+  const BIH_PORTALS = [
+    ['शिक्षा विभाग, बिहार', 'https://state.bihar.gov.in/educationbihar', 'विभागीय आदेश, अधिसूचनाएँ व योजनाएँ'],
+    ['SCERT Bihar', 'https://scert.bihar.gov.in/', 'शिक्षक प्रशिक्षण, मॉड्यूल एवं शैक्षणिक संसाधन'],
+    ['BEPC (बिहार शिक्षा परियोजना)', 'https://www.bepcssa.in/en/', 'समग्र शिक्षा, योजनाएँ व दिशानिर्देश'],
+    ['BSEB (बिहार बोर्ड)', 'https://www.biharboardonline.bihar.gov.in', 'परीक्षा, परिणाम व मॉडल प्रश्नपत्र'],
+    ['BSDMA (आपदा प्रबंधन)', 'https://bsdma.bihar.gov.in/en', 'आपदा प्रबंधन व सुरक्षित विद्यालय'],
+    ['e-Shikshakosh', 'https://eshikshakosh.bihar.gov.in/', 'शिक्षक एवं विद्यालय प्रबंधन प्रणाली'],
+    ['e-LOTS', 'https://bepclots.bihar.gov.in/', 'कक्षा 1–12 हेतु ई-पुस्तकें व वीडियो'],
+    ['BBOSE', 'https://bboseonline.bihar.gov.in', 'मुक्त विद्यालयी शिक्षा एवं सामग्री'],
+    ['BSTBPC', 'https://bstbpc.bihar.gov.in/', 'पाठ्यपुस्तक प्रकाशन एवं आपूर्ति'],
+    ['BSEIDC', 'https://bseidc.bihar.gov.in/', 'शैक्षिक भवनों का निर्माण एवं उन्नयन']
+  ];
+  const HELPLINES = [
+    ['एकीकृत आपातकालीन सेवा (ERSS)', '112'], ['पुलिस (Police)', '112'],
+    ['एम्बुलेंस (Ambulance)', '108'], ['चिकित्सा परामर्श', '104'],
+    ['अग्निशमन सेवा (Fire)', '101'], ['चाइल्ड हेल्पलाइन (Child)', '1098'],
+    ['महिला हेल्पलाइन', '181'], ['महिला पुलिस हेल्पलाइन', '1091'],
+    ['साइबर अपराध हेल्पलाइन', '1930'], ['राज्य आपदा नियंत्रण कक्ष', '1070'],
+    ['जिला आपदा नियंत्रण कक्ष', '1077'], ['मुख्यमंत्री जन-शिकायत', '0612-2205800']
+  ];
+
+  const PHYSICS_CHAPTERS_BY_CLS = {
+    '9': [
+      ['April', 'Ch 1: गति (Motion)', 'दूरी–विस्थापन, चाल–वेग, त्वरण, s-t/v-t ग्राफ व गति के 3 समीकरण'],
+      ['May', 'Ch 2: बल तथा गति के नियम (Force & Laws)', 'जड़त्व, न्यूटन के तीनों नियम, F=ma व संवेग संरक्षण'],
+      ['July', 'Ch 3: गुरुत्वाकर्षण (Gravitation)', 'सार्वत्रिक नियम, मुक्त पतन, द्रव्यमान-भार, प्रणोद-दाब व आर्किमिडीज'],
+      ['September', 'Ch 4: कार्य, ऊर्जा और शक्ति (Work, Power & Energy)', 'कार्य, गतिज व स्थितिज ऊर्जा, ऊर्जा संरक्षण व 1 kWh'],
+      ['November', 'Ch 5: ध्वनि (Sound)', 'अनुदैर्ध्य तरंग, v=fλ, प्रतिध्वनि 17.2m, SONAR व मानव कान']
+    ],
+    '10': [
+      ['April', 'Ch 1: प्रकाश — परावर्तन व अपवर्तन (Light)', 'गोलीय दर्पण/लेंस किरण आरेख, दर्पण व लेंस सूत्र, स्नेल नियम व क्षमता'],
+      ['June', 'Ch 2: मानव नेत्र तथा रंगबिरंगा संसार (Human Eye)', 'नेत्र संरचना, समंजन, दृष्टि दोष निवारण, प्रिज्म व प्रकीर्णन'],
+      ['August', 'Ch 3: विद्युत (Electricity)', 'ओम का नियम, R=ρL/A, श्रेणी-पार्श्वक्रम, जूल तापन व विद्युत शक्ति'],
+      ['October', 'Ch 4: विद्युत धारा के चुंबकीय प्रभाव (Magnetic Effects)', 'क्षेत्र रेखाएँ, परिनालिका, फ्लेमिंग नियम, DC मोटर व घरेलू परिपथ'],
+      ['December', 'Ch 5: ऊर्जा के स्रोत (Sources of Energy)', 'जीवाश्म, बायोगैस, सौर कुकर/सेल, पवन, OTEC व नाभिकीय ऊर्जा']
+    ],
+    '11-Sci': [
+      ['April', 'Ch 1: मात्रक और मापन (Units & Measurements)', 'SI मात्रक, वर्नियर/स्क्रू गेज, सार्थक अंक, त्रुटि व विमीय विश्लेषण'],
+      ['May', 'Ch 2: सरल रेखा में गति (Motion in 1D)', 'कलन विधि से गति के समीकरण, x-t/v-t ग्राफ व आपेक्षिक वेग'],
+      ['June', 'Ch 3: समतल में गति (Motion in a Plane)', 'सदिश योग/गुणनफल, प्रक्षेप्य गति व एकसमान वृत्तीय गति'],
+      ['July', 'Ch 4: गति के नियम (Laws of Motion)', 'न्यूटन नियम, FBD, घर्षण, आनत तल व सड़कों का बंकन'],
+      ['August', 'Ch 5: कार्य, ऊर्जा और शक्ति (Work, Energy & Power)', 'कार्य-ऊर्जा प्रमेय, संरक्षी बल, स्प्रिंग ऊर्जा, ऊर्ध्वाधर वृत्त व संघट्ट'],
+      ['September', 'Ch 6: कणों के निकाय व घूर्णी गति (Rotational Motion)', 'द्रव्यमान केंद्र, बल आघूर्ण, जड़त्व आघूर्ण, कोणीय संवेग व शुद्ध लोटन'],
+      ['October', 'Ch 7: गुरुत्वाकर्षण (Gravitation)', 'केप्लर नियम, g का परिवर्तन, पलायन वेग व उपग्रह ऊर्जा'],
+      ['November', 'Ch 8–9: ठोस व तरल के यांत्रिक गुण (Solids & Fluids)', 'हुक नियम, यंग गुणांक, पास्कल, बरनौली प्रमेय, श्यानता व केशिकत्व'],
+      ['December', 'Ch 10–11: तापीय गुण व ऊष्मागतिकी (Thermal & Thermo)', 'ऊष्मीय प्रसार, कैलोरीमिति, प्रथम/द्वितीय नियम व कार्नोट इंजन'],
+      ['January', 'Ch 12–14: अणुगति सिद्धांत, दोलन व तरंगें (KTG, SHM & Waves)', 'गैस दाब, SHM समीकरण/ऊर्जा, अप्रगामी तरंगें, ऑर्गन पाइप व विस्पंद']
+    ],
+    '12-Sci': [
+      ['April', 'Ch 1: वैद्युत आवेश तथा क्षेत्र (Electric Charges & Fields)', 'कूलॉम नियम, विद्युत क्षेत्र, द्विध्रुव व गाउस प्रमेय के 3 अनुप्रयोग'],
+      ['May', 'Ch 2: स्थिरवैद्युत विभव तथा धारिता (Potential & Capacitance)', 'विभव, समविभव पृष्ठ, परावैद्युत व समांतर पट्ट संधारित्र'],
+      ['June', 'Ch 3: विद्युत धारा (Current Electricity)', 'अपवाह वेग, ओम नियम, किरचॉफ नियम, व्हीटस्टोन व मीटर सेतु'],
+      ['July', 'Ch 4: गतिमान आवेश और चुंबकत्व (Moving Charges)', 'लॉरेंज बल, बायो-सावर्त, ऐम्पियर नियम, समांतर तार व धारामापी'],
+      ['August', 'Ch 5: चुंबकत्व एवं द्रव्य (Magnetism & Matter)', 'छड़ चुंबक, भू-चुंबकत्व, प्रति/अनु/लौहचुंबकीय पदार्थ व शैथिल्य'],
+      ['August', 'Ch 6: विद्युत चुंबकीय प्रेरण (EMI)', 'फैराडे नियम, लेंज़ नियम, गतिक EMF, स्वप्रेरण व AC जनित्र'],
+      ['September', 'Ch 7: प्रत्यावर्ती धारा (Alternating Current)', 'RMS मान, श्रेणी LCR, अनुनाद, शक्ति गुणांक व ट्रांसफ़ॉर्मर'],
+      ['October', 'Ch 8: विद्युत चुंबकीय तरंगें (EM Waves)', 'विस्थापन धारा, मैक्सवेल समीकरण व संपूर्ण EM स्पेक्ट्रम'],
+      ['October', 'Ch 9: किरण प्रकाशिकी (Ray Optics)', 'दर्पण, TIR, लेंस निर्माता सूत्र, प्रिज्म, सूक्ष्मदर्शी व दूरदर्शी'],
+      ['November', 'Ch 10: तरंग प्रकाशिकी (Wave Optics)', 'हाइगेंस सिद्धांत, YDSE व्यतिकरण, एकल स्लिट विवर्तन व ध्रुवण'],
+      ['November', 'Ch 11: विकिरण व द्रव्य की द्वैत प्रकृति (Dual Nature)', 'प्रकाश-विद्युत प्रभाव, आइंस्टीन समीकरण व दे-ब्रॉगली तरंगें'],
+      ['December', 'Ch 12: परमाणु (Atoms)', 'रदरफोर्ड प्रकीर्णन, बोर मॉडल व हाइड्रोजन स्पेक्ट्रम श्रेणियाँ'],
+      ['December', 'Ch 13: नाभिक (Nuclei)', 'नाभिकीय त्रिज्या/घनत्व, बंधन ऊर्जा वक्र, रेडियोधर्मिता, विखंडन व संलयन'],
+      ['January', 'Ch 14: अर्धचालक इलेक्ट्रॉनिकी (Semiconductors)', 'ऊर्जा बैंड, n/p-प्रकार, p-n संधि, दिष्टकारी, जेनर/LED व लॉजिक गेट्स']
+    ]
+  };
+
+  const REFLECTION_PRESETS = {
+    q1: [
+      '3D स्मार्ट फिजिक्स सिमुलेशन व बोर्ड आरेख से छात्रों की समझ व सहभागिता बहुत बेहतर रही।',
+      '10-MCQ लाइव क्विज़ और स्टार पुरस्कार से विद्यार्थियों में नियमित उत्तर देने की रुचि बढ़ी।',
+      'प्रयोगशाला के प्रत्यक्ष उपकरण प्रदर्शन (Lab Demo) से सिद्धांत स्पष्ट हुए।',
+      'Interactive 3D Physics labs & live MCQ quiz boosted student engagement noticeably.'
+    ],
+    q2: [
+      'संख्यात्मक प्रश्नों (Numericals) में SI मात्रक रूपांतरण व चिह्न परिपाटी में कठिनाई रही।',
+      'ग्राफ की ढाल (Slope) और क्षेत्रफल की व्याख्या में कुछ विद्यार्थियों को अभ्यास की आवश्यकता है।',
+      'सदिश वियोजन और 5-अंकीय निगमन (Derivations) के चरणों को याद रखने में कठिनाई रही।',
+      'Students faced difficulty in unit conversions and sign convention in numericals.'
+    ],
+    q3: [
+      'हर अध्याय के अंत में 10-मिनट का फॉर्मूला ड्रिल व 5 हल किए गए संख्यात्मक प्रश्न कराऊँगा।',
+      'विशेष सहयोग समूह (Remedial Group) के लिए सरल द्विभाषी वर्कशीट व जोड़ी-अध्ययन (Pair Work) लागू करूँगा।',
+      'कम से कम 2 अतिरिक्त फिजिक्स लैब प्रदर्शन व साप्ताहिक 20-अंकीय जाँच आयोजित करूँगा।',
+      'Will introduce daily 10-min formula drills and pair-work worksheets for numericals.'
+    ],
+    q4: [
+      'भौतिकी प्रयोगशाला हेतु कुछ अतिरिक्त उपभोग्य उपकरण व नियमित डिजिटल बोर्ड बिजली बैकअप।',
+      'मासिक परीक्षाओं हेतु समय पर मुद्रित प्रश्नपत्र व प्रैक्टिकल कॉपी की उपलब्धता।',
+      'वर्तमान में विद्यालय स्तर पर अपेक्षित सहयोग प्राप्त है; अतिरिक्त स्मार्ट कंटेंट साझा करना उपयोगी होगा।',
+      'Timely supply of minor lab consumables and uninterrupted smart-board power backup.'
+    ]
+  };
+
+  // Offline quick phrase dictionary fallback for instant translation
+  const QUICK_DICT = [
+    ['ऊर्जा बैंड', 'Energy Bands'], ['अर्धचालक', 'Semiconductor'], ['नाभिक', 'Nuclei'], ['परमाणु', 'Atoms'],
+    ['प्रकाशिकी', 'Optics'], ['विद्युत धारा', 'Electric Current'], ['चुंबकत्व', 'Magnetism'],
+    ['अवकाश के कारण', 'Due to school holiday'], ['पुनरावृत्ति', 'Revision'], ['प्रयोगशाला', 'Laboratory'],
+    ['साप्ताहिक जाँच', 'Weekly Test'], ['उपचारात्मक शिक्षण', 'Remedial Teaching'],
+    ['गृहकार्य', 'Homework'], ['पूर्ण हुआ', 'Completed'], ['आंशिक', 'Partial'],
+    ['स्मार्ट क्लास', 'Smart Class'], ['संख्यात्मक प्रश्न', 'Numerical Problems'],
+    ['अभिभावक संपर्क', 'Parent Contacted'], ['उत्कृष्ट प्रदर्शन', 'Excellent Performance']
+  ];
+
+  function defaultDiaryData() {
+    const a5Default = MONTHS_LIST.map(m => ({ month: m.key, days: 22, tasks: '', tests: '', remedial: '', remarks: '' }));
+    const a3Default = {};
+    DAYS_LIST.forEach(d => { a3Default[d.key] = ['', '', '', '', '', '', '', '', '']; });
+    const tid = (window.SmartDB && typeof SmartDB.getPortalTeacherId === 'function') ? SmartDB.getPortalTeacherId() : 'TCH01';
+    const cfg = (window.SmartDB && typeof SmartDB.getConfig === 'function') ? SmartDB.getConfig() : {};
+    const isOwner = tid === 'TCH01';
+    return {
+      profile: {
+        academicYear: cfg.activeSession || '2026-27',
+        teacherName: isOwner ? 'Sanjeet Kumar (संजीत कुमार)' : (cfg.teacherName || ''),
+        eShikshakoshId: isOwner ? '24162279' : (cfg.teacherId || ''),
+        designation: 'School Teacher (+2) / विद्यालय अध्यापक (11–12)',
+        schoolName: isOwner ? 'Mano Baijnath +2 High School, Kulharia' : (cfg.schoolName || ''),
+        udiseCode: isOwner ? '10290404007' : '',
+        district: isOwner ? 'Bhojpur' : '',
+        block: isOwner ? 'Koelwar' : '',
+        subject: cfg.subject || 'Physics (भौतिक शास्त्र)',
+        classesTaught: 'IX, X (Science/Physics), XI, XII (Physics)',
+        mobile: isOwner ? '7004984949' : '',
+        email: isOwner ? 'Sanjit5616@gmail.com' : '',
+        joiningDate: isOwner ? '[1st School: 06 Feb 2024] | Current: 16 Jan 2026' : '',
+        bloodGroup: '',
+        emergencyContact: isOwner ? '7991150659' : '',
+        diaryNo: '',
+        issuedOn: '',
+        photo: ''
+      },
+      a2: [
+        { cls: '12-Sci', sec: 'A', subj: 'Physics', periods: '6', students: '', remarks: '' },
+        { cls: '11-Sci', sec: 'A', subj: 'Physics', periods: '6', students: '', remarks: '' },
+        { cls: '10', sec: 'A', subj: 'Science (Physics)', periods: '4', students: '', remarks: '' },
+        { cls: '9', sec: 'A', subj: 'Science (Physics)', periods: '4', students: '', remarks: '' }
+      ],
+      a3: { grid: a3Default, hmCertified: false, hmDate: '' },
+      a5: a5Default,
+      a6: [
+        { date: 'July 2026', event: 'Unit Test - 1', cls: 'IX–XII', subj: 'Physics / Science', resp: 'Question paper + Evaluation', remarks: '' },
+        { date: 'September 2026', event: 'Half-Yearly / Mid-Term Exam', cls: 'IX–XII', subj: 'Physics / Science', resp: 'Paper setting, Practical & Evaluation', remarks: '' },
+        { date: 'November 2026', event: 'Sent-Up Examination', cls: 'X & XII', subj: 'Physics / Science', resp: 'Invigilation, Practical & Result', remarks: '' }
+      ],
+      a7: { '9': [], '10': [], '11-Sci': [], '12-Sci': [] },
+      a11: {}, // key: Month|Class -> rows
+      a15: [],
+      secB: {}, // key: W1..W44 -> { from, to, tInit, hmInit, rows:[], closingStatus, closingReason }
+      secC: {}, // key: April..March -> { meetingDate, p1:[], p2:[] }
+      secD: {}, // key: April..March -> { q1, q2, q3, q4, hmRemark }
+      secE: { HM: [], DLO: [], GEN: [] },
+      contacts: {
+        DEO: '', DPO: '', BEO: '', CRC: '', HM: '', NodalTeacher: '', Police: '', PHC: '', FireStation: ''
+      }
+    };
+  }
+
+  let diary = null;
+  function loadDiary() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(DIARY_LS_KEY) || 'null');
+      const def = defaultDiaryData();
+      if (!raw) { diary = def; return; }
+      diary = Object.assign({}, def, raw);
+      diary.profile = Object.assign({}, def.profile, raw.profile || {});
+      diary.a3 = Object.assign({}, def.a3, raw.a3 || {});
+      diary.a3.grid = Object.assign({}, def.a3.grid, (raw.a3 && raw.a3.grid) || {});
+      diary.a7 = Object.assign({}, def.a7, raw.a7 || {});
+      diary.secE = Object.assign({}, def.secE, raw.secE || {});
+      diary.contacts = Object.assign({}, def.contacts, raw.contacts || {});
+    } catch (e) { diary = defaultDiaryData(); }
+  }
+
+  function saveDiaryNow(showToast = false, logNote = '') {
+    localStorage.setItem(DIARY_LS_KEY, JSON.stringify(diary));
+    if (window.SmartDB && typeof SmartDB.syncContent === 'function') {
+      SmartDB.syncContent('sc_global', 'bihar_diary', diary);
+    }
+    if (logNote && window.SmartDB && typeof SmartDB.logActivity === 'function') {
+      SmartDB.logActivity('Diary', logNote, `${diary.profile.schoolName}`);
+    }
+    updateHeaderLines();
+    if (showToast) showShabashBanner('✅ बिहार शिक्षक डायरी सेव व Cloud Sync हो गई!', new Date().toLocaleTimeString('en-IN'));
+  }
+
+  // ===== BILINGUAL DISPLAY MODE =====
+  function setDiaryLang(mode) {
+    document.body.classList.remove('lang-hi-en', 'lang-en-hi', 'lang-hi-only', 'lang-en-only');
+    document.body.classList.add(mode);
+    localStorage.setItem('sc_diary_lang', mode);
+    const map = { 'lang-hi-en': 'lb_hi_en', 'lang-en-hi': 'lb_en_hi', 'lang-hi-only': 'lb_hi', 'lang-en-only': 'lb_en' };
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    const ab = document.getElementById(map[mode]); if (ab) ab.classList.add('active');
+  }
+
+  // ===== LIVE TRANSLATOR (HI <-> EN) =====
+  async function translateText(text, pair) {
+    const clean = String(text || '').trim();
+    if (!clean) return '';
+    try {
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean.slice(0, 480)) + '&langpair=' + pair;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.responseData && data.responseData.translatedText) {
+        return data.responseData.translatedText;
+      }
+    } catch (e) {}
+    // Offline phrase fallback
+    let out = clean;
+    QUICK_DICT.forEach(([hi, en]) => {
+      if (pair === 'hi|en') out = out.split(hi).join(en);
+      else out = out.replace(new RegExp(en, 'gi'), hi);
+    });
+    return out;
+  }
+  async function runQuickTranslate(pair) {
+    const inp = document.getElementById('quickTrInp'), st = document.getElementById('quickTrStatus');
+    const txt = inp.value.trim(); if (!txt) return alert('कृपया पहले टेक्स्ट लिखें।');
+    st.textContent = '⏳ Translating...';
+    const res = await translateText(txt, pair);
+    inp.value = res;
+    st.textContent = pair === 'hi|en' ? '✅ Translated to English' : '✅ हिंदी में अनुवादित';
+  }
+  function copyQuickTr() {
+    const v = document.getElementById('quickTrInp').value;
+    if (v && navigator.clipboard) navigator.clipboard.writeText(v);
+    showShabashBanner('📋 अनुवाद कॉपी हो गया!', v.slice(0, 60));
+  }
+  let _lastDiaryField = null;
+  document.addEventListener('focusin', (e) => {
+    const t = e.target;
+    if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text')) && t.id !== 'quickTrInp' && t.id !== 'manualLogInp') {
+      _lastDiaryField = t;
+    }
+  });
+  async function translateFocusedField(pair, keepBoth) {
+    const el = _lastDiaryField;
+    if (!el || !el.value.trim()) return alert('पहले डायरी के किसी भी बॉक्स में टेक्स्ट लिखें या क्लिक करें, फिर यह बटन दबाएँ।');
+    const orig = el.value.trim();
+    const hasDevanagari = /[\u0900-\u097F]/.test(orig);
+    const actualPair = pair === 'auto' ? (hasDevanagari ? 'hi|en' : 'en|hi') : pair;
+    const st = document.getElementById('quickTrStatus');
+    if (st) st.textContent = '⏳ Translating box...';
+    const tr = await translateText(orig, actualPair);
+    el.value = keepBoth ? (orig + ' / ' + tr) : tr;
+    el.dispatchEvent(new Event('change'));
+    if (st) st.textContent = keepBoth ? '✅ Hi + En दोनों जुड़े' : '✅ बॉक्स अनुवादित!';
+  }
+  async function translateInputField(id, pair) {
+    const el = document.getElementById(id); if (!el || !el.value.trim()) return alert('पहले उस बॉक्स में कुछ लिखें।');
+    const orig = el.value;
+    el.value = '⏳ Translating...';
+    const res = await translateText(orig, pair);
+    el.value = res;
+    el.dispatchEvent(new Event('change'));
+    showShabashBanner('🌐 अनुवाद पूर्ण!', pair === 'hi|en' ? 'Hindi → English' : 'English → Hindi');
+  }
+
+  // ===== SPECIAL DAY CHECKER =====
+  function renderSpecialDayBanner() {
+    const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+    const matchToday = SPECIAL_DAYS.find(x => x.m === m && x.d === d);
+    const upcoming = SPECIAL_DAYS.find(x => (x.m === m && x.d > d && x.d <= d + 4));
+    const el = document.getElementById('specialDayBanner');
+    if (!el) return;
+    if (matchToday) {
+      el.innerHTML = `<div><strong style="color:var(--green);">🎉 आज का विशेष दिवस (${matchToday.dateHi}):</strong> <span class="bi"><span class="bi-hi">${matchToday.hi}</span><span class="bi-en">${matchToday.en}</span></span><div style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">📢 <strong>चेतना सत्र सुझाव:</strong> ${matchToday.tip}</div></div>`;
+      el.classList.add('show');
+    } else if (upcoming) {
+      el.innerHTML = `<div><strong style="color:var(--yellow);">🗓️ आगामी विशेष दिवस (${upcoming.dateHi}):</strong> <span class="bi"><span class="bi-hi">${upcoming.hi}</span><span class="bi-en">${upcoming.en}</span></span> — <small style="color:var(--text-soft);">${upcoming.tip}</small></div>`;
+      el.classList.add('show');
+    } else {
+      el.classList.remove('show');
+    }
+  }
+
+  // ===== TAB SWITCHING =====
+  let activeMainTab = 'activity';
+  function switchDiaryTab(id, btn) {
+    activeMainTab = id;
+    document.querySelectorAll('.td-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.td-pane').forEach(p => p.classList.remove('active'));
+    const b = btn || document.getElementById('tab_' + id);
+    if (b) b.classList.add('active');
+    const p = document.getElementById('pane_' + id);
+    if (p) p.classList.add('active');
+    if (id === 'activity') renderActivityLogTab();
+    if (id === 'secA') renderAllSecA();
+    if (id === 'secB') renderSecB();
+    if (id === 'secC') renderSecC();
+    if (id === 'secD') renderSecD();
+    if (id === 'secE') renderSecE();
+    if (id === 'app') renderAppendices();
+  }
+  function switchSecASub(sub, btn) {
+    document.querySelectorAll('#pane_secA .sub-pill').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.secA-sub').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const el = document.getElementById('secA_' + sub); if (el) el.classList.add('active');
+  }
+
+  function updateHeaderLines() {
+    const p = diary.profile;
+    document.getElementById('bannerSchoolLine').textContent = `${p.schoolName || ''} • UDISE: ${p.udiseCode || '-'} • Teacher: ${p.teacherName || ''} (${p.eShikshakoshId || ''})`;
+    document.getElementById('printOfficialHeader').innerHTML = `
+      <div style="font-size:15px;font-weight:800;">शिक्षा विभाग, बिहार सरकार — शिक्षक डायरी (Teacher Diary)</div>
+      <div style="font-size:12px;">${p.schoolName} | UDISE: ${p.udiseCode} | प्रखंड: ${p.block}, जिला: ${p.district}</div>
+      <div style="font-size:11px;">शिक्षक: <strong>${p.teacherName}</strong> (e-Shikshakosh ID: ${p.eShikshakoshId}) | विषय: ${p.subject} | सत्र: ${p.academicYear}</div>`;
+  }
+  function printActiveSection() { updateHeaderLines(); window.print(); }
+
+  // ===== TAB 0: UNIFIED ACTIVITY LOG & END-OF-DAY SUMMARY =====
+  function setActDateOffset(days) {
+    const dt = new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+    document.getElementById('actDateFilter').value = dt;
+    renderActivityLogTab();
+  }
+  function setActDateAll() {
+    document.getElementById('actDateFilter').value = '';
+    renderActivityLogTab();
+  }
+  function gatherAllPortalActivities(dateFilter) {
+    const explicit = (window.SmartDB && typeof SmartDB.getActivityLog === 'function') ? SmartDB.getActivityLog() : [];
+    const items = explicit.map(x => ({ ...x }));
+    // Also synthesize entries from Attendance, Stars, Marks, Lab & Weekly Tests if not already logged
+    const seenIds = new Set(items.map(i => i.refId).filter(Boolean));
+    (SmartDB.getAttendance() || []).forEach(a => {
+      const rid = 'att_' + a.Log_ID;
+      if (!seenIds.has(rid)) items.push({
+        id: rid, refId: rid, date: a.Date || '', time: a.Period || '',
+        category: 'Attendance',
+        title: `Class ${a.Class}-${a.Sections} (${a.Period}) • ${a.Present_Count}/${a.Total_Count} Present`,
+        detail: `📘 ${a.Chapter || ''} | 📖 ${a.Topic_Taught || '-'}${a.Homework ? ' | 📚 HW: ' + a.Homework : ''}`
+      });
+    });
+    (SmartDB.getStars() || []).forEach(s => {
+      const rid = 'st_' + s.ID;
+      if (!seenIds.has(rid)) items.push({
+        id: rid, refId: rid, date: s.Date || '', time: (s.Timestamp || '').split(',')[1] || '',
+        category: 'Stars',
+        title: `⭐ +${s.Stars} Star → ${s.Student_Name} (${s.Class}-${s.Section}, Roll ${s.Roll_No})`,
+        detail: `${s.Chapter || ''} (${s.Reason || 'Award'})`
+      });
+    });
+    (SmartDB.getTestMarks() || []).forEach(m => {
+      const rid = 'mk_' + m.ID;
+      if (!seenIds.has(rid)) items.push({
+        id: rid, refId: rid, date: m.Date || '', time: '',
+        category: 'Marks',
+        title: `📝 ${m.Exam_Type} Marks Saved — Class ${m.Class}-${m.Section}`,
+        detail: `${m.Chapter || ''} (Full Marks: ${m.Full_Marks})`
+      });
+    });
+    (SmartDB.getLabRecords() || []).forEach(l => {
+      const rid = 'lb_' + l.ID;
+      if (!seenIds.has(rid)) items.push({
+        id: rid, refId: rid, date: l.Date || '', time: '',
+        category: 'Lab',
+        title: `🔬 Physics Lab: ${l.Exp_No} — Class ${l.Class}-${l.Section} (${l.Batch})`,
+        detail: `${l.Experiment_Name || ''} | Apparatus: ${l.Apparatus_Issued || '-'}`
+      });
+    });
+
+    // Sub-topics ticked across all chapters
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('sc_subtopics_')) {
+        try {
+          const st = JSON.parse(localStorage.getItem(k) || '{}');
+          Object.keys(st).forEach(stId => {
+            const rec = st[stId];
+            if (rec && rec.date && rec.label) {
+              const rid = 'sub_' + k + '_' + stId + '_' + rec.date;
+              if (!seenIds.has(rid)) items.push({
+                id: rid, refId: rid, date: rec.date, time: '',
+                category: 'Subtopic',
+                title: `✅ Sub-Topic Ticked: ${rec.label.slice(0, 72)}`,
+                detail: k.replace('sc_subtopics_', '')
+              });
+            }
+          });
+        } catch (e) {}
+      }
+    }
+
+    return items
+      .filter(it => !dateFilter || String(it.date || '') === dateFilter)
+      .sort((a, b) => String((b.date || '') + ' ' + (b.time || '')).localeCompare(String((a.date || '') + ' ' + (a.time || ''))));
+  }
+
+  function renderActivityLogTab() {
+    const df = document.getElementById('actDateFilter').value;
+    const cf = document.getElementById('actCatFilter').value;
+    const allForDate = gatherAllPortalActivities(df);
+    const filtered = cf === 'ALL' ? allForDate : allForDate.filter(x => x.category === cf);
+
+    const attCount = allForDate.filter(x => x.category === 'Attendance').length;
+    const subCount = allForDate.filter(x => x.category === 'Subtopic').length;
+    const starCount = allForDate.filter(x => x.category === 'Stars').length;
+    const diaryCount = allForDate.filter(x => x.category === 'Diary').length;
+    const otherCount = allForDate.length - attCount - subCount - starCount - diaryCount;
+
+    document.getElementById('eodStatsGrid').innerHTML = `
+      <div class="eod-card"><small>कुल गतिविधियाँ (Total)</small><strong>${allForDate.length}</strong></div>
+      <div class="eod-card" style="border-top-color:var(--green)"><small>📋 क्लासेस / उपस्थिति</small><strong>${attCount}</strong></div>
+      <div class="eod-card" style="border-top-color:#38bdf8"><small>✅ Sub-Topics Ticked</small><strong>${subCount}</strong></div>
+      <div class="eod-card" style="border-top-color:var(--purple)"><small>⭐ स्टार्स अवॉर्ड</small><strong>${starCount}</strong></div>
+      <div class="eod-card" style="border-top-color:var(--amber)"><small>📘 डायरी / अन्य</small><strong>${diaryCount + otherCount}</strong></div>`;
+
+    const el = document.getElementById('activityTimelineList');
+    if (!filtered.length) {
+      el.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);">इस दिनांक (${df || 'All'}) के लिए कोई गतिविधि दर्ज नहीं है। ऊपर "सभी (All)" दबाकर पूरा इतिहास देखें या नया लॉग जोड़ें।</div>`;
+      return;
+    }
+    el.innerHTML = filtered.slice(0, 80).map(it => `
+      <div class="act-log-item ${it.category || ''}">
+        <div style="flex:1;min-width:220px;">
+          <span class="qa-tag">${it.category || 'Log'}</span>
+          <strong>${it.title}</strong>
+          ${it.detail ? `<div style="font-size:0.78rem;color:var(--text-soft);margin-top:3px;">${it.detail}</div>` : ''}
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);white-space:nowrap;">📅 ${it.date || '-'} ${it.time ? '⏰ ' + it.time : ''}</div>
+      </div>`).join('');
+  }
+
+  function addManualActivityLog() {
+    const inp = document.getElementById('manualLogInp'), txt = inp.value.trim();
+    if (!txt) return alert('कृपया गतिविधि लिखें।');
+    if (window.SmartDB && typeof SmartDB.logActivity === 'function') {
+      SmartDB.logActivity('Manual', txt, `Teacher: ${diary.profile.teacherName}`);
+    }
+    inp.value = '';
+    renderActivityLogTab();
+    showShabashBanner('✅ Activity Log में सेव हो गया!', txt.slice(0, 50));
+  }
+
+  function shareEodWhatsApp() {
+    const df = document.getElementById('actDateFilter').value || new Date().toISOString().slice(0, 10);
+    const items = gatherAllPortalActivities(df);
+    const lines = items.slice(0, 12).map((x, i) => `${i + 1}. [${x.category}] ${x.title}`).join('\n');
+    const msg = `📘 *दैनिक कार्य सारांश (EOD Summary)*\n🏫 ${diary.profile.schoolName}\n👨‍🏫 ${diary.profile.teacherName}\n📅 Date: ${df}\n📊 कुल कार्य: ${items.length}\n\n${lines || 'कोई लॉग नहीं'}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // ===== SECTION A RENDERERS =====
+  function renderAllSecA() {
+    renderA1(); renderA2(); renderA3(); renderA5(); renderA6(); renderA7Table(); renderA11Table(); renderA15();
+  }
+
+  function renderA1() {
+    const p = diary.profile;
+    const fields = [
+      ['academicYear', 'शैक्षणिक सत्र', 'Academic Year', '2026-27'],
+      ['teacherName', 'शिक्षक का नाम', 'Teacher Name', 'Sanjeet Kumar'],
+      ['eShikshakoshId', 'ई-शिक्षाकोष आई.डी.', 'e-Shikshakosh ID', '24162279'],
+      ['designation', 'पदनाम', 'Designation', 'School Teacher (+2)'],
+      ['schoolName', 'विद्यालय का नाम', 'School Name', 'Mano Baijnath +2 High School, Kulharia'],
+      ['udiseCode', 'यू. डाइस कोड', 'UDISE Code', '10290404007'],
+      ['district', 'जिला', 'District', 'Bhojpur'],
+      ['block', 'प्रखंड', 'Block', 'Koelwar'],
+      ['subject', 'विषय', 'Subject', 'Physics'],
+      ['classesTaught', 'आवंटित कक्षाएँ', 'Class(es) Taught', 'IX, X, XI, XII'],
+      ['mobile', 'मोबाइल नंबर', 'Mobile No.', '7004984949'],
+      ['email', 'ईमेल', 'Email', 'Sanjit5616@gmail.com'],
+      ['joiningDate', 'विद्यालय में पदस्थापन तिथि', 'Date of Joining School', '16 Jan 2026'],
+      ['bloodGroup', 'रक्त समूह', 'Blood Group', 'e.g. B+ / O+'],
+      ['emergencyContact', 'आपात संपर्क', 'Emergency Contact', '7991150659'],
+      ['diaryNo', 'डायरी संख्या', 'Diary No.', 'Office Diary No.'],
+      ['issuedOn', 'निर्गमन तिथि', 'Issued On', 'YYYY-MM-DD']
+    ];
+    let missingCount = 0;
+    document.getElementById('a1ProfileGrid').innerHTML = fields.map(([k, hi, en, ph]) => {
+      const val = p[k] || '';
+      const isMiss = !val.trim();
+      if (isMiss) missingCount++;
+      const type = k === 'issuedOn' ? 'date' : 'text';
+      return `<div class="pf-field${isMiss ? ' missing' : ''}">
+        <label><span class="bi"><span class="bi-hi">${hi}</span><span class="bi-en">${en}</span></span></label>
+        <input type="${type}" value="${String(val).replace(/"/g, '&quot;')}" placeholder="${ph}" onchange="diary.profile['${k}']=this.value.trim();saveDiaryNow(false,'Updated A1 Profile: ${en}');renderA1()">
+      </div>`;
+    }).join('');
+    document.getElementById('a1MissingHint').textContent = missingCount ? `⚠️ ${missingCount} फ़ील्ड भरना बाकी (हल्के पीले रंग में)` : '✅ प्रोफाइल 100% पूर्ण!';
+    const img = document.getElementById('a1PhotoImg'), ph = document.getElementById('a1PhotoPh');
+    if (p.photo) { img.src = p.photo; img.style.display = 'block'; ph.style.display = 'none'; }
+    else { img.style.display = 'none'; ph.style.display = 'grid'; }
+  }
+  function handleA1Photo(inp) {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = 220; cv.height = 220;
+        const side = Math.min(img.width, img.height);
+        cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 220, 220);
+        diary.profile.photo = cv.toDataURL('image/jpeg', 0.75);
+        saveDiaryNow(true, 'Updated Teacher Photo (A1)'); renderA1();
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f); inp.value = '';
+  }
+  function clearA1Photo() { diary.profile.photo = ''; saveDiaryNow(false); renderA1(); }
+
+  function renderA2() {
+    document.getElementById('a2Body').innerHTML = (diary.a2 || []).map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><input value="${esc(r.cls)}" onchange="diary.a2[${i}].cls=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.sec)}" onchange="diary.a2[${i}].sec=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.subj)}" onchange="diary.a2[${i}].subj=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.periods)}" style="max-width:65px" onchange="diary.a2[${i}].periods=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.students)}" style="max-width:75px" onchange="diary.a2[${i}].students=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.remarks)}" onchange="diary.a2[${i}].remarks=this.value;saveDiaryNow()"></td>
+        <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.a2.splice(${i},1);saveDiaryNow();renderA2()">✕</button></td>
+      </tr>`).join('');
+  }
+  function addA2Row() { diary.a2.push({ cls: '12-Sci', sec: 'B', subj: 'Physics', periods: '6', students: '', remarks: '' }); saveDiaryNow(); renderA2(); }
+  function syncA2StudentCounts() {
+    const sts = SmartDB.getStudents(), sess = diary.profile.academicYear || SmartDB.getConfig().activeSession;
+    let updated = 0;
+    diary.a2.forEach(row => {
+      const cnt = sts.filter(s => (!sess || s.Session === sess) && String(s.Class) === String(row.cls) && String(s.Section).toUpperCase() === String(row.sec).toUpperCase()).length;
+      if (cnt > 0) { row.students = String(cnt); updated++; }
+    });
+    saveDiaryNow(true, 'Synced A2 Student Counts'); renderA2();
+    if (!updated) showShabashBanner('ℹ️ Attendance DB में मैचिंग छात्र नहीं मिले', 'कृपया पहले Students टैब में छात्र जोड़ें');
+  }
+
+  function renderA3() {
+    document.getElementById('a3Body').innerHTML = DAYS_LIST.map(d => {
+      const arr = diary.a3.grid[d.key] || ['', '', '', '', '', '', '', '', ''];
+      return `<tr><td><span class="bi"><span class="bi-hi">${d.hi}</span><span class="bi-en">${d.en}</span></span></td>` +
+        arr.map((val, pi) => `<td><input value="${esc(val)}" placeholder="—" onchange="diary.a3.grid['${d.key}'][${pi}]=this.value;saveDiaryNow()"></td>`).join('') + `</tr>`;
+    }).join('');
+    document.getElementById('a3HmCert').checked = !!diary.a3.hmCertified;
+    document.getElementById('a3HmChip').classList.toggle('checked', !!diary.a3.hmCertified);
+    document.getElementById('a3HmDate').value = diary.a3.hmDate || '';
+  }
+  function saveA3Meta() {
+    diary.a3.hmCertified = document.getElementById('a3HmCert').checked;
+    document.getElementById('a3HmChip').classList.toggle('checked', diary.a3.hmCertified);
+    diary.a3.hmDate = document.getElementById('a3HmDate').value;
+    saveDiaryNow(false, 'Updated A3 Timetable');
+  }
+
+  function renderA5() {
+    document.getElementById('a5Body').innerHTML = (diary.a5 || []).map((r, i) => {
+      const mObj = MONTHS_LIST.find(x => x.key === r.month) || { hi: r.month, en: r.month };
+      return `<tr>
+        <td><span class="bi"><span class="bi-hi">${mObj.hi}</span><span class="bi-en">${mObj.en}</span></span></td>
+        <td><input type="number" style="max-width:65px" value="${esc(r.days)}" onchange="diary.a5[${i}].days=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.tasks)}" onchange="diary.a5[${i}].tasks=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.tests)}" onchange="diary.a5[${i}].tests=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.remedial)}" onchange="diary.a5[${i}].remedial=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.remarks)}" onchange="diary.a5[${i}].remarks=this.value;saveDiaryNow()"></td>
+      </tr>`;
+    }).join('');
+  }
+  function loadSampleA5Calendar() {
+    if (!confirm('क्या अप्रैल–मार्च का बिहार फिजिक्स अकादमिक कैलेंडर टेम्पलेट लोड करना है?')) return;
+    const samples = [
+      ['April', 22, 'Bridge course, Ch 1 Electrostatics / Units & Motion', 'Baseline Test', 'Formula & Vector basics', 'Session Start'],
+      ['May', 14, 'Ch 2 Potential & Capacitance / Laws of Motion', 'Monthly Test-1', 'Numerical drill', 'Pre-Summer'],
+      ['June', 10, 'Summer Vacation + Holiday Project Review', 'Holiday HW Check', 'Concept recap', 'Reopening'],
+      ['July', 24, 'Ch 3–4 Current Electricity & Magnetism + Lab', 'Unit Test-1', 'Circuit & Graph remedial', 'Lab Active'],
+      ['August', 23, 'Ch 5–6 Magnetism & EMI + Practical', 'Monthly Test-2', 'Derivation step practice', '15 Aug Event'],
+      ['September', 22, 'Ch 7 AC + Half-Yearly Syllabus Revision', 'Half-Yearly Exam', 'Weak student group', 'Teachers Day'],
+      ['October', 18, 'Ch 8–9 EM Waves & Ray Optics (3D Ray Lab)', 'Unit Test-2', 'Ray diagrams practice', 'Festival Break'],
+      ['November', 21, 'Ch 10–11 Wave Optics & Dual Nature + Sent-Up', 'Sent-Up Exam (X/XII)', '5-Mark Board Proofs', 'Board Focus'],
+      ['December', 22, 'Ch 12–13 Atoms & Nuclei + Lab Practical Viva', 'Pre-Board / Mock-1', 'High-yield PYQ drill', 'Medha Diwas'],
+      ['January', 21, 'Ch 14 Semiconductors + Full Model Paper Practice', 'Pre-Board / Practical', '1-on-1 doubt clearing', 'Board Practical'],
+      ['February', 20, 'BSEB Class XII & X Annual Board Exams + XI Revision', 'Board & Annual Prep', 'Formula sheet recap', '28 Feb Sci Day'],
+      ['March', 22, 'Class IX & XI Annual Exams + Result Preparation', 'Annual Examination', 'Year-end review', '22 Mar Bihar Day']
+    ];
+    diary.a5 = samples.map(([month, days, tasks, tests, remedial, remarks]) => ({ month, days, tasks, tests, remedial, remarks }));
+    saveDiaryNow(true, 'Loaded Bihar Physics A5 Academic Calendar'); renderA5();
+  }
+
+  function renderA6() {
+    document.getElementById('a6Body').innerHTML = (diary.a6 || []).map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><input value="${esc(r.date)}" onchange="diary.a6[${i}].date=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.event)}" onchange="diary.a6[${i}].event=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.cls)}" style="max-width:75px" onchange="diary.a6[${i}].cls=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.subj)}" onchange="diary.a6[${i}].subj=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.resp)}" onchange="diary.a6[${i}].resp=this.value;saveDiaryNow()"></td>
+        <td><input value="${esc(r.remarks)}" onchange="diary.a6[${i}].remarks=this.value;saveDiaryNow()"></td>
+        <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.a6.splice(${i},1);saveDiaryNow();renderA6()">✕</button></td>
+      </tr>`).join('');
+  }
+  function addA6Row() { diary.a6.push({ date: '', event: '', cls: 'IX–XII', subj: 'Physics', resp: '', remarks: '' }); saveDiaryNow(); renderA6(); }
+
+  function renderA7Table() {
+    const cls = document.getElementById('a7ClassSel').value;
+    const rows = diary.a7[cls] || [];
+    document.getElementById('a7Body').innerHTML = rows.length === 0
+      ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px;">ऊपर "⚡ Auto-Fill Physics Chapters" दबाकर इस कक्षा के सभी अध्याय तुरंत भरें!</td></tr>`
+      : rows.map((r, i) => `<tr>
+          <td><input value="${esc(r.month)}" style="max-width:85px" onchange="diary.a7['${cls}'][${i}].month=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.chapter)}" onchange="diary.a7['${cls}'][${i}].chapter=this.value;saveDiaryNow()"></td>
+          <td><textarea onchange="diary.a7['${cls}'][${i}].lo=this.value;saveDiaryNow()">${esc(r.lo)}</textarea></td>
+          <td><input type="number" style="max-width:60px" value="${esc(r.periods)}" onchange="diary.a7['${cls}'][${i}].periods=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.assess)}" onchange="diary.a7['${cls}'][${i}].assess=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.target)}" style="max-width:85px" onchange="diary.a7['${cls}'][${i}].target=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.actual)}" style="max-width:90px" onchange="diary.a7['${cls}'][${i}].actual=this.value;saveDiaryNow()"></td>
+          <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.a7['${cls}'].splice(${i},1);saveDiaryNow();renderA7Table()">✕</button></td>
+        </tr>`).join('');
+  }
+  function autoFillA7Syllabus() {
+    const cls = document.getElementById('a7ClassSel').value;
+    const src = PHYSICS_CHAPTERS_BY_CLS[cls] || [];
+    diary.a7[cls] = src.map(([month, chapter, lo]) => ({
+      month, chapter, lo, periods: 10, assess: '3D Sim + 10-MCQ Quiz + Numericals', target: 'End of ' + month, actual: ''
+    }));
+    saveDiaryNow(true, `Auto-filled A7 Annual Syllabus for Class ${cls}`);
+    renderA7Table();
+  }
+  function addA7Row() {
+    const cls = document.getElementById('a7ClassSel').value;
+    if (!diary.a7[cls]) diary.a7[cls] = [];
+    diary.a7[cls].push({ month: '', chapter: '', lo: '', periods: 8, assess: 'Quiz + Oral', target: '', actual: '' });
+    saveDiaryNow(); renderA7Table();
+  }
+
+  function renderA11Table() {
+    const m = document.getElementById('a11MonthSel').value, cls = document.getElementById('a11ClassSel').value;
+    const key = m + '|' + cls;
+    if (!diary.a11[key] || !diary.a11[key].length) {
+      diary.a11[key] = [
+        { week: 'Week 1', topic: '', lo: '', ped: '3D Interactive Demo + Pair Work', tlm: '3D Smart Physics Portal, DIKSHA, Lab', form: 'Exit Slip + Live MCQ', rem: 'Small group numerical drill', status: 'Planned' }
+      ];
+    }
+    const rows = diary.a11[key];
+    document.getElementById('a11Body').innerHTML = rows.map((r, i) => `<tr>
+      <td><input value="${esc(r.week)}" style="max-width:72px" onchange="diary.a11['${key}'][${i}].week=this.value;saveDiaryNow()"></td>
+      <td><input value="${esc(r.topic)}" onchange="diary.a11['${key}'][${i}].topic=this.value;saveDiaryNow()"></td>
+      <td><textarea onchange="diary.a11['${key}'][${i}].lo=this.value;saveDiaryNow()">${esc(r.lo)}</textarea></td>
+      <td><input value="${esc(r.ped)}" onchange="diary.a11['${key}'][${i}].ped=this.value;saveDiaryNow()"></td>
+      <td><input value="${esc(r.tlm)}" onchange="diary.a11['${key}'][${i}].tlm=this.value;saveDiaryNow()"></td>
+      <td><input value="${esc(r.form)}" onchange="diary.a11['${key}'][${i}].form=this.value;saveDiaryNow()"></td>
+      <td><input value="${esc(r.rem)}" onchange="diary.a11['${key}'][${i}].rem=this.value;saveDiaryNow()"></td>
+      <td><select onchange="diary.a11['${key}'][${i}].status=this.value;saveDiaryNow()">
+        <option ${r.status==='Planned'?'selected':''}>Planned</option><option ${r.status==='Ongoing'?'selected':''}>Ongoing</option><option ${r.status==='Completed'?'selected':''}>Completed</option>
+      </select></td>
+      <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.a11['${key}'].splice(${i},1);saveDiaryNow();renderA11Table()">✕</button></td>
+    </tr>`).join('');
+  }
+  function addA11Row() {
+    const key = document.getElementById('a11MonthSel').value + '|' + document.getElementById('a11ClassSel').value;
+    if (!diary.a11[key]) diary.a11[key] = [];
+    diary.a11[key].push({ week: 'Week ' + (diary.a11[key].length + 1), topic: '', lo: '', ped: 'Interactive 3D Demo', tlm: '3D Smart Physics, DIKSHA', form: 'Oral + Quiz', rem: 'Extra practice sheet', status: 'Planned' });
+    saveDiaryNow(); renderA11Table();
+  }
+
+  function renderA15() {
+    document.getElementById('a15Body').innerHTML = (diary.a15 || []).length === 0
+      ? `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:16px;">"⚡ Auto-Detect" दबाकर कम अंक (&lt;40%) या लगातार अनुपस्थित छात्रों की सूची स्वतः लाएँ, या ➕ जोड़ें।</td></tr>`
+      : diary.a15.map((r, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><input value="${esc(r.name)}" onchange="diary.a15[${i}].name=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.clsSec)}" style="max-width:80px" onchange="diary.a15[${i}].clsSec=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.gap)}" onchange="diary.a15[${i}].gap=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.evidence)}" onchange="diary.a15[${i}].evidence=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.support)}" onchange="diary.a15[${i}].support=this.value;saveDiaryNow()"></td>
+          <td><input type="date" value="${esc(r.reviewDate)}" onchange="diary.a15[${i}].reviewDate=this.value;saveDiaryNow()"></td>
+          <td><select onchange="diary.a15[${i}].parent=this.value;saveDiaryNow()"><option ${r.parent==='Pending'?'selected':''}>Pending</option><option ${r.parent==='Phone/WA Done'?'selected':''}>Phone/WA Done</option><option ${r.parent==='Met in School'?'selected':''}>Met in School</option></select></td>
+          <td><input value="${esc(r.progress)}" onchange="diary.a15[${i}].progress=this.value;saveDiaryNow()"></td>
+          <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.a15.splice(${i},1);saveDiaryNow();renderA15()">✕</button></td>
+        </tr>`).join('');
+  }
+  function addA15Row() {
+    diary.a15.push({ name: '', clsSec: '12-A', gap: 'संख्यात्मक व सूत्र अभ्यास सहयोग आवश्यक', evidence: 'Weekly Test', support: 'Formula sheet + Pair work', reviewDate: '', parent: 'Pending', progress: 'Improving' });
+    saveDiaryNow(); renderA15();
+  }
+  function autoDetectA15Students() {
+    const existingKeys = new Set(diary.a15.map(x => (x.name + '|' + x.clsSec).toLowerCase()));
+    const students = SmartDB.getStudents();
+    let added = 0;
+    // Detect from Test Marks (< 40%)
+    (SmartDB.getTestMarks() || []).forEach(tm => {
+      let mp = {}; try { mp = typeof tm.Marks_JSON === 'string' ? JSON.parse(tm.Marks_JSON || '{}') : (tm.Marks_JSON || {}); } catch (e) {}
+      const full = Math.max(1, Number(tm.Full_Marks) || 20);
+      Object.keys(mp).forEach(roll => {
+        const pct = Math.round((Number(mp[roll]) / full) * 100);
+        if (pct < 40) {
+          const st = students.find(s => String(s.Class) === String(tm.Class) && String(s.Section) === String(tm.Section) && String(s.Roll_No).trim() === String(roll).trim());
+          const nm = st ? st.Name : ('Roll ' + roll);
+          const cs = `${tm.Class}-${tm.Section}`;
+          if (!existingKeys.has((nm + '|' + cs).toLowerCase())) {
+            existingKeys.add((nm + '|' + cs).toLowerCase());
+            diary.a15.push({ name: nm, clsSec: cs, gap: 'आधारभूत सूत्र व संख्यात्मक अभ्यास सुदृढ़ीकरण', evidence: `${tm.Exam_Type}: ${mp[roll]}/${full} (${pct}%)`, support: 'Remedial sheet + Peer pairing', reviewDate: '', parent: 'Pending', progress: 'Under support' });
+            added++;
+          }
+        }
+      });
+    });
+    saveDiaryNow(true, `Auto-detected ${added} students into A15`); renderA15();
+    showShabashBanner(added ? `✅ ${added} छात्र A15 में जुड़े!` : 'ℹ️ कोई नया <40% छात्र नहीं मिला', 'आप ➕ Student से मैन्युअल भी जोड़ सकते हैं');
+  }
+
+  // ===== SECTION B: WEEKLY PLANNING (44 WEEKS) =====
+  function getCurSecB() {
+    const wk = document.getElementById('secBWeekSel').value || 'W1';
+    if (!diary.secB[wk]) {
+      diary.secB[wk] = { from: '', to: '', tInit: 'S.K.', hmInit: '', rows: [], closingStatus: 'Yes', closingReason: '' };
+    }
+    return { wk, obj: diary.secB[wk] };
+  }
+  function renderSecB() {
+    const { wk, obj } = getCurSecB();
+    document.getElementById('secBFrom').value = obj.from || '';
+    document.getElementById('secBTo').value = obj.to || '';
+    document.getElementById('secBTInit').value = obj.tInit || '';
+    document.getElementById('secBHmInit').value = obj.hmInit || '';
+    document.getElementById('secBClosingStatus').value = obj.closingStatus || 'Yes';
+    document.getElementById('secBClosingReason').value = obj.closingReason || '';
+    document.getElementById('secBBody').innerHTML = (obj.rows || []).length === 0
+      ? `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">ऊपर "⚡ इस सप्ताह की क्लासेस से भरें" या "➕ Row जोड़ें" पर क्लिक करें।</td></tr>`
+      : obj.rows.map((r, i) => `<tr>
+          <td><input value="${esc(r.cls)}" style="max-width:72px" onchange="diary.secB['${wk}'].rows[${i}].cls=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.subj)}" style="max-width:82px" onchange="diary.secB['${wk}'].rows[${i}].subj=this.value;saveDiaryNow()"></td>
+          <td><textarea onchange="diary.secB['${wk}'].rows[${i}].topic=this.value;saveDiaryNow()">${esc(r.topic)}</textarea></td>
+          <td><textarea onchange="diary.secB['${wk}'].rows[${i}].lo=this.value;saveDiaryNow()">${esc(r.lo)}</textarea></td>
+          <td><textarea onchange="diary.secB['${wk}'].rows[${i}].ped=this.value;saveDiaryNow()">${esc(r.ped)}</textarea></td>
+          <td><input value="${esc(r.tlm)}" onchange="diary.secB['${wk}'].rows[${i}].tlm=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.assess)}" onchange="diary.secB['${wk}'].rows[${i}].assess=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.remedial)}" onchange="diary.secB['${wk}'].rows[${i}].remedial=this.value;saveDiaryNow()"></td>
+          <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.secB['${wk}'].rows.splice(${i},1);saveDiaryNow();renderSecB()">✕</button></td>
+        </tr>`).join('');
+  }
+  function saveSecBMeta() {
+    const { wk, obj } = getCurSecB();
+    obj.from = document.getElementById('secBFrom').value;
+    obj.to = document.getElementById('secBTo').value;
+    obj.tInit = document.getElementById('secBTInit').value.trim();
+    obj.hmInit = document.getElementById('secBHmInit').value.trim();
+    obj.closingStatus = document.getElementById('secBClosingStatus').value;
+    obj.closingReason = document.getElementById('secBClosingReason').value.trim();
+    saveDiaryNow(false, `Updated Section B (${wk})`);
+  }
+  function addSecBRow() {
+    const { wk, obj } = getCurSecB();
+    obj.rows.push({
+      cls: '12-A', subj: 'Physics', topic: '', lo: 'संकल्पना व सूत्र का व्यावहारिक उपयोग',
+      ped: '3D सिमुलेशन + बोर्ड निगमन + प्रश्नोत्तर', tlm: '3D Smart Physics Portal, DIKSHA, Lab',
+      assess: '10-MCQ क्विज़ + कॉपी जाँच', remedial: 'अतिरिक्त संख्यात्मक अभ्यास'
+    });
+    saveDiaryNow(); renderSecB();
+  }
+  function autoPullSecBFromAttendance() {
+    const { wk, obj } = getCurSecB();
+    const from = obj.from || new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+    const to = obj.to || new Date().toISOString().slice(0, 10);
+    obj.from = from; obj.to = to;
+    const logs = (SmartDB.getAttendance() || []).filter(a => a.Date >= from && a.Date <= to);
+    if (!logs.length) return showShabashBanner('ℹ️ इस तिथि सीमा में कोई Attendance लॉग नहीं मिला', `${from} से ${to}`);
+    const byKey = {};
+    logs.forEach(a => {
+      const k = `${a.Class}-${a.Sections}|${a.Chapter}`;
+      if (!byKey[k]) byKey[k] = { cls: `${a.Class}-${a.Sections}`, subj: 'Physics', topics: [] };
+      if (a.Topic_Taught) byKey[k].topics.push(a.Topic_Taught);
+    });
+    Object.values(byKey).forEach(g => {
+      obj.rows.push({
+        cls: g.cls, subj: g.subj,
+        topic: Array.from(new Set(g.topics)).join(' ; ') || 'Chapter Class',
+        lo: 'अवधारणा स्पष्टीकरण, आरेख व संख्यात्मक कौशल',
+        ped: '3D Smart Class Demo + Discussion', tlm: '3D Smart Physics Portal, Lab, DIKSHA',
+        assess: 'Live Quiz + Homework Check', remedial: 'Doubt session for absentees'
+      });
+    });
+    saveDiaryNow(true, `Auto-filled Section B (${wk}) from Attendance`); renderSecB();
+  }
+
+  // ===== SECTION C: MONTHLY ACADEMIC REVIEW =====
+  function getCurSecC() {
+    const m = document.getElementById('secCMonthSel').value || 'April';
+    if (!diary.secC[m]) diary.secC[m] = { meetingDate: '', p1: [], p2: [] };
+    return { m, obj: diary.secC[m] };
+  }
+  function renderSecC() {
+    const { m, obj } = getCurSecC();
+    document.getElementById('secCDate').value = obj.meetingDate || '';
+    document.getElementById('secCP1Body').innerHTML = (obj.p1 || []).length === 0
+      ? `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:14px;">"⚡ Auto-Fill % & Toppers" या "➕ Page-1 Row" दबाएँ।</td></tr>`
+      : obj.p1.map((r, i) => `<tr>
+          <td><input value="${esc(r.cls)}" style="max-width:72px" onchange="diary.secC['${m}'].p1[${i}].cls=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.subj)}" style="max-width:78px" onchange="diary.secC['${m}'].p1[${i}].subj=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.planned)}" onchange="diary.secC['${m}'].p1[${i}].planned=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.completed)}" onchange="diary.secC['${m}'].p1[${i}].completed=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.assess)}" onchange="diary.secC['${m}'].p1[${i}].assess=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.pct)}" style="max-width:65px" onchange="diary.secC['${m}'].p1[${i}].pct=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.reason)}" onchange="diary.secC['${m}'].p1[${i}].reason=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.hmRem)}" onchange="diary.secC['${m}'].p1[${i}].hmRem=this.value;saveDiaryNow()"></td>
+          <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.secC['${m}'].p1.splice(${i},1);saveDiaryNow();renderSecC()">✕</button></td>
+        </tr>`).join('');
+    document.getElementById('secCP2Body').innerHTML = (obj.p2 || []).length === 0
+      ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:14px;">"⚡ Auto-Fill % & Toppers" या "➕ Page-2 Row" दबाएँ।</td></tr>`
+      : obj.p2.map((r, i) => `<tr>
+          <td><input value="${esc(r.clsSubj)}" style="max-width:95px" onchange="diary.secC['${m}'].p2[${i}].clsSubj=this.value;saveDiaryNow()"></td>
+          <td><textarea onchange="diary.secC['${m}'].p2[${i}].gaps=this.value;saveDiaryNow()">${esc(r.gaps)}</textarea></td>
+          <td><textarea onchange="diary.secC['${m}'].p2[${i}].supportSt=this.value;saveDiaryNow()">${esc(r.supportSt)}</textarea></td>
+          <td><textarea onchange="diary.secC['${m}'].p2[${i}].remedial=this.value;saveDiaryNow()">${esc(r.remedial)}</textarea></td>
+          <td><input value="${esc(r.evidence)}" onchange="diary.secC['${m}'].p2[${i}].evidence=this.value;saveDiaryNow()"></td>
+          <td><textarea onchange="diary.secC['${m}'].p2[${i}].enrichment=this.value;saveDiaryNow()">${esc(r.enrichment)}</textarea></td>
+          <td><input value="${esc(r.action)}" onchange="diary.secC['${m}'].p2[${i}].action=this.value;saveDiaryNow()"></td>
+          <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.secC['${m}'].p2.splice(${i},1);saveDiaryNow();renderSecC()">✕</button></td>
+        </tr>`).join('');
+  }
+  function saveSecCMeta() { const { m, obj } = getCurSecC(); obj.meetingDate = document.getElementById('secCDate').value; saveDiaryNow(false, `Updated Section C (${m})`); }
+  function addSecCP1Row() { const { obj } = getCurSecC(); obj.p1.push({ cls: '12-A', subj: 'Physics', planned: '', completed: '', assess: 'Weekly Test + Quiz', pct: '100%', reason: '', hmRem: '' }); saveDiaryNow(); renderSecC(); }
+  function addSecCP2Row() { const { obj } = getCurSecC(); obj.p2.push({ clsSubj: '12-A Physics', gaps: '', supportSt: '', remedial: '', evidence: '', enrichment: '', action: '' }); saveDiaryNow(); renderSecC(); }
+  function autoFillSecCFromPortal() {
+    const { m, obj } = getCurSecC();
+    // Pull Top Star Winners for Advanced Learners Enrichment
+    const starTotals = {};
+    (SmartDB.getStars() || []).forEach(s => {
+      const k = `${s.Student_Name} (${s.Class}-${s.Section})`;
+      starTotals[k] = (starTotals[k] || 0) + (Number(s.Stars) || 1);
+    });
+    const topStr = Object.entries(starTotals).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k}: ${v}⭐`).join(', ') || 'NEET/JEE PYQs & 3D Lab Challenges';
+    const supStr = (diary.a15 || []).slice(0, 5).map(x => `${x.name} (${x.clsSec})`).join(', ') || 'A15 सूची अनुसार';
+    // Summarize classes taught from Attendance
+    const clsSet = Array.from(new Set((SmartDB.getAttendance() || []).map(a => `${a.Class}-${a.Sections}`)));
+    const targetCls = clsSet.length ? clsSet.slice(0, 4) : ['12-Sci', '11-Sci', '10', '9'];
+    targetCls.forEach(cs => {
+      const logs = (SmartDB.getAttendance() || []).filter(a => `${a.Class}-${a.Sections}` === cs);
+      const chs = Array.from(new Set(logs.map(a => a.Chapter).filter(Boolean))).join(', ') || (m + ' Syllabus');
+      obj.p1.push({ cls: cs, subj: 'Physics', planned: chs, completed: chs, assess: `Classes: ${logs.length} | Live Quiz`, pct: logs.length ? '90%' : '—', reason: '', hmRem: '' });
+    });
+    obj.p2.push({
+      clsSubj: 'IX–XII Physics', gaps: 'SI मात्रक रूपांतरण व संख्यात्मक प्रश्नों में चरणबद्ध हल',
+      supportSt: supStr, remedial: 'अतिरिक्त 10-मिनट फॉर्मूला ड्रिल व पेयर-लर्निंग',
+      evidence: 'अगले साप्ताहिक टेस्ट में अंक सुधार',
+      enrichment: `Top Performers: ${topStr} — NEET Foundation Numericals`, action: 'नियमित समीक्षा जारी'
+    });
+    saveDiaryNow(true, `Auto-filled Section C (${m})`); renderSecC();
+  }
+
+  // ===== SECTION D: SHORT TEACHER REFLECTION =====
+  function getCurSecD() {
+    const m = document.getElementById('secDMonthSel').value || 'April';
+    if (!diary.secD[m]) diary.secD[m] = { q1: '', q2: '', q3: '', q4: '', hmRemark: '' };
+    return { m, obj: diary.secD[m] };
+  }
+  function renderSecD() {
+    const { m, obj } = getCurSecD();
+    const qs = [
+      ['q1', '1. इस माह कौन-सा शिक्षण प्रभावी रहा?', '1. What worked well this month?'],
+      ['q2', '2. किस विषय-वस्तु में कठिनाई रही?', '2. Which topic was difficult for students?'],
+      ['q3', '3. अगले माह क्या सुधार करूँगा / करूँगी?', '3. What change will I make next month?'],
+      ['q4', '4. विद्यालय / विभाग से किस सहयोग की आवश्यकता है?', '4. What support is required from school/department?']
+    ];
+    document.getElementById('secDGrid').innerHTML = qs.map(([qk, hi, en]) => `
+      <div class="refl-box">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:5px;">
+          <label style="color:var(--cyan);font-size:0.86rem;"><span class="bi"><span class="bi-hi">${hi}</span><span class="bi-en">${en}</span></span></label>
+          <div class="btn-row no-print">
+            <button class="tr-mini-btn" onclick="translateInputField('secD_${qk}','hi|en')">Hi→En</button>
+            <button class="tr-mini-btn" onclick="translateInputField('secD_${qk}','en|hi')">En→Hi</button>
+          </div>
+        </div>
+        <div class="preset-chips no-print">
+          ${REFLECTION_PRESETS[qk].map((pr, pi) => `<button type="button" class="preset-chip" onclick="appendSecDPreset('${qk}',${pi})">+ ${pr.slice(0, 34)}...</button>`).join('')}
+        </div>
+        <textarea id="secD_${qk}" class="m-textarea" style="min-height:92px;margin-bottom:0;" placeholder="संक्षिप्त व कार्य-उन्मुख (4–5 पंक्तियाँ)..." onchange="saveSecD()">${esc(obj[qk])}</textarea>
+      </div>`).join('');
+    document.getElementById('secDHmRemark').value = obj.hmRemark || '';
+  }
+  function appendSecDPreset(qk, pi) {
+    const el = document.getElementById('secD_' + qk); if (!el) return;
+    const txt = REFLECTION_PRESETS[qk][pi];
+    el.value = el.value.trim() ? (el.value.trim() + '\n' + txt) : txt;
+    saveSecD();
+  }
+  function saveSecD() {
+    const { m, obj } = getCurSecD();
+    ['q1', 'q2', 'q3', 'q4'].forEach(qk => { const el = document.getElementById('secD_' + qk); if (el) obj[qk] = el.value; });
+    obj.hmRemark = document.getElementById('secDHmRemark').value;
+    saveDiaryNow(false, `Updated Section D Reflection (${m})`);
+  }
+
+  // ===== SECTION E: SUPERVISION & REMARKS =====
+  function renderSecE() {
+    const cat = document.getElementById('secECatSel').value;
+    const rows = diary.secE[cat] || [];
+    document.getElementById('secEBody').innerHTML = rows.length === 0
+      ? `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px;">कोई पर्यवेक्षण टिप्पणी दर्ज नहीं है। "➕ नई टिप्पणी जोड़ें" पर क्लिक करें।</td></tr>`
+      : rows.map((r, i) => `<tr>
+          <td><input type="date" value="${esc(r.date)}" onchange="diary.secE['${cat}'][${i}].date=this.value;saveDiaryNow()"></td>
+          <td><input value="${esc(r.visitor)}" placeholder="HM / BEO / DEO" onchange="diary.secE['${cat}'][${i}].visitor=this.value;saveDiaryNow()"></td>
+          <td><textarea onchange="diary.secE['${cat}'][${i}].remark=this.value;saveDiaryNow()">${esc(r.remark)}</textarea></td>
+          <td><textarea onchange="diary.secE['${cat}'][${i}].suggested=this.value;saveDiaryNow()">${esc(r.suggested)}</textarea></td>
+          <td><textarea onchange="diary.secE['${cat}'][${i}].action=this.value;saveDiaryNow()">${esc(r.action)}</textarea></td>
+          <td>
+            <input value="${esc(r.sig)}" placeholder="Signed / Status" style="margin-bottom:4px;" onchange="diary.secE['${cat}'][${i}].sig=this.value;saveDiaryNow()">
+            <div class="no-print" style="display:flex;align-items:center;gap:5px;">
+              ${r.photo ? `<img class="sup-photo-thumb" src="${r.photo}" onclick="openLightbox({type:'img',src:'${r.photo}',title:'Signed Inspection Proof'})">` : ''}
+              <label class="tr-mini-btn" style="cursor:pointer;">📷 Proof<input type="file" accept="image/*" style="display:none" onchange="handleSecEPhoto('${cat}',${i},this)"></label>
+            </div>
+          </td>
+          <td class="no-print"><button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="diary.secE['${cat}'].splice(${i},1);saveDiaryNow();renderSecE()">✕</button></td>
+        </tr>`).join('');
+  }
+  function addSecERow() {
+    const cat = document.getElementById('secECatSel').value;
+    diary.secE[cat].push({ date: new Date().toISOString().slice(0, 10), visitor: cat === 'HM' ? 'HM' : '', remark: '', suggested: '', action: '', sig: '', photo: '' });
+    saveDiaryNow(false, `Added Section E (${cat}) Remark`); renderSecE();
+  }
+  function handleSecEPhoto(cat, i, inp) {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 800; let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        diary.secE[cat][i].photo = cv.toDataURL('image/jpeg', 0.65);
+        saveDiaryNow(true, 'Attached Signed Supervision Photo'); renderSecE();
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f); inp.value = '';
+  }
+
+  // ===== COPY-TO-PHYSICAL-DIARY HELPER =====
+  function openPhysicalCopyHelper(sec) {
+    let html = '';
+    if (sec === 'B') {
+      const { wk, obj } = getCurSecB();
+      html = `<strong>Section B — Weekly Planning (${wk})</strong> | Dates: ${obj.from || '__'} to ${obj.to || '__'}<br>
+        <table><thead><tr><th>Class</th><th>Subject</th><th>Chapter/Topic</th><th>LO</th><th>Pedagogy</th><th>TLM/ICT</th><th>Assessment</th><th>Remedial</th></tr></thead><tbody>
+        ${(obj.rows || []).map(r => `<tr><td>${esc(r.cls)}</td><td>${esc(r.subj)}</td><td>${esc(r.topic)}</td><td>${esc(r.lo)}</td><td>${esc(r.ped)}</td><td>${esc(r.tlm)}</td><td>${esc(r.assess)}</td><td>${esc(r.remedial)}</td></tr>`).join('')}
+        </tbody></table><p style="margin-top:8px;"><strong>Weekly Closing Note:</strong> Syllabus completed: <u>${obj.closingStatus}</u> | Reason: ${esc(obj.closingReason || 'Nil')}</p>`;
+    } else if (sec === 'C') {
+      const { m, obj } = getCurSecC();
+      html = `<strong>Section C — Monthly Review (${m})</strong> | Meeting Date: ${obj.meetingDate || '__'}<br>
+        <table><thead><tr><th>Class</th><th>Subj</th><th>Planned</th><th>Completed</th><th>Assessment</th><th>%</th><th>Shortfall</th></tr></thead><tbody>
+        ${(obj.p1 || []).map(r => `<tr><td>${esc(r.cls)}</td><td>${esc(r.subj)}</td><td>${esc(r.planned)}</td><td>${esc(r.completed)}</td><td>${esc(r.assess)}</td><td>${esc(r.pct)}</td><td>${esc(r.reason)}</td></tr>`).join('')}
+        </tbody></table>`;
+    } else if (sec === 'D') {
+      const { m, obj } = getCurSecD();
+      html = `<strong>Section D — Short Teacher Reflection (${m})</strong><br>
+        <p><strong>1. What worked well:</strong> ${esc(obj.q1 || '—')}</p>
+        <p><strong>2. Difficult topic:</strong> ${esc(obj.q2 || '—')}</p>
+        <p><strong>3. Next month change:</strong> ${esc(obj.q3 || '—')}</p>
+        <p><strong>4. Support needed:</strong> ${esc(obj.q4 || '—')}</p>`;
+    }
+    document.getElementById('copyPaperBody').innerHTML = html;
+    document.getElementById('copyPaperModal').classList.add('show');
+  }
+  function copyPaperTextToClipboard() {
+    const txt = document.getElementById('copyPaperBody').innerText;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    showShabashBanner('📋 डायरी टेक्स्ट कॉपी हो गया!', '');
+  }
+
+  // ===== APPENDICES =====
+  function renderAppendices() {
+    renderSpecialDaysTable();
+    document.getElementById('natPortalsGrid').innerHTML = NAT_PORTALS.map(([nm, url, desc], i) => `
+      <div class="portal-tile"><div><a href="${url}" target="_blank">${i + 1}. ${nm} ↗</a><div style="font-size:0.74rem;color:var(--muted);">${desc}</div></div></div>`).join('');
+    document.getElementById('bihPortalsGrid').innerHTML = BIH_PORTALS.map(([nm, url, desc], i) => `
+      <div class="portal-tile"><div><a href="${url}" target="_blank">${i + 1}. ${nm} ↗</a><div style="font-size:0.74rem;color:var(--muted);">${desc}</div></div></div>`).join('');
+    document.getElementById('emergencyHelplinesGrid').innerHTML = HELPLINES.map(([nm, num]) => `
+      <div class="help-pill"><strong style="font-size:0.84rem;">${nm}</strong><a class="help-dial" href="tel:${num}">📞 ${num}</a></div>`).join('');
+    const cFields = [
+      ['DEO', 'जिला शिक्षा पदाधिकारी (DEO)'], ['DPO', 'जिला कार्यक्रम पदाधिकारी (DPO)'],
+      ['BEO', 'प्रखंड शिक्षा पदाधिकारी (BEO)'], ['CRC', 'काम्प्लेक्स संसाधन केंद्र (CRC)'],
+      ['HM', 'प्रधानाध्यापक (Headmaster)'], ['NodalTeacher', 'विद्यालय सुरक्षा नोडल शिक्षक'],
+      ['Police', 'स्थानीय पुलिस थाना'], ['PHC', 'नजदीकी स्वास्थ्य केंद्र (PHC/CHC)'], ['FireStation', 'अग्निशमन केंद्र']
+    ];
+    document.getElementById('schoolContactsGrid').innerHTML = cFields.map(([k, lbl]) => `
+      <div class="pf-field"><label>${lbl}</label><input type="text" value="${esc(diary.contacts[k])}" placeholder="नाम / मोबाइल नंबर" onchange="diary.contacts['${k}']=this.value;saveDiaryNow()"></div>`).join('');
+  }
+  function renderSpecialDaysTable() {
+    const mf = document.getElementById('calMonthFilter').value;
+    const now = new Date(), cm = now.getMonth() + 1, cd = now.getDate();
+    const list = mf === 'ALL' ? SPECIAL_DAYS : SPECIAL_DAYS.filter(x => String(x.m) === mf);
+    document.getElementById('specialDaysBody').innerHTML = list.map(x => {
+      const isToday = x.m === cm && x.d === cd;
+      return `<tr style="${isToday ? 'background:rgba(16,185,129,0.2);' : ''}">
+        <td style="white-space:nowrap;"><span class="bi"><span class="bi-hi">${x.dateHi}</span><span class="bi-en">${x.dateEn}</span></span>${isToday ? ' 🌟' : ''}</td>
+        <td><span class="bi"><span class="bi-hi">${x.hi}</span><span class="bi-en">${x.en}</span></span></td>
+        <td>${x.tip}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ===== BACKUP EXPORT / IMPORT =====
+  function exportDiaryJson() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(diary, null, 2)], { type: 'application/json' }));
+    a.download = `Bihar_Teacher_Diary_${diary.profile.academicYear || '2026-27'}.json`;
+    a.click();
+  }
+  function importDiaryJson(inp) {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = (ev) => {
+      try {
+        const obj = JSON.parse(ev.target.result);
+        if (!obj || !obj.profile) throw new Error('Invalid diary file');
+        diary = obj; saveDiaryNow(true, 'Imported Teacher Diary Backup');
+        initDiaryPage();
+      } catch (e) { alert('❌ अमान्य डायरी बैकअप फाइल।'); }
+    };
+    r.readAsText(f); inp.value = '';
+  }
+
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function initDiaryPage() {
+    loadDiary();
+    setDiaryLang(localStorage.getItem('sc_diary_lang') || 'lang-hi-en');
+    updateHeaderLines();
+    renderSpecialDayBanner();
+
+    // Populate dropdowns
+    const mOpts = MONTHS_LIST.map(m => `<option value="${m.key}">${m.hi} (${m.en})</option>`).join('');
+    document.getElementById('a11MonthSel').innerHTML = mOpts;
+    document.getElementById('secCMonthSel').innerHTML = mOpts;
+    document.getElementById('secDMonthSel').innerHTML = mOpts;
+    document.getElementById('secBWeekSel').innerHTML = Array.from({ length: 44 }, (_, i) => `<option value="W${i + 1}">Week ${i + 1} (सप्ताह ${i + 1})</option>`).join('');
+
+    // Set current month & today's date for Activity Log
+    const curMonthEn = ['January','February','March','April','May','June','July','August','September','October','November','December'][new Date().getMonth()];
+    document.getElementById('a11MonthSel').value = curMonthEn;
+    document.getElementById('secCMonthSel').value = curMonthEn;
+    document.getElementById('secDMonthSel').value = curMonthEn;
+    document.getElementById('actDateFilter').value = new Date().toISOString().slice(0, 10);
+
+    // Hash deep-link support (#activity, #secA, #secB, #secC, #secD, #secE, #app)
+    const h = (location.hash || '').replace('#', '');
+    if (h && document.getElementById('tab_' + h)) switchDiaryTab(h, document.getElementById('tab_' + h));
+    else renderActivityLogTab();
+  }
+
+  window.onCloudPulled = function () { initDiaryPage(); };
+  window.onAdminStateChange = function (logged) { if (logged) initDiaryPage(); };
+  initDiaryPage();
+</script>
+</body>
+</html>

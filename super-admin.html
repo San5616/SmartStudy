@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 Super Admin Control Center — Smart Physics Multi-Teacher Hub</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .sa-wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 12px 12px 60px; }
+  .sa-gate {
+    max-width: 540px; margin: 56px auto; background: var(--panel);
+    border: 2px dashed var(--amber); border-radius: 20px; padding: 36px 24px;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .sa-gate h2 { color: var(--yellow); margin: 10px 0 8px; }
+  .sa-gate p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; line-height: 1.6; }
+  .sa-main { display: none; }
+  body.super-admin-mode .sa-main { display: block; }
+  body.super-admin-mode .sa-gate { display: none; }
+
+  .sa-banner {
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(14,165,233,0.16));
+    border: 1.5px solid var(--amber); border-radius: 16px;
+    padding: 13px 16px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .sa-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 9px; margin-bottom: 12px; }
+  .sa-kpi {
+    background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--cyan);
+    border-radius: 12px; padding: 11px 12px; text-align: center; box-shadow: var(--shadow);
+  }
+  .sa-kpi small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+  .sa-kpi strong { font-size: 1.55rem; color: var(--yellow); }
+
+  .sa-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+  .sa-tab {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-weight: 800; font-size: 0.85rem;
+    cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
+  }
+  .sa-tab.active { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: transparent; }
+
+  .sa-pane { display: none; }
+  .sa-pane.active { display: block; animation: fadeIn 0.18s ease; }
+
+  .sa-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
+    padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .sa-card-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px;
+  }
+  .sa-card-head h3 { margin: 0; color: var(--yellow); font-size: 1.02rem; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-bottom: 10px; }
+  .fg-item { background: var(--sub-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .fg-item label { display: block; color: var(--cyan); font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; }
+  .fg-item input, .fg-item select {
+    width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-weight: 700; font-size: 0.86rem; font-family: inherit;
+  }
+
+  .tch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 11px; }
+  .tch-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-top: 4px solid var(--cyan);
+    border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .tch-card.suspended { border-top-color: var(--coral); opacity: 0.86; }
+  .tch-card.owner { border-top-color: var(--amber); background: linear-gradient(135deg, rgba(245,158,11,0.09), rgba(14,165,233,0.06)); }
+  .status-pill {
+    padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+    background: rgba(16,185,129,0.2); color: var(--green); border: 1px solid var(--green);
+  }
+  .status-pill.susp { background: rgba(244,63,94,0.2); color: var(--coral); border-color: var(--coral); }
+
+  .sa-tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; }
+  .sa-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 720px; }
+  .sa-tbl th, .sa-tbl td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  .sa-tbl th { background: rgba(14,165,233,0.16); color: var(--yellow); font-weight: 800; }
+
+  .glog-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+    background: var(--sub-bg); border: 1px solid var(--border); border-left: 4px solid var(--cyan);
+    border-radius: 10px; padding: 8px 11px; margin-bottom: 7px; font-size: 0.85rem;
+  }
+  .glog-row.Login { border-left-color: var(--amber); }
+  .glog-row.Attendance { border-left-color: var(--green); }
+  .glog-row.Diary { border-left-color: #f59e0b; }
+  .glog-row.Stars { border-left-color: var(--purple); }
+  .glog-row.Content { border-left-color: var(--coral); }
+  .glog-row.SuperAdmin { border-left-color: #eab308; }
+
+  .sug-card {
+    background: var(--sub-bg); border: 1px solid var(--border); border-left: 4px solid var(--purple);
+    border-radius: 11px; padding: 10px 12px; margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Portal</a>
+    <span class="ch-title" style="color:var(--yellow)">👑 Super Admin Hub (Multi-Teacher Control)</span>
+  </div>
+  <div class="top-actions">
+    <button class="sync-pill offline" id="syncStatusPill" onclick="SmartDB.pushQueue(false)">📱 Local</button>
+    <a href="teacher-diary.html" class="tbtn" style="text-decoration:none;">📘 My Diary</a>
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+  </div>
+</div>
+
+<div class="sa-wrap">
+  <!-- SUPER ADMIN ONLY ACCESS GATE -->
+  <div class="sa-gate">
+    <div style="font-size:3.2rem;">👑🔐</div>
+    <h2>Super Admin अधिकार आवश्यक हैं</h2>
+    <p>यह पेज केवल मुख्य पोर्टल स्वामी (Super Admin — Sanjeet Kumar) के लिए सुरक्षित है। अन्य शिक्षक अपने लॉगिन से केवल अपना स्कूल पोर्टल, Attendance व Diary ही देख सकते हैं।</p>
+    <button class="sbtn amber" style="padding:12px 24px;font-size:1rem;" onclick="openTeacherModal()">🔑 Super Admin Login (ID खाली छोड़ें + Master PIN)</button>
+  </div>
+
+  <!-- MAIN SUPER ADMIN WORKSPACE -->
+  <div class="sa-main">
+    <div class="sa-banner">
+      <div>
+        <strong style="font-size:1.08rem;color:var(--yellow);">👑 Master Multi-Teacher Control Center</strong>
+        <div style="font-size:0.8rem;color:var(--text-soft);margin-top:2px;">हर शिक्षक की अलग Isolated Google Sheet • ID/PIN कंट्रोल • 1-Click Dashboard View • Global Activity Audit</div>
+      </div>
+      <div class="btn-row">
+        <button class="sbtn primary" onclick="loadTeachersRegistry()">🔄 Refresh All</button>
+        <button class="sbtn success" onclick="toggleAddTeacherForm()">➕ नया शिक्षक जोड़ें (Add Teacher)</button>
+      </div>
+    </div>
+
+    <div class="sa-kpi-grid" id="saKpiGrid">
+      <div class="sa-kpi"><small>कुल शिक्षक (Total Teachers)</small><strong id="kpiTotal">—</strong></div>
+      <div class="sa-kpi" style="border-top-color:var(--green)"><small>सक्रिय (Active)</small><strong id="kpiActive">—</strong></div>
+      <div class="sa-kpi" style="border-top-color:var(--coral)"><small>रोके गए (Suspended)</small><strong id="kpiSusp">—</strong></div>
+      <div class="sa-kpi" style="border-top-color:var(--amber)"><small>आज की ग्लोबल गतिविधियाँ</small><strong id="kpiTodayLogs">—</strong></div>
+    </div>
+
+    <div class="sa-tabs">
+      <button class="sa-tab active" onclick="switchSaTab('teachers', this)">👨‍🏫 Teachers &amp; Isolated Sheets</button>
+      <button class="sa-tab" onclick="switchSaTab('audit', this)">📜 Global Activity Log (All Teachers)</button>
+      <button class="sa-tab" onclick="switchSaTab('progress', this)">📊 Live Progress Scanner</button>
+      <button class="sa-tab" onclick="switchSaTab('suggestions', this)">📩 Teacher Suggestions Inbox</button>
+    </div>
+
+    <!-- ==================== TAB 1: TEACHERS MANAGER ==================== -->
+    <div id="saPane_teachers" class="sa-pane active">
+      <!-- COLLAPSIBLE ADD TEACHER CARD -->
+      <div class="sa-card" id="addTeacherCard" style="display:none;border-color:var(--green);">
+        <div class="sa-card-head">
+          <h3>➕ नया शिक्षक जोड़ें (Auto-Creates Isolated Google Sheet in Your Drive!)</h3>
+          <button class="en-pill-btn" style="border-color:var(--coral);color:var(--coral);" onclick="toggleAddTeacherForm(false)">✖ Close</button>
+        </div>
+        <div class="form-grid">
+          <div class="fg-item"><label>शिक्षक का नाम (Teacher Name) *</label><input id="ntName" placeholder="उदा: रवि कुमार (Ravi Kumar)"></div>
+          <div class="fg-item"><label>Login ID (छोटा, बिना स्पेस) *</label><input id="ntLoginId" placeholder="उदा: ravi_phy"></div>
+          <div class="fg-item"><label>PIN / Password (कम से कम 4 अंक) *</label><input id="ntPin" placeholder="उदा: 4582"></div>
+          <div class="fg-item"><label>विद्यालय का नाम (School Name) *</label><input id="ntSchool" placeholder="उदा: राजकीय +2 उच्च विद्यालय, आरा"></div>
+          <div class="fg-item"><label>UDISE Code</label><input id="ntUdise" placeholder="11 अंकों का UDISE"></div>
+          <div class="fg-item"><label>e-Shikshakosh ID</label><input id="ntEshId" placeholder="Optional"></div>
+          <div class="fg-item"><label>जिला (District)</label><input id="ntDistrict" placeholder="उदा: Bhojpur"></div>
+          <div class="fg-item"><label>प्रखंड (Block)</label><input id="ntBlock" placeholder="उदा: Ara"></div>
+          <div class="fg-item"><label>मोबाइल (Mobile)</label><input id="ntMobile" placeholder="10 अंकों का नंबर"></div>
+          <div class="fg-item"><label>विषय (Subject)</label><input id="ntSubject" value="Physics (भौतिकी)"></div>
+          <div class="fg-item"><label>Expiry Date (Optional — खाली = Unlimited)</label><input type="date" id="ntExpiry"></div>
+          <div class="fg-item"><label>टिप्पणी (Notes)</label><input id="ntNotes" placeholder="Friend / Colleague"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span id="ntStatus" style="font-size:0.84rem;color:var(--yellow);"></span>
+          <button class="sbtn success" id="ntSubmitBtn" onclick="createNewTeacher()">🚀 Teacher अकाउंट व अलग Google Sheet बनाएँ</button>
+        </div>
+      </div>
+
+      <div class="sa-card">
+        <div class="sa-card-head">
+          <h3>🏫 पंजीकृत शिक्षक एवं विद्यालय (Registered Teachers)</h3>
+          <input type="text" id="tchSearchInp" class="m-input" style="width:240px;margin:0;padding:6px 10px;font-size:0.84rem;" placeholder="🔍 नाम / स्कूल / ID खोजें..." oninput="renderTeachersGrid()">
+        </div>
+        <div class="tch-grid" id="teachersGrid">
+          <div style="color:var(--muted);padding:20px;">⏳ Teachers Registry लोड हो रहा है...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: GLOBAL ACTIVITY LOG ==================== -->
+    <div id="saPane_audit" class="sa-pane">
+      <div class="sa-card">
+        <div class="sa-card-head">
+          <h3>📜 मास्टर एक्टिविटी लॉग (सभी शिक्षकों की लाइव हिस्ट्री)</h3>
+          <div class="btn-row">
+            <select id="gaTeacherSel" class="sd-sel" style="width:auto;" onchange="loadGlobalActivity()"><option value="ALL">सभी शिक्षक (All Teachers)</option></select>
+            <input type="date" id="gaDateInp" class="m-input" style="width:auto;margin:0;padding:5px 8px;font-size:0.82rem;" onchange="loadGlobalActivity()">
+            <button class="sbtn" onclick="setGaDateToday()">आज</button>
+            <button class="sbtn" onclick="setGaDateAll()">सभी दिन</button>
+            <select id="gaCatSel" class="sd-sel" style="width:auto;" onchange="loadGlobalActivity()">
+              <option value="ALL">All Categories</option>
+              <option value="Login">🔐 Login</option>
+              <option value="Attendance">📋 Attendance</option>
+              <option value="Diary">📘 Diary</option>
+              <option value="Stars">⭐ Stars</option>
+              <option value="Marks">📝 Marks</option>
+              <option value="Lab">🔬 Lab</option>
+              <option value="Content">✏️ Content/Locks</option>
+              <option value="Homework">📲 Homework</option>
+              <option value="SuperAdmin">👑 SuperAdmin</option>
+            </select>
+            <button class="sbtn primary" onclick="loadGlobalActivity()">🔄 Load</button>
+            <button class="sbtn success" onclick="exportGlobalLogsCsv()">📥 CSV</button>
+          </div>
+        </div>
+        <div id="globalAuditList"><div style="color:var(--muted);padding:16px;">🔄 Load दबाएँ या फ़िल्टर चुनें।</div></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: LIVE PROGRESS SCANNER ==================== -->
+    <div id="saPane_progress" class="sa-pane">
+      <div class="sa-card">
+        <div class="sa-card-head">
+          <h3>📊 सभी विद्यालयों की लाइव प्रगति (Cross-Sheet Live Scanner)</h3>
+          <button class="sbtn amber" id="scanBtn" onclick="scanAllTeachersSummary()">⚡ Scan All Teachers Stats</button>
+        </div>
+        <div class="sa-tbl-wrap">
+          <table class="sa-tbl">
+            <thead><tr>
+              <th>ID</th><th>शिक्षक व विद्यालय</th><th>Status</th><th>Students</th>
+              <th>Classes Taken</th><th>Stars Given</th><th>Marks / Lab</th><th>Bihar Diary</th><th>Last Login</th><th>Action</th>
+            </tr></thead>
+            <tbody id="progressScanBody">
+              <tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px;">ऊपर "⚡ Scan All Teachers Stats" पर क्लिक करें।</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: TEACHER SUGGESTIONS INBOX ==================== -->
+    <div id="saPane_suggestions" class="sa-pane">
+      <div class="sa-card">
+        <div class="sa-card-head">
+          <h3>📩 शिक्षकों द्वारा भेजे गए सुझाव / प्रश्न (Suggest to Master)</h3>
+          <button class="sbtn primary" onclick="loadSuggestionsInbox()">🔄 Refresh Inbox</button>
+        </div>
+        <div id="suggestionsList"><div style="color:var(--muted);padding:16px;">कोई सुझाव लोड नहीं है।</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT TEACHER / RESET PIN MODAL -->
+<div class="modal-bg" id="editTeacherModal">
+  <div class="modal wide">
+    <h3>✏️ शिक्षक विवरण अपडेट / PIN रीसेट</h3>
+    <input type="hidden" id="etTid">
+    <div class="form-grid">
+      <div class="fg-item"><label>शिक्षक का नाम</label><input id="etName"></div>
+      <div class="fg-item"><label>Login ID</label><input id="etLoginId"></div>
+      <div class="fg-item"><label>नया PIN (बदलने हेतु ही भरें)</label><input id="etPin" placeholder="खाली छोड़ें = वही PIN रहेगा"></div>
+      <div class="fg-item"><label>विद्यालय का नाम</label><input id="etSchool"></div>
+      <div class="fg-item"><label>UDISE</label><input id="etUdise"></div>
+      <div class="fg-item"><label>मोबाइल</label><input id="etMobile"></div>
+      <div class="fg-item"><label>Expiry Date</label><input type="date" id="etExpiry"></div>
+      <div class="fg-item"><label>Notes</label><input id="etNotes"></div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="sbtn" onclick="closeModal('editTeacherModal')">Cancel</button>
+      <button class="sbtn success" onclick="saveEditTeacher()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- WELCOME & QR SHARE MODAL -->
+<div class="modal-bg" id="teacherQrShareModal">
+  <div class="modal" style="text-align:center;">
+    <h3 id="tqsTitle" style="color:var(--yellow);">📱 School Portal Link &amp; Credentials</h3>
+    <div id="tqsBody"></div>
+    <div class="btn-row" style="justify-content:center;margin-top:12px;">
+      <button class="sbtn danger" onclick="closeModal('teacherQrShareModal')">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<script>const STORAGE_KEY = 'sc_super_admin_page';</script>
+<script src="smartclass.js"></script>
+<script>
+  let _teachersList = [];
+  let _globalLogs = [];
+
+  function switchSaTab(id, btn) {
+    document.querySelectorAll('.sa-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.sa-pane').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const p = document.getElementById('saPane_' + id);
+    if (p) p.classList.add('active');
+    if (id === 'audit') loadGlobalActivity();
+    if (id === 'suggestions') loadSuggestionsInbox();
+  }
+
+  function toggleAddTeacherForm(force) {
+    const el = document.getElementById('addTeacherCard');
+    const show = typeof force === 'boolean' ? force : (el.style.display === 'none');
+    el.style.display = show ? 'block' : 'none';
+  }
+
+  function getPortalBaseUrl() {
+    const u = window.location.href.split('?')[0].split('#')[0];
+    return u.replace(/super-admin\.html$/i, 'index.html');
+  }
+
+  async function loadTeachersRegistry() {
+    if (!SmartDB.isSuperAdmin()) return;
+    const grid = document.getElementById('teachersGrid');
+    grid.innerHTML = '<div style="color:var(--yellow);padding:16px;">⏳ Google Sheet Registry से लोड हो रहा है...</div>';
+    try {
+      const res = await SmartDB.postAuthorized({ action: 'superListTeachers' });
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Failed');
+      _teachersList = res.teachers || [];
+      const activeCnt = _teachersList.filter(t => String(t.Status || '').toLowerCase() === 'active').length;
+      document.getElementById('kpiTotal').textContent = _teachersList.length;
+      document.getElementById('kpiActive').textContent = activeCnt;
+      document.getElementById('kpiSusp').textContent = _teachersList.length - activeCnt;
+
+      const sel = document.getElementById('gaTeacherSel');
+      sel.innerHTML = '<option value="ALL">सभी शिक्षक (All Teachers)</option>' +
+        _teachersList.map(t => `<option value="${esc(t.Teacher_ID)}">${esc(t.Teacher_ID)} — ${esc(t.Teacher_Name)}</option>`).join('');
+
+      renderTeachersGrid();
+      // Also fetch today's global activity count quietly
+      const today = new Date().toISOString().slice(0, 10);
+      const gl = await SmartDB.postAuthorized({ action: 'superGetGlobalActivity', teacherId: 'ALL', date: today, category: 'ALL' });
+      if (gl && gl.ok) document.getElementById('kpiTodayLogs').textContent = (gl.logs || []).length;
+    } catch (err) {
+      grid.innerHTML = `<div style="color:var(--coral);padding:16px;">❌ ${esc(err.message)}<br><small>सुनिश्चित करें कि आपने नया Phase-2 Code.gs Google Apps Script में Deploy कर दिया है।</small></div>`;
+    }
+  }
+
+  function renderTeachersGrid() {
+    const q = (document.getElementById('tchSearchInp').value || '').toLowerCase().trim();
+    const list = _teachersList.filter(t =>
+      !q || `${t.Teacher_ID} ${t.Login_ID} ${t.Teacher_Name} ${t.School_Name} ${t.District}`.toLowerCase().includes(q)
+    );
+    const grid = document.getElementById('teachersGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div style="color:var(--muted);padding:18px;">कोई शिक्षक नहीं मिला।</div>';
+      return;
+    }
+    grid.innerHTML = list.map(t => {
+      const isOwner = String(t.Teacher_ID) === 'TCH01';
+      const isAct = String(t.Status || '').toLowerCase() === 'active';
+      const cls = isOwner ? 'owner' : (isAct ? '' : 'suspended');
+      return `<div class="tch-card ${cls}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+          <div>
+            <span class="qa-tag">${esc(t.Teacher_ID)}${isOwner ? ' • OWNER' : ''}</span>
+            <strong style="font-size:1rem;color:var(--text);display:block;margin-top:3px;">${esc(t.Teacher_Name)}</strong>
+            <div style="font-size:0.8rem;color:var(--cyan);font-weight:700;">🏫 ${esc(t.School_Name)}</div>
+          </div>
+          <span class="status-pill ${isAct ? '' : 'susp'}">${isAct ? '● Active' : '⏸ Suspended'}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-soft);display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);padding:7px 9px;border-radius:9px;border:1px solid var(--border);">
+          <div>🔑 Login ID: <strong>${esc(t.Login_ID)}</strong></div>
+          <div>🔒 PIN: <strong>${isOwner ? '(Master)' : esc(t.PIN)}</strong></div>
+          <div>🏛️ UDISE: ${esc(t.UDISE || '-')}</div>
+          <div>📞 Mobile: ${esc(t.Mobile || '-')}</div>
+          <div>🕒 Last Login: ${esc(t.Last_Login || 'Never')}</div>
+          <div>📅 Expiry: ${esc(t.Expiry_Date || 'Unlimited')}</div>
+        </div>
+        <div class="btn-row" style="flex-wrap:wrap;">
+          ${!isOwner ? `<button class="sbtn primary" style="padding:5px 9px;font-size:0.78rem;" onclick="impersonateTeacher('${esc(t.Teacher_ID)}','${escJs(t.Teacher_Name)}','${escJs(t.School_Name)}','index.html')">👁️ View Portal</button>` : ''}
+          ${!isOwner ? `<button class="sbtn amber" style="padding:5px 9px;font-size:0.78rem;" onclick="impersonateTeacher('${esc(t.Teacher_ID)}','${escJs(t.Teacher_Name)}','${escJs(t.School_Name)}','teacher-diary.html')">📘 View Diary</button>` : ''}
+          <button class="sbtn" style="padding:5px 9px;font-size:0.78rem;" onclick="openTeacherQrModal('${esc(t.Teacher_ID)}')">📱 Student QR</button>
+          ${t.Sheet_URL ? `<a href="${t.Sheet_URL}" target="_blank" class="sbtn" style="text-decoration:none;padding:5px 9px;font-size:0.78rem;">📊 Sheet</a>` : ''}
+          <button class="sbtn" style="padding:5px 9px;font-size:0.78rem;" onclick="openEditTeacherModal('${esc(t.Teacher_ID)}')">✏️ Edit</button>
+          ${!isOwner ? `<button class="sbtn ${isAct ? 'danger' : 'success'}" style="padding:5px 9px;font-size:0.78rem;" onclick="toggleTeacherStatus('${esc(t.Teacher_ID)}')">${isAct ? '⏸️ Suspend' : '▶️ Activate'}</button>` : ''}
+          ${!isOwner ? `<button class="sbtn" style="padding:5px 8px;font-size:0.78rem;border-color:var(--coral);color:var(--coral);" onclick="forceLogoutTeacher('${esc(t.Teacher_ID)}')" title="Force Logout from Smart TV / Mobile">🔒 Kick</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function createNewTeacher() {
+    const payload = {
+      action: 'superCreateTeacher',
+      teacherName: document.getElementById('ntName').value.trim(),
+      loginId: document.getElementById('ntLoginId').value.trim(),
+      pin: document.getElementById('ntPin').value.trim(),
+      schoolName: document.getElementById('ntSchool').value.trim(),
+      udise: document.getElementById('ntUdise').value.trim(),
+      eShikshakoshId: document.getElementById('ntEshId').value.trim(),
+      district: document.getElementById('ntDistrict').value.trim(),
+      block: document.getElementById('ntBlock').value.trim(),
+      mobile: document.getElementById('ntMobile').value.trim(),
+      subject: document.getElementById('ntSubject').value.trim(),
+      expiryDate: document.getElementById('ntExpiry').value,
+      notes: document.getElementById('ntNotes').value.trim()
+    };
+    if (!payload.teacherName || !payload.loginId || !payload.pin || !payload.schoolName) {
+      return alert('कृपया नाम, Login ID, PIN और स्कूल का नाम अवश्य भरें।');
+    }
+    const btn = document.getElementById('ntSubmitBtn'), st = document.getElementById('ntStatus');
+    btn.disabled = true; st.textContent = '⏳ Google Drive में अलग Sheet बन रही है (5–8 सेकंड)...';
+    try {
+      const res = await SmartDB.postAuthorized(payload);
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Failed');
+      st.textContent = '';
+      ['ntName','ntLoginId','ntPin','ntSchool','ntUdise','ntEshId','ntDistrict','ntBlock','ntMobile','ntExpiry','ntNotes'].forEach(id => document.getElementById(id).value = '');
+      toggleAddTeacherForm(false);
+      await loadTeachersRegistry();
+      openTeacherQrModal(res.teacher.Teacher_ID);
+      showShabashBanner(`✅ ${res.teacher.Teacher_ID} तैयार!`, res.teacher.School_Name);
+    } catch (err) {
+      st.textContent = '❌ ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function openTeacherQrModal(tid) {
+    const t = _teachersList.find(x => String(x.Teacher_ID) === String(tid));
+    if (!t) return;
+    const isOwner = String(t.Teacher_ID) === 'TCH01';
+    const studentUrl = isOwner ? getPortalBaseUrl() : (getPortalBaseUrl() + '?t=' + encodeURIComponent(t.Teacher_ID));
+    const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' + encodeURIComponent(studentUrl);
+    const waMsg = `🏫 *Smart Physics 3D Portal — आपका स्कूल पोर्टल तैयार है!*\n\n👨‍🏫 शिक्षक: ${t.Teacher_Name}\n🏫 विद्यालय: ${t.School_Name}\n\n🔗 *छात्रों व स्मार्ट बोर्ड लिंक:*\n${studentUrl}\n\n🔐 *Admin Login Details (केवल शिक्षक हेतु):*\n• Login ID: *${t.Login_ID}*\n• PIN: *${isOwner ? '(Master PIN)' : t.PIN}*\n\n✨ लॉगिन के बाद आप अपनी Attendance, Bihar Govt Teacher Diary (Section A–E), Live Stars और Custom Notes अलग से मैनेज कर सकते हैं।`;
+
+    document.getElementById('tqsTitle').textContent = `📱 ${t.Teacher_Name} (${t.Teacher_ID})`;
+    document.getElementById('tqsBody').innerHTML = `
+      <div style="font-size:0.86rem;color:var(--cyan);font-weight:800;margin-bottom:8px;">🏫 ${esc(t.School_Name)}</div>
+      <img src="${qrSrc}" alt="QR" style="width:210px;height:210px;border-radius:12px;background:#fff;padding:6px;border:3px solid var(--amber);display:block;margin:0 auto 10px;">
+      <div style="background:var(--sub-bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:0.82rem;text-align:left;margin-bottom:10px;word-break:break-all;">
+        <strong>Student Portal URL:</strong><br><a href="${studentUrl}" target="_blank" style="color:var(--cyan);">${studentUrl}</a>
+        ${!isOwner ? `<div style="margin-top:6px;">🔑 <strong>Login ID:</strong> ${esc(t.Login_ID)} &nbsp;|&nbsp; 🔒 <strong>PIN:</strong> ${esc(t.PIN)}</div>` : ''}
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="sbtn primary" onclick="navigator.clipboard&&navigator.clipboard.writeText('${studentUrl.replace(/'/g,"\\'")}');showShabashBanner('📋 URL Copied!','')">📋 Copy URL</button>
+        <a class="sbtn success" style="text-decoration:none;" target="_blank" href="https://wa.me/${(t.Mobile||'').replace(/\D/g,'') ? '91' + (t.Mobile||'').replace(/\D/g,'').slice(-10) : ''}?text=${encodeURIComponent(waMsg)}">📲 Send on WhatsApp</a>
+      </div>`;
+    document.getElementById('teacherQrShareModal').classList.add('show');
+  }
+
+  function openEditTeacherModal(tid) {
+    const t = _teachersList.find(x => String(x.Teacher_ID) === String(tid));
+    if (!t) return;
+    document.getElementById('etTid').value = t.Teacher_ID;
+    document.getElementById('etName').value = t.Teacher_Name || '';
+    document.getElementById('etLoginId').value = t.Login_ID || '';
+    document.getElementById('etPin').value = '';
+    document.getElementById('etSchool').value = t.School_Name || '';
+    document.getElementById('etUdise').value = t.UDISE || '';
+    document.getElementById('etMobile').value = t.Mobile || '';
+    document.getElementById('etExpiry').value = t.Expiry_Date || '';
+    document.getElementById('etNotes').value = t.Notes || '';
+    document.getElementById('editTeacherModal').classList.add('show');
+  }
+
+  async function saveEditTeacher() {
+    const payload = {
+      action: 'superUpdateTeacher',
+      teacherId: document.getElementById('etTid').value,
+      teacherName: document.getElementById('etName').value.trim(),
+      loginId: document.getElementById('etLoginId').value.trim(),
+      pin: document.getElementById('etPin').value.trim(),
+      schoolName: document.getElementById('etSchool').value.trim(),
+      udise: document.getElementById('etUdise').value.trim(),
+      mobile: document.getElementById('etMobile').value.trim(),
+      expiryDate: document.getElementById('etExpiry').value,
+      notes: document.getElementById('etNotes').value.trim()
+    };
+    const res = await SmartDB.postAuthorized(payload);
+    if (res && res.ok) {
+      closeModal('editTeacherModal');
+      showShabashBanner('✅ Teacher विवरण अपडेट हो गया!', payload.teacherId);
+      loadTeachersRegistry();
+    } else {
+      alert('❌ ' + ((res && res.error) || 'Update failed'));
+    }
+  }
+
+  async function toggleTeacherStatus(tid) {
+    if (!confirm(`क्या ${tid} का एक्सेस Status (Active / Suspended) बदलना है?`)) return;
+    const res = await SmartDB.postAuthorized({ action: 'superToggleTeacherStatus', teacherId: tid });
+    if (res && res.ok) {
+      showShabashBanner(`✅ ${tid}: ${res.status}`, '');
+      loadTeachersRegistry();
+    } else alert('❌ ' + ((res && res.error) || 'Failed'));
+  }
+
+  async function forceLogoutTeacher(tid) {
+    if (!confirm(`क्या ${tid} को सभी डिवाइस (Smart TV / Mobile) से तुरंत लॉगआउट करना है?`)) return;
+    const res = await SmartDB.postAuthorized({ action: 'superForceLogoutTeacher', teacherId: tid });
+    if (res && res.ok) showShabashBanner(`🔒 ${tid} सभी डिवाइस से लॉगआउट हो गया!`, '');
+  }
+
+  function impersonateTeacher(tid, name, school, targetPage) {
+    SmartDB.startImpersonate(tid, name, school);
+    window.location.href = targetPage || 'index.html';
+  }
+
+  // ===== TAB 2: GLOBAL ACTIVITY LOG =====
+  function setGaDateToday() { document.getElementById('gaDateInp').value = new Date().toISOString().slice(0, 10); loadGlobalActivity(); }
+  function setGaDateAll() { document.getElementById('gaDateInp').value = ''; loadGlobalActivity(); }
+
+  async function loadGlobalActivity() {
+    if (!SmartDB.isSuperAdmin()) return;
+    const listEl = document.getElementById('globalAuditList');
+    listEl.innerHTML = '<div style="color:var(--yellow);padding:14px;">⏳ Global Activity Log लोड हो रहा है...</div>';
+    try {
+      const res = await SmartDB.postAuthorized({
+        action: 'superGetGlobalActivity',
+        teacherId: document.getElementById('gaTeacherSel').value,
+        date: document.getElementById('gaDateInp').value,
+        category: document.getElementById('gaCatSel').value
+      });
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Failed');
+      _globalLogs = res.logs || [];
+      if (!_globalLogs.length) {
+        listEl.innerHTML = '<div style="color:var(--muted);padding:20px;text-align:center;">इस फ़िल्टर के लिए कोई ग्लोबल गतिविधि नहीं मिली।</div>';
+        return;
+      }
+      listEl.innerHTML = _globalLogs.map(l => `
+        <div class="glog-row ${esc(l.Category)}">
+          <div style="flex:1;min-width:240px;">
+            <span class="qa-tag">${esc(l.Teacher_ID)}</span>
+            <span class="qa-tag" style="background:rgba(245,158,11,0.18);color:var(--yellow);">${esc(l.Category)}</span>
+            <strong>${esc(l.Title)}</strong>
+            <div style="font-size:0.78rem;color:var(--text-soft);margin-top:3px;">👨‍🏫 ${esc(l.Teacher_Name)} • 🏫 ${esc(l.School_Name)}${l.Detail ? ' | ' + esc(l.Detail) : ''}</div>
+          </div>
+          <div style="font-size:0.76rem;color:var(--muted);white-space:nowrap;">📅 ${esc(l.Date)} ⏰ ${esc(l.Time)}</div>
+        </div>`).join('');
+    } catch (err) {
+      listEl.innerHTML = `<div style="color:var(--coral);padding:14px;">❌ ${esc(err.message)}</div>`;
+    }
+  }
+
+  function exportGlobalLogsCsv() {
+    if (!_globalLogs.length) return alert('पहले लॉग्स लोड करें।');
+    const cols = ['Date','Time','Teacher_ID','Teacher_Name','School_Name','Category','Title','Detail'];
+    const lines = [cols.join(',')].concat(_globalLogs.map(l => cols.map(c => `"${String(l[c] || '').replace(/"/g, '""')}"`).join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'SmartPhysics_Global_Activity_Audit.csv';
+    a.click();
+  }
+
+  // ===== TAB 3: LIVE PROGRESS SCANNER =====
+  async function scanAllTeachersSummary() {
+    const btn = document.getElementById('scanBtn'), body = document.getElementById('progressScanBody');
+    btn.disabled = true; btn.textContent = '⏳ Scanning Sheets...';
+    body.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--yellow);padding:20px;">⏳ सभी शिक्षकों की Google Sheets स्कैन की जा रही हैं...</td></tr>';
+    try {
+      const res = await SmartDB.postAuthorized({ action: 'superScanTeachersSummary' });
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Failed');
+      body.innerHTML = (res.summary || []).map(s => `
+        <tr>
+          <td><strong>${esc(s.Teacher_ID)}</strong></td>
+          <td><strong>${esc(s.Teacher_Name)}</strong><br><small style="color:var(--cyan);">${esc(s.School_Name)}</small></td>
+          <td><span class="status-pill ${String(s.Status).toLowerCase()==='active'?'':'susp'}">${esc(s.Status)}</span></td>
+          <td><strong>${s.Students}</strong></td>
+          <td><strong>${s.Classes_Taken}</strong></td>
+          <td><strong>${s.Stars} ⭐</strong></td>
+          <td>${s.Marks_Entries} Marks / ${s.Lab_Entries} Lab</td>
+          <td>${esc(s.Diary_Active)}</td>
+          <td><small>${esc(s.Last_Login)}</small></td>
+          <td>${s.Teacher_ID !== 'TCH01' ? `<button class="sbtn primary" style="padding:4px 8px;font-size:0.75rem;" onclick="impersonateTeacher('${esc(s.Teacher_ID)}','${escJs(s.Teacher_Name)}','${escJs(s.School_Name)}','attendance.html')">👁️ Inspect</button>` : 'Owner'}</td>
+        </tr>`).join('');
+    } catch (err) {
+      body.innerHTML = `<tr><td colspan="10" style="color:var(--coral);padding:16px;">❌ ${esc(err.message)}</td></tr>`;
+    } finally {
+      btn.disabled = false; btn.textContent = '⚡ Scan All Teachers Stats';
+    }
+  }
+
+  // ===== TAB 4: SUGGESTIONS INBOX =====
+  async function loadSuggestionsInbox() {
+    const el = document.getElementById('suggestionsList');
+    el.innerHTML = '<div style="color:var(--yellow);padding:14px;">⏳ Loading suggestions...</div>';
+    try {
+      const res = await SmartDB.postAuthorized({ action: 'superListSuggestions' });
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Failed');
+      const list = res.suggestions || [];
+      if (!list.length) {
+        el.innerHTML = '<div style="color:var(--muted);padding:20px;text-align:center;">अभी तक किसी शिक्षक ने कोई सुझाव नहीं भेजा है।</div>';
+        return;
+      }
+      el.innerHTML = list.map(s => {
+        let bodyTxt = '';
+        try { const p = JSON.parse(s.Payload_JSON || '{}'); bodyTxt = p.content || s.Payload_JSON; } catch (e) { bodyTxt = s.Payload_JSON; }
+        return `<div class="sug-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+            <div>
+              <span class="qa-tag">${esc(s.Teacher_ID)} • ${esc(s.Teacher_Name)}</span>
+              <span class="qa-tag" style="color:var(--yellow);">${esc(s.Chapter || 'General')}</span>
+              <strong>${esc(s.Title)}</strong>
+            </div>
+            <span class="status-pill ${s.Status==='Dismissed'?'susp':''}">${esc(s.Status)}</span>
+          </div>
+          <div style="font-size:0.85rem;color:var(--text-soft);white-space:pre-wrap;margin-bottom:8px;">${esc(bodyTxt)}</div>
+          <div class="btn-row">
+            <button class="sbtn success" style="padding:4px 9px;font-size:0.76rem;" onclick="updateSuggestionStatus('${esc(s.ID)}','Approved')">✅ Approve</button>
+            <button class="sbtn danger" style="padding:4px 9px;font-size:0.76rem;" onclick="updateSuggestionStatus('${esc(s.ID)}','Dismissed')">✖ Dismiss</button>
+            <small style="color:var(--muted);margin-left:auto;">${esc(s.Timestamp)} • ${esc(s.School_Name)}</small>
+          </div>
+        </div>`;
+      }).join('');
+    } catch (err) {
+      el.innerHTML = `<div style="color:var(--coral);padding:14px;">❌ ${esc(err.message)}</div>`;
+    }
+  }
+
+  async function updateSuggestionStatus(id, status) {
+    const res = await SmartDB.postAuthorized({ action: 'superUpdateSuggestion', id, status });
+    if (res && res.ok) loadSuggestionsInbox();
+  }
+
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function escJs(v) { return String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+  window.onAdminStateChange = function () {
+    if (SmartDB.isSuperAdmin()) loadTeachersRegistry();
+  };
+  document.getElementById('gaDateInp').value = new Date().toISOString().slice(0, 10);
+  if (SmartDB.isSuperAdmin()) loadTeachersRegistry();
+</script>
+</body>
+</html>
