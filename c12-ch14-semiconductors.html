@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 14: अर्धचालक इलेक्ट्रॉनिकी (Semiconductor Electronics) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: left;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.18); color: var(--yellow); font-weight: 800; }
+
+  .sim-mode-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sim-mode-btn {
+    padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--sub-bg); color: var(--text); font-size: 0.76rem; font-weight: 800;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .sim-mode-btn.active {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border-color: #38bdf8;
+  }
+  .sim-mode-btn.danger.active {
+    background: linear-gradient(135deg, #ef4444, #f97316); border-color: #fb923c;
+  }
+  .sim-mode-btn.gold.active {
+    background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; border-color: #fde047;
+  }
+  .sim-ctrl-strip {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px;
+  }
+  .sim-act-btn {
+    padding: 5px 11px; border-radius: 9px; border: 1.5px solid var(--cyan);
+    background: rgba(14,165,233,0.16); color: var(--text); font-size: 0.78rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .sim-act-btn.fire {
+    background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; border-color: #fb923c;
+  }
+  .sim-act-btn.good {
+    background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; border-color: #34d399;
+  }
+  .sim-badge-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 0.78rem;
+  }
+  .sim-badge {
+    padding: 3px 8px; border-radius: 8px; background: var(--sub-bg);
+    border: 1px solid var(--border); font-weight: 700; color: var(--cyan);
+  }
+  .sim-badge b { color: var(--yellow); }
+  .ol-bar { text-decoration: overline; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#10b981">💻 अर्धचालक इलेक्ट्रॉनिकी (Semiconductors — 3D Chip Studio)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: ENERGY BANDS & INTRINSIC SEMICONDUCTORS ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: ऊर्जा बैंड व नैज अर्धचालक">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: ठोसों में ऊर्जा बैंड सिद्धांत, धातु–अर्धचालक–कुचालक वर्गीकरण व नैज अर्धचालक</h2>
+        <div class="en-sub">Energy Bands in Solids (VB, CB, E_g) • Classification of Metals, Semiconductors &amp; Insulators • Intrinsic Semiconductors (n_e = n_h = n_i)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: Si E_g = 1.1 eV, Ge E_g = 0.7 eV | T = 0 K पर अर्धचालक = कुचालक!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.1 ठोसों में ऊर्जा बैंड: संयोजकता बैंड (VB), चालन बैंड (CB) तथा वर्जित ऊर्जा अंतराल (E_g)" data-subtopic-id="c12_14_1">
+            <span class="box-tag">📊 ठोसों में ऊर्जा बैंड (Energy Bands in Solids) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>संयोजकता बैंड (Valence Band — VB):</strong> वह ऊर्जा बैंड जिसमें परमाणुओं के संयोजी इलेक्ट्रॉन उपस्थित रहते हैं। यह आंशिक या पूर्ण रूप से भरा होता है।</li>
+              <li><strong>चालन बैंड (Conduction Band — CB):</strong> VB के ठीक ऊपर स्थित ऊर्जा बैंड, जिसमें पहुँचकर इलेक्ट्रॉन <strong>मुक्त इलेक्ट्रॉन</strong> बनकर विद्युत चालन करते हैं।</li>
+              <li><strong>वर्जित ऊर्जा अंतराल (Forbidden Energy Gap, E_g):</strong> VB के शीर्ष और CB की तली के बीच का ऊर्जा अंतर, जहाँ कोई अनुमत ऊर्जा स्तर नहीं होता।</li>
+            </ul>
+            <div class="en-note">In crystals, closely spaced atomic orbitals split into continuous Energy Bands: Valence Band (VB), Conduction Band (CB), separated by the Forbidden Energy Gap (E_g).</div>
+          </div>
+
+          <div class="box" data-subtopic="14.2 ऊर्जा बैंड के आधार पर धातु (E_g = 0), अर्धचालक (E_g < 3 eV) व कुचालक (E_g > 3 eV) का वर्गीकरण — 5-Mark" data-subtopic-id="c12_14_2">
+            <span class="box-tag">⚡ धातु, अर्धचालक व कुचालक का वर्गीकरण (5-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>पदार्थ</th><th>वर्जित अंतराल (E_g)</th><th>प्रतिरोधकता (ρ)</th><th>उदाहरण व चालन</th></tr>
+              <tr><td><strong>धातु (Metals)</strong></td><td><strong>E_g = 0</strong> (VB–CB अतिव्यापन)</td><td>10⁻² – 10⁻⁸ Ω·m</td><td>Cu, Ag, Al — उच्च चालन</td></tr>
+              <tr><td><strong>अर्धचालक (Semiconductors)</strong></td><td><strong>E_g &lt; 3 eV</strong> (कम)</td><td>10⁻⁵ – 10⁶ Ω·m</td><td><strong>Si (1.1 eV)</strong>, <strong>Ge (0.7 eV)</strong>, GaAs (1.43 eV)</td></tr>
+              <tr><td><strong>कुचालक (Insulators)</strong></td><td><strong>E_g &gt; 3 eV</strong> (अधिक)</td><td>10¹¹ – 10¹⁹ Ω·m</td><td>हीरा (5.4 eV), काँच, रबर</td></tr>
+            </table>
+            <div class="en-note">Metals have overlapping VB &amp; CB (E_g = 0). Semiconductors have small E_g &lt; 3 eV (Si 1.1 eV, Ge 0.7 eV). Insulators have wide E_g &gt; 3 eV (Diamond 5.4 eV).</div>
+          </div>
+
+          <div class="box" data-subtopic="14.3 नैज अर्धचालक (Intrinsic): n_e = n_h = n_i, कोटर (Hole) की अवधारणा व ताप प्रभाव (T = 0 K पर कुचालक)" data-subtopic-id="c12_14_3">
+            <span class="box-tag">💎 नैज (शुद्ध) अर्धचालक व कोटर की अवधारणा <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>नैज अर्धचालक (Intrinsic):</strong> बिना किसी अशुद्धि के शुद्ध चतुःसंयोजी क्रिस्टल (<strong>Si या Ge</strong>)। इसमें मुक्त इलेक्ट्रॉनों तथा कोटरों की संख्या बराबर होती है: <strong>n_e = n_h = n_i</strong> (नैज वाहक सांद्रता)।</li>
+              <li><strong>कोटर (Hole, h⁺):</strong> सहसंयोजक बंध टूटने पर इलेक्ट्रॉन के स्थान पर बनी <strong>रिक्तिका</strong>, जो <strong>+e धनावेश</strong> की भाँति व्यवहार करती है। कुल धारा: <strong>I = I_e + I_h</strong>।</li>
+              <li><strong>परम शून्य ताप (T = 0 K):</strong> कोई ऊष्मीय ऊर्जा न होने से CB पूर्णतः खाली रहता है — अतः <strong>0 K पर शुद्ध अर्धचालक पूर्ण कुचालक (Insulator) की तरह व्यवहार करता है!</strong></li>
+              <li><strong>ताप बढ़ाने पर:</strong> अधिक सहसंयोजक बंध टूटते हैं, अतः अर्धचालक की <strong>प्रतिरोधकता घटती है</strong> (ऋणात्मक ताप गुणांक, <strong>α &lt; 0</strong>) और चालकता तेज़ी से बढ़ती है।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card"><strong>सिलिकॉन (Si)</strong>Z = 14 • E_g = 1.1 eV<br>सर्वाधिक प्रयुक्त</div>
+              <div class="v-card"><strong>जर्मेनियम (Ge)</strong>Z = 32 • E_g = 0.7 eV<br>कम ऊर्जा अंतराल</div>
+              <div class="v-card"><strong>ताप प्रभाव (α &lt; 0)</strong>T ↑ ⇒ ρ ↓, σ ↑<br>(धातु के ठीक विपरीत!)</div>
+            </div>
+            <div class="en-note">In pure (intrinsic) semiconductors, n_e = n_h = n_i and I = I_e + I_h. At T = 0 K, it acts as a perfect insulator. Increasing T breaks covalent bonds, reducing resistivity (negative α).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 1 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>परम शून्य ताप (0 K) पर शुद्ध सिलिकॉन क्रिस्टल चालक की भाँति व्यवहार करेगा या कुचालक की भाँति? कारण लिखें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> <strong>कुचालक (Insulator)</strong> की भाँति, क्योंकि 0 K पर कोई भी इलेक्ट्रॉन ऊष्मीय ऊर्जा पाकर VB से CB में नहीं कूद सकता — चालन बैंड पूर्णतः रिक्त रहता है।</div>
+              </li>
+              <li>कार्बन (हीरा), सिलिकॉन तथा जर्मेनियम तीनों की संयोजकता 4 है, फिर भी हीरा कुचालक है जबकि Si व Ge अर्धचालक क्यों?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> हीरे का वर्जित ऊर्जा अंतराल बहुत अधिक (<strong>E_g = 5.4 eV</strong>) है, जबकि Si (<strong>1.1 eV</strong>) व Ge (<strong>0.7 eV</strong>) का कम है जिसे कमरे के ताप पर इलेक्ट्रॉन पार कर सकते हैं।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="0"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">📊 3D Energy Band &amp; Thermal Electron–Hole Studio</div>
+            <div class="sim-mode-bar" id="p1Presets">
+              <button class="sim-mode-btn" onclick="setP1Mat('metal',this)">⚡ Metal (0 eV)</button>
+              <button class="sim-mode-btn active" onclick="setP1Mat('si',this)">💎 Silicon (1.1 eV)</button>
+              <button class="sim-mode-btn" onclick="setP1Mat('ge',this)">🔷 Germanium (0.7 eV)</button>
+              <button class="sim-mode-btn danger" onclick="setP1Mat('ins',this)">🧱 Diamond (5.4 eV)</button>
+            </div>
+            <canvas id="cP1" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>तापमान T: <span id="p1TVal">300 K (27°C)</span></label><input type="range" id="p1T" min="0" max="500" step="10" value="300" oninput="onP1Ctrl()"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p1PlayBtn" onclick="toggleP1Play()">⏸ Pause</button>
+              <button class="sim-act-btn" onclick="setP1Temp(0)">❄️ Freeze 0 K (Insulator!)</button>
+              <button class="sim-act-btn fire" onclick="setP1Temp(480)">🔥 Heat 480 K (Jump!)</button>
+            </div>
+            <div class="sim-badge-row" id="p1Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: EXTRINSIC SEMICONDUCTORS (n-TYPE & p-TYPE) ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: n-प्रकार व p-प्रकार मादन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: मादन (Doping), n-प्रकार व p-प्रकार अपद्रव्यी अर्धचालक तथा द्रव्यमान-क्रिया नियम</h2>
+        <div class="en-sub">Doping • Pentavalent Donors (n-Type) &amp; Trivalent Acceptors (p-Type) • Mass-Action Law (n_e · n_h = n_i²) • Electrical Neutrality</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 4-Mark: n_e · n_h = n_i² | n-प्रकार व p-प्रकार दोनों विद्युततः उदासीन!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.4 मादन (Doping) व n-प्रकार अर्धचालक: पंचसंयोजी दाता अशुद्धि (P, As, Sb), n_e ≫ n_h व दाता ऊर्जा स्तर E_D" data-subtopic-id="c12_14_4">
+            <span class="box-tag">🟢 n-प्रकार अर्धचालक (Pentavalent Donor Doping) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>मादन (Doping):</strong> शुद्ध अर्धचालक की चालकता लाखों गुना बढ़ाने के लिए उसमें नियंत्रित मात्रा (1 ppm) में उपयुक्त अशुद्धि मिलाने की क्रिया।</li>
+              <li><strong>n-प्रकार (Negative-type):</strong> शुद्ध Si/Ge में <strong>पंचसंयोजी (Group-15: P, As, Sb — "पापा आस सब")</strong> दाता परमाणु मिलाने पर 4 इलेक्ट्रॉन बंध बना लेते हैं और <strong>5वाँ इलेक्ट्रॉन मुक्त</strong> हो जाता है।</li>
+              <li><strong>वाहक व ऊर्जा स्तर:</strong> बहुसंख्यक वाहक = <strong>इलेक्ट्रॉन (n_e ≫ n_h)</strong>; अल्पसंख्यक = कोटर। दाता स्तर <strong>E_D</strong>, चालन बैंड की तली से ठीक <strong>0.01–0.05 eV नीचे</strong> होता है।</li>
+            </ul>
+            <div class="en-note">Doping Si/Ge with pentavalent donors (P, As, Sb) creates n-type semiconductor with majority electrons (n_e ≫ n_h) and donor level E_D just below CB.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.5 p-प्रकार अर्धचालक: त्रिसंयोजी ग्राही अशुद्धि (B, Al, In), n_h ≫ n_e व ग्राही ऊर्जा स्तर E_A" data-subtopic-id="c12_14_5">
+            <span class="box-tag">🟣 p-प्रकार अर्धचालक (Trivalent Acceptor Doping) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>p-प्रकार (Positive-type):</strong> शुद्ध Si/Ge में <strong>त्रिसंयोजी (Group-13: B, Al, Ga, In — "बैंगन आलू गाजर इन")</strong> ग्राही परमाणु मिलाने पर 3 बंध बनते हैं और 4थे बंध में <strong>1 कोटर (Hole)</strong> उत्पन्न होता है।</li>
+              <li><strong>वाहक व ऊर्जा स्तर:</strong> बहुसंख्यक वाहक = <strong>कोटर (n_h ≫ n_e)</strong>; अल्पसंख्यक = इलेक्ट्रॉन। ग्राही स्तर <strong>E_A</strong>, संयोजकता बैंड के शीर्ष से ठीक <strong>0.01–0.05 eV ऊपर</strong> होता है।</li>
+            </ul>
+            <div class="en-note">Doping Si/Ge with trivalent acceptors (B, Al, In) creates p-type semiconductor with majority holes (n_h ≫ n_e) and acceptor level E_A just above VB.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.6 द्रव्यमान-क्रिया नियम (n_e · n_h = n_i²), विद्युत उदासीनता तथा n-प्रकार बनाम p-प्रकार (4-Mark VVI)" data-subtopic-id="c12_14_6">
+            <span class="box-tag">⚖️ द्रव्यमान-क्रिया नियम व सबसे बड़ा Board/NEET ट्रैप <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>द्रव्यमान-क्रिया नियम (Mass-Action Law):</strong> ऊष्मीय संतुलन में किसी भी अर्धचालक के लिए <strong>n_e · n_h = n_i²</strong> (अतः मादन से बहुसंख्यक बढ़ने पर अल्पसंख्यक घटते हैं!)</li>
+              <li><strong>विद्युत चालकता:</strong> <strong>σ = e (n_e μ_e + n_h μ_h)</strong> जहाँ <strong>μ_e &gt; μ_h</strong> (इलेक्ट्रॉन की गतिशीलता कोटर से अधिक, अतः n-प्रकार तेज़ होते हैं)।</li>
+            </ul>
+            <div class="tip-pill"><strong>🚨 NEET / Board #1 Trap:</strong> "क्या n-प्रकार ऋणावेशित और p-प्रकार धनावेशित होता है?" — <strong>बिलकुल नहीं! दोनों समग्र रूप से 100% विद्युततः उदासीन (Electrically Neutral, Q_net = 0) होते हैं</strong> क्योंकि मिलाए गए दाता/ग्राही परमाणु स्वयं उदासीन थे (प्रोटॉन = इलेक्ट्रॉन)!</div>
+            <div class="en-note">Mass-action law: n_e · n_h = n_i². Both n-type and p-type crystals remain strictly electrically neutral because neutral dopant atoms are added.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 2 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>शुद्ध सिलिकॉन (n_i = 1.5 × 10¹⁶ m⁻³) को इंडियम (In) से मादित करने पर n_h = 4.5 × 10²² m⁻³ हो जाता है। अर्धचालक का प्रकार व इलेक्ट्रॉन सांद्रता n_e ज्ञात करें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> इंडियम त्रिसंयोजी है ⇒ <strong>p-प्रकार</strong>। n_e = n_i² / n_h = (2.25 × 10³²) / (4.5 × 10²²) = <strong>5 × 10⁹ m⁻³</strong>।</div>
+              </li>
+              <li>n-प्रकार अर्धचालक में बहुसंख्यक इलेक्ट्रॉन होने के बावजूद क्रिस्टल ऋणावेशित क्यों नहीं होता?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> प्रत्येक मुक्त इलेक्ट्रॉन के साथ दाता परमाणु के नाभिक पर एक स्थिर <strong>+e धनायन (Immobile Positive Ion)</strong> मौजूद रहता है, अतः कुल आवेश शून्य (उदासीन) रहता है।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="1"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">🔬 3D Silicon Crystal Lattice Doping &amp; n_e·n_h = n_i² Studio</div>
+            <div class="sim-mode-bar" id="p2ModeBar">
+              <button class="sim-mode-btn" onclick="setP2Mode('pure',this)">💎 Pure Si (Intrinsic)</button>
+              <button class="sim-mode-btn active" onclick="setP2Mode('ntype',this)">🟢 n-Type (+P Donor)</button>
+              <button class="sim-mode-btn gold" onclick="setP2Mode('ptype',this)">🟣 p-Type (+B Acceptor)</button>
+            </div>
+            <canvas id="cP2" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>मादन सांद्रता (Doping): <span id="p2DopVal">10¹⁶ cm⁻³</span></label><input type="range" id="p2Dop" min="14" max="18" step="0.5" value="16" oninput="onP2Ctrl()"></div>
+              <div class="ctrl-row"><label>विद्युत क्षेत्र E (वाहक प्रवाह): <span id="p2EVal">ON (Right)</span></label><input type="range" id="p2E" min="-1" max="1" step="1" value="1" oninput="onP2Ctrl()"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p2PlayBtn" onclick="toggleP2Play()">⏸ Pause</button>
+              <button class="sim-act-btn" onclick="playSemiSfx('chime');setP2Mode(p2Mode==='ntype'?'ptype':'ntype',null)">🔄 Swap n ⇄ p</button>
+            </div>
+            <div class="sim-badge-row" id="p2Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: p-n JUNCTION DIODE, FORWARD & REVERSE BIAS ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: p-n संधि व अग्र–पश्च बायस">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: p-n संधि डायोड, अवक्षय परत, प्राचीर विभव तथा अग्र एवं पश्च बायस (V–I वक्र)</h2>
+        <div class="en-sub">p-n Junction Formation (Diffusion &amp; Drift) • Depletion Layer &amp; Barrier Potential • Forward vs Reverse Bias • V–I Characteristics (5-Mark VVI)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: Forward (p→+, पतली परत, mA) | Reverse (p→−, चौड़ी परत, μA)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.7 p-n संधि निर्माण: विसरण व अपवाह धाराएँ, अवक्षय परत (Depletion Layer) व प्राचीर विभव (Si 0.7 V, Ge 0.3 V)" data-subtopic-id="c12_14_7">
+            <span class="box-tag">🧲 p-n संधि का निर्माण व अवक्षय परत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>विसरण (Diffusion):</strong> सांद्रता अंतर के कारण कोटर p → n तथा इलेक्ट्रॉन n → p जाते हैं। संधि पर इनके संयोग से एक मुक्त-वाहक रहित क्षेत्र <strong>अवक्षय परत (Depletion Layer, ~10⁻⁶ m)</strong> बनती है।</li>
+              <li><strong>प्राचीर विभव (Barrier Potential, V_b):</strong> अवक्षय परत में n-भाग पर स्थिर <strong>+ आयन</strong> व p-भाग पर स्थिर <strong>− आयन</strong> एक आंतरिक क्षेत्र <strong>E_i (n → p)</strong> बनाते हैं। <strong>Si के लिए V_b ≈ 0.7 V</strong>, <strong>Ge के लिए 0.3 V</strong>।</li>
+              <li><strong>संतुलन में:</strong> विसरण धारा = अपवाह धारा (I_diffusion = I_drift), अतः बिना बैटरी नेट धारा <strong>0</strong>।</li>
+            </ul>
+            <div class="en-note">Diffusion across a p-n junction leaves immobile ions forming the depletion layer (~1 μm) and barrier potential V_b (0.7 V for Si, 0.3 V for Ge). At equilibrium, I_diff = I_drift.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.8 अग्र बायस (Forward Bias: p→+, n→−): अवक्षय परत पतली, प्रतिरोध कम व नी वोल्टता (Knee Voltage)" data-subtopic-id="c12_14_8">
+            <span class="box-tag">🟢 अग्र बायस (Forward Bias) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>संयोजन:</strong> p-सिरा बैटरी के <strong>धनात्मक (+)</strong> तथा n-सिरा <strong>ऋणात्मक (−)</strong> टर्मिनल से जोड़ने पर।</li>
+              <li><strong>प्रभाव:</strong> प्रभावी प्राचीर घटकर <strong>(V_b − V)</strong> हो जाता है, <strong>अवक्षय परत पतली</strong> हो जाती है, बहुसंख्यक वाहक संधि पार करते हैं और <strong>mA (मिली-ऐम्पियर)</strong> में उच्च धारा बहती है।</li>
+              <li><strong>देहली / नी वोल्टता (Knee / Cut-in Voltage):</strong> वह वोल्टता (Si: 0.7 V, Ge: 0.3 V) जिसके बाद अग्र धारा घातीय रूप से तेज़ी से बढ़ती है।</li>
+            </ul>
+            <div class="en-note">In Forward Bias (p to +, n to −), barrier drops to (V_b − V), depletion layer narrows, and mA current surges past the knee voltage (0.7 V Si / 0.3 V Ge).</div>
+          </div>
+
+          <div class="box" data-subtopic="14.9 पश्च बायस (Reverse Bias: p→−, n→+): अवक्षय परत चौड़ी, अति अल्प धारा (μA), V–I वक्र व गतिक प्रतिरोध" data-subtopic-id="c12_14_9">
+            <span class="box-tag">🔴 पश्च बायस, V–I वक्र व आदर्श डायोड <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>पश्च बायस (p → −, n → +):</strong> प्राचीर बढ़कर <strong>(V_b + V)</strong> हो जाता है, <strong>अवक्षय परत चौड़ी</strong> होती है, बहुसंख्यक धारा शून्य व केवल अल्पसंख्यक वाहकों से <strong>μA</strong> धारा बहती है।</li>
+              <li><strong>भंजन वोल्टता (Breakdown Voltage, V_br):</strong> अधिक पश्च वोल्टता पर सहसंयोजक बंध टूटकर धारा अचानक बढ़ जाती है।</li>
+              <li><strong>गतिक प्रतिरोध (Dynamic Resistance):</strong> <strong>r_d = ΔV / ΔI</strong> (अन-ओमीय युक्ति!)। <strong>आदर्श डायोड:</strong> अग्र बायस में R = 0 (बंद स्विच), पश्च बायस में R = ∞ (खुला स्विच)।</li>
+            </ul>
+            <div class="en-note">In Reverse Bias (p to −, n to +), barrier rises to (V_b + V), depletion widens, and only tiny minority current (μA) flows until breakdown V_br. Dynamic resistance r_d = ΔV/ΔI.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 3 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>यदि एक सिलिकॉन डायोड (V_b = 0.7 V) को 5 V बैटरी और 430 Ω प्रतिरोधक के साथ अग्र बायस में जोड़ा जाए, तो परिपथ में धारा कितनी होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> I = (V − V_b)/R = (5 − 0.7)/430 = 4.3/430 = <strong>0.01 A = 10 mA</strong>।</div>
+              </li>
+              <li>डायोड के p-सिरे पर −4 V और n-सिरे पर −2 V विभव दिया जाए, तो डायोड अग्र बायस में है या पश्च बायस में?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> चूँकि V_p (−4 V) &lt; V_n (−2 V), अतः p निम्न विभव पर और n उच्च विभव पर है ⇒ <strong>पश्च बायस (Reverse Bias)</strong>!</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="2"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">⚡ 3D p-n Junction Depletion Chamber &amp; Live V–I Curve</div>
+            <div class="sim-mode-bar" id="p3PresetBar">
+              <button class="sim-mode-btn active" onclick="setP3Bias(0.9,this)">🟢 Forward (+0.9 V)</button>
+              <button class="sim-mode-btn" onclick="setP3Bias(0,this)">⚖️ Zero Bias (0 V)</button>
+              <button class="sim-mode-btn gold" onclick="setP3Bias(-3.0,this)">🔴 Reverse (−3 V)</button>
+              <button class="sim-mode-btn danger" onclick="setP3Bias(-7.5,this)">💥 Breakdown (−7.5 V)</button>
+            </div>
+            <canvas id="cP3" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>बायस वोल्टता V: <span id="p3VVal">+0.90 V</span></label><input type="range" id="p3V" min="-8" max="1.2" step="0.1" value="0.9" oninput="onP3Ctrl()"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p3MatBtn" onclick="toggleP3Mat()">💎 Material: Si (0.7 V)</button>
+              <button class="sim-act-btn" id="p3PlayBtn" onclick="toggleP3Play()">⏸ Pause</button>
+            </div>
+            <div class="sim-badge-row" id="p3Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: RECTIFIERS (HALF-WAVE & FULL-WAVE) + FILTER ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: दिष्टकारी (Half & Full Wave)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: p-n संधि डायोड दिष्टकारी के रूप में — अर्ध-तरंग व पूर्ण-तरंग दिष्टकारी तथा फ़िल्टर</h2>
+        <div class="en-sub">Half-Wave Rectifier (f_out = f_in) • Center-Tap Full-Wave Rectifier (5-Mark #1 VVI, f_out = 2f_in) • Capacitor Filter</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1 VVI: 50 Hz AC ⇒ Half-Wave = 50 Hz | Full-Wave = 100 Hz!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.10 अर्ध-तरंग दिष्टकारी (Half-Wave Rectifier): 1 डायोड, परिपथ, कार्यविधि, f_out = f_in व 40.6% दक्षता" data-subtopic-id="c12_14_10">
+            <span class="box-tag">〰️ अर्ध-तरंग दिष्टकारी (Half-Wave Rectifier) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>दिष्टकरण (Rectification):</strong> प्रत्यावर्ती धारा (AC) को एकदिशीय धारा (DC) में बदलने की क्रिया; यह डायोड के <strong>एकदिशीय चालन गुण</strong> पर आधारित है।</li>
+              <li><strong>कार्यविधि:</strong> केवल <strong>1 डायोड</strong> प्रयुक्त होता है। AC के धनात्मक अर्ध-चक्र में डायोड <strong>अग्र बायस (ON)</strong> होकर लोड R_L में धारा भेजता है; ऋणात्मक अर्ध-चक्र में <strong>पश्च बायस (OFF)</strong> रहता है ⇒ धारा = 0।</li>
+              <li><strong>निर्गत आवृत्ति व दक्षता:</strong> <strong>f_out = f_in</strong> (50 Hz AC ⇒ 50 Hz स्पंदमान DC); अधिकतम दक्षता = <strong>40.6%</strong>।</li>
+            </ul>
+            <div class="en-note">A Half-Wave Rectifier uses 1 diode conducting only on positive half-cycles: f_out = f_in (50 Hz) and max efficiency η = 40.6%.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.11 पूर्ण-तरंग दिष्टकारी (Center-Tap Full-Wave Rectifier — 5-Mark #1 VVI): 2 डायोड, f_out = 2f_in व 81.2%" data-subtopic-id="c12_14_11">
+            <span class="box-tag">⚡ पूर्ण-तरंग दिष्टकारी (5-Mark #1 Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>संरचना:</strong> एक <strong>मध्य-निष्कासी (Center-Tap) अपचायी ट्रांसफ़ॉर्मर</strong>, दो डायोड (<strong>D₁ व D₂</strong>) तथा लोड प्रतिरोध <strong>R_L</strong>।</li>
+              <li><strong>धनात्मक अर्ध-चक्र:</strong> सिरा A (+) व B (−) ⇒ <strong>D₁ अग्र (ON)</strong>, D₂ पश्च (OFF) ⇒ लोड R_L में धारा <strong>X → Y</strong> दिशा में बहती है।</li>
+              <li><strong>ऋणात्मक अर्ध-चक्र:</strong> सिरा A (−) व B (+) ⇒ D₁ पश्च (OFF), <strong>D₂ अग्र (ON)</strong> ⇒ लोड R_L में धारा पुनः उसी <strong>X → Y</strong> दिशा में बहती है!</li>
+              <li><strong>निर्गत आवृत्ति व दक्षता:</strong> दोनों अर्ध-चक्रों से निरंतर स्पंदमान DC मिलती है ⇒ <strong>f_out = 2 f_in</strong> (50 Hz AC ⇒ <strong>100 Hz</strong>!) तथा अधिकतम दक्षता = <strong>81.2%</strong>।</li>
+            </ul>
+            <div class="en-note">Center-Tap Full-Wave Rectifier uses 2 diodes (D1, D2) conducting alternately so current through R_L stays unidirectional every half-cycle: f_out = 2 f_in (100 Hz), η = 81.2%.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.12 संधारित्र फ़िल्टर (Capacitor Filter): स्पंदमान DC से चिकनी स्थायी DC प्राप्त करना" data-subtopic-id="c12_14_12">
+            <span class="box-tag">🔋 संधारित्र फ़िल्टर (Smoothing Capacitor Filter) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>लोड R_L के <strong>समांतर क्रम</strong> में एक उच्च धारिता का संधारित्र <strong>C</strong> जोड़ा जाता है (मोबाइल चार्जर का मुख्य भाग!)।</li>
+              <li>जब वोल्टता शिखर पर होती है तो C <strong>चार्ज</strong> हो जाता है, और जब वोल्टता गिरती है तो C धीरे-धीरे R_L के माध्यम से <strong>डिस्चार्ज</strong> होकर वोल्टता को लगभग <strong>सीधी स्थायी DC</strong> बनाए रखता है (काल नियतांक τ = R_L C ≫ T)।</li>
+            </ul>
+            <table class="cmp-table">
+              <tr><th>गुणधर्म</th><th>अर्ध-तरंग (Half-Wave)</th><th>पूर्ण-तरंग (Full-Wave)</th></tr>
+              <tr><td>डायोड संख्या</td><td>1 डायोड</td><td>2 डायोड (ब्रिज में 4)</td></tr>
+              <tr><td>निर्गत ऊर्मिका आवृत्ति</td><td><strong>f_out = f_in (50 Hz)</strong></td><td><strong>f_out = 2 f_in (100 Hz)</strong></td></tr>
+              <tr><td>अधिकतम दक्षता (η)</td><td>40.6%</td><td><strong>81.2% (दोगुनी!)</strong></td></tr>
+            </table>
+            <div class="en-note">A shunt capacitor across R_L charges at wave peaks and discharges slowly through R_L during troughs (R_L C ≫ T), smoothing pulsating DC into steady DC.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 4 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>यदि 60 Hz आवृत्ति की AC को (a) अर्ध-तरंग और (b) पूर्ण-तरंग दिष्टकारी में दिया जाए, तो निर्गत DC की मूल आवृत्ति कितनी होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> (a) अर्ध-तरंग: f_out = f_in = <strong>60 Hz</strong> | (b) पूर्ण-तरंग: f_out = 2 f_in = <strong>120 Hz</strong>!</div>
+              </li>
+              <li>पूर्ण-तरंग दिष्टकारी में यदि दो में से एक डायोड D₂ खराब (ओपन) हो जाए, तो निर्गत तरंग कैसी दिखाई देगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> परिपथ <strong>अर्ध-तरंग दिष्टकारी</strong> की तरह काम करने लगेगा — हर दूसरा अर्ध-चक्र गायब हो जाएगा और निर्गत आवृत्ति आधी (50 Hz) हो जाएगी।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="3"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">〰️⚡ 3D AC-to-DC Rectifier &amp; Capacitor Filter Oscilloscope</div>
+            <div class="sim-mode-bar" id="p4ModeBar">
+              <button class="sim-mode-btn" onclick="setP4Mode('half',this)">〰️ Half-Wave (1 Diode)</button>
+              <button class="sim-mode-btn active" onclick="setP4Mode('full',this)">⚡ Full-Wave (2 Diodes)</button>
+            </div>
+            <canvas id="cP4" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>AC निवेश आवृत्ति f_in: <span id="p4FVal">50 Hz</span></label><input type="range" id="p4F" min="25" max="100" step="5" value="50" oninput="onP4Ctrl()"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p4CapBtn" onclick="toggleP4Cap()">🔋 Capacitor Filter: OFF</button>
+              <button class="sim-act-btn" id="p4PlayBtn" onclick="toggleP4Play()">⏸ Pause</button>
+              <button class="sim-act-btn" id="p4SlowBtn" onclick="toggleP4Slow()">🐢 Slow-Mo</button>
+            </div>
+            <div class="sim-badge-row" id="p4Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SPECIAL DIODES (ZENER, PHOTODIODE, LED, SOLAR CELL) ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: जेनर, LED व सौर सेल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: विशेष प्रयोजन डायोड — जेनर वोल्टता नियंत्रक, फोटोडायोड, LED व सौर सेल</h2>
+        <div class="en-sub">Zener Diode Voltage Regulator (Reverse Bias) • Photodiode • Light Emitting Diode (LED — Forward Bias) • Solar Cell (Zero Bias)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board Trick: Zener &amp; Photodiode = Reverse | LED = Forward | Solar Cell = Zero Bias!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.13 जेनर डायोड (Zener Diode — 5-Mark VVI): अत्यधिक मादन, पश्च बायस भंजन व वोल्टता नियंत्रक" data-subtopic-id="c12_14_13">
+            <span class="box-tag">🛡️ जेनर डायोड — वोल्टता नियंत्रक (5-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>संरचना:</strong> अत्यधिक मादित (Heavily Doped) p-n संधि जिसकी अवक्षय परत अति पतली (&lt; 10⁻⁶ m) व आंतरिक क्षेत्र अति प्रबल (~5 × 10⁶ V/m) होता है।</li>
+              <li><strong>वोल्टता नियंत्रक (Voltage Regulator):</strong> इसे लोड R_L के समांतर <strong>पश्च बायस (Reverse Bias)</strong> में श्रेणी प्रतिरोध R_S के साथ जोड़ते हैं। निवेश वोल्टता V_in बदलने पर भी जेनर धारा I_Z बदलती है, पर लोड के सिरों पर वोल्टता <strong>V_out = V_Z (स्थिर!)</strong> बनी रहती है।</li>
+              <li><strong>सूत्र:</strong> <strong>I_S = (V_in − V_Z) / R_S</strong> तथा <strong>I_S = I_Z + I_L</strong> (जहाँ I_L = V_Z / R_L)।</li>
+            </ul>
+            <div class="en-note">A heavily doped Zener diode operates in reverse breakdown to keep output voltage V_out = V_Z constant despite input voltage fluctuations: I_S = I_Z + I_L.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.14 फोटोडायोड (पश्च बायस प्रकाश संसूचक) तथा LED (अग्र बायस — GaAsP, रंग व E_g संबंध)" data-subtopic-id="c12_14_14">
+            <span class="box-tag">💡 फोटोडायोड तथा LED (Light Emitting Diode) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>फोटोडायोड (Photodiode):</strong> <strong>पश्च बायस</strong> में प्रयुक्त होता है (क्योंकि पश्च धारा में आंशिक परिवर्तन आसानी से मापा जा सकता है!)। जब hν &gt; E_g का प्रकाश पड़ता है तो पश्च धारा तीव्रता के अनुक्रमानुपाती बढ़ती है।</li>
+              <li><strong>LED (प्रकाश उत्सर्जक डायोड):</strong> <strong>अग्र बायस</strong> में अत्यधिक मादित p-n संधि, जो इलेक्ट्रॉन–कोटर पुनर्संयोजन पर प्रकाश उत्सर्जित करती है। दृश्य LED के लिए <strong>E_g ≈ 1.8 eV से 3.0 eV</strong> (<strong>GaAsP</strong>, GaN — Si/Ge नहीं क्योंकि वे केवल अवरक्त ऊष्मा देते हैं!)।</li>
+              <li><strong>LED लाभ:</strong> कम वोल्टता, लंबी आयु, तुरंत ऑन–ऑफ़, एकवर्णी प्रकाश (<strong>λ = 1240 / E_g nm</strong>)।</li>
+            </ul>
+            <div class="en-note">Photodiodes work in reverse bias to detect optical signals. LEDs work in forward bias using direct-bandgap semiconductors (GaAsP, GaN) emitting photons of wavelength λ = hc/E_g.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.15 सौर सेल (Solar Cell — शून्य बायस, IV चतुर्थांश वक्र) तथा चारों विशेष डायोडों की मास्टर तुलना" data-subtopic-id="c12_14_15">
+            <span class="box-tag">☀️ सौर सेल (Solar Cell) व 4-डायोड मास्टर तालिका <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सौर सेल:</strong> <strong>बिना किसी बाह्य बैटरी (शून्य बायस)</strong> के सूर्य प्रकाश को सीधे विद्युत ऊर्जा में बदलती है (3 चरण: <strong>उत्पादन, पृथक्करण, संग्रहण</strong>)। सर्वोत्तम पदार्थ: <strong>Si (1.1 eV) व GaAs (1.53 eV)</strong>।</li>
+              <li><strong>I–V अभिलक्षणिक:</strong> <strong>चतुर्थ चतुर्थांश (4th Quadrant)</strong> में खींचा जाता है क्योंकि यह ऊर्जा लेती नहीं बल्कि लोड को ऊर्जा <strong>प्रदान</strong> करती है (V_oc व I_sc)।</li>
+            </ul>
+            <table class="cmp-table">
+              <tr><th>युक्ति</th><th>बायस (Bias)</th><th>पदार्थ / क्षेत्र</th><th>मुख्य उपयोग</th></tr>
+              <tr><td><strong>जेनर डायोड</strong></td><td>पश्च बायस (भंजन)</td><td>अत्यधिक मादित Si</td><td>वोल्टता नियंत्रक</td></tr>
+              <tr><td><strong>फोटोडायोड</strong></td><td>पश्च बायस</td><td>Si / Ge पारदर्शी विंडो</td><td>लाइट सेंसर, ऑप्टिकल काउंटर</td></tr>
+              <tr><td><strong>LED</strong></td><td><strong>अग्र बायस</strong></td><td><strong>GaAsP / GaN</strong> (1.8–3 eV)</td><td>डिस्प्ले, बल्ब, रिमोट</td></tr>
+              <tr><td><strong>सौर सेल</strong></td><td><strong>शून्य बायस</strong></td><td>Si / GaAs (IV चतुर्थांश)</td><td>सैटेलाइट, सोलर पैनल</td></tr>
+            </table>
+            <div class="en-note">Solar cells work at zero bias in the 4th quadrant (generating power via generation, separation &amp; collection) using Si (1.1 eV) or GaAs (1.53 eV).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 5 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>LED बनाने के लिए शुद्ध सिलिकॉन (E_g = 1.1 eV) या जर्मेनियम (0.7 eV) का उपयोग क्यों नहीं किया जाता?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> दृश्य प्रकाश के लिए E_g = 1.8–3.0 eV चाहिए; Si (1.1 eV) व Ge (0.7 eV) अवरक्त (IR) व अप्रत्यक्ष बैंड अंतराल वाले हैं, अतः अधिकांश ऊर्जा ऊष्मा में नष्ट हो जाती है।</div>
+              </li>
+              <li>फोटोडायोड को अग्र बायस के बजाय पश्च बायस में क्यों चलाया जाता है? [NCERT VVI]
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> पश्च बायस में अल्पसंख्यक धारा बहुत कम (μA) होती है, अतः प्रकाश पड़ने पर उसमें होने वाला <strong>आंशिक परिवर्तन (ΔI/I) बहुत स्पष्ट और आसानी से मापने योग्य</strong> होता है!</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="4"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">💡☀️ 3D Special Diodes Studio (Zener / LED / Solar Cell)</div>
+            <div class="sim-mode-bar" id="p5ModeBar">
+              <button class="sim-mode-btn active" onclick="setP5Mode('zener',this)">🛡️ Zener Regulator</button>
+              <button class="sim-mode-btn gold" onclick="setP5Mode('led',this)">💡 LED Bandgap</button>
+              <button class="sim-mode-btn" onclick="setP5Mode('solar',this)">☀️ Solar Cell (Q4)</button>
+            </div>
+            <canvas id="cP5" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls" id="p5CtrlZener">
+              <div class="ctrl-row"><label>अस्थिर निवेश V_in: <span id="p5VinVal">12.0 V</span> (V_Z = 6.0 V)</label><input type="range" id="p5Vin" min="3" max="18" step="0.5" value="12" oninput="drawP5(0)"></div>
+            </div>
+            <div class="sim-controls" id="p5CtrlLed" style="display:none">
+              <div class="ctrl-row"><label>LED बैंड अंतराल E_g: <span id="p5EgVal">2.10 eV</span></label><input type="range" id="p5Eg" min="1.4" max="3.1" step="0.05" value="2.1" oninput="onP5Led()"></div>
+            </div>
+            <div class="sim-controls" id="p5CtrlSolar" style="display:none">
+              <div class="ctrl-row"><label>सूर्य प्रकाश तीव्रता: <span id="p5SunVal">80%</span></label><input type="range" id="p5Sun" min="0" max="100" step="5" value="80" oninput="drawP5(0)"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p5PlayBtn" onclick="toggleP5Play()">⏸ Pause</button>
+              <button class="sim-act-btn fire" onclick="pulseP5Action()">⚡ Live Test Spike!</button>
+            </div>
+            <div class="sim-badge-row" id="p5Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: DIGITAL LOGIC GATES & UNIVERSAL GATES ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: लॉजिक गेट्स व डी-मॉर्गन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: अंकीय इलेक्ट्रॉनिकी — लॉजिक गेट्स (OR, AND, NOT), सार्वत्रिक गेट्स (NAND, NOR) व डी-मॉर्गन</h2>
+        <div class="en-sub">Basic Gates (OR, AND, NOT) • Universal Gates (NAND, NOR — 5-Mark #1 VVI!) • De Morgan's Theorems • Truth Tables</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1 VVI: NAND व NOR = सार्वत्रिक गेट | <span class="ol-bar">A+B</span> = <span class="ol-bar">A</span>·<span class="ol-bar">B</span></div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="14.16 एनालॉग बनाम डिजिटल सिग्नल तथा मूल लॉजिक गेट्स: OR (A+B), AND (A·B) व NOT (Ā) — प्रतीक व सत्यता सारणी" data-subtopic-id="c12_14_16">
+            <span class="box-tag">🔌 मूल लॉजिक गेट्स (OR, AND, NOT) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>डिजिटल सिग्नल:</strong> केवल दो विविक्त वोल्टता स्तर — <strong>0 (LOW / 0 V)</strong> तथा <strong>1 (HIGH / 5 V)</strong>।</li>
+              <li><strong>OR गेट (Y = A + B):</strong> कोई भी एक निवेश 1 हो तो निर्गत 1 (समांतर स्विच)। केवल (0, 0) पर 0।</li>
+              <li><strong>AND गेट (Y = A · B):</strong> दोनों निवेश 1 होने पर ही निर्गत 1 (श्रेणी स्विच)। केवल (1, 1) पर 1।</li>
+              <li><strong>NOT गेट / इन्वर्टर (Y = <span class="ol-bar">A</span>):</strong> केवल 1 निवेश; 0 को 1 तथा 1 को 0 उलट देता है।</li>
+            </ul>
+            <div class="en-note">Digital circuits use binary 0 (LOW) and 1 (HIGH). Basic gates: OR (Y = A + B), AND (Y = A·B), and NOT inverter (Y = Ā).</div>
+          </div>
+
+          <div class="box" data-subtopic="14.17 सार्वत्रिक गेट्स (Universal Gates — 5-Mark VVI): NAND, NOR तथा उनसे NOT, AND, OR बनाना" data-subtopic-id="c12_14_17">
+            <span class="box-tag">👑 सार्वत्रिक गेट्स — NAND व NOR (5-Mark #1 VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>NAND गेट (AND + NOT):</strong> <strong>Y = <span class="ol-bar">A · B</span></strong> — केवल (1, 1) पर 0, शेष सभी पर 1।</li>
+              <li><strong>NOR गेट (OR + NOT):</strong> <strong>Y = <span class="ol-bar">A + B</span></strong> — केवल (0, 0) पर 1, शेष सभी पर 0।</li>
+              <li><strong>सार्वत्रिक (Universal) क्यों?</strong> क्योंकि केवल <strong>NAND</strong> (या केवल <strong>NOR</strong>) गेटों के संयोजन से सभी मूल गेट (NOT, AND, OR) बनाए जा सकते हैं:
+                <br>• <strong>1 NAND (दोनों निवेश जोड़कर) = NOT</strong>
+                <br>• <strong>2 NAND = AND</strong> &nbsp;|&nbsp; <strong>3 NAND = OR</strong>!</li>
+            </ul>
+            <table class="cmp-table">
+              <tr><th>A</th><th>B</th><th>OR (A+B)</th><th>AND (A·B)</th><th>NAND (<span class="ol-bar">A·B</span>)</th><th>NOR (<span class="ol-bar">A+B</span>)</th><th>XOR (A⊕B)</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>0</td><td><strong>1</strong></td><td><strong>0</strong></td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>0</td><td><strong>1</strong></td><td><strong>0</strong></td><td>1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td><td>0</td></tr>
+            </table>
+            <div class="en-note">NAND and NOR are Universal Gates because any basic gate (NOT, AND, OR) can be constructed using only NANDs or only NORs.</div>
+          </div>
+
+          <div class="box" data-subtopic="14.18 डी-मॉर्गन प्रमेय (De Morgan's Theorems) तथा संयुक्त गेट परिपथ (NEET Most VVI!)" data-subtopic-id="c12_14_18">
+            <span class="box-tag">🧠 डी-मॉर्गन प्रमेय (NEET Shortcut!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रथम प्रमेय:</strong> <strong><span class="ol-bar">A + B</span> = <span class="ol-bar">A</span> · <span class="ol-bar">B</span></strong> (बुलबुला-निवेश AND = NOR गेट!)</li>
+              <li><strong>द्वितीय प्रमेय:</strong> <strong><span class="ol-bar">A · B</span> = <span class="ol-bar">A</span> + <span class="ol-bar">B</span></strong> (बुलबुला-निवेश OR = NAND गेट!)</li>
+              <li><strong>याद रखने का मंत्र:</strong> <em>"Break the bar, change the sign!"</em> (रेखा तोड़ो, चिह्न बदलो: + ⇄ · )</li>
+            </ul>
+            <div class="en-note">De Morgan's Laws ("Break the bar, change the sign"): (A+B)̄ = Ā·B̄ and (A·B)̄ = Ā+B̄ — the #1 shortcut for simplifying NEET gate combinations!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 6 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>यदि किसी NAND गेट के दोनों निवेशों को आपस में जोड़कर एक निवेश A बना दिया जाए, तो यह किस गेट की भाँति कार्य करेगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> Y = <span class="ol-bar">A · A</span> = <span class="ol-bar">A</span> ⇒ <strong>NOT गेट (इन्वर्टर)</strong> की भाँति!</div>
+              </li>
+              <li>यदि दो NOT गेटों के निर्गत (<span class="ol-bar">A</span> व <span class="ol-bar">B</span>) को एक NOR गेट में दिया जाए, तो समतुल्य गेट कौन-सा होगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> Y = <span class="ol-bar"><span class="ol-bar">A</span> + <span class="ol-bar">B</span></span> = A · B (डी-मॉर्गन से!) ⇒ <strong>AND गेट</strong>!</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="5"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">💻⚡ 3D Interactive Logic Gate Circuit &amp; Truth-Table Lab</div>
+            <div class="sim-mode-bar" id="p6GateBar">
+              <button class="sim-mode-btn" onclick="setP6Gate('OR',this)">OR</button>
+              <button class="sim-mode-btn" onclick="setP6Gate('AND',this)">AND</button>
+              <button class="sim-mode-btn" onclick="setP6Gate('NOT',this)">NOT</button>
+              <button class="sim-mode-btn gold active" onclick="setP6Gate('NAND',this)">👑 NAND</button>
+              <button class="sim-mode-btn gold" onclick="setP6Gate('NOR',this)">👑 NOR</button>
+              <button class="sim-mode-btn" onclick="setP6Gate('XOR',this)">XOR</button>
+            </div>
+            <canvas id="cP6" class="sim-canvas" height="275"></canvas>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p6BtnA" onclick="toggleP6In('A')">🔘 Input A = 0</button>
+              <button class="sim-act-btn good" id="p6BtnB" onclick="toggleP6In('B')">🔘 Input B = 1</button>
+              <button class="sim-act-btn fire" id="p6CycleBtn" onclick="toggleP6Auto()">▶ Auto-Cycle 00→11</button>
+            </div>
+            <div class="sim-badge-row" id="p6Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION (CLASS 12 GRAND FINALE!) ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — अर्धचालक इलेक्ट्रॉनिकी मास्टर शीट (Class 12 Finale! 🎉)</h2>
+        <div class="en-sub">Complete Formulas • Bias &amp; Bandgap Reference • 6 Golden Board/NEET Traps • Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="tbtn" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 संपूर्ण सूत्र व स्थिरांक मैट्रिक्स</h3>
+          <ul style="font-size:0.86rem;line-height:1.58;">
+            <li><strong>बैंड अंतराल E_g:</strong> Metal = 0 | Ge = <strong>0.7 eV</strong> | Si = <strong>1.1 eV</strong> | Insulator &gt; 3 eV</li>
+            <li><strong>नैज अर्धचालक:</strong> n_e = n_h = n_i; I = I_e + I_h</li>
+            <li><strong>द्रव्यमान-क्रिया नियम:</strong> <strong>n_e · n_h = n_i²</strong></li>
+            <li><strong>चालकता:</strong> σ = e(n_e μ_e + n_h μ_h) &nbsp;(μ_e &gt; μ_h)</li>
+            <li><strong>प्राचीर / नी वोल्टता:</strong> Si ≈ <strong>0.7 V</strong> | Ge ≈ <strong>0.3 V</strong></li>
+            <li><strong>गतिक प्रतिरोध:</strong> r_d = ΔV / ΔI</li>
+            <li><strong>दिष्टकारी आवृत्ति:</strong> Half = f | Full = <strong>2f (100 Hz)</strong></li>
+            <li><strong>जेनर नियंत्रक:</strong> I_S = (V_in − V_Z)/R_S = I_Z + I_L</li>
+            <li><strong>डी-मॉर्गन:</strong> <span class="ol-bar">A+B</span> = <span class="ol-bar">A</span>·<span class="ol-bar">B</span> | <span class="ol-bar">A·B</span> = <span class="ol-bar">A</span>+<span class="ol-bar">B</span></li>
+          </ul>
+        </div>
+
+        <div class="rev-card amber">
+          <h3>🚨 6 Golden Board &amp; NEET Traps!</h3>
+          <ol style="font-size:0.85rem;line-height:1.56;padding-left:18px;">
+            <li><strong>उदासीनता ट्रैप:</strong> n-प्रकार व p-प्रकार <strong>दोनों विद्युततः उदासीन</strong> होते हैं (आवेशित नहीं!)।</li>
+            <li><strong>0 K ट्रैप:</strong> परम शून्य ताप (0 K) पर शुद्ध अर्धचालक <strong>पूर्ण कुचालक</strong> है।</li>
+            <li><strong>ताप गुणांक ट्रैप:</strong> ताप बढ़ने पर धातु का प्रतिरोध बढ़ता है (+α), पर अर्धचालक का <strong>घटता है (−α)</strong>।</li>
+            <li><strong>बायस ट्रैप:</strong> LED = <strong>अग्र</strong>, Zener व Photodiode = <strong>पश्च</strong>, Solar Cell = <strong>शून्य बायस</strong>।</li>
+            <li><strong>दिष्टकारी आवृत्ति ट्रैप:</strong> 50 Hz AC से पूर्ण-तरंग दिष्टकारी में <strong>100 Hz</strong> (50 Hz नहीं!)।</li>
+            <li><strong>सार्वत्रिक गेट ट्रैप:</strong> केवल <strong>NAND और NOR</strong> ही Universal Gates हैं (OR/AND नहीं!)।</li>
+          </ol>
+        </div>
+
+        <div class="rev-card purple">
+          <h3>⚡ रैपिड-फ़ायर बोर्ड वाइवा (1-Liners)</h3>
+          <ul style="font-size:0.85rem;line-height:1.56;">
+            <li><strong>पंचसंयोजी दाता (n-Type):</strong> P, As, Sb, Bi (Group 15)</li>
+            <li><strong>त्रिसंयोजी ग्राही (p-Type):</strong> B, Al, Ga, In (Group 13)</li>
+            <li><strong>अवक्षय परत में क्या होता है?</strong> केवल स्थिर आयन (+ व −), कोई मुक्त वाहक नहीं!</li>
+            <li><strong>अग्र vs पश्च बायस धारा:</strong> अग्र में mA (बहुसंख्यक), पश्च में μA (अल्पसंख्यक)।</li>
+            <li><strong>LED पदार्थ:</strong> GaAsP (दृश्य, 1.8–3 eV); Si/Ge नहीं!</li>
+            <li><strong>2 NAND गेट = ?</strong> AND गेट (3 NAND = OR, 1 NAND = NOT)।</li>
+            <li><strong>🎉 Class 12 पूर्ण!</strong> Ch 1 से Ch 14 तक सभी 14 अध्याय अब 3D पोर्टल पर 100% LIVE!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="visual-notes-bar" data-slide-idx="6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS & 3D CIRCUIT SOLVER LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Solver Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals तथा 3D Diode, Zener &amp; Gate Solver Lab</h2>
+        <div class="en-sub">Mass-Action Law • Diode Series Circuit • Ideal Diode Bridge • Zener Regulator • LED Bandgap • Compound Logic Gate</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल</button>
+        <button class="tbtn" onclick="toggleAllQa(this,false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <div class="sim-title" style="margin-bottom:6px;">🧮 3D Diode Circuit, Zener &amp; De Morgan Gate Solver</div>
+          <div class="sim-mode-bar" id="p8ModeBar">
+            <button class="sim-mode-btn active" onclick="setP8Mode('diode',this)">🔌 Diode Circuit</button>
+            <button class="sim-mode-btn gold" onclick="setP8Mode('zener',this)">🛡️ Zener Audit</button>
+            <button class="sim-mode-btn" onclick="setP8Mode('combo',this)">🧩 Bubble Gate</button>
+          </div>
+          <div id="p8CtrlDiode">
+            <div class="ctrl-row"><label>बैटरी V: <span id="p8VVal">5.0 V</span></label><input type="range" id="p8V" min="-5" max="12" step="0.5" value="5" oninput="drawP8()"></div>
+            <div class="ctrl-row"><label>प्रतिरोध R: <span id="p8RVal">300 Ω</span></label><input type="range" id="p8R" min="100" max="1000" step="50" value="300" oninput="drawP8()"></div>
+          </div>
+          <div id="p8CtrlZener" style="display:none">
+            <div class="ctrl-row"><label>V_in: <span id="p8ZVVal">15 V</span> (V_Z=10 V, R_S=250 Ω)</label><input type="range" id="p8ZV" min="8" max="20" step="1" value="15" oninput="drawP8()"></div>
+            <div class="ctrl-row"><label>लोड R_L: <span id="p8ZLVal">1000 Ω</span></label><input type="range" id="p8ZL" min="400" max="2000" step="100" value="1000" oninput="drawP8()"></div>
+          </div>
+          <div id="p8CtrlCombo" style="display:none">
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p8CA" onclick="p8A^=1;playSemiSfx('click');drawP8()">A = 0</button>
+              <button class="sim-act-btn good" id="p8CB" onclick="p8B^=1;playSemiSfx('click');drawP8()">B = 1</button>
+              <button class="sim-act-btn" onclick="p8CType=(p8CType+1)%3;playSemiSfx('chime');drawP8()">🔄 Next Circuit</button>
+            </div>
+          </div>
+          <div class="sim-badge-row" id="p8Readout"></div>
+        </div>
+        <canvas id="cP8" class="sim-canvas" height="225"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>N1. [NCERT Ex 14.1]</strong> किसी शुद्ध अर्धचालक में n_i = 1.5 × 10¹⁶ m⁻³ है। फॉस्फोरस (P) से मादन के बाद n_e = 5 × 10²² m⁻³ हो जाता है। अर्धचालक का प्रकार व कोटर सांद्रता n_h ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            फ़ॉस्फोरस पंचसंयोजी दाता है ⇒ <strong>n-प्रकार अर्धचालक</strong>।<br>
+            द्रव्यमान-क्रिया नियम: n_e · n_h = n_i²<br>
+            n_h = (1.5 × 10¹⁶)² / (5 × 10²²) = (2.25 × 10³²) / (5 × 10²²) = <strong>4.5 × 10⁹ m⁻³</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>N2. [NCERT / Board VVI]</strong> एक सिलिकॉन डायोड (V_b = 0.7 V) को 5 V बैटरी व 300 Ω प्रतिरोधक के साथ अग्र बायस में जोड़ा गया है। परिपथ में धारा तथा प्रतिरोधक पर विभवांतर निकालें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            प्रतिरोधक पर विभवांतर: V_R = V − V_b = 5 − 0.7 = <strong>4.3 V</strong>।<br>
+            धारा: I = V_R / R = 4.3 / 300 = 0.01433 A = <strong>14.33 mA</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>N3. [NEET PYQ]</strong> दो समांतर शाखाओं में प्रत्येक में 20 Ω प्रतिरोधक व एक आदर्श डायोड लगा है — D₁ अग्र बायस में तथा D₂ पश्च बायस में है। 4 V बैटरी से कुल धारा कितनी बहेगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            आदर्श डायोड नियम: D₁ अग्र बायस ⇒ प्रतिरोध 0 Ω (बंद स्विच); D₂ पश्च बायस ⇒ प्रतिरोध ∞ (खुला स्विच, शाखा में धारा = 0)।<br>
+            अतः कुल धारा केवल D₁ शाखा से बहेगी: I = 4 V / 20 Ω = <strong>0.2 A</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>N4. [NCERT VVI]</strong> एक 10 V जेनर डायोड को 15 V सप्लाई, R_S = 250 Ω तथा लोड R_L = 1000 Ω के साथ वोल्टता नियंत्रक बनाया गया है। लोड धारा I_L व जेनर धारा I_Z ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            कुल धारा: I_S = (V_in − V_Z)/R_S = (15 − 10)/250 = 5/250 = <strong>20 mA</strong>।<br>
+            लोड धारा: I_L = V_Z / R_L = 10 / 1000 = <strong>10 mA</strong>।<br>
+            जेनर धारा: I_Z = I_S − I_L = 20 − 10 = <strong>10 mA</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>N5. [NCERT Ex 14.9]</strong> किसी p-n फोटोडायोड का बैंड अंतराल E_g = 2.8 eV है। क्या यह 6000 nm तरंगदैर्घ्य के प्रकाश का संसूचन कर पाएगा?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            फोटॉन ऊर्जा: E = 1240 / λ(nm) = 1240 / 6000 = <strong>0.207 eV</strong>।<br>
+            चूँकि <strong>E (0.207 eV) &lt; E_g (2.8 eV)</strong>, अतः यह फोटॉन इलेक्ट्रॉन–कोटर युग्म नहीं बना सकता ⇒ <strong>नहीं, संसूचन नहीं कर पाएगा!</strong>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>N6. [NEET / Board VVI]</strong> एक NAND गेट के निर्गत को दूसरे शॉर्टेड-इनपुट NAND गेट (NOT) में जोड़ने पर प्राप्त संयुक्त परिपथ किस लॉजिक गेट के समतुल्य है? सत्यता सारणी से सिद्ध करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            प्रथम NAND का निर्गत: Y₁ = <span class="ol-bar">A · B</span>।<br>
+            द्वितीय NAND (NOT) का निर्गत: Y = <span class="ol-bar">Y₁</span> = <span class="ol-bar"><span class="ol-bar">A · B</span></span> = <strong>A · B</strong>।<br>
+            अतः <strong>2 NAND गेट = AND गेट!</strong> (सत्यता सारणी: 00→0, 01→0, 10→0, 11→1)।
+          </div>
+        </div>
+      </div>
+      <div class="visual-notes-bar" data-slide-idx="7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BIHAR BOARD 5-MARK DERIVATIONS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: Bihar Board 5-Mark महत्वपूर्ण प्रश्न, परिपथ आरेख व Viva Q&amp;A</h2>
+        <div class="en-sub">Full-Wave Rectifier 5-Mark • Energy Band Theory 5-Mark • p-n Junction V–I 5-Mark • Logic &amp; Universal Gates 5-Mark • Zener Regulator</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल</button>
+        <button class="tbtn" onclick="toggleAllQa(this,false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1. [Bihar Board 5-Mark #1 VVI]</strong> पूर्ण-तरंग दिष्टकारी (Full-Wave Rectifier) के रूप में p-n संधि डायोड की संरचना, नामांकित परिपथ आरेख, कार्यविधि तथा निवेश–निर्गत तरंग आरेख का वर्णन कीजिए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>5/5 अंक चेकलिस्ट:</strong><br>
+            1. <strong>सिद्धांत:</strong> डायोड केवल अग्र बायस में चालन करता है।<br>
+            2. <strong>परिपथ चित्र:</strong> अपचायी सेंटर-टैप ट्रांसफ़ॉर्मर + D₁, D₂ + लोड R_L।<br>
+            3. <strong>धनात्मक अर्ध-चक्र:</strong> A (+), B (−) ⇒ D₁ ON, D₂ OFF ⇒ R_L में धारा X→Y।<br>
+            4. <strong>ऋणात्मक अर्ध-चक्र:</strong> A (−), B (+) ⇒ D₁ OFF, D₂ ON ⇒ R_L में धारा पुनः X→Y।<br>
+            5. <strong>तरंग आरेख:</strong> ऊपर AC साइन तरंग, नीचे निरंतर धनात्मक अर्ध-वक्र (f_out = 2f_in, η = 81.2%)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2. [Bihar Board 5-Mark VVI]</strong> ऊर्जा बैंड सिद्धांत (Energy Band Theory) के आधार पर चालक (धातु), अर्धचालक तथा कुचालक के बीच अंतर स्पष्ट कीजिए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1. <strong>स्वच्छ 3-कॉलम बैंड चित्र:</strong> VB, CB और वर्जित अंतराल E_g स्पष्ट दर्शाएँ।<br>
+            2. <strong>धातु (Metals):</strong> VB व CB अतिव्यापित (E_g = 0) ⇒ मुक्त इलेक्ट्रॉन प्रचुर, उच्च चालकता।<br>
+            3. <strong>अर्धचालक (Semiconductors):</strong> E_g &lt; 3 eV (Si: 1.1 eV, Ge: 0.7 eV) ⇒ 0 K पर कुचालक, कमरे के ताप पर चालन।<br>
+            4. <strong>कुचालक (Insulators):</strong> E_g &gt; 3 eV (हीरा: 5.4 eV) ⇒ इलेक्ट्रॉन CB में नहीं पहुँच पाते।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3. [Bihar Board 5-Mark VVI]</strong> p-n संधि डायोड में अवक्षय परत तथा प्राचीर विभव कैसे बनते हैं? अग्र बायस और पश्च बायस परिपथ खींचकर V–I अभिलक्षणिक वक्र समझाइए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1. <strong>निर्माण:</strong> बहुसंख्यक वाहकों के विसरण व पुनर्संयोजन से संधि पर स्थिर आयनों की अवक्षय परत (~1 μm) व प्राचीर विभव V_b (Si 0.7 V) बनता है।<br>
+            2. <strong>अग्र बायस (p→+, n→−):</strong> अवक्षय परत पतली, नी वोल्टता के बाद mA में तीव्र धारा।<br>
+            3. <strong>पश्च बायस (p→−, n→+):</strong> अवक्षय परत चौड़ी, केवल μA में अल्पसंख्यक धारा; V_br पर भंजन।<br>
+            4. प्रथम व तृतीय चतुर्थांश में स्पष्ट V–I ग्राफ बनाएँ।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4. [Bihar Board 5-Mark #1 VVI]</strong> OR, AND, NOT, NAND तथा NOR लॉजिक गेटों के प्रतीक, बूलियन व्यंजक व सत्यता सारणी लिखिए। NAND को सार्वत्रिक गेट क्यों कहते हैं?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1. पाँचों गेटों के IEEE प्रतीक व बूलियन सूत्र लिखें: OR (A+B), AND (A·B), NOT (<span class="ol-bar">A</span>), NAND (<span class="ol-bar">A·B</span>), NOR (<span class="ol-bar">A+B</span>)।<br>
+            2. चारों निवेशों (00, 01, 10, 11) के लिए संयुक्त सत्यता सारणी बनाएँ।<br>
+            3. <strong>सार्वत्रिकता प्रमाण:</strong> 1 शॉर्टेड NAND = NOT, 2 NAND = AND, 3 NAND = OR — अतः केवल NAND से कोई भी डिजिटल परिपथ बनाया जा सकता है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5. [Board 5-Mark VVI]</strong> जेनर डायोड क्या है? वोल्टता नियंत्रक (Voltage Regulator) के रूप में इसकी कार्यविधि परिपथ सहित समझाइए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1. <strong>परिभाषा:</strong> अत्यधिक मादित विशेष p-n संधि जो पश्च भंजन क्षेत्र में बिना क्षतिग्रस्त हुए कार्य करती है।<br>
+            2. <strong>परिपथ:</strong> अस्थिर DC → श्रेणी R_S → समांतर में पश्च-बायसित जेनर व लोड R_L।<br>
+            3. <strong>कार्यविधि:</strong> V_in बढ़ने पर I_S व I_Z बढ़ते हैं, जिससे R_S पर अतिरिक्त विभव पतन बढ़ जाता है और लोड पर वोल्टता <strong>V_out = V_Z</strong> नियत रहती है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6. [Board 3-Mark Viva]</strong> n-प्रकार तथा p-प्रकार अर्धचालकों में 4 प्रमुख अंतर लिखिए और स्पष्ट करें कि दोनों विद्युततः उदासीन क्यों होते हैं।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1. <strong>अशुद्धि:</strong> n-प्रकार में पंचसंयोजी दाता (P, As, Sb); p-प्रकार में त्रिसंयोजी ग्राही (B, Al, In)।<br>
+            2. <strong>बहुसंख्यक वाहक:</strong> n-प्रकार में इलेक्ट्रॉन (n_e ≫ n_h); p-प्रकार में कोटर (n_h ≫ n_e)।<br>
+            3. <strong>ऊर्जा स्तर:</strong> n-प्रकार में दाता स्तर E_D (CB के नीचे); p-प्रकार में ग्राही स्तर E_A (VB के ऊपर)।<br>
+            4. <strong>उदासीनता:</strong> चूँकि शुद्ध क्रिस्टल व मिलाए गए अशुद्धि परमाणु दोनों स्वयं उदासीन हैं, अतः दोनों प्रकार के क्रिस्टलों पर कुल आवेश शून्य होता है।
+          </div>
+        </div>
+      </div>
+      <div class="visual-notes-bar" data-slide-idx="8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: अर्धचालक इलेक्ट्रॉनिकी — 10-MCQ बिहार बोर्ड + NEET महा-क्विज़</h2>
+        <div class="en-sub">Poll Mode • Countdown Timer • Instant Board/NEET Explanations • Class 12 Finale!</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 10 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch14Quiz"></div>
+      <div class="visual-notes-bar" data-slide-idx="9"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottombar">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch14_semiconductors_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  // ===================== WEBAUDIO SFX ENGINE =====================
+  let semiAC = null;
+  function playSemiSfx(type) {
+    try {
+      if (!semiAC) semiAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (semiAC.state === 'suspended') semiAC.resume();
+      const o = semiAC.createOscillator(), g = semiAC.createGain();
+      o.connect(g); g.connect(semiAC.destination);
+      const now = semiAC.currentTime;
+      if (type === 'chime') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(523, now); o.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        o.start(now); o.stop(now + 0.23);
+      } else if (type === 'click') {
+        o.type = 'square'; o.frequency.setValueAtTime(980, now); o.frequency.exponentialRampToValueAtTime(420, now + 0.04);
+        g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        o.start(now); o.stop(now + 0.055);
+      } else if (type === 'spark') {
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(60, now + 0.22);
+        g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.start(now); o.stop(now + 0.25);
+      } else if (type === 'led') {
+        o.type = 'sine'; o.frequency.setValueAtTime(440, now); o.frequency.exponentialRampToValueAtTime(1046, now + 0.18);
+        g.gain.setValueAtTime(0.10, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        o.start(now); o.stop(now + 0.23);
+      }
+    } catch (e) {}
+  }
+
+  function fitCanvas(c) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 460;
+    const h = parseInt(c.getAttribute('height') || '275', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawSphere3D(ctx, x, y, r, cLight, cDark) {
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.12, x, y, r);
+    g.addColorStop(0, cLight); g.addColorStop(1, cDark);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ===================== LAB 1: 3D ENERGY BANDS & THERMAL JUMP =====================
+  let p1Mat = 'si', p1Play = true, p1Time = 0;
+  const P1_INFO = {
+    metal: { name: 'Metal (Cu)', eg: 0.0, col: '#22d3ee', note: 'VB–CB Overlap! मुक्त इलेक्ट्रॉन सदैव प्रचुर' },
+    si: { name: 'Silicon (Si)', eg: 1.1, col: '#38bdf8', note: '0 K पर कुचालक; 300 K पर ऊष्मीय चालन' },
+    ge: { name: 'Germanium (Ge)', eg: 0.7, col: '#a855f7', note: 'कम E_g (0.7 eV) ⇒ Si से अधिक वाहक' },
+    ins: { name: 'Diamond (Insulator)', eg: 5.4, col: '#f97316', note: 'विशाल अंतराल (5.4 eV) ⇒ कोई चालन नहीं!' }
+  };
+  function setP1Mat(m, btn) {
+    p1Mat = m;
+    if (btn) {
+      document.querySelectorAll('#p1Presets .sim-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    playSemiSfx('click');
+    drawP1(0);
+  }
+  function setP1Temp(t) {
+    document.getElementById('p1T').value = t;
+    playSemiSfx(t === 0 ? 'click' : 'chime');
+    onP1Ctrl();
+  }
+  function onP1Ctrl() {
+    const T = +document.getElementById('p1T').value;
+    document.getElementById('p1TVal').textContent = `${T} K (${T - 273}°C)`;
+    drawP1(0);
+  }
+  function toggleP1Play() {
+    p1Play = !p1Play;
+    document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸ Pause' : '▶ Play';
+  }
+  function drawP1(dt) {
+    const c = document.getElementById('cP1'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    if (p1Play) p1Time += dt;
+    const T = +document.getElementById('p1T').value;
+    const info = P1_INFO[p1Mat];
+
+    // Dark 3D studio bg
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#071022'); bg.addColorStop(1, '#0f172a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Subtle grid
+    ctx.strokeStyle = 'rgba(56,189,248,0.08)'; ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+
+    // Energy axis
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(30, h - 22); ctx.lineTo(30, 20); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('E ↑', 16, 16);
+
+    // Band geometry
+    const bx = 56, bw = Math.min(200, w * 0.44);
+    const vbH = 74, cbH = 74;
+    let gapPx = info.eg === 0 ? -16 : Math.min(92, info.eg * 26);
+    if (p1Mat === 'ins') gapPx = 88;
+    const vbY = h - 26 - vbH;
+    const cbY = vbY - gapPx - cbH;
+
+    // 3D Band helper
+    function draw3DBand(x, y, bw, bh, topCol, bodyCol, label) {
+      const g = ctx.createLinearGradient(x, y, x + bw, y + bh);
+      g.addColorStop(0, topCol); g.addColorStop(1, bodyCol);
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, bw, bh);
+      // 3D side bevel
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 12, y - 8); ctx.lineTo(x + bw + 12, y - 8); ctx.lineTo(x + bw, y); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath(); ctx.moveTo(x + bw, y); ctx.lineTo(x + bw + 12, y - 8); ctx.lineTo(x + bw + 12, y + bh - 8); ctx.lineTo(x + bw, y + bh); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(x, y, bw, bh);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(label, x + 8, y + 16);
+    }
+
+    draw3DBand(bx, vbY, bw, vbH, 'rgba(37,99,235,0.68)', 'rgba(30,58,138,0.85)', 'Valence Band (VB)');
+    draw3DBand(bx, cbY, bw, cbH, 'rgba(245,158,11,0.62)', 'rgba(180,83,9,0.78)', 'Conduction Band (CB)');
+
+    // Calculate excited pairs
+    let excited = 0;
+    if (p1Mat === 'metal') excited = 10;
+    else if (p1Mat === 'ins') excited = 0;
+    else if (T > 20) {
+      const factor = p1Mat === 'ge' ? 1.55 : 1.0;
+      excited = Math.min(9, Math.max(0, Math.floor((T / 62) * factor)));
+    }
+
+    // Draw electrons in VB and excited e- in CB + holes in VB
+    const totalSlots = 10;
+    for (let i = 0; i < totalSlots; i++) {
+      const col = i % 5, row = Math.floor(i / 5);
+      const ex = bx + 22 + col * ((bw - 36) / 4);
+      const ey = vbY + 34 + row * 26;
+      const isExcited = i < excited && p1Mat !== 'metal';
+      if (isExcited) {
+        // Hole in VB (glowing hollow magenta ring)
+        const hx = ex + Math.sin(p1Time * 2 + i) * 5;
+        ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(hx, ey, 6.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fbcfe8'; ctx.font = 'bold 9px Plus Jakarta Sans';
+        ctx.fillText('+', hx - 3, ey + 3);
+        // Excited electron in CB
+        const cx = bx + 20 + ((col * 41 + p1Time * (28 + T * 0.06)) % (bw - 34));
+        const cy = cbY + 32 + row * 24 + Math.sin(p1Time * 3 + i) * 4;
+        drawSphere3D(ctx, cx, cy, 6.5, '#fef08a', '#0ea5e9');
+        // Vertical jump arrow hint
+        ctx.strokeStyle = 'rgba(250,204,21,0.22)'; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(ex, ey - 8); ctx.lineTo(ex, cbY + cbH + 4); ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        const jx = ex + Math.sin(p1Time * (0.5 + T * 0.008) + i) * (T > 0 ? 2.5 : 0);
+        drawSphere3D(ctx, jx, ey, 6, '#bae6fd', '#2563eb');
+      }
+    }
+    if (p1Mat === 'metal') {
+      for (let i = 0; i < 8; i++) {
+        const cx = bx + 18 + ((i * 29 + p1Time * 58) % (bw - 30));
+        const cy = cbY + 28 + (i % 2) * 22 + Math.sin(p1Time * 4 + i) * 3;
+        drawSphere3D(ctx, cx, cy, 6, '#fef08a', '#06b6d4');
+      }
+    }
+
+    // Gap annotation arrow
+    const gx = bx + bw + 24;
+    if (gapPx > 0) {
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(gx, vbY); ctx.lineTo(gx, cbY + cbH); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`E_g = ${info.eg} eV`, gx + 6, (vbY + cbY + cbH) / 2 + 4);
+    } else {
+      ctx.fillStyle = '#22d3ee'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('Overlap (E_g = 0)', gx + 4, vbY + 4);
+    }
+
+    // Right panel: Conductivity gauge + status
+    const rx = Math.max(bx + bw + 98, w - 132);
+    const rw = w - rx - 12;
+    if (rw > 70) {
+      ctx.fillStyle = 'rgba(15,23,42,0.85)';
+      ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 1.4;
+      ctx.fillRect(rx, 24, rw, h - 48); ctx.strokeRect(rx, 24, rw, h - 48);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('चालकता σ', rx + 10, 44);
+      const condPct = p1Mat === 'metal' ? 0.96 : (p1Mat === 'ins' ? 0.02 : (T === 0 ? 0.0 : Math.min(0.88, excited / 10)));
+      const barH = h - 110;
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(rx + rw / 2 - 14, 58, 28, barH);
+      const fg = ctx.createLinearGradient(0, 58 + barH, 0, 58);
+      fg.addColorStop(0, '#0ea5e9'); fg.addColorStop(1, '#22c55e');
+      ctx.fillStyle = fg;
+      ctx.fillRect(rx + rw / 2 - 14, 58 + barH * (1 - condPct), 28, barH * condPct);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      const stTxt = condPct === 0 ? '0 (कुचालक!)' : (condPct > 0.9 ? 'उच्चतम!' : `${Math.round(condPct * 100)}%`);
+      ctx.fillText(stTxt, rx + 8, h - 32);
+    }
+
+    const rEl = document.getElementById('p1Readout');
+    if (rEl) {
+      const state = (p1Mat !== 'metal' && T === 0) ? 'पूर्ण कुचालक (0 K!)' : (p1Mat === 'ins' ? 'कुचालक (Insulator)' : (p1Mat === 'metal' ? 'उत्कृष्ट चालक' : `n_e = n_h = ${excited} युग्म`));
+      rEl.innerHTML = `<span class="sim-badge">पदार्थ: <b>${info.name}</b></span><span class="sim-badge">E_g: <b>${info.eg} eV</b></span><span class="sim-badge">स्थिति: <b>${state}</b></span>`;
+    }
+  }
+
+  // ===================== LAB 2: 3D SILICON LATTICE DOPING =====================
+  let p2Mode = 'ntype', p2Play = true, p2Time = 0;
+  function setP2Mode(m, btn) {
+    p2Mode = m;
+    document.querySelectorAll('#p2ModeBar .sim-mode-btn').forEach(b => {
+      const t = b.textContent.toLowerCase();
+      b.classList.toggle('active', (m === 'pure' && t.includes('pure')) || (m === 'ntype' && t.includes('n-type')) || (m === 'ptype' && t.includes('p-type')));
+    });
+    playSemiSfx('click');
+    drawP2(0);
+  }
+  function onP2Ctrl() {
+    const d = +document.getElementById('p2Dop').value;
+    document.getElementById('p2DopVal').textContent = `10^${d} cm⁻³`;
+    const ev = +document.getElementById('p2E').value;
+    document.getElementById('p2EVal').textContent = ev === 0 ? 'OFF (0)' : (ev > 0 ? 'ON (→ Right)' : 'ON (← Left)');
+    drawP2(0);
+  }
+  function toggleP2Play() {
+    p2Play = !p2Play;
+    document.getElementById('p2PlayBtn').textContent = p2Play ? '⏸ Pause' : '▶ Play';
+  }
+  function drawP2(dt) {
+    const c = document.getElementById('cP2'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    if (p2Play) p2Time += dt;
+    const dopExp = +document.getElementById('p2Dop').value;
+    const eDir = +document.getElementById('p2E').value;
+
+    ctx.fillStyle = '#081124'; ctx.fillRect(0, 0, w, h);
+
+    // Draw 3x3 Silicon Covalent Lattice on left 68%
+    const lx = 44, ly = 52, dx = Math.min(82, (w * 0.62 - 50) / 2), dy = 78;
+    // Bonds
+    ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 3;
+    for (let r = 0; r < 3; r++) {
+      for (let col = 0; col < 3; col++) {
+        const x = lx + col * dx, y = ly + r * dy;
+        if (col < 2) {
+          ctx.beginPath(); ctx.moveTo(x + 15, y - 4); ctx.lineTo(x + dx - 15, y - 4); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x + 15, y + 4); ctx.lineTo(x + dx - 15, y + 4); ctx.stroke();
+        }
+        if (r < 2) {
+          ctx.beginPath(); ctx.moveTo(x - 4, y + 15); ctx.lineTo(x - 4, y + dy - 15); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x + 4, y + 15); ctx.lineTo(x + 4, y + dy - 15); ctx.stroke();
+        }
+      }
+    }
+
+    // Atoms
+    for (let r = 0; r < 3; r++) {
+      for (let col = 0; col < 3; col++) {
+        const x = lx + col * dx, y = ly + r * dy;
+        const isCenter = (r === 1 && col === 1);
+        if (isCenter && p2Mode === 'ntype') {
+          drawSphere3D(ctx, x, y, 21, '#86efac', '#15803d');
+          ctx.fillStyle = '#052e16'; ctx.font = 'bold 12px Plus Jakarta Sans';
+          ctx.fillText('P (+5)', x - 16, y + 4);
+        } else if (isCenter && p2Mode === 'ptype') {
+          drawSphere3D(ctx, x, y, 21, '#f0abfc', '#9d174d');
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+          ctx.fillText('B (+3)', x - 16, y + 4);
+        } else {
+          drawSphere3D(ctx, x, y, 17, '#93c5fd', '#1d4ed8');
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+          ctx.fillText('Si', x - 6, y + 4);
+        }
+      }
+    }
+
+    // Animated free electrons (n-type) or hopping holes (p-type)
+    const cx = lx + dx, cy = ly + dy;
+    const driftSpeed = eDir * 42;
+    if (p2Mode === 'ntype') {
+      const nCount = Math.round((dopExp - 13) * 1.4);
+      for (let i = 0; i < nCount; i++) {
+        const px = ((lx - 20 + i * 37 - p2Time * driftSpeed) % (dx * 2 + 40) + (dx * 2 + 40)) % (dx * 2 + 40) + (lx - 20);
+        const py = ly - 18 + (i % 3) * dy + Math.sin(p2Time * 3 + i) * 10;
+        drawSphere3D(ctx, px, py, 6.5, '#fef08a', '#22c55e');
+        ctx.fillStyle = '#052e16'; ctx.font = 'bold 9px Plus Jakarta Sans'; ctx.fillText('−', px - 3, py + 3);
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('5वाँ मुक्त इलेक्ट्रॉन (e⁻)', cx - 44, cy - 30);
+    } else if (p2Mode === 'ptype') {
+      const hCount = Math.round((dopExp - 13) * 1.4);
+      for (let i = 0; i < hCount; i++) {
+        const px = ((lx - 20 + i * 37 + p2Time * driftSpeed * 0.7) % (dx * 2 + 40) + (dx * 2 + 40)) % (dx * 2 + 40) + (lx - 20);
+        const py = ly - 18 + (i % 3) * dy + Math.cos(p2Time * 2.5 + i) * 10;
+        ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fbcfe8'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.fillText('+', px - 3, py + 3);
+      }
+      ctx.fillStyle = '#f472b6'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('रिक्तिका / कोटर (h⁺)', cx - 44, cy - 30);
+    } else {
+      // One thermal pair
+      const ex = cx + 28 + Math.cos(p2Time * 2) * 18, ey = cy - 22 + Math.sin(p2Time * 2) * 10;
+      drawSphere3D(ctx, ex, ey, 6, '#fef08a', '#0ea5e9');
+      ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(cx - 26, cy + 20, 6.5, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // E-field arrow at bottom left
+    if (eDir !== 0) {
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+      const yE = h - 18;
+      ctx.beginPath(); ctx.moveTo(40, yE); ctx.lineTo(180, yE); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(eDir > 0 ? 'E → (e⁻ बाएँ, h⁺ दाएँ)' : '← E (e⁻ दाएँ, h⁺ बाएँ)', 42, yE - 5);
+    }
+
+    // Right panel: Mini Energy Band with E_D / E_A level
+    const rx = Math.max(lx + dx * 2 + 34, w - 138);
+    const rw = w - rx - 10;
+    if (rw > 75) {
+      ctx.fillStyle = 'rgba(15,23,42,0.88)';
+      ctx.strokeStyle = 'rgba(56,189,248,0.35)';
+      ctx.fillRect(rx, 18, rw, h - 36); ctx.strokeRect(rx, 18, rw, h - 36);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(rx + 10, 38, rw - 20, 44);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(rx + 10, h - 82, rw - 20, 44);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText('CB', rx + 16, 63); ctx.fillText('VB', rx + 16, h - 56);
+      if (p2Mode === 'ntype') {
+        ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 3]);
+        ctx.beginPath(); ctx.moveTo(rx + 10, 96); ctx.lineTo(rx + rw - 10, 96); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#4ade80'; ctx.fillText('E_D (Donor)', rx + 12, 112);
+      } else if (p2Mode === 'ptype') {
+        ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 3]);
+        ctx.beginPath(); ctx.moveTo(rx + 10, h - 96); ctx.lineTo(rx + rw - 10, h - 96); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#f472b6'; ctx.fillText('E_A (Acceptor)', rx + 10, h - 102);
+      } else {
+        ctx.fillStyle = '#94a3b8'; ctx.fillText('n_e = n_h', rx + 14, h / 2);
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText('Q_net = 0 ✅', rx + 14, h - 22);
+    }
+
+    const ni = 1.5e10; // cm^-3 for Si
+    const maj = Math.pow(10, dopExp);
+    const mino = (ni * ni) / maj;
+    const fmt = v => v.toExponential(1).replace('e+', '×10^');
+    const rEl = document.getElementById('p2Readout');
+    if (rEl) {
+      if (p2Mode === 'pure') {
+        rEl.innerHTML = `<span class="sim-badge">प्रकार: <b>नैज (Intrinsic)</b></span><span class="sim-badge">n_e = n_h: <b>1.5×10¹⁰ cm⁻³</b></span><span class="sim-badge">कुल आवेश: <b>0 (उदासीन)</b></span>`;
+      } else if (p2Mode === 'ntype') {
+        rEl.innerHTML = `<span class="sim-badge">बहुसंख्यक n_e: <b>${fmt(maj)}</b></span><span class="sim-badge">अल्पसंख्यक n_h: <b>${fmt(mino)}</b></span><span class="sim-badge">Q_net: <b>0 (उदासीन ✅)</b></span>`;
+      } else {
+        rEl.innerHTML = `<span class="sim-badge">बहुसंख्यक n_h: <b>${fmt(maj)}</b></span><span class="sim-badge">अल्पसंख्यक n_e: <b>${fmt(mino)}</b></span><span class="sim-badge">Q_net: <b>0 (उदासीन ✅)</b></span>`;
+      }
+    }
+  }
+
+  // ===================== LAB 3: 3D p-n JUNCTION & V-I CURVE =====================
+  let p3Si = true, p3Play = true, p3Time = 0;
+  function setP3Bias(v, btn) {
+    document.getElementById('p3V').value = v;
+    if (btn) {
+      document.querySelectorAll('#p3PresetBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    playSemiSfx(v <= -6.5 ? 'spark' : 'click');
+    onP3Ctrl();
+  }
+  function toggleP3Mat() {
+    p3Si = !p3Si;
+    document.getElementById('p3MatBtn').textContent = p3Si ? '💎 Material: Si (0.7 V)' : '🔷 Material: Ge (0.3 V)';
+    playSemiSfx('click');
+    drawP3(0);
+  }
+  function toggleP3Play() {
+    p3Play = !p3Play;
+    document.getElementById('p3PlayBtn').textContent = p3Play ? '⏸ Pause' : '▶ Play';
+  }
+  function onP3Ctrl() {
+    const v = +document.getElementById('p3V').value;
+    document.getElementById('p3VVal').textContent = (v >= 0 ? '+' : '') + v.toFixed(1) + ' V';
+    drawP3(0);
+  }
+  function drawP3(dt) {
+    const c = document.getElementById('cP3'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    if (p3Play) p3Time += dt;
+    const V = +document.getElementById('p3V').value;
+    const Vb = p3Si ? 0.7 : 0.3;
+    const Vbr = -6.5;
+
+    ctx.fillStyle = '#081124'; ctx.fillRect(0, 0, w, h);
+
+    // Top half: 3D p-n Junction Bar
+    const jx = 24, jy = 28, jw = w * 0.54, jh = 92;
+    const mid = jx + jw / 2;
+    let depW = 34;
+    if (V > 0) depW = Math.max(8, 34 - (V / 1.2) * 26);
+    else depW = Math.min(jw * 0.62, 34 + (-V / 8) * 58);
+
+    // p-side (magenta 3D)
+    const gp = ctx.createLinearGradient(jx, jy, jx, jy + jh);
+    gp.addColorStop(0, '#ec4899'); gp.addColorStop(1, '#831843');
+    ctx.fillStyle = gp; ctx.fillRect(jx, jy, jw / 2, jh);
+    // n-side (cyan 3D)
+    const gn = ctx.createLinearGradient(mid, jy, mid, jy + jh);
+    gn.addColorStop(0, '#06b6d4'); gn.addColorStop(1, '#164e63');
+    ctx.fillStyle = gn; ctx.fillRect(mid, jy, jw / 2, jh);
+    // Depletion Layer glowing zone
+    ctx.fillStyle = V <= Vbr ? 'rgba(239,68,68,0.58)' : 'rgba(226,232,240,0.32)';
+    ctx.fillRect(mid - depW / 2, jy, depW, jh);
+    ctx.strokeStyle = V <= Vbr ? '#ef4444' : '#facc15'; ctx.lineWidth = 2;
+    ctx.strokeRect(mid - depW / 2, jy, depW, jh);
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.strokeRect(jx, jy, jw, jh);
+
+    // Immobile ions in depletion layer
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    for (let k = 0; k < 3; k++) {
+      ctx.fillText('−', mid - depW * 0.3, jy + 26 + k * 25);
+      ctx.fillText('+', mid + depW * 0.16, jy + 26 + k * 25);
+    }
+
+    // Moving carriers
+    const isFwdConduction = V > Vb;
+    for (let i = 0; i < 6; i++) {
+      const flow = isFwdConduction ? ((p3Time * 65 + i * 24) % (jw - 24)) : (Math.sin(p3Time * 2 + i) * 6);
+      const hx = isFwdConduction ? (jx + 12 + flow) : (jx + 14 + (i % 3) * 20 + flow);
+      const hy = jy + 22 + (i % 2) * 44;
+      if (isFwdConduction || hx < mid - depW / 2 - 6) {
+        ctx.strokeStyle = '#fbcfe8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hx, hy, 5.5, 0, Math.PI * 2); ctx.stroke();
+      }
+      const ex = isFwdConduction ? (jx + jw - 12 - flow) : (mid + depW / 2 + 12 + (i % 3) * 18 - flow);
+      const ey = jy + 32 + (i % 2) * 34;
+      if (isFwdConduction || ex > mid + depW / 2 + 6) {
+        drawSphere3D(ctx, ex, ey, 5.5, '#fef08a', '#38bdf8');
+      }
+    }
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillText('p-Type', jx + 8, jy + 16);
+    ctx.fillText('n-Type', jx + jw - 48, jy + 16);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('अवक्षय परत (Depletion)', mid - 54, jy - 8);
+
+    // Battery & Circuit below junction bar
+    const by = jy + jh + 44;
+    ctx.strokeStyle = isFwdConduction ? '#22c55e' : (V <= Vbr ? '#ef4444' : '#64748b');
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(jx, jy + jh / 2); ctx.lineTo(jx - 12, jy + jh / 2); ctx.lineTo(jx - 12, by); ctx.lineTo(mid - 16, by);
+    ctx.moveTo(mid + 16, by); ctx.lineTo(jx + jw + 12, by); ctx.lineTo(jx + jw + 12, jy + jh / 2); ctx.lineTo(jx + jw, jy + jh / 2);
+    ctx.stroke();
+    // Battery terminals
+    const pPos = V >= 0;
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(mid - 10, by - (pPos ? 16 : 8)); ctx.lineTo(mid - 10, by + (pPos ? 16 : 8)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(mid + 10, by - (pPos ? 8 : 16)); ctx.lineTo(mid + 10, by + (pPos ? 8 : 16)); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(pPos ? '+  −' : '−  +', mid - 13, by + 28);
+    ctx.fillStyle = isFwdConduction ? '#4ade80' : (V <= Vbr ? '#f87171' : '#38bdf8');
+    ctx.fillText(V > 0 ? (isFwdConduction ? '⚡ उच्च अग्र धारा (mA)!' : 'नी वोल्टता से कम') : (V === 0 ? 'शून्य बायस (I = 0)' : (V <= Vbr ? '💥 पश्च भंजन (Breakdown!)' : 'अल्प पश्च धारा (μA)')), jx + 12, by + 48);
+
+    // Right Panel: Live V-I Characteristic Graph
+    const gx0 = w * 0.62, gy0 = 24, gw = w - gx0 - 14, gh = h - 46;
+    const ox = gx0 + gw * 0.56, oy = gy0 + gh * 0.56;
+    ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(gx0, gy0, gw, gh);
+    ctx.strokeStyle = 'rgba(56,189,248,0.3)'; ctx.strokeRect(gx0, gy0, gw, gh);
+    // Axes
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gx0 + 6, oy); ctx.lineTo(gx0 + gw - 6, oy); ctx.moveTo(ox, gy0 + 8); ctx.lineTo(ox, gy0 + gh - 8); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 9px Plus Jakarta Sans';
+    ctx.fillText('+I (mA)', ox + 4, gy0 + 16); ctx.fillText('+V', gx0 + gw - 18, oy - 4);
+    ctx.fillText('−V', gx0 + 8, oy - 4); ctx.fillText('−I (μA)', ox + 4, gy0 + gh - 8);
+
+    // Plot V-I Curve
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let vv = -8; vv <= 1.2; vv += 0.08) {
+      let px, py;
+      if (vv >= 0) {
+        px = ox + (vv / 1.25) * (gw * 0.40);
+        const iNorm = vv <= Vb ? (vv / Vb) * 0.04 : Math.min(1, 0.04 + Math.pow((vv - Vb) / (1.2 - Vb), 2.1) * 0.92);
+        py = oy - iNorm * (gh * 0.48);
+      } else {
+        px = ox + (vv / 8.5) * (gw * 0.52);
+        const iNorm = vv > Vbr ? 0.05 : Math.min(0.95, 0.05 + Math.pow((Vbr - vv) / 1.5, 1.8) * 0.85);
+        py = oy + iNorm * (gh * 0.40);
+      }
+      if (vv === -8) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Active operating point dot
+    let dotX, dotY, curStr = '0 mA';
+    if (V >= 0) {
+      dotX = ox + (V / 1.25) * (gw * 0.40);
+      const iNorm = V <= Vb ? (V / Vb) * 0.04 : Math.min(1, 0.04 + Math.pow((V - Vb) / (1.2 - Vb), 2.1) * 0.92);
+      dotY = oy - iNorm * (gh * 0.48);
+      curStr = V <= Vb ? `${(iNorm * 1.5).toFixed(2)} mA` : `${(iNorm * 45).toFixed(1)} mA`;
+    } else {
+      dotX = ox + (V / 8.5) * (gw * 0.52);
+      const iNorm = V > Vbr ? 0.05 : Math.min(0.95, 0.05 + Math.pow((Vbr - V) / 1.5, 1.8) * 0.85);
+      dotY = oy + iNorm * (gh * 0.40);
+      curStr = V > Vbr ? '−2.5 μA' : `−${(iNorm * 80).toFixed(0)} mA (भंजन!)`;
+    }
+    drawSphere3D(ctx, dotX, dotY, 6, '#fef08a', '#ef4444');
+
+    const rEl = document.getElementById('p3Readout');
+    if (rEl) {
+      const biasTxt = V > 0 ? 'अग्र बायस (Forward)' : (V === 0 ? 'शून्य बायस' : 'पश्च बायस (Reverse)');
+      rEl.innerHTML = `<span class="sim-badge">बायस: <b>${biasTxt}</b></span><span class="sim-badge">अवक्षय परत: <b>${V > 0 ? 'पतली ↓' : (V < 0 ? 'चौड़ी ↑' : 'सामान्य')}</b></span><span class="sim-badge">धारा I: <b>${curStr}</b></span>`;
+    }
+  }
+
+  // ===================== LAB 4: 3D RECTIFIER & CAPACITOR FILTER =====================
+  let p4Mode = 'full', p4Cap = false, p4Play = true, p4Slow = false, p4Phase = 0;
+  function setP4Mode(m, btn) {
+    p4Mode = m;
+    document.querySelectorAll('#p4ModeBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    playSemiSfx('click');
+    drawP4(0);
+  }
+  function toggleP4Cap() {
+    p4Cap = !p4Cap;
+    const b = document.getElementById('p4CapBtn');
+    b.textContent = p4Cap ? '🔋 Capacitor Filter: ON ✅' : '🔋 Capacitor Filter: OFF';
+    b.classList.toggle('fire', p4Cap);
+    playSemiSfx('chime');
+    drawP4(0);
+  }
+  function toggleP4Play() { p4Play = !p4Play; document.getElementById('p4PlayBtn').textContent = p4Play ? '⏸ Pause' : '▶ Play'; }
+  function toggleP4Slow() { p4Slow = !p4Slow; document.getElementById('p4SlowBtn').textContent = p4Slow ? '🐢 Slow: ON' : '🐢 Slow-Mo'; }
+  function onP4Ctrl() { document.getElementById('p4FVal').textContent = document.getElementById('p4F').value + ' Hz'; drawP4(0); }
+
+  function drawP4(dt) {
+    const c = document.getElementById('cP4'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    const fin = +document.getElementById('p4F').value;
+    if (p4Play) p4Phase += dt * (p4Slow ? 1.4 : 4.2) * (fin / 50);
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // Left 38%: Animated Transformer + Diodes D1/D2 status
+    const curSin = Math.sin(p4Phase);
+    const d1On = curSin > 0;
+    const d2On = p4Mode === 'full' && curSin < 0;
+    const cx = w * 0.19;
+    ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.strokeStyle = 'rgba(56,189,248,0.35)';
+    ctx.fillRect(10, 14, w * 0.36, h - 28); ctx.strokeRect(10, 14, w * 0.36, h - 28);
+
+    // Transformer core
+    ctx.fillStyle = '#475569'; ctx.fillRect(cx - 32, 74, 16, 110);
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+    for (let k = 0; k < 5; k++) {
+      ctx.beginPath(); ctx.arc(cx - 38, 86 + k * 21, 9, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx - 10, 86 + k * 21, 9, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
+    }
+    // D1 diode triangle
+    function drawDiode(x, y, on, lbl) {
+      ctx.fillStyle = on ? '#22c55e' : '#334155';
+      ctx.strokeStyle = on ? '#86efac' : '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x - 10, y - 10); ctx.lineTo(x - 10, y + 10); ctx.lineTo(x + 10, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 11, y - 10); ctx.lineTo(x + 11, y + 10); ctx.stroke();
+      ctx.fillStyle = on ? '#4ade80' : '#94a3b8'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText(`${lbl}: ${on ? 'ON ⚡' : 'OFF'}`, x - 20, y - 14);
+    }
+    drawDiode(cx + 34, 82, d1On, 'D₁');
+    if (p4Mode === 'full') drawDiode(cx + 34, 174, d2On, 'D₂');
+
+    ctx.fillStyle = (d1On || d2On) ? '#38bdf8' : '#64748b';
+    ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(p4Cap ? '🔋 C-Filter Smooth!' : (d1On ? 'D₁ चालन (X→Y)' : (d2On ? 'D₂ चालन (X→Y)' : 'धारा = 0 (OFF)')), 18, h - 24);
+    ctx.fillStyle = '#facc15'; ctx.fillText(p4Mode === 'full' ? 'Center-Tap Full-Wave' : 'Half-Wave (1 Diode)', 18, 34);
+
+    // Right 58%: Top AC Input & Bottom DC Output Oscilloscopes
+    const gx = w * 0.41, gw = w - gx - 12;
+    const topY = 76, botY = 204, amp = 42;
+    // Grid boxes
+    ctx.fillStyle = '#050b16';
+    ctx.fillRect(gx, 20, gw, 112); ctx.fillRect(gx, 146, gw, 112);
+    ctx.strokeStyle = 'rgba(56,189,248,0.3)';
+    ctx.strokeRect(gx, 20, gw, 112); ctx.strokeRect(gx, 146, gw, 112);
+    // Zero lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(gx, topY); ctx.lineTo(gx + gw, topY);
+    ctx.moveTo(gx, botY); ctx.lineTo(gx + gw, botY); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText(`AC निवेश (Input: ${fin} Hz)`, gx + 8, 35);
+    ctx.fillStyle = '#22d3ee';
+    ctx.fillText(`DC निर्गत (${p4Mode === 'full' ? 2 * fin : fin} Hz${p4Cap ? ' + Filtered' : ''})`, gx + 8, 161);
+
+    // Plot AC sine
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4; ctx.beginPath();
+    for (let px = 0; px <= gw; px += 2) {
+      const ang = p4Phase - (gw - px) * 0.045;
+      const y = topY - Math.sin(ang) * amp;
+      if (px === 0) ctx.moveTo(gx + px, y); else ctx.lineTo(gx + px, y);
+    }
+    ctx.stroke();
+
+    // Plot Rectified DC
+    ctx.strokeStyle = p4Cap ? '#4ade80' : '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+    let capLvl = 0;
+    for (let px = 0; px <= gw; px += 2) {
+      const ang = p4Phase - (gw - px) * 0.045;
+      const s = Math.sin(ang);
+      let raw = p4Mode === 'full' ? Math.abs(s) : Math.max(0, s);
+      if (p4Cap) {
+        const decay = p4Mode === 'full' ? 0.008 : 0.015;
+        capLvl = Math.max(raw, capLvl - decay);
+        raw = capLvl;
+      }
+      const y = botY - raw * amp;
+      if (px === 0) ctx.moveTo(gx + px, y); else ctx.lineTo(gx + px, y);
+    }
+    ctx.stroke();
+
+    const rEl = document.getElementById('p4Readout');
+    if (rEl) {
+      const fout = p4Mode === 'full' ? fin * 2 : fin;
+      const eff = p4Mode === 'full' ? '81.2%' : '40.6%';
+      rEl.innerHTML = `<span class="sim-badge">f_out: <b>${fout} Hz</b></span><span class="sim-badge">दक्षता η: <b>${eff}</b></span><span class="sim-badge">फ़िल्टर: <b>${p4Cap ? 'Smooth DC ✅' : 'Pulsating DC'}</b></span>`;
+    }
+  }
+
+  // ===================== LAB 5: 3D SPECIAL DIODES (ZENER / LED / SOLAR) =====================
+  let p5Mode = 'zener', p5Play = true, p5Time = 0, p5Spike = 0;
+  function setP5Mode(m, btn) {
+    p5Mode = m;
+    document.querySelectorAll('#p5ModeBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('p5CtrlZener').style.display = m === 'zener' ? 'block' : 'none';
+    document.getElementById('p5CtrlLed').style.display = m === 'led' ? 'block' : 'none';
+    document.getElementById('p5CtrlSolar').style.display = m === 'solar' ? 'block' : 'none';
+    playSemiSfx('click');
+    drawP5(0);
+  }
+  function onP5Led() {
+    document.getElementById('p5EgVal').textContent = (+document.getElementById('p5Eg').value).toFixed(2) + ' eV';
+    drawP5(0);
+  }
+  function toggleP5Play() { p5Play = !p5Play; document.getElementById('p5PlayBtn').textContent = p5Play ? '⏸ Pause' : '▶ Play'; }
+  function pulseP5Action() {
+    p5Spike = 1.0;
+    playSemiSfx(p5Mode === 'led' ? 'led' : 'chime');
+    drawP5(0);
+  }
+  function egToColor(eg) {
+    if (eg < 1.75) return { col: '#991b1b', name: 'Infrared (अदृश्य IR!)', glow: 'rgba(153,27,27,0.3)' };
+    if (eg < 2.02) return { col: '#ef4444', name: 'Red LED (GaAsP)', glow: 'rgba(239,68,68,0.65)' };
+    if (eg < 2.20) return { col: '#f59e0b', name: 'Amber/Yellow LED', glow: 'rgba(245,158,11,0.65)' };
+    if (eg < 2.48) return { col: '#22c55e', name: 'Green LED (GaP)', glow: 'rgba(34,197,94,0.65)' };
+    if (eg < 2.85) return { col: '#3b82f6', name: 'Blue LED (GaN)', glow: 'rgba(59,130,246,0.7)' };
+    return { col: '#a855f7', name: 'Violet/UV LED', glow: 'rgba(168,85,247,0.7)' };
+  }
+  function drawP5(dt) {
+    const c = document.getElementById('cP5'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    if (p5Play) p5Time += dt;
+    if (p5Spike > 0) p5Spike = Math.max(0, p5Spike - dt * 1.2);
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+    const rEl = document.getElementById('p5Readout');
+
+    if (p5Mode === 'zener') {
+      let vin = +document.getElementById('p5Vin').value + Math.sin(p5Time * 3) * (p5Spike > 0 ? 4 : 0.8);
+      vin = Math.max(2, Math.min(20, vin));
+      document.getElementById('p5VinVal').textContent = (+document.getElementById('p5Vin').value).toFixed(1) + ' V';
+      const Vz = 6.0, Rs = 200, RL = 600;
+      const vOut = vin >= Vz ? Vz : vin * (RL / (Rs + RL));
+      const reg = vin >= Vz;
+      const Is = (vin - vOut) / Rs * 1000;
+      const IL = (vOut / RL) * 1000;
+      const Iz = Math.max(0, Is - IL);
+
+      // Visual meters
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText('🛡️ जेनर वोल्टता नियंत्रक (Reverse Breakdown, V_Z = 6.0 V)', 16, 26);
+
+      // Unregulated Input bar vs Regulated Output bar
+      const drawBar = (x, label, val, maxV, col) => {
+        const bh = 165, by = 52;
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(x, by, 54, bh);
+        const fh = Math.min(1, val / maxV) * bh;
+        ctx.fillStyle = col; ctx.fillRect(x, by + bh - fh, 54, fh);
+        ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(x, by, 54, bh);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+        ctx.fillText(val.toFixed(1) + ' V', x + 6, by + bh + 18);
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px Plus Jakarta Sans';
+        ctx.fillText(label, x - 4, by - 8);
+      };
+      drawBar(38, 'V_in (अस्थिर)', vin, 20, '#f97316');
+      drawBar(w - 102, 'V_out (लोड)', vOut, 20, reg ? '#22c55e' : '#ef4444');
+
+      // Middle Zener circuit icon
+      const mx = w / 2;
+      ctx.strokeStyle = reg ? '#22c55e' : '#94a3b8'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(106, 98); ctx.lineTo(w - 114, 98); ctx.moveTo(106, 186); ctx.lineTo(w - 114, 186); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(mx - 65, 86, 46, 24); ctx.strokeRect(mx - 65, 86, 46, 24);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.fillText('R_S', mx - 52, 102);
+      // Zener symbol vertical
+      ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(mx + 20, 98); ctx.lineTo(mx + 20, 186); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(mx + 10, 152); ctx.lineTo(mx + 30, 152); ctx.lineTo(mx + 20, 132); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(mx + 6, 128); ctx.lineTo(mx + 10, 132); ctx.lineTo(mx + 30, 132); ctx.lineTo(mx + 34, 136); ctx.stroke();
+      ctx.fillStyle = reg ? '#4ade80' : '#f87171'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(reg ? '🔒 LOCKED 6.0 V ✅' : '⚠️ V_in < V_Z (Unregulated)', mx - 68, 224);
+
+      if (rEl) rEl.innerHTML = `<span class="sim-badge">V_out: <b>${vOut.toFixed(1)} V</b></span><span class="sim-badge">I_L: <b>${IL.toFixed(1)} mA</b></span><span class="sim-badge">I_Z: <b>${Iz.toFixed(1)} mA</b></span>`;
+    } else if (p5Mode === 'led') {
+      const eg = +document.getElementById('p5Eg').value;
+      const lam = Math.round(1240 / eg);
+      const info = egToColor(eg);
+      const lx = w * 0.34, ly = h * 0.52;
+
+      // Radiant LED glow
+      const glowR = 78 + Math.sin(p5Time * 5) * 6 + p5Spike * 20;
+      const rg = ctx.createRadialGradient(lx, ly - 10, 8, lx, ly - 10, glowR);
+      rg.addColorStop(0, info.glow); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(lx, ly - 10, glowR, 0, Math.PI * 2); ctx.fill();
+
+      // 3D LED Dome
+      ctx.fillStyle = info.col;
+      ctx.beginPath(); ctx.arc(lx, ly - 16, 30, Math.PI, 0); ctx.lineTo(lx + 30, ly + 22); ctx.lineTo(lx - 30, ly + 22); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.38)';
+      ctx.beginPath(); ctx.ellipse(lx - 11, ly - 24, 6, 12, -0.3, 0, Math.PI * 2); ctx.fill();
+      // Legs
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(lx - 12, ly + 22); ctx.lineTo(lx - 12, ly + 68);
+      ctx.moveTo(lx + 12, ly + 22); ctx.lineTo(lx + 12, ly + 56); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('+', lx - 16, ly + 82); ctx.fillText('−', lx + 9, ly + 70);
+
+      // Flying photons
+      for (let i = 0; i < 6; i++) {
+        const ang = -2.4 + i * 0.36;
+        const dist = 38 + ((p5Time * 50 + i * 15) % 58);
+        const px = lx + Math.cos(ang) * dist, py = (ly - 14) + Math.sin(ang) * dist;
+        ctx.fillStyle = info.col; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Right info panel
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(info.name, w * 0.56, 74);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`E_g = ${eg.toFixed(2)} eV`, w * 0.56, 108);
+      ctx.fillText(`λ = 1240 / E_g = ${lam} nm`, w * 0.56, 134);
+      ctx.fillStyle = eg < 1.75 ? '#f87171' : '#4ade80';
+      ctx.fillText(eg < 1.75 ? '❌ अवरक्त (अदृश्य — Si/Ge)' : '✅ दृश्य LED (Forward Bias)', w * 0.56, 166);
+      if (rEl) rEl.innerHTML = `<span class="sim-badge">बायस: <b>अग्र (Forward)</b></span><span class="sim-badge">तरंगदैर्घ्य λ: <b>${lam} nm</b></span><span class="sim-badge">रंग: <b>${info.name}</b></span>`;
+    } else {
+      const sun = +document.getElementById('p5Sun').value;
+      document.getElementById('p5SunVal').textContent = sun + '%';
+      // 3D Solar Panel on left
+      ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(32, 195); ctx.lineTo(72, 118); ctx.lineTo(192, 118); ctx.lineTo(152, 195); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Grid lines on panel
+      for (let i = 1; i < 4; i++) {
+        ctx.beginPath(); ctx.moveTo(32 + i * 30, 195); ctx.lineTo(72 + i * 30, 118); ctx.stroke();
+      }
+      // Sunlight rays
+      if (sun > 0) {
+        ctx.strokeStyle = `rgba(250,204,21,${0.25 + sun * 0.007})`; ctx.lineWidth = 2.5;
+        for (let i = 0; i < 5; i++) {
+          const offset = (p5Time * 45 + i * 16) % 50;
+          ctx.beginPath(); ctx.moveTo(46 + i * 26, 22 + offset * 0.4); ctx.lineTo(70 + i * 26, 98 + offset * 0.4); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('☀️ शून्य बायस (Zero Bias)', 32, 226);
+
+      // Right: 4th Quadrant I-V curve
+      const gx = w * 0.52, gy = 30, gw = w - gx - 16, gh = h - 62;
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(gx, gy, gw, gh);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx + 16, gy + 26); ctx.lineTo(gx + gw - 10, gy + 26);
+      ctx.moveTo(gx + 16, gy + 16); ctx.lineTo(gx + 16, gy + gh - 12); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText('+V (V_oc)', gx + gw - 52, gy + 20); ctx.fillText('−I (I_sc)', gx + 20, gy + gh - 14);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('4th Quadrant I–V', gx + 42, gy + 44);
+
+      if (sun > 0) {
+        const voc = 0.55 * (0.65 + 0.35 * (sun / 100));
+        const isc = 4.0 * (sun / 100);
+        const vx = gx + 16 + (voc / 0.65) * (gw - 36);
+        const iy = gy + 26 + (isc / 4.2) * (gh - 52);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gx + 16, iy);
+        ctx.quadraticCurveTo(vx - 8, iy, vx, gy + 26); ctx.stroke();
+        if (rEl) rEl.innerHTML = `<span class="sim-badge">बायस: <b>शून्य (Zero)</b></span><span class="sim-badge">V_oc: <b>${voc.toFixed(2)} V</b></span><span class="sim-badge">I_sc: <b>${isc.toFixed(1)} A</b></span>`;
+      } else {
+        if (rEl) rEl.innerHTML = `<span class="sim-badge">अँधेरा (0%): <b>V_oc = 0 V, I_sc = 0 A</b></span>`;
+      }
+    }
+  }
+
+  // ===================== LAB 6: 3D LOGIC GATE & TRUTH TABLE SIMULATOR =====================
+  let p6Gate = 'NAND', p6A = 0, p6B = 1, p6Auto = false, p6AutoT = 0;
+  const GATES = {
+    OR:   { expr: 'Y = A + B', fn: (a, b) => (a | b), unary: false },
+    AND:  { expr: 'Y = A · B', fn: (a, b) => (a & b), unary: false },
+    NOT:  { expr: 'Y = Ā', fn: (a) => (a ? 0 : 1), unary: true },
+    NAND: { expr: 'Y = (A · B)̄', fn: (a, b) => ((a & b) ? 0 : 1), unary: false },
+    NOR:  { expr: 'Y = (A + B)̄', fn: (a, b) => ((a | b) ? 0 : 1), unary: false },
+    XOR:  { expr: 'Y = A ⊕ B', fn: (a, b) => (a ^ b), unary: false }
+  };
+  function setP6Gate(g, btn) {
+    p6Gate = g;
+    document.querySelectorAll('#p6GateBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('p6BtnB').style.display = GATES[g].unary ? 'none' : 'inline-block';
+    playSemiSfx('click');
+    drawP6(0);
+  }
+  function toggleP6In(which) {
+    if (which === 'A') p6A ^= 1; else p6B ^= 1;
+    playSemiSfx('click');
+    updateP6Btns();
+    drawP6(0);
+  }
+  function updateP6Btns() {
+    const ba = document.getElementById('p6BtnA'), bb = document.getElementById('p6BtnB');
+    if (ba) { ba.textContent = `🔘 Input A = ${p6A}`; ba.classList.toggle('fire', p6A === 1); }
+    if (bb) { bb.textContent = `🔘 Input B = ${p6B}`; bb.classList.toggle('fire', p6B === 1); }
+  }
+  function toggleP6Auto() {
+    p6Auto = !p6Auto;
+    document.getElementById('p6CycleBtn').textContent = p6Auto ? '⏹ Stop Cycle' : '▶ Auto-Cycle 00→11';
+  }
+  function drawGateSymbol(ctx, type, x, y, on) {
+    ctx.save();
+    ctx.strokeStyle = on ? '#facc15' : '#38bdf8';
+    ctx.fillStyle = on ? 'rgba(250,204,21,0.16)' : 'rgba(56,189,248,0.14)';
+    ctx.lineWidth = 3;
+    if (type === 'AND' || type === 'NAND') {
+      ctx.beginPath(); ctx.moveTo(x - 32, y - 28); ctx.lineTo(x, y - 28);
+      ctx.arc(x, y, 28, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x - 32, y + 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (type === 'OR' || type === 'NOR' || type === 'XOR') {
+      ctx.beginPath(); ctx.moveTo(x - 34, y - 28);
+      ctx.quadraticCurveTo(x + 8, y - 28, x + 32, y);
+      ctx.quadraticCurveTo(x + 8, y + 28, x - 34, y + 28);
+      ctx.quadraticCurveTo(x - 16, y, x - 34, y - 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (type === 'XOR') {
+        ctx.beginPath(); ctx.moveTo(x - 42, y - 28); ctx.quadraticCurveTo(x - 24, y, x - 42, y + 28); ctx.stroke();
+      }
+    } else if (type === 'NOT') {
+      ctx.beginPath(); ctx.moveTo(x - 28, y - 26); ctx.lineTo(x + 22, y); ctx.lineTo(x - 28, y + 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    if (type === 'NOT' || type === 'NAND' || type === 'NOR') {
+      const bx = type === 'NOT' ? x + 28 : x + 36;
+      ctx.fillStyle = '#071022';
+      ctx.beginPath(); ctx.arc(bx, y, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawP6(dt) {
+    const c = document.getElementById('cP6'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    if (p6Auto) {
+      p6AutoT += dt;
+      if (p6AutoT > 1.1) {
+        p6AutoT = 0;
+        const idx = (p6A * 2 + p6B + 1) % 4;
+        p6A = (idx >> 1) & 1; p6B = idx & 1;
+        updateP6Btns();
+      }
+    }
+    const gObj = GATES[p6Gate];
+    const Y = gObj.fn(p6A, p6B);
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // Left 62%: Circuit Diagram with Glowing Wires & Output Bulb
+    const gx = w * 0.31, gy = h * 0.50;
+    const wireA = p6A ? '#22c55e' : '#475569';
+    const wireB = p6B ? '#22c55e' : '#475569';
+    const wireY = Y ? '#facc15' : '#475569';
+
+    // Input wires
+    ctx.lineWidth = 4;
+    if (gObj.unary) {
+      ctx.strokeStyle = wireA; ctx.beginPath(); ctx.moveTo(46, gy); ctx.lineTo(gx - 28, gy); ctx.stroke();
+      drawSphere3D(ctx, 32, gy, 15, p6A ? '#86efac' : '#64748b', p6A ? '#15803d' : '#1e293b');
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.fillText(`A=${p6A}`, 18, gy + 4);
+    } else {
+      ctx.strokeStyle = wireA; ctx.beginPath(); ctx.moveTo(46, gy - 14); ctx.lineTo(gx - 28, gy - 14); ctx.stroke();
+      ctx.strokeStyle = wireB; ctx.beginPath(); ctx.moveTo(46, gy + 14); ctx.lineTo(gx - 28, gy + 14); ctx.stroke();
+      drawSphere3D(ctx, 32, gy - 16, 15, p6A ? '#86efac' : '#64748b', p6A ? '#15803d' : '#1e293b');
+      drawSphere3D(ctx, 32, gy + 18, 15, p6B ? '#86efac' : '#64748b', p6B ? '#15803d' : '#1e293b');
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`A=${p6A}`, 20, gy - 12); ctx.fillText(`B=${p6B}`, 20, gy + 22);
+    }
+
+    // Output wire & 3D LED Bulb
+    const outX = gx + (['NOT', 'NAND', 'NOR'].includes(p6Gate) ? 42 : 32);
+    const bulbX = w * 0.56;
+    ctx.strokeStyle = wireY; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(outX, gy); ctx.lineTo(bulbX - 18, gy); ctx.stroke();
+    drawGateSymbol(ctx, p6Gate, gx, gy, Y === 1);
+
+    if (Y === 1) {
+      const rg = ctx.createRadialGradient(bulbX, gy, 4, bulbX, gy, 42);
+      rg.addColorStop(0, 'rgba(250,204,21,0.85)'); rg.addColorStop(1, 'rgba(250,204,21,0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(bulbX, gy, 42, 0, Math.PI * 2); ctx.fill();
+    }
+    drawSphere3D(ctx, bulbX, gy, 18, Y ? '#fef08a' : '#475569', Y ? '#eab308' : '#1e293b');
+    ctx.fillStyle = Y ? '#0f172a' : '#cbd5e1'; ctx.font = 'bold 13px Plus Jakarta Sans';
+    ctx.fillText(`Y=${Y}`, bulbX - 12, gy + 5);
+
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Plus Jakarta Sans';
+    ctx.fillText(`${p6Gate} Gate  (${gObj.expr})`, 20, 30);
+    ctx.fillStyle = Y ? '#4ade80' : '#f87171'; ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillText(Y ? '💡 OUTPUT = 1 (HIGH / 5 V)' : '⚫ OUTPUT = 0 (LOW / 0 V)', 20, h - 20);
+
+    // Right 34%: Live Highlighted Truth Table
+    const tx = w * 0.66, ty = 22, tw = w - tx - 10, th = h - 44;
+    ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(tx, ty, tw, th);
+    ctx.strokeStyle = 'rgba(56,189,248,0.4)'; ctx.strokeRect(tx, ty, tw, th);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('सत्यता सारणी (Live)', tx + 10, ty + 20);
+    const rows = gObj.unary ? [[0, 0, gObj.fn(0)], [1, 0, gObj.fn(1)]] : [[0, 0, gObj.fn(0, 0)], [0, 1, gObj.fn(0, 1)], [1, 0, gObj.fn(1, 0)], [1, 1, gObj.fn(1, 1)]];
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(gObj.unary ? '  A       Y' : ' A    B    Y', tx + 14, ty + 44);
+    rows.forEach((r, i) => {
+      const ry = ty + 68 + i * 36;
+      const active = gObj.unary ? (r[0] === p6A) : (r[0] === p6A && r[1] === p6B);
+      if (active) {
+        ctx.fillStyle = 'rgba(14,165,233,0.32)'; ctx.fillRect(tx + 6, ry - 18, tw - 12, 28);
+        ctx.strokeStyle = '#38bdf8'; ctx.strokeRect(tx + 6, ry - 18, tw - 12, 28);
+      }
+      ctx.fillStyle = active ? '#fef08a' : '#e2e8f0'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(gObj.unary ? `  ${r[0]}       ${r[2]}` : ` ${r[0]}    ${r[1]}    ${r[2]}`, tx + 14, ry);
+    });
+
+    const rEl = document.getElementById('p6Readout');
+    if (rEl) rEl.innerHTML = `<span class="sim-badge">गेट: <b>${p6Gate} (${gObj.expr})</b></span><span class="sim-badge">निवेश: <b>${gObj.unary ? 'A=' + p6A : `A=${p6A}, B=${p6B}`}</b></span><span class="sim-badge">निर्गत Y: <b>${Y}</b></span>`;
+  }
+
+  // ===================== LAB 8: 3D DIODE, ZENER & BUBBLE GATE SOLVER =====================
+  let p8Mode = 'diode', p8A = 0, p8B = 1, p8CType = 0;
+  function setP8Mode(m, btn) {
+    p8Mode = m;
+    document.querySelectorAll('#p8ModeBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('p8CtrlDiode').style.display = m === 'diode' ? 'block' : 'none';
+    document.getElementById('p8CtrlZener').style.display = m === 'zener' ? 'block' : 'none';
+    document.getElementById('p8CtrlCombo').style.display = m === 'combo' ? 'block' : 'none';
+    playSemiSfx('click');
+    drawP8();
+  }
+  function drawP8() {
+    const c = document.getElementById('cP8'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+    const rEl = document.getElementById('p8Readout');
+
+    if (p8Mode === 'diode') {
+      const V = +document.getElementById('p8V').value;
+      const R = +document.getElementById('p8R').value;
+      document.getElementById('p8VVal').textContent = V.toFixed(1) + ' V';
+      document.getElementById('p8RVal').textContent = R + ' Ω';
+      const fwd = V > 0.7;
+      const I = fwd ? ((V - 0.7) / R) * 1000 : 0;
+
+      ctx.strokeStyle = fwd ? '#22c55e' : '#ef4444'; ctx.lineWidth = 3;
+      ctx.strokeRect(42, 46, w - 84, h - 92);
+      // Diode symbol top
+      ctx.fillStyle = fwd ? '#22c55e' : '#ef4444';
+      ctx.beginPath(); ctx.moveTo(w * 0.45, 34); ctx.lineTo(w * 0.45, 58); ctx.lineTo(w * 0.53, 46); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(w * 0.53, 34); ctx.lineTo(w * 0.53, 58); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`Si Diode (0.7 V)`, w * 0.39, 26);
+      ctx.fillText(`V = ${V.toFixed(1)} V | R = ${R} Ω`, w * 0.34, h - 18);
+      ctx.fillStyle = fwd ? '#4ade80' : '#f87171'; ctx.font = 'bold 15px Plus Jakarta Sans';
+      ctx.fillText(fwd ? `I = (${V.toFixed(1)} − 0.7)/${R} = ${I.toFixed(2)} mA ✅` : (V < 0 ? '❌ पश्च बायस ⇒ I ≈ 0 mA' : '⚠️ V ≤ 0.7 V ⇒ I = 0 mA'), 64, h / 2 + 6);
+      if (rEl) rEl.innerHTML = `<span class="sim-badge">स्थिति: <b>${fwd ? 'अग्र चालन ON' : 'OFF (0 mA)'}</b></span><span class="sim-badge">धारा I: <b>${I.toFixed(2)} mA</b></span>`;
+    } else if (p8Mode === 'zener') {
+      const Vin = +document.getElementById('p8ZV').value;
+      const RL = +document.getElementById('p8ZL').value;
+      document.getElementById('p8ZVVal').textContent = Vin + ' V';
+      document.getElementById('p8ZLVal').textContent = RL + ' Ω';
+      const Vz = 10, Rs = 250;
+      const reg = Vin >= Vz;
+      const Vout = reg ? Vz : Vin * RL / (Rs + RL);
+      const Is = (Vin - Vout) / Rs * 1000;
+      const IL = Vout / RL * 1000;
+      const Iz = Math.max(0, Is - IL);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(`🛡️ Zener Voltage Regulator Audit (V_Z = 10 V, R_S = 250 Ω)`, 20, 32);
+      const bars = [['I_S (कुल)', Is, '#f59e0b'], ['I_L (लोड)', IL, '#22c55e'], ['I_Z (जेनर)', Iz, '#38bdf8']];
+      bars.forEach(([lbl, val, col], idx) => {
+        const y = 66 + idx * 46;
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText(lbl, 24, y + 16);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(105, y, w - 195, 22);
+        ctx.fillStyle = col; ctx.fillRect(105, y, Math.min(1, val / 45) * (w - 195), 22);
+        ctx.fillStyle = '#fef08a'; ctx.fillText(`${val.toFixed(1)} mA`, w - 82, y + 16);
+      });
+      ctx.fillStyle = reg ? '#4ade80' : '#f87171'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(reg ? `✅ V_out = 10.0 V नियत | I_S = I_L + I_Z (${Is.toFixed(1)} = ${IL.toFixed(1)} + ${Iz.toFixed(1)})` : `⚠️ V_in < 10 V (Regulator OFF, V_out = ${Vout.toFixed(1)} V)`, 22, h - 18);
+      if (rEl) rEl.innerHTML = `<span class="sim-badge">I_S: <b>${Is.toFixed(1)} mA</b></span><span class="sim-badge">I_L: <b>${IL.toFixed(1)} mA</b></span><span class="sim-badge">I_Z: <b>${Iz.toFixed(1)} mA</b></span>`;
+    } else {
+      document.getElementById('p8CA').textContent = `A = ${p8A}`;
+      document.getElementById('p8CB').textContent = `B = ${p8B}`;
+      const combos = [
+        { name: '2 NAND Gates (= AND!)', expr: 'Y = ((A·B)̄)̄ = A · B', y: (p8A & p8B) },
+        { name: 'NOT(A), NOT(B) → NOR (= AND!)', expr: 'Y = (Ā + B̄)̄ = A · B', y: (p8A & p8B) },
+        { name: 'NOT(A), NOT(B) → NAND (= OR!)', expr: 'Y = (Ā · B̄)̄ = A + B', y: (p8A | p8B) }
+      ];
+      const cur = combos[p8CType];
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(`🧩 ${cur.name}`, 22, 36);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`De Morgan: ${cur.expr}`, 22, 66);
+      drawSphere3D(ctx, 64, 132, 20, p8A ? '#86efac' : '#64748b', p8A ? '#15803d' : '#1e293b');
+      drawSphere3D(ctx, 134, 132, 20, p8B ? '#86efac' : '#64748b', p8B ? '#15803d' : '#1e293b');
+      drawSphere3D(ctx, w - 76, 132, 24, cur.y ? '#fef08a' : '#475569', cur.y ? '#eab308' : '#1e293b');
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`A=${p8A}`, 50, 136); ctx.fillText(`B=${p8B}`, 120, 136);
+      ctx.fillStyle = cur.y ? '#0f172a' : '#e2e8f0'; ctx.fillText(`Y=${cur.y}`, w - 90, 137);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(164, 132); ctx.lineTo(w - 112, 132); ctx.stroke();
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText('→ De Morgan Bubble-Push Verified! ✅', 22, h - 22);
+      if (rEl) rEl.innerHTML = `<span class="sim-badge">परिपथ: <b>${cur.name}</b></span><span class="sim-badge">निर्गत Y: <b>${cur.y}</b></span>`;
+    }
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastT = performance.now();
+  function animLoop(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    const s = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (s === 0) drawP1(dt);
+    else if (s === 1) drawP2(dt);
+    else if (s === 2) drawP3(dt);
+    else if (s === 3) drawP4(dt);
+    else if (s === 4) drawP5(dt);
+    else if (s === 5) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch14QuizData = [
+    { q: "परम शून्य ताप (T = 0 K) पर शुद्ध (नैज) अर्धचालक किसकी भाँति व्यवहार करता है? [Bihar Board #1 VVI]", opts: ["अतिचालक", "उत्कृष्ट चालक", "पूर्ण कुचालक (Insulator)", "लौहचुंबकीय"], ans: 2, exp: "0 K पर कोई ऊष्मीय ऊर्जा न होने से चालन बैंड (CB) पूर्णतः रिक्त रहता है, अतः अर्धचालक पूर्ण कुचालक होता है।" },
+    { q: "n-प्रकार अर्धचालक बनाने के लिए शुद्ध सिलिकॉन में किस प्रकार की अशुद्धि मिलाई जाती है? [Bihar Board VVI]", opts: ["त्रिसंयोजी (B, Al)", "पंचसंयोजी दाता (P, As, Sb)", "द्विसंयोजी", "अक्रिय गैस"], ans: 1, exp: "पंचसंयोजी दाता अशुद्धि (Group-15: P, As, Sb) का 5वाँ इलेक्ट्रॉन मुक्त होकर n-प्रकार अर्धचालक बनाता है।" },
+    { q: "n-प्रकार तथा p-प्रकार अर्धचालक क्रिस्टल पर समग्र विद्युत आवेश कितना होता है? [NEET / Board Trap]", opts: ["n-प्रकार ऋणावेशित, p-प्रकार धनावेशित", "दोनों धनावेशित", "दोनों ऋणावेशित", "दोनों पूर्णतः विद्युततः उदासीन (शून्य)"], ans: 3, exp: "उदासीन शुद्ध क्रिस्टल में उदासीन अशुद्धि परमाणु मिलाए जाते हैं, अतः दोनों समग्र रूप से विद्युततः उदासीन रहते हैं!" },
+    { q: "ताप बढ़ाने पर अर्धचालक की विद्युत प्रतिरोधकता (ρ) तथा चालकता (σ) पर क्या प्रभाव पड़ता है? [Board VVI]", opts: ["ρ बढ़ती है, σ घटती है", "ρ घटती है, σ बढ़ती है", "दोनों नियत रहती हैं", "दोनों शून्य हो जाती हैं"], ans: 1, exp: "ताप बढ़ने से अधिक सहसंयोजक बंध टूटते हैं और वाहक संख्या बढ़ती है, अतः प्रतिरोधकता घटती है (α < 0) और चालकता बढ़ती है।" },
+    { q: "p-n संधि डायोड को अग्र बायस (Forward Bias) करने पर अवक्षय परत (Depletion Layer) की चौड़ाई:", opts: ["बढ़ जाती है", "घट जाती (पतली हो जाती) है", "अपरिवर्तित रहती है", "अनंत हो जाती है"], ans: 1, exp: "अग्र बायस (p→+, n→−) में बाह्य विभव प्राचीर विभव का विरोध करता है जिससे अवक्षय परत पतली हो जाती है और mA धारा बहती है।" },
+    { q: "50 Hz आवृत्ति की AC को पूर्ण-तरंग दिष्टकारी (Full-Wave Rectifier) में देने पर निर्गत DC की मूल ऊर्मिका आवृत्ति होगी: [Bihar Board #1 VVI]", opts: ["25 Hz", "50 Hz", "100 Hz", "200 Hz"], ans: 2, exp: "पूर्ण-तरंग दिष्टकारी दोनों अर्ध-चक्रों को एक ही दिशा में बदलता है, अतः f_out = 2 f_in = 2 × 50 = 100 Hz!" },
+    { q: "वोल्टता नियंत्रक (Voltage Regulator) के रूप में जेनर डायोड को किस बायस में जोड़ा जाता है? [NCERT / Board VVI]", opts: ["अग्र बायस", "पश्च बायस (भंजन क्षेत्र में)", "शून्य बायस", "केवल AC में"], ans: 1, exp: "अत्यधिक मादित जेनर डायोड पश्च बायस के भंजन क्षेत्र में V_out = V_Z नियत बनाए रखता है।" },
+    { q: "प्रकाश उत्सर्जक डायोड (LED) तथा सौर सेल (Solar Cell) क्रमशः किस बायस में कार्य करते हैं? [NEET VVI]", opts: ["पश्च व अग्र", "अग्र व पश्च", "अग्र व शून्य बायस", "दोनों पश्च बायस"], ans: 2, exp: "LED हमेशा अग्र बायस (Forward Bias) में तथा सौर सेल बिना किसी बाह्य बैटरी के शून्य बायस (4th Quadrant) में कार्य करती है।" },
+    { q: "निम्नलिखित में से किन लॉजिक गेटों को 'सार्वत्रिक गेट (Universal Gates)' कहा जाता है? [Bihar Board #1 VVI]", opts: ["OR तथा AND", "AND तथा NOT", "NAND तथा NOR", "OR तथा XOR"], ans: 2, exp: "केवल NAND या केवल NOR गेटों से सभी मूल गेट (NOT, AND, OR) बनाए जा सकते हैं, अतः इन्हें सार्वत्रिक गेट कहते हैं।" },
+    { q: "NAND गेट के लिए सही बूलियन व्यंजक (Boolean Expression) है: [Bihar Board VVI]", opts: ["Y = A + B", "Y = A · B", "Y = (A + B)̄", "Y = (A · B)̄"], ans: 3, exp: "NAND = AND + NOT, अतः Y = (A · B)̄ — केवल (A=1, B=1) पर निर्गत 0, शेष सभी पर 1 होता है!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  updateP6Btns();
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch14Quiz', c12Ch14QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

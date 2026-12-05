@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 4: गतिमान आवेश और चुंबकत्व (Moving Charges &amp; Magnetism) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 60px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(6,182,212,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #06b6d4; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .drag-hint {
+    font-size: 0.72rem; color: #38bdf8; font-weight: 700;
+    background: rgba(56,189,248,0.16); padding: 2px 8px; border-radius: 999px;
+  }
+
+  .bat-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px;
+  }
+  .bat-table th, .bat-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: center;
+  }
+  .bat-table th { background: rgba(6,182,212,0.16); color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#38bdf8">🧲 गतिमान आवेश और चुंबकत्व (Moving Charges &amp; Magnetism — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: LORENTZ FORCE, CIRCULAR & HELICAL MOTION ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: लॉरेंज बल व हेलिक्स">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: लॉरेंज बल, वृत्तीय व हेलिकल पथ तथा वेग वरणकर्ता (Lorentz Force &amp; Helical Path)</h2>
+        <div class="en-sub">Oersted Experiment • Lorentz Force F⃗ = q(E⃗ + v⃗ × B⃗) • r = mv/qB • T = 2πm/qB • Pitch p = v cosθ·T • Velocity Selector v = E/B</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F⃗ = q(E⃗ + v⃗×B⃗) | r = mv/qB | T = 2πm/qB (v से स्वतंत्र!) | W_mag = 0 | v = E/B</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="4.1 ओर्स्टेड प्रयोग (1820), चुंबकीय क्षेत्र B⃗ (SI: टेस्ला T, 1 T = 10⁴ G) तथा लॉरेंज बल F⃗ = q(E⃗ + v⃗ × B⃗)" data-subtopic-id="c12_4_1">
+            <span class="box-tag">🧲 ओर्स्टेड प्रयोग व लॉरेंज बल (Lorentz Force) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F⃗ = qE⃗ + q(v⃗ × B⃗) &nbsp;|&nbsp; F_m = qvB sinθ &nbsp;|&nbsp; 1 T = 10⁴ Gauss</div>
+            <ul>
+              <li><strong>ओर्स्टेड की खोज (1820):</strong> गतिमान आवेश या विद्युत धारा अपने चारों ओर <strong>चुंबकीय क्षेत्र ($\vec{B}$)</strong> उत्पन्न करती है — स्थिर आवेश केवल विद्युत क्षेत्र ($\vec{E}$) बनाता है!</li>
+              <li><strong>चुंबकीय बल ($\vec{F}_m = q(\vec{v} \times \vec{B})$):</strong> इसकी दिशा सदैव $\vec{v}$ और $\vec{B}$ दोनों के <strong>लंबवत</strong> होती है। चूंकि $\vec{F}_m \perp \vec{v}$, अतः <strong>चुंबकीय बल द्वारा किया गया कार्य सदैव शून्य ($W = 0$)</strong> होता है — यह केवल दिशा बदलता है, <strong>चाल ($v$) व गतिज ऊर्जा ($KE$) नहीं बदलता!</strong></li>
+              <li><strong>बल कब शून्य होगा?</strong> (i) $q = 0$ (न्यूट्रॉन), (ii) $v = 0$ (स्थिर आवेश), (iii) $\theta = 0^\circ$ या $180^\circ$ ($\vec{v} \parallel \vec{B}$)।</li>
+              <li><strong>मात्रक व विमा:</strong> $B$ का SI मात्रक <strong>टेस्ला ($\text{T} = \text{N A}^{-1}\text{m}^{-1} = \text{Wb/m}^2$)</strong>, CGS मात्रक गॉस ($1\text{ T} = 10^4\text{ G}$), विमा <strong>$[\text{M T}^{-2}\text{A}^{-1}]$</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Lorentz Force:</strong> Moving charges produce magnetic field $\vec{B}$. Total force $\vec{F} = q\vec{E} + q(\vec{v}\times\vec{B})$. Since $\vec{F}_m \perp \vec{v}$, work done by magnetic force is always zero ($W = 0$), so speed and KE remain unchanged!</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.2 चुंबकीय क्षेत्र में आवेश की गति: वृत्तीय पथ (r = mv/qB, T = 2πm/qB — वेग से स्वतंत्र!) व हेलिकल पथ (पिच p = v cosθ · T)" data-subtopic-id="c12_4_2">
+            <span class="box-tag">🌀 वृत्तीय व हेलिकल पथ (Circular &amp; Helical Path — VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">r = mv / qB &nbsp;|&nbsp; T = 2πm / qB &nbsp;|&nbsp; f = qB / 2πm &nbsp;|&nbsp; p = v cosθ · T</div>
+            <ul>
+              <li><strong>लंबवत प्रवेश ($\theta = 90^\circ$):</strong> चुंबकीय बल अभिकेंद्र बल प्रदान करता है: $qvB = mv^2/r \Rightarrow r = mv/(qB) = \sqrt{2mK}/(qB)$।</li>
+              <li><strong>बोर्ड/NEET गोल्डन तथ्य:</strong> आवर्तकाल $T = 2\pi m/(qB)$ और साइक्लोट्रॉन आवृत्ति $f = qB/(2\pi m)$ <strong>कण के वेग ($v$) व त्रिज्या ($r$) से पूर्णतः स्वतंत्र</strong> होती है!</li>
+              <li><strong>तिरछा प्रवेश ($0^\circ < \theta < 90^\circ$):</strong> $v_\perp = v\sin\theta$ वृत्त बनाता है ($r = mv\sin\theta / qB$) और $v_\parallel = v\cos\theta$ आगे बढ़ाता है $\Rightarrow$ <strong>कुंडलिनी (Helical Path)</strong>। एक चक्कर की क्षैतिज दूरी = <strong>पिच ($p = v\cos\theta \cdot T$)</strong>।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 110 60">
+                  <line x1="12" y1="30" x2="98" y2="30" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+                  <circle cx="30" cy="30" r="8" fill="#ef4444"/><text x="30" y="33" fill="#fff" font-size="9" text-anchor="middle">+q</text>
+                  <line x1="38" y1="30" x2="82" y2="30" stroke="#fbbf24" stroke-width="2.5"/>
+                  <polygon points="82,26 90,30 82,34" fill="#fbbf24"/>
+                </svg>
+                <strong>θ = 0° / 180°</strong>सीधी रेखा (F = 0)
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 60">
+                  <circle cx="55" cy="30" r="21" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                  <circle cx="34" cy="30" r="6" fill="#ef4444"/><line x1="34" y1="30" x2="55" y2="30" stroke="#c084fc" stroke-width="2"/>
+                  <text x="55" y="33" fill="#94a3b8" font-size="9" text-anchor="middle">⊗ B</text>
+                </svg>
+                <strong>θ = 90° (वृत्त)</strong>r = mv / qB
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 60">
+                  <path d="M12,30 C22,6 34,6 40,30 C46,54 58,54 64,30 C70,6 82,6 88,30 C92,46 98,46 102,30" fill="none" stroke="#f97316" stroke-width="2.5"/>
+                  <line x1="10" y1="30" x2="104" y2="30" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2"/>
+                </svg>
+                <strong>0° &lt; θ &lt; 90°</strong>हेलिक्स (पिच p)
+              </div>
+            </div>
+            <div class="en-block"><strong>Circular &amp; Helical Motion:</strong> For $\theta = 90^\circ$, $r = mv/qB$ and $T = 2\pi m/qB$ (independent of speed $v$!). For acute $\theta$, path is a helix with $r = mv\sin\theta / qB$ and pitch $p = (v\cos\theta)T$.</div>
+          </div>
+
+          <div class="box" data-subtopic="4.3 धारावाही चालक पर चुंबकीय बल (F⃗ = I(L⃗ × B⃗) = BIL sinθ) तथा वेग वरणकर्ता (Velocity Selector: v = E/B) व साइक्लोट्रॉन" data-subtopic-id="c12_4_3">
+            <span class="box-tag">🎯 धारावाही तार पर बल व वेग वरणकर्ता (Velocity Selector) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F⃗ = I(L⃗ × B⃗) = BIL sinθ &nbsp;|&nbsp; Velocity Selector: v = E / B</div>
+            <ul>
+              <li><strong>धारावाही चालक पर बल:</strong> $N = nAL$ इलेक्ट्रॉनों पर कुल बल $F = (nAL)e v_d B\sin\theta = BIL\sin\theta$।</li>
+              <li><strong>वेग वरणकर्ता ($\vec{E} \perp \vec{B} \perp \vec{v}$):</strong> जब विद्युत बल = चुंबकीय बल ($qE = qvB$), तब केवल $v = E/B$ वेग वाले कण बिना विचलित हुए सीधे निकलते हैं (J.J. Thomson के $e/m$ प्रयोग में प्रयुक्त)।</li>
+              <li><strong>साइक्लोट्रॉन (Cyclotron):</strong> अनुनाद शर्त $f_{\text{AC}} = f_c = qB/(2\pi m)$ द्वारा भारी धनावेशित कणों ($p^+, d^+, \alpha$) को त्वरित करता है। <strong>इलेक्ट्रॉन</strong> को त्वरित नहीं कर सकता (अति-अल्प द्रव्यमान ⇒ सापेक्षिक द्रव्यमान वृद्धि से अनुनाद टूट जाता है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Force on Wire &amp; Velocity Selector:</strong> $\vec{F} = I(\vec{L}\times\vec{B})$. In crossed $\vec{E}\perp\vec{B}$, particles with $v = E/B$ pass undeflected. Cyclotron accelerates heavy ions ($f = qB/2\pi m$), not electrons or neutrons.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 1 Notes):</strong> लॉरेंज बल का सूत्र, $B$ का मात्रक (टेस्ला व गॉस) व विमा $[\text{M T}^{-2}\text{A}^{-1}]$, $r = mv/qB$ तथा $T = 2\pi m/qB$ का निगमन व वेग वरणकर्ता $v = E/B$।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            1) चुंबकीय क्षेत्र में गतिमान आवेश की गतिज ऊर्जा क्यों नहीं बदलती? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">चूंकि $\vec{F}_m = q(\vec{v}\times\vec{B})$ सदैव $\vec{v}$ के लंबवत होता है, अतः कार्य $W = \vec{F}_m\cdot d\vec{r} = 0$ ⇒ कार्य-ऊर्जा प्रमेय से $\Delta KE = 0$ (केवल दिशा बदलती है)।</div><br>
+            2) यदि प्रोटॉन का वेग दोगुना कर दें तो वृत्तीय पथ की त्रिज्या $r$ व आवर्तकाल $T$ पर क्या प्रभाव पड़ेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$r = mv/qB \propto v$ ⇒ त्रिज्या <strong>दोगुनी ($2r$)</strong> हो जाएगी, लेकिन $T = 2\pi m/qB$ वेग से स्वतंत्र है ⇒ <strong>आवर्तकाल अपरिवर्तित</strong> रहेगा!</div>
+          </div>
+          <div class="visual-notes-zone" data-zone="slide_0"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🌀 3D Lorentz Force, Helical Path &amp; Velocity Selector</h3>
+              <div class="sim-badges"><span class="drag-hint">✋ Drag 3D Helix</span></div>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p1m_circ" onclick="setP1Mode('circ',this)">⭕ Circular (90°)</button>
+              <button class="pbtn" id="p1m_helix" onclick="setP1Mode('helix',this)">🧬 3D Helix (θ)</button>
+              <button class="pbtn" id="p1m_vel" onclick="setP1Mode('vel',this)">🎯 Vel. Selector</button>
+            </div>
+            <div class="preset-row" style="margin-top:4px">
+              <button class="pbtn active" id="p1p_p" onclick="setP1Part('p',this)">🔴 p⁺ (+e, 1u)</button>
+              <button class="pbtn" id="p1p_e" onclick="setP1Part('e',this)">🔵 e⁻ (−e)</button>
+              <button class="pbtn" id="p1p_a" onclick="setP1Part('a',this)">🟠 α²⁺ (+2e, 4u)</button>
+              <button class="p1p_n pbtn" id="p1p_n" onclick="setP1Part('n',this)">⚪ n⁰ (0)</button>
+            </div>
+            <canvas id="p1Cv" class="sim-cv" style="height:245px;cursor:grab"></canvas>
+            <div class="sim-ctrl">
+              <label>वेग v: <b id="p1VVal">5.0</b> ×10⁶ m/s <input type="range" id="p1V" min="2" max="10" step="0.5" value="5" oninput="updP1()"></label>
+              <label>चुंबकीय क्षेत्र B: <b id="p1BVal">1.0</b> T <input type="range" id="p1B" min="0.4" max="2.5" step="0.1" value="1.0" oninput="updP1()"></label>
+              <label id="p1AngWrap">कोण θ: <b id="p1AngVal">60</b>° <input type="range" id="p1Ang" min="15" max="90" step="5" value="60" oninput="updP1()"></label>
+              <label id="p1EWrap" style="display:none">विद्युत क्षेत्र E: <b id="p1EVal">5.0</b> MV/m <input type="range" id="p1E" min="1" max="12" step="0.5" value="5" oninput="updP1()"></label>
+            </div>
+            <div class="sim-playbar">
+              <button class="pbtn" id="p1PlayBtn" onclick="toggleP1Play()">⏸ Pause</button>
+              <button class="pbtn" id="p1SlowBtn" onclick="toggleP1Slow()">🐢 1.0x</button>
+              <button class="pbtn" onclick="flipP1B()">🔄 Flip B (<span id="p1DirLbl">⊗</span>)</button>
+              <button class="pbtn" onclick="resetP1()">↺ Reset</button>
+            </div>
+            <div class="sim-readout" id="p1Out">r = 5.2 cm | T = 65.5 ns | W_mag = 0 J (Speed Constant!)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: BIOT-SAVART LAW & CIRCULAR LOOP ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: बायो-सावर्त नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: बायो-सावर्त नियम व वृत्ताकार धारावाही लूप का चुंबकीय क्षेत्र (Biot-Savart Law)</h2>
+        <div class="en-sub">Biot-Savart Law dB = (μ₀/4π)(I dl sinθ / r²) • Comparison with Coulomb's Law • Circular Loop Center &amp; Axis (5-Mark VVI)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: dB = (μ₀/4π)(I dl sinθ/r²) | Center: μ₀NI/2R | Axis: μ₀NIR² / 2(R²+x²)^(3/2)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.4 बायो-सावर्त नियम (dB = (μ₀/4π) · I dl sinθ / r² — 5-Mark VVI), सदिश रूप व μ₀/4π = 10⁻⁷ T·m/A, c = 1/√(μ₀ε₀)" data-subtopic-id="c12_4_4">
+            <span class="box-tag">📐 बायो-सावर्त नियम (Biot-Savart Law — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">dB = (μ₀ / 4π) · (I dl sinθ / r²) &nbsp;|&nbsp; dB⃗ = (μ₀ / 4π) · (I dl⃗ × r⃗ / r³)</div>
+            <ul>
+              <li><strong>कथन:</strong> किसी धारावाही अल्पांश $I d\vec{l}$ के कारण $r$ दूरी व $\theta$ कोण पर स्थित बिंदु $P$ पर चुंबकीय क्षेत्र $dB$: (i) $dB \propto I$, (ii) $dB \propto dl$, (iii) $dB \propto \sin\theta$, तथा (iv) $dB \propto 1/r^2$।</li>
+              <li><strong>नियतांक:</strong> निर्वात की चुंबकशीलता $\mu_0 = 4\pi \times 10^{-7}\text{ T m A}^{-1}$ (या $\text{N A}^{-2}$), अतः <strong>$\mu_0 / 4\pi = 10^{-7}\text{ T m A}^{-1}$</strong>।</li>
+              <li><strong>प्रकाश की चाल से जादुई संबंध (Board VVI):</strong> $c = 1/\sqrt{\mu_0 \varepsilon_0} = 3 \times 10^8\text{ m/s}$ (जहाँ $\varepsilon_0 = 8.854\times 10^{-12}$)!</li>
+              <li><strong>दिशा:</strong> $d\vec{l} \times \vec{r}$ के लंबवत — <strong>दक्षिण-हस्त अंगुष्ठ नियम (Right-Hand Thumb Rule)</strong> से ज्ञात होती है। तार के अक्ष पर ($\theta = 0^\circ$ या $180^\circ$) सदैव <strong>$dB = 0$</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Biot-Savart Law:</strong> $d\vec{B} = \frac{\mu_0}{4\pi}\frac{I d\vec{l}\times\vec{r}}{r^3}$ where $\mu_0/4\pi = 10^{-7}\text{ T m/A}$ and $c = 1/\sqrt{\mu_0\varepsilon_0}$. Along the wire axis ($\theta = 0^\circ$), $dB = 0$.</div>
+          </div>
+
+          <div class="box" data-subtopic="4.5 बायो-सावर्त नियम बनाम कूलॉम नियम की तुलना (4 मुख्य अंतर — 3-Mark VVI)" data-subtopic-id="c12_4_5">
+            <span class="box-tag">⚖️ बायो-सावर्त बनाम कूलॉम नियम (3-Mark Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="bat-table">
+              <tr><th>आधार</th><th>कूलॉम नियम ($d\vec{E}$)</th><th>बायो-सावर्त नियम ($d\vec{B}$)</th></tr>
+              <tr><td>स्रोत</td><td>अदिश आवेश $dq$</td><td>सदिश धारा-अल्पांश $I d\vec{l}$</td></tr>
+              <tr><td>दिशा</td><td>$\vec{r}$ की दिशा में (त्रिज्यीय)</td><td>$d\vec{l}$ व $\vec{r}$ दोनों के <strong>लंबवत</strong></td></tr>
+              <tr><td>कोण निर्भरता</td><td>$\theta$ पर निर्भर नहीं</td><td>$\sin\theta$ पर निर्भर ($\theta=0^\circ \Rightarrow 0$)</td></tr>
+              <tr><td>समानता</td><td colspan="2">दोनों व्युत्क्रम-वर्ग नियम ($1/r^2$), दीर्घ-परासी व अध्यारोपण सिद्धांत मानते हैं ✅</td></tr>
+            </table>
+            <div class="en-block"><strong>Comparison:</strong> Both obey $1/r^2$ and superposition. However, electrostatic source $dq$ is scalar and $\vec{E}\parallel\vec{r}$, whereas magnetic source $I d\vec{l}$ is vector, depends on $\sin\theta$, and $d\vec{B}\perp (d\vec{l}, \vec{r})$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.6 वृत्ताकार धारावाही लूप के केंद्र (B = μ₀NI/2R) व अक्ष पर चुंबकीय क्षेत्र (B = μ₀NIR² / 2(R²+x²)^(3/2) — 5-Mark Most VVI)" data-subtopic-id="c12_4_6">
+            <span class="box-tag">⭕ वृत्ताकार लूप के अक्ष व केंद्र पर क्षेत्र (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">B_axis = μ₀ N I R² / 2(R² + x²)^(3/2) &nbsp;|&nbsp; B_center = μ₀ N I / 2R &nbsp;|&nbsp; Arc: B = μ₀Iφ / 4πR</div>
+            <ul>
+              <li><strong>निगमन सारांश (5-Mark):</strong> $R$ त्रिज्या के लूप के अक्ष पर $x$ दूरी पर $d\vec{B}$ के लंबवत घटक ($dB\cos\alpha$) सममिति से निरस्त हो जाते हैं, जबकि अक्षीय घटक ($dB\sin\alpha$) जुड़ते हैं। $\sin\alpha = R/\sqrt{R^2+x^2}$ व $\oint dl = 2\pi R$ रखने पर $B = \mu_0 I R^2 / [2(R^2+x^2)^{3/2}]$।</li>
+              <li><strong>विशेष स्थितियाँ:</strong> (1) केंद्र पर ($x = 0$): $B_{\text{max}} = \mu_0 N I / 2R$। (2) बहुत दूर ($x \gg R$): $B \approx \frac{\mu_0}{4\pi}\frac{2m}{x^3}$ जहाँ $m = NIA$ (चुंबकीय द्विध्रुव!)।</li>
+              <li><strong>चाप शॉर्टकट (NEET VVI):</strong> केंद्र पर $\phi$ (रेडियन) कोण बनाने वाले चाप के लिए $B = \mu_0 I \phi / (4\pi R)$ (अर्धवृत्त $\phi=\pi \Rightarrow \mu_0 I/4R$, चतुर्थांश $\phi=\pi/2 \Rightarrow \mu_0 I/8R$)।</li>
+            </ul>
+            <div class="en-block"><strong>Circular Loop Axis:</strong> Vertical components cancel; horizontal components sum to $B = \mu_0 N I R^2 / [2(R^2+x^2)^{3/2}]$. At center ($x=0$), $B = \mu_0 N I / 2R$. For circular arc of angle $\phi$, $B = \mu_0 I \phi / 4\pi R$.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 2 Notes):</strong> बायो-सावर्त नियम का कथन, सदिश रूप, $\mu_0$ का मान, कूलॉम नियम से अंतर तालिका तथा वृत्ताकार लूप के अक्ष पर $B$ का 5-Mark निगमन।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            1) $c = 1/\sqrt{\mu_0\varepsilon_0}$ में $\mu_0$ व $\varepsilon_0$ के मान रखकर $c$ की गणना करें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$c = 1/\sqrt{(4\pi\times 10^{-7})(8.854\times 10^{-12})} = 1/\sqrt{1.1126\times 10^{-17}} \approx 3.0 \times 10^8\text{ m/s}$।</div><br>
+            2) यदि किसी वृत्ताकार लूप के अक्ष पर $x = R$ दूरी पर क्षेत्र $B_x$ हो, तो $B_{\text{center}} / B_x$ का अनुपात क्या होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$B_x = \frac{\mu_0 I R^2}{2(R^2+R^2)^{3/2}} = \frac{\mu_0 I}{2R \cdot 2\sqrt{2}} \Rightarrow B_{\text{center}} / B_x = 2\sqrt{2} \approx 2.83$!</div>
+          </div>
+          <div class="visual-notes-zone" data-zone="slide_1"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>📐 3D Biot-Savart &amp; Circular Loop Axial Field Lab</h3>
+              <div class="sim-badges"><span class="drag-hint">Live B–x Bell Curve</span></div>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" onclick="setP2Mode('loop',this)">⭕ Loop Axis + Graph</button>
+              <button class="pbtn" onclick="setP2Mode('bs',this)">📐 Biot-Savart (dl, θ)</button>
+              <button class="pbtn" onclick="setP2Mode('arc',this)">🌙 Arc Shortcut (φ)</button>
+            </div>
+            <canvas id="p2Cv" class="sim-cv" style="height:245px"></canvas>
+            <div class="sim-ctrl">
+              <label>धारा I: <b id="p2IVal">5.0</b> A <input type="range" id="p2I" min="1" max="15" step="0.5" value="5" oninput="drawP2()"></label>
+              <label>त्रिज्या R: <b id="p2RVal">10</b> cm <input type="range" id="p2R" min="4" max="20" step="1" value="10" oninput="drawP2()"></label>
+              <label id="p2XWrap">अक्ष दूरी x: <b id="p2XVal">0</b> cm <input type="range" id="p2X" min="-25" max="25" step="1" value="0" oninput="drawP2()"></label>
+              <label id="p2AngWrap" style="display:none">कोण θ / φ: <b id="p2AngVal">90</b>° <input type="range" id="p2Ang" min="0" max="360" step="15" value="90" oninput="drawP2()"></label>
+            </div>
+            <div class="sim-playbar">
+              <button class="pbtn" id="p2PlayBtn" onclick="toggleP2Play()">▶ Auto-Sweep x</button>
+              <button class="pbtn" onclick="setP2Preset(0)">🎯 x = 0 (Max)</button>
+              <button class="pbtn" onclick="setP2Preset(10)">📌 x = R (B₀/2√2)</button>
+              <button class="pbtn" onclick="flipP2I()">🔄 Flip I</button>
+            </div>
+            <div class="sim-readout" id="p2Out">B_center = 31.42 μT | B(x) = 31.42 μT (100% of Max)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: AMPERE'S CIRCUITAL LAW, SOLENOID & TOROID ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: ऐम्पियर नियम व परिनालिका">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: ऐम्पियर का परिपथीय नियम, सीधा तार, परिनालिका व टोरॉइड (Ampere's Law)</h2>
+        <div class="en-sub">Ampere's Circuital Law ∮B⃗·dl⃗ = μ₀I • Infinite Wire B = μ₀I/2πr • Solenoid B = μ₀nI • Toroid B = μ₀NI/2πr • Thick Wire Graph</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ∮B⃗·dl⃗ = μ₀I | Wire: μ₀I/2πr | Solenoid: μ₀nI (Ends: ½μ₀nI) | Toroid: μ₀NI/2πr</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.7 ऐम्पियर का परिपथीय नियम (∮ B⃗·dl⃗ = μ₀ I_enclosed — 5-Mark VVI) तथा अनंत सीधे तार का चुंबकीय क्षेत्र (B = μ₀I / 2πr)" data-subtopic-id="c12_4_7">
+            <span class="box-tag">🔁 ऐम्पियर का परिपथीय नियम व सीधा तार (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">∮ B⃗ · dl⃗ = μ₀ I_enclosed &nbsp;|&nbsp; सीधा तार: B = μ₀ I / 2πr</div>
+            <ul>
+              <li><strong>कथन (चुंबकत्व का गाउस नियम!):</strong> किसी बंद काल्पनिक पथ (ऐम्पियर लूप) के अनुदिश चुंबकीय क्षेत्र $\vec{B}$ का रेखीय समाकलन उस बंद पथ से घिरी कुल नेट धारा $I_{\text{in}}$ के $\mu_0$ गुना के बराबर होता है।</li>
+              <li><strong>अनंत सीधे धारावाही तार का क्षेत्र:</strong> $r$ त्रिज्या के वृत्ताकार ऐम्पियर लूप पर $\vec{B} \parallel d\vec{l}$ और $B$ नियत है:
+                $B \oint dl = \mu_0 I \Rightarrow B(2\pi r) = \mu_0 I \Rightarrow \mathbf{B = \mu_0 I / (2\pi r)}$ ($B \propto 1/r$)।</li>
+              <li><strong>अर्ध-अनंत सीधा तार (एक सिरे पर):</strong> $B = \mu_0 I / (4\pi r)$ (अनंत तार का ठीक आधा!)।</li>
+            </ul>
+            <div class="en-block"><strong>Ampere's Circuital Law:</strong> $\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enclosed}}$. For a long straight wire, $B(2\pi r) = \mu_0 I \Rightarrow B = \mu_0 I / (2\pi r)$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.8 लंबी परिनालिका (Solenoid: भीतर B = μ₀nI, सिरों पर ½μ₀nI — 5-Mark) व टोरॉइड (Toroid: भीतर B = μ₀NI/2πr, बाहर 0)" data-subtopic-id="c12_4_8">
+            <span class="box-tag">🌀 लंबी परिनालिका व टोरॉइड (Solenoid &amp; Toroid — 5-Mark!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">परिनालिका: B = μ₀ n I &nbsp;(n = N/L) &nbsp;|&nbsp; सिरों पर: B_end = ½ μ₀ n I &nbsp;|&nbsp; टोरॉइड: B = μ₀ N I / 2πr</div>
+            <ul>
+              <li><strong>लंबी परिनालिका (Solenoid):</strong> आयताकार ऐम्पियर लूप $abcd$ ($ab=l$) लेने पर: भीतर $B$ एकसमान व अक्ष के समांतर, बाहर $B \approx 0$ तथा लंबवत भुजाओं पर $\cos 90^\circ = 0$। अतः $Bl = \mu_0(nl)I \Rightarrow \mathbf{B = \mu_0 n I}$ (त्रिज्या $R$ से स्वतंत्र!)।</li>
+              <li><strong>नर्म लोहे का क्रोड डालने पर:</strong> $B = \mu_r \mu_0 n I$ (हज़ारों गुना प्रबल विद्युत चुंबक!)। सिरों पर $B_{\text{end}} = \frac{1}{2}\mu_0 n I$।</li>
+              <li><strong>टोरॉइड (अंतहीन परिनालिका — डोनट आकार):</strong>
+                (i) भीतर खोखले स्थान में ($r < r_1$): $I_{\text{in}} = 0 \Rightarrow \mathbf{B = 0}$।
+                (ii) क्रोड के भीतर ($r_1 < r < r_2$): $\mathbf{B = \mu_0 N I / (2\pi r) = \mu_0 n I}$।
+                (iii) बाहर ($r > r_2$): नेट धारा $+NI - NI = 0 \Rightarrow \mathbf{B = 0}$!</li>
+            </ul>
+            <div class="en-block"><strong>Solenoid &amp; Toroid:</strong> Inside a long solenoid, $B = \mu_0 n I$ (uniform, independent of radius) and $\frac{1}{2}\mu_0 n I$ at ends. For a toroid, $B = \mu_0 NI / 2\pi r$ inside the core, and $B = 0$ both in the inner empty space and outside!</div>
+          </div>
+
+          <div class="box" data-subtopic="4.9 ठोस बेलनाकार धारावाही तार के भीतर (B ∝ r) व बाहर (B ∝ 1/r) चुंबकीय क्षेत्र ग्राफ" data-subtopic-id="c12_4_9">
+            <span class="box-tag">📊 ठोस मोटे तार का $B$–$r$ ग्राफ (NEET / JEE Favorite!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">भीतर (r &lt; R): B = μ₀ I r / 2πR² &nbsp;(B ∝ r) &nbsp;|&nbsp; सतह (r = R): B_max = μ₀I/2πR &nbsp;|&nbsp; बाहर: B ∝ 1/r</div>
+            <ul>
+              <li><strong>ठोस तार (एकसमान धारा वितरण):</strong> भीतर $I_{\text{in}} = I(r^2/R^2) \Rightarrow B$ केंद्र ($r=0$) पर शून्य, सतह ($r=R$) तक रेखीय रूप से बढ़कर अधिकतम होता है, फिर बाहर $1/r$ के अनुसार घटता है।</li>
+              <li><strong>खोखला पाइप (Hollow Pipe):</strong> भीतर कोई धारा नहीं ($I_{\text{in}} = 0 \Rightarrow B_{\text{in}} = 0$), जबकि बाहर $B = \mu_0 I / (2\pi r)$।</li>
+            </ul>
+            <div class="en-block"><strong>Thick Cylindrical Wire:</strong> Inside solid wire ($r &lt; R$), $B \propto r$; maximum at surface $r = R$; outside ($r &gt; R$), $B \propto 1/r$. Inside a hollow cylindrical pipe, $B = 0$!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 3 Notes):</strong> ऐम्पियर नियम का कथन, सीधे तार, परिनालिका ($abcd$ लूप चित्र सहित 5-Mark) व टोरॉइड के सूत्र तथा ठोस तार का $B$–$r$ ग्राफ।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            1) एक लंबी परिनालिका के भीतर $B = 20\text{ mT}$ है। इसके एक सिरे (End) पर चुंबकीय क्षेत्र कितना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">सिरों पर $B_{\text{end}} = \frac{1}{2} B_{\text{center}} = \frac{1}{2} \times 20 = \mathbf{10\text{ mT}}$।</div><br>
+            2) टोरॉइड के बाहर चुंबकीय क्षेत्र शून्य क्यों होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">बाहरी ऐम्पियर लूप में प्रत्येक फेरा एक बार बाहर आता है ($+I$) और एक बार अंदर जाता है ($-I$), अतः कुल घिरी धारा $I_{\text{net}} = NI - NI = 0 \Rightarrow B = 0$।</div>
+          </div>
+          <div class="visual-notes-zone" data-zone="slide_2"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🌀 3D Ampere's Law: Wire, Solenoid &amp; Toroid Studio</h3>
+              <div class="sim-badges"><span class="drag-hint">Move Probe Inside/Out</span></div>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" onclick="setP3Mode('sol',this)">🌀 Solenoid</button>
+              <button class="pbtn" onclick="setP3Mode('tor',this)">🍩 Toroid</button>
+              <button class="pbtn" onclick="setP3Mode('thick',this)">📊 Thick Wire B–r</button>
+              <button class="pbtn" onclick="setP3Mode('wire',this)">┃ Straight Wire</button>
+            </div>
+            <canvas id="p3Cv" class="sim-cv" style="height:245px"></canvas>
+            <div class="sim-ctrl">
+              <label>धारा I: <b id="p3IVal">6.0</b> A <input type="range" id="p3I" min="1" max="15" step="0.5" value="6" oninput="drawP3()"></label>
+              <label>फेरे घनत्व n: <b id="p3NVal">1000</b> /m <input type="range" id="p3N" min="400" max="2500" step="100" value="1000" oninput="drawP3()"></label>
+              <label>प्रोब स्थिति: <b id="p3PosVal">Center</b> <input type="range" id="p3Pos" min="0" max="100" step="2" value="50" oninput="drawP3()"></label>
+            </div>
+            <div class="sim-playbar">
+              <button class="pbtn" id="p3CoreBtn" onclick="toggleP3Core()">🧲 Soft Iron: OFF</button>
+              <button class="pbtn" onclick="setP3Probe(50)">🎯 Center</button>
+              <button class="pbtn" onclick="setP3Probe(86)">📌 Edge / End</button>
+              <button class="pbtn" onclick="setP3Probe(15)">🌌 Outside</button>
+            </div>
+            <div class="sim-readout" id="p3Out">Solenoid Center: B = μ₀nI = 7.54 mT (Uniform Field Inside!)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: FORCE BETWEEN TWO PARALLEL CONDUCTORS & 1 AMPERE ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: दो समांतर तार बल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: दो समांतर धारावाही चालकों के बीच बल व 1 ऐम्पियर की परिभाषा (Parallel Wires)</h2>
+        <div class="en-sub">Force per Unit Length F/L = (μ₀/2π)(I₁I₂/d) • Same Currents Attract • Opposite Repel • Standard Definition of 1 Ampere</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F/L = (μ₀/2π)(I₁I₂/d) | Same → Attract | Opp → Repel | 1 A ⇒ 2×10⁻⁷ N/m</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.10 दो समांतर धारावाही चालकों के बीच चुंबकीय बल: F/L = (μ₀/2π)·(I₁I₂/d) — 5-Mark Most VVI" data-subtopic-id="c12_4_10">
+            <span class="box-tag">⚡ दो समांतर चालकों के बीच बल (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F / L = (μ₀ / 2π) · (I₁ I₂ / d) = 2 × 10⁻⁷ · (I₁ I₂ / d) &nbsp;N/m</div>
+            <ul>
+              <li><strong>5-Mark निगमन के 3 आसान चरण:</strong>
+                1) माना $d$ दूरी पर दो लंबे समांतर तारों में $I_1$ व $I_2$ धाराएँ बह रही हैं।<br>
+                2) पहले तार $I_1$ के कारण दूसरे तार पर चुंबकीय क्षेत्र: $B_1 = \mu_0 I_1 / (2\pi d)$ (कागज़ के तल के अंदर $\otimes$)।<br>
+                3) दूसरे तार की $L$ लंबाई पर बल: $F_{21} = I_2 L B_1 \sin 90^\circ = I_2 L \left(\frac{\mu_0 I_1}{2\pi d}\right) \Rightarrow \mathbf{\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}}$।</li>
+              <li><strong>न्यूटन का तृतीय नियम:</strong> तार 2 भी तार 1 पर ठीक बराबर व विपरीत बल लगाता है ($\vec{F}_{12} = -\vec{F}_{21}$), चाहे $I_1 \ne I_2$ हो!</li>
+            </ul>
+            <div class="en-block"><strong>Force Between Parallel Conductors:</strong> Wire 1 produces $B_1 = \mu_0 I_1 / 2\pi d$ at wire 2. Force on length $L$ of wire 2 is $F = I_2 L B_1 \Rightarrow F/L = (\mu_0 / 2\pi)(I_1 I_2 / d)$.</div>
+          </div>
+
+          <div class="box" data-subtopic="4.11 समान दिशा में धाराएँ → आकर्षण, विपरीत दिशा → प्रतिकर्षण (फ्लेमिंग वाम-हस्त नियम द्वारा सत्यापन)" data-subtopic-id="c12_4_11">
+            <span class="box-tag">🧲 आकर्षण बनाम प्रतिकर्षण (Attract vs Repel) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>समान दिशा में धाराएँ (Parallel Currents):</strong> दोनों तार एक-दूसरे को <strong>आकर्षित (Attract)</strong> करते हैं (क्योंकि बीच के क्षेत्र में $B_1$ व $B_2$ विपरीत होकर घटते हैं, जबकि बाहर जुड़कर अंदर धकेलते हैं)।</li>
+              <li><strong>विपरीत दिशा में धाराएँ (Antiparallel Currents):</strong> दोनों तार एक-दूसरे को <strong>प्रतिकर्षित (Repel)</strong> करते हैं!</li>
+              <li><strong>🔥 बोर्ड/NEET महा-ट्रैप:</strong> <strong>दो समांतर तारों</strong> में समान धाराएँ <strong>आकर्षित</strong> होती हैं, पर <strong>दो समांतर इलेक्ट्रॉन (या प्रोटॉन) पुंज</strong> निर्वात में <strong>प्रतिकर्षित</strong> होते हैं — क्योंकि उनके बीच स्थिरवैद्युत प्रतिकर्षण बल ($F_e$) चुंबकीय आकर्षण ($F_m$) से बहुत बड़ा ($F_e/F_m = c^2/v^2 \gg 1$) होता है! (तार विद्युततः उदासीन होता है, अतः तार में $F_e = 0$)।</li>
+            </ul>
+            <div class="en-block"><strong>Attract vs Repel:</strong> Parallel currents attract; antiparallel currents repel. Trap: Two parallel electron beams in vacuum repel because electrostatic repulsion overwhelms magnetic attraction ($F_e/F_m = c^2/v^2$).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.12 1 ऐम्पियर (1 A) की मानक SI परिभाषा: 1 m दूरी पर 2×10⁻⁷ N/m बल (Board 2-Mark VVI)" data-subtopic-id="c12_4_12">
+            <span class="box-tag">📏 1 ऐम्पियर (1 A) की मानक SI परिभाषा (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I₁ = I₂ = 1 A, &nbsp;d = 1 m &nbsp;⇒&nbsp; F / L = 2 × 10⁻⁷ N/m</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> "<strong>1 ऐम्पियर</strong> वह नियत विद्युत धारा है जो निर्वात में परस्पर <strong>1 मीटर</strong> की दूरी पर रखे दो अनंत लंबे, सीधे व नगण्य अनुप्रस्थ काट वाले समांतर चालकों में प्रवाहित होने पर, प्रत्येक चालक की प्रति एकांक लंबाई पर <strong>$2 \times 10^{-7}\text{ N/m}$</strong> का बल उत्पन्न करती है।"</li>
+              <li><strong>हवा में लटकता तार (Levitating Wire):</strong> यदि नीचे के तार से $d$ दूरी ऊपर दूसरा तार हवा में संतुलित हो: $\frac{F}{L} = \frac{mg}{L} = \lambda g \Rightarrow \frac{\mu_0 I_1 I_2}{2\pi d} = \lambda g$ (विपरीत धाराएँ ⇒ प्रतिकर्षण ऊपर की ओर भार को सँभालता है!)।</li>
+            </ul>
+            <div class="en-block"><strong>1 Ampere Definition:</strong> 1 A is that constant current which, flowing in two infinitely long parallel conductors 1 m apart in vacuum, produces a force of $2 \times 10^{-7}\text{ N/m}$ between them.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 4 Notes):</strong> $F/L = (\mu_0/2\pi)(I_1I_2/d)$ का 5-Mark निगमन, आकर्षण/प्रतिकर्षण नियम, 1 ऐम्पियर की परिभाषा तथा इलेक्ट्रॉन-पुंज वाला बोर्ड ट्रैप।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            1) यदि दोनों समांतर तारों की धाराएँ दोगुनी व उनके बीच की दूरी आधी कर दी जाए, तो प्रति मीटर बल कितना गुना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$F' \propto \frac{(2I_1)(2I_2)}{d/2} = \mathbf{8\text{ गुना}}$ (8 times)!</div><br>
+            2) दो समांतर तारों में $10\text{ A}$ और $20\text{ A}$ की धाराएँ बह रही हैं — किस तार पर अधिक बल लगेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>दोनों पर ठीक बराबर बल</strong> लगेगा (न्यूटन का तृतीय नियम: $F_{12} = F_{21}$), चाहे धाराएँ असमान हों!</div>
+          </div>
+          <div class="visual-notes-zone" data-zone="slide_3"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚡ 3D Parallel Current Conductors &amp; 1 Ampere Lab</h3>
+              <div class="sim-badges"><span class="drag-hint">Live Wire Bending</span></div>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p4m_same" onclick="setP4Dir(1,this)">🤝 Same (Attract)</button>
+              <button class="pbtn" id="p4m_opp" onclick="setP4Dir(-1,this)">↔️ Opposite (Repel)</button>
+              <button class="pbtn" onclick="setP4OneAmp()">📏 1 A Standard</button>
+              <button class="pbtn" onclick="setP4Beam()">⚛️ e⁻ Beam Trap</button>
+            </div>
+            <canvas id="p4Cv" class="sim-cv" style="height:245px"></canvas>
+            <div class="sim-ctrl">
+              <label>धारा I₁: <b id="p4I1Val">8</b> A <input type="range" id="p4I1" min="1" max="20" step="1" value="8" oninput="drawP4()"></label>
+              <label>धारा I₂: <b id="p4I2Val">5</b> A <input type="range" id="p4I2" min="1" max="20" step="1" value="5" oninput="drawP4()"></label>
+              <label>दूरी d: <b id="p4DVal">4</b> cm <input type="range" id="p4D" min="2" max="100" step="1" value="4" oninput="drawP4()"></label>
+            </div>
+            <div class="sim-readout" id="p4Out">F/L = 2.00 × 10⁻⁴ N/m (ATTRACTIVE 🤝) | दोनों तारों पर बराबर बल!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: TORQUE ON CURRENT LOOP & BOHR MAGNETON ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: बल आघूर्ण व द्विध्रुव">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: धारावाही लूप पर बल आघूर्ण, चुंबकीय द्विध्रुव व बोर मैग्नेटॉन (Torque &amp; Dipole)</h2>
+        <div class="en-sub">Torque on Rectangular Coil τ = NIAB sinθ • Magnetic Dipole Moment m⃗ = NIA • U = −mB cosθ • Bohr Magneton μ_B = eh/4πm_e</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: τ = NIAB sinθ = mB sinθ | F_net = 0 | m = NIA | μ_B = 9.27×10⁻²⁴ A·m²</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.13 एकसमान चुंबकीय क्षेत्र में आयताकार धारा लूप पर बल आघूर्ण: τ = NIAB sinθ (5-Mark Proof) व कुल बल F_net = 0" data-subtopic-id="c12_4_13">
+            <span class="box-tag">🔄 धारा लूप पर बल आघूर्ण (5-Mark Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">τ = N I A B sinθ &nbsp;|&nbsp; τ⃗ = m⃗ × B⃗ &nbsp;|&nbsp; F_net = 0 (एकसमान B में)</div>
+            <ul>
+              <li><strong>निगमन:</strong> एकसमान चुंबकीय क्षेत्र $\vec{B}$ में रखे $a\times b$ आयताकार लूप की ऊपरी व निचली भुजाओं पर बल बराबर, विपरीत व एक ही रेखा में होने से निरस्त होते हैं।</li>
+              <li>दाईं व बाईं भुजाओं पर बल $F = I b B$ बराबर व विपरीत तो हैं, परंतु उनकी क्रिया-रेखाओं के बीच लंबवत दूरी $a\sin\theta$ होने से <strong>बल-युग्म (Couple)</strong> बनता है:
+                $\tau = F \times (a\sin\theta) = I(ab)B\sin\theta = IAB\sin\theta$। $N$ फेरों के लिए: <strong>$\tau = NIAB\sin\theta$</strong>!</li>
+              <li><strong>कोण $\theta$ का ध्यान रखें (Board Trap!):</strong> $\theta$ <strong>लूप के अभिलंब ($\vec{A}$)</strong> व $\vec{B}$ के बीच का कोण है। यदि कुंडली का <strong>तल</strong> $\vec{B}$ से $\alpha$ कोण बनाए, तो $\theta = 90^\circ - \alpha \Rightarrow \mathbf{\tau = NIAB\cos\alpha}$!</li>
+            </ul>
+            <div class="en-block"><strong>Torque on Current Loop:</strong> In uniform $\vec{B}$, net force is zero, while side arms create a couple $\tau = NIAB\sin\theta$ ($\theta$ = angle between area normal and $\vec{B}$; if plane makes angle $\alpha$ with $\vec{B}$, $\tau = NIAB\cos\alpha$).</div>
+          </div>
+
+          <div class="box" data-subtopic="4.14 चुंबकीय द्विध्रुव आघूर्ण (m⃗ = NIA — मात्रक A·m² या J/T), τ⃗ = m⃗ × B⃗ तथा स्थितिज ऊर्जा U = −mB cosθ" data-subtopic-id="c12_4_14">
+            <span class="box-tag">🧭 चुंबकीय द्विध्रुव आघूर्ण व ऊर्जा (Magnetic Dipole) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">m⃗ = N I A⃗ &nbsp;(SI: A·m² या J/T) &nbsp;|&nbsp; U = −mB cosθ &nbsp;|&nbsp; W = mB(cosθ₁ − cosθ₂)</div>
+            <ul>
+              <li><strong>वैद्युत द्विध्रुव से अद्भुत समानता:</strong> $\vec{p} \leftrightarrow \vec{m}$, $\vec{E} \leftrightarrow \vec{B}$, $\vec{\tau} = \vec{p}\times\vec{E} \leftrightarrow \vec{m}\times\vec{B}$, और $U = -\vec{m}\cdot\vec{B}$।</li>
+              <li><strong>स्थायी संतुलन ($\theta = 0^\circ$):</strong> $\tau = 0$, $U_{\min} = -mB$। <strong>अस्थायी संतुलन ($\theta = 180^\circ$):</strong> $\tau = 0$, $U_{\max} = +mB$।</li>
+              <li><strong>अधिकतम बल आघूर्ण ($\theta = 90^\circ$):</strong> जब लूप का तल $\vec{B}$ के <strong>समांतर</strong> हो, तब $\tau_{\max} = NIAB$!</li>
+            </ul>
+            <div class="en-block"><strong>Magnetic Dipole:</strong> $\vec{m} = NI\vec{A}$ (unit $\text{A m}^2$ or $\text{J/T}$). Potential energy $U = -mB\cos\theta$: stable at $0^\circ$, unstable at $180^\circ$, max torque at $90^\circ$ (plane parallel to $\vec{B}$).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.15 परिक्रमी इलेक्ट्रॉन का चुंबकीय आघूर्ण (m = evr/2 = (e/2m_e)L — जाइरोमैग्नेटिक अनुपात) व बोर मैग्नेटॉन (μ_B = 9.27×10⁻²⁴ A·m²)" data-subtopic-id="c12_4_15">
+            <span class="box-tag">⚛️ परिक्रमी इलेक्ट्रॉन व बोर मैग्नेटॉन (Bohr Magneton — NEET VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">m = e v r / 2 = (e / 2m_e) L &nbsp;|&nbsp; μ_B = eh / 4πm_e = 9.27 × 10⁻²⁴ A·m²</div>
+            <ul>
+              <li>$r$ त्रिज्या में $v$ वेग से घूमता इलेक्ट्रॉन $I = e/T = ev/(2\pi r)$ धारा बनाता है ⇒ $m = IA = \frac{ev}{2\pi r}\cdot \pi r^2 = \mathbf{\frac{evr}{2}}$।</li>
+              <li>कोणीय संवेग $L = m_e v r$ से संबंध: $\vec{m} = -\left(\frac{e}{2m_e}\right)\vec{L}$ (ऋणात्मक चिह्न क्योंकि इलेक्ट्रॉन ऋणावेशित है ⇒ $\vec{m}$ व $\vec{L}$ <strong>विपरीत दिशा</strong> में होते हैं!)।</li>
+              <li><strong>जाइरोमैग्नेटिक अनुपात:</strong> $m/L = e/(2m_e) = 8.8 \times 10^{10}\text{ C/kg}$। प्रथम बोर कक्षा ($L = h/2\pi$) के लिए न्यूनतम आघूर्ण = <strong>बोर मैग्नेटॉन ($\mu_B = 9.27 \times 10^{-24}\text{ A m}^2$)</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Revolving Electron &amp; Bohr Magneton:</strong> $m = evr/2 = (e/2m_e)L$. Vectorially $\vec{m}$ is opposite to $\vec{L}$ for an electron. For $n=1$ Bohr orbit, $\mu_B = eh/4\pi m_e = 9.27\times 10^{-24}\text{ A m}^2$.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 5 Notes):</strong> आयताकार लूप पर $\tau = NIAB\sin\theta$ का निगमन, $m = NIA$ के मात्रक व विमा $[\text{L}^2\text{A}]$, तथा बोर मैग्नेटॉन $\mu_B = eh/4\pi m_e$ का मान।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            1) यदि एक वृत्ताकार कुंडली का तल एकसमान चुंबकीय क्षेत्र $\vec{B}$ के साथ $30^\circ$ का कोण बनाए, तो बल आघूर्ण $\tau$ में $\sin 30^\circ$ लगेगा या $\cos 30^\circ$? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">चूंकि $\alpha = 30^\circ$ <strong>तल</strong> का कोण है, अतः अभिलंब कोण $\theta = 90^\circ - 30^\circ = 60^\circ \Rightarrow \tau = NIAB\sin 60^\circ = NIAB\cos 30^\circ$!</div><br>
+            2) हाइड्रोजन की दूसरी बोर कक्षा ($n=2$) में इलेक्ट्रॉन का कक्षीय चुंबकीय आघूर्ण कितना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$m_n = n \mu_B = 2 \times 9.27\times 10^{-24} = \mathbf{1.854 \times 10^{-23}\text{ A m}^2}$।</div>
+          </div>
+          <div class="visual-notes-zone" data-zone="slide_4"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔄 3D Torque Coil Rotor &amp; Bohr Magneton Atom Lab</h3>
+              <div class="sim-badges"><span class="drag-hint">Live τ–θ Sine Graph</span></div>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" onclick="setP5Mode('coil',this)">🔄 3D Torque Coil</button>
+              <button class="pbtn" onclick="setP5Mode('bohr',this)">⚛️ Bohr Atom (μ_B)</button>
+            </div>
+            <canvas id="p5Cv" class="sim-cv" style="height:245px"></canvas>
+            <div class="sim-ctrl">
+              <label id="p5ThWrap">अभिलंब कोण θ: <b id="p5ThVal">90</b>° <input type="range" id="p5Th" min="0" max="180" step="5" value="90" oninput="drawP5()"></label>
+              <label id="p5IWrap">धारा I: <b id="p5IVal">4.0</b> A <input type="range" id="p5I" min="1" max="10" step="0.5" value="4" oninput="drawP5()"></label>
+              <label id="p5NWrap" style="display:none">बोर कक्षा n: <b id="p5NVal">1</b> <input type="range" id="p5N" min="1" max="4" step="1" value="1" oninput="drawP5()"></label>
+            </div>
+            <div class="sim-playbar">
+              <button class="pbtn" id="p5PlayBtn" onclick="toggleP5Play()">▶ Rotate / Oscillate</button>
+              <button class="pbtn" onclick="setP5Preset(90)">🔥 Max τ (90°)</button>
+              <button class="pbtn" onclick="setP5Preset(0)">✅ Stable (0°)</button>
+              <button class="pbtn" onclick="setP5Preset(180)">⚠️ Unstable (180°)</button>
+            </div>
+            <div class="sim-readout" id="p5Out">θ = 90° (Plane ∥ B) ⇒ τ = MAX (0.80 N·m) | F_net = 0 | U = 0 J</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: MOVING COIL GALVANOMETER, AMMETER & VOLTMETER ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: धारामापी व रूपांतरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: चल कुंडली धारामापी (MCG) तथा ऐमीटर व वोल्टमीटर में रूपांतरण (Galvanometer)</h2>
+        <div class="en-sub">Moving Coil Galvanometer (5-Mark) • Radial Field • Current &amp; Voltage Sensitivity • Shunt S (Ammeter) &amp; Series R (Voltmeter)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: I = (k/NAB)θ | I_s = NAB/k | Ammeter: S = I_gG/(I−I_g) | Voltmeter: R = V/I_g − G</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="4.16 चल कुंडली धारामापी (Moving Coil Galvanometer — 5-Mark Most VVI): त्रिज्यीय चुंबकीय क्षेत्र, नर्म लोहा क्रोड व I = (k/NAB)θ" data-subtopic-id="c12_4_16">
+            <span class="box-tag">🧭 चल कुंडली धारामापी — सिद्धांत व रचना (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">विक्षेपक τ = NIAB = प्रत्यानयन kθ &nbsp;⇒&nbsp; I = (k / NAB) θ &nbsp;⇒&nbsp; θ ∝ I</div>
+            <ul>
+              <li><strong>सिद्धांत:</strong> एकसमान त्रिज्यीय चुंबकीय क्षेत्र में धारावाही कुंडली पर बल आघूर्ण $\tau = NIAB$ लगता है जिसे फ़ॉस्फ़र-ब्रॉन्ज़ स्प्रिंग का प्रत्यानयन आघूर्ण $k\theta$ संतुलित करता है।</li>
+              <li><strong>अवतल ध्रुव + बेलनाकार नर्म लोहे का क्रोड क्यों? (3-Mark VVI):</strong>
+                (1) <strong>त्रिज्यीय चुंबकीय क्षेत्र (Radial Field)</strong> बनता है जिससे कुंडली का तल हर स्थिति में $\vec{B}$ के समांतर ($\theta = 90^\circ, \sin 90^\circ = 1$) रहता है ⇒ <strong>पैमाना रेखीय ($\theta \propto I$)</strong> हो जाता है!<br>
+                (2) नर्म लोहे की उच्च चुंबकशीलता ($\mu_r$) से $B$ अत्यंत प्रबल हो जाता है (सुग्राहिता बढ़ती है)।</li>
+              <li><strong>फ़ॉस्फ़र-ब्रॉन्ज़ पत्ती क्यों?</strong> इसका ऐंठन नियतांक $k$ बहुत कम होता है, यह अचुंबकीय है व जंग नहीं लगता।</li>
+            </ul>
+            <div class="en-block"><strong>Moving Coil Galvanometer:</strong> Concave magnet poles + soft iron core produce a strong radial field so plane of coil is always parallel to $\vec{B}$ ($\tau = NIAB = k\theta \Rightarrow \theta \propto I$, giving a linear scale).</div>
+          </div>
+
+          <div class="box" data-subtopic="4.17 धारा सुग्राहिता (I_s = NAB/k) व वोल्टता सुग्राहिता (V_s = NAB/kR) — N दोगुना करने का बोर्ड ट्रैप!" data-subtopic-id="c12_4_17">
+            <span class="box-tag">🎯 धारा व वोल्टता सुग्राहिता (Sensitivity Board Trap!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I_s = θ / I = NAB / k &nbsp;|&nbsp; V_s = θ / V = NAB / kR = I_s / R</div>
+            <ul>
+              <li><strong>दक्षतांक (Figure of Merit):</strong> एकांक विक्षेप के लिए धारा $K = I/\theta = k/(NAB) = 1/I_s$।</li>
+              <li><strong>🔥 बोर्ड/NEET फेवरेट प्रश्न:</strong> यदि कुंडली में फेरों की संख्या $N$ <strong>दोगुनी ($2N$)</strong> कर दी जाए, तो:
+                • <strong>धारा सुग्राहिता ($I_s \propto N$):</strong> <strong>दोगुनी</strong> हो जाएगी ✅<br>
+                • <strong>वोल्टता सुग्राहिता ($V_s = NAB/kR$):</strong> चूंकि तार की लंबाई दोगुनी होने से प्रतिरोध $R$ भी <strong>दोगुना ($2R$)</strong> हो जाता है, अतः $V_s = \frac{(2N)AB}{k(2R)}$ = <strong>अपरिवर्तित (Unchanged!)</strong> 🔥</li>
+            </ul>
+            <div class="en-block"><strong>Sensitivity Trap:</strong> Current sensitivity $I_s = NAB/k$, Voltage sensitivity $V_s = NAB/kR$. Doubling turns $N$ also doubles coil resistance $R$, so $I_s$ doubles while $V_s$ remains UNCHANGED!</div>
+          </div>
+
+          <div class="box formula" data-subtopic="4.18 धारामापी का ऐमीटर (समांतर में अल्प शंट S = I_g G / (I − I_g)) व वोल्टमीटर (श्रेणी में उच्च R = V/I_g − G) में रूपांतरण" data-subtopic-id="c12_4_18">
+            <span class="box-tag">🔌 ऐमीटर व वोल्टमीटर में रूपांतरण (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ऐमीटर (समांतर शंट): S = I_g G / (I − I_g) &nbsp;|&nbsp; वोल्टमीटर (श्रेणी उच्च R): R = (V / I_g) − G</div>
+            <table class="bat-table">
+              <tr><th>यंत्र</th><th>संयोजन तरीका</th><th>तुल्य प्रतिरोध</th><th>आदर्श (Ideal) प्रतिरोध</th></tr>
+              <tr><td><strong>ऐमीटर (Ammeter)</strong></td><td>अल्प <strong>शंट ($S$) समांतरक्रम</strong> में</td><td>$R_A = \frac{GS}{G+S} < S$</td><td><strong>शून्य ($0\,\Omega$)</strong> (परिपथ में श्रेणीक्रम)</td></tr>
+              <tr><td><strong>वोल्टमीटर (Voltmeter)</strong></td><td>उच्च <strong>प्रतिरोध ($R$) श्रेणीक्रम</strong> में</td><td>$R_V = G + R$</td><td><strong>अनंत ($\infty\,\Omega$)</strong> (परिपथ में समांतरक्रम)</td></tr>
+            </table>
+            <div class="en-block"><strong>Conversion:</strong> To make an Ammeter of range $I$, connect low shunt $S = I_g G/(I - I_g)$ in parallel (ideal $R_A = 0$). To make a Voltmeter of range $V$, connect high resistance $R = (V/I_g) - G$ in series (ideal $R_V = \infty$).</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 6 Notes):</strong> चल कुंडली धारामापी का नामांकित चित्र व सिद्धांत, त्रिज्यीय क्षेत्र के 2 लाभ, $N$ दोगुना करने का सुग्राहिता नियम तथा शंट $S$ व श्रेणी $R$ के सूत्र।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            1) आदर्श ऐमीटर व आदर्श वोल्टमीटर का प्रतिरोध कितना होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">आदर्श ऐमीटर का प्रतिरोध <strong>शून्य ($0\,\Omega$)</strong> और आदर्श वोल्टमीटर का प्रतिरोध <strong>अनंत ($\infty$)</strong> होता है (Bihar Board 1-Mark हर साल पूछा जाता है!)।</div><br>
+            2) शंट (Shunt) के कोई दो मुख्य उपयोग लिखें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">(i) अधिक धारा से धारामापी की कुंडली को जलने से बचाता है, (ii) धारामापी को ऐमीटर में बदलकर उसकी परास (Range) बढ़ाता है।</div>
+          </div>
+          <div class="visual-notes-zone" data-zone="slide_5"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🧭 3D Moving Coil Galvanometer &amp; Converter Lab</h3>
+              <div class="sim-badges"><span class="drag-hint">Live Pointer + Calculator</span></div>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" onclick="setP6Mode('mcg',this)">🧭 3D Galvanometer</button>
+              <button class="pbtn" onclick="setP6Mode('amm',this)">🔌 → Ammeter (Shunt)</button>
+              <button class="pbtn" onclick="setP6Mode('volt',this)">📏 → Voltmeter (Series)</button>
+            </div>
+            <canvas id="p6Cv" class="sim-cv" style="height:245px"></canvas>
+            <div class="sim-ctrl">
+              <label id="p6IWrap">धारा I: <b id="p6IVal">2.0</b> mA <input type="range" id="p6I" min="-4" max="4" step="0.2" value="2" oninput="drawP6(true)"></label>
+              <label>G प्रतिरोध: <b id="p6GVal">15</b> Ω <input type="range" id="p6G" min="10" max="100" step="5" value="15" oninput="drawP6(false)"></label>
+              <label id="p6RngWrap" style="display:none">लक्ष्य परास: <b id="p6RngVal">6</b> <span id="p6RngU">A</span> <input type="range" id="p6Rng" min="1" max="30" step="1" value="6" oninput="drawP6(false)"></label>
+            </div>
+            <div class="sim-playbar">
+              <button class="pbtn" id="p6RadBtn" onclick="toggleP6Rad()">🧲 Radial Field: ON ✅</button>
+              <button class="pbtn" onclick="setP6Zero()">🎯 Zero Center</button>
+              <button class="pbtn" onclick="setP6Full()">⚡ Full Deflection (I_g)</button>
+            </div>
+            <div class="sim-readout" id="p6Out">θ = +22.5° (Linear!) | τ = NIAB = kθ | Soft Iron Core Boosting B</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — गतिमान आवेश और चुंबकत्व (Board + NEET Booster)</h2>
+        <div class="en-sub">Complete Master Formula Matrix • 6 High-Yield Exam Traps • Rapid-Fire Viva Sheet</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="tbtn" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. Master Formula Matrix</h3>
+          <ul>
+            <li><strong>लॉरेंज बल:</strong> $\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})$, $W_m = 0$</li>
+            <li><strong>वृत्तीय पथ:</strong> $r = mv/qB = \sqrt{2mK}/qB$, $T = 2\pi m/qB$</li>
+            <li><strong>हेलिक्स पिच:</strong> $p = v\cos\theta \cdot T$, वेग वरणकर्ता $v = E/B$</li>
+            <li><strong>बायो-सावर्त:</strong> $dB = \frac{\mu_0}{4\pi}\frac{I dl\sin\theta}{r^2}$, $c = 1/\sqrt{\mu_0\varepsilon_0}$</li>
+            <li><strong>लूप केंद्र/अक्ष:</strong> $B_0 = \mu_0 NI/2R$, $B_x = \frac{\mu_0 NIR^2}{2(R^2+x^2)^{3/2}}$</li>
+            <li><strong>ऐम्पियर नियम:</strong> $\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{in}}$</li>
+            <li><strong>सीधा तार / परिनालिका / टोरॉइड:</strong> $\frac{\mu_0 I}{2\pi r}$ | $\mu_0 n I$ | $\frac{\mu_0 NI}{2\pi r}$</li>
+            <li><strong>समांतर तार बल:</strong> $F/L = (\mu_0/2\pi)(I_1I_2/d)$</li>
+            <li><strong>आघूर्ण व बोर मैग्नेटॉन:</strong> $\tau = NIAB\sin\theta$, $\mu_B = 9.27\times 10^{-24}\text{ A m}^2$</li>
+            <li><strong>शंट व वोल्टमीटर:</strong> $S = \frac{I_g G}{I-I_g}$ (समांतर), $R = \frac{V}{I_g} - G$ (श्रेणी)</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 2. 6 Golden Board &amp; NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (आवर्तकाल $T$):</strong> वृत्तीय पथ में $v$ बढ़ाने पर $r$ बढ़ता है, पर <strong>$T$ और $f$ बिल्कुल नहीं बदलते!</strong></li>
+            <li><strong>Trap 2 (अभिलंब vs तल कोण):</strong> $\tau = NIAB\sin\theta$ में $\theta$ अभिलंब का कोण है; यदि <strong>तल</strong> का कोण $\alpha$ दिया हो तो $\tau = NIAB\cos\alpha$ लगाएँ!</li>
+            <li><strong>Trap 3 (सुग्राहिता $N \to 2N$):</strong> फेरे दोगुने करने पर $I_s$ दोगुनी होती है, पर $R$ भी दोगुना होने से <strong>$V_s$ अपरिवर्तित</strong> रहती है!</li>
+            <li><strong>Trap 4 (तार vs इलेक्ट्रॉन पुंज):</strong> समान धारा वाले <strong>तार आकर्षित</strong> होते हैं, पर समान दिशा में गतिमान <strong>इलेक्ट्रॉन पुंज प्रतिकर्षित</strong> होते हैं ($F_e \gg F_m$)!</li>
+            <li><strong>Trap 5 (आदर्श प्रतिरोध):</strong> Ideal Ammeter = <strong>$0\,\Omega$</strong>; Ideal Voltmeter = <strong>$\infty\,\Omega$</strong>; Galvanometer में शंट लगाने से कुल प्रतिरोध शंट $S$ से भी कम हो जाता है!</li>
+            <li><strong>Trap 6 (मात्रक रूपांतरण):</strong> $1\text{ T} = 10^4\text{ G}$ (अतः $6.5\text{ G} = 6.5\times 10^{-4}\text{ T}$), और $B$ की विमा $[\text{M T}^{-2}\text{A}^{-1}]$!</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>⚡ 3. Rapid-Fire Viva &amp; NEET Ratios</h3>
+          <ul>
+            <li><strong>समान $V$ से त्वरित $p^+ : d^+ : \alpha^{2+}$ की त्रिज्या ($r \propto \sqrt{m/q}$):</strong> $1 : \sqrt{2} : \sqrt{2}$!</li>
+            <li><strong>समान $KE$ पर $p^+ : d^+ : \alpha^{2+}$ की त्रिज्या ($r \propto \sqrt{m}/q$):</strong> $1 : \sqrt{2} : 1$!</li>
+            <li><strong>समान संवेग $p$ पर $r \propto 1/q$:</strong> $1 : 1 : 1/2$!</li>
+            <li><strong>साइक्लोट्रॉन में कौन नहीं?</strong> न्यूट्रॉन ($q=0$) व इलेक्ट्रॉन (अति-अल्प $m_e$ ⇒ सापेक्षिक वृद्धि)।</li>
+            <li><strong>टोरॉइड के भीतर-बाहर:</strong> केंद्र के खाली स्थान व बाहर दोनों जगह <strong>$B = 0$</strong>!</li>
+            <li><strong>त्रिज्यीय क्षेत्र लाभ:</strong> हर स्थिति में $\theta = 90^\circ \Rightarrow$ रेखीय स्केल ($\theta \propto I$)।</li>
+          </ul>
+          <div class="tip-pill"><strong>🏆 5-Mark Board Trio:</strong> (1) बायो-सावर्त से वृत्ताकार लूप अक्ष, (2) दो समांतर तारों का बल + $1\text{ A}$, (3) चल कुंडली धारामापी व शंट — हर वर्ष इनमें से 1 पक्का आता है!</div>
+        </div>
+      </div>
+      <div class="visual-notes-zone" data-zone="slide_6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NUMERICALS + CYCLOTRON / MASS SPECTROMETER LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: NCERT + बिहार बोर्ड + NEET न्यूमेरिकल्स (3D Cyclotron &amp; Mass Ratio Lab)</h2>
+        <div class="en-sub">6 Most Important Solved Numericals + Interactive p⁺ / d⁺ / α²⁺ Radius Ratio Simulator</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="tbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:#38bdf8;margin-bottom:6px">⚛️ 3D Cyclotron &amp; NEET Radius Ratio Lab ($p^+, d^+, \alpha^{2+}$)</h3>
+          <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:8px">NEET/JEE का सबसे प्रसिद्ध प्रश्न: प्रोटॉन ($1u,+e$), ड्यूटेरॉन ($2u,+e$) व $\alpha$-कण ($4u,+2e$) जब समान <strong>विभवांतर $V$</strong>, समान <strong>गतिज ऊर्जा $K$</strong> या समान <strong>संवेग $p$</strong> से एकसमान $B$ में प्रवेश करें, तो उनकी त्रिज्याओं का लाइव अनुपात देखें:</p>
+          <div class="preset-row">
+            <button class="pbtn active" onclick="setP8Mode('V',this)">⚡ Same V (1:√2:√2)</button>
+            <button class="pbtn" onclick="setP8Mode('K',this)">🔥 Same KE (1:√2:1)</button>
+            <button class="pbtn" onclick="setP8Mode('p',this)">💨 Same p (1:1:0.5)</button>
+            <button class="pbtn" onclick="setP8Mode('cyc',this)">🌀 3D Cyclotron Dees</button>
+          </div>
+          <div class="sim-readout" id="p8Out" style="margin-top:8px">Same V: r = √(2mV/q)/B ⇒ r_p : r_d : r_α = 1 : 1.41 : 1.41 (d⁺ व α²⁺ एक ही पथ पर!)</div>
+        </div>
+        <canvas id="p8Cv" class="sim-cv" style="height:215px"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (NCERT Ex 4.1):</strong> तार की एक वृत्ताकार कुंडली में $100$ फेरे हैं, प्रत्येक की त्रिज्या $8.0\text{ cm}$ है तथा इसमें $0.40\text{ A}$ विद्युत धारा प्रवाहित हो रही है। कुंडली के केंद्र पर चुंबकीय क्षेत्र $B$ का परिमाण ज्ञात करें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">दिया है: $N = 100$, $R = 8.0\text{ cm} = 0.08\text{ m}$, $I = 0.40\text{ A}$।<br>
+          सूत्र: $B = \frac{\mu_0 N I}{2R} = \frac{4\pi \times 10^{-7} \times 100 \times 0.40}{2 \times 0.08}$<br>
+          $= \frac{4\pi \times 4 \times 10^{-6}}{0.16} = \pi \times 10^{-4} \approx \mathbf{3.14 \times 10^{-4}\text{ T}}$ ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (NCERT Ex 4.2):</strong> एक लंबे, सीधे तार में $35\text{ A}$ विद्युत धारा प्रवाहित हो रही है। तार से $20\text{ cm}$ दूरी पर स्थित किसी बिंदु पर चुंबकीय क्षेत्र $B$ का परिमाण क्या होगा? <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">दिया है: $I = 35\text{ A}$, $r = 20\text{ cm} = 0.20\text{ m}$।<br>
+          सूत्र: $B = \frac{\mu_0 I}{2\pi r} = \frac{2 \times 10^{-7} \times 35}{0.20} = \frac{70 \times 10^{-7}}{0.20} = \mathbf{3.5 \times 10^{-5}\text{ T}}$ ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (NCERT Ex 4.7 — Board VVI):</strong> दो लंबे व समांतर तारों $A$ और $B$ में एक ही दिशा में क्रमशः $8.0\text{ A}$ तथा $5.0\text{ A}$ धारा बह रही है और उनके बीच की दूरी $4.0\text{ cm}$ है। तार $A$ के $10\text{ cm}$ खंड पर लगने वाला बल व उसकी प्रकृति ज्ञात करें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">$I_1 = 8\text{ A}$, $I_2 = 5\text{ A}$, $d = 0.04\text{ m}$, $L = 0.10\text{ m}$।<br>
+          $F = \frac{\mu_0 I_1 I_2}{2\pi d}\cdot L = \frac{2\times 10^{-7} \times 8 \times 5}{0.04} \times 0.10 = (2\times 10^{-4}) \times 0.10 = \mathbf{2 \times 10^{-5}\text{ N}}$।<br>
+          चूंकि धाराएँ समान दिशा में हैं, अतः बल <strong>आकर्षी (Attractive — तार B की ओर)</strong> होगा ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (NCERT Ex 4.8):</strong> $80\text{ cm}$ लंबी एक परिनालिका पर $400$ फेरों की $5$ परतें लपेटी गई हैं। यदि इसमें $8.0\text{ A}$ धारा बह रही हो, तो इसके केंद्र के पास $B$ ज्ञात करें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">कुल फेरे $N = 5 \times 400 = 2000$, लंबाई $L = 0.80\text{ m}$ ⇒ $n = N/L = 2000/0.80 = 2500\text{ m}^{-1}$।<br>
+          $B = \mu_0 n I = (4\pi \times 10^{-7}) \times 2500 \times 8 = 8\pi \times 10^{-3} \approx \mathbf{2.51 \times 10^{-2}\text{ T}}$ ✅<br>
+          *(नोट: परिनालिका के व्यास से $B$ का मान स्वतंत्र रहता है!)*</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (NCERT Ex 4.11 — NEET VVI):</strong> एक इलेक्ट्रॉन $4.8 \times 10^6\text{ m/s}$ वेग से $6.5\text{ G}$ के एकसमान चुंबकीय क्षेत्र के लंबवत प्रवेश करता है। इसके वृत्तीय पथ की त्रिज्या $r$ तथा परिक्रमण आवृत्ति $f$ ज्ञात करें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">$B = 6.5\text{ G} = 6.5 \times 10^{-4}\text{ T}$, $m = 9.1\times 10^{-31}\text{ kg}$, $e = 1.6\times 10^{-19}\text{ C}$।<br>
+          (1) $r = \frac{mv}{eB} = \frac{9.1\times 10^{-31} \times 4.8\times 10^6}{1.6\times 10^{-19} \times 6.5\times 10^{-4}} = \frac{43.68\times 10^{-25}}{10.4\times 10^{-23}} = 0.042\text{ m} = \mathbf{4.2\text{ cm}}$ ✅<br>
+          (2) $f = \frac{eB}{2\pi m} = \frac{1.6\times 10^{-19} \times 6.5\times 10^{-4}}{2\pi \times 9.1\times 10^{-31}} \approx \mathbf{18.2\text{ MHz}}$ (वेग से स्वतंत्र!) ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (NCERT Ex 4.13/4.27 — 5-Mark Board VVI):</strong> एक धारामापी कुंडली का प्रतिरोध $G = 15\,\Omega$ है और यह $I_g = 4\text{ mA}$ पर पूर्ण-स्केल विक्षेप देता है। इसे (a) $0$–$6\text{ A}$ के ऐमीटर और (b) $0$–$18\text{ V}$ के वोल्टमीटर में कैसे बदलेंगे? <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">$G = 15\,\Omega$, $I_g = 4\times 10^{-3}\text{ A}$।<br>
+          <strong>(a) ऐमीटर के लिए समांतर शंट:</strong> $S = \frac{I_g G}{I - I_g} = \frac{0.004 \times 15}{6 - 0.004} = \frac{0.06}{5.996} \approx \mathbf{0.01\,\Omega}$ (या $10\text{ m}\Omega$) समांतरक्रम में ✅<br>
+          <strong>(b) वोल्टमीटर के लिए श्रेणी प्रतिरोध:</strong> $R = \frac{V}{I_g} - G = \frac{18}{0.004} - 15 = 4500 - 15 = \mathbf{4485\,\Omega}$ श्रेणीक्रम में ✅</div>
+        </div>
+      </div>
+      <div class="visual-notes-zone" data-zone="slide_7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark प्रमाण व प्रैक्टिकल Viva Q&amp;A (Board Viva)</h2>
+        <div class="en-sub">6 High-Scoring Descriptive &amp; Viva Questions — Click to Reveal Answers in Class</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="tbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (5-Mark Most VVI):</strong> बायो-सावर्त नियम लिखें और इसकी सहायता से किसी वृत्ताकार धारावाही लूप के अक्ष पर चुंबकीय क्षेत्र का व्यंजक स्थापित करें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol"><strong>1. कथन:</strong> $dB = \frac{\mu_0}{4\pi}\frac{I dl\sin\theta}{r^2}$।<br>
+          <strong>2. अक्ष पर निगमन:</strong> $R$ त्रिज्या के लूप के अक्ष पर $x$ दूरी पर $r = \sqrt{R^2+x^2}$ व $d\vec{l} \perp \vec{r}$ ($\theta = 90^\circ$) ⇒ $dB = \frac{\mu_0 I dl}{4\pi(R^2+x^2)}$।<br>
+          $dB\cos\alpha$ (लंबवत घटक) व्यासाभिमुख अल्पांशों से कट जाते हैं; अक्षीय घटक जुड़ते हैं: $B = \oint dB\sin\alpha = \frac{\mu_0 I}{4\pi(R^2+x^2)}\cdot\frac{R}{\sqrt{R^2+x^2}}\cdot (2\pi R) = \mathbf{\frac{\mu_0 I R^2}{2(R^2+x^2)^{3/2}}}$। ($x=0 \Rightarrow B = \mu_0 I/2R$) ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (5-Mark VVI):</strong> ऐम्पियर का परिपथीय नियम लिखें तथा इसकी सहायता से एक लंबी धारावाही परिनालिका के भीतर चुंबकीय क्षेत्र का सूत्र निकालें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol"><strong>कथन:</strong> $\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enclosed}}$।<br>
+          <strong>परिनालिका निगमन:</strong> $l$ लंबाई का आयताकार लूप $abcd$ लें (भुजा $ab$ भीतर, $cd$ बाहर)।<br>
+          $\oint_{abcd}\vec{B}\cdot d\vec{l} = \int_a^b B\,dl\cos 0^\circ + \int_b^c B\,dl\cos 90^\circ + \int_c^d (0)\,dl + \int_d^a B\,dl\cos 90^\circ = Bl$।<br>
+          घिरी धारा $I_{\text{in}} = (nl)I$ ⇒ $Bl = \mu_0 n l I \Rightarrow \mathbf{B = \mu_0 n I}$ ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (5-Mark VVI):</strong> दो समांतर धारावाही तारों के बीच प्रति एकांक लंबाई बल का सूत्र व्युत्पन्न करें तथा इसके आधार पर 1 ऐम्पियर को परिभाषित करें। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">तार 1 के कारण तार 2 पर क्षेत्र $B_1 = \frac{\mu_0 I_1}{2\pi d}$। तार 2 की लंबाई $L$ पर बल $F = I_2 L B_1 \sin 90^\circ \Rightarrow \mathbf{\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}}$।<br>
+          <strong>1 ऐम्पियर:</strong> यदि $I_1 = I_2 = 1\text{ A}$ व $d = 1\text{ m}$ (निर्वात में) हो, तो $F/L = 2\times 10^{-7}\text{ N/m}$ होता है। समान दिशा ⇒ आकर्षण, विपरीत ⇒ प्रतिकर्षण ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (3-Mark Viva VVI):</strong> चल कुंडली धारामापी में (a) अवतल चुंबकीय ध्रुव (Concave Poles) तथा (b) बेलनाकार नर्म लोहे के क्रोड (Soft Iron Core) का क्या कार्य है? <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol"><strong>(a) अवतल ध्रुव:</strong> ये <strong>त्रिज्यीय चुंबकीय क्षेत्र (Radial Field)</strong> उत्पन्न करते हैं जिससे कुंडली के घूमने पर भी उसका तल सदैव $\vec{B}$ के समांतर ($\theta = 90^\circ$) रहता है ⇒ $\tau = NIAB$ और पैमाना रेखीय ($\theta \propto I$) बनता है।<br>
+          <strong>(b) नर्म लोहे का क्रोड:</strong> इसकी उच्च चुंबकशीलता ($\mu_r$) क्षेत्र रेखाओं को केंद्रित कर $B$ को बहुत प्रबल बनाती है (सुग्राहिता बढ़ती है) तथा क्षेत्र को और त्रिज्यीय बनाती है ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (Board/NEET Trap):</strong> यदि धारामापी की धारा सुग्राहिता बढ़ाने के लिए फेरों की संख्या $N$ को दोगुना कर दें, तो क्या वोल्टता सुग्राहिता भी दोगुनी हो जाएगी? कारण सहित समझाएँ। <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol"><strong>नहीं!</strong> धारा सुग्राहिता $I_s = \frac{NAB}{k}$ है, अतः $N \to 2N$ करने पर $I_s$ दोगुनी हो जाती है। परंतु उसी तार के फेरे दोगुने करने से तार की लंबाई व प्रतिरोध $R$ भी <strong>दोगुना ($2R$)</strong> हो जाता है। इसलिए वोल्टता सुग्राहिता $V_s = \frac{NAB}{kR} = \frac{(2N)AB}{k(2R)} = V_s$ <strong>अपरिवर्तित</strong> रहती है! ✅</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (Conceptual Viva):</strong> एक ही दिशा में धारा ले जाने वाले दो समांतर तार एक-दूसरे को आकर्षित करते हैं, जबकि एक ही दिशा में गतिमान दो समांतर इलेक्ट्रॉन पुंज एक-दूसरे को प्रतिकर्षित क्यों करते हैं? <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button></div>
+          <div class="qa-sol">धातु के तार विद्युततः <strong>उदासीन</strong> होते हैं (जितने इलेक्ट्रॉन, उतने धनायन), इसलिए तारों के बीच कोई स्थिरवैद्युत बल नहीं होता — केवल चुंबकीय आकर्षण बल कार्य करता है। इसके विपरीत मुक्त इलेक्ट्रॉन पुंजों पर ऋणावेश होने से <strong>स्थिरवैद्युत प्रतिकर्षण ($F_e$)</strong> लगता है, जो चुंबकीय आकर्षण ($F_m$) से $c^2/v^2$ गुना बड़ा होता है — अतः नेट बल प्रतिकर्षी होता है! ✅</div>
+        </div>
+      </div>
+      <div class="visual-notes-zone" data-zone="slide_8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ स्मार्ट क्विज़ (Moving Charges &amp; Magnetism)</h2>
+        <div class="en-sub">Poll Mode Ready • Reveal Answer • Instant Bilingual Explanation</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch4Quiz"></div>
+      <div class="visual-notes-zone" data-zone="slide_9"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch4_magnetism_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 245;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleQa(btn) {
+    const card = btn.closest('.qa-card'); if (!card) return;
+    const sol = card.querySelector('.qa-sol'); if (!sol) return;
+    const open = sol.classList.toggle('open');
+    btn.textContent = open ? '🙈 छिपाएं' : '👁️ हल देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.qa-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+  function playTone(freq, dur, type) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window._c12Ch4AC) window._c12Ch4AC = new AC();
+      const ac = window._c12Ch4AC;
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, ac.currentTime);
+      g.gain.setValueAtTime(0.08, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (dur || 0.12));
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + (dur || 0.12));
+    } catch (e) {}
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw) {
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+    if (L < 3) return;
+    const ang = Math.atan2(dy, dx);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 8 * Math.cos(ang - 0.42), y2 - 8 * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - 8 * Math.cos(ang + 0.42), y2 - 8 * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== SIM 1: LORENTZ FORCE, HELIX & VELOCITY SELECTOR =====================
+  let p1Mode = 'circ', p1Part = 'p', p1Play = true, p1Slow = 1, p1BDir = 1, p1Phase = 0;
+  let p1Yaw = 0.45, p1Pitch = 0.25, p1Drag = false, p1LX = 0, p1LY = 0;
+  const P1_PARTS = {
+    p: { q: 1, m: 1, col: '#ef4444', lbl: '+p' },
+    e: { q: -1, m: 0.35, col: '#38bdf8', lbl: 'e⁻' },
+    a: { q: 2, m: 4, col: '#f59e0b', lbl: 'α²⁺' },
+    n: { q: 0, m: 1, col: '#cbd5e1', lbl: 'n⁰' }
+  };
+  (function bindP1Drag() {
+    const cv = document.getElementById('p1Cv'); if (!cv) return;
+    cv.addEventListener('pointerdown', e => { p1Drag = true; p1LX = e.clientX; p1LY = e.clientY; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => {
+      if (!p1Drag) return;
+      p1Yaw += (e.clientX - p1LX) * 0.012;
+      p1Pitch = Math.max(-0.8, Math.min(0.8, p1Pitch + (e.clientY - p1LY) * 0.01));
+      p1LX = e.clientX; p1LY = e.clientY;
+    });
+    cv.addEventListener('pointerup', () => { p1Drag = false; });
+  })();
+  function setP1Mode(m, btn) {
+    p1Mode = m; p1Phase = 0;
+    ['p1m_circ', 'p1m_helix', 'p1m_vel'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    document.getElementById('p1AngWrap').style.display = (m === 'helix') ? '' : 'none';
+    document.getElementById('p1EWrap').style.display = (m === 'vel') ? '' : 'none';
+    playTone(540, 0.08, 'triangle'); updP1();
+  }
+  function setP1Part(p, btn) {
+    p1Part = p; p1Phase = 0;
+    ['p1p_p', 'p1p_e', 'p1p_a', 'p1p_n'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    playTone(p === 'e' ? 760 : (p === 'n' ? 320 : 620), 0.08, 'sine'); updP1();
+  }
+  function toggleP1Play() { p1Play = !p1Play; document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸ Pause' : '▶ Play'; }
+  function toggleP1Slow() { p1Slow = (p1Slow === 1) ? 0.35 : 1; document.getElementById('p1SlowBtn').textContent = p1Slow === 1 ? '🐢 1.0x' : '🐢 0.35x'; }
+  function flipP1B() { p1BDir *= -1; document.getElementById('p1DirLbl').textContent = p1BDir > 0 ? '⊗' : '⊙'; playTone(440, 0.08); updP1(); }
+  function resetP1() { p1Phase = 0; p1Yaw = 0.45; p1Pitch = 0.25; updP1(); }
+  function updP1() {
+    const v = parseFloat(document.getElementById('p1V').value);
+    const B = parseFloat(document.getElementById('p1B').value);
+    const ang = parseFloat(document.getElementById('p1Ang').value);
+    const E = parseFloat(document.getElementById('p1E').value);
+    document.getElementById('p1VVal').textContent = v.toFixed(1);
+    document.getElementById('p1BVal').textContent = B.toFixed(1);
+    document.getElementById('p1AngVal').textContent = ang;
+    document.getElementById('p1EVal').textContent = E.toFixed(1);
+    const pt = P1_PARTS[p1Part];
+    const out = document.getElementById('p1Out');
+    if (pt.q === 0) {
+      out.textContent = 'Neutron (q = 0): F_m = 0 ⇒ कोई विचलन नहीं! कण सीधी रेखा में निकल जाता है।';
+      return;
+    }
+    const rCm = ((pt.m * 1.67e-27 * v * 1e6) / (Math.abs(pt.q) * 1.6e-19 * B) * 100);
+    const Tns = ((2 * Math.PI * pt.m * 1.67e-27) / (Math.abs(pt.q) * 1.6e-19 * B) * 1e9);
+    if (p1Mode === 'circ') {
+      out.textContent = `θ=90° Circular: r = ${rCm.toFixed(1)} cm | T = ${Tns.toFixed(1)} ns (v से स्वतंत्र!) | W_mag = 0 J`;
+    } else if (p1Mode === 'helix') {
+      const rH = rCm * Math.sin(ang * Math.PI / 180);
+      const pitch = v * 1e6 * Math.cos(ang * Math.PI / 180) * Tns * 1e-9 * 100;
+      out.textContent = `3D Helix (θ=${ang}°): r = ${rH.toFixed(1)} cm | Pitch p = ${pitch.toFixed(1)} cm | Drag to Rotate 3D!`;
+    } else {
+      const vSel = E / B;
+      const diff = Math.abs(v - vSel);
+      out.textContent = `Velocity Selector: v_selected = E/B = ${vSel.toFixed(1)}×10⁶ m/s | ${diff < 0.25 ? '🎯 UNDEFLECTED PASS! (qE = qvB)' : (v > vSel ? 'Magnetic Force > Electric Force (Curves!)' : 'Electric Force > Magnetic Force (Curves!)')}`;
+    }
+  }
+  function drawP1(dt) {
+    const env = prepCv('p1Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    if (p1Play) p1Phase += dt * 1.8 * p1Slow;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const v = parseFloat(document.getElementById('p1V').value);
+    const B = parseFloat(document.getElementById('p1B').value);
+    const ang = parseFloat(document.getElementById('p1Ang').value) * Math.PI / 180;
+    const E = parseFloat(document.getElementById('p1E').value);
+    const pt = P1_PARTS[p1Part];
+
+    if (p1Mode === 'circ') {
+      // Uniform B symbols grid
+      ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.2;
+      for (let gx = 28; gx < w - 15; gx += 46) {
+        for (let gy = 26; gy < h - 15; gy += 42) {
+          ctx.beginPath(); ctx.arc(gx, gy, 8, 0, Math.PI * 2); ctx.stroke();
+          if (p1BDir > 0) {
+            ctx.beginPath(); ctx.moveTo(gx - 4, gy - 4); ctx.lineTo(gx + 4, gy + 4);
+            ctx.moveTo(gx + 4, gy - 4); ctx.lineTo(gx - 4, gy + 4); ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.arc(gx, gy, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      const cx = w * 0.5, cy = h * 0.52;
+      if (pt.q === 0) {
+        const px = 30 + ((p1Phase * 70) % (w - 60));
+        ctx.strokeStyle = 'rgba(203,213,225,0.45)'; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy); ctx.stroke(); ctx.setLineDash([]);
+        drawArrow(ctx, px, cy, px + 36, cy, '#fbbf24', 2.4);
+        ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(px, cy, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('n⁰', px, cy + 3.5);
+      } else {
+        const rad = Math.max(24, Math.min(h * 0.39, (pt.m / Math.abs(pt.q)) * (v / B) * 14));
+        const omega = (pt.q > 0 ? -1 : 1) * p1BDir * (B / pt.m) * 1.3;
+        const a = p1Phase * omega;
+        // Glowing orbit
+        ctx.strokeStyle = pt.col; ctx.lineWidth = 2.6; ctx.shadowColor = pt.col; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
+        const px = cx + rad * Math.cos(a), py = cy + rad * Math.sin(a);
+        // Tangent v and inward F
+        const vx = -Math.sin(a) * Math.sign(omega), vy = Math.cos(a) * Math.sign(omega);
+        drawArrow(ctx, px, py, px + vx * 36, py + vy * 36, '#fbbf24', 2.4);
+        drawArrow(ctx, px, py, px + (cx - px) * 0.55, py + (cy - py) * 0.55, '#c084fc', 2.4);
+        ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pt.lbl, px, py + 3.5);
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('v⃗', px + vx * 44, py + vy * 44);
+        ctx.fillStyle = '#c084fc'; ctx.fillText('F_m', (px + cx) * 0.5, (py + cy) * 0.5 - 6);
+      }
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(`Uniform B (${p1BDir > 0 ? '⊗ Into Page' : '⊙ Out of Page'})`, 10, 16);
+    } else if (p1Mode === 'helix') {
+      // 3D rotatable helix along X axis (B field)
+      const cx = w * 0.5, cy = h * 0.54;
+      const proj = (x, y, z) => {
+        const x1 = x * Math.cos(p1Yaw) - z * Math.sin(p1Yaw);
+        const z1 = x * Math.sin(p1Yaw) + z * Math.cos(p1Yaw);
+        const y2 = y * Math.cos(p1Pitch) - z1 * Math.sin(p1Pitch);
+        const z2 = y * Math.sin(p1Pitch) + z1 * Math.cos(p1Pitch);
+        const sc = 320 / (320 + z2);
+        return { sx: cx + x1 * sc, sy: cy + y2 * sc, z: z2, sc };
+      };
+      // Parallel cyan B field lines
+      for (let ly = -55; ly <= 55; ly += 28) {
+        const a1 = proj(-180, ly, 0), a2 = proj(180, ly, 0);
+        ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+        if (ly === -55 || ly === 55) drawArrow(ctx, a1.sx, a1.sy, a2.sx, a2.sy, 'rgba(56,189,248,0.5)', 1.5);
+      }
+      const rH = pt.q === 0 ? 0 : Math.max(14, Math.min(58, (pt.m / Math.abs(pt.q)) * (v * Math.sin(ang) / B) * 9));
+      const pitchPx = Math.max(18, 65 * Math.cos(ang) * (v / 5));
+      const turns = 3.6;
+      ctx.lineWidth = 2.6;
+      for (let i = 0; i < 180; i++) {
+        const t0 = (i / 180) * turns * Math.PI * 2;
+        const t1 = ((i + 1) / 180) * turns * Math.PI * 2;
+        const dir = pt.q >= 0 ? 1 : -1;
+        const x0 = -155 + (t0 / (Math.PI * 2)) * pitchPx;
+        const x1 = -155 + (t1 / (Math.PI * 2)) * pitchPx;
+        if (x1 > 165) break;
+        const P0 = proj(x0, rH * Math.cos(dir * t0), rH * Math.sin(dir * t0));
+        const P1 = proj(x1, rH * Math.cos(dir * t1), rH * Math.sin(dir * t1));
+        ctx.strokeStyle = P0.z < 0 ? pt.col : 'rgba(249,115,22,0.45)';
+        ctx.beginPath(); ctx.moveTo(P0.sx, P0.sy); ctx.lineTo(P1.sx, P1.sy); ctx.stroke();
+      }
+      const curT = (p1Phase * 2.2) % (turns * Math.PI * 2);
+      const dir = pt.q >= 0 ? 1 : -1;
+      const cx3 = -155 + (curT / (Math.PI * 2)) * pitchPx;
+      const Pc = proj(Math.min(165, cx3), rH * Math.cos(dir * curT), rH * Math.sin(dir * curT));
+      ctx.fillStyle = pt.col; ctx.shadowColor = pt.col; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(Pc.sx, Pc.sy, 9 * Pc.sc, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pt.lbl, Pc.sx, Pc.sy + 3);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('B⃗ along X-axis → | Pitch p = v cosθ · T', 10, 16);
+    } else {
+      // Velocity selector: top + plate, bottom - plate, E downwards, B into page
+      ctx.fillStyle = 'rgba(239,68,68,0.28)'; ctx.fillRect(70, 24, w - 160, 14);
+      ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fillRect(70, h - 38, w - 160, 14);
+      ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('+ + + + +  Upper Plate (+V)  + + + + +', w * 0.48, 35);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillText('− − − − −  Lower Plate (−V)  − − − − −', w * 0.48, h - 27);
+      // Slit at right
+      const sx = w - 65, cy = h * 0.5;
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx, 20, 12, cy - 34); ctx.fillRect(sx, cy + 14, 12, h - cy - 34);
+      ctx.fillStyle = '#22c55e'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Slit', sx + 6, 15);
+      // E arrows down & B crosses
+      for (let ex = 110; ex < sx - 25; ex += 55) {
+        drawArrow(ctx, ex, 44, ex, h - 46, 'rgba(251,191,36,0.25)', 1.3);
+        ctx.strokeStyle = 'rgba(56,189,248,0.35)';
+        ctx.beginPath(); ctx.arc(ex + 22, cy, 7, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex + 19, cy - 3); ctx.lineTo(ex + 25, cy + 3);
+        ctx.moveTo(ex + 25, cy - 3); ctx.lineTo(ex + 19, cy + 3); ctx.stroke();
+      }
+      // Particle trajectory
+      const vSel = E / B;
+      const netAcc = pt.q === 0 ? 0 : (pt.q > 0 ? 1 : -1) * (E - v * B * p1BDir) * 0.0022;
+      ctx.strokeStyle = Math.abs(netAcc) < 0.0007 ? '#22c55e' : '#f97316';
+      ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let x = 25; x <= w - 20; x += 4) {
+        const dx = Math.max(0, x - 70);
+        const y = cy + (x > 70 && x < sx ? netAcc * dx * dx : (x >= sx ? netAcc * Math.pow(sx - 70, 2) : 0));
+        const yc = Math.max(42, Math.min(h - 42, y));
+        if (x === 25) ctx.moveTo(x, yc); else ctx.lineTo(x, yc);
+        if (x >= sx && Math.abs(yc - cy) > 13) break;
+      }
+      ctx.stroke();
+      const px = 25 + ((p1Phase * 110) % (w - 45));
+      const dx = Math.max(0, px - 70);
+      const py = Math.max(42, Math.min(h - 42, cy + (px > 70 ? netAcc * Math.min(dx, sx - 70) * Math.min(dx, sx - 70) : 0)));
+      ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.fillText(pt.lbl, px, py + 3);
+    }
+  }
+
+  // ===================== SIM 2: BIOT-SAVART & CIRCULAR LOOP AXIS =====================
+  let p2Mode = 'loop', p2Sweep = false, p2IDir = 1;
+  function setP2Mode(m, btn) {
+    p2Mode = m; p2Sweep = false;
+    btn.parentNode.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p2XWrap').style.display = (m === 'loop') ? '' : 'none';
+    document.getElementById('p2AngWrap').style.display = (m === 'loop') ? 'none' : '';
+    document.getElementById('p2PlayBtn').textContent = '▶ Auto-Sweep x';
+    playTone(580, 0.08); drawP2();
+  }
+  function toggleP2Play() { p2Sweep = !p2Sweep; document.getElementById('p2PlayBtn').textContent = p2Sweep ? '⏸ Stop Sweep' : '▶ Auto-Sweep x'; }
+  function setP2Preset(xv) { document.getElementById('p2X').value = xv; p2Sweep = false; document.getElementById('p2PlayBtn').textContent = '▶ Auto-Sweep x'; drawP2(); }
+  function flipP2I() { p2IDir *= -1; playTone(420, 0.08); drawP2(); }
+  function drawP2() {
+    const env = prepCv('p2Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const I = parseFloat(document.getElementById('p2I').value);
+    const Rcm = parseFloat(document.getElementById('p2R').value);
+    const xcm = parseFloat(document.getElementById('p2X').value);
+    const angDeg = parseFloat(document.getElementById('p2Ang').value);
+    document.getElementById('p2IVal').textContent = I.toFixed(1);
+    document.getElementById('p2RVal').textContent = Rcm;
+    document.getElementById('p2XVal').textContent = xcm;
+    document.getElementById('p2AngVal').textContent = angDeg;
+    const Rm = Rcm / 100, xm = xcm / 100, mu0 = 4 * Math.PI * 1e-7;
+    const out = document.getElementById('p2Out');
+
+    if (p2Mode === 'loop') {
+      // Left: 3D tilted copper loop + axial probe | Right: B(x) live bell curve
+      const lx = w * 0.27, cy = h * 0.52, rPx = 28 + Rcm * 1.9;
+      // Axis line
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(15, cy); ctx.lineTo(w * 0.54, cy); ctx.stroke(); ctx.setLineDash([]);
+      // Field lines through loop
+      for (let off = -0.65; off <= 0.65; off += 0.32) {
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(lx - 78, cy + off * rPx * 1.35);
+        ctx.quadraticCurveTo(lx, cy + off * rPx * 0.55, lx + 78, cy + off * rPx * 1.35);
+        ctx.stroke();
+      }
+      // 3D Copper Ring
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(lx, cy, rPx * 0.32, rPx, 0, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
+      // Current arrow on ring
+      if (p2IDir > 0) drawArrow(ctx, lx, cy - rPx, lx + 12, cy - rPx + 6, '#fbbf24', 2.2);
+      else drawArrow(ctx, lx, cy + rPx, lx + 12, cy + rPx - 6, '#fbbf24', 2.2);
+      // Probe point P on axis
+      const px = lx + (xcm / 25) * 75;
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(px, cy, 6, 0, Math.PI * 2); ctx.fill();
+      drawArrow(ctx, px, cy, px + p2IDir * 28, cy, '#38bdf8', 2.6);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`P (x=${xcm} cm)`, px, cy + 20);
+
+      // Right: Live B vs x bell curve
+      const gx = w * 0.59, gw = w * 0.37, gy = h - 32, gh = h - 68;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy);
+      ctx.moveTo(gx + gw * 0.5, gy + 4); ctx.lineTo(gx + gw * 0.5, gy - gh - 6); ctx.stroke();
+      const B0 = (mu0 * I) / (2 * Rm);
+      const Bx = (mu0 * I * Rm * Rm) / (2 * Math.pow(Rm * Rm + xm * xm, 1.5));
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const xv = (-25 + (i / 80) * 50) / 100;
+        const bv = (mu0 * I * Rm * Rm) / (2 * Math.pow(Rm * Rm + xv * xv, 1.5));
+        const sx = gx + (i / 80) * gw, sy = gy - (bv / B0) * gh;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      const dotX = gx + ((xcm + 25) / 50) * gw, dotY = gy - (Bx / B0) * gh;
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(dotX, dotY, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('B vs x Graph (Max at x=0)', gx + gw * 0.5, 18);
+      out.textContent = `B_center = ${(B0 * 1e6).toFixed(2)} μT | B(x=${xcm}cm) = ${(Bx * 1e6).toFixed(2)} μT (${(Bx / B0 * 100).toFixed(1)}% of Max)`;
+    } else if (p2Mode === 'bs') {
+      // Biot-Savart curved wire with highlighted dl, r, angle theta
+      const cx = w * 0.34, cy = h * 0.56;
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx - 80, cy + 75); ctx.quadraticCurveTo(cx, cy, cx - 30, cy - 85); ctx.stroke();
+      // Highlighted dl segment
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(cx - 32, cy + 18); ctx.lineTo(cx - 21, cy - 10); ctx.stroke();
+      drawArrow(ctx, cx - 28, cy + 8, cx - 14, cy - 26, '#fde047', 2.5);
+      const rad = 50 + Rcm * 4;
+      const th = (angDeg % 180) * Math.PI / 180;
+      const baseAng = -Math.atan2(28, 11); // along dl
+      const pAng = baseAng + th;
+      const px = cx - 26 + rad * Math.cos(pAng), py = cy + 4 + rad * Math.sin(pAng);
+      ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([5, 3]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx - 26, cy + 4); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(`P (dB ⊗ ⊥ plane)`, px + 10, py + 4);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText(`θ = ${angDeg % 180}°`, cx + 4, cy - 12);
+      const sinT = Math.abs(Math.sin(th));
+      const dB = 1e-7 * I * 0.01 * sinT / (Rm * Rm); // for dl = 1 cm
+      out.textContent = `Biot-Savart (dl=1cm, r=${Rcm}cm, θ=${angDeg % 180}°): sinθ = ${sinT.toFixed(2)} ⇒ dB = ${(dB * 1e6).toFixed(2)} μT ${sinT < 0.01 ? '(ZERO on Wire Axis!)' : ''}`;
+    } else {
+      // Circular arc of angle phi
+      const cx = w * 0.5, cy = h * 0.54, rPx = 35 + Rcm * 2.6;
+      const phi = Math.max(15, angDeg) * Math.PI / 180;
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 7; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(cx, cy, rPx, -phi / 2, phi / 2); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rPx * Math.cos(-phi / 2), cy + rPx * Math.sin(-phi / 2));
+      ctx.moveTo(cx, cy); ctx.lineTo(cx + rPx * Math.cos(phi / 2), cy + rPx * Math.sin(phi / 2)); ctx.stroke();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`φ = ${Math.max(15, angDeg)}°`, cx + 28, cy + 4);
+      const Barc = (mu0 * I * phi) / (4 * Math.PI * Rm);
+      out.textContent = `Circular Arc (φ=${Math.max(15, angDeg)}°, R=${Rcm}cm): B = μ₀Iφ / 4πR = ${(Barc * 1e6).toFixed(2)} μT`;
+    }
+  }
+
+  // ===================== SIM 3: AMPERE'S LAW (SOLENOID, TOROID, THICK WIRE, STRAIGHT WIRE) =====================
+  let p3Mode = 'sol', p3Core = false;
+  function setP3Mode(m, btn) {
+    p3Mode = m;
+    btn.parentNode.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); playTone(520, 0.08); drawP3();
+  }
+  function toggleP3Core() {
+    p3Core = !p3Core;
+    document.getElementById('p3CoreBtn').textContent = p3Core ? '🧲 Soft Iron: ON (×500!)' : '🧲 Soft Iron: OFF';
+    playTone(p3Core ? 700 : 380, 0.1); drawP3();
+  }
+  function setP3Probe(v) { document.getElementById('p3Pos').value = v; drawP3(); }
+  function drawP3() {
+    const env = prepCv('p3Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const I = parseFloat(document.getElementById('p3I').value);
+    const n = parseFloat(document.getElementById('p3N').value);
+    const pos = parseFloat(document.getElementById('p3Pos').value);
+    document.getElementById('p3IVal').textContent = I.toFixed(1);
+    document.getElementById('p3NVal').textContent = n;
+    const mu0 = 4 * Math.PI * 1e-7, mur = p3Core ? 500 : 1;
+    const out = document.getElementById('p3Out');
+    const posLbl = document.getElementById('p3PosVal');
+
+    if (p3Mode === 'sol') {
+      const cy = h * 0.52, xL = w * 0.16, xR = w * 0.84, rad = 46;
+      if (p3Core) {
+        const g = ctx.createLinearGradient(0, cy - rad + 10, 0, cy + rad - 10);
+        g.addColorStop(0, '#64748b'); g.addColorStop(0.5, '#cbd5e1'); g.addColorStop(1, '#475569');
+        ctx.fillStyle = g; ctx.fillRect(xL - 8, cy - rad + 12, xR - xL + 16, (rad - 12) * 2);
+      }
+      // Uniform interior field lines
+      for (let ly = -24; ly <= 24; ly += 12) {
+        drawArrow(ctx, xL - 35, cy + ly, xR + 35, cy + ly, '#38bdf8', 1.8);
+      }
+      // 3D Copper Helical turns
+      const turns = Math.round(n / 140) + 6;
+      for (let i = 0; i < turns; i++) {
+        const tx = xL + (i / (turns - 1)) * (xR - xL);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.ellipse(tx, cy, 10, rad, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(tx, cy, 10, rad, 0, Math.PI / 2, 1.5 * Math.PI); ctx.stroke();
+      }
+      // Probe dot
+      const px = w * 0.06 + (pos / 100) * (w * 0.88);
+      const rel = Math.abs((px - (xL + xR) / 2) / ((xR - xL) / 2));
+      let factor = 1, zone = 'Center (Uniform)';
+      if (rel > 1.08) { factor = 0.04; zone = 'Outside (≈ 0)'; }
+      else if (rel > 0.88) { factor = 0.5; zone = 'End (½ B_max)'; }
+      const B = mu0 * mur * n * I * factor;
+      posLbl.textContent = zone;
+      ctx.fillStyle = '#22c55e'; ctx.shadowColor = '#22c55e'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(px, cy, 8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Probe', px, cy - 14);
+      out.textContent = `Solenoid [${zone}]: B = ${B >= 1 ? B.toFixed(2) + ' T' : (B * 1000).toFixed(2) + ' mT'} ${p3Core ? '(Soft Iron ×500!)' : '(Air Core)'}`;
+    } else if (p3Mode === 'tor') {
+      const cx = w * 0.5, cy = h * 0.52, rIn = 46, rOut = 88, rMid = (rIn + rOut) / 2;
+      ctx.strokeStyle = p3Core ? '#94a3b8' : 'rgba(56,189,248,0.22)'; ctx.lineWidth = rOut - rIn;
+      ctx.beginPath(); ctx.arc(cx, cy, rMid, 0, Math.PI * 2); ctx.stroke();
+      // Circular field lines strictly inside core
+      [rIn + 10, rMid, rOut - 10].forEach(rr => {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+      });
+      // Copper windings around toroid
+      for (let i = 0; i < 28; i++) {
+        const a = (i / 28) * Math.PI * 2;
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(cx + (rIn - 3) * Math.cos(a), cy + (rIn - 3) * Math.sin(a));
+        ctx.lineTo(cx + (rOut + 3) * Math.cos(a), cy + (rOut + 3) * Math.sin(a));
+        ctx.stroke();
+      }
+      const pr = (pos / 100) * 118;
+      let B = 0, zone = 'Inner Empty Space (B = 0!)';
+      if (pr >= rIn && pr <= rOut) { B = mu0 * mur * n * I; zone = 'Inside Toroid Core (B = μ₀NI/2πr)'; }
+      else if (pr > rOut) { zone = 'Outside Toroid (I_net = 0 ⇒ B = 0!)'; }
+      posLbl.textContent = pr < rIn ? 'Inner Space' : (pr <= rOut ? 'Inside Core' : 'Outside');
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(cx + pr, cy, 8, 0, Math.PI * 2); ctx.fill();
+      out.textContent = `Toroid [${zone}]: B = ${B >= 1 ? B.toFixed(2) + ' T' : (B * 1000).toFixed(2) + ' mT'}`;
+    } else if (p3Mode === 'thick') {
+      // Left: cross-section of thick solid wire | Right: B vs r graph
+      const cx = w * 0.24, cy = h * 0.52, Rpx = 48;
+      ctx.fillStyle = 'rgba(245,158,11,0.35)'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const rFrac = Math.max(0.05, (pos / 100) * 2.5); // in units of R
+      ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(95, rFrac * Rpx), 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      const gx = w * 0.52, gw = w * 0.43, gy = h - 32, gh = h - 68;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy - gh); ctx.stroke();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const rf = (i / 100) * 2.5;
+        const bv = rf <= 1 ? rf : (1 / rf);
+        const sx = gx + (i / 100) * gw, sy = gy - bv * gh;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      const curBv = rFrac <= 1 ? rFrac : 1 / rFrac;
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(gx + (rFrac / 2.5) * gw, gy - curBv * gh, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('r = R (Max)', gx + (1 / 2.5) * gw, gy + 14);
+      const Bmax = (mu0 * I) / (2 * Math.PI * 0.02); // R = 2 cm
+      posLbl.textContent = `${rFrac.toFixed(2)} R`;
+      out.textContent = `Thick Wire (r = ${rFrac.toFixed(2)}R): ${rFrac <= 1 ? 'Inside (B ∝ r)' : 'Outside (B ∝ 1/r)'} | B = ${(Bmax * curBv * 1e6).toFixed(1)} μT`;
+    } else {
+      const cx = w * 0.5, cy = h * 0.54;
+      for (let r = 24; r <= 96; r += 24) {
+        ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(cx, cy, r * 1.4, r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(cx, 18); ctx.lineTo(cx, h - 18); ctx.stroke();
+      drawArrow(ctx, cx, cy + 25, cx, cy - 35, '#ef4444', 3);
+      const rcm = Math.max(2, Math.round(pos * 0.5));
+      posLbl.textContent = `r = ${rcm} cm`;
+      const B = (mu0 * I) / (2 * Math.PI * (rcm / 100));
+      out.textContent = `Infinite Straight Wire (I=${I}A, r=${rcm}cm): B = μ₀I / 2πr = ${(B * 1e6).toFixed(2)} μT`;
+    }
+  }
+
+  // ===================== SIM 4: TWO PARALLEL CONDUCTORS & 1 AMPERE =====================
+  let p4Dir = 1, p4BeamMode = false, p4AnimT = 0;
+  function setP4Dir(d, btn) {
+    p4Dir = d; p4BeamMode = false;
+    btn.parentNode.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); playTone(d > 0 ? 600 : 380, 0.09); drawP4();
+  }
+  function setP4OneAmp() {
+    p4Dir = 1; p4BeamMode = false;
+    document.getElementById('p4I1').value = 1; document.getElementById('p4I2').value = 1; document.getElementById('p4D').value = 100;
+    playTone(880, 0.14, 'triangle'); drawP4();
+  }
+  function setP4Beam() { p4BeamMode = true; p4Dir = 1; playTone(740, 0.1); drawP4(); }
+  function drawP4() {
+    const env = prepCv('p4Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const I1 = parseFloat(document.getElementById('p4I1').value);
+    const I2 = parseFloat(document.getElementById('p4I2').value);
+    const dcm = parseFloat(document.getElementById('p4D').value);
+    document.getElementById('p4I1Val').textContent = I1;
+    document.getElementById('p4I2Val').textContent = I2;
+    document.getElementById('p4DVal').textContent = dcm;
+    const dm = dcm / 100;
+    const FperL = 2e-7 * I1 * I2 / dm;
+    const out = document.getElementById('p4Out');
+
+    const y1 = h * 0.30, y2 = h * 0.70;
+    const bendMag = p4BeamMode ? -26 : Math.min(28, Math.max(6, Math.log10(FperL * 1e7 + 1) * 9)) * p4Dir;
+
+    if (p4BeamMode) {
+      // Two parallel electron beams repelling
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(25, y1); ctx.quadraticCurveTo(w * 0.5, y1 + bendMag, w - 25, y1 - 24); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(25, y2); ctx.quadraticCurveTo(w * 0.5, y2 - bendMag, w - 25, y2 + 24); ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0; i < 6; i++) {
+        const t = ((p4AnimT * 0.5 + i / 6) % 1);
+        const ex = 25 + t * (w - 50);
+        const ey1 = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * (y1 + bendMag) + t * t * (y1 - 24);
+        const ey2 = (1 - t) * (1 - t) * y2 + 2 * (1 - t) * t * (y2 - bendMag) + t * t * (y2 + 24);
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, ey1, 5, 0, Math.PI * 2); ctx.arc(ex, ey2, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      drawArrow(ctx, w * 0.5, y1 - 4, w * 0.5, y1 - 32, '#ef4444', 2.8);
+      drawArrow(ctx, w * 0.5, y2 + 4, w * 0.5, y2 + 32, '#ef4444', 2.8);
+      ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⚠️ 2 Parallel Electron Beams in Vacuum REPEL! (F_electric ≫ F_magnetic)', w * 0.5, h * 0.52);
+      out.textContent = 'Board Trap: e⁻ पुंजों पर F_e / F_m = c²/v² ≫ 1 ⇒ समान दिशा के बावजूद वे प्रतिकर्षित (REPEL) होते हैं!';
+      return;
+    }
+
+    // Glowing 3D copper wires curving toward or away
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(24, y1); ctx.quadraticCurveTo(w * 0.5, y1 + bendMag, w - 24, y1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(24, y2); ctx.quadraticCurveTo(w * 0.5, y2 - bendMag, w - 24, y2); ctx.stroke();
+
+    // Animated current pulses
+    for (let i = 0; i < 6; i++) {
+      const t = ((p4AnimT * 0.55 + i / 6) % 1);
+      const t2 = p4Dir > 0 ? t : (1 - t);
+      const px1 = 24 + t * (w - 48), py1 = y1 + 2 * (1 - t) * t * bendMag;
+      const px2 = 24 + t2 * (w - 48), py2 = y2 - 2 * (1 - t2) * t2 * bendMag;
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(px1, py1, 3.8, 0, Math.PI * 2); ctx.arc(px2, py2, 3.8, 0, Math.PI * 2); ctx.fill();
+    }
+    // Direction labels & force arrows
+    drawArrow(ctx, 42, y1 - 18, 92, y1 - 18, '#fde047', 2.4);
+    if (p4Dir > 0) drawArrow(ctx, 42, y2 + 18, 92, y2 + 18, '#fde047', 2.4);
+    else drawArrow(ctx, 92, y2 + 18, 42, y2 + 18, '#ef4444', 2.4);
+    const fCol = p4Dir > 0 ? '#22c55e' : '#ef4444';
+    drawArrow(ctx, w * 0.5, y1 + bendMag * 0.5, w * 0.5, y1 + bendMag * 0.5 + p4Dir * 30, fCol, 3);
+    drawArrow(ctx, w * 0.5, y2 - bendMag * 0.5, w * 0.5, y2 - bendMag * 0.5 - p4Dir * 30, fCol, 3);
+    ctx.fillStyle = fCol; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(p4Dir > 0 ? '🤝 ATTRACT (समान दिशा)' : '↔️ REPEL (विपरीत दिशा)', w * 0.5, h * 0.52);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`I₁ = ${I1} A`, 102, y1 - 14); ctx.fillText(`I₂ = ${I2} A`, 102, y2 + 22);
+
+    const isOneAmp = (I1 === 1 && I2 === 1 && dcm === 100);
+    out.textContent = isOneAmp
+      ? '🏆 1 AMPERE STANDARD VERIFIED! I₁ = I₂ = 1 A, d = 1 m ⇒ F/L = 2.00 × 10⁻⁷ N/m!'
+      : `F/L = ${FperL.toExponential(2)} N/m (${p4Dir > 0 ? 'ATTRACT 🤝' : 'REPEL ↔️'}) | दोनों तारों पर बराबर बल!`;
+  }
+
+  // ===================== SIM 5: TORQUE COIL ROTOR & BOHR MAGNETON =====================
+  let p5Mode = 'coil', p5Play = false, p5AngAnim = 90;
+  function setP5Mode(m, btn) {
+    p5Mode = m;
+    btn.parentNode.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p5ThWrap').style.display = (m === 'coil') ? '' : 'none';
+    document.getElementById('p5IWrap').style.display = (m === 'coil') ? '' : 'none';
+    document.getElementById('p5NWrap').style.display = (m === 'bohr') ? '' : 'none';
+    playTone(560, 0.08); drawP5();
+  }
+  function toggleP5Play() { p5Play = !p5Play; document.getElementById('p5PlayBtn').textContent = p5Play ? '⏸ Pause' : '▶ Rotate / Oscillate'; }
+  function setP5Preset(v) { p5Play = false; document.getElementById('p5PlayBtn').textContent = '▶ Rotate / Oscillate'; document.getElementById('p5Th').value = v; p5AngAnim = v; drawP5(); }
+  function drawP5() {
+    const env = prepCv('p5Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const out = document.getElementById('p5Out');
+    if (p5Mode === 'coil') {
+      const thDeg = parseFloat(document.getElementById('p5Th').value);
+      const I = parseFloat(document.getElementById('p5I').value);
+      document.getElementById('p5ThVal').textContent = Math.round(thDeg);
+      document.getElementById('p5IVal').textContent = I.toFixed(1);
+      const th = thDeg * Math.PI / 180;
+      // Left: 3D coil in uniform B | Right: tau vs theta curve
+      const cx = w * 0.28, cy = h * 0.54;
+      // Pole pieces
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(10, cy - 55, 22, 110);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(w * 0.52, cy - 55, 22, 110);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('N', 21, cy + 5); ctx.fillText('S', w * 0.52 + 11, cy + 5);
+      for (let ly = -35; ly <= 35; ly += 23) drawArrow(ctx, 36, cy + ly, w * 0.51, cy + ly, 'rgba(56,189,248,0.35)', 1.5);
+      // Projected 3D rectangular coil (normal at angle th from +x B-field)
+      const halfW = 48 * Math.sin(th), tiltY = 14 * Math.cos(th), halfH = 44;
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, cy - halfH - tiltY); ctx.lineTo(cx + halfW, cy - halfH + tiltY);
+      ctx.lineTo(cx + halfW, cy + halfH + tiltY); ctx.lineTo(cx - halfW, cy + halfH - tiltY);
+      ctx.closePath(); ctx.stroke(); ctx.shadowBlur = 0;
+      // Normal vector m
+      drawArrow(ctx, cx, cy, cx + 44 * Math.cos(th), cy - 44 * Math.sin(th), '#22c55e', 2.5);
+      // Couple forces on sides
+      if (Math.sin(th) > 0.08) {
+        drawArrow(ctx, cx - halfW, cy - tiltY, cx - halfW, cy - tiltY - 30, '#ef4444', 2.4);
+        drawArrow(ctx, cx + halfW, cy + tiltY, cx + halfW, cy + tiltY + 30, '#ef4444', 2.4);
+      }
+      // Right: Sine torque curve
+      const gx = w * 0.62, gw = w * 0.34, gy = h - 34, gh = h - 72;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy - gh); ctx.stroke();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const a = (i / 90) * Math.PI;
+        const sx = gx + (i / 90) * gw, sy = gy - Math.sin(a) * gh;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(gx + (thDeg / 180) * gw, gy - Math.sin(th) * gh, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('τ = NIAB sinθ (0°–180°)', gx + gw * 0.5, 18);
+      const mVal = 50 * I * 0.01; // N=50, A=0.01 m²
+      const tau = mVal * 0.4 * Math.sin(th), U = -mVal * 0.4 * Math.cos(th);
+      out.textContent = `θ=${Math.round(thDeg)}° | m = ${mVal.toFixed(2)} A·m² | τ = ${tau.toFixed(3)} N·m | U = ${U.toFixed(3)} J | F_net = 0`;
+    } else {
+      const n = parseInt(document.getElementById('p5N').value);
+      document.getElementById('p5NVal').textContent = n;
+      const cx = w * 0.46, cy = h * 0.54, rx = 38 + n * 24, ry = 18 + n * 10;
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      // Nucleus
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('+Ze', cx, cy + 3.5);
+      // Orbiting electron
+      const ex = cx + rx * Math.cos(p4AnimT * 2.2), ey = cy + ry * Math.sin(p4AnimT * 2.2);
+      ctx.fillStyle = '#38bdf8'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(ex, ey, 7, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      // Opposite L and m vectors!
+      drawArrow(ctx, cx, cy - 14, cx, cy - 80, '#22c55e', 3);
+      drawArrow(ctx, cx, cy + 14, cx, cy + 80, '#fbbf24', 3);
+      ctx.fillStyle = '#22c55e'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('L⃗ (Angular Momentum ↑)', cx + 10, cy - 66);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText('m⃗ (Magnetic Moment ↓ Opposite!)', cx + 10, cy + 74);
+      out.textContent = `Bohr Orbit n = ${n}: m = ${n} μ_B = ${(n * 9.27).toFixed(2)} × 10⁻²⁴ A·m² | m⃗ व L⃗ विपरीत दिशा में!`;
+    }
+  }
+
+  // ===================== SIM 6: MOVING COIL GALVANOMETER & AMMETER/VOLTMETER =====================
+  let p6Mode = 'mcg', p6Radial = true;
+  function setP6Mode(m, btn) {
+    p6Mode = m;
+    btn.parentNode.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p6IWrap').style.display = (m === 'mcg') ? '' : 'none';
+    document.getElementById('p6RngWrap').style.display = (m === 'mcg') ? 'none' : '';
+    document.getElementById('p6RngU').textContent = (m === 'amm') ? 'A' : 'V';
+    if (m === 'amm') document.getElementById('p6Rng').value = 6;
+    if (m === 'volt') document.getElementById('p6Rng').value = 18;
+    playTone(620, 0.08); drawP6(false);
+  }
+  function toggleP6Rad() {
+    p6Radial = !p6Radial;
+    document.getElementById('p6RadBtn').textContent = p6Radial ? '🧲 Radial Field: ON ✅' : '⚠️ Flat Poles: Non-Linear';
+    playTone(p6Radial ? 680 : 340, 0.09); drawP6(false);
+  }
+  function setP6Zero() { document.getElementById('p6I').value = 0; drawP6(true); }
+  function setP6Full() { document.getElementById('p6I').value = 4; drawP6(true); }
+  function drawP6(snd) {
+    const env = prepCv('p6Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const I = parseFloat(document.getElementById('p6I').value);
+    const G = parseFloat(document.getElementById('p6G').value);
+    const rng = parseFloat(document.getElementById('p6Rng').value);
+    document.getElementById('p6IVal').textContent = I.toFixed(1);
+    document.getElementById('p6GVal').textContent = G;
+    document.getElementById('p6RngVal').textContent = rng;
+    const Ig = 0.004; // 4 mA full scale
+    const out = document.getElementById('p6Out');
+    if (snd) playTone(460 + Math.abs(I) * 65, 0.05, 'triangle');
+
+    if (p6Mode === 'mcg') {
+      const cx = w * 0.5, cy = h * 0.64;
+      // Concave N and S magnet poles
+      ctx.fillStyle = '#dc2626'; ctx.beginPath();
+      ctx.rect(cx - 125, cy - 42, 48, 84); ctx.fill();
+      ctx.fillStyle = '#2563eb'; ctx.beginPath();
+      ctx.rect(cx + 77, cy - 42, 48, 84); ctx.fill();
+      if (p6Radial) {
+        ctx.fillStyle = '#071124';
+        ctx.beginPath(); ctx.arc(cx, cy, 86, 0, Math.PI * 2); ctx.fill();
+        // Radial cyan lines
+        for (let a = -0.5; a <= 0.5; a += 0.2) {
+          ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(cx - 82 * Math.cos(a), cy + 82 * Math.sin(a));
+          ctx.lineTo(cx + 82 * Math.cos(a), cy - 82 * Math.sin(a)); ctx.stroke();
+        }
+      } else {
+        for (let ly = -28; ly <= 28; ly += 14) {
+          ctx.strokeStyle = 'rgba(251,191,36,0.35)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(cx - 75, cy + ly); ctx.lineTo(cx + 75, cy + ly); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('N', cx - 104, cy + 5); ctx.fillText('S', cx + 104, cy + 5);
+      // Soft iron cylindrical core + rotating coil
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(cx, cy, 28, 0, Math.PI * 2); ctx.fill();
+      const rawDeg = (I / 4) * 45;
+      const deflDeg = p6Radial ? rawDeg : Math.atan(Math.tan(rawDeg * Math.PI / 180) * 0.72) * 180 / Math.PI;
+      const radA = deflDeg * Math.PI / 180;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(radA);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(-33, -12, 66, 24);
+      // Pointer needle upward to top scale
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -118); ctx.stroke();
+      ctx.restore();
+      // Top Scale Arc
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 122, -Math.PI * 0.78, -Math.PI * 0.22); ctx.stroke();
+      for (let t = -4; t <= 4; t++) {
+        const a = -Math.PI / 2 + (t / 4) * (Math.PI / 4);
+        ctx.beginPath();
+        ctx.moveTo(cx + 115 * Math.cos(a), cy + 115 * Math.sin(a));
+        ctx.lineTo(cx + 126 * Math.cos(a), cy + 126 * Math.sin(a)); ctx.stroke();
+        if (t % 2 === 0) {
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px sans-serif';
+          ctx.fillText(t, cx + 136 * Math.cos(a), cy + 136 * Math.sin(a) + 3);
+        }
+      }
+      out.textContent = `MCG (${p6Radial ? 'Radial Field ✅ Linear θ ∝ I' : 'Flat Poles ⚠️ Non-Linear'}): I = ${I.toFixed(1)} mA ⇒ θ = ${deflDeg.toFixed(1)}°`;
+    } else if (p6Mode === 'amm') {
+      const S = (Ig * G) / Math.max(0.001, rng - Ig);
+      const Reff = (G * S) / (G + S);
+      // Draw Parallel Shunt circuit
+      const cy = h * 0.5;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(25, cy); ctx.lineTo(110, cy);
+      ctx.moveTo(110, cy - 45); ctx.lineTo(110, cy + 45);
+      ctx.moveTo(110, cy - 45); ctx.lineTo(w - 110, cy - 45);
+      ctx.moveTo(110, cy + 45); ctx.lineTo(w - 110, cy + 45);
+      ctx.moveTo(w - 110, cy - 45); ctx.lineTo(w - 110, cy + 45);
+      ctx.moveTo(w - 110, cy); ctx.lineTo(w - 25, cy);
+      ctx.stroke();
+      // Galvanometer circle on top branch
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(w * 0.5, cy - 45, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('G', w * 0.5, cy - 40);
+      // Shunt resistor box on bottom branch
+      ctx.fillStyle = '#14532d'; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5;
+      ctx.fillRect(w * 0.5 - 48, cy + 31, 96, 28); ctx.strokeRect(w * 0.5 - 48, cy + 31, 96, 28);
+      ctx.fillStyle = '#86efac'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`Shunt S = ${S < 0.1 ? (S * 1000).toFixed(1) + ' mΩ' : S.toFixed(3) + ' Ω'}`, w * 0.5, cy + 49);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`I = ${rng} A →`, 66, cy - 10);
+      ctx.fillText(`I_g = 4 mA (G = ${G} Ω)`, w * 0.5, cy - 76);
+      ctx.fillText(`I − I_g = ${(rng - Ig).toFixed(3)} A (Bypass via Shunt)`, w * 0.5, cy + 78);
+      out.textContent = `Ammeter (0–${rng} A): Parallel Shunt S = ${S.toFixed(4)} Ω | R_ammeter = ${Reff.toFixed(4)} Ω (≈ 0 Ideal!)`;
+    } else {
+      const Rser = (rng / Ig) - G;
+      const cy = h * 0.52;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(28, cy); ctx.lineTo(w - 28, cy); ctx.stroke();
+      // Galvanometer circle
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(w * 0.34, cy, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('G', w * 0.34, cy + 5);
+      // High series resistor
+      ctx.fillStyle = '#4c1d95'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.5;
+      ctx.fillRect(w * 0.54, cy - 16, 130, 32); ctx.strokeRect(w * 0.54, cy - 16, 130, 32);
+      ctx.fillStyle = '#e9d5ff'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`High R = ${Math.round(Rser)} Ω`, w * 0.54 + 65, cy + 4);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`Series Combination for 0–${rng} V Voltmeter (I_g = 4 mA, G = ${G} Ω)`, w * 0.5, cy - 48);
+      ctx.fillStyle = '#86efac'; ctx.fillText(`Total R_voltmeter = G + R = ${Math.round(Rser + G)} Ω (Very High!)`, w * 0.5, cy + 52);
+      out.textContent = `Voltmeter (0–${rng} V): Series High R = ${Math.round(Rser)} Ω | R_voltmeter = ${Math.round(Rser + G)} Ω`;
+    }
+  }
+
+  // ===================== SIM 8: CYCLOTRON & NEET PARTICLE RADIUS RATIO LAB =====================
+  let p8Mode = 'V', p8T = 0;
+  function setP8Mode(m, btn) {
+    p8Mode = m; p8T = 0;
+    btn.parentNode.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); playTone(600, 0.08); drawP8();
+  }
+  function drawP8() {
+    const env = prepCv('p8Cv'); if (!env) return;
+    const { ctx, w, h } = env;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const out = document.getElementById('p8Out');
+    if (p8Mode === 'cyc') {
+      const cx = w * 0.5, cy = h * 0.52, R = 84;
+      ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx - 8, cy, R, Math.PI / 2, 1.5 * Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + 8, cy, R, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Dee D₁', cx - 50, cy - 60); ctx.fillText('Dee D₂', cx + 50, cy - 60);
+      // Expanding spiral
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath();
+      const maxT = 18;
+      for (let i = 0; i <= 220; i++) {
+        const a = (i / 220) * maxT;
+        const rr = 6 + (a / maxT) * (R - 14);
+        const sx = cx + rr * Math.cos(a), sy = cy + rr * Math.sin(a);
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      const curA = (p8T * 4.5) % maxT;
+      const curR = 6 + (curA / maxT) * (R - 14);
+      ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(cx + curR * Math.cos(curA), cy + curR * Math.sin(curA), 6, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      out.textContent = 'Cyclotron Resonance: f_AC = qB / 2πm | हर अर्ध-चक्र पर E-field त्वरित करता है, B-field मोड़ता है!';
+      return;
+    }
+    // Semicircular mass spectrometer tracks from bottom-left entry
+    const sx = 32, sy = h - 22;
+    const ratios = p8Mode === 'V'
+      ? [{ lbl: 'p⁺ (1)', r: 1, col: '#ef4444' }, { lbl: 'd⁺ (√2)', r: 1.414, col: '#22c55e' }, { lbl: 'α²⁺ (√2)', r: 1.414, col: '#fbbf24' }]
+      : (p8Mode === 'K'
+        ? [{ lbl: 'p⁺ (1)', r: 1, col: '#ef4444' }, { lbl: 'α²⁺ (1)', r: 1, col: '#fbbf24' }, { lbl: 'd⁺ (√2)', r: 1.414, col: '#22c55e' }]
+        : [{ lbl: 'α²⁺ (0.5)', r: 0.5, col: '#fbbf24' }, { lbl: 'p⁺ (1)', r: 1, col: '#ef4444' }, { lbl: 'd⁺ (1)', r: 1, col: '#22c55e' }]);
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(15, sy); ctx.lineTo(w - 15, sy); ctx.stroke();
+    const scale = Math.min((w - 75) / 3.1, (h - 48) / 1.5);
+    ratios.forEach((it, idx) => {
+      const rr = it.r * scale + idx * 2.5;
+      ctx.strokeStyle = it.col; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(sx + rr, sy, rr, Math.PI, 0, false); ctx.stroke();
+      const a = Math.PI - ((p8T * 0.9 + idx * 0.12) % 1) * Math.PI;
+      ctx.fillStyle = it.col; ctx.beginPath(); ctx.arc(sx + rr + rr * Math.cos(a), sy - rr * Math.sin(a), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = it.col; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(it.lbl, sx + rr * 2, sy + 15 - (idx === 2 ? 12 : 0));
+    });
+    if (p8Mode === 'V') out.textContent = 'Same Accelerating V: r ∝ √(m/q) ⇒ r_p : r_d : r_α = 1 : √2 : √2 (d⁺ व α²⁺ समान पथ!)';
+    else if (p8Mode === 'K') out.textContent = 'Same Kinetic Energy K: r ∝ √m / q ⇒ r_p : r_d : r_α = 1 : √2 : 1 (p⁺ व α²⁺ समान पथ!)';
+    else out.textContent = 'Same Momentum p: r = p / qB ∝ 1/q ⇒ r_p : r_d : r_α = 1 : 1 : 0.5 (α²⁺ सबसे छोटा वृत्त!)';
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    p4AnimT += dt; p8T += dt;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0) drawP1(dt);
+    if (cs === 1 && p2Sweep) {
+      const el = document.getElementById('p2X');
+      let v = parseFloat(el.value) + dt * 16;
+      if (v > 25) v = -25;
+      el.value = Math.round(v); drawP2();
+    }
+    if (cs === 3) drawP4();
+    if (cs === 4 && (p5Play || p5Mode === 'bohr')) {
+      if (p5Play && p5Mode === 'coil') {
+        p5AngAnim = (p5AngAnim + dt * 55) % 180;
+        document.getElementById('p5Th').value = Math.round(p5AngAnim);
+      }
+      drawP5();
+    }
+    if (cs === 7) drawP8();
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch4QuizData = [
+    { q: "गतिमान आवेश (Moving Charge) अपने चारों ओर क्या उत्पन्न करता है? [Bihar Board VVI]", opts: ["केवल विद्युत क्षेत्र", "केवल चुंबकीय क्षेत्र", "विद्युत एवं चुंबकीय दोनों क्षेत्र", "इनमें से कोई नहीं"], ans: 2, exp: "स्थिर आवेश केवल विद्युत क्षेत्र बनाता है, जबकि गतिमान आवेश विद्युत (E) तथा चुंबकीय (B) दोनों क्षेत्र उत्पन्न करता है!" },
+    { q: "एकसमान चुंबकीय क्षेत्र में गतिमान आवेशित कण पर चुंबकीय बल द्वारा किया गया कार्य सदैव होता है: [Board/NEET VVI]", opts: ["अधिकतम", "qvB", "शून्य (Zero)", "½mv²"], ans: 2, exp: "चूंकि F⃗_m = q(v⃗ × B⃗) सदैव वेग v⃗ के लंबवत होता है, अतः किया गया कार्य W = 0 होता है।" },
+    { q: "चुंबकीय क्षेत्र B का SI मात्रक टेस्ला (T) तथा गॉस (G) में सही संबंध है: [Bihar Board Most VVI]", opts: ["1 T = 10² G", "1 T = 10⁴ G", "1 T = 10⁻⁴ G", "1 T = 10⁶ G"], ans: 1, exp: "1 टेस्ला (Wb/m²) = 10⁴ गॉस होता है।" },
+    { q: "एकसमान चुंबकीय क्षेत्र में लंबवत प्रवेश करने वाले आवेशित कण का आवर्तकाल (T = 2πm/qB) किस पर निर्भर नहीं करता? [NEET VVI]", opts: ["द्रव्यमान m पर", "आवेश q पर", "चुंबकीय क्षेत्र B पर", "कण के वेग v व त्रिज्या r पर"], ans: 3, exp: "T = 2πm/(qB) में v या r नहीं आता — यही साइक्लोट्रॉन का मूल सिद्धांत है!" },
+    { q: "दो लंबे समांतर तारों में एक ही दिशा में विद्युत धारा प्रवाहित होने पर वे एक-दूसरे को: [Bihar Board Most VVI]", opts: ["प्रतिकर्षित करते हैं", "आकर्षित करते हैं", "कोई बल नहीं लगाते", "केवल घुमाते हैं"], ans: 1, exp: "समान दिशा में धारावाही समांतर चालक एक-दूसरे को आकर्षित (Attract) करते हैं, और विपरीत दिशा वाले प्रतिकर्षित करते हैं।" },
+    { q: "एक लंबी परिनालिका (Solenoid) के भीतर अक्ष पर चुंबकीय क्षेत्र B = μ₀nI है। इसके एक सिरे (End) पर चुंबकीय क्षेत्र होगा:", opts: ["μ₀nI", "2μ₀nI", "½ μ₀nI", "शून्य"], ans: 2, exp: "लंबी परिनालिका के सिरों पर चुंबकीय क्षेत्र केंद्र का ठीक आधा (½ μ₀nI) होता है।" },
+    { q: "आदर्श ऐमीटर (Ideal Ammeter) तथा आदर्श वोल्टमीटर (Ideal Voltmeter) के प्रतिरोध क्रमशः होते हैं: [Bihar Board Most VVI]", opts: ["अनंत व शून्य", "शून्य व अनंत", "दोनों शून्य", "दोनों अनंत"], ans: 1, exp: "आदर्श ऐमीटर का प्रतिरोध 0 Ω (श्रेणी में) तथा आदर्श वोल्टमीटर का प्रतिरोध ∞ Ω (समांतर में) होता है!" },
+    { q: "चल कुंडली धारामापी को ऐमीटर में बदलने के लिए जोड़ा जाता है: [Bihar Board Most VVI]", opts: ["श्रेणीक्रम में उच्च प्रतिरोध", "समांतरक्रम में अल्प प्रतिरोध (शंट)", "श्रेणीक्रम में अल्प प्रतिरोध", "समांतरक्रम में उच्च प्रतिरोध"], ans: 1, exp: "धारामापी के समांतरक्रम में अल्प प्रतिरोध S = I_g G / (I − I_g) (शंट) जोड़ने से वह ऐमीटर बन जाता है।" },
+    { q: "बोर मैग्नेटॉन (Bohr Magneton μ_B = eh/4πm_e) का मान होता है: [Board/NEET VVI]", opts: ["9.27 × 10⁻²⁴ A·m²", "1.6 × 10⁻¹⁹ A·m²", "6.63 × 10⁻³⁴ A·m²", "4π × 10⁻⁷ A·m²"], ans: 0, exp: "प्रथम बोर कक्षा में इलेक्ट्रॉन का चुंबकीय आघूर्ण μ_B = 9.27 × 10⁻²⁴ A·m² (या J/T) होता है।" },
+    { q: "यदि एक धारामापी कुंडली में फेरों की संख्या N दोगुनी कर दी जाए, तो उसकी धारा सुग्राहिता (I_s) व वोल्टता सुग्राहिता (V_s) क्रमशः: [NEET/Board Trap]", opts: ["दोनों दोगुनी होंगी", "I_s दोगुनी व V_s अपरिवर्तित", "I_s अपरिवर्तित व V_s दोगुनी", "दोनों आधी होंगी"], ans: 1, exp: "N दोगुना करने से I_s = NAB/k दोगुनी हो जाती है, पर तार का प्रतिरोध R भी दोगुना होने से V_s = NAB/kR अपरिवर्तित रहती है!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(updP1, 40);
+    if (idx === 1) setTimeout(drawP2, 40);
+    if (idx === 2) setTimeout(drawP3, 40);
+    if (idx === 3) setTimeout(drawP4, 40);
+    if (idx === 4) setTimeout(drawP5, 40);
+    if (idx === 5) setTimeout(() => drawP6(false), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  updP1();
+  drawP2();
+  drawP3();
+  drawP4();
+  drawP5();
+  drawP6(false);
+  drawP8();
+  buildQuiz('c12Ch4Quiz', c12Ch4QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

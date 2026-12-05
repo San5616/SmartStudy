@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 2: स्थिरवैद्युत विभव तथा धारिता (Electrostatic Potential &amp; Capacitance) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 60px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(167,139,250,0.14));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #38bdf8; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .drag-hint {
+    font-size: 0.72rem; color: #38bdf8; font-weight: 700;
+    background: rgba(56,189,248,0.16); padding: 2px 8px; border-radius: 999px;
+  }
+
+  .bat-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px;
+  }
+  .bat-table th, .bat-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: center;
+  }
+  .bat-table th { background: rgba(56,189,248,0.16); color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#38bdf8">🔋 स्थिरवैद्युत विभव तथा धारिता (Potential &amp; Capacitance — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: ELECTROSTATIC POTENTIAL & DIPOLE POTENTIAL ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: विभव व द्विध्रुव">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: वैद्युत विभव, विभवांतर, बिंदु आवेश व द्विध्रुव के कारण विभव (Potential &amp; Dipole Potential)</h2>
+        <div class="en-sub">Electric Potential V = W/q₀ • Potential due to Point Charge (V = kq/r) • Electric Dipole Potential (V = kp cos θ / r²)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: V = W/q₀ (1 V = 1 J/C) | बिंदु आवेश: V = kq/r | द्विध्रुव: V = kp cos θ/r² | निरक्षीय पर V = 0!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.1 वैद्युत विभव (V = W/q₀) तथा विभवांतर — परिभाषा, SI मात्रक (वोल्ट) व विमा [ML²T⁻³A⁻¹]" data-subtopic-id="c12_2_1">
+            <span class="box-tag">⚡ वैद्युत विभव व विभवांतर (Potential &amp; Potential Difference) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = W_∞→P / q₀ &nbsp;|&nbsp; V_B − V_A = W_AB / q₀ &nbsp;|&nbsp; 1 Volt = 1 J / C</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> एकांक धन परीक्षण आवेश ($+1\text{ C}$) को अनंत ($\infty$) से विद्युत क्षेत्र के किसी बिंदु तक बिना त्वरण (धीरे-धीरे) लाने में बाह्य बल द्वारा किया गया कार्य <strong>वैद्युत विभव</strong> कहलाता है।</li>
+              <li><strong>प्रकृति व विमा:</strong> यह एक <strong>अदिश राशि (Scalar)</strong> है (दिशा नहीं, केवल चिह्न $+$ या $-$ होता है)। विमीय सूत्र: <strong>$[ML^2T^{-3}A^{-1}]$</strong>।</li>
+              <li><strong>संरक्षी क्षेत्र:</strong> स्थिरवैद्युत बल संरक्षी है, अतः कार्य $W_{AB}$ <strong>पथ पर निर्भर नहीं</strong> करता — केवल प्रारंभिक व अंतिम बिंदु पर निर्भर करता है।</li>
+            </ul>
+            <div class="en-block"><strong>Electric Potential:</strong> Work done per unit positive test charge in bringing it slowly from infinity to a point ($V = W/q_0$). It is a scalar quantity with SI unit Volt ($1\text{ V} = 1\text{ J/C}$) and dimension $[ML^2T^{-3}A^{-1}]$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.2 बिंदु आवेश के कारण विद्युत विभव (V = kq/r — 5-Mark निगमन) व V–r बनाम E–r ग्राफ" data-subtopic-id="c12_2_2">
+            <span class="box-tag">📈 बिंदु आवेश का विभव (Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = (1 / 4πε₀) · (q / r) = kq / r &nbsp;|&nbsp; V ∝ 1/r &nbsp;बनाम&nbsp; E ∝ 1/r²</div>
+            <ul>
+              <li><strong>निगमन सारांश:</strong> $W = \int_{\infty}^{r} (-F_{\text{elec}})\,dx = -\int_{\infty}^{r} \frac{kqq_0}{x^2}\,dx = \frac{kqq_0}{r} \Rightarrow V = \frac{kq}{r}$।</li>
+              <li><strong>धनावेश ($+q$)</strong> के लिए $V > 0$ (विभव पहाड़ी) तथा <strong>ऋणावेश ($-q$)</strong> के लिए $V < 0$ (विभव खाई)।</li>
+              <li><strong>$V$–$r$ बनाम $E$–$r$ ग्राफ:</strong> दोनों $r=1\text{ m}$ पर मिलते हैं; $r > 1$ के लिए $E$ ($1/r^2$) तेज़ी से गिरता है, इसलिए <strong>$V$ का वक्र ऊपर</strong> रहता है।</li>
+            </ul>
+            <div class="en-block"><strong>Point Charge Potential:</strong> $V = kq/r$ (positive for $+q$, negative for $-q$). Unlike $E \propto 1/r^2$, potential falls more slowly as $1/r$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.3 विद्युत द्विध्रुव के कारण किसी बिंदु पर विभव (V = kp cos θ / r² — अक्षीय व निरक्षीय 0)" data-subtopic-id="c12_2_3">
+            <span class="box-tag">🧲 विद्युत द्विध्रुव का विभव (5-Mark Bihar Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = (1 / 4πε₀) · (p cos θ / r²) = kp cos θ / r²</div>
+            <ul>
+              <li><strong>अक्षीय स्थिति ($\theta = 0^\circ$ या $180^\circ$):</strong> $V_{\text{axial}} = \pm \frac{kp}{r^2}$ (अधिकतम परिमाण)।</li>
+              <li><strong>निरक्षीय स्थिति ($\theta = 90^\circ$):</strong> $\cos 90^\circ = 0 \Rightarrow \mathbf{V_{\text{eq}} = 0}$! (पर ध्यान दें: यहाँ $E_{\text{eq}} = kp/r^3 \ne 0$ होता है!)</li>
+            </ul>
+            <div class="tip-pill"><strong>🔥 Board/NEET ट्रिक:</strong> बिंदु आवेश का विभव $1/r$ के अनुसार घटता है, पर <strong>द्विध्रुव का विभव $1/r^2$</strong> के अनुसार तेज़ी से घटता है और कोण $\theta$ पर भी निर्भर करता है!</div>
+            <div class="en-block"><strong>Dipole Potential:</strong> $V = (kp\cos\theta)/r^2$ for $r \gg a$. Maximum on axis ($\pm kp/r^2$) and exactly zero everywhere on the equatorial plane ($\theta = 90^\circ$), even though $E \ne 0$ there!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>$4 \times 10^{-7}\text{ C}$ आवेश से $9\text{ cm}$ दूर किसी बिंदु पर वैद्युत विभव ज्ञात करें। (NCERT Ex 2.1)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$V = \frac{9\times 10^9 \times 4\times 10^{-7}}{0.09} = \mathbf{4 \times 10^4\text{ V}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚡ 3D Potential Landscape &amp; Dipole V(r, θ) Studio</h3>
+              <span class="drag-hint">Live 3D V–r &amp; θ Lab</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p1M0" onclick="setP1Mode(0)">🏔️ Point Charge V vs E</button>
+              <button class="pbtn" id="p1M1" onclick="setP1Mode(1)">🧲 Dipole V = kp cos θ/r²</button>
+              <button class="pbtn" id="p1PlayBtn" onclick="toggleP1Play()">▶ Sweep</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvP1" height="260"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="p1L1">Charge Q (μC)</span><span id="p1V1">+4 μC</span></label><input type="range" id="p1S1" min="-8" max="8" step="1" value="4" oninput="drawP1()"></div>
+              <div class="slider-item"><label><span id="p1L2">Distance r (m) / Angle θ</span><span id="p1V2">1.5 m</span></label><input type="range" id="p1S2" min="5" max="40" step="1" value="15" oninput="drawP1()"></div>
+            </div>
+            <div class="readout-bar" id="p1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: EQUIPOTENTIAL SURFACES & E = -dV/dr ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: समविभव व E=−dV/dr">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: समविभव पृष्ठ, गुण तथा विद्युत क्षेत्र व विभव में संबंध (Equipotential Surfaces &amp; E = −dV/dr)</h2>
+        <div class="en-sub">Equipotential Surface Properties (W = 0, E ⊥ Surface) • Field–Potential Relation E = −dV/dr • Superposition &amp; Zero-Potential Point</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: समविभव पृष्ठ पर W = 0 | E⃗ सदैव पृष्ठ के लंबवत (90°) | E = −dV/dr | कभी नहीं काटते!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.4 समविभव पृष्ठ (Equipotential Surface) — परिभाषा, 4 मुख्य गुण व विभिन्न आवेशों की आकृतियाँ" data-subtopic-id="c12_2_4">
+            <span class="box-tag">🌐 समविभव पृष्ठ के 4 स्वर्णिम गुण (3-Mark Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परिभाषा:</strong> विद्युत क्षेत्र में स्थित ऐसा पृष्ठ जिसके <strong>प्रत्येक बिंदु पर विभव समान</strong> हो।</li>
+              <li><strong>1. शून्य कार्य:</strong> किसी आवेश को समविभव पृष्ठ के एक बिंदु से दूसरे बिंदु तक ले जाने में कार्य <strong>$W = q(V_B - V_A) = 0$</strong> होता है।</li>
+              <li><strong>2. लंबवत क्षेत्र:</strong> विद्युत क्षेत्र रेखाएँ सदैव समविभव पृष्ठ के <strong>लंबवत ($90^\circ$)</strong> होती हैं (अन्यथा स्पर्शरेखीय घटक होने से $W \ne 0$ होता)।</li>
+              <li><strong>3. सघनता $\propto E$:</strong> प्रबल क्षेत्र में पृष्ठ <strong>पास-पास</strong> और दुर्बल क्षेत्र में <strong>दूर-दूर</strong> होते हैं ($dr \propto 1/E$)।</li>
+              <li><strong>4. कभी प्रतिच्छेद नहीं:</strong> दो समविभव पृष्ठ कभी नहीं काटते, अन्यथा कटान बिंदु पर विभव के दो मान होंगे जो असंभव है।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 110 58"><circle cx="55" cy="29" r="24" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,2"/><circle cx="55" cy="29" r="15" fill="none" stroke="#f59e0b" stroke-width="1.6"/><circle cx="55" cy="29" r="8" fill="#ef4444"/><text x="55" y="32" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">+q</text><line x1="63" y1="29" x2="86" y2="29" stroke="#38bdf8" stroke-width="1.5"/><line x1="47" y1="29" x2="24" y2="29" stroke="#38bdf8" stroke-width="1.5"/></svg>
+                <strong>बिंदु आवेश</strong>संकेंद्रीय गोले
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 58"><line x1="25" y1="8" x2="25" y2="50" stroke="#fbbf24" stroke-width="2"/><line x1="55" y1="8" x2="55" y2="50" stroke="#fbbf24" stroke-width="2"/><line x1="85" y1="8" x2="85" y2="50" stroke="#fbbf24" stroke-width="2"/><line x1="10" y1="20" x2="100" y2="20" stroke="#38bdf8" stroke-width="1.6"/><line x1="10" y1="38" x2="100" y2="38" stroke="#38bdf8" stroke-width="1.6"/></svg>
+                <strong>एकसमान क्षेत्र</strong>समांतर समतल
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 58"><line x1="55" y1="6" x2="55" y2="52" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3,2"/><circle cx="32" cy="29" r="14" fill="none" stroke="#fbbf24" stroke-width="1.4"/><circle cx="78" cy="29" r="14" fill="none" stroke="#38bdf8" stroke-width="1.4"/><circle cx="34" cy="29" r="6" fill="#ef4444"/><circle cx="76" cy="29" r="6" fill="#3b82f6"/></svg>
+                <strong>विद्युत द्विध्रुव</strong>बीच में समतल (V=0)
+              </div>
+            </div>
+            <div class="en-block"><strong>Equipotential Surfaces:</strong> Constant $V$ everywhere; $W = 0$ along the surface; $\vec{E} \perp$ surface; closer surfaces mean stronger $E$; two surfaces never intersect.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.5 विद्युत क्षेत्र व विभव में संबंध (E = −dV/dr — 3-Mark VVI प्रमाण) तथा विभव प्रवणता" data-subtopic-id="c12_2_5">
+            <span class="box-tag">📐 E तथा V में संबंध (3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E = − dV / dr &nbsp;|&nbsp; E_x = −∂V/∂x, &nbsp;E_y = −∂V/∂y, &nbsp;E_z = −∂V/∂z</div>
+            <ul>
+              <li><strong>अर्थ:</strong> विद्युत क्षेत्र की तीव्रता, दूरी के साथ विभव परिवर्तन की <strong>ऋणात्मक दर (विभव प्रवणता)</strong> के बराबर होती है।</li>
+              <li><strong>ऋण चिह्न (−) का महत्व:</strong> विद्युत क्षेत्र $\vec{E}$ की दिशा सदैव <strong>उच्च विभव से निम्न विभव</strong> (विभव घटने की दिशा) की ओर होती है!</li>
+              <li><strong>SI मात्रक:</strong> इससे $E$ का दूसरा प्रचलित मात्रक <strong>वोल्ट/मीटर ($\text{V m}^{-1}$)</strong> प्राप्त होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Relation $E = -dV/dr$:</strong> Electric field equals the negative potential gradient; the minus sign shows $\vec{E}$ always points in the direction of decreasing potential.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.6 बहुल आवेशों का अध्यारोपण (V = V₁+V₂+...) व शून्य-विभव बिंदु (Zero-Potential Points)" data-subtopic-id="c12_2_6">
+            <span class="box-tag">➕ अध्यारोपण सिद्धांत व शून्य-विभव बिंदु <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अध्यारोपण:</strong> अदिश होने के कारण कुल विभव सीधे जुड़ता है: $V = V_1 + V_2 + \dots + V_n = k\sum (q_i / r_i)$ (सदिश योग की झंझट नहीं!)।</li>
+              <li><strong>विपरीत आवेश ($+q_1, -q_2$):</strong> जोड़ने वाली रेखा पर <strong>2 शून्य-विभव बिंदु</strong> मिलते हैं — एक भीतर ($\frac{q_1}{x} = \frac{q_2}{d-x}$) और एक छोटे आवेश के बाहर ($\frac{q_1}{y} = \frac{q_2}{y-d}$)।</li>
+            </ul>
+            <div class="en-block"><strong>Superposition:</strong> Net potential is simply the algebraic sum $V = \sum kq_i/r_i$. Two unlike unequal charges always have two zero-potential points on their joining line.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>यदि $V(x) = 5x^2 + 10x - 9$ वोल्ट हो, तो $x = 1\text{ m}$ पर विद्युत क्षेत्र $E_x$ ज्ञात करें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$E_x = -\frac{dV}{dx} = -(10x + 10)$। $x=1$ पर $E_x = -(10+10) = \mathbf{-20\text{ V/m}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🌐 3D Equipotential Surfaces &amp; Work = 0 Tester</h3>
+              <span class="drag-hint">Interactive Path Lab</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p2M0" onclick="setP2Mode(0)">🔴 Point +q</button>
+              <button class="pbtn" id="p2M1" onclick="setP2Mode(1)">➡️ Uniform E</button>
+              <button class="pbtn" id="p2M2" onclick="setP2Mode(2)">🧲 Dipole (+ −)</button>
+              <button class="pbtn" id="p2Path" onclick="toggleP2Path()">🟢 Path: Along Surface (W=0)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvP2" height="260"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>Test Charge Position</span><span id="p2V1">45%</span></label><input type="range" id="p2S1" min="0" max="100" value="45" oninput="drawP2()"></div>
+              <div class="slider-item"><label><span>Field Strength E₀</span><span id="p2V2">50 V/m</span></label><input type="range" id="p2S2" min="20" max="100" step="10" value="50" oninput="drawP2()"></div>
+            </div>
+            <div class="readout-bar" id="p2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ELECTROSTATIC POTENTIAL ENERGY & DIPOLE WORK ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: स्थितिज ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: स्थिरवैद्युत स्थितिज ऊर्जा तथा बाह्य क्षेत्र में द्विध्रुव (Potential Energy &amp; Dipole Work)</h2>
+        <div class="en-sub">Potential Energy of 2 &amp; 3 Charges • 1 eV = 1.6×10⁻¹⁹ J • Work Rotating Dipole W = pE(cos θ₁ − cos θ₂) • U = −pE cos θ</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: U = kq₁q₂/r | 1 eV = 1.6 × 10⁻¹⁹ J | द्विध्रुव: U = −pE cos θ | W = pE(cos θ₁ − cos θ₂)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.7 दो व तीन बिंदु आवेशों के निकाय की स्थितिज ऊर्जा (U = kq₁q₂/r) तथा 1 eV = 1.6×10⁻¹⁹ J" data-subtopic-id="c12_2_7">
+            <span class="box-tag">🔋 आवेश निकाय की स्थितिज ऊर्जा (Potential Energy of System) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">U₂ = kq₁q₂ / r₁₂ &nbsp;|&nbsp; U₃ = k ( q₁q₂/r₁₂ + q₂q₃/r₂₃ + q₁q₃/r₁₃ )</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> आवेशों को अनंत से लाकर एक निकाय की रचना करने में किया गया कुल कार्य निकाय की <strong>स्थितिज ऊर्जा ($U$)</strong> के रूप में संचित हो जाता है।</li>
+              <li><strong>चिह्न नियम:</strong> सजातीय आवेशों ($++, --$) के लिए $U > 0$ (प्रतिकर्षण, ऊर्जा देनी पड़ती है); विजातीय ($+-$) के लिए $U < 0$ (आकर्षण, बँधा निकाय)।</li>
+              <li><strong>इलेक्ट्रॉन-वोल्ट (eV):</strong> $1\text{ eV} = 1.6 \times 10^{-19}\text{ J}$ (परमाणु/नाभिकीय ऊर्जा का छोटा मात्रक; $1\text{ MeV} = 1.6 \times 10^{-13}\text{ J}$)।</li>
+              <li><strong>जोड़े (Pairs) ट्रिक:</strong> $n$ आवेशों के निकाय में कुल <strong>$n(n-1)/2$</strong> युग्म होते हैं (जैसे 4 आवेश वर्ग पर ⇒ $4\times 3/2 = 6$ पद: 4 भुजाएँ + 2 विकर्ण!)।</li>
+            </ul>
+            <div class="en-block"><strong>System Potential Energy:</strong> Total work to assemble charges from infinity. For $n$ charges there are $n(n-1)/2$ interaction pairs. $1\text{ eV} = 1.6 \times 10^{-19}\text{ J}$.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.8 बाह्य विद्युत क्षेत्र में एकल व द्वि-आवेश निकाय की स्थितिज ऊर्जा (U = q₁V₁ + q₂V₂ + kq₁q₂/r)" data-subtopic-id="c12_2_8">
+            <span class="box-tag">🌐 बाह्य विद्युत क्षेत्र में स्थितिज ऊर्जा (External Field) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">एकल आवेश: U = q·V(r) &nbsp;|&nbsp; द्वि-आवेश: U = q₁V(r₁) + q₂V(r₂) + kq₁q₂/r₁₂</div>
+            <ul>
+              <li>बाह्य क्षेत्र होने पर प्रत्येक आवेश को लाने में बाह्य क्षेत्र के विरुद्ध $q_i V(r_i)$ कार्य के अतिरिक्त उनकी आपसी अन्योन्यक्रिया ऊर्जा $kq_1q_2/r_{12}$ भी जुड़ती है।</li>
+            </ul>
+            <div class="en-block"><strong>In External Field:</strong> Each charge gains $qV(r)$ from the external potential plus mutual interaction energy $kq_1q_2/r_{12}$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.9 एकसमान विद्युत क्षेत्र में द्विध्रुव को घुमाने में कार्य W = pE(cos θ₁−cos θ₂) व U = −pE cos θ" data-subtopic-id="c12_2_9">
+            <span class="box-tag">🔄 एकसमान क्षेत्र में द्विध्रुव की स्थितिज ऊर्जा (Board 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">W = pE (cos θ₁ − cos θ₂) &nbsp;|&nbsp; U(θ) = − p⃗ · E⃗ = − pE cos θ</div>
+            <ul>
+              <li><strong>स्थायी संतुलन ($\theta = 0^\circ$):</strong> $U = -pE$ (न्यूनतम ऊर्जा, $\tau = 0$)।</li>
+              <li><strong>शून्य ऊर्जा ($\theta = 90^\circ$):</strong> $U = 0$ (मानक संदर्भ स्थिति, $\tau = pE$ अधिकतम)।</li>
+              <li><strong>अस्थायी संतुलन ($\theta = 180^\circ$):</strong> $U = +pE$ (अधिकतम ऊर्जा; $0^\circ$ से $180^\circ$ घुमाने में कार्य <strong>$W = 2pE$</strong>!)।</li>
+            </ul>
+            <div class="en-block"><strong>Dipole in Uniform Field:</strong> $U = -\vec{p}\cdot\vec{E} = -pE\cos\theta$. Rotating from stable ($0^\circ$) to unstable ($180^\circ$) requires maximum work $W = 2pE$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>एक द्विध्रुव ($p = 2 \times 10^{-8}\text{ C·m}$) को $E = 5 \times 10^4\text{ N/C}$ में स्थायी संतुलन ($0^\circ$) से अस्थायी संतुलन ($180^\circ$) तक घुमाने में कितना कार्य होगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$W = 2pE = 2 \times (2\times 10^{-8}) \times (5\times 10^4) = \mathbf{2 \times 10^{-3}\text{ J}}$ (या $2\text{ mJ}$)।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔋 3D Potential Energy Assembly &amp; Dipole Well Lab</h3>
+              <span class="drag-hint">Interactive Energy Lab</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p3M0" onclick="setP3Mode(0)">🔺 3-Charge Triangle U</button>
+              <button class="pbtn" id="p3M1" onclick="setP3Mode(1)">🔄 Dipole U = −pE cos θ</button>
+              <button class="pbtn" id="p3Flip" onclick="flipP3Charge()">⚡ Flip q₂ Sign</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvP3" height="260"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="p3L1">Side a (cm) / Angle θ</span><span id="p3V1">10 cm</span></label><input type="range" id="p3S1" min="5" max="30" step="1" value="10" oninput="drawP3()"></div>
+              <div class="slider-item"><label><span id="p3L2">Charge q (μC) / Field E</span><span id="p3V2">2 μC</span></label><input type="range" id="p3S2" min="1" max="10" step="1" value="2" oninput="drawP3()"></div>
+            </div>
+            <div class="readout-bar" id="p3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: CONDUCTORS, SHIELDING & DIELECTRICS ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: चालक व परावैद्युत">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: चालक स्थिरवैद्युतिकी, स्थिरवैद्युत परिरक्षण तथा परावैद्युत ध्रुवण (Conductors, Shielding &amp; Dielectrics)</h2>
+        <div class="en-sub">6 Properties of Conductors • Electrostatic Shielding (Faraday Cage) • Polar &amp; Non-Polar Dielectrics • Polarization &amp; Breakdown</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: चालक भीतर E = 0, V = नियत | सतह पर E = σ/ε₀ (⊥) | परावैद्युत: E_net = E₀/K | P = χₑε₀E</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.10 स्थिरवैद्युत क्षेत्र में चालक के 6 मुख्य गुण (E_in=0, V=नियत, सतह पर E=σ/ε₀, E ⊥ सतह)" data-subtopic-id="c12_2_10">
+            <span class="box-tag">🔩 स्थिरवैद्युत क्षेत्र में चालक के 6 गुण (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. भीतर $E = 0$:</strong> स्थैतिक संतुलन में चालक के अंदर विद्युत क्षेत्र शून्य होता है।</li>
+              <li><strong>2. सतह पर $E \perp$ पृष्ठ:</strong> क्षेत्र रेखाएँ चालक सतह के सदैव लंबवत होती हैं।</li>
+              <li><strong>3. भीतर अतिरिक्त आवेश $q_{\text{in}} = 0$:</strong> दिया गया सारा आवेश केवल <strong>बाहरी सतह</strong> पर फैलता है।</li>
+              <li><strong>4. समविभव आयतन:</strong> पूरे चालक के भीतर और सतह पर विभव <strong>$V = \text{नियत}$</strong> (शून्य नहीं!) रहता है।</li>
+              <li><strong>5. सतह पर क्षेत्र:</strong> $\vec{E} = \frac{\sigma}{\varepsilon_0}\hat{n}$ (नुकीले सिरों पर वक्रता त्रिज्या कम ⇒ $\sigma$ व $E$ अधिकतम)।</li>
+              <li><strong>6. कोटर (Cavity) भीतर:</strong> आवेश-रहित कोटर में $E = 0$ रहता है।</li>
+            </ul>
+            <div class="en-block"><strong>Electrostatics of Conductors:</strong> Inside a conductor in equilibrium, $E=0$, net interior charge $=0$, $V$ is constant throughout, surface field is $E = \sigma/\varepsilon_0$ normal to surface.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.11 स्थिरवैद्युत परिरक्षण (Electrostatic Shielding) — खोखला चालक, कार में बिजली से सुरक्षा" data-subtopic-id="c12_2_11">
+            <span class="box-tag">🛡️ स्थिरवैद्युत परिरक्षण (Electrostatic Shielding — 2-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सिद्धांत:</strong> किसी खोखले चालक (Faraday Cage) के भीतर बाहरी विद्युत क्षेत्र का कोई प्रभाव नहीं पड़ता ($E_{\text{cavity}} = 0$) — इस सुरक्षा को <strong>स्थिरवैद्युत परिरक्षण</strong> कहते हैं।</li>
+              <li><strong>व्यावहारिक उदाहरण:</strong> आकाशीय बिजली (Lightning) गिरते समय पेड़ के नीचे खड़े होने के बजाय <strong>बंद कार या बस के भीतर</strong> बैठना सुरक्षित होता है क्योंकि धातु की बॉडी आवेश को बाहर से ज़मीन में भेज देती है।</li>
+            </ul>
+            <div class="en-block"><strong>Electrostatic Shielding:</strong> A hollow metallic enclosure shields sensitive instruments (and passengers inside a closed car during lightning) from external electric fields because $E_{\text{inside}} = 0$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.12 परावैद्युत पदार्थ — ध्रुवीय (H₂O, HCl) व अध्रुवीय (O₂, CO₂), ध्रुवण (P = χₑε₀E) व भंजन" data-subtopic-id="c12_2_12">
+            <span class="box-tag">🧬 परावैद्युत व ध्रुवण (Dielectrics &amp; Polarization) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E_net = E₀ − E_p = E₀ / K &nbsp;|&nbsp; P = χₑ ε₀ E &nbsp;|&nbsp; K = 1 + χₑ</div>
+            <ul>
+              <li><strong>अध्रुवीय (Non-Polar):</strong> $+$/$-$ आवेशों के केंद्र संपाती ($p=0$), जैसे $\text{O}_2, \text{N}_2, \text{H}_2, \text{CO}_2, \text{CH}_4$। बाह्य क्षेत्र में प्रेरित द्विध्रुव बनते हैं।</li>
+              <li><strong>ध्रुवीय (Polar):</strong> स्थायी द्विध्रुव आघूर्ण ($p \ne 0$), जैसे $\text{H}_2\text{O}, \text{HCl}, \text{NH}_3$। बाह्य क्षेत्र में सभी द्विध्रुव क्षेत्र की दिशा में संरेखित हो जाते हैं।</li>
+              <li><strong>परावैद्युत सामर्थ्य (Dielectric Strength):</strong> वह अधिकतम विद्युत क्षेत्र जिसे परावैद्युत बिना भंजन (स्पार्क/आयनन) के सह सकता है — हवा के लिए <strong>$3 \times 10^6\text{ V/m}$</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Dielectrics:</strong> Non-polar ($\text{O}_2, \text{CO}_2$) lack permanent dipole moment; polar ($\text{H}_2\text{O}, \text{HCl}$) have permanent dipoles. Polarization reduces internal field to $E_0/K$. Air breakdown strength $\approx 3\times 10^6\text{ V/m}$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>यदि किसी परावैद्युत की विद्युत प्रवृत्ति $\chi_e = 4$ है, तो उसका परावैद्युतांक $K$ क्या होगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$K = 1 + \chi_e = 1 + 4 = \mathbf{5}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🛡️ 3D Faraday Cage &amp; Dielectric Polarization Chamber</h3>
+              <span class="drag-hint">Interactive Material Lab</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p4M0" onclick="setP4Mode(0)">🛡️ Conductor Shielding</button>
+              <button class="pbtn" id="p4M1" onclick="setP4Mode(1)">💧 Polar (H₂O)</button>
+              <button class="pbtn" id="p4M2" onclick="setP4Mode(2)">🫧 Non-Polar (CO₂)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvP4" height="260"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>External Field E₀ (MV/m)</span><span id="p4V1">1.5</span></label><input type="range" id="p4S1" min="0" max="35" step="1" value="15" oninput="drawP4()"></div>
+              <div class="slider-item"><label><span>Dielectric Constant K</span><span id="p4V2">K = 4</span></label><input type="range" id="p4S2" min="1" max="10" step="1" value="4" oninput="drawP4()"></div>
+            </div>
+            <div class="readout-bar" id="p4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: CAPACITANCE & PARALLEL PLATE CAPACITOR ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: संधारित्र व परावैद्युत">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: वैद्युत धारिता, समांतर पट्ट संधारित्र तथा परावैद्युत पट्टी का प्रभाव (Capacitors &amp; Dielectric Slab)</h2>
+        <div class="en-sub">Capacitance C = Q/V • Spherical Conductor (Earth = 711 μF) • Parallel Plate C₀ = ε₀A/d • Partial Slab C = ε₀A/(d−t+t/K)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: C = Q/V (Farad) | गोलीय: C = 4πε₀R | समांतर पट्ट: C = Kε₀A/d | आंशिक पट्टी: C = ε₀A/(d−t+t/K)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.13 वैद्युत धारिता (C = Q/V, फैरड), विलगित गोलीय चालक (C = 4πε₀R) व पृथ्वी की धारिता (711 μF)" data-subtopic-id="c12_2_13">
+            <span class="box-tag">⚡ वैद्युत धारिता व गोलीय चालक (Capacitance) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">C = Q / V &nbsp;|&nbsp; 1 F = 1 C/V &nbsp;|&nbsp; गोलीय चालक: C = 4πε₀R</div>
+            <ul>
+              <li><strong>धारिता ($C$):</strong> चालक के आवेश ग्रहण करने की क्षमता। $C$ का मान <strong>$Q$ या $V$ पर नहीं</strong>, बल्कि चालक के <strong>आकार, आकृति व माध्यम ($K$)</strong> पर निर्भर करता है!</li>
+              <li><strong>विमा व छोटे मात्रक:</strong> $[M^{-1}L^{-2}T^{4}A^{2}]$। $1\,\mu\text{F} = 10^{-6}\text{ F}$, $1\text{ nF} = 10^{-9}\text{ F}$, $1\text{ pF} = 10^{-12}\text{ F}$।</li>
+              <li><strong>पृथ्वी की धारिता:</strong> $R = 6400\text{ km} \Rightarrow C_{\text{Earth}} = \frac{6.4\times 10^6}{9\times 10^9} \approx \mathbf{711\,\mu\text{F}}$ (अर्थात् 1 फैरड बहुत बड़ा मात्रक है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Capacitance:</strong> $C = Q/V$ depends only on geometry and medium. Even Earth ($R=6400\text{ km}$) has a capacitance of only $711\,\mu\text{F}$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.14 समांतर पट्ट संधारित्र (C₀ = ε₀A/d — 5-Mark VVI) तथा आंशिक परावैद्युत पट्टी C = ε₀A/(d−t+t/K)" data-subtopic-id="c12_2_14">
+            <span class="box-tag">🎛️ समांतर पट्ट संधारित्र (5-Mark Bihar Board MOST VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">वायु: C₀ = ε₀A / d &nbsp;|&nbsp; पूर्ण परावैद्युत: C = Kε₀A / d &nbsp;|&nbsp; आंशिक पट्टी (t): C = ε₀A / (d − t + t/K)</div>
+            <ul>
+              <li><strong>निगमन के 3 चरण:</strong> (1) हवा में $E_0 = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}$ तथा पट्टी में $E = \frac{E_0}{K}$। (2) कुल विभवांतर $V = E_0(d-t) + \frac{E_0}{K}t = \frac{Q}{\varepsilon_0 A}\left(d - t + \frac{t}{K}\right)$। (3) $C = Q/V = \frac{\varepsilon_0 A}{d - t + t/K}$।</li>
+              <li><strong>धातु पट्टी ($K = \infty$) रखने पर:</strong> $C = \frac{\varepsilon_0 A}{d - t}$ (यदि $t = d$ तो शॉर्ट-सर्किट, $C \to \infty$!)।</li>
+            </ul>
+            <div class="en-block"><strong>Parallel Plate Capacitor:</strong> $C_0 = \varepsilon_0 A/d$. Inserting a dielectric slab of thickness $t$ and constant $K$ gives $C = \varepsilon_0 A / (d - t + t/K)$; for a metallic slab ($K=\infty$), $C = \varepsilon_0 A/(d-t)$.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.15 बैटरी जुड़ी बनाम बैटरी हटी अवस्था में परावैद्युत डालने का प्रभाव (NEET Most VVI Table!)" data-subtopic-id="c12_2_15">
+            <span class="box-tag">🏆 बैटरी जुड़ी vs हटी — परावैद्युत प्रभाव (NEET/Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="bat-table">
+              <thead><tr><th>राशि</th><th>🔌 बैटरी जुड़ी है ($V$ नियत)</th><th>🔋 बैटरी हटा दी ($Q$ नियत)</th></tr></thead>
+              <tbody>
+                <tr><td>धारिता ($C$)</td><td>$K C_0$ (बढ़ती है ↑)</td><td>$K C_0$ (बढ़ती है ↑)</td></tr>
+                <tr><td>आवेश ($Q$)</td><td>$K Q_0$ (बढ़ता है ↑)</td><td><strong>$Q_0$ (नियत)</strong></td></tr>
+                <tr><td>विभवांतर ($V$)</td><td><strong>$V_0$ (नियत)</strong></td><td>$V_0 / K$ (घटता है ↓)</td></tr>
+                <tr><td>विद्युत क्षेत्र ($E$)</td><td><strong>$E_0$ (नियत)</strong></td><td>$E_0 / K$ (घटता है ↓)</td></tr>
+                <tr><td>ऊर्जा ($U$)</td><td>$K U_0$ (बढ़ती है ↑)</td><td>$U_0 / K$ (घटती है ↓)</td></tr>
+              </tbody>
+            </table>
+            <div class="en-block"><strong>Golden Rule:</strong> Battery connected keeps $V$ constant ($Q, U$ increase $K\times$). Battery disconnected keeps $Q$ constant ($V, E, U$ decrease by $1/K$).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>एक समांतर पट्ट संधारित्र ($A = 0.01\text{ m}^2, d = 1\text{ mm}$) की हवा में धारिता कितनी होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$C_0 = \frac{8.854\times 10^{-12} \times 10^{-2}}{10^{-3}} = 8.854 \times 10^{-11}\text{ F} \approx \mathbf{88.5\text{ pF}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🎛️ 3D Parallel Plate Capacitor &amp; Dielectric Slab Studio</h3>
+              <span class="drag-hint">Live C, Q, V, E, U Audit</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p5Bat1" onclick="setP5Bat(1)">🔌 Battery ON (V=Const)</button>
+              <button class="pbtn" id="p5Bat0" onclick="setP5Bat(0)">🔋 Battery OFF (Q=Const)</button>
+              <button class="pbtn" onclick="setP5Slab(0,1)">Air</button>
+              <button class="pbtn" onclick="setP5Slab(60,5)">Glass K=5</button>
+              <button class="pbtn" onclick="setP5Slab(50,999)">Metal K=∞</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvP5" height="260"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>Slab Thickness t (% of d)</span><span id="p5V1">50%</span></label><input type="range" id="p5S1" min="0" max="90" step="5" value="50" oninput="drawP5()"></div>
+              <div class="slider-item"><label><span>Dielectric Constant K</span><span id="p5V2">K = 5</span></label><input type="range" id="p5S2" min="1" max="10" step="1" value="5" oninput="drawP5()"></div>
+            </div>
+            <div class="readout-bar" id="p5Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: COMBINATION, ENERGY STORED & CHARGE SHARING ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: संयोजन व ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: संधारित्रों का संयोजन, संचित ऊर्जा तथा आवेश पुनर्वितरण में ऊर्जा ह्रास (Combinations &amp; Energy)</h2>
+        <div class="en-sub">Series (1/Cs = Σ1/Ci) &amp; Parallel (Cp = ΣCi) • Energy U = ½CV² = Q²/2C • Energy Density u = ½ε₀E² • Common Potential &amp; Loss ΔU</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: श्रेणी 1/Cₛ = Σ1/Cᵢ | समांतर Cₚ = ΣCᵢ | U = ½CV² = Q²/2C | u = ½ε₀E² | V_c = (C₁V₁+C₂V₂)/(C₁+C₂)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.16 संधारित्रों का श्रेणीक्रम (1/Cₛ = Σ 1/Cᵢ) व समांतरक्रम (Cₚ = Σ Cᵢ) संयोजन (3-Mark Proof)" data-subtopic-id="c12_2_16">
+            <span class="box-tag">🔗 संधारित्रों का संयोजन (प्रतिरोधक के ठीक विपरीत!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">श्रेणीक्रम (Series): 1/C_s = 1/C₁ + 1/C₂ + 1/C₃ &nbsp;|&nbsp; समांतर (Parallel): C_p = C₁ + C₂ + C₃</div>
+            <ul>
+              <li><strong>श्रेणीक्रम (Series):</strong> प्रत्येक संधारित्र पर <strong>आवेश $Q$ समान</strong> होता है, विभव बँटता है ($V = V_1+V_2+V_3$, जहाँ $V \propto 1/C$)। $C_s$ सबसे छोटे संधारित्र से भी कम होता है। $n$ समान संधारित्रों के लिए <strong>$C_s = C/n$</strong>।</li>
+              <li><strong>समांतरक्रम (Parallel):</strong> प्रत्येक के सिरों पर <strong>विभवांतर $V$ समान</strong> होता है, आवेश बँटता है ($Q = Q_1+Q_2+Q_3$, जहाँ $Q \propto C$)। $n$ समान के लिए <strong>$C_p = nC$</strong> तथा <strong>$C_p / C_s = n^2$</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Combinations:</strong> Opposite to resistors! Series has same charge $Q$ ($1/C_s = \sum 1/C_i$); Parallel has same voltage $V$ ($C_p = \sum C_i$). For $n$ equal capacitors, $C_p/C_s = n^2$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.17 संधारित्र में संचित स्थितिज ऊर्जा (U = ½CV² = Q²/2C = ½QV) व ऊर्जा घनत्व (u = ½ε₀E²)" data-subtopic-id="c12_2_17">
+            <span class="box-tag">⚡ संचित ऊर्जा व ऊर्जा घनत्व (Board 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">U = ½ C V² = Q² / (2C) = ½ Q V &nbsp;|&nbsp; ऊर्जा घनत्व u = ½ ε₀ E² (J m⁻³)</div>
+            <ul>
+              <li><strong>बैटरी कार्य vs संचित ऊर्जा:</strong> बैटरी कुल <strong>$W_{\text{bat}} = QV = CV^2$</strong> कार्य करती है, जिसका <strong>ठीक 50% ($\frac{1}{2}CV^2$) संधारित्र के विद्युत क्षेत्र में</strong> संचित होता है और बाकी 50% तार में ऊष्मा बनकर निकल जाता है!</li>
+              <li><strong>प्लेटों के बीच आकर्षण बल:</strong> $F = \frac{Q^2}{2\varepsilon_0 A} = \frac{1}{2}QE$।</li>
+            </ul>
+            <div class="en-block"><strong>Energy Stored:</strong> $U = \frac{1}{2}CV^2 = Q^2/(2C) = \frac{1}{2}QV$, stored in the electric field between plates with energy density $u = \frac{1}{2}\varepsilon_0 E^2$ (or $\frac{1}{2}K\varepsilon_0 E^2$ with dielectric).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.18 दो आवेशित चालकों को जोड़ने पर उभयनिष्ठ विभव (V_c) तथा आवेश पुनर्वितरण में ऊर्जा ह्रास (ΔU)" data-subtopic-id="c12_2_18">
+            <span class="box-tag">🔥 उभयनिष्ठ विभव व ऊर्जा ह्रास (5-Mark Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V_c = (C₁V₁ + C₂V₂) / (C₁ + C₂) &nbsp;|&nbsp; ΔU = ½ · [C₁C₂ / (C₁+C₂)] · (V₁ − V₂)²</div>
+            <ul>
+              <li>दो आवेशित संधारित्रों को तार से जोड़ने पर आवेश उच्च विभव से निम्न विभव तक तब तक प्रवाहित होता है जब तक दोनों का विभव <strong>$V_c$</strong> समान न हो जाए।</li>
+              <li>आवेश सदैव संरक्षित रहता है, परंतु चूँकि $(V_1 - V_2)^2 > 0$, सदैव <strong>ऊर्जा ह्रास ($\Delta U > 0$)</strong> ऊष्मा व स्पार्क के रूप में होता है (केवल $V_1 = V_2$ पर $\Delta U = 0$)।</li>
+            </ul>
+            <div class="en-block"><strong>Charge Redistribution:</strong> Common potential $V_c = (C_1V_1+C_2V_2)/(C_1+C_2)$. Total charge is conserved, but energy $\Delta U = \frac{1}{2}\frac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$ is lost as heat/spark whenever $V_1 \ne V_2$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>$2\,\mu\text{F}, 3\,\mu\text{F}$ तथा $6\,\mu\text{F}$ के तीन संधारित्रों को श्रेणीक्रम में जोड़ने पर तुल्य धारिता क्या होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$\frac{1}{C_s} = \frac{1}{2} + \frac{1}{3} + \frac{1}{6} = \frac{3+2+1}{6} = 1 \Rightarrow \mathbf{C_s = 1\,\mu\text{F}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚡ 3D Capacitor Combination &amp; Charge-Sharing Spark Lab</h3>
+              <span class="drag-hint">Click Switch / Compare!</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p6M0" onclick="setP6Mode(0)">🔗 Series (Same Q)</button>
+              <button class="pbtn" id="p6M1" onclick="setP6Mode(1)">🔀 Parallel (Same V)</button>
+              <button class="pbtn" id="p6M2" onclick="setP6Mode(2)">⚡ Charge Sharing ΔU</button>
+              <button class="pbtn" id="p6Sw" style="display:none;background:#f59e0b;color:#111" onclick="triggerP6Share()">⚡ Close Switch!</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvP6" height="260"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="p6L1">C₁ (μF)</span><span id="p6V1">4 μF</span></label><input type="range" id="p6S1" min="2" max="12" step="2" value="4" oninput="drawP6()"></div>
+              <div class="slider-item"><label><span id="p6L2">C₂ (μF) / V₁</span><span id="p6V2">6 μF</span></label><input type="range" id="p6S2" min="2" max="12" step="2" value="6" oninput="drawP6()"></div>
+            </div>
+            <div class="readout-bar" id="p6Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — स्थिरवैद्युत विभव तथा धारिता (Board &amp; NEET Cheat-Sheet)</h2>
+        <div class="en-sub">All Core Formulas • Battery Connected vs Disconnected • Coalescing Drops &amp; Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="pbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="pbtn" style="background:var(--green);color:#fff" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. विभव व स्थितिज ऊर्जा सूत्र</h3>
+          <ul>
+            <li><strong>विभव:</strong> $V = \frac{W}{q_0} = \frac{kq}{r}$ (वोल्ट, $[ML^2T^{-3}A^{-1}]$)</li>
+            <li><strong>द्विध्रुव विभव:</strong> $V = \frac{kp\cos\theta}{r^2}$ (अक्ष $\pm kp/r^2$, निरक्ष $0$)</li>
+            <li><strong>क्षेत्र–विभव संबंध:</strong> $\vec{E} = -\frac{dV}{dr}\hat{r}$ ($1\text{ V/m} = 1\text{ N/C}$)</li>
+            <li><strong>निकाय ऊर्जा:</strong> $U = \frac{kq_1q_2}{r_{12}}$ ($1\text{ eV} = 1.6\times 10^{-19}\text{ J}$)</li>
+            <li><strong>द्विध्रुव ऊर्जा:</strong> $U = -pE\cos\theta$, $W_{0\to 180} = 2pE$</li>
+            <li><strong>$n$ बूँदों का मिलना:</strong> $R = n^{1/3}r$, $C' = n^{1/3}C$, <strong>$V' = n^{2/3}V$</strong>, $U' = n^{5/3}U$!</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>🎛️ 2. संधारित्र व संयोजन सूत्र</h3>
+          <ul>
+            <li><strong>धारिता:</strong> $C = Q/V$ (विमा $[M^{-1}L^{-2}T^4A^2]$)</li>
+            <li><strong>गोलीय चालक:</strong> $C = 4\pi\varepsilon_0 R$ (पृथ्वी = $711\,\mu\text{F}$)</li>
+            <li><strong>समांतर पट्ट:</strong> $C_0 = \frac{\varepsilon_0 A}{d}$, पूर्ण $K$: $C = K C_0$</li>
+            <li><strong>आंशिक पट्टी ($t$):</strong> $C = \frac{\varepsilon_0 A}{d - t + t/K}$</li>
+            <li><strong>श्रेणीक्रम:</strong> $\frac{1}{C_s} = \sum \frac{1}{C_i}$ ($C_s = C/n$, $Q$ समान)</li>
+            <li><strong>समांतरक्रम:</strong> $C_p = \sum C_i$ ($C_p = nC$, $V$ समान, $C_p/C_s = n^2$)</li>
+            <li><strong>ऊर्जा:</strong> $U = \frac{1}{2}CV^2 = \frac{Q^2}{2C} = \frac{1}{2}QV$; $u = \frac{1}{2}\varepsilon_0 E^2$</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>🎯 3. Board &amp; NEET Golden Traps</h3>
+          <ul>
+            <li><strong>ट्रैप #1:</strong> खोखले आवेशित गोले के भीतर $E = 0$, पर <strong>$V = \frac{kQ}{R} \ne 0$</strong> (सतह के बराबर नियत!)।</li>
+            <li><strong>ट्रैप #2:</strong> द्विध्रुव के निरक्षीय बिंदु पर $V = 0$, पर <strong>$E = \frac{kp}{r^3} \ne 0$</strong>!</li>
+            <li><strong>ट्रैप #3:</strong> संधारित्र का कुल आवेश हमेशा <strong>शून्य ($+Q - Q = 0$)</strong> होता है — "आवेश $Q$" का अर्थ धनात्मक प्लेट का आवेश है।</li>
+            <li><strong>ट्रैप #4:</strong> बैटरी से चार्ज करने में हमेशा <strong>50% ऊर्जा ऊष्मा</strong> में नष्ट होती है (चाहे प्रतिरोध कितना ही कम हो!)।</li>
+            <li><strong>ट्रैप #5:</strong> धातु के लिए $K = \infty$; जल के लिए $K \approx 80$; वायु के लिए $K \approx 1$।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + 3D NETWORK LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 NCERT + Bihar Board + NEET Numericals &amp; 3D Capacitor Network Solver</h2>
+        <div class="en-sub">Zero-Potential Point • Hexagon Center • Parallel Plate with Slab • 4-Capacitor Network • 50% Charge-Sharing Loss • 64 Coalescing Drops</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="pbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल खोलें</button>
+        <button class="pbtn" onclick="toggleAllQa(this,false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:#38bdf8;margin-bottom:6px;">💎 3D Wheatstone Bridge &amp; Mixed Capacitor Network Lab</h3>
+          <p style="font-size:0.86rem;color:var(--text-soft);margin-bottom:8px;">NCERT Ex 2.9, Balanced Wheatstone Bridge ($C_1/C_2 = C_3/C_4 \Rightarrow$ बीच का $C_5$ हटता है!) और दो-परावैद्युत स्प्लिट (समांतर बनाम श्रेणी) लाइव हल करें:</p>
+          <div class="preset-row">
+            <button class="pbtn active" id="p8M0" onclick="setP8Mode(0)">💎 Balanced Bridge</button>
+            <button class="pbtn" id="p8M1" onclick="setP8Mode(1)">📦 NCERT Ex 2.9 (4×C)</button>
+            <button class="pbtn" id="p8M2" onclick="setP8Mode(2)">🧱 Split Parallel (K₁|K₂)</button>
+            <button class="pbtn" id="p8M3" onclick="setP8Mode(3)">🥞 Split Series (K₁/K₂)</button>
+          </div>
+          <div class="ctrl-grid" style="margin-top:6px;">
+            <div class="slider-item"><label><span id="p8L1">Base C (μF) / K₁</span><span id="p8V1">10 μF</span></label><input type="range" id="p8S1" min="2" max="20" step="2" value="10" oninput="drawP8()"></div>
+            <div class="slider-item"><label><span id="p8L2">Supply V (V) / K₂</span><span id="p8V2">100 V</span></label><input type="range" id="p8S2" min="20" max="500" step="20" value="100" oninput="drawP8()"></div>
+          </div>
+          <div class="readout-bar" id="p8Read"></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="cvP8" height="225"></canvas></div>
+      </div>
+
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (NCERT Ex 2.1 — Board Most VVI):</strong> दो आवेश $5 \times 10^{-8}\text{ C}$ तथा $-3 \times 10^{-8}\text{ C}$ एक-दूसरे से $16\text{ cm}$ की दूरी पर हैं। दोनों आवेशों को मिलाने वाली रेखा के किन बिंदुओं पर वैद्युत विभव शून्य होगा?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>स्थिति 1 (दोनों के भीतर, $+5\times 10^{-8}\text{ C}$ से $x$ दूरी पर):</strong><br>
+            $V_1 + V_2 = 0 \Rightarrow \frac{k(5\times 10^{-8})}{x} + \frac{k(-3\times 10^{-8})}{16 - x} = 0 \Rightarrow \frac{5}{x} = \frac{3}{16-x} \Rightarrow 80 - 5x = 3x \Rightarrow 8x = 80 \Rightarrow \mathbf{x = 10\text{ cm}}$।<br>
+            <strong>स्थिति 2 (ऋणावेश के बाहर, $+5\times 10^{-8}\text{ C}$ से $y$ दूरी पर):</strong><br>
+            $\frac{5}{y} = \frac{3}{y - 16} \Rightarrow 5y - 80 = 3y \Rightarrow 2y = 80 \Rightarrow \mathbf{y = 40\text{ cm}}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (NCERT Ex 2.2):</strong> $10\text{ cm}$ भुजा वाले एक सम-षट्भुज (Regular Hexagon) के प्रत्येक शीर्ष पर $5\,\mu\text{C}$ का आवेश है। षट्भुज के केंद्र पर विभव ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            सम-षट्भुज में केंद्र से प्रत्येक शीर्ष की दूरी भुजा के बराबर होती है: $r = 10\text{ cm} = 0.1\text{ m}$।<br>
+            अध्यारोपण से कुल विभव $V = 6 \times \frac{kq}{r} = 6 \times \frac{9\times 10^9 \times 5\times 10^{-6}}{0.1} = 6 \times 4.5 \times 10^5 = \mathbf{2.7 \times 10^6\text{ V}}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (NCERT Ex 2.5 &amp; 2.6):</strong> (a) हवा वाले समांतर पट्ट संधारित्र की धारिता $8\text{ pF}$ है। यदि प्लेटों के बीच की दूरी आधी कर दी जाए और उसमें $K = 6$ का परावैद्युत भर दिया जाए, तो नई धारिता क्या होगी? (b) $9\text{ pF}$ के तीन संधारित्र श्रेणीक्रम में $120\text{ V}$ से जुड़े हैं — तुल्य धारिता व प्रत्येक पर विभवांतर ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>(a)</strong> $C_0 = \frac{\varepsilon_0 A}{d} = 8\text{ pF}$। अब $d' = d/2$ तथा $K = 6$:<br>
+            $C' = \frac{K\varepsilon_0 A}{d/2} = 2K C_0 = 2 \times 6 \times 8 = \mathbf{96\text{ pF}}$।<br>
+            <strong>(b)</strong> तीन समान संधारित्र श्रेणीक्रम में: $C_s = C/3 = 9/3 = \mathbf{3\text{ pF}}$। प्रत्येक पर समान विभवांतर $V_1 = V_2 = V_3 = 120/3 = \mathbf{40\text{ V}}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (NCERT Ex 2.9 — Board VVI):</strong> चार $10\,\mu\text{F}$ संधारित्रों के परिपथ में तीन संधारित्र ($C_1, C_2, C_3$) श्रेणीक्रम में हैं और चौथा ($C_4$) उनके समांतरक्रम में $500\text{ V}$ बैटरी से जुड़ा है। तुल्य धारिता व $C_4$ पर आवेश ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            $C_1, C_2, C_3$ श्रेणीक्रम में: $C_{123} = \frac{10}{3} = 3.33\,\mu\text{F}$।<br>
+            $C_4 = 10\,\mu\text{F}$ इसके समांतर में: $C_{\text{eq}} = 3.33 + 10 = \mathbf{13.33\,\mu\text{F}}$ (या $\frac{40}{3}\,\mu\text{F}$)।<br>
+            $C_4$ पर आवेश $q_4 = C_4 V = (10\times 10^{-6}) \times 500 = \mathbf{5 \times 10^{-3}\text{ C}}$ (5 mC)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (NCERT Ex 2.11 — Most Asked!):</strong> $600\text{ pF}$ संधारित्र को $200\text{ V}$ से आवेशित कर बैटरी हटा ली जाती है। फिर इसे एक अन्य अनावेशित $600\text{ pF}$ संधारित्र से जोड़ देते हैं। इस प्रक्रिया में कितनी स्थिरवैद्युत ऊर्जा नष्ट हुई?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            दिया है: $C_1 = C_2 = 600\text{ pF} = 6\times 10^{-10}\text{ F}$, $V_1 = 200\text{ V}$, $V_2 = 0$।<br>
+            प्रारंभिक ऊर्जा $U_i = \frac{1}{2}C_1 V_1^2 = \frac{1}{2} (6\times 10^{-10})(200)^2 = 12 \times 10^{-6}\text{ J}$।<br>
+            ऊर्जा ह्रास $\Delta U = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2 = \frac{1}{2}\left(\frac{600}{2}\times 10^{-12}\right)(200)^2 = \mathbf{6 \times 10^{-6}\text{ J}}$ (ठीक <strong>50% ऊर्जा</strong> ऊष्मा व स्पार्क में नष्ट!)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (NEET / Bihar Board PYQ):</strong> पारे की 64 एकसमान बूँदें, जिनमें प्रत्येक की धारिता $C_0 = 5\text{ pF}$ तथा विभव $V_0 = 10\text{ mV}$ है, मिलकर एक बड़ी बूँद बनाती हैं। बड़ी बूँद की धारिता तथा विभव ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            आयतन संरक्षण से $R = n^{1/3} r = (64)^{1/3} r = 4r$।<br>
+            <strong>बड़ी बूँद की धारिता:</strong> $C_{\text{big}} = n^{1/3} C_0 = 4 \times 5 = \mathbf{20\text{ pF}}$।<br>
+            <strong>बड़ी बूँद का विभव:</strong> $V_{\text{big}} = n^{2/3} V_0 = (64)^{2/3} \times 10 = 16 \times 10 = \mathbf{160\text{ mV}}$।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BIHAR BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark दीर्घ उत्तरीय प्रमाण तथा Viva Q&amp;A (Board Exam Master Set)</h2>
+        <div class="en-sub">Partial Dielectric Slab Derivation • General Dipole Potential • Equipotential Reasoning • Van de Graaff Generator &amp; E=0 vs V=0</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="pbtn" onclick="toggleAllQa(this,true)">👁️ सभी उत्तर खोलें</button>
+        <button class="pbtn" onclick="toggleAllQa(this,false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (5-Mark Most VVI):</strong> आंशिक रूप से परावैद्युत पदार्थ से भरे समांतर पट्ट संधारित्र की धारिता $C = \frac{\varepsilon_0 A}{d - t + t/K}$ का व्यंजक स्थापित करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>चरण 1 (चित्र व परिचय):</strong> क्षेत्रफल $A$ व दूरी $d$ की दो प्लेटों ($+Q, -Q$) के बीच मोटाई $t$ और परावैद्युतांक $K$ की पट्टी रखी है।<br>
+            <strong>चरण 2 (विद्युत क्षेत्र):</strong> हवा की मोटाई $(d-t)$ में क्षेत्र $E_0 = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}$ तथा परावैद्युत की मोटाई $t$ में क्षेत्र $E = \frac{E_0}{K} = \frac{Q}{K\varepsilon_0 A}$।<br>
+            <strong>चरण 3 (विभवांतर):</strong> $V = E_0(d-t) + E \cdot t = \frac{Q}{\varepsilon_0 A}\left(d - t + \frac{t}{K}\right)$।<br>
+            <strong>चरण 4 (धारिता):</strong> $C = \frac{Q}{V} = \mathbf{\frac{\varepsilon_0 A}{d - t + t/K}}$। विशेष स्थिति: पूर्णतः भरे ($t=d$) होने पर $C = \frac{K\varepsilon_0 A}{d}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (5-Mark VVI):</strong> विद्युत द्विध्रुव के कारण किसी सामान्य बिंदु $(r, \theta)$ पर वैद्युत विभव का सूत्र $V = \frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$ प्राप्त करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            द्विध्रुव $(-q, +q$, लंबाई $2a$) के केंद्र $O$ से दूरी $r$ और कोण $\theta$ पर स्थित बिंदु $P$ की दूरियाँ ज्यामिति (लघु द्विध्रुव $r \gg a$) से: $r_1 \approx r - a\cos\theta$ ($+q$ से) तथा $r_2 \approx r + a\cos\theta$ ($-q$ से)।<br>
+            कुल विभव $V = kq\left(\frac{1}{r_1} - \frac{1}{r_2}\right) = kq\frac{(r+a\cos\theta)-(r-a\cos\theta)}{r^2 - a^2\cos^2\theta} = \frac{k(q\cdot 2a)\cos\theta}{r^2}$ (चूँकि $a^2 \ll r^2$) $\Rightarrow \mathbf{V = \frac{kp\cos\theta}{r^2}}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (3-Mark Board Viva):</strong> क्या ऐसा संभव है कि किसी बिंदु पर (a) विद्युत क्षेत्र $E = 0$ हो पर विभव $V \ne 0$? (b) विभव $V = 0$ हो पर विद्युत क्षेत्र $E \ne 0$? उदाहरण दें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>हाँ, दोनों संभव हैं!</strong><br>
+            <strong>(a) $E = 0, V \ne 0$:</strong> आवेशित खोखले चालक गोले के भीतर हर बिंदु पर $E = 0$ होता है, लेकिन विभव नियत $V = kQ/R \ne 0$ होता है (या दो समान $+q, +q$ आवेशों के मध्य बिंदु पर)।<br>
+            <strong>(b) $V = 0, E \ne 0$:</strong> विद्युत द्विध्रुव की निरक्षीय रेखा पर हर बिंदु पर $V = 0$ होता है, लेकिन विद्युत क्षेत्र $E = kp/r^3 \ne 0$ होता है!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (2-Mark VVI):</strong> दो समविभव पृष्ठ एक-दूसरे को कभी क्यों नहीं काटते, और विद्युत क्षेत्र रेखाएँ समविभव पृष्ठ के लंबवत क्यों होती हैं?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>(1) कटान असंभव:</strong> यदि दो समविभव पृष्ठ काटें, तो कटान बिंदु पर विभव के दो अलग-अलग मान होंगे जो एक अदिश फलन के लिए असंभव है।<br>
+            <strong>(2) लंबवत ($90^\circ$):</strong> पृष्ठ पर विस्थापन $d\vec{r}$ के लिए $dV = -\vec{E}\cdot d\vec{r} = 0 \Rightarrow E\,dr\cos\theta = 0 \Rightarrow \cos\theta = 0 \Rightarrow \mathbf{\theta = 90^\circ}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (3-Mark Board):</strong> वान डी ग्राफ जनित्र (Van de Graaff Generator) किस सिद्धांत पर कार्य करता है तथा इसकी गोलीय खोल चिकनी क्यों बनाई जाती है?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>2 सिद्धांत:</strong> (1) <strong>नुकीले सिरों की क्रिया (Corona Discharge):</strong> नुकीले सिरों पर वक्रता त्रिज्या $R$ अत्यंत कम होने से $\sigma = Q/4\pi R^2$ व $E$ बहुत अधिक होता है, जिससे वायु आयनित होकर आवेश का फुहारा (Electric Wind) छोड़ती है। (2) <strong>खोखले चालक का गुण:</strong> अंदर के छोटे गोले को बाहर के बड़े खोखले गोले से जोड़ने पर सारा आवेश हमेशा बाहरी सतह पर चला जाता है (विभव कई मिलियन वोल्ट तक)।<br>
+            बाहरी गोले को <strong>चिकना व बड़ा</strong> इसलिए रखते हैं ताकि आवेश का हवा में क्षरण (leakage) न हो।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (2-Mark Conceptual):</strong> दो आवेशित चालकों को जोड़ने पर आवेश तो संरक्षित रहता है, फिर ऊर्जा कहाँ गायब हो जाती है?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            आवेश के पुनर्वितरण के दौरान चालक तार में क्षणिक धारा बहती है, जिससे खोई हुई ऊर्जा $\Delta U = \frac{1}{2}\frac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$ मुख्यतः तार में <strong>जूल ऊष्मा ($I^2Rt$)</strong>, संपर्क बिंदु पर <strong>चिंगारी (Spark — प्रकाश व ध्वनि)</strong> और कुछ अंश <strong>विद्युतचुंबकीय विकिरण</strong> के रूप में रूपांतरित हो जाती है।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD & NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board 12th + NEET 10 MCQs)</h2>
+        <div class="en-sub">Poll Mode Supported • Instant Hindi Explanations • Auto Star Awards</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">🏆 सही उत्तर पर +1⭐ | कठिन NEET प्रश्न पर +2⭐!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch2Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch2_potential_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 260;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function playTone(freq, dur, type) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window._c12AC) window._c12AC = new AC();
+      const ac = window._c12AC;
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.11, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (dur || 0.14));
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + (dur || 0.14));
+    } catch (e) {}
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 8 * Math.cos(a - 0.42), y2 - 8 * Math.sin(a - 0.42));
+    ctx.lineTo(x2 - 8 * Math.cos(a + 0.42), y2 - 8 * Math.sin(a + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function draw3DSphere(ctx, x, y, r, c1, c2, lbl) {
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+    if (lbl) {
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, x, y + 1);
+    }
+  }
+
+  // ==================== LAB 1: 3D POTENTIAL LANDSCAPE & DIPOLE V(r,θ) ====================
+  let p1Mode = 0, p1Play = false;
+  function setP1Mode(m) {
+    p1Mode = m;
+    document.getElementById('p1M0').classList.toggle('active', m === 0);
+    document.getElementById('p1M1').classList.toggle('active', m === 1);
+    const s2 = document.getElementById('p1S2');
+    if (m === 0) {
+      document.getElementById('p1L1').textContent = 'Charge Q (μC)';
+      document.getElementById('p1L2').textContent = 'Distance r (×0.1 m)';
+      s2.min = 5; s2.max = 40; s2.value = 15;
+    } else {
+      document.getElementById('p1L1').textContent = 'Dipole p (×10⁻⁸ C·m)';
+      document.getElementById('p1L2').textContent = 'Angle θ (0°–180°)';
+      s2.min = 0; s2.max = 180; s2.value = 60;
+    }
+    drawP1();
+  }
+  function toggleP1Play() {
+    p1Play = !p1Play;
+    document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸ Pause' : '▶ Sweep';
+    document.getElementById('p1PlayBtn').classList.toggle('active', p1Play);
+  }
+  function drawP1() {
+    const p = prepCv('cvP1'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const q = +document.getElementById('p1S1').value;
+    const s2v = +document.getElementById('p1S2').value;
+    if (p1Mode === 0) {
+      const r = s2v / 10;
+      document.getElementById('p1V1').textContent = (q >= 0 ? '+' : '') + q + ' μC';
+      document.getElementById('p1V2').textContent = r.toFixed(1) + ' m';
+      // Left: 3D concentric rings & probe
+      const cx = w * 0.27, cy = h * 0.54;
+      for (let i = 4; i >= 1; i--) {
+        ctx.strokeStyle = q >= 0 ? `rgba(251,191,36,${0.12 + i * 0.08})` : `rgba(56,189,248,${0.12 + i * 0.08})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.ellipse(cx, cy, i * 24, i * 15, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      draw3DSphere(ctx, cx, cy, 18, q >= 0 ? '#fca5a5' : '#7dd3fc', q >= 0 ? '#dc2626' : '#0284c7', (q >= 0 ? '+' : '') + q);
+      const px = cx + (r / 4) * 95, py = cy - 10;
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath(); ctx.moveTo(cx + 18, cy); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
+      draw3DSphere(ctx, px, py, 9, '#fef08a', '#ca8a04', 'P');
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('3D Potential Contour', cx, 20);
+      ctx.fillText('r = ' + r.toFixed(1) + ' m', (cx + px) / 2, py - 12);
+
+      // Right: V(r) vs E(r) Graph
+      const gx = w * 0.55, gy = 30, gw = w * 0.41, gh = h - 58;
+      const midY = gy + gh * 0.55;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.moveTo(gx, midY); ctx.lineTo(gx + gw, midY); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Plus Jakarta Sans'; ctx.textAlign = 'left';
+      ctx.fillText('V (∝ 1/r) vs E (∝ 1/r²)', gx + 6, gy + 10);
+      ctx.fillText('r →', gx + gw - 18, midY + 13);
+      const sgn = q >= 0 ? 1 : -1;
+      const mag = Math.abs(q) || 0.2;
+      // V curve (gold)
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const rr = 0.45 + (i / 80) * 3.6;
+        const x = gx + (rr / 4.1) * gw;
+        const val = sgn * (mag / rr) * 9;
+        const y = Math.max(gy + 5, Math.min(gy + gh - 5, midY - val));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      // E curve (cyan)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]); ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const rr = 0.5 + (i / 80) * 3.55;
+        const x = gx + (rr / 4.1) * gw;
+        const val = sgn * (mag / (rr * rr)) * 9;
+        const y = Math.max(gy + 5, Math.min(gy + gh - 5, midY - val));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      // Marker dot
+      const mx = gx + (r / 4.1) * gw;
+      const mvY = Math.max(gy + 5, Math.min(gy + gh - 5, midY - sgn * (mag / r) * 9));
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx, mvY, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.fillText('— V ∝ 1/r', gx + gw - 62, gy + 24);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('--- E ∝ 1/r²', gx + gw - 62, gy + 38);
+
+      const VkV = (9 * q / r);
+      const EkV = (9 * q / (r * r));
+      document.getElementById('p1Read').innerHTML =
+        `<span><b>V = kq/r:</b> ${VkV.toFixed(1)} kV</span><span><b>E = kq/r²:</b> ${EkV.toFixed(1)} kV/m</span><span><b>प्रकृति:</b> ${q > 0 ? 'धनात्मक (Hill)' : (q < 0 ? 'ऋणात्मक (Well)' : 'शून्य')}</span>`;
+    } else {
+      const pMag = Math.max(1, Math.abs(q));
+      const th = s2v;
+      const rad = th * Math.PI / 180;
+      document.getElementById('p1V1').textContent = pMag + ' × 10⁻⁸ C·m';
+      document.getElementById('p1V2').textContent = th + '°';
+      const cx = w * 0.42, cy = h * 0.56;
+      // Equatorial zero-potential plane
+      ctx.strokeStyle = 'rgba(16,185,129,0.55)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, 24); ctx.lineTo(cx, h - 22); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('Equatorial Plane (V = 0)', cx, 16);
+      // Dipole axis
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cx - 110, cy); ctx.lineTo(cx + 110, cy); ctx.stroke();
+      draw3DSphere(ctx, cx - 38, cy, 14, '#7dd3fc', '#1d4ed8', '−q');
+      draw3DSphere(ctx, cx + 38, cy, 14, '#fca5a5', '#dc2626', '+q');
+      drawArrow(ctx, cx - 20, cy + 26, cx + 22, cy + 26, '#fbbf24', 2.4);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText('p⃗', cx, cy + 40);
+      // Orbit & point P
+      const R = 95;
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.stroke();
+      const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+      ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
+      const V = 90 * pMag * Math.cos(rad); // at r=1m in Volts
+      const col = Math.abs(V) < 1 ? '#10b981' : (V > 0 ? '#ef4444' : '#38bdf8');
+      draw3DSphere(ctx, px, py, 10, '#fef08a', col, 'P');
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`θ=${th}°`, cx + 28 * Math.cos(rad / 2), cy - 28 * Math.sin(rad / 2));
+
+      // Right bar gauge for V
+      const bx = w * 0.78, by = 38, bh = h - 76, mid = by + bh / 2;
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, by, 34, bh);
+      ctx.strokeStyle = '#64748b'; ctx.strokeRect(bx, by, 34, bh);
+      ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(bx - 6, mid); ctx.lineTo(bx + 40, mid); ctx.stroke();
+      const hBar = (V / (90 * pMag)) * (bh / 2 - 4);
+      ctx.fillStyle = col;
+      if (hBar >= 0) ctx.fillRect(bx + 4, mid - hBar, 26, hBar);
+      else ctx.fillRect(bx + 4, mid, 26, -hBar);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('V (r=1m)', bx + 17, by - 10);
+      ctx.fillText((V >= 0 ? '+' : '') + V.toFixed(1) + ' V', bx + 17, by + bh + 16);
+
+      const zone = th === 90 ? 'निरक्षीय (V = 0!)' : (th === 0 ? '+अक्षीय (Max +)' : (th === 180 ? '−अक्षीय (Max −)' : 'सामान्य बिंदु'));
+      document.getElementById('p1Read').innerHTML =
+        `<span><b>V = kp cos θ/r²:</b> ${(V >= 0 ? '+' : '') + V.toFixed(1)} V</span><span><b>cos ${th}°:</b> ${Math.cos(rad).toFixed(2)}</span><span><b>स्थिति:</b> ${zone}</span>`;
+    }
+  }
+
+  // ==================== LAB 2: 3D EQUIPOTENTIAL SURFACES & WORK=0 TESTER ====================
+  let p2Mode = 0, p2Along = true;
+  function setP2Mode(m) {
+    p2Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('p2M' + i).classList.toggle('active', i === m));
+    drawP2();
+  }
+  function toggleP2Path() {
+    p2Along = !p2Along;
+    const b = document.getElementById('p2Path');
+    b.textContent = p2Along ? '🟢 Path: Along Surface (W=0)' : '🟠 Path: Across Surfaces (W≠0)';
+    playTone(p2Along ? 520 : 310, 0.1, 'triangle');
+    drawP2();
+  }
+  function drawP2() {
+    const p = prepCv('cvP2'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const pos = +document.getElementById('p2S1').value / 100;
+    const E0 = +document.getElementById('p2S2').value;
+    document.getElementById('p2V1').textContent = Math.round(pos * 100) + '%';
+    document.getElementById('p2V2').textContent = E0 + ' V/m';
+
+    const cx = w * 0.5, cy = h * 0.52;
+    let qx = cx, qy = cy, V1 = 60, V2 = 60;
+    if (p2Mode === 0) {
+      // Concentric spheres (closer near center!)
+      const radii = [34, 58, 92, 134];
+      const volts = [120, 80, 50, 30];
+      radii.forEach((r, idx) => {
+        ctx.strokeStyle = 'rgba(251,191,36,0.75)'; ctx.lineWidth = idx === 1 ? 2.4 : 1.4;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'left';
+        ctx.fillText(volts[idx] + 'V', cx + r + 3, cy - 4);
+      });
+      for (let a = 0; a < 8; a++) {
+        const ang = a * Math.PI / 4;
+        drawArrow(ctx, cx + 22 * Math.cos(ang), cy + 22 * Math.sin(ang), cx + 118 * Math.cos(ang), cy + 118 * Math.sin(ang), 'rgba(56,189,248,0.65)', 1.5);
+      }
+      draw3DSphere(ctx, cx, cy, 16, '#fca5a5', '#dc2626', '+q');
+      if (p2Along) {
+        const ang = -Math.PI * 0.8 + pos * Math.PI * 1.4;
+        qx = cx + 58 * Math.cos(ang); qy = cy + 58 * Math.sin(ang);
+        V1 = 80; V2 = 80;
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, 58, -Math.PI * 0.8, ang); ctx.stroke();
+      } else {
+        const rCur = 34 + pos * 100;
+        qx = cx + rCur; qy = cy;
+        V1 = 120; V2 = Math.round(120 - pos * 90);
+        ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx + 34, cy); ctx.lineTo(qx, qy); ctx.stroke();
+      }
+    } else if (p2Mode === 1) {
+      // Uniform field parallel planes (spacing shrinks as E increases!)
+      const sp = Math.max(36, 105 - E0 * 0.6);
+      const startX = cx - sp * 1.5;
+      for (let i = 0; i < 4; i++) {
+        const x = startX + i * sp;
+        ctx.fillStyle = 'rgba(251,191,36,0.12)';
+        ctx.beginPath(); ctx.moveTo(x - 10, 34); ctx.lineTo(x + 12, 22); ctx.lineTo(x + 12, h - 34); ctx.lineTo(x - 10, h - 22); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText((100 - i * 20) + ' V', x, 16);
+      }
+      [62, 115, 168, 215].forEach(y => drawArrow(ctx, 35, y, w - 35, y, '#38bdf8', 1.8));
+      // 90 deg mark
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.4;
+      ctx.strokeRect(startX + sp, 105, 10, 10);
+      if (p2Along) {
+        qx = startX + sp; qy = 48 + pos * (h - 96);
+        V1 = 80; V2 = 80;
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(qx, 48); ctx.lineTo(qx, qy); ctx.stroke();
+      } else {
+        qx = startX + pos * (sp * 3); qy = cy;
+        V1 = 100; V2 = Math.round(100 - pos * 60);
+        ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(startX, cy); ctx.lineTo(qx, qy); ctx.stroke();
+      }
+    } else {
+      // Dipole equipotential shells
+      const lx = cx - 75, rx = cx + 75;
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, 18); ctx.lineTo(cx, h - 18); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('V = 0 Plane', cx, 14);
+      [24, 44, 66].forEach(r => {
+        ctx.strokeStyle = 'rgba(251,191,36,0.75)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(lx - r * 0.12, cy, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(56,189,248,0.75)';
+        ctx.beginPath(); ctx.arc(rx + r * 0.12, cy, r, 0, Math.PI * 2); ctx.stroke();
+      });
+      draw3DSphere(ctx, lx, cy, 15, '#fca5a5', '#dc2626', '+q');
+      draw3DSphere(ctx, rx, cy, 15, '#7dd3fc', '#1d4ed8', '−q');
+      if (p2Along) {
+        qx = cx; qy = 38 + pos * (h - 76); V1 = 0; V2 = 0;
+      } else {
+        qx = lx + 20 + pos * 110; qy = cy; V1 = 60; V2 = Math.round(60 - pos * 120);
+      }
+    }
+    draw3DSphere(ctx, qx, qy, 9, '#fef08a', '#eab308', '+1');
+    const dV = V2 - V1;
+    const W = (2 * dV); // for q = 2 C
+    ctx.fillStyle = p2Along ? 'rgba(16,185,129,0.22)' : 'rgba(249,115,22,0.22)';
+    ctx.fillRect(10, h - 30, 175, 22);
+    ctx.fillStyle = p2Along ? '#34d399' : '#fb923c';
+    ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'left';
+    ctx.fillText(p2Along ? '✅ Same Surface ⇒ W = 0 J!' : `⚡ ΔV = ${dV} V ⇒ W ≠ 0!`, 16, h - 15);
+    document.getElementById('p2Read').innerHTML =
+      `<span><b>ΔV = V₂−V₁:</b> ${dV} V</span><span><b>Work (q=2C):</b> ${Math.abs(W)} J</span><span><b>कोण (E⃗, Surface):</b> 90° (लंबवत)</span>`;
+  }
+
+  // ==================== LAB 3: 3D POTENTIAL ENERGY & DIPOLE WELL ====================
+  let p3Mode = 0, p3q2Sign = -1;
+  function setP3Mode(m) {
+    p3Mode = m;
+    document.getElementById('p3M0').classList.toggle('active', m === 0);
+    document.getElementById('p3M1').classList.toggle('active', m === 1);
+    document.getElementById('p3Flip').style.display = m === 0 ? '' : 'none';
+    const s1 = document.getElementById('p3S1');
+    if (m === 0) {
+      document.getElementById('p3L1').textContent = 'Triangle Side a (cm)';
+      document.getElementById('p3L2').textContent = 'Charge q (μC)';
+      s1.min = 5; s1.max = 30; s1.value = 10;
+    } else {
+      document.getElementById('p3L1').textContent = 'Dipole Angle θ (0°–180°)';
+      document.getElementById('p3L2').textContent = 'Product pE (mJ)';
+      s1.min = 0; s1.max = 180; s1.value = 60;
+    }
+    drawP3();
+  }
+  function flipP3Charge() {
+    p3q2Sign = -p3q2Sign;
+    playTone(p3q2Sign > 0 ? 540 : 340, 0.1, 'sine');
+    drawP3();
+  }
+  function drawP3() {
+    const p = prepCv('cvP3'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const s1 = +document.getElementById('p3S1').value;
+    const s2 = +document.getElementById('p3S2').value;
+    if (p3Mode === 0) {
+      const a = s1 / 100; // meters
+      const q = s2 * 1e-6;
+      document.getElementById('p3V1').textContent = s1 + ' cm';
+      document.getElementById('p3V2').textContent = s2 + ' μC';
+      const cx = w * 0.36, cy = h * 0.56, R = 48 + s1 * 1.4;
+      const pA = [cx, cy - R * 0.85], pB = [cx - R * 0.85, cy + R * 0.55], pC = [cx + R * 0.85, cy + R * 0.55];
+      ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.lineTo(...pC); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+      draw3DSphere(ctx, pA[0], pA[1], 16, '#fca5a5', '#dc2626', '+q');
+      draw3DSphere(ctx, pB[0], pB[1], 16, p3q2Sign > 0 ? '#fca5a5' : '#7dd3fc', p3q2Sign > 0 ? '#dc2626' : '#1d4ed8', p3q2Sign > 0 ? '+q' : '−q');
+      draw3DSphere(ctx, pC[0], pC[1], 16, '#fca5a5', '#dc2626', '+q');
+
+      const U12 = 9e9 * q * (p3q2Sign * q) / a;
+      const U23 = 9e9 * (p3q2Sign * q) * q / a;
+      const U13 = 9e9 * q * q / a;
+      const Utot = U12 + U23 + U13;
+
+      // Right breakdown box
+      const bx = w * 0.64, by = 32;
+      ctx.fillStyle = 'rgba(30,41,59,0.85)'; ctx.fillRect(bx, by, w * 0.33, h - 64);
+      ctx.strokeStyle = Utot < 0 ? '#10b981' : '#f43f5e'; ctx.lineWidth = 1.6; ctx.strokeRect(bx, by, w * 0.33, h - 64);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'left';
+      ctx.fillText('Pair-wise Energy:', bx + 10, by + 22);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Plus Jakarta Sans';
+      ctx.fillText(`U₁₂ = ${U12.toFixed(2)} J`, bx + 10, by + 48);
+      ctx.fillText(`U₂₃ = ${U23.toFixed(2)} J`, bx + 10, by + 72);
+      ctx.fillText(`U₁₃ = +${U13.toFixed(2)} J`, bx + 10, by + 96);
+      ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(bx + 8, by + 112); ctx.lineTo(bx + w * 0.33 - 8, by + 112); ctx.stroke();
+      ctx.fillStyle = Utot < 0 ? '#34d399' : '#fb7185'; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(`U_net = ${(Utot >= 0 ? '+' : '') + Utot.toFixed(2)} J`, bx + 10, by + 136);
+      ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(Utot < 0 ? '✅ Bound (आकर्षक)' : '💥 Repulsive (+U)', bx + 10, by + 162);
+
+      document.getElementById('p3Read').innerHTML =
+        `<span><b>Pairs:</b> 3 (n(n−1)/2)</span><span><b>Total U:</b> ${(Utot >= 0 ? '+' : '') + Utot.toFixed(2)} J</span><span><b>q₂ चिह्न:</b> ${p3q2Sign > 0 ? '+q (सजातीय)' : '−q (विजातीय)'}</span>`;
+    } else {
+      const th = s1, pE = s2;
+      const rad = th * Math.PI / 180;
+      document.getElementById('p3V1').textContent = th + '°';
+      document.getElementById('p3V2').textContent = pE + ' mJ';
+      // Left: Dipole inside uniform E
+      const cx = w * 0.27, cy = h * 0.54;
+      for (let y = 45; y < h - 30; y += 36) drawArrow(ctx, 18, y, w * 0.5, y, 'rgba(56,189,248,0.45)', 1.5);
+      const L = 44;
+      const x1 = cx - L * Math.cos(rad), y1 = cy + L * Math.sin(rad);
+      const x2 = cx + L * Math.cos(rad), y2 = cy - L * Math.sin(rad);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      draw3DSphere(ctx, x1, y1, 13, '#7dd3fc', '#1d4ed8', '−q');
+      draw3DSphere(ctx, x2, y2, 13, '#fca5a5', '#dc2626', '+q');
+
+      // Right: U = -pE cos θ graph
+      const gx = w * 0.56, gy = 34, gw = w * 0.4, gh = h - 68, midY = gy + gh / 2;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.moveTo(gx, midY); ctx.lineTo(gx + gw, midY); ctx.stroke();
+      ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const a = (i / 90) * Math.PI;
+        const x = gx + (i / 90) * gw;
+        const y = midY - (-Math.cos(a)) * (gh * 0.42);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      const U = -pE * Math.cos(rad);
+      const W0 = pE * (1 - Math.cos(rad));
+      const mx = gx + (th / 180) * gw, my = midY - (-Math.cos(rad)) * (gh * 0.42);
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx, my, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'left';
+      ctx.fillText('0° Stable (−pE)', gx + 4, gy + gh - 4);
+      ctx.fillStyle = '#fb7185'; ctx.textAlign = 'right';
+      ctx.fillText('180° Unstable (+pE)', gx + gw, gy + 10);
+
+      document.getElementById('p3Read').innerHTML =
+        `<span><b>U = −pE cos θ:</b> ${(U >= 0 ? '+' : '') + U.toFixed(1)} mJ</span><span><b>Work (0°→${th}°):</b> ${W0.toFixed(1)} mJ</span><span><b>संतुलन:</b> ${th < 5 ? 'स्थायी (Min U)' : (th > 175 ? 'अस्थायी (Max U)' : 'मध्यवर्ती')}</span>`;
+    }
+  }
+
+  // ==================== LAB 4: 3D FARADAY SHIELDING & DIELECTRIC POLARIZATION ====================
+  let p4Mode = 0;
+  function setP4Mode(m) {
+    p4Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('p4M' + i).classList.toggle('active', i === m));
+    drawP4();
+  }
+  function drawP4() {
+    const p = prepCv('cvP4'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const E0 = +document.getElementById('p4S1').value / 10; // MV/m (0 to 3.5)
+    const K = +document.getElementById('p4S2').value;
+    document.getElementById('p4V1').textContent = E0.toFixed(1) + ' MV/m';
+    document.getElementById('p4V2').textContent = 'K = ' + K;
+
+    // External plates
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(22, 24, 14, h - 48);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(w - 36, 24, 14, h - 48);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    for (let y = 46; y < h - 32; y += 30) { ctx.fillText('+', 29, y); ctx.fillText('−', w - 29, y); }
+
+    const cx = w / 2, cy = h / 2;
+    if (p4Mode === 0) {
+      // Hollow metallic conductor cavity
+      if (E0 > 0) {
+        [52, 95, 165, 208].forEach(y => {
+          drawArrow(ctx, 40, y, cx - 78, y, '#38bdf8', 1.8);
+          drawArrow(ctx, cx + 78, y, w - 40, y, '#38bdf8', 1.8);
+        });
+      }
+      ctx.fillStyle = 'rgba(148,163,184,0.28)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(cx, cy, 72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#061529'; ctx.beginPath(); ctx.arc(cx, cy, 52, 0, Math.PI * 2); ctx.fill();
+      if (E0 > 0) {
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Plus Jakarta Sans';
+        [-34, 0, 34].forEach(dy => ctx.fillText('−', cx - 64, cy + dy + 4));
+        ctx.fillStyle = '#f87171';
+        [-34, 0, 34].forEach(dy => ctx.fillText('+', cx + 64, cy + dy + 4));
+      }
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 14px Plus Jakarta Sans';
+      ctx.fillText('E_inside = 0', cx, cy - 6);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('V = Constant 🛡️', cx, cy + 14);
+      document.getElementById('p4Read').innerHTML =
+        `<span><b>E₀ (बाह्य):</b> ${E0.toFixed(1)} MV/m</span><span><b>E_cavity:</b> 0 (सुरक्षित!)</span><span><b>स्थिति:</b> Electrostatic Shielding ✅</span>`;
+    } else {
+      // Dielectric slab with dipoles
+      const sw = 210, sh = 176, sx = cx - sw / 2, sy = cy - sh / 2;
+      const breakdown = E0 >= 3.0;
+      ctx.fillStyle = breakdown ? 'rgba(239,68,68,0.18)' : 'rgba(56,189,248,0.12)';
+      ctx.fillRect(sx, sy, sw, sh);
+      ctx.strokeStyle = breakdown ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(sx, sy, sw, sh);
+      const align = Math.min(1, E0 / 2.2);
+      const rows = 3, cols = 4;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const dx = sx + 28 + c * 50, dy = sy + 32 + r * 56;
+          const seed = (r * 7 + c * 13) % 11;
+          const randAng = (seed - 5) * 0.55;
+          if (p4Mode === 1) {
+            // Polar: random when E0=0, aligns horizontally as E0 increases
+            const ang = randAng * (1 - align);
+            ctx.save(); ctx.translate(dx, dy); ctx.rotate(ang);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(-9, 0, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(9, 0, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Plus Jakarta Sans';
+            ctx.fillText('−', -9, 3); ctx.fillText('+', 9, 3);
+            ctx.restore();
+          } else {
+            // Non-polar: circular when E0=0, stretches horizontally as E0 increases
+            const stretch = align * 10;
+            ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.ellipse(dx, dy, 11 + stretch, Math.max(7, 11 - stretch * 0.3), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.fillText('−', dx - stretch * 0.7 - 2, dy + 3);
+            ctx.fillStyle = '#f87171'; ctx.fillText('+', dx + stretch * 0.7 + 2, dy + 3);
+          }
+        }
+      }
+      if (breakdown) {
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(38, cy); ctx.lineTo(cx - 35, cy - 22); ctx.lineTo(cx + 25, cy + 20); ctx.lineTo(w - 38, cy); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+        ctx.fillText('⚡ DIELECTRIC BREAKDOWN (≥ 3.0 MV/m)!', cx, 18);
+      } else {
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(`Induced E_p opposes E₀  ⇒  E_net = E₀ / ${K}`, cx, 18);
+      }
+      const Enet = E0 / K;
+      document.getElementById('p4Read').innerHTML =
+        `<span><b>E₀:</b> ${E0.toFixed(2)} MV/m</span><span><b>E_net = E₀/K:</b> ${Enet.toFixed(2)} MV/m</span><span><b>अवस्था:</b> ${breakdown ? '⚡ भंजन (Spark!)' : (E0 === 0 ? 'अध्रुवित' : 'ध्रुवित (Polarized)')}</span>`;
+    }
+  }
+
+  // ==================== LAB 5: 3D PARALLEL PLATE CAPACITOR & DIELECTRIC SLAB ====================
+  let p5Bat = 1, p5Metal = false;
+  function setP5Bat(b) {
+    p5Bat = b;
+    document.getElementById('p5Bat1').classList.toggle('active', b === 1);
+    document.getElementById('p5Bat0').classList.toggle('active', b === 0);
+    playTone(b ? 500 : 350, 0.1, 'sine');
+    drawP5();
+  }
+  function setP5Slab(tPct, kVal) {
+    document.getElementById('p5S1').value = tPct;
+    if (kVal > 100) { p5Metal = true; document.getElementById('p5S2').value = 10; }
+    else { p5Metal = false; document.getElementById('p5S2').value = kVal; }
+    drawP5();
+  }
+  function drawP5() {
+    const p = prepCv('cvP5'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const tPct = +document.getElementById('p5S1').value;
+    const kSlider = +document.getElementById('p5S2').value;
+    if (kSlider < 10) p5Metal = false;
+    const K = p5Metal ? Infinity : kSlider;
+    document.getElementById('p5V1').textContent = tPct + '% of d';
+    document.getElementById('p5V2').textContent = p5Metal ? 'Metal (K = ∞)' : ('K = ' + K);
+
+    const dPx = 150, px1 = w * 0.26, px2 = px1 + dPx, py = 46, ph = 158;
+    // Battery indicator
+    if (p5Bat) {
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px1, py + ph / 2); ctx.lineTo(px1 - 45, py + ph / 2); ctx.lineTo(px1 - 45, h - 22);
+      ctx.lineTo(px2 + 45, h - 22); ctx.lineTo(px2 + 45, py + ph / 2); ctx.lineTo(px2 + 12, py + ph / 2); ctx.stroke();
+      ctx.fillStyle = '#071124'; ctx.fillRect(px1 + dPx / 2 - 22, h - 34, 44, 24);
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(px1 + dPx / 2 - 6, h - 32); ctx.lineTo(px1 + dPx / 2 - 6, h - 12); ctx.stroke();
+      ctx.strokeStyle = '#f87171'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(px1 + dPx / 2 + 8, h - 27); ctx.lineTo(px1 + dPx / 2 + 8, h - 17); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('V₀ = 100 V (ON)', px1 + dPx / 2, h - 38);
+    } else {
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('🔋 Battery Disconnected (Q₀ = Constant)', px1 + dPx / 2, h - 16);
+    }
+
+    // Field lines
+    for (let y = py + 20; y < py + ph - 12; y += 26) {
+      drawArrow(ctx, px1 + 14, y, px2 - 4, y, 'rgba(56,189,248,0.55)', 1.5);
+    }
+
+    // 3D Plates
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(px1, py, 12, ph);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(px2, py, 12, ph);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    for (let y = py + 24; y < py + ph - 10; y += 26) { ctx.fillText('+', px1 + 6, y); ctx.fillText('−', px2 + 6, y); }
+
+    // Dielectric Slab
+    const tFrac = tPct / 100;
+    if (tFrac > 0) {
+      const sw = tFrac * (dPx - 16);
+      const sx = px1 + 12 + (dPx - 12 - sw) / 2;
+      ctx.fillStyle = p5Metal ? 'rgba(203,213,225,0.68)' : 'rgba(167,139,250,0.34)';
+      ctx.fillRect(sx, py + 6, sw, ph - 12);
+      ctx.strokeStyle = p5Metal ? '#f8fafc' : '#c4b5fd'; ctx.lineWidth = 2; ctx.strokeRect(sx, py + 6, sw, ph - 12);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(p5Metal ? 'Metal' : ('K=' + K), sx + sw / 2, py + ph / 2);
+      if (sw > 22) {
+        ctx.fillStyle = '#7dd3fc'; ctx.fillText('−', sx + 7, py + 32); ctx.fillText('−', sx + 7, py + ph - 24);
+        ctx.fillStyle = '#fca5a5'; ctx.fillText('+', sx + sw - 7, py + 32); ctx.fillText('+', sx + sw - 7, py + ph - 24);
+      }
+    }
+
+    // Physics math (C0 = 10 μF, V0 = 100 V => Q0 = 1000 μC, U0 = 50 mJ)
+    const factor = 1 / (1 - tFrac + (p5Metal ? 0 : tFrac / K));
+    const C = 10 * factor;
+    const V = p5Bat ? 100 : (100 / factor);
+    const Q = C * V; // μC
+    const U = 0.5 * C * V * V / 1000; // mJ
+
+    // Right live bar readout
+    const rx = w * 0.65, ry = 32, rw = w * 0.32;
+    ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(rx, ry, rw, 178);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.strokeRect(rx, ry, rw, 178);
+    ctx.textAlign = 'left'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    const items = [
+      ['C (धारिता)', C.toFixed(1) + ' μF', factor > 1.01 ? '↑' : '=' , '#34d399'],
+      ['Q (आवेश)', Math.round(Q) + ' μC', p5Bat && factor > 1.01 ? '↑' : '=', '#fbbf24'],
+      ['V (विभव)', V.toFixed(1) + ' V', !p5Bat && factor > 1.01 ? '↓' : '=', '#38bdf8'],
+      ['U (ऊर्जा)', U.toFixed(1) + ' mJ', factor > 1.01 ? (p5Bat ? '↑' : '↓') : '=', '#f472b6']
+    ];
+    items.forEach((it, idx) => {
+      const yy = ry + 30 + idx * 38;
+      ctx.fillStyle = '#cbd5e1'; ctx.fillText(it[0], rx + 10, yy);
+      ctx.fillStyle = it[3]; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(`${it[1]} ${it[2]}`, rx + 10, yy + 16);
+      ctx.font = 'bold 11px Plus Jakarta Sans';
+    });
+
+    document.getElementById('p5Read').innerHTML =
+      `<span><b>C/C₀:</b> ${factor.toFixed(2)}×</span><span><b>C:</b> ${C.toFixed(1)} μF</span><span><b>V:</b> ${V.toFixed(1)} V</span><span><b>U:</b> ${U.toFixed(1)} mJ</span>`;
+  }
+
+  // ==================== LAB 6: SERIES/PARALLEL & CHARGE SHARING SPARK ====================
+  let p6Mode = 0, p6Shared = false, p6SparkT = 0;
+  function setP6Mode(m) {
+    p6Mode = m; p6Shared = false; p6SparkT = 0;
+    [0, 1, 2].forEach(i => document.getElementById('p6M' + i).classList.toggle('active', i === m));
+    document.getElementById('p6Sw').style.display = m === 2 ? '' : 'none';
+    document.getElementById('p6Sw').textContent = '⚡ Close Switch!';
+    document.getElementById('p6L1').textContent = m === 2 ? 'C₁ (μF) at 100V' : 'C₁ (μF)';
+    document.getElementById('p6L2').textContent = m === 2 ? 'C₂ (μF) at 0V' : 'C₂ (μF)';
+    drawP6();
+  }
+  function triggerP6Share() {
+    p6Shared = !p6Shared;
+    if (p6Shared) { p6SparkT = 1.0; playTone(880, 0.08, 'sawtooth'); setTimeout(() => playTone(440, 0.14, 'triangle'), 70); }
+    document.getElementById('p6Sw').textContent = p6Shared ? '🔄 Reset Uncharged' : '⚡ Close Switch!';
+    drawP6();
+  }
+  function drawP6() {
+    const p = prepCv('cvP6'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const C1 = +document.getElementById('p6S1').value;
+    const C2 = +document.getElementById('p6S2').value;
+    const Vsup = 120;
+    document.getElementById('p6V1').textContent = C1 + ' μF';
+    document.getElementById('p6V2').textContent = C2 + ' μF';
+
+    function drawCap(x, y, lbl, sub, glow) {
+      ctx.fillStyle = `rgba(56,189,248,${0.12 + glow * 0.35})`;
+      ctx.fillRect(x - 16, y - 24, 32, 48);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(x - 16, y - 26, 6, 52);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(x + 10, y - 26, 6, 52);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x, y - 33);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '10px Plus Jakarta Sans';
+      ctx.fillText(sub, x, y + 40);
+    }
+
+    if (p6Mode === 0) {
+      // Series
+      const Cs = (C1 * C2) / (C1 + C2);
+      const Q = Cs * Vsup;
+      const V1 = Q / C1, V2 = Q / C2;
+      const U = 0.5 * Cs * Vsup * Vsup / 1000;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+      ctx.strokeRect(55, 76, w - 110, 118);
+      ctx.fillStyle = '#071124'; ctx.fillRect(w * 0.33 - 20, 48, 40, 56); ctx.fillRect(w * 0.67 - 20, 48, 40, 56);
+      drawCap(w * 0.33, 76, `C₁=${C1}μF`, `V₁=${V1.toFixed(1)}V`, V1 / Vsup);
+      drawCap(w * 0.67, 76, `C₂=${C2}μF`, `V₂=${V2.toFixed(1)}V`, V2 / Vsup);
+      ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Battery V = ${Vsup} V  |  Same Charge Q = ${Q.toFixed(0)} μC`, w / 2, 218);
+      document.getElementById('p6Read').innerHTML =
+        `<span><b>C_s:</b> ${Cs.toFixed(2)} μF</span><span><b>Same Q:</b> ${Q.toFixed(0)} μC</span><span><b>V₁ + V₂:</b> ${V1.toFixed(0)}+${V2.toFixed(0)} V</span><span><b>U:</b> ${U.toFixed(1)} mJ</span>`;
+    } else if (p6Mode === 1) {
+      // Parallel
+      const Cp = C1 + C2;
+      const Q1 = C1 * Vsup, Q2 = C2 * Vsup;
+      const U = 0.5 * Cp * Vsup * Vsup / 1000;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+      ctx.strokeRect(65, 58, w - 130, 140);
+      ctx.beginPath(); ctx.moveTo(65, 128); ctx.lineTo(w - 65, 128); ctx.stroke();
+      ctx.fillStyle = '#071124'; ctx.fillRect(w / 2 - 20, 32, 40, 52); ctx.fillRect(w / 2 - 20, 102, 40, 52);
+      drawCap(w / 2, 58, `C₁=${C1}μF`, `Q₁=${Q1}μC`, 0.9);
+      drawCap(w / 2, 128, `C₂=${C2}μF`, `Q₂=${Q2}μC`, 0.9);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Battery V = ${Vsup} V (Same on Both!) | Q_total = ${Q1 + Q2} μC`, w / 2, 224);
+      document.getElementById('p6Read').innerHTML =
+        `<span><b>C_p:</b> ${Cp} μF</span><span><b>Same V:</b> ${Vsup} V</span><span><b>Q_tot:</b> ${Q1 + Q2} μC</span><span><b>U:</b> ${U.toFixed(1)} mJ</span>`;
+    } else {
+      // Charge Sharing Spark
+      const V1 = 100, V2 = 0;
+      const Vc = (C1 * V1) / (C1 + C2);
+      const Ui = 0.5 * C1 * V1 * V1 / 1000;
+      const Uf = 0.5 * (C1 + C2) * Vc * Vc / 1000;
+      const dU = Ui - Uf;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(w * 0.28, 172); ctx.lineTo(w * 0.72, 172); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w * 0.28, 84); ctx.lineTo(w * 0.45, 84); ctx.moveTo(w * 0.55, 84); ctx.lineTo(w * 0.72, 84); ctx.stroke();
+      // Switch
+      ctx.strokeStyle = p6Shared ? '#34d399' : '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(w * 0.45, 84); ctx.lineTo(w * 0.55, p6Shared ? 84 : 62); ctx.stroke();
+      drawCap(w * 0.28, 128, `C₁=${C1}μF`, p6Shared ? `V_c=${Vc.toFixed(1)}V` : 'V₁=100V', p6Shared ? Vc / 100 : 1);
+      drawCap(w * 0.72, 128, `C₂=${C2}μF`, p6Shared ? `V_c=${Vc.toFixed(1)}V` : 'V₂=0V', p6Shared ? Vc / 100 : 0);
+      if (p6Shared) {
+        drawArrow(ctx, w * 0.36, 70, w * 0.64, 70, '#fde047', 2.4);
+        ctx.fillStyle = '#fb7185'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(`🔥 Spark Energy Lost ΔU = ${dU.toFixed(1)} mJ (${Math.round(dU / Ui * 100)}%!)`, w / 2, 218);
+      } else {
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('Tap "⚡ Close Switch!" to redistribute charge & measure ΔU loss', w / 2, 218);
+      }
+      document.getElementById('p6Read').innerHTML =
+        `<span><b>V_c:</b> ${Vc.toFixed(1)} V</span><span><b>U_initial:</b> ${Ui.toFixed(1)} mJ</span><span><b>U_final:</b> ${Uf.toFixed(1)} mJ</span><span><b>Loss ΔU:</b> ${dU.toFixed(1)} mJ</span>`;
+    }
+  }
+
+  // ==================== LAB 7 (SLIDE 8): 3D WHEATSTONE & NETWORK SOLVER ====================
+  let p8Mode = 0;
+  function setP8Mode(m) {
+    p8Mode = m;
+    [0, 1, 2, 3].forEach(i => document.getElementById('p8M' + i).classList.toggle('active', i === m));
+    const s1 = document.getElementById('p8S1'), s2 = document.getElementById('p8S2');
+    if (m <= 1) {
+      document.getElementById('p8L1').textContent = 'Each C (μF)';
+      document.getElementById('p8L2').textContent = 'Supply V (V)';
+      s1.min = 2; s1.max = 20; s1.step = 2; s1.value = 10;
+      s2.min = 20; s2.max = 500; s2.step = 20; s2.value = m === 1 ? 500 : 100;
+    } else {
+      document.getElementById('p8L1').textContent = 'Dielectric K₁';
+      document.getElementById('p8L2').textContent = 'Dielectric K₂';
+      s1.min = 1; s1.max = 10; s1.step = 1; s1.value = 2;
+      s2.min = 1; s2.max = 10; s2.step = 1; s2.value = 6;
+    }
+    drawP8();
+  }
+  function drawP8() {
+    const p = prepCv('cvP8'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const v1 = +document.getElementById('p8S1').value;
+    const v2 = +document.getElementById('p8S2').value;
+    const cx = w / 2, cy = h / 2;
+
+    if (p8Mode === 0) {
+      document.getElementById('p8V1').textContent = v1 + ' μF';
+      document.getElementById('p8V2').textContent = v2 + ' V';
+      const Ceq = v1; // balanced bridge of 4 equal C
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(45, cy); ctx.lineTo(cx, 38); ctx.lineTo(w - 45, cy); ctx.lineTo(cx, h - 38); ctx.closePath(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(244,63,94,0.6)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx, 38); ctx.lineTo(cx, h - 38); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('✕ C₅ (V_B = V_D ⇒ Remove!)', cx, cy + 4);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(`C₁=${v1}`, cx - 68, 66); ctx.fillText(`C₂=${v1}`, cx + 68, 66);
+      ctx.fillText(`C₃=${v1}`, cx - 68, h - 56); ctx.fillText(`C₄=${v1}`, cx + 68, h - 56);
+      ctx.fillStyle = '#34d399'; ctx.fillText(`C_eq = C/2 + C/2 = ${Ceq} μF`, cx, 18);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>C_eq:</b> ${Ceq} μF</span><span><b>Total Q:</b> ${Ceq * v2} μC</span><span><b>U:</b> ${(0.5 * Ceq * v2 * v2 / 1e3).toFixed(1)} mJ</span>`;
+    } else if (p8Mode === 1) {
+      document.getElementById('p8V1').textContent = v1 + ' μF';
+      document.getElementById('p8V2').textContent = v2 + ' V';
+      const Ceq = (4 * v1) / 3;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      ctx.strokeRect(60, 52, w - 120, h - 104);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`C₁=${v1} — C₂=${v1} — C₃=${v1} (Series = ${(v1 / 3).toFixed(2)} μF)`, cx, 42);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText(`C₄ = ${v1} μF (Parallel Branch)`, cx, h - 34);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(`C_eq = C/3 + C = 4C/3 = ${Ceq.toFixed(2)} μF`, cx, cy + 4);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>C_eq:</b> ${Ceq.toFixed(2)} μF</span><span><b>q₄:</b> ${(v1 * v2 / 1000).toFixed(2)} mC</span><span><b>q₁₂₃:</b> ${((v1 / 3) * v2 / 1000).toFixed(2)} mC</span>`;
+    } else if (p8Mode === 2) {
+      document.getElementById('p8V1').textContent = 'K₁ = ' + v1;
+      document.getElementById('p8V2').textContent = 'K₂ = ' + v2;
+      const Keff = (v1 + v2) / 2;
+      ctx.fillStyle = 'rgba(56,189,248,0.3)'; ctx.fillRect(cx - 110, 48, 110, 128);
+      ctx.fillStyle = 'rgba(167,139,250,0.34)'; ctx.fillRect(cx, 48, 110, 128);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(cx - 112, 38, 224, 10);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 112, 176, 224, 10);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`K₁ = ${v1} (A/2)`, cx - 55, cy); ctx.fillText(`K₂ = ${v2} (A/2)`, cx + 55, cy);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`Area Split ⇒ Parallel! K_eff = (K₁+K₂)/2 = ${Keff.toFixed(2)}`, cx, 24);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>संयोजन:</b> Parallel (A/2, A/2)</span><span><b>K_eff:</b> ${Keff.toFixed(2)}</span><span><b>C:</b> ${Keff.toFixed(2)} C₀</span>`;
+    } else {
+      document.getElementById('p8V1').textContent = 'K₁ = ' + v1;
+      document.getElementById('p8V2').textContent = 'K₂ = ' + v2;
+      const Keff = (2 * v1 * v2) / (v1 + v2);
+      ctx.fillStyle = 'rgba(56,189,248,0.3)'; ctx.fillRect(cx - 110, 48, 220, 64);
+      ctx.fillStyle = 'rgba(251,191,36,0.3)'; ctx.fillRect(cx - 110, 112, 220, 64);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(cx - 112, 38, 224, 10);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 112, 176, 224, 10);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`K₁ = ${v1} (d/2)`, cx, 84); ctx.fillText(`K₂ = ${v2} (d/2)`, cx, 148);
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`Distance Split ⇒ Series! K_eff = 2K₁K₂/(K₁+K₂) = ${Keff.toFixed(2)}`, cx, 24);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>संयोजन:</b> Series (d/2, d/2)</span><span><b>K_eff:</b> ${Keff.toFixed(2)}</span><span><b>C:</b> ${Keff.toFixed(2)} C₀</span>`;
+    }
+  }
+
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    if (p1Play && window.currentSlide === 0) {
+      const s2 = document.getElementById('p1S2');
+      let v = +s2.value + (p1Mode === 0 ? dt * 12 : dt * 55);
+      if (v > +s2.max) v = +s2.min;
+      s2.value = Math.round(v);
+      drawP1();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BIHAR BOARD 12th + NEET MCQs ====================
+  const c12Ch2QuizData = [
+    { q: "वैद्युत विभव (Electric Potential) बराबर होता है: [Bihar Board Most VVI]", opts: ["q / W", "W / q", "W · q", "√(Wq)"], ans: 1, exp: "एकांक धनावेश को अनंत से लाने में किया गया कार्य V = W / q (SI मात्रक: वोल्ट = जूल/कूलॉम)।" },
+    { q: "विद्युत द्विध्रुव की निरक्षीय स्थिति (Equatorial Position) में वैद्युत विभव का मान होता है: [Board VVI]", opts: ["kp / r²", "2kp / r²", "शून्य (0)", "kp / r³"], ans: 2, exp: "निरक्षीय रेखा पर θ = 90° ⇒ V = kp cos 90° / r² = 0 (जबकि E_eq = kp/r³ ≠ 0)।" },
+    { q: "किसी आवेश को समविभव पृष्ठ (Equipotential Surface) के एक बिंदु से दूसरे बिंदु तक ले जाने में किया गया कार्य होता है:", opts: ["धनात्मक", "ऋणात्मक", "शून्य (0)", "qV"], ans: 2, exp: "समविभव पृष्ठ पर V_A = V_B ⇒ ΔV = 0 ⇒ W = qΔV = 0।" },
+    { q: "विद्युत क्षेत्र E तथा विभव V के बीच सही संबंध है: [Bihar Board VVI]", opts: ["E = dV/dr", "E = −dV/dr", "V = −dE/dr", "E = V·r"], ans: 1, exp: "विद्युत क्षेत्र सदैव विभव घटने की दिशा में होता है: E = −dV/dr (मात्रक V/m)।" },
+    { q: "पृथ्वी (त्रिज्या R = 6400 km) की वैद्युत धारिता लगभग होती है:", opts: ["1 F", "711 μF", "711 pF", "9 × 10⁹ F"], ans: 1, exp: "C = 4πε₀R = (6.4 × 10⁶) / (9 × 10⁹) ≈ 711 × 10⁻⁶ F = 711 μF।" },
+    { q: "समान धारिता C वाले 3 संधारित्रों को पहले समांतरक्रम (C_p) और फिर श्रेणीक्रम (C_s) में जोड़ा जाता है। अनुपात C_p / C_s होगा: [NEET/Board VVI]", opts: ["3 : 1", "1 : 3", "9 : 1", "1 : 9"], ans: 2, exp: "C_p = nC = 3C तथा C_s = C/n = C/3 ⇒ C_p / C_s = n² = 9 : 1।" },
+    { q: "यदि किसी समांतर पट्ट संधारित्र की प्लेटों के बीच परावैद्युत पट्टी (K) डाली जाए, तो उसकी धारिता: [Board VVI]", opts: ["K गुना बढ़ जाती है", "K गुना घट जाती है", "अपरिवर्तित रहती है", "शून्य हो जाती है"], ans: 0, exp: "C = Kε₀A / d = K C₀ — परावैद्युत डालने से धारिता हमेशा बढ़ती है!" },
+    { q: "आवेशित संधारित्र में संचित ऊर्जा घनत्व (Energy Density, ऊर्जा/आयतन) का सूत्र है:", opts: ["½ CV²", "½ ε₀ E²", "ε₀ E²", "½ Q V"], ans: 1, exp: "ऊर्जा घनत्व u = U / (A·d) = ½ ε₀ E² (मात्रक J/m³)।" },
+    { q: "बैटरी से जुड़ा हुआ एक आवेशित संधारित्र है। यदि बैटरी को हटाकर प्लेटों के बीच K परावैद्युत भरा जाए, तो संचित ऊर्जा U:", opts: ["K गुना बढ़ेगी", "K गुना घटेगी (U₀/K)", "अपरिवर्तित रहेगी", "K² गुना बढ़ेगी"], ans: 1, exp: "बैटरी हटाने पर आवेश Q नियत रहता है ⇒ U = Q²/(2C) = Q²/(2KC₀) = U₀/K (घटती है)।" },
+    { q: "1 इलेक्ट्रॉन-वोल्ट (1 eV) का मान जूल में होता है: [Board Most VVI]", opts: ["1.6 × 10⁻¹⁹ J", "1.6 × 10⁻¹⁶ J", "9.1 × 10⁻³¹ J", "6.63 × 10⁻³⁴ J"], ans: 0, exp: "1 eV = e × 1 V = 1.6 × 10⁻¹⁹ C × 1 J/C = 1.6 × 10⁻¹⁹ J।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawP1, 40);
+    if (idx === 1) setTimeout(drawP2, 40);
+    if (idx === 2) setTimeout(drawP3, 40);
+    if (idx === 3) setTimeout(drawP4, 40);
+    if (idx === 4) setTimeout(drawP5, 40);
+    if (idx === 5) setTimeout(drawP6, 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1();
+  drawP2();
+  drawP3();
+  drawP4();
+  drawP5();
+  drawP6();
+  drawP8();
+  buildQuiz('c12Ch2Quiz', c12Ch2QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

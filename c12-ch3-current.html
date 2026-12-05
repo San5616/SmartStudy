@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 3: विद्युत धारा (Current Electricity) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 60px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(56,189,248,0.14));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #f59e0b; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .drag-hint {
+    font-size: 0.72rem; color: #fbbf24; font-weight: 700;
+    background: rgba(245,158,11,0.16); padding: 2px 8px; border-radius: 999px;
+  }
+
+  .bat-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px;
+  }
+  .bat-table th, .bat-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: center;
+  }
+  .bat-table th { background: rgba(245,158,11,0.16); color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#fbbf24">⚡ विद्युत धारा (Current Electricity — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: CURRENT, DRIFT VELOCITY & MOBILITY ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: अपवाह वेग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: विद्युत धारा, धारा घनत्व, अपवाह वेग (v_d) व गतिशीलता (Current &amp; Drift Velocity)</h2>
+        <div class="en-sub">Electric Current I = dq/dt • Current Density J⃗ = I/A • Drift Velocity v_d = eEτ/m • I = neAv_d • Mobility μ = v_d/E</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: I = dq/dt (अदिश!) | J⃗ = I/A (सदिश!) | v_d = eEτ/m (~10⁻⁴ m/s) | I = neAv_d | μ = eτ/m</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.1 विद्युत धारा (I = dq/dt), धारा घनत्व (J⃗ = I/A — सदिश) तथा तापीय वेग (~10⁵ m/s)" data-subtopic-id="c12_3_1">
+            <span class="box-tag">⚡ विद्युत धारा व धारा घनत्व (Current &amp; Current Density) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = dq / dt &nbsp;(SI: ऐम्पियर A) &nbsp;|&nbsp; J⃗ = I / A &nbsp;(SI: A m⁻²)</div>
+            <ul>
+              <li><strong>विद्युत धारा ($I$):</strong> चालक के किसी अनुप्रस्थ काट से आवेश प्रवाह की दर। दिशा होने के बावजूद यह <strong>अदिश (Scalar)</strong> राशि है, क्योंकि यह <strong>सदिश योग नियम</strong> का पालन नहीं करती (बल्कि बीजगणितीय योग मानती है)!</li>
+              <li><strong>धारा घनत्व ($\vec{J}$):</strong> एकांक अनुप्रस्थ क्षेत्रफल से लंबवत प्रवाहित धारा ($I = \vec{J}\cdot\vec{A} = JA\cos\theta$) — यह एक <strong>सदिश (Vector)</strong> राशि है।</li>
+              <li><strong>तापीय वेग ($E = 0$ पर):</strong> कमरे के ताप पर मुक्त इलेक्ट्रॉन $\sim 10^5\text{ m/s}$ से यादृच्छिक गति करते हैं, पर औसत वेग $\vec{u}_{\text{avg}} = 0 \Rightarrow I = 0$।</li>
+            </ul>
+            <div class="en-block"><strong>Electric Current &amp; Density:</strong> $I = dq/dt$ is a scalar (follows algebraic addition, not vector law). Current density $\vec{J} = I/A$ (unit $\text{A m}^{-2}$) is a vector parallel to $\vec{E}$. Without field, random thermal speed $\sim 10^5\text{ m/s}$ averages to zero.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.2 अपवाह वेग (v_d = eEτ/m — 5-Mark निगमन) व धारा संबंध (I = neAv_d, J = ne v_d)" data-subtopic-id="c12_3_2">
+            <span class="box-tag">🧲 अपवाह वेग व धारा संबंध (5-Mark Bihar Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">v_d = eEτ / m &nbsp;|&nbsp; I = n e A v_d &nbsp;|&nbsp; J = n e v_d</div>
+            <ul>
+              <li><strong>अपवाह वेग (Drift Velocity $v_d$):</strong> बाह्य विद्युत क्षेत्र $\vec{E}$ लगाने पर मुक्त इलेक्ट्रॉन धनायनों से टकराते हुए $-\vec{E}$ दिशा में जिस औसत नियत वेग से खिसकते हैं: त्वरण $\vec{a} = -e\vec{E}/m$, विश्रांति काल $\tau \approx 10^{-14}\text{ s} \Rightarrow \mathbf{v_d = \frac{eE\tau}{m}}$।</li>
+              <li><strong>कोटि (Order):</strong> $v_d \approx \mathbf{10^{-4}\text{ m/s}}$ (लगभग $0.1\text{ mm/s}$ — बहुत धीमा!), फिर भी स्विच दबाते ही बल्ब तुरंत जलता है क्योंकि <strong>विद्युत क्षेत्र लगभग प्रकाश की चाल ($3\times 10^8\text{ m/s}$)</strong> से पूरे तार में फैलता है!</li>
+              <li><strong>धारा से संबंध:</strong> $dt$ समय में $A(v_d\,dt)$ आयतन से $dq = (nAv_d\,dt)e$ आवेश गुजरता है $\Rightarrow \mathbf{I = neAv_d}$।</li>
+            </ul>
+            <div class="en-block"><strong>Drift Velocity &amp; Current:</strong> Under field $\vec{E}$, electrons gain acceleration $-e\vec{E}/m$ between collisions (mean relaxation time $\tau \sim 10^{-14}\text{ s}$), yielding $v_d = eE\tau/m \sim 10^{-4}\text{ m/s}$ and $I = neAv_d$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.3 गतिशीलता (μ = v_d/E = eτ/m), मात्रक (m² V⁻¹ s⁻¹) व σ = neμ" data-subtopic-id="c12_3_3">
+            <span class="box-tag">🚀 गतिशीलता (Mobility μ — Board/NEET VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">μ = |v_d| / E = eτ / m &nbsp;|&nbsp; SI मात्रक: m² V⁻¹ s⁻¹ &nbsp;|&nbsp; σ = n e μ</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> एकांक विद्युत क्षेत्र के लिए अपवाह वेग का परिमाण <strong>गतिशीलता ($\mu$)</strong> कहलाता है। यह सदैव <strong>धनात्मक</strong> होती है।</li>
+              <li><strong>अर्धचालक में:</strong> इलेक्ट्रॉन की गतिशीलता होल (Hole) से अधिक होती है ($\mu_e > \mu_h$) क्योंकि $m_e^* < m_h^*$।</li>
+            </ul>
+            <div class="tip-pill"><strong>🔥 Board/NEET ट्रिक:</strong> असमान काट के तार (कहीं मोटा, कहीं पतला) में श्रेणीक्रम धारा $I$ <strong>नियत</strong> रहती है, पर पतले भाग में $A$ कम होने से <strong>$J$, $E$ व $v_d$ तीनों बढ़ जाते हैं</strong> ($v_d \propto 1/A$)!</div>
+            <div class="en-block"><strong>Mobility:</strong> $\mu = |v_d|/E = e\tau/m$ (always positive, SI unit $\text{m}^2\text{V}^{-1}\text{s}^{-1}$). In a non-uniform wire carrying steady current, $I$ stays constant while $J, E, v_d \propto 1/A$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>ताँबे के तार ($A = 10^{-7}\text{ m}^2, n = 9\times 10^{28}\text{ m}^{-3}$) में $1.5\text{ A}$ धारा बह रही है। इलेक्ट्रॉनों का अपवाह वेग $v_d$ ज्ञात करें। (NCERT Ex 3.1)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$v_d = \frac{I}{neA} = \frac{1.5}{9\times 10^{28} \times 1.6\times 10^{-19} \times 10^{-7}} = \frac{1.5}{1440} \approx \mathbf{1.04 \times 10^{-3}\text{ m/s} = 1.04\text{ mm/s}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚡ 3D Drift Velocity &amp; Electron Lattice Studio</h3>
+              <span class="drag-hint">Live Electron Zigzag</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn" id="p1M0" onclick="setP1Mode(0)">🎲 E = 0 (Thermal Only)</button>
+              <button class="pbtn active" id="p1M1" onclick="setP1Mode(1)">⚡ E ON (Drift Opposite E⃗)</button>
+              <button class="pbtn" id="p1PlayBtn" onclick="toggleP1Play()">⏸ Pause</button>
+            </div>
+            <div class="sim-stage"><canvas id="cvP1"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-item">
+                <label>विद्युत क्षेत्र E (V/m) <span id="p1V1">4.0 V/m</span></label>
+                <input type="range" id="p1S1" min="0" max="10" step="0.5" value="4" oninput="updP1()">
+              </div>
+              <div class="slider-item">
+                <label>तापमान T (K) — τ घटेगा! <span id="p1V2">300 K</span></label>
+                <input type="range" id="p1S2" min="200" max="600" step="20" value="300" oninput="updP1()">
+              </div>
+            </div>
+            <div class="readout-strip" id="p1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: OHM'S LAW, NON-OHMIC & TEMPERATURE DEPENDENCE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: ओम व ताप प्रभाव">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: ओम का नियम (सूक्ष्म रूप), अन-ओमीय चालक तथा प्रतिरोधकता पर ताप प्रभाव</h2>
+        <div class="en-sub">Microscopic Ohm's Law J⃗ = σE⃗ • ρ = m/(ne²τ) • Non-Ohmic (Diode, GaAs) • Temperature ρ_T = ρ₀[1 + α(T−T₀)]</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: J⃗ = σE⃗ | ρ = m/(ne²τ) | धातु: α &gt; 0 | अर्धचालक: α &lt; 0 | तार खींचना: R' = n²R</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.4 ओम का नियम (V = IR), सदिश रूप (J⃗ = σE⃗) व सूक्ष्म निगमन (ρ = m / ne²τ — 5-Mark VVI)" data-subtopic-id="c12_3_4">
+            <span class="box-tag">📐 ओम नियम का सूक्ष्म निगमन (5-Mark Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R = (m / ne²τ) · (L / A) = ρ L / A &nbsp;|&nbsp; J⃗ = σ E⃗ &nbsp;(σ = 1/ρ)</div>
+            <ul>
+              <li><strong>निगमन:</strong> $I = neAv_d = neA\left(\frac{eE\tau}{m}\right) = \frac{ne^2A\tau}{m}\left(\frac{V}{L}\right) \Rightarrow \frac{V}{I} = R = \left(\frac{m}{ne^2\tau}\right)\frac{L}{A}$।</li>
+              <li><strong>प्रतिरोधकता ($\rho = \frac{m}{ne^2\tau}$):</strong> यह तार की लंबाई $L$ या क्षेत्रफल $A$ पर निर्भर <strong>नहीं</strong> करती — केवल <strong>पदार्थ ($n$) व तापमान ($\tau$)</strong> पर निर्भर करती है!</li>
+              <li><strong>तार खींचना (समान आयतन $AL = \text{नियत}$):</strong> लंबाई $n$ गुना खींचने पर $\mathbf{R' = n^2 R}$; त्रिज्या $1/n$ होने पर $\mathbf{R' = n^4 R}$ (जबकि $\rho$ <strong>अपरिवर्तित</strong> रहता है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Microscopic Ohm's Law:</strong> Substituting $v_d = eE\tau/m$ into $I = neAv_d$ gives $R = \rho L/A$ with $\rho = m/(ne^2\tau)$ and vector form $\vec{J} = \sigma\vec{E}$. Stretching a wire $n$ times makes $R' = n^2 R$ while $\rho$ stays unchanged.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.5 ओमीय (धातु) बनाम अन-ओमीय चालक (डायोड, GaAs ऋणात्मक प्रतिरोध) तथा सीमाएँ" data-subtopic-id="c12_3_5">
+            <span class="box-tag">📉 ओम के नियम की 3 सीमाएँ (Limitations — 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. अरेखीय $V$–$I$ संबंध:</strong> उच्च धारा पर ताप बढ़ने से धात्विक चालक का $V$–$I$ ग्राफ सीधी रेखा से मुड़ जाता है।</li>
+              <li><strong>2. चिह्न पर निर्भरता (p–n डायोड):</strong> $V$ का चिह्न उलटने पर उसी परिमाण के लिए धारा भिन्न (अग्र बनाम पश्च बायस) होती है।</li>
+              <li><strong>3. अद्वितीय न होना (GaAs — गैलियम आर्सेनाइड):</strong> एक ही धारा $I$ के लिए एक से अधिक वोल्टेज $V$ व <strong>ऋणात्मक प्रतिरोध क्षेत्र (Negative Resistance)</strong> दिखता है।</li>
+            </ul>
+            <div class="en-block"><strong>Limitations of Ohm's Law:</strong> Fails when (1) $V$–$I$ becomes non-linear at high current/heating, (2) $I$ depends on sign of $V$ (p–n diode), and (3) relation is non-unique with negative resistance region (GaAs).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.6 प्रतिरोध व प्रतिरोधकता पर ताप प्रभाव: ρ_T = ρ₀[1 + α(T − T₀)] — धातु (+α), मिश्रधातु (≈0), अर्धचालक (−α)" data-subtopic-id="c12_3_6">
+            <span class="box-tag">🌡️ प्रतिरोधकता पर ताप का प्रभाव (Board &amp; NEET Gold!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ρ_T = ρ₀ [1 + α(T − T₀)] &nbsp;|&nbsp; R_T = R₀ [1 + α(T − T₀)]</div>
+            <table class="bat-table">
+              <tr><th>पदार्थ (Material)</th><th>$\alpha$ का चिह्न</th><th>ताप $T \uparrow$ पर $\rho$</th><th>मुख्य कारण</th></tr>
+              <tr><td><strong>धातु (Cu, Ag)</strong></td><td style="color:#fb7185"><strong>धनात्मक ($+$)</strong></td><td>बढ़ती है ($\uparrow$)</td><td>टक्करें बढ़ीं $\Rightarrow \tau \downarrow$</td></tr>
+              <tr><td><strong>मिश्रधातु (मैंगनिन, नाइक्रोम)</strong></td><td style="color:#fbbf24"><strong>अति अल्प ($\approx 0$)</strong></td><td>लगभग नियत</td><td>मानक प्रतिरोधक बनाने में उपयोग!</td></tr>
+              <tr><td><strong>अर्धचालक (Si, Ge)</strong></td><td style="color:#34d399"><strong>ऋणात्मक ($-$)</strong></td><td>घटती है ($\downarrow$)</td><td>मुक्त वाहक $n$ तेज़ी से बढ़ते हैं!</td></tr>
+            </table>
+            <div class="en-block"><strong>Temperature Dependence:</strong> Metals have positive $\alpha$ ($\tau$ drops with $T$), alloys like Manganin/Constantan have very high $\rho$ and nearly zero $\alpha$ (ideal for standard resistors), while semiconductors (Si, Ge) have negative $\alpha$ ($n$ rises exponentially).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>मानक प्रतिरोधक कुंडली बनाने में ताँबे के स्थान पर <strong>मैंगनिन या कॉन्स्टैंटन</strong> का उपयोग क्यों किया जाता है? (Bihar Board 2-Mark VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">क्योंकि मिश्रधातुओं (मैंगनिन/कॉन्स्टैंटन) की <strong>प्रतिरोधकता $\rho$ उच्च</strong> होती है तथा <strong>प्रतिरोध ताप गुणांक $\alpha$ अत्यंत कम ($\approx 0$)</strong> होता है, अतः ताप बदलने पर इनका प्रतिरोध लगभग नहीं बदलता।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>📈 3D Ohm's Law, ρ(T) &amp; Wire-Stretch Studio</h3>
+              <span class="drag-hint">Interactive Graphs</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p2M0" onclick="setP2Mode(0)">📊 V–I (Ohmic vs Diode/GaAs)</button>
+              <button class="pbtn" id="p2M1" onclick="setP2Mode(1)">🌡️ ρ vs T (Cu/Alloy/Si)</button>
+              <button class="pbtn" id="p2M2" onclick="setP2Mode(2)">🔧 Stretch R' = n²R</button>
+            </div>
+            <div class="sim-stage"><canvas id="cvP2"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-item">
+                <label id="p2L1">वोल्टेज V / ताप T <span id="p2V1">5.0 V</span></label>
+                <input type="range" id="p2S1" min="1" max="10" step="0.5" value="5" oninput="drawP2()">
+              </div>
+              <div class="slider-item">
+                <label id="p2L2">प्रतिरोध R₀ / गुणक n <span id="p2V2">2.0 Ω</span></label>
+                <input type="range" id="p2S2" min="1" max="5" step="0.5" value="2" oninput="drawP2()">
+              </div>
+            </div>
+            <div class="readout-strip" id="p2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ELECTRICAL POWER, TRANSMISSION LOSS & BULBS ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: शक्ति व बल्ब">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: विद्युत ऊर्जा, शक्ति, उच्च-वोल्टता संचरण तथा प्रतिरोधक व बल्ब संयोजन</h2>
+        <div class="en-sub">Electrical Power P = VI = I²R = V²/R • Power Loss P_loss = P²R_c/V² • Series vs Parallel Bulbs • Colour Code</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: P = VI = I²R = V²/R | P_loss = P²R_c/V² | Series: P_eq = P₁P₂/(P₁+P₂) | Parallel: P₁+P₂</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.7 विद्युत ऊर्जा (W = VIt) व शक्ति (P = VI = I²R = V²/R), शक्ति संचरण हानि (P_loss = P²R_c / V²)" data-subtopic-id="c12_3_7">
+            <span class="box-tag">⚡ विद्युत शक्ति व उच्च-वोल्टता संचरण (Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P = V I = I² R = V² / R &nbsp;|&nbsp; P_loss = I² R_c = P² R_c / V²</div>
+            <ul>
+              <li><strong>ऊर्जा क्षय (Joule Heating):</strong> प्रतिरोधक में $t$ समय में ऊष्मा $H = VIt = I^2Rt = \frac{V^2}{R}t$ जूल। व्यवसायिक मात्रक: $1\text{ kWh} = 3.6 \times 10^6\text{ J}$।</li>
+              <li><strong>उच्च वोल्टेज पर बिजली संचरण क्यों?</strong> निश्चित शक्ति $P = VI$ के लिए तारों में ऊष्मा हानि $P_{\text{loss}} = \frac{P^2 R_c}{V^2} \propto \frac{1}{V^2}$। वोल्टेज $10\times$ बढ़ाने पर लाइन हानि <strong>$100\times$ कम</strong> हो जाती है!</li>
+            </ul>
+            <div class="en-block"><strong>Electrical Power &amp; Grid Transmission:</strong> Power dissipated is $P = VI = I^2R = V^2/R$. Power wasted in transmission cables of resistance $R_c$ is $P_{\text{loss}} = P^2 R_c / V^2$, which is why power is transmitted at very high voltage ($V$).</div>
+          </div>
+
+          <div class="box" data-subtopic="3.8 प्रतिरोधकों का श्रेणीक्रम (R_s = ΣR_i) व पार्श्वक्रम (1/R_p = Σ1/R_i) संयोजन व कलर कोड (BB ROY)" data-subtopic-id="c12_3_8">
+            <span class="box-tag">🎨 श्रेणी–समांतर संयोजन व कार्बन कलर कोड (BB ROY) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R_s = R₁ + R₂ + R₃ &nbsp;|&nbsp; 1/R_p = 1/R₁ + 1/R₂ + 1/R₃ &nbsp;|&nbsp; R_s / R_p = n²</div>
+            <ul>
+              <li><strong>विभव व धारा विभाजक:</strong> श्रेणीक्रम में $I$ समान ($V \propto R$); पार्श्वक्रम में $V$ समान ($I \propto 1/R \Rightarrow I_1 = I\frac{R_2}{R_1+R_2}$)।</li>
+              <li><strong>कार्बन प्रतिरोधक कलर कोड (Board 1-Mark VVI):</strong> <em>"<strong>B</strong>.<strong>B</strong>. <strong>R</strong>OY of <strong>G</strong>reat <strong>B</strong>ritain had a <strong>V</strong>ery <strong>G</strong>ood <strong>W</strong>ife"</em> — <strong>0–9:</strong> Black(0), Brown(1), Red(2), Orange(3), Yellow(4), Green(5), Blue(6), Violet(7), Grey(8), White(9) | सहनशीलता: Gold ($\pm 5\%$), Silver ($\pm 10\%$), No Band ($\pm 20\%$)।</li>
+            </ul>
+            <div class="en-block"><strong>Resistor Grouping &amp; Colour Code:</strong> For $n$ equal resistors, $R_s/R_p = n^2$. Colour digits 0–9 follow BB ROY GBVGW; tolerance is Gold $\pm 5\%$, Silver $\pm 10\%$, None $\pm 20\%$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.9 बल्ब रेटिंग (R = V²/P), श्रेणी बनाम समांतर में चमक व फ्यूज नियम (NEET Most VVI!)" data-subtopic-id="c12_3_9">
+            <span class="box-tag">💡 100 W बनाम 60 W बल्ब चमक नियम (NEET Favorite!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R_bulb = V_rated² / P_rated &nbsp;⇒&nbsp; R_60W &gt; R_100W</div>
+            <ul>
+              <li><strong>श्रेणीक्रम (Series) में:</strong> धारा $I$ समान $\Rightarrow P_{\text{glow}} = I^2R \propto R$ — अतः <strong>कम वाट (60 W) का बल्ब अधिक चमकेगा</strong> (और पहले फ्यूज होगा)! कुल शक्ति: $\frac{1}{P_s} = \frac{1}{P_1} + \frac{1}{P_2}$।</li>
+              <li><strong>समांतरक्रम (Parallel — घर में):</strong> वोल्टेज $V$ समान $\Rightarrow P_{\text{glow}} = V^2/R \propto P_{\text{rated}}$ — अतः <strong>अधिक वाट (100 W) का बल्ब अधिक चमकेगा</strong>! कुल शक्ति: $P_p = P_1 + P_2$।</li>
+            </ul>
+            <div class="en-block"><strong>Bulb Brightness Rule:</strong> Resistance $R = V^2/P$, so a 60 W bulb has higher resistance than a 100 W bulb. In <strong>Series</strong> ($P = I^2R$), 60 W glows brighter; in <strong>Parallel</strong> ($P = V^2/R$), 100 W glows brighter!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>220 V पर अंकित <strong>60 W</strong> व <strong>100 W</strong> के दो बल्बों को 220 V स्रोत के साथ <strong>श्रेणीक्रम</strong> में जोड़ने पर कौन-सा बल्ब अधिक चमकेगा और कुल शक्ति कितनी होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>60 W का बल्ब अधिक चमकेगा</strong> (क्योंकि $R_{60} > R_{100}$ व श्रेणीक्रम में $P = I^2R$)। कुल शक्ति $P_s = \frac{60 \times 100}{60 + 100} = \mathbf{37.5\text{ W}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>💡 3D Bulb Brightness &amp; High-Voltage Grid Loss Lab</h3>
+              <span class="drag-hint">Live Wattage Audit</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p3M0" onclick="setP3Mode(0)">🔗 Bulbs: Series</button>
+              <button class="pbtn" id="p3M1" onclick="setP3Mode(1)">🔌 Bulbs: Parallel</button>
+              <button class="pbtn" id="p3M2" onclick="setP3Mode(2)">⚡ Grid Loss (1/V²)</button>
+            </div>
+            <div class="sim-stage"><canvas id="cvP3"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-item">
+                <label id="p3L1">बल्ब 1 रेटिंग P₁ <span id="p3V1">60 W</span></label>
+                <input type="range" id="p3S1" min="20" max="200" step="20" value="60" oninput="drawP3()">
+              </div>
+              <div class="slider-item">
+                <label id="p3L2">बल्ब 2 रेटिंग P₂ <span id="p3V2">100 W</span></label>
+                <input type="range" id="p3S2" min="20" max="200" step="20" value="100" oninput="drawP3()">
+              </div>
+            </div>
+            <div class="readout-strip" id="p3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: CELLS, EMF, INTERNAL RESISTANCE & GROUPING ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: सेल व संयोजन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: सेल का विद्युत वाहक बल (EMF), आंतरिक प्रतिरोध तथा सेलों का श्रेणी–समांतर संयोजन</h2>
+        <div class="en-sub">EMF ε vs Terminal V = ε − Ir • Charging V = ε + Ir • Max Power Transfer (R = r) • Series &amp; Parallel Cells</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: V = ε − Ir (Discharge) | V = ε + Ir (Charge) | r = R(ε/V − 1) | Max Power @ R = r!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.10 विद्युत वाहक बल (EMF, ε), टर्मिनल विभवांतर (V = ε − Ir) तथा आंतरिक प्रतिरोध (r)" data-subtopic-id="c12_3_10">
+            <span class="box-tag">🔋 EMF (ε) बनाम टर्मिनल विभवांतर (V) व आंतरिक प्रतिरोध <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = ε / (R + r) &nbsp;|&nbsp; V = ε − I r &nbsp;|&nbsp; r = R (ε/V − 1)</div>
+            <ul>
+              <li><strong>विद्युत वाहक बल ($\varepsilon$):</strong> खुले परिपथ ($I = 0$) में सेल के दोनों इलेक्ट्रोडों के बीच अधिकतम विभवांतर। यह <strong>बल नहीं, बल्कि प्रति एकांक आवेश कार्य (वोल्ट)</strong> है!</li>
+              <li><strong>आंतरिक प्रतिरोध ($r$):</strong> सेल के भीतर विद्युत-अपघट्य (Electrolyte) द्वारा डाला गया अवरोध। यह इलेक्ट्रोड दूरी बढ़ने पर बढ़ता है तथा क्षेत्रफल व ताप बढ़ने पर घटता है।</li>
+            </ul>
+            <div class="en-block"><strong>EMF &amp; Internal Resistance:</strong> EMF $\varepsilon$ is the open-circuit potential difference (unit Volt, not a force). When drawing current $I = \varepsilon/(R+r)$, terminal voltage drops to $V = \varepsilon - Ir$, giving $r = R(\varepsilon/V - 1)$.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.11 विसर्जन (V = ε − Ir), आवेशन (V = ε + Ir), खुला परिपथ (V = ε) व लघुपथन (I_max = ε/r)" data-subtopic-id="c12_3_11">
+            <span class="box-tag">⚡ सेल की 4 स्थितियाँ व अधिकतम शक्ति प्रमेय (NEET Gold!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. खुला परिपथ ($I = 0$):</strong> $V = \varepsilon$। &nbsp; <strong>2. विसर्जन (Discharging):</strong> $V = \varepsilon - Ir &lt; \varepsilon$।</li>
+              <li><strong>3. आवेशन (Charging):</strong> बाहरी चार्जर से धारा अंदर जाने पर $\mathbf{V = \varepsilon + Ir > \varepsilon}$!</li>
+              <li><strong>4. लघुपथन (Short Circuit, $R = 0$):</strong> $V = 0$ तथा अधिकतम धारा $I_{\max} = \varepsilon / r$।</li>
+              <li><strong>अधिकतम शक्ति स्थानांतरण प्रमेय:</strong> बाह्य प्रतिरोध $R$ में शक्ति $P = I^2R$ अधिकतम तब होती है जब $\mathbf{R = r}$, तथा $P_{\max} = \frac{\varepsilon^2}{4r}$ (दक्षता $= 50\%$)।</li>
+            </ul>
+            <div class="en-block"><strong>Cell States &amp; Max Power:</strong> Open circuit $V=\varepsilon$; discharging $V=\varepsilon-Ir$; charging $V=\varepsilon+Ir$; short-circuit $I_{\max}=\varepsilon/r$. External power peaks at $R = r$ with $P_{\max} = \varepsilon^2/(4r)$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.12 सेलों का श्रेणीक्रम (ε_eq = ε₁+ε₂), समांतरक्रम (ε_eq/r_eq = Σ ε_i/r_i — 5-Mark) व मिश्रित संयोजन (R = nr/m)" data-subtopic-id="c12_3_12">
+            <span class="box-tag">🔗 सेलों का संयोजन — श्रेणी, समांतर (5-Mark) व मिश्रित <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Series: ε_eq = ε₁ + ε₂, r_eq = r₁ + r₂ &nbsp;|&nbsp; Parallel: ε_eq/r_eq = ε₁/r₁ + ε₂/r₂</div>
+            <ul>
+              <li><strong>समांतर संयोजन सूत्र (5-Mark VVI):</strong> $\mathbf{\varepsilon_{\text{eq}} = \frac{\varepsilon_1 r_2 + \varepsilon_2 r_1}{r_1 + r_2}}$ तथा $\mathbf{r_{\text{eq}} = \frac{r_1 r_2}{r_1 + r_2}}$। (विपरीत ध्रुवता होने पर चिह्न $-$ लगाएँ!)</li>
+              <li><strong>कब कौन-सा बेहतर?</strong> यदि $R \gg r \Rightarrow$ <strong>श्रेणीक्रम</strong> ($I = n\varepsilon/(R+nr)$); यदि $R \ll r \Rightarrow$ <strong>समांतरक्रम</strong> ($I = m\varepsilon/(mR+r)$); मिश्रित ($m$ पंक्तियाँ, प्रति पंक्ति $n$ सेल) में अधिकतम धारा तब जब $\mathbf{R = nr/m}$।</li>
+            </ul>
+            <div class="en-block"><strong>Grouping of Cells:</strong> Series gives $\varepsilon_{\text{eq}} = \varepsilon_1+\varepsilon_2$, $r_{\text{eq}} = r_1+r_2$. Parallel gives $\varepsilon_{\text{eq}} = (\varepsilon_1 r_2+\varepsilon_2 r_1)/(r_1+r_2)$ and $r_{\text{eq}} = r_1 r_2/(r_1+r_2)$. Mixed grouping maximizes current when $R = nr/m$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>एक कार की संचायक बैटरी का EMF $12\text{ V}$ तथा आंतरिक प्रतिरोध $0.4\,\Omega$ है। बैटरी से ली जा सकने वाली अधिकतम धारा ज्ञात करें। (NCERT Ex 3.1)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$I_{\max} = \frac{\varepsilon}{r} = \frac{12}{0.4} = \mathbf{30\text{ A}}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔋 3D Cell EMF, V–I Slope &amp; Max Power (R = r) Lab</h3>
+              <span class="drag-hint">Live Power Peak</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p4M0" onclick="setP4Mode(0)">🔋 Discharging (V = ε−Ir)</button>
+              <button class="pbtn" id="p4M1" onclick="setP4Mode(1)">⚡ Charging (V = ε+Ir)</button>
+              <button class="pbtn" id="p4M2" onclick="setP4Mode(2)">🔗 Parallel Cells (ε_eq)</button>
+            </div>
+            <div class="sim-stage"><canvas id="cvP4"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-item">
+                <label id="p4L1">बाह्य प्रतिरोध R (Ω) <span id="p4V1">2.0 Ω</span></label>
+                <input type="range" id="p4S1" min="0.2" max="12" step="0.2" value="2" oninput="drawP4()">
+              </div>
+              <div class="slider-item">
+                <label id="p4L2">आंतरिक प्रतिरोध r (Ω) <span id="p4V2">2.0 Ω</span></label>
+                <input type="range" id="p4S2" min="0.5" max="6" step="0.5" value="2" oninput="drawP4()">
+              </div>
+            </div>
+            <div class="readout-strip" id="p4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: KIRCHHOFF'S LAWS (KCL & KVL) ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: किरचॉफ नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: किरचॉफ के दोनों नियम — संधि नियम (KCL) व पाश नियम (KVL) (Kirchhoff's Laws)</h2>
+        <div class="en-sub">First Law (Junction Rule: ΣI = 0 — Charge Conservation) • Second Law (Loop Rule: ΣΔV = 0 — Energy Conservation)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: KCL (ΣI = 0) ⇒ आवेश संरक्षण! | KVL (ΣΔV = 0) ⇒ ऊर्जा संरक्षण! (Most VVI!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.13 किरचॉफ का प्रथम नियम / संधि नियम (KCL: ΣI = 0 — आवेश संरक्षण पर आधारित, 3-Mark VVI)" data-subtopic-id="c12_3_13">
+            <span class="box-tag">🔀 किरचॉफ का प्रथम नियम / संधि नियम (KCL — Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Σ I = 0 &nbsp;अर्थात्&nbsp; Σ I_आने वाली = Σ I_जाने वाली</div>
+            <ul>
+              <li><strong>कथन:</strong> किसी विद्युत परिपथ की किसी भी संधि (Junction) पर मिलने वाली समस्त धाराओं का बीजगणितीय योग <strong>शून्य</strong> होता है।</li>
+              <li><strong>चिह्न परिपाटी:</strong> संधि की ओर आने वाली धारा धनात्मक ($+$) तथा संधि से दूर जाने वाली धारा ऋणात्मक ($-$) ली जाती है।</li>
+              <li><strong>संरक्षण सिद्धांत (Bihar Board 1-Mark Sure!):</strong> यह नियम <strong>आवेश संरक्षण के सिद्धांत (Conservation of Charge)</strong> पर आधारित है (संधि पर आवेश संचित नहीं होता)।</li>
+            </ul>
+            <div class="en-block"><strong>Kirchhoff's First Law (KCL / Junction Rule):</strong> Algebraic sum of currents meeting at any junction is zero ($\sum I = 0$, or incoming = outgoing). It is based on <strong>Conservation of Electric Charge</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.14 किरचॉफ का द्वितीय नियम / पाश नियम (KVL: ΣΔV = 0 — ऊर्जा संरक्षण पर आधारित, 3-Mark VVI)" data-subtopic-id="c12_3_14">
+            <span class="box-tag">🔁 किरचॉफ का द्वितीय नियम / पाश नियम (KVL — Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Σ ΔV = 0 &nbsp;अर्थात्&nbsp; Σ I R = Σ ε</div>
+            <ul>
+              <li><strong>कथन:</strong> किसी बंद विद्युत पाश (Closed Loop) के चारों ओर सभी विभव परिवर्तनों का बीजगणितीय योग <strong>शून्य</strong> होता है।</li>
+              <li><strong>संरक्षण सिद्धांत (Bihar Board 1-Mark Sure!):</strong> यह नियम <strong>ऊर्जा संरक्षण के सिद्धांत (Conservation of Energy)</strong> पर आधारित है (विद्युत क्षेत्र संरक्षी है, अतः बंद पथ पर कुल कार्य शून्य)।</li>
+            </ul>
+            <div class="en-block"><strong>Kirchhoff's Second Law (KVL / Loop Rule):</strong> Algebraic sum of changes in potential around any closed loop is zero ($\sum \Delta V = 0$). It is based on <strong>Conservation of Energy</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.15 चिह्न परिपाटी (Sign Convention) तथा दो-पाश (Two-Loop) परिपथ हल करने की सरल विधि" data-subtopic-id="c12_3_15">
+            <span class="box-tag">🧭 KVL चिह्न परिपाटी (4 गोल्डन नियम — कभी गलती नहीं!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip four">
+              <div class="v-card"><strong>− → + (Cell)</strong><span style="color:#34d399;font-weight:800;font-size:1rem">+ ε</span><br>विभव बढ़ा</div>
+              <div class="v-card"><strong>+ → − (Cell)</strong><span style="color:#fb7185;font-weight:800;font-size:1rem">− ε</span><br>विभव घटा</div>
+              <div class="v-card"><strong>धारा की दिशा में</strong><span style="color:#fb7185;font-weight:800;font-size:1rem">− I R</span><br>विभव पतन</div>
+              <div class="v-card"><strong>धारा के विपरीत</strong><span style="color:#34d399;font-weight:800;font-size:1rem">+ I R</span><br>विभव वृद्धि</div>
+            </div>
+            <div class="tip-pill"><strong>💡 सुपर-शॉर्टकट (Nodal Analysis):</strong> यदि दो शाखाएँ समांतर हैं, तो एक संधि को $0\text{ V}$ मानें और दूसरी संधि का विभव $V_x$ लिखकर तुरंत $\frac{V_x - E_1}{R_1} + \frac{V_x}{R_3} + \frac{V_x - E_2}{R_2} = 0$ से 10 सेकंड में सभी धाराएँ निकाल लें!</div>
+            <div class="en-block"><strong>KVL Sign Rules:</strong> Moving $-$ to $+$ across cell gives $+\varepsilon$; $+$ to $-$ gives $-\varepsilon$. Moving along current through resistor gives $-IR$; against current gives $+IR$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>किरचॉफ के दोनों नियम लिखें तथा बताएँ कि वे क्रमशः किन दो मूल संरक्षण सिद्धांतों पर आधारित हैं। (Bihar Board 3-Mark VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>प्रथम नियम (संधि नियम, $\Sigma I = 0$):</strong> आवेश संरक्षण पर आधारित। <strong>द्वितीय नियम (पाश नियम, $\Sigma \Delta V = 0$):</strong> ऊर्जा संरक्षण पर आधारित।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔄 3D Kirchhoff KCL Junction &amp; Two-Loop KVL Solver</h3>
+              <span class="drag-hint">Live ΣI=0 &amp; ΣΔV=0</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p5M0" onclick="setP5Mode(0)">🔁 Two-Loop KVL Circuit</button>
+              <button class="pbtn" id="p5M1" onclick="setP5Mode(1)">🔀 4-Wire KCL Junction</button>
+              <button class="pbtn" onclick="resetP5()">🔄 Reset</button>
+            </div>
+            <div class="sim-stage"><canvas id="cvP5"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-item">
+                <label id="p5L1">बैटरी E₁ (V) <span id="p5V1">12 V</span></label>
+                <input type="range" id="p5S1" min="2" max="24" step="1" value="12" oninput="drawP5()">
+              </div>
+              <div class="slider-item">
+                <label id="p5L2">बैटरी E₂ (V) <span id="p5V2">6 V</span></label>
+                <input type="range" id="p5S2" min="0" max="24" step="1" value="6" oninput="drawP5()">
+              </div>
+            </div>
+            <div class="readout-strip" id="p5Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: WHEATSTONE BRIDGE, METER BRIDGE & POTENTIOMETER ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: सेतु व विभवमापी">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: व्हीटस्टोन सेतु, मीटर सेतु तथा विभवमापी (Wheatstone, Meter Bridge &amp; Potentiometer)</h2>
+        <div class="en-sub">Balanced Wheatstone P/Q = R/S (5-Mark Proof) • Meter Bridge R = S·l/(100−l) • Potentiometer ε₁/ε₂ = l₁/l₂</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: I_g = 0 ⇒ P/Q = R/S | Meter Bridge: R = S·l/(100−l) | Potentiometer: r = R(l₁/l₂ − 1)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.16 व्हीटस्टोन सेतु (Wheatstone Bridge): संतुलन शर्त P/Q = R/S — किरचॉफ द्वारा 5-Mark निगमन" data-subtopic-id="c12_3_16">
+            <span class="box-tag">💎 व्हीटस्टोन सेतु (5-Mark Bihar Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">संतुलन अवस्था (I_g = 0): &nbsp; P / Q = R / S &nbsp;(V_B = V_D)</div>
+            <ul>
+              <li><strong>संरचना:</strong> चार प्रतिरोधक $P, Q, R, S$ एक चतुर्भुज $ABCD$ की भुजाओं पर जुड़े होते हैं; विकर्ण $BD$ में धारामापी $G$ और $AC$ में बैटरी लगी होती है।</li>
+              <li><strong>संतुलन प्रमाण (KVL):</strong> जब $I_g = 0$ हो, तो पाश $ABDA$ से $I_1 P = I_2 R$ और पाश $BCDB$ से $I_1 Q = I_2 S$। दोनों का भाग देने पर $\mathbf{\frac{P}{Q} = \frac{R}{S}}$!</li>
+              <li><strong>सुग्राहिता (Sensitivity):</strong> सेतु सर्वाधिक सुग्राही तब होता है जब चारों प्रतिरोध लगभग <strong>समान ($P \approx Q \approx R \approx S$)</strong> हों। <strong>बैटरी व धारामापी आपस में बदलने पर भी संतुलन बिंदु नहीं बदलता!</strong></li>
+            </ul>
+            <div class="en-block"><strong>Wheatstone Bridge:</strong> At null deflection ($I_g = 0$, $V_B = V_D$), KVL yields $P/Q = R/S$. Maximum sensitivity occurs when all four resistances are of the same order. Interchanging battery and galvanometer leaves balance unaffected.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.17 मीटर सेतु (Meter Bridge): सिद्धांत, R = S · l/(100−l), अंत्य-त्रुटि (End Error) व प्रैक्टिकल विधि" data-subtopic-id="c12_3_17">
+            <span class="box-tag">📏 मीटर सेतु (Meter Bridge — Practical + Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">R / S = l / (100 − l) &nbsp;⇒&nbsp; R = S · l / (100 − l)</div>
+            <ul>
+              <li><strong>सिद्धांत:</strong> यह संतुलित व्हीटस्टोन सेतु पर आधारित है। एकसमान अनुप्रस्थ काट के $1\text{ m}$ ($100\text{ cm}$) लंबे <strong>मैंगनिन या कॉन्स्टैंटन</strong> तार का प्रतिरोध लंबाई के अनुक्रमानुपाती ($R_{\text{wire}} \propto l$) होता है।</li>
+              <li><strong>मोटी ताँबे की पत्तियाँ क्यों?</strong> संयोजक पत्तियों का प्रतिरोध नगण्य रखने के लिए। <strong>न्यूनतम प्रतिशत त्रुटि</strong> तब होती है जब शून्य-विक्षेप बिंदु मध्य में ($\mathbf{l \approx 50\text{ cm}}$) मिले!</li>
+            </ul>
+            <div class="en-block"><strong>Meter Bridge:</strong> Practical form of Wheatstone bridge using a $100\text{ cm}$ uniform Manganin/Constantan wire on thick copper strips (negligible resistance). Unknown resistance $R = S \cdot l/(100-l)$, with least error near $l = 50\text{ cm}$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.18 विभवमापी (Potentiometer — Board Extra/Practical): विभव प्रवणता k = V/L, ε₁/ε₂ = l₁/l₂ व r = R(l₁/l₂ − 1)" data-subtopic-id="c12_3_18">
+            <span class="box-tag">🎛️ विभवमापी (Potentiometer — Bihar Board 5-Mark / Practical!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = k · l &nbsp;(k = V/L) &nbsp;|&nbsp; ε₁ / ε₂ = l₁ / l₂ &nbsp;|&nbsp; r = R (l₁ / l₂ − 1)</div>
+            <ul>
+              <li><strong>सिद्धांत:</strong> एकसमान तार में नियत धारा बहने पर किसी भाग का विभवांतर उसकी लंबाई के अनुक्रमानुपाती होता है ($V \propto l$)।</li>
+              <li><strong>आदर्श वोल्टमीटर क्यों?</strong> संतुलन अवस्था ($I_g = 0$) पर यह सेल से <strong>शून्य धारा</strong> लेता है, अतः एकदम शुद्ध EMF मापता है (प्रभावी प्रतिरोध $= \infty$)!</li>
+            </ul>
+            <div class="en-block"><strong>Potentiometer:</strong> Measures EMF accurately using null method ($I_g = 0$, acts as an ideal voltmeter of infinite resistance). Applications: compare EMFs ($\varepsilon_1/\varepsilon_2 = l_1/l_2$) and find internal resistance $r = R(l_1/l_2 - 1)$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>मीटर सेतु में अज्ञात प्रतिरोध $X$ तथा $S = 12.5\,\Omega$ के लिए शून्य विक्षेप बिंदु $A$ सिरे से $39.5\text{ cm}$ पर मिलता है। $X$ का मान ज्ञात करें। (NCERT Ex 3.10)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$X = S \cdot \frac{l}{100-l} = 12.5 \times \frac{39.5}{60.5} = \mathbf{8.16\,\Omega}$।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚖️ 3D Wheatstone &amp; Meter Bridge Jockey Lab</h3>
+              <span class="drag-hint">Slide Jockey → Null G=0!</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="p6M0" onclick="setP6Mode(0)">📏 Meter Bridge (Jockey)</button>
+              <button class="pbtn" id="p6M1" onclick="setP6Mode(1)">💎 Wheatstone Bridge</button>
+              <button class="pbtn" onclick="autoNullP6()">🎯 Auto Null Point</button>
+            </div>
+            <div class="sim-stage"><canvas id="cvP6"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-item">
+                <label id="p6L1">जॉकी स्थिति l (cm) <span id="p6V1">50.0 cm</span></label>
+                <input type="range" id="p6S1" min="5" max="95" step="0.5" value="50" oninput="drawP6(true)">
+              </div>
+              <div class="slider-item">
+                <label id="p6L2">प्रतिरोध बॉक्स S (Ω) <span id="p6V2">12 Ω</span></label>
+                <input type="range" id="p6S2" min="2" max="24" step="1" value="12" oninput="drawP6(false)">
+              </div>
+            </div>
+            <div class="readout-strip" id="p6Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — विद्युत धारा (Board &amp; NEET Cheat-Sheet)</h2>
+        <div class="en-sub">All Core Formulas • Cell States • Kirchhoff Conservation Rules • Bridge Formulas &amp; Golden Board Traps</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="pbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="pbtn" style="background:var(--green);color:#fff" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर रिवीज़न कराएंगे तब यह शीट खुलेगी।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>⚡ 1. धारा, अपवाह वेग व ओम नियम</h3>
+          <ul>
+            <li><strong>धारा:</strong> $I = \frac{dq}{dt} = neAv_d$ (<strong>अदिश</strong>)</li>
+            <li><strong>धारा घनत्व:</strong> $\vec{J} = \frac{I}{A} = ne\vec{v}_d = \sigma\vec{E}$ (<strong>सदिश</strong>)</li>
+            <li><strong>अपवाह वेग:</strong> $v_d = \frac{eE\tau}{m} \sim 10^{-4}\text{ m/s}$</li>
+            <li><strong>गतिशीलता:</strong> $\mu = \frac{|v_d|}{E} = \frac{e\tau}{m}$ ($\text{m}^2\text{V}^{-1}\text{s}^{-1}$)</li>
+            <li><strong>प्रतिरोधकता:</strong> $\rho = \frac{m}{ne^2\tau}$; $R = \rho\frac{L}{A}$</li>
+            <li><strong>तार खींचने पर:</strong> $R' = n^2 R$ ($L\to nL$); $R' = n^4 R$ ($r\to r/n$)</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>🔋 2. ताप, शक्ति तथा सेल संयोजन</h3>
+          <ul>
+            <li><strong>ताप प्रभाव:</strong> $R_T = R_0[1 + \alpha(T-T_0)]$; धातु $\alpha > 0$, अर्धचालक $\alpha < 0$, मिश्रधातु $\alpha \approx 0$</li>
+            <li><strong>शक्ति:</strong> $P = VI = I^2R = V^2/R$; लाइन हानि $P_{\text{loss}} = P^2R_c/V^2$</li>
+            <li><strong>बल्ब चमक:</strong> Series में <strong>कम वाट</strong> अधिक; Parallel में <strong>अधिक वाट</strong> अधिक!</li>
+            <li><strong>सेल:</strong> विसर्जन $V = \varepsilon - Ir$; आवेशन $V = \varepsilon + Ir$; $r = R(\varepsilon/V - 1)$</li>
+            <li><strong>Max Power:</strong> $R = r$ पर $P_{\max} = \varepsilon^2 / 4r$</li>
+            <li><strong>Parallel Cells:</strong> $\varepsilon_{\text{eq}} = \frac{\varepsilon_1 r_2 + \varepsilon_2 r_1}{r_1 + r_2}$</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>⚖️ 3. किरचॉफ, सेतु व विभवमापी</h3>
+          <ul>
+            <li><strong>KCL ($\Sigma I = 0$):</strong> <strong>आवेश संरक्षण</strong> (Charge Conservation)</li>
+            <li><strong>KVL ($\Sigma \Delta V = 0$):</strong> <strong>ऊर्जा संरक्षण</strong> (Energy Conservation)</li>
+            <li><strong>व्हीटस्टोन सेतु:</strong> $I_g = 0 \Rightarrow \frac{P}{Q} = \frac{R}{S}$</li>
+            <li><strong>मीटर सेतु:</strong> $R = S \cdot \frac{l}{100-l}$ (न्यूनतम त्रुटि $l = 50\text{ cm}$)</li>
+            <li><strong>विभवमापी:</strong> $V = kl$; $\frac{\varepsilon_1}{\varepsilon_2} = \frac{l_1}{l_2}$; $r = R\left(\frac{l_1}{l_2} - 1\right)$</li>
+            <li><strong>12-प्रतिरोधक घन (Cube):</strong> Body $= \frac{5}{6}R$, Face $= \frac{3}{4}R$, Edge $= \frac{7}{12}R$!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rev-card purple" style="margin-top:10px;">
+        <h3>🔥 6 Golden Board + NEET Traps (यहीं सबसे ज़्यादा नंबर कटते हैं!)</h3>
+        <div class="visual-strip" style="grid-template-columns:repeat(3,1fr);">
+          <div class="v-card"><strong>Trap 1: I Scalar, J⃗ Vector</strong>धारा में दिशा होते हुए भी अदिश है, पर धारा घनत्व $\vec{J}$ सदिश है!</div>
+          <div class="v-card"><strong>Trap 2: ρ ≠ f(L, A)</strong>तार खींचने से $R$ तो $n^2$ गुना होता है, पर प्रतिरोधकता $\rho$ <strong>नहीं बदलती</strong>!</div>
+          <div class="v-card"><strong>Trap 3: Charging Cell</strong>बैटरी चार्ज होते समय टर्मिनल वोल्टेज $V = \varepsilon + Ir > \varepsilon$ होता है!</div>
+          <div class="v-card"><strong>Trap 4: KCL vs KVL</strong>1st Law (Junction) = आवेश संरक्षण; 2nd Law (Loop) = ऊर्जा संरक्षण!</div>
+          <div class="v-card"><strong>Trap 5: Si/Ge Cooling</strong>ताप बढ़ाने पर ताँबे का $R$ बढ़ता है, पर सिलिकॉन/जर्मेनियम का $R$ <strong>घटता</strong> है!</div>
+          <div class="v-card"><strong>Trap 6: Bridge Swap</strong>संतुलित व्हीटस्टोन सेतु में बैटरी व धारामापी बदलने पर $I_g = 0$ बना रहता है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + 3D CUBE/POTENTIOMETER SOLVER ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 NCERT + Bihar Board + NEET Numericals &amp; 3D Symmetry / Potentiometer Lab</h2>
+        <div class="en-sub">Car Battery • Heating Element Temp • Kirchhoff 2-Loop • Meter Bridge Swap • Wire Stretch • Parallel Cells</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="pbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल खोलें</button>
+        <button class="pbtn" onclick="toggleAllQa(this,false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर न्यूमेरिकल्स हल कराएंगे तब खुलेंगे।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:var(--yellow);margin-bottom:6px;">🧊 3D Resistor Cube, Infinite Ladder &amp; Potentiometer Solver</h3>
+          <div class="preset-row" style="margin-bottom:8px;">
+            <button class="pbtn active" id="p8M0" onclick="setP8Mode(0)">🧊 12-Edge Cube</button>
+            <button class="pbtn" id="p8M1" onclick="setP8Mode(1)">📏 Potentiometer r</button>
+            <button class="pbtn" id="p8M2" onclick="setP8Mode(2)">♾️ Infinite Ladder</button>
+          </div>
+          <div class="sim-controls" style="grid-template-columns:1fr 1fr;">
+            <div class="slider-item">
+              <label id="p8L1">प्रत्येक प्रतिरोध R (Ω) <span id="p8V1">12 Ω</span></label>
+              <input type="range" id="p8S1" min="2" max="24" step="1" value="12" oninput="drawP8()">
+            </div>
+            <div class="slider-item">
+              <label id="p8L2">विकर्ण मोड (Body/Face/Edge) <span id="p8V2">Body (5R/6)</span></label>
+              <input type="range" id="p8S2" min="1" max="3" step="1" value="1" oninput="drawP8()">
+            </div>
+          </div>
+          <div class="readout-strip" id="p8Read" style="margin-top:8px;"></div>
+        </div>
+        <div class="sim-stage" style="min-height:200px;"><canvas id="cvP8"></canvas></div>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (NCERT Ex 3.2 — Board VVI):</strong> $10\text{ V}$ EMF व $3\,\Omega$ आंतरिक प्रतिरोध वाली बैटरी को एक प्रतिरोधक से जोड़ा जाता है। यदि परिपथ में धारा $0.5\text{ A}$ हो, तो बाह्य प्रतिरोध $R$ तथा टर्मिनल वोल्टता $V$ ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            दिया है: $\varepsilon = 10\text{ V}$, $r = 3\,\Omega$, $I = 0.5\text{ A}$।<br>
+            $I = \frac{\varepsilon}{R + r} \Rightarrow 0.5 = \frac{10}{R + 3} \Rightarrow R + 3 = 20 \Rightarrow \mathbf{R = 17\,\Omega}$।<br>
+            टर्मिनल वोल्टता $V = IR = 0.5 \times 17 = \mathbf{8.5\text{ V}}$ (या $V = \varepsilon - Ir = 10 - 0.5\times 3 = 8.5\text{ V}$)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (NCERT Ex 3.5 — Temperature α):</strong> कमरे के ताप ($27^\circ\text{C}$) पर किसी तापन अवयव का प्रतिरोध $100\,\Omega$ है। यदि प्रतिरोध $117\,\Omega$ हो जाए तो अवयव का ताप क्या होगा? ($\alpha = 1.70 \times 10^{-4}\text{ }^\circ\text{C}^{-1}$)
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            सूत्र: $R_T = R_0[1 + \alpha(T - T_0)] \Rightarrow T - T_0 = \frac{R_T - R_0}{R_0 \alpha}$।<br>
+            $T - 27 = \frac{117 - 100}{100 \times 1.70 \times 10^{-4}} = \frac{17}{0.017} = 1000^\circ\text{C}$।<br>
+            अतः $T = 1000 + 27 = \mathbf{1027^\circ\text{C}}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (NCERT Ex 3.10 — Meter Bridge Most VVI):</strong> मीटर सेतु में $S = 12.5\,\Omega$ के लिए संतुलन लंबाई $l = 39.5\text{ cm}$ है। (a) अज्ञात प्रतिरोध $R$ निकालें। (b) यदि $R$ व $S$ को आपस में बदल दिया जाए, तो नई संतुलन लंबाई क्या होगी?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>(a)</strong> $R = S \cdot \frac{l}{100 - l} = 12.5 \times \frac{39.5}{60.5} = \mathbf{8.16\,\Omega}$।<br>
+            <strong>(b) $R$ व $S$ बदलने पर:</strong> नई संतुलन लंबाई $l' = 100 - l = 100 - 39.5 = \mathbf{60.5\text{ cm}}$ (सीधा शॉर्टकट!)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (NEET PYQ — Wire Stretching):</strong> $10\,\Omega$ प्रतिरोध के एक तार को खींचकर उसकी लंबाई में <strong>10% वृद्धि</strong> की जाती है (या <strong>2 गुना</strong> किया जाता है)। दोनों स्थितियों में नया प्रतिरोध $R'$ ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            आयतन नियत होने से $R' = n^2 R$: <br>
+            <strong>स्थिति 1 (+10% वृद्धि ⇒ $n = 1.1$):</strong> $R' = (1.1)^2 \times 10 = 1.21 \times 10 = \mathbf{12.1\,\Omega}$ (अर्थात् <strong>21% वृद्धि</strong>!)।<br>
+            <strong>स्थिति 2 (दोगुनी लंबाई ⇒ $n = 2$):</strong> $R' = 2^2 \times 10 = \mathbf{40\,\Omega}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (Board / NEET — Parallel Cells):</strong> दो सेलों ($\varepsilon_1 = 2\text{ V}, r_1 = 1\,\Omega$ तथा $\varepsilon_2 = 4\text{ V}, r_2 = 2\,\Omega$) को समांतरक्रम में जोड़ा जाता है। तुल्य EMF ($\varepsilon_{\text{eq}}$) व तुल्य आंतरिक प्रतिरोध ($r_{\text{eq}}$) ज्ञात करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            $\varepsilon_{\text{eq}} = \frac{\varepsilon_1 r_2 + \varepsilon_2 r_1}{r_1 + r_2} = \frac{(2)(2) + (4)(1)}{1 + 2} = \frac{4 + 4}{3} = \mathbf{\frac{8}{3}\text{ V} \approx 2.67\text{ V}}$।<br>
+            $r_{\text{eq}} = \frac{r_1 r_2}{r_1 + r_2} = \frac{1 \times 2}{1 + 2} = \mathbf{\frac{2}{3}\,\Omega \approx 0.67\,\Omega}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (NCERT Ex 3.9 — Kirchhoff Loop / Nodal):</strong> $10\text{ V}$ बैटरी से जुड़े दो समांतर शाखाओं में ऊपर $R_1 = 4\,\Omega, R_2 = 2\,\Omega$ व नीचे $R_3 = 2\,\Omega, R_4 = 4\,\Omega$ हैं, तथा बीच के विकर्ण में $5\,\Omega$ लगा है। परिपथ का तुल्य प्रतिरोध व बैटरी धारा निकालें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            सममिति से $I_1$ ($4\,\Omega$ में) $= I_4$ (नीचे $4\,\Omega$ में) तथा $I_2$ ($2\,\Omega$ में) $= I_3$ (नीचे $2\,\Omega$ में)।<br>
+            KVL से हल करने पर $I_1 = \frac{4}{17}I_{\text{tot}}$? सटीक मान: $4I_1 + 2I_2 = 10$ तथा $4I_1 + 5(I_1 - I_2) - 2I_2 = 0 \Rightarrow 9I_1 = 7I_2 \Rightarrow I_2 = \frac{9}{7}I_1$।<br>
+            अतः $4I_1 + \frac{18}{7}I_1 = 10 \Rightarrow \frac{46}{7}I_1 = 10 \Rightarrow I_1 = \frac{35}{23}\text{ A}, I_2 = \frac{45}{23}\text{ A}$।<br>
+            कुल धारा $I = I_1 + I_2 = \mathbf{\frac{80}{23}\text{ A} \approx 3.48\text{ A}}$ तथा $R_{\text{eq}} = \frac{10}{80/23} = \mathbf{2.875\,\Omega}$!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BIHAR BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark दीर्घ उत्तरीय प्रमाण तथा Viva Q&amp;A (Board Exam Master Set)</h2>
+        <div class="en-sub">Wheatstone Bridge Proof • Drift Velocity &amp; Ohm's Law • Parallel Cells • Meter Bridge Viva • Potentiometer</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="pbtn" onclick="toggleAllQa(this,true)">👁️ सभी उत्तर खोलें</button>
+        <button class="pbtn" onclick="toggleAllQa(this,false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Board Q&amp;A लॉक हैं</h3><p>जब सर पढ़ाएंगे तब खुलेंगे।</p></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (5-Mark Most VVI — Bihar Board):</strong> किरचॉफ के नियमों को लिखें तथा इनकी सहायता से <strong>व्हीटस्टोन सेतु की संतुलन शर्त ($P/Q = R/S$)</strong> व्युत्पन्न करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ उत्तर देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>1. दोनों नियम लिखें:</strong> KCL ($\Sigma I = 0$, आवेश संरक्षण) व KVL ($\Sigma \Delta V = 0$, ऊर्जा संरक्षण)।<br>
+            <strong>2. आरेख व धारा वितरण:</strong> चतुर्भुज $ABCD$ की भुजाओं $AB=P, BC=Q, AD=R, DC=S$ में धारा $I_1, I_1-I_g, I_2, I_2+I_g$ दिखाएँ।<br>
+            <strong>3. KVL लागू करें:</strong><br>
+            • बंद पाश $ABDA$ में: $-I_1 P - I_g G + I_2 R = 0$।<br>
+            • बंद पाश $BCDB$ में: $-(I_1 - I_g)Q + (I_2 + I_g)S + I_g G = 0$।<br>
+            <strong>4. संतुलन शर्त ($I_g = 0$):</strong> समीकरण (1) से $I_1 P = I_2 R$ और समीकरण (2) से $I_1 Q = I_2 S$। भाग देने पर: $\mathbf{\frac{P}{Q} = \frac{R}{S}}$ सिद्ध हुआ!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (5-Mark Most VVI — Bihar Board):</strong> अपवाह वेग ($v_d$) को परिभाषित करें। धारा $I = neAv_d$ तथा इसकी सहायता से <strong>ओम के नियम</strong> की व्युत्पत्ति करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ उत्तर देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>1. अपवाह वेग:</strong> बाह्य क्षेत्र $E$ में प्रत्येक इलेक्ट्रॉन पर बल $F = -eE \Rightarrow a = -eE/m$। विश्रांति काल $\tau$ में औसत वेग $\mathbf{v_d = \frac{eE\tau}{m}}$।<br>
+            <strong>2. धारा संबंध:</strong> लंबाई $L$, क्षेत्रफल $A$ व इलेक्ट्रॉन घनत्व $n$ के तार में कुल आवेश $q = nALe$, समय $t = L/v_d \Rightarrow \mathbf{I = \frac{q}{t} = neAv_d}$।<br>
+            <strong>3. ओम नियम निगमन:</strong> $v_d = \frac{e(V/L)\tau}{m}$ रखने पर $I = \left(\frac{ne^2A\tau}{mL}\right)V \Rightarrow \frac{V}{I} = \frac{mL}{ne^2A\tau} = R = \text{नियतांक}$ (नियत ताप पर $\tau$ नियत) — यही ओम का नियम है!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (5-Mark VVI):</strong> समांतरक्रम में जुड़े दो असमान सेलों ($\varepsilon_1, r_1$ व $\varepsilon_2, r_2$) के लिए तुल्य EMF ($\varepsilon_{\text{eq}}$) व तुल्य आंतरिक प्रतिरोध ($r_{\text{eq}}$) का व्यंजक सिद्ध करें।
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ उत्तर देखें</button>
+          </div>
+          <div class="qa-sol">
+            संधि पर कुल धारा $I = I_1 + I_2$। दोनों सेलों के सिरों का विभवांतर समान $V$ है:<br>
+            $V = \varepsilon_1 - I_1 r_1 \Rightarrow I_1 = \frac{\varepsilon_1 - V}{r_1}$ तथा $I_2 = \frac{\varepsilon_2 - V}{r_2}$।<br>
+            जोड़ने पर: $I = \left(\frac{\varepsilon_1}{r_1} + \frac{\varepsilon_2}{r_2}\right) - V\left(\frac{1}{r_1} + \frac{1}{r_2}\right)$।<br>
+            $V$ के लिए हल करके $V = \varepsilon_{\text{eq}} - I r_{\text{eq}}$ से तुलना करने पर:<br>
+            $\mathbf{\frac{1}{r_{\text{eq}}} = \frac{1}{r_1} + \frac{1}{r_2}}$ तथा $\mathbf{\frac{\varepsilon_{\text{eq}}}{r_{\text{eq}}} = \frac{\varepsilon_1}{r_1} + \frac{\varepsilon_2}{r_2} \Rightarrow \varepsilon_{\text{eq}} = \frac{\varepsilon_1 r_2 + \varepsilon_2 r_1}{r_1 + r_2}}$।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (Practical Viva VVI):</strong> मीटर सेतु में (a) मोटी ताँबे की पत्तियाँ क्यों लगाते हैं? (b) तार मैंगनिन/कॉन्स्टैंटन का क्यों होता है? (c) जॉकी को तार पर रगड़ना क्यों मना है?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ उत्तर देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>(a) मोटी ताँबे की पत्तियाँ:</strong> क्षेत्रफल $A$ बड़ा व $\rho$ कम होने से संयोजन प्रतिरोध लगभग शून्य रहता है।<br>
+            <strong>(b) मैंगनिन/कॉन्स्टैंटन तार:</strong> उच्च प्रतिरोधकता ($\rho$) व अत्यंत कम ताप गुणांक ($\alpha \approx 0$) के कारण गरम होने पर भी प्रतिरोध नहीं बदलता।<br>
+            <strong>(c) जॉकी रगड़ना मना क्यों:</strong> रगड़ने से तार की मोटाई ($A$) असमान हो जाएगी और $R \propto l$ का नियम टूट जाएगा!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (3-Mark / Viva VVI):</strong> किसी सेल का EMF मापने के लिए <strong>विभवमापी (Potentiometer)</strong>, वोल्टमीटर (Voltmeter) की तुलना में श्रेष्ठ क्यों माना जाता है?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ उत्तर देखें</button>
+          </div>
+          <div class="qa-sol">
+            वोल्टमीटर मापन के समय सेल से थोड़ी धारा खींचता है, जिससे वह शुद्ध EMF ($\varepsilon$) के बजाय कम टर्मिनल विभवांतर ($V = \varepsilon - Ir$) पढ़ता है। इसके विपरीत <strong>विभवमापी शून्य-विक्षेप विधि (Null Method, $I_g = 0$)</strong> पर कार्य करता है और सेल से कोई धारा नहीं लेता — अतः यह एकदम सटीक EMF मापता है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (Board Writing Strategy):</strong> Class 12 Ch 3 से बिहार बोर्ड में 5/5 अंक पक्के करने के लिए 5 अनिवार्य बिंदु कौन-से हैं?
+            <button class="qa-btn" onclick="toggleQa(this)">👁️ उत्तर देखें</button>
+          </div>
+          <div class="qa-sol">
+            1. <strong>व्हीटस्टोन सेतु</strong> के आरेख में सभी धारा तीर ($I_1, I_2, I_g$) व बंद पाश की दिशा साफ़ बनाएँ।<br>
+            2. <strong>KCL व KVL</strong> में क्रमशः <em>आवेश संरक्षण</em> व <em>ऊर्जा संरक्षण</em> अवश्य रेखांकित करें।<br>
+            3. <strong>अपवाह वेग</strong> निगमन में $\tau$ (विश्रांति काल) व $n$ (एकांक आयतन में मुक्त इलेक्ट्रॉन) को परिभाषित करें।<br>
+            4. हर अंतिम उत्तर के साथ सही <strong>SI मात्रक</strong> ($\Omega, \Omega\cdot\text{m}, \text{m}^2\text{V}^{-1}\text{s}^{-1}, \text{V}, \text{A}$) लिखें।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board 12th + NEET 10 MCQs)</h2>
+        <div class="en-sub">Poll Mode Supported • Instant Hindi Explanations • Auto Star Awards</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">🏆 सही उत्तर पर +1⭐ | कठिन NEET प्रश्न पर +2⭐!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह क्विज़ खुलेगी।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch3Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch3_current_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 260;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleQa(btn) {
+    const card = btn.closest('.qa-card');
+    if (!card) return;
+    const sol = card.querySelector('.qa-sol');
+    if (!sol) return;
+    const open = sol.classList.toggle('open');
+    btn.textContent = open ? '🙈 छिपाएं' : '👁️ हल देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide');
+    if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.qa-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+  function playTone(freq, dur, type) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window._c12Ch3AC) window._c12Ch3AC = new AC();
+      const ac = window._c12Ch3AC;
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.10, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (dur || 0.14));
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + (dur || 0.14));
+    } catch (e) {}
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 8 * Math.cos(a - 0.42), y2 - 8 * Math.sin(a - 0.42));
+    ctx.lineTo(x2 - 8 * Math.cos(a + 0.42), y2 - 8 * Math.sin(a + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ==================== SIM 1: 3D DRIFT VELOCITY & LATTICE STUDIO ====================
+  let p1Mode = 1, p1Play = true, p1Time = 0;
+  const p1Electrons = Array.from({ length: 18 }, (_, i) => ({
+    x: 70 + (i * 23) % 360,
+    y: 78 + (i * 37) % 104,
+    vx: (Math.random() - 0.5) * 90,
+    vy: (Math.random() - 0.5) * 90,
+    trail: []
+  }));
+  function setP1Mode(m) {
+    p1Mode = m;
+    document.getElementById('p1M0').classList.toggle('active', m === 0);
+    document.getElementById('p1M1').classList.toggle('active', m === 1);
+    document.getElementById('p1S1').value = m === 0 ? 0 : 4;
+    playTone(m ? 520 : 360, 0.1, 'triangle');
+    updP1();
+  }
+  function toggleP1Play() {
+    p1Play = !p1Play;
+    document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸ Pause' : '▶ Play';
+  }
+  function updP1() {
+    const E = +document.getElementById('p1S1').value;
+    const T = +document.getElementById('p1S2').value;
+    document.getElementById('p1V1').textContent = E.toFixed(1) + ' V/m';
+    document.getElementById('p1V2').textContent = T + ' K';
+    p1Mode = E > 0 ? 1 : 0;
+    document.getElementById('p1M0').classList.toggle('active', E === 0);
+    document.getElementById('p1M1').classList.toggle('active', E > 0);
+    const tau = 2.5e-14 * (300 / T);
+    const mu = (1.6e-19 * tau) / 9.11e-31;
+    const vd = mu * E; // m/s
+    const J = 8.5e28 * 1.6e-19 * vd;
+    document.getElementById('p1Read').innerHTML =
+      `<span><b>τ:</b> ${(tau * 1e14).toFixed(2)}×10⁻¹⁴ s</span>` +
+      `<span><b>v_d:</b> ${(vd * 1000).toFixed(2)} mm/s</span>` +
+      `<span><b>μ:</b> ${(mu * 1e3).toFixed(2)}×10⁻³ m²/Vs</span>` +
+      `<span><b>दिशा:</b> ${E > 0 ? 'e⁻ (←) | E⃗ & I (→)' : 'Random (v_d = 0)'}</span>`;
+    drawP1(0);
+  }
+  function drawP1(dt) {
+    const p = prepCv('cvP1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const E = +document.getElementById('p1S1').value;
+    const T = +document.getElementById('p1S2').value;
+    p1Time += dt || 0;
+    ctx.clearRect(0, 0, w, h);
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#091124'); bg.addColorStop(1, '#15203b');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // 3D Copper Cylinder Wire
+    const wx = 44, wy = 60, ww = w - 88, wh = h - 116;
+    const wireGrad = ctx.createLinearGradient(0, wy, 0, wy + wh);
+    wireGrad.addColorStop(0, 'rgba(217,119,6,0.45)');
+    wireGrad.addColorStop(0.5, 'rgba(245,158,11,0.12)');
+    wireGrad.addColorStop(1, 'rgba(180,83,9,0.48)');
+    ctx.fillStyle = wireGrad;
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(wx, wy, ww, wh, 22); ctx.fill(); ctx.stroke();
+
+    // Terminal polarity signs
+    ctx.font = 'bold 18px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    if (E > 0) {
+      ctx.fillStyle = '#fb7185'; ctx.fillText('+', wx - 18, wy + wh / 2 + 6);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('−', wx + ww + 18, wy + wh / 2 + 6);
+      drawArrow(ctx, wx + 30, wy - 18, wx + ww - 30, wy - 18, '#fb7185', 2.6);
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`Electric Field E⃗ = ${E.toFixed(1)} V/m & Current I →`, w / 2, wy - 26);
+      drawArrow(ctx, wx + ww - 55, wy + wh + 20, wx + 55, wy + wh + 20, '#38bdf8', 2.6);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('← Electron Drift Velocity v_d (Opposite to E⃗)', w / 2, wy + wh + 36);
+    } else {
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText('E = 0 ⇒ Random Thermal Motion (Net Drift v_d = 0, I = 0)', w / 2, wy - 16);
+    }
+
+    // Vibrating positive lattice ions
+    const vib = (T / 300) * 2.4;
+    const cols = 6, rows = 3;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const ix = wx + 36 + c * ((ww - 72) / (cols - 1)) + Math.sin(p1Time * 11 + r * 2 + c) * vib;
+        const iy = wy + 26 + r * ((wh - 52) / (rows - 1)) + Math.cos(p1Time * 13 + c * 2) * vib;
+        const g = ctx.createRadialGradient(ix - 3, iy - 3, 2, ix, iy, 11);
+        g.addColorStop(0, '#fde68a'); g.addColorStop(1, '#ea580c');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(ix, iy, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('+', ix, iy + 4);
+      }
+    }
+
+    // Free electrons zigzagging + drifting left
+    const driftPx = E * (300 / T) * 14;
+    const thermScale = Math.sqrt(T / 300);
+    p1Electrons.forEach((e, idx) => {
+      if (dt > 0 && p1Play) {
+        if (Math.random() < 0.08 * (T / 300)) {
+          e.vx = (Math.random() - 0.5) * 120 * thermScale;
+          e.vy = (Math.random() - 0.5) * 120 * thermScale;
+        }
+        e.x += (e.vx - driftPx) * dt;
+        e.y += e.vy * dt;
+        if (e.x < wx + 12) { e.x = wx + ww - 14; e.trail = []; }
+        if (e.x > wx + ww - 12) { e.x = wx + 14; e.trail = []; }
+        if (e.y < wy + 12) { e.y = wy + 12; e.vy = Math.abs(e.vy); }
+        if (e.y > wy + wh - 12) { e.y = wy + wh - 12; e.vy = -Math.abs(e.vy); }
+        if (idx < 3) {
+          e.trail.push([e.x, e.y]);
+          if (e.trail.length > 26) e.trail.shift();
+        }
+      }
+      if (idx < 3 && e.trail.length > 1) {
+        ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        e.trail.forEach((pt, j) => j === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(e.x, e.y, 4.2, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  // ==================== SIM 2: OHM'S LAW, ρ(T) & WIRE STRETCH ====================
+  let p2Mode = 0;
+  function setP2Mode(m) {
+    p2Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('p2M' + i).classList.toggle('active', i === m));
+    const s1 = document.getElementById('p2S1'), s2 = document.getElementById('p2S2');
+    if (m === 0) {
+      document.getElementById('p2L1').innerHTML = 'वोल्टेज V (V) <span id="p2V1">5.0 V</span>';
+      document.getElementById('p2L2').innerHTML = 'ओमीय प्रतिरोध R (Ω) <span id="p2V2">2.0 Ω</span>';
+      s1.min = 1; s1.max = 10; s1.step = 0.5; s1.value = 5;
+      s2.min = 1; s2.max = 5; s2.step = 0.5; s2.value = 2;
+    } else if (m === 1) {
+      document.getElementById('p2L1').innerHTML = 'तापमान T (°C) <span id="p2V1">150 °C</span>';
+      document.getElementById('p2L2').innerHTML = 'प्रारंभिक R₀ (Ω) <span id="p2V2">10 Ω</span>';
+      s1.min = 0; s1.max = 400; s1.step = 10; s1.value = 150;
+      s2.min = 5; s2.max = 50; s2.step = 5; s2.value = 10;
+    } else {
+      document.getElementById('p2L1').innerHTML = 'लंबाई गुणक n (L\' = nL) <span id="p2V1">2.0×</span>';
+      document.getElementById('p2L2').innerHTML = 'प्रारंभिक प्रतिरोध R (Ω) <span id="p2V2">10 Ω</span>';
+      s1.min = 1; s1.max = 4; s1.step = 0.25; s1.value = 2;
+      s2.min = 2; s2.max = 20; s2.step = 2; s2.value = 10;
+    }
+    playTone(460 + m * 70, 0.09, 'sine');
+    drawP2();
+  }
+  function drawP2() {
+    const p = prepCv('cvP2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const v1 = +document.getElementById('p2S1').value;
+    const v2 = +document.getElementById('p2S2').value;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0c1428'; ctx.fillRect(0, 0, w, h);
+
+    if (p2Mode === 0) {
+      document.getElementById('p2V1').textContent = v1.toFixed(1) + ' V';
+      document.getElementById('p2V2').textContent = v2.toFixed(1) + ' Ω';
+      const ox = 56, oy = h - 38, gx = w - 84, gy = h - 72;
+      drawArrow(ctx, ox, oy, ox + gx, oy, '#94a3b8', 1.8);
+      drawArrow(ctx, ox, oy, ox, oy - gy, '#94a3b8', 1.8);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('Voltage V (V) →', ox + gx - 78, oy + 22);
+      ctx.fillText('Current I (A) ↑', ox - 10, oy - gy - 8);
+
+      // Ohmic line
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const vv = (i / 40) * 10, ii = vv / v2;
+        const px = ox + (vv / 10) * (gx - 14), py = oy - Math.min(1, ii / 6) * (gy - 12);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Diode curve
+      ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const vv = (i / 40) * 10, ii = 0.04 * Math.exp(vv * 0.52) - 0.04;
+        const px = ox + (vv / 10) * (gx - 14), py = oy - Math.min(1, ii / 6) * (gy - 12);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // GaAs curve (negative resistance hump)
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const vv = (i / 40) * 10;
+        const ii = 0.55 * vv * Math.exp(-Math.pow((vv - 3.5) / 3.2, 2)) + 0.14 * vv;
+        const px = ox + (vv / 10) * (gx - 14), py = oy - Math.min(1, ii / 6) * (gy - 12);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Marker at V
+      const curI = v1 / v2;
+      const mx = ox + (v1 / 10) * (gx - 14), my = oy - Math.min(1, curI / 6) * (gy - 12);
+      ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(mx, my, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('— Ohmic (Metal)', ox + 12, 24);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('— Diode', ox + 135, 24);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText('— GaAs (Neg. R)', ox + 210, 24);
+
+      document.getElementById('p2Read').innerHTML =
+        `<span><b>Ohmic I = V/R:</b> ${curI.toFixed(2)} A</span>` +
+        `<span><b>Slope (I/V):</b> ${(1 / v2).toFixed(2)} S</span>` +
+        `<span><b>GaAs:</b> ऋणात्मक प्रतिरोध (dV/dI &lt; 0)</span>`;
+    } else if (p2Mode === 1) {
+      document.getElementById('p2V1').textContent = v1 + ' °C';
+      document.getElementById('p2V2').textContent = v2 + ' Ω';
+      const ox = 56, oy = h - 38, gx = w - 84, gy = h - 72;
+      drawArrow(ctx, ox, oy, ox + gx, oy, '#94a3b8', 1.8);
+      drawArrow(ctx, ox, oy, ox, oy - gy, '#94a3b8', 1.8);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('Temperature T (°C) →', ox + gx - 110, oy + 22);
+      ctx.fillText('Resistivity ρ ↑', ox - 12, oy - gy - 8);
+
+      // Metal (Cu) rises
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const tt = (i / 40) * 400, yv = 0.20 + 0.0014 * tt;
+        const px = ox + (tt / 400) * (gx - 14), py = oy - yv * (gy - 14);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // Alloy (Nichrome) high flat
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.6; ctx.beginPath();
+      ctx.moveTo(ox, oy - 0.80 * (gy - 14));
+      ctx.lineTo(ox + gx - 14, oy - 0.83 * (gy - 14));
+      ctx.stroke();
+      // Semiconductor (Si) drops exponentially
+      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const tt = (i / 40) * 400, yv = 0.92 * Math.exp(-tt / 135) + 0.08;
+        const px = ox + (tt / 400) * (gx - 14), py = oy - yv * (gy - 14);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Vertical T cursor
+      const tx = ox + (v1 / 400) * (gx - 14);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(tx, oy); ctx.lineTo(tx, oy - gy + 10); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('Cu (α>0 ↑)', ox + 14, 24);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText('Nichrome (α≈0)', ox + 100, 24);
+      ctx.fillStyle = '#c084fc'; ctx.fillText('Si (α<0 ↓)', ox + 215, 24);
+
+      const Rcu = v2 * (1 + 0.004 * v1);
+      const Rni = v2 * (1 + 0.00017 * v1);
+      document.getElementById('p2Read').innerHTML =
+        `<span><b>Cu R(T):</b> ${Rcu.toFixed(2)} Ω (+α)</span>` +
+        `<span><b>Nichrome R(T):</b> ${Rni.toFixed(2)} Ω (≈नियत)</span>` +
+        `<span><b>Si/Ge:</b> ρ घटती है (−α)</span>`;
+    } else {
+      document.getElementById('p2V1').textContent = v1.toFixed(2) + '×';
+      document.getElementById('p2V2').textContent = v2 + ' Ω';
+      const Rnew = v2 * v1 * v1;
+      // Original wire
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(60, 56, 120, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Original: L, A, R = ${v2} Ω`, 120, 44);
+      // Stretched wire
+      const sw = Math.min(w - 100, 100 * v1), sh = Math.max(6, 32 / v1);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(50, 152 - sh / 2, sw, sh);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText(`Stretched (${v1}×L, A/${v1}): R' = n²R = ${Rnew.toFixed(1)} Ω  |  ρ = Same!`, w / 2, 198);
+      document.getElementById('p2Read').innerHTML =
+        `<span><b>L':</b> ${v1} L</span><span><b>A':</b> A / ${v1}</span><span><b>नया R':</b> ${Rnew.toFixed(2)} Ω</span><span><b>प्रतिरोधकता ρ:</b> अपरिवर्तित!</span>`;
+    }
+  }
+
+  // ==================== SIM 3: BULB BRIGHTNESS & HIGH-VOLTAGE GRID LOSS ====================
+  let p3Mode = 0;
+  function setP3Mode(m) {
+    p3Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('p3M' + i).classList.toggle('active', i === m));
+    const s1 = document.getElementById('p3S1'), s2 = document.getElementById('p3S2');
+    if (m < 2) {
+      document.getElementById('p3L1').innerHTML = 'बल्ब 1 रेटिंग P₁ (220V) <span id="p3V1">60 W</span>';
+      document.getElementById('p3L2').innerHTML = 'बल्ब 2 रेटिंग P₂ (220V) <span id="p3V2">100 W</span>';
+      s1.min = 20; s1.max = 200; s1.step = 20; s1.value = 60;
+      s2.min = 20; s2.max = 200; s2.step = 20; s2.value = 100;
+    } else {
+      document.getElementById('p3L1').innerHTML = 'संचरण वोल्टेज V (kV) <span id="p3V1">11 kV</span>';
+      document.getElementById('p3L2').innerHTML = 'पावर प्लांट शक्ति P (kW) <span id="p3V2">100 kW</span>';
+      s1.min = 1; s1.max = 33; s1.step = 1; s1.value = 11;
+      s2.min = 20; s2.max = 200; s2.step = 20; s2.value = 100;
+    }
+    playTone(500 + m * 80, 0.09, 'triangle');
+    drawP3();
+  }
+  function drawBulb(ctx, x, y, label, actualP, maxP) {
+    const glow = Math.min(1, actualP / Math.max(1, maxP));
+    const rg = ctx.createRadialGradient(x, y, 4, x, y, 22 + glow * 34);
+    rg.addColorStop(0, `rgba(254,240,138,${0.35 + glow * 0.65})`);
+    rg.addColorStop(1, 'rgba(250,204,21,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(x, y, 22 + glow * 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(253,224,71,${0.25 + glow * 0.75})`;
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.fillRect(x - 9, y + 18, 18, 10);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(label, x, y - 28);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(`Glow: ${actualP.toFixed(1)} W`, x, y + 44);
+  }
+  function drawP3() {
+    const p = prepCv('cvP3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const v1 = +document.getElementById('p3S1').value;
+    const v2 = +document.getElementById('p3S2').value;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0b1224'; ctx.fillRect(0, 0, w, h);
+
+    if (p3Mode < 2) {
+      document.getElementById('p3V1').textContent = v1 + ' W';
+      document.getElementById('p3V2').textContent = v2 + ' W';
+      const V = 220, R1 = V * V / v1, R2 = V * V / v2;
+      let g1, g2, totP;
+      if (p3Mode === 0) {
+        const I = V / (R1 + R2);
+        g1 = I * I * R1; g2 = I * I * R2; totP = g1 + g2;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+        ctx.strokeRect(70, 82, w - 140, 110);
+        drawBulb(ctx, w * 0.35, 82, `Bulb 1 (${v1}W | ${R1.toFixed(0)}Ω)`, g1, Math.max(g1, g2, 40));
+        drawBulb(ctx, w * 0.65, 82, `Bulb 2 (${v2}W | ${R2.toFixed(0)}Ω)`, g2, Math.max(g1, g2, 40));
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('220 V AC Supply (Series — Same Current I)', w / 2, 212);
+      } else {
+        g1 = v1; g2 = v2; totP = v1 + v2;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.4;
+        ctx.strokeRect(70, 62, w - 140, 132);
+        ctx.beginPath(); ctx.moveTo(70, 130); ctx.lineTo(w - 70, 130); ctx.stroke();
+        drawBulb(ctx, w * 0.5, 62, `Bulb 1 (${v1}W)`, g1, Math.max(g1, g2));
+        drawBulb(ctx, w * 0.5, 130, `Bulb 2 (${v2}W)`, g2, Math.max(g1, g2));
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('220 V Parallel (Same V — Higher Wattage Brighter!)', w / 2, 216);
+      }
+      const winner = g1 > g2 ? `Bulb 1 (${v1}W)` : (g2 > g1 ? `Bulb 2 (${v2}W)` : 'दोनों समान');
+      document.getElementById('p3Read').innerHTML =
+        `<span><b>अधिक चमकीला:</b> ${winner}</span>` +
+        `<span><b>कुल शक्ति:</b> ${totP.toFixed(1)} W</span>` +
+        `<span><b>R₁ / R₂:</b> ${R1.toFixed(0)}Ω / ${R2.toFixed(0)}Ω</span>`;
+    } else {
+      document.getElementById('p3V1').textContent = v1 + ' kV';
+      document.getElementById('p3V2').textContent = v2 + ' kW';
+      const V = v1 * 1000, P = v2 * 1000, Rc = 10;
+      const I = P / V, Ploss = I * I * Rc;
+      const pct = Math.min(100, (Ploss / P) * 100);
+      // Power station -> Tower wire -> City
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(36, 95, 76, 60);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('Plant', 74, 122); ctx.fillText(v2 + ' kW', 74, 138);
+      ctx.fillStyle = '#34d399'; ctx.fillRect(w - 112, 95, 76, 60);
+      ctx.fillStyle = '#0f172a'; ctx.fillText('City', w - 74, 122); ctx.fillText(`${Math.max(0, (P - Ploss) / 1000).toFixed(1)} kW`, w - 74, 138);
+      // Glowing cable according to heat loss
+      ctx.strokeStyle = pct > 25 ? '#ef4444' : (pct > 5 ? '#f59e0b' : '#34d399');
+      ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(112, 115); ctx.lineTo(w - 112, 115); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`Cable R_c = 10 Ω | V = ${v1} kV | I = ${I.toFixed(1)} A`, w / 2, 72);
+      ctx.fillStyle = pct > 15 ? '#fb7185' : '#34d399';
+      ctx.fillText(`Heat Loss P_loss = P²R_c/V² = ${(Ploss / 1000).toFixed(2)} kW (${pct.toFixed(2)}%)`, w / 2, 188);
+      document.getElementById('p3Read').innerHTML =
+        `<span><b>लाइन धारा I:</b> ${I.toFixed(2)} A</span>` +
+        `<span><b>ऊष्मा हानि:</b> ${(Ploss / 1000).toFixed(2)} kW</span>` +
+        `<span><b>दक्षता:</b> ${(100 - pct).toFixed(2)}%</span>`;
+    }
+  }
+
+  // ==================== SIM 4: CELL EMF, V-I & MAX POWER TRANSFER ====================
+  let p4Mode = 0;
+  function setP4Mode(m) {
+    p4Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('p4M' + i).classList.toggle('active', i === m));
+    const s1 = document.getElementById('p4S1'), s2 = document.getElementById('p4S2');
+    if (m < 2) {
+      document.getElementById('p4L1').innerHTML = 'बाह्य प्रतिरोध R (Ω) <span id="p4V1">2.0 Ω</span>';
+      document.getElementById('p4L2').innerHTML = 'आंतरिक प्रतिरोध r (Ω) <span id="p4V2">2.0 Ω</span>';
+      s1.min = 0.2; s1.max = 12; s1.step = 0.2; s1.value = 2;
+      s2.min = 0.5; s2.max = 6; s2.step = 0.5; s2.value = 2;
+    } else {
+      document.getElementById('p4L1').innerHTML = 'सेल 1 EMF ε₁ (r₁=1Ω) <span id="p4V1">4 V</span>';
+      document.getElementById('p4L2').innerHTML = 'सेल 2 EMF ε₂ (r₂=2Ω) <span id="p4V2">10 V</span>';
+      s1.min = 2; s1.max = 16; s1.step = 1; s1.value = 4;
+      s2.min = 2; s2.max = 16; s2.step = 1; s2.value = 10;
+    }
+    playTone(440 + m * 90, 0.09, 'sine');
+    drawP4();
+  }
+  function drawP4() {
+    const p = prepCv('cvP4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const v1 = +document.getElementById('p4S1').value;
+    const v2 = +document.getElementById('p4S2').value;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0a1224'; ctx.fillRect(0, 0, w, h);
+
+    if (p4Mode < 2) {
+      document.getElementById('p4V1').textContent = v1.toFixed(1) + ' Ω';
+      document.getElementById('p4V2').textContent = v2.toFixed(1) + ' Ω';
+      const E = 12, R = v1, r = v2;
+      const I = E / (R + r);
+      const V = p4Mode === 0 ? E - I * r : E + I * r;
+      const Pout = I * I * R, Pmax = (E * E) / (4 * r);
+
+      // Left: 3D Cell box
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]); ctx.strokeRect(24, 52, 148, 96); ctx.setLineDash([]);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Cell (ε=${E}V, r=${r}Ω)`, 98, 44);
+      // Battery symbol inside
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(64, 78); ctx.lineTo(64, 122); ctx.stroke();
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(76, 88); ctx.lineTo(76, 112); ctx.stroke();
+      ctx.fillStyle = '#fb7185'; ctx.fillRect(102, 90, 48, 20);
+      ctx.fillStyle = '#fff'; ctx.fillText(`r=${r}Ω`, 126, 104);
+      // External load R
+      ctx.fillStyle = '#34d399'; ctx.fillRect(58, 178, 82, 24);
+      ctx.fillStyle = '#0f172a'; ctx.fillText(`Load R=${R}Ω`, 99, 194);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(`V = ${V.toFixed(2)} V`, 98, 224);
+
+      // Right: Power vs R curve peaking at R = r
+      const gx = 210, gy = h - 42, gw = w - 234, gh = h - 76;
+      drawArrow(ctx, gx, gy, gx + gw, gy, '#94a3b8', 1.6);
+      drawArrow(ctx, gx, gy, gx, gy - gh, '#94a3b8', 1.6);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'left';
+      ctx.fillText('Load R (Ω) →', gx + gw - 74, gy + 18);
+      ctx.fillText('Power P(R) ↑', gx - 8, gy - gh - 6);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const rr = 0.1 + (i / 60) * 12;
+        const pp = (E * E * rr) / Math.pow(rr + r, 2);
+        const px = gx + (rr / 12) * (gw - 10), py = gy - (pp / Math.max(Pmax, 1)) * (gh - 18);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // Peak marker R = r
+      const mx = gx + (r / 12) * (gw - 10), my = gy - (gh - 18);
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = '#34d399';
+      ctx.beginPath(); ctx.moveTo(mx, gy); ctx.lineTo(mx, my); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#34d399'; ctx.fillText(`Max @ R=r=${r}Ω`, Math.min(w - 92, mx - 24), my - 6);
+      // Current R dot
+      const cx = gx + (R / 12) * (gw - 10), cy = gy - (Pout / Math.max(Pmax, 1)) * (gh - 18);
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+
+      const atMax = Math.abs(R - r) < 0.25;
+      document.getElementById('p4Read').innerHTML =
+        `<span><b>V:</b> ${V.toFixed(2)} V ${p4Mode ? '(V > ε!)' : '(V < ε)'}</span>` +
+        `<span><b>धारा I:</b> ${I.toFixed(2)} A</span>` +
+        `<span><b>शक्ति P:</b> ${Pout.toFixed(1)} W ${atMax ? '🏆 MAX!' : `(Max ${Pmax.toFixed(1)}W)`}</span>`;
+    } else {
+      document.getElementById('p4V1').textContent = v1 + ' V';
+      document.getElementById('p4V2').textContent = v2 + ' V';
+      const r1 = 1, r2 = 2;
+      const Eeq = (v1 * r2 + v2 * r1) / (r1 + r2);
+      const req = (r1 * r2) / (r1 + r2);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+      ctx.strokeRect(70, 56, w - 140, 124);
+      ctx.fillStyle = '#fbbf24'; ctx.fillRect(w / 2 - 75, 42, 150, 28);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Cell 1: ε₁=${v1}V, r₁=1Ω`, w / 2, 60);
+      ctx.fillStyle = '#34d399'; ctx.fillRect(w / 2 - 75, 166, 150, 28);
+      ctx.fillStyle = '#0f172a'; ctx.fillText(`Cell 2: ε₂=${v2}V, r₂=2Ω`, w / 2, 184);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px Plus Jakarta Sans';
+      ctx.fillText(`Equivalent: ε_eq = ${Eeq.toFixed(2)} V   |   r_eq = ${req.toFixed(2)} Ω`, w / 2, 122);
+      document.getElementById('p4Read').innerHTML =
+        `<span><b>ε_eq:</b> ${Eeq.toFixed(2)} V</span><span><b>r_eq:</b> ${req.toFixed(2)} Ω</span><span><b>सूत्र:</b> (ε₁r₂+ε₂r₁)/(r₁+r₂)</span>`;
+    }
+  }
+
+  // ==================== SIM 5: KIRCHHOFF KCL & TWO-LOOP KVL SOLVER ====================
+  let p5Mode = 0;
+  function setP5Mode(m) {
+    p5Mode = m;
+    document.getElementById('p5M0').classList.toggle('active', m === 0);
+    document.getElementById('p5M1').classList.toggle('active', m === 1);
+    document.getElementById('p5L1').innerHTML = m === 0 ? 'बैटरी E₁ (V) <span id="p5V1">12 V</span>' : 'आने वाली धारा I₁ (A) <span id="p5V1">6 A</span>';
+    document.getElementById('p5L2').innerHTML = m === 0 ? 'बैटरी E₂ (V) <span id="p5V2">6 V</span>' : 'आने वाली धारा I₂ (A) <span id="p5V2">4 A</span>';
+    playTone(510, 0.09, 'sine');
+    drawP5();
+  }
+  function resetP5() {
+    document.getElementById('p5S1').value = 12;
+    document.getElementById('p5S2').value = 6;
+    drawP5();
+  }
+  function drawP5() {
+    const p = prepCv('cvP5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const v1 = +document.getElementById('p5S1').value;
+    const v2 = +document.getElementById('p5S2').value;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 0) {
+      document.getElementById('p5V1').textContent = v1 + ' V';
+      document.getElementById('p5V2').textContent = v2 + ' V';
+      const R1 = 2, R2 = 2, R3 = 4;
+      // Nodal potential at top center node (bottom = 0V): (Vx-E1)/R1 + Vx/R3 + (Vx-E2)/R2 = 0
+      const Vx = (v1 / R1 + v2 / R2) / (1 / R1 + 1 / R2 + 1 / R3);
+      const I1 = (v1 - Vx) / R1, I2 = (v2 - Vx) / R2, I3 = Vx / R3;
+      const xL = 62, xM = w / 2, xR = w - 62, yT = 46, yB = h - 48;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.6;
+      ctx.strokeRect(xL, yT, xR - xL, yB - yT);
+      ctx.beginPath(); ctx.moveTo(xM, yT); ctx.lineTo(xM, yB); ctx.stroke();
+
+      // Batteries & Resistors
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(xL - 22, (yT + yB) / 2 - 16, 44, 32);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`E₁=${v1}V`, xL, (yT + yB) / 2 + 4);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(xR - 22, (yT + yB) / 2 - 16, 44, 32);
+      ctx.fillStyle = '#0f172a'; ctx.fillText(`E₂=${v2}V`, xR, (yT + yB) / 2 + 4);
+      ctx.fillStyle = '#fb7185'; ctx.fillRect((xL + xM) / 2 - 22, yT - 10, 44, 20);
+      ctx.fillRect((xM + xR) / 2 - 22, yT - 10, 44, 20);
+      ctx.fillRect(xM - 22, (yT + yB) / 2 - 12, 44, 24);
+      ctx.fillStyle = '#fff';
+      ctx.fillText('R₁=2Ω', (xL + xM) / 2, yT + 4);
+      ctx.fillText('R₂=2Ω', (xM + xR) / 2, yT + 4);
+      ctx.fillText('R₃=4Ω', xM, (yT + yB) / 2 + 4);
+
+      // Live current arrows
+      if (I1 >= 0) drawArrow(ctx, xL + 16, yT - 20, xM - 18, yT - 20, '#34d399', 2.4);
+      else drawArrow(ctx, xM - 18, yT - 20, xL + 16, yT - 20, '#fb7185', 2.4);
+      if (I2 >= 0) drawArrow(ctx, xR - 16, yT - 20, xM + 18, yT - 20, '#34d399', 2.4);
+      else drawArrow(ctx, xM + 18, yT - 20, xR - 16, yT - 20, '#fb7185', 2.4);
+      drawArrow(ctx, xM + 30, yT + 20, xM + 30, yB - 20, '#fbbf24', 2.4);
+
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`I₁ = ${I1.toFixed(2)}A`, (xL + xM) / 2, yT - 26);
+      ctx.fillText(`I₂ = ${I2.toFixed(2)}A`, (xM + xR) / 2, yT - 26);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(`I₃=${I3.toFixed(2)}A`, xM + 62, (yT + yB) / 2 + 4);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`Node V_x = ${Vx.toFixed(2)} V  |  KCL: I₁+I₂ = ${(I1 + I2).toFixed(2)} A = I₃ ✅`, w / 2, h - 14);
+
+      const kvl1 = v1 - I1 * R1 - I3 * R3;
+      document.getElementById('p5Read').innerHTML =
+        `<span><b>I₁ / I₂:</b> ${I1.toFixed(2)}A / ${I2.toFixed(2)}A</span>` +
+        `<span><b>I₃ = I₁+I₂:</b> ${I3.toFixed(2)} A</span>` +
+        `<span><b>Loop-1 ΣΔV:</b> ${Math.abs(kvl1).toFixed(2)} V ✅</span>`;
+    } else {
+      document.getElementById('p5V1').textContent = v1 + ' A';
+      document.getElementById('p5V2').textContent = v2 + ' A';
+      const I3 = Math.round((v1 + v2) * 0.4), I4 = v1 + v2 - I3;
+      const cx = w / 2, cy = h / 2;
+      drawArrow(ctx, cx - 140, cy - 65, cx - 16, cy - 10, '#f59e0b', 4);
+      drawArrow(ctx, cx - 140, cy + 65, cx - 16, cy + 10, '#f59e0b', 4);
+      drawArrow(ctx, cx + 16, cy - 10, cx + 140, cy - 65, '#38bdf8', 4);
+      drawArrow(ctx, cx + 16, cy + 10, cx + 140, cy + 65, '#38bdf8', 4);
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('O', cx, cy + 4);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(`I₁ = +${v1} A (In)`, cx - 110, cy - 72);
+      ctx.fillText(`I₂ = +${v2} A (In)`, cx - 110, cy + 84);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`I₃ = −${I3} A (Out)`, cx + 110, cy - 72);
+      ctx.fillText(`I₄ = −${I4} A (Out)`, cx + 110, cy + 84);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 13px Plus Jakarta Sans';
+      ctx.fillText(`ΣI_in (${v1 + v2} A) = ΣI_out (${I3 + I4} A) ⇒ Charge Conserved ✅`, cx, h - 16);
+      document.getElementById('p5Read').innerHTML =
+        `<span><b>ΣI_in:</b> ${v1 + v2} A</span><span><b>ΣI_out:</b> ${I3 + I4} A</span><span><b>ΣI:</b> 0.00 A ✅</span>`;
+    }
+  }
+
+  // ==================== SIM 6: WHEATSTONE & METER BRIDGE JOCKEY LAB ====================
+  let p6Mode = 0, p6WasNull = false;
+  const P6_UNKNOWN_R = 8; // Hidden unknown R = 8 Ω
+  function setP6Mode(m) {
+    p6Mode = m;
+    document.getElementById('p6M0').classList.toggle('active', m === 0);
+    document.getElementById('p6M1').classList.toggle('active', m === 1);
+    const s1 = document.getElementById('p6S1'), s2 = document.getElementById('p6S2');
+    if (m === 0) {
+      document.getElementById('p6L1').innerHTML = 'जॉकी स्थिति l (cm) <span id="p6V1">50.0 cm</span>';
+      document.getElementById('p6L2').innerHTML = 'प्रतिरोध बॉक्स S (Ω) <span id="p6V2">12 Ω</span>';
+      s1.min = 5; s1.max = 95; s1.step = 0.5; s1.value = 50;
+      s2.min = 2; s2.max = 24; s2.step = 1; s2.value = 12;
+    } else {
+      document.getElementById('p6L1').innerHTML = 'भुजा P (Q=6Ω, R=4Ω) <span id="p6V1">6 Ω</span>';
+      document.getElementById('p6L2').innerHTML = 'भुजा S (Ω) <span id="p6V2">4 Ω</span>';
+      s1.min = 2; s1.max = 18; s1.step = 1; s1.value = 6;
+      s2.min = 2; s2.max = 18; s2.step = 1; s2.value = 4;
+    }
+    drawP6(false);
+  }
+  function autoNullP6() {
+    const S = +document.getElementById('p6S2').value;
+    if (p6Mode === 0) {
+      const lNull = (100 * P6_UNKNOWN_R) / (P6_UNKNOWN_R + S);
+      document.getElementById('p6S1').value = (Math.round(lNull * 2) / 2).toFixed(1);
+    } else {
+      // Balance P/6 = 4/S => P = 24/S
+      document.getElementById('p6S1').value = Math.max(2, Math.min(18, Math.round(24 / S)));
+    }
+    drawP6(true);
+  }
+  function drawP6(fromUser) {
+    const p = prepCv('cvP6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const v1 = +document.getElementById('p6S1').value;
+    const v2 = +document.getElementById('p6S2').value;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#091224'; ctx.fillRect(0, 0, w, h);
+
+    if (p6Mode === 0) {
+      document.getElementById('p6V1').textContent = v1.toFixed(1) + ' cm';
+      document.getElementById('p6V2').textContent = v2 + ' Ω';
+      const lNull = (100 * P6_UNKNOWN_R) / (P6_UNKNOWN_R + v2);
+      const diff = v1 - lNull;
+      const isNull = Math.abs(diff) <= 0.7;
+      if (isNull && !p6WasNull && fromUser) playTone(880, 0.18, 'sine');
+      p6WasNull = isNull;
+
+      // Wooden Meter Bridge Board
+      const bx = 36, bw = w - 72, by = 132, bh = 72;
+      ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.stroke();
+      // Copper strips
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(bx + 8, by + 8, 22, 42);
+      ctx.fillRect(bx + bw - 30, by + 8, 22, 42);
+      ctx.fillRect(bx + bw / 2 - 42, by + 8, 84, 14);
+      // 100 cm wire
+      const wx1 = bx + 20, wx2 = bx + bw - 20, wy = by + 54;
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(wx1, wy); ctx.lineTo(wx2, wy); ctx.stroke();
+      // Jockey position
+      const jx = wx1 + (v1 / 100) * (wx2 - wx1);
+      ctx.fillStyle = isNull ? '#34d399' : '#fbbf24';
+      ctx.beginPath(); ctx.moveTo(jx, wy - 2); ctx.lineTo(jx - 8, wy - 20); ctx.lineTo(jx + 8, wy - 20); ctx.closePath(); ctx.fill();
+      // Top gaps: R (left), G (center), S (right)
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(bx + 62, 62, 68, 24);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`R = ${P6_UNKNOWN_R}Ω`, bx + 96, 78);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx + bw - 130, 62, 68, 24);
+      ctx.fillStyle = '#0f172a'; ctx.fillText(`S = ${v2}Ω`, bx + bw - 96, 78);
+
+      // Galvanometer dial
+      const gx = w / 2, gy = 68;
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = isNull ? '#34d399' : '#f59e0b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(gx, gy, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const ang = -Math.PI / 2 + Math.max(-0.9, Math.min(0.9, diff * 0.045));
+      ctx.strokeStyle = isNull ? '#34d399' : '#fb7185'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(gx, gy + 8); ctx.lineTo(gx + 22 * Math.cos(ang), gy + 8 + 22 * Math.sin(ang)); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillText('G', gx, gy + 22);
+      // Wire from G to Jockey
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(gx, gy + 28); ctx.lineTo(jx, wy - 20); ctx.stroke();
+
+      ctx.fillStyle = isNull ? '#34d399' : '#fbbf24'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(isNull ? `🎯 NULL POINT! I_g = 0 @ l = ${v1.toFixed(1)} cm ⇒ R = S·l/(100−l) = ${(v2 * v1 / (100 - v1)).toFixed(2)} Ω` : `l = ${v1.toFixed(1)} cm | (100−l) = ${(100 - v1).toFixed(1)} cm | Slide Jockey to Null!`, w / 2, 24);
+
+      document.getElementById('p6Read').innerHTML =
+        `<span><b>l / (100−l):</b> ${v1.toFixed(1)} / ${(100 - v1).toFixed(1)} cm</span>` +
+        `<span><b>I_g:</b> ${isNull ? '0.00 (NULL ✅)' : (diff > 0 ? 'Right →' : '← Left')}</span>` +
+        `<span><b>R = S·l/(100−l):</b> ${(v2 * v1 / (100 - v1)).toFixed(2)} Ω</span>`;
+    } else {
+      document.getElementById('p6V1').textContent = v1 + ' Ω';
+      document.getElementById('p6V2').textContent = v2 + ' Ω';
+      const P = v1, Q = 6, R = 4, S = v2;
+      const diff = P * S - Q * R;
+      const bal = Math.abs(diff) < 0.01;
+      const cx = w / 2, cy = h / 2;
+      ctx.strokeStyle = bal ? '#34d399' : '#38bdf8'; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - 120, cy); ctx.lineTo(cx, cy - 72); ctx.lineTo(cx + 120, cy); ctx.lineTo(cx, cy + 72); ctx.closePath();
+      ctx.stroke();
+      ctx.strokeStyle = bal ? '#34d399' : '#fb7185';
+      ctx.beginPath(); ctx.moveTo(cx, cy - 72); ctx.lineTo(cx, cy + 72); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cx, cy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(bal ? 'G=0' : 'G≠0', cx, cy + 4);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(`P=${P}Ω`, cx - 74, cy - 42); ctx.fillText(`Q=${Q}Ω`, cx + 74, cy - 42);
+      ctx.fillText(`R=${R}Ω`, cx - 74, cy + 52); ctx.fillText(`S=${S}Ω`, cx + 74, cy + 52);
+      ctx.fillStyle = bal ? '#34d399' : '#fb7185';
+      ctx.fillText(bal ? '✅ BALANCED! P/Q = R/S ⇒ I_g = 0' : `Unbalanced: P·S (${P * S}) ≠ Q·R (${Q * R})`, cx, 24);
+      document.getElementById('p6Read').innerHTML =
+        `<span><b>P/Q:</b> ${(P / Q).toFixed(2)}</span><span><b>R/S:</b> ${(R / S).toFixed(2)}</span><span><b>स्थिति:</b> ${bal ? 'Balanced (I_g=0) ✅' : 'Unbalanced'}</span>`;
+    }
+  }
+
+  // ==================== SIM 7 (SLIDE 8): 3D CUBE, POTENTIOMETER & INFINITE LADDER ====================
+  let p8Mode = 0;
+  function setP8Mode(m) {
+    p8Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('p8M' + i).classList.toggle('active', i === m));
+    const s1 = document.getElementById('p8S1'), s2 = document.getElementById('p8S2');
+    if (m === 0) {
+      document.getElementById('p8L1').innerHTML = 'प्रत्येक भुजा R (Ω) <span id="p8V1">12 Ω</span>';
+      document.getElementById('p8L2').innerHTML = 'विकर्ण मोड (1:Body 2:Face 3:Edge) <span id="p8V2">Body</span>';
+      s1.min = 2; s1.max = 24; s1.step = 1; s1.value = 12;
+      s2.min = 1; s2.max = 3; s2.step = 1; s2.value = 1;
+    } else if (m === 1) {
+      document.getElementById('p8L1').innerHTML = 'खुली लंबाई l₁ (cm) <span id="p8V1">75 cm</span>';
+      document.getElementById('p8L2').innerHTML = 'शंट R=5Ω पर l₂ (cm) <span id="p8V2">60 cm</span>';
+      s1.min = 40; s1.max = 95; s1.step = 1; s1.value = 75;
+      s2.min = 20; s2.max = 90; s2.step = 1; s2.value = 60;
+    } else {
+      document.getElementById('p8L1').innerHTML = 'सीढ़ी प्रतिरोध R (Ω) <span id="p8V1">10 Ω</span>';
+      document.getElementById('p8L2').innerHTML = 'वोल्टेज V (V) <span id="p8V2">12 V</span>';
+      s1.min = 2; s1.max = 30; s1.step = 2; s1.value = 10;
+      s2.min = 4; s2.max = 24; s2.step = 2; s2.value = 12;
+    }
+    drawP8();
+  }
+  function drawP8() {
+    const p = prepCv('cvP8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const v1 = +document.getElementById('p8S1').value;
+    const v2 = +document.getElementById('p8S2').value;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2 + 6;
+
+    if (p8Mode === 0) {
+      document.getElementById('p8V1').textContent = v1 + ' Ω';
+      const names = ['', 'Body (5R/6)', 'Face (3R/4)', 'Edge (7R/12)'];
+      const mults = [0, 5 / 6, 3 / 4, 7 / 12];
+      document.getElementById('p8V2').textContent = names[v2];
+      const Req = v1 * mults[v2];
+      // Draw 3D Wireframe Cube
+      const s = 46, dx = 28, dy = -22;
+      const f = [[cx - s, cy - s + 16], [cx + s, cy - s + 16], [cx + s, cy + s + 16], [cx - s, cy + s + 16]];
+      const b = f.map(pt => [pt[0] + dx, pt[1] + dy]);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath(); ctx.moveTo(...f[i]); ctx.lineTo(...f[(i + 1) % 4]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(...b[i]); ctx.lineTo(...b[(i + 1) % 4]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(...f[i]); ctx.lineTo(...b[i]); ctx.stroke();
+      }
+      const pA = f[3];
+      const pB = v2 === 1 ? b[1] : (v2 === 2 ? f[1] : f[2]);
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(pA[0], pA[1], 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(pB[0], pB[1], 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`12-Resistor Cube (${names[v2]}): R_eq = ${Req.toFixed(2)} Ω`, cx, 24);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>मोड:</b> ${names[v2]}</span><span><b>प्रत्येक भुजा:</b> ${v1} Ω</span><span><b>R_eq:</b> ${Req.toFixed(2)} Ω</span>`;
+    } else if (p8Mode === 1) {
+      const l1 = v1, l2 = Math.min(v1 - 1, v2);
+      document.getElementById('p8V1').textContent = l1 + ' cm';
+      document.getElementById('p8V2').textContent = l2 + ' cm';
+      const rInt = 5 * (l1 / l2 - 1);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(w - 40, cy); ctx.stroke();
+      const x1 = 40 + (l1 / 100) * (w - 80), x2 = 40 + (l2 / 100) * (w - 80);
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x1, cy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(x2, cy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`l₁ = ${l1} cm (Open)`, x1, cy - 16);
+      ctx.fillText(`l₂ = ${l2} cm (R=5Ω)`, x2, cy + 24);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(`r = R (l₁/l₂ − 1) = 5 × (${l1}/${l2} − 1) = ${rInt.toFixed(2)} Ω`, cx, 28);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>l₁ / l₂:</b> ${l1} / ${l2} cm</span><span><b>R:</b> 5 Ω</span><span><b>आंतरिक r:</b> ${rInt.toFixed(2)} Ω</span>`;
+    } else {
+      document.getElementById('p8V1').textContent = v1 + ' Ω';
+      document.getElementById('p8V2').textContent = v2 + ' V';
+      const Req = v1 * (1 + Math.sqrt(5)) / 2;
+      const I = v2 / Req;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+      for (let i = 0; i < 4; i++) {
+        const x = 54 + i * 74;
+        ctx.strokeRect(x, cy - 34, 74, 68);
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(`${v1}Ω`, x + 37, cy - 40);
+        ctx.fillText(`${v1}Ω`, x + 74, cy + 4);
+      }
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Infinite Ladder: R_eq = R(1+√5)/2 ≈ 1.618 R = ${Req.toFixed(2)} Ω`, cx, 26);
+      document.getElementById('p8Read').innerHTML =
+        `<span><b>R_eq:</b> ${Req.toFixed(2)} Ω</span><span><b>बैटरी धारा I:</b> ${I.toFixed(2)} A</span><span><b>गोल्डन अनुपात:</b> 1.618 R</span>`;
+    }
+  }
+
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    if (window.currentSlide === 0) drawP1(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BIHAR BOARD 12th + NEET MCQs ====================
+  const c12Ch3QuizData = [
+    { q: "किरचॉफ का प्रथम नियम (संधि नियम, ΣI = 0) किस संरक्षण सिद्धांत पर आधारित है? [Bihar Board Most VVI]", opts: ["ऊर्जा संरक्षण", "आवेश संरक्षण", "संवेग संरक्षण", "द्रव्यमान संरक्षण"], ans: 1, exp: "संधि पर कोई आवेश संचित नहीं होता, अतः KCL (ΣI = 0) आवेश संरक्षण पर आधारित है!" },
+    { q: "किरचॉफ का द्वितीय नियम (पाश नियम, ΣΔV = 0) किस संरक्षण सिद्धांत से संबंधित है? [Bihar Board Most VVI]", opts: ["आवेश संरक्षण", "ऊर्जा संरक्षण", "कोणीय संवेग संरक्षण", "द्रव्यमान संरक्षण"], ans: 1, exp: "बंद पाश में कुल विद्युत कार्य शून्य होने से KVL ऊर्जा संरक्षण का परिणाम है।" },
+    { q: "व्हीटस्टोन सेतु (Wheatstone Bridge) का उपयोग किसे मापने में किया जाता है? [Board VVI]", opts: ["केवल उच्च प्रतिरोध", "केवल निम्न प्रतिरोध", "उच्च एवं निम्न दोनों प्रतिरोध", "विभवांतर"], ans: 2, exp: "संतुलित व्हीटस्टोन सेतु (P/Q = R/S) द्वारा उच्च व निम्न अज्ञात प्रतिरोधों का सटीक मापन किया जाता है।" },
+    { q: "धातु के चालक में मुक्त इलेक्ट्रॉनों के अपवाह वेग (Drift Velocity v_d) की कोटि होती है:", opts: ["10⁸ m/s", "10⁵ m/s", "10⁻⁴ m/s", "10⁻¹⁴ m/s"], ans: 2, exp: "तापीय वेग ~10⁵ m/s होता है, जबकि बाह्य क्षेत्र में अपवाह वेग v_d ≈ 10⁻⁴ m/s (0.1 mm/s) होता है!" },
+    { q: "ताप बढ़ाने पर अर्धचालक (Semiconductor — Si, Ge) का प्रतिरोध व प्रतिरोधकता: [Board/NEET VVI]", opts: ["बढ़ती है", "घटती है", "अपरिवर्तित रहती है", "पहले बढ़कर घटती है"], ans: 1, exp: "अर्धचालकों का ताप गुणांक α ऋणात्मक होता है; ताप बढ़ने से मुक्त आवेश वाहक n तेज़ी से बढ़ते हैं ⇒ प्रतिरोध घटता है।" },
+    { q: "यदि किसी तार को खींचकर उसकी लंबाई दोगुनी (2L) कर दी जाए, तो उसका नया प्रतिरोध कितना गुना हो जाएगा? [NEET/Board VVI]", opts: ["2 गुना", "4 गुना", "8 गुना", "आधा"], ans: 1, exp: "समान आयतन पर तार खींचने से R' = n²R = 2²R = 4R (जबकि प्रतिरोधकता ρ वही रहती है)।" },
+    { q: "विद्युत वाहक बल (EMF) की SI इकाई (Unit) होती है: [Bihar Board VVI]", opts: ["न्यूटन (N)", "जूल (J)", "वोल्ट (V)", "ऐम्पियर (A)"], ans: 2, exp: "EMF कोई बल नहीं बल्कि प्रति एकांक आवेश कार्य (W/q) है — इसका SI मात्रक वोल्ट (J/C) होता है।" },
+    { q: "आवेशन (Charging) के दौरान किसी सेल का टर्मिनल विभवांतर V उसके EMF (ε) की तुलना में होता है:", opts: ["V = ε", "V < ε (ε − Ir)", "V > ε (ε + Ir)", "V = 0"], ans: 2, exp: "चार्जिंग में धारा धनात्मक टर्मिनल के भीतर जाती है, जिससे टर्मिनल वोल्टता V = ε + Ir > ε हो जाती है।" },
+    { q: "220 V पर 60 W और 100 W के दो बल्बों को श्रेणीक्रम (Series) में जोड़ने पर कौन अधिक चमकेगा? [NEET VVI]", opts: ["100 W वाला बल्ब", "60 W वाला बल्ब", "दोनों बराबर चमकेंगे", "दोनों नहीं जलेंगे"], ans: 1, exp: "R = V²/P ⇒ 60 W बल्ब का प्रतिरोध अधिक है। श्रेणीक्रम में I समान होने से P = I²R के अनुसार 60 W अधिक चमकेगा!" },
+    { q: "गतिशीलता (Mobility μ = v_d / E) का SI मात्रक है:", opts: ["m² V⁻¹ s⁻¹", "V m⁻¹ s⁻¹", "A m⁻²", "Ω · m"], ans: 0, exp: "μ = v_d / E = (m/s) / (V/m) = m² V⁻¹ s⁻¹।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(updP1, 40);
+    if (idx === 1) setTimeout(drawP2, 40);
+    if (idx === 2) setTimeout(drawP3, 40);
+    if (idx === 3) setTimeout(drawP4, 40);
+    if (idx === 4) setTimeout(drawP5, 40);
+    if (idx === 5) setTimeout(() => drawP6(false), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  updP1();
+  drawP2();
+  drawP3();
+  drawP4();
+  drawP5();
+  drawP6(false);
+  drawP8();
+  buildQuiz('c12Ch3Quiz', c12Ch3QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

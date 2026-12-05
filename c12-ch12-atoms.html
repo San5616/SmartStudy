@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 12: परमाणु (Atoms) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 4px 6px; text-align: center;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.16); color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#f59e0b">⚛️ परमाणु (Atoms — 3D Quantum Studio)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: RUTHERFORD ALPHA-SCATTERING, r0 & IMPACT PARAMETER ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: रदरफोर्ड व α-प्रकीर्णन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: थॉमसन मॉडल, रदरफोर्ड α-कण प्रकीर्णन प्रयोग, निकटतम पहुँच दूरी (r₀) व संघट्ट प्राचल (b)</h2>
+        <div class="en-sub">Thomson Model • Geiger–Marsden Gold Foil Experiment • Distance of Closest Approach r₀ • Impact Parameter b</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: परमाणु ≈ 10⁻¹⁰ m | नाभिक ≈ 10⁻¹⁵ m | N(θ) ∝ 1 / sin⁴(θ/2)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.1 थॉमसन का प्लम-पुडिंग मॉडल (1898) तथा उसकी विफलता के कारण" data-subtopic-id="c12_12_1">
+            <span class="box-tag">🍉 थॉमसन मॉडल बनाम रदरफोर्ड प्रयोग (1911) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>थॉमसन मॉडल (1898):</strong> परमाणु को धनावेशित गोला माना गया जिसमें इलेक्ट्रॉन तरबूज के बीज की तरह धँसे हैं। यह <strong>बड़े कोण पर α-प्रकीर्णन</strong> व <strong>रेखा स्पेक्ट्रम</strong> समझाने में विफल रहा।</li>
+              <li><strong>गाइगर–मार्सडन प्रयोग (1911):</strong> रेडियोएक्टिव स्रोत <strong>Bi-214</strong> से <strong>5.5 MeV</strong> के α-कण (He²⁺) को <strong>2.1 × 10⁻⁷ m</strong> पतली सोने की पन्नी पर डाला गया और घूर्णनशील <strong>ZnS पर्दे</strong> पर चमक (Scintillation) गिनी गई।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card"><strong>99.86% सीधे पार</strong>θ &lt; 1° ⇒ परमाणु का अधिकांश भाग खाली!</div>
+              <div class="v-card"><strong>~0.14% विक्षेपित</strong>θ &gt; 1° ⇒ छोटा धनावेशित नाभिक प्रतिकर्षित करता है</div>
+              <div class="v-card"><strong>8000 में से 1 (180°)</strong>पूरा द्रव्यमान व धनावेश 10⁻¹⁵ m नाभिक में केंद्रित!</div>
+            </div>
+            <div class="en-block">Thomson's plum-pudding model failed to explain large-angle α-scattering and atomic line spectra. Geiger &amp; Marsden bombarded a thin gold foil (2.1×10⁻⁷ m) with 5.5 MeV α-particles from Bi-214 and observed scintillations on a ZnS screen, proving the existence of a tiny, dense, positively charged nucleus (~10⁻¹⁵ m).</div>
+          </div>
+
+          <div class="box" data-subtopic="12.2 गाइगर–मार्सडन / रदरफोर्ड α-कण प्रकीर्णन प्रयोग: प्रेक्षण, निष्कर्ष व 1/sin⁴(θ/2) नियम" data-subtopic-id="c12_12_2">
+            <span class="box-tag">📐 प्रकीर्णन नियम व नाभिक का आकार — 3-Mark VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रकीर्णन कोण वितरण:</strong> θ कोण पर प्रकीर्णित α-कणों की संख्या <strong>N(θ) ∝ 1 / sin⁴(θ/2)</strong> तथा <strong>N(θ) ∝ Z² / K²</strong> होती है।</li>
+              <li><strong>परमाणु बनाम नाभिक आकार:</strong> परमाणु की त्रिज्या <strong>~10⁻¹⁰ m (1 Å)</strong> तथा नाभिक की त्रिज्या <strong>~10⁻¹⁵ m (1 fm)</strong> होती है — अर्थात् परमाणु नाभिक से <strong>10⁵ गुना बड़ा</strong> है!</li>
+              <li><strong>क्यों सोना (Gold) ही चुना?</strong> (1) सबसे अधिक आघातवर्ध्य (अति-पतली पन्नी संभव), (2) उच्च परमाणु क्रमांक <strong>Z = 79</strong> ⇒ प्रबल कूलॉम प्रतिकर्षण!</li>
+            </ul>
+            <div class="formula-box">N(θ) ∝ 1 / sin⁴(θ/2) &nbsp;|&nbsp; R_atom / R_nucleus ≈ 10⁵</div>
+            <div class="en-block">The number of scattered α-particles obeys N(θ) ∝ 1 / sin⁴(θ/2). Gold was chosen for extreme malleability and high atomic number (Z = 79). Atomic radius (~10⁻¹⁰ m) is about 10⁵ times larger than nuclear radius (~10⁻¹⁵ m).</div>
+          </div>
+
+          <div class="box" data-subtopic="12.3 निकटतम पहुँच की दूरी (r₀ = 2Ze²/4πε₀K) तथा संघट्ट प्राचल (Impact Parameter b)" data-subtopic-id="c12_12_3">
+            <span class="box-tag">🎯 निकटतम पहुँच दूरी (r₀) व संघट्ट प्राचल (b) — 3-Mark Most VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>निकटतम पहुँच दूरी (r₀):</strong> सम्मुख टक्कर (Head-on, θ = 180°) में वह न्यूनतम दूरी जहाँ α-कण क्षणभर रुककर लौटता है। ऊर्जा संरक्षण से <strong>K = U = (1/4πε₀)·(2Ze² / r₀)</strong>।</li>
+              <li><strong>संघट्ट प्राचल (Impact Parameter, b):</strong> α-कण के प्रारंभिक वेग सदिश से नाभिक के केंद्र तक की <strong>लंबवत दूरी</strong> को b कहते हैं।</li>
+              <li><strong>विशेष स्थितियाँ:</strong> <strong>b = 0 ⇒ θ = 180°</strong> (सीधे वापस लौटना!) तथा <strong>b बहुत बड़ा ⇒ θ ≈ 0°</strong> (बिना विचलित हुए सीधा निकलना)।</li>
+            </ul>
+            <div class="formula-box">r₀ = (1/4πε₀) · (2Ze² / K) &nbsp;|&nbsp; b = (Ze² cot(θ/2)) / (4πε₀ K)</div>
+            <div class="tip-pill"><strong>🔥 NEET Trap:</strong> r₀ वास्तव में <strong>नाभिक की त्रिज्या की ऊपरी सीमा (Upper Limit)</strong> देता है — यदि K दोगुना करें तो r₀ <strong>आधा</strong> हो जाता है!</div>
+            <div class="en-block">At distance of closest approach r₀ (head-on collision, b = 0, θ = 180°), initial kinetic energy K converts completely into electrostatic potential energy: r₀ = 2kZe²/K. Impact parameter b = (kZe² cot(θ/2))/K is the perpendicular distance of the initial velocity vector from the nuclear centre.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 गृहकार्य (Class 1):</strong>
+            (1) यदि α-कण की गतिज ऊर्जा 4 गुना कर दी जाए तो r₀ कितना गुना होगा?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">चूँकि r₀ ∝ 1/K, अतः गतिज ऊर्जा 4 गुना करने पर निकटतम पहुँच दूरी r₀ <strong>एक-चौथाई (r₀/4)</strong> हो जाएगी!</div>
+            (2) b = 0 के लिए प्रकीर्णन कोण θ कितना होता है?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">cot(θ/2) = 0 ⇒ θ/2 = 90° ⇒ <strong>θ = 180°</strong> (α-कण ठीक अपने पथ पर वापस लौट आता है)।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-title">🎯 3D Rutherford Gold-Foil α-Scattering &amp; Impact Parameter Studio</div>
+          <canvas id="p1Canvas" width="540" height="320" style="cursor:pointer" title="क्लिक कर नया α-कण दागें!"></canvas>
+          <div class="preset-row">
+            <button class="pbtn" onclick="setP1Preset('beam')">🔥 Full α-Beam</button>
+            <button class="pbtn" onclick="setP1Preset('headon')">🎯 Head-On (b=0 → 180°)</button>
+            <button class="pbtn" onclick="setP1Preset('single')">📐 Single Ray (b-Test)</button>
+            <button class="pbtn" id="p1SlowBtn" onclick="toggleP1Slow()">🐢 Slow-Mo</button>
+            <button class="pbtn" id="p1PlayBtn" onclick="toggleP1Play()">⏸ Pause</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-item"><label>α-कण ऊर्जा K (MeV) <b id="p1KLbl">5.5 MeV</b></label><input type="range" id="p1K" min="2" max="12" step="0.5" value="5.5" oninput="drawP1(0)"></div>
+            <div class="ctrl-item"><label>लक्ष्य नाभिक Z <b id="p1ZLbl">Au (79)</b></label><input type="range" id="p1Z" min="13" max="92" step="1" value="79" oninput="drawP1(0)"></div>
+            <div class="ctrl-item"><label>संघट्ट प्राचल b (fm) <b id="p1BLbl">30 fm</b></label><input type="range" id="p1B" min="0" max="120" step="2" value="30" oninput="drawP1(0)"></div>
+          </div>
+          <div class="readout" id="p1Out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: RUTHERFORD LIMITATIONS & BOHR POSTULATES ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: बोर मॉडल व त्रिज्या/वेग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: रदरफोर्ड की सीमाएँ, नील्स बोर के तीनों अभिगृहीत तथा कक्षा की त्रिज्या (rₙ) व वेग (vₙ)</h2>
+        <div class="en-sub">Rutherford Collapse (10⁻⁸ s) • Bohr's 3 Postulates (5-Mark) • Derivation of rₙ = 0.529 n²/Z Å &amp; vₙ = cZ/137n</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1: L = nh/2π | rₙ ∝ n²/Z | vₙ ∝ Z/n | a₀ = 0.529 Å</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.4 रदरफोर्ड मॉडल की दो प्रमुख सीमाएँ (10⁻⁸ s सर्पिल पतन व सतत स्पेक्ट्रम त्रुटि)" data-subtopic-id="c12_12_4">
+            <span class="box-tag">⚠️ रदरफोर्ड परमाणु मॉडल की 2 प्रमुख विफलताएँ — 2-Mark VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. परमाणु का स्थायित्व (Stability Failure):</strong> मैक्सवेल के अनुसार वृत्तीय कक्षा में घूमता त्वरित इलेक्ट्रॉन लगातार EM विकिरण उत्सर्जित करेगा ⇒ ऊर्जा घटकर <strong>~10⁻⁸ सेकंड</strong> में सर्पिल पथ से नाभिक में गिर जाना चाहिए, पर वास्तविक परमाणु स्थायी है!</li>
+              <li><strong>2. सतत बनाम रेखा स्पेक्ट्रम:</strong> लगातार घटती त्रिज्या से <strong>सतत (Continuous)</strong> स्पेक्ट्रम मिलना चाहिए था, जबकि हाइड्रोजन केवल स्पष्ट <strong>विविक्त रेखा (Discrete Line)</strong> स्पेक्ट्रम देता है!</li>
+            </ul>
+            <div class="en-block">Rutherford's model could not explain (1) atomic stability — an accelerating electron should radiate EM waves and spiral into the nucleus in ~10⁻⁸ s, and (2) why atoms emit discrete line spectra instead of continuous spectra.</div>
+          </div>
+
+          <div class="box" data-subtopic="12.5 नील्स बोर के तीनों अभिगृहीत (स्थिर कक्षा, L = nh/2π, hν = E_i − E_f) — 5-Mark VVI" data-subtopic-id="c12_12_5">
+            <span class="box-tag">🏆 नील्स बोर के तीनों अभिगृहीत (1913) — 5-Mark #1 Most VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अभिगृहीत-1 (स्थायी कक्षाएँ):</strong> इलेक्ट्रॉन नाभिक के चारों ओर कुछ निश्चित <strong>स्थायी कक्षाओं (Stationary Orbits)</strong> में बिना ऊर्जा विकिरित किए घूम सकता है। आवश्यक अभिकेंद्र बल कूलॉम आकर्षण से मिलता है: <strong>mv²/r = kZe²/r²</strong>।</li>
+              <li><strong>अभिगृहीत-2 (कोणीय संवेग क्वांटमीकरण):</strong> केवल वे कक्षाएँ अनुमत हैं जिनमें इलेक्ट्रॉन का कोणीय संवेग <strong>h/2π का पूर्ण गुणज</strong> हो: <strong>L = mvr = nh / 2π</strong> (n = 1, 2, 3...)।</li>
+              <li><strong>अभिगृहीत-3 (आवृत्ति प्रतिबंध):</strong> जब इलेक्ट्रॉन उच्च कक्षा Eᵢ से निम्न कक्षा E_f में कूदता है, तो ठीक ऊर्जा अंतर के बराबर एक फोटॉन उत्सर्जित होता है: <strong>hν = Eᵢ − E_f</strong>।</li>
+            </ul>
+            <div class="formula-box">mv²/r = (1/4πε₀)(Ze²/r²) &nbsp;|&nbsp; L = mvr = nh / 2π &nbsp;|&nbsp; hν = Eᵢ − E_f</div>
+            <div class="en-block">Bohr's 3 Postulates: (1) Electrons revolve in discrete non-radiating stationary orbits where electrostatic attraction supplies centripetal force. (2) Angular momentum is quantized: L = mvr = nh/(2π). (3) A photon of energy hν = Eᵢ − E_f is emitted/absorbed during transition between orbits.</div>
+          </div>
+
+          <div class="box" data-subtopic="12.6 बोर त्रिज्या (r_n = 0.529 n²/Z Å) तथा कक्षीय वेग (v_n = cZ/137n) की व्युत्पत्ति" data-subtopic-id="c12_12_6">
+            <span class="box-tag">📏 n-वीं कक्षा की त्रिज्या (rₙ) व वेग (vₙ) — 5-Mark Derivation <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>त्रिज्या सूत्र:</strong> v = nh/(2πmr) को mv²/r = kZe²/r² में रखने पर <strong>rₙ = ε₀h²n² / (πmZe²) = 0.529 × (n² / Z) Å</strong>। हाइड्रोजन की प्रथम बोर त्रिज्या <strong>a₀ = 0.529 Å = 5.29 × 10⁻¹¹ m</strong>।</li>
+              <li><strong>त्रिज्या अनुपात:</strong> हाइड्रोजन कक्षाओं की त्रिज्याएँ <strong>r₁ : r₂ : r₃ : r₄ = 1 : 4 : 9 : 16</strong> (n² के अनुपात में तेजी से बढ़ती हैं!)।</li>
+              <li><strong>कक्षीय वेग:</strong> <strong>vₙ = (e² / 2ε₀h)·(Z/n) = 2.18 × 10⁶ × (Z/n) m/s = (c / 137)·(Z/n)</strong>। यहाँ <strong>α = 1/137</strong> सूक्ष्म-संरचना नियतांक (Fine Structure Constant) है।</li>
+            </ul>
+            <div class="formula-box">rₙ = 0.529 (n² / Z) Å &nbsp;|&nbsp; vₙ = 2.18 × 10⁶ (Z / n) m/s = (c/137)(Z/n)</div>
+            <div class="en-block">Solving Bohr's force and angular momentum equations yields rₙ = 0.529 n²/Z Å (radii grow as 1:4:9:16) and orbital speed vₙ = 2.18×10⁶ (Z/n) m/s = (c/137)(Z/n), where 1/137 is the fine-structure constant.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 गृहकार्य (Class 2):</strong>
+            (1) हाइड्रोजन की तीसरी कक्षा (n = 3) की त्रिज्या व वेग कितना होगा?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">r₃ = 0.529 × 3² = <strong>4.761 Å</strong> तथा v₃ = (2.18 × 10⁶) / 3 = <strong>7.27 × 10⁵ m/s</strong>।</div>
+            (2) n = 2 से n = 1 में कूदने पर कोणीय संवेग में कितना परिवर्तन होता है?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">ΔL = (2 − 1) h / 2π = <strong>h / 2π = 1.05 × 10⁻³⁴ J·s</strong> (हर 1 कक्षा बदलने पर h/2π का बदलाव!)।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-title">⚛️ 3D Bohr Quantized Orbits vs Rutherford Spiral Collapse</div>
+          <canvas id="p2Canvas" width="540" height="320"></canvas>
+          <div class="preset-row">
+            <button class="pbtn" onclick="setP2Mode('bohr')">⚛️ Bohr 3D Orbits</button>
+            <button class="pbtn" onclick="setP2Mode('collapse')">💥 Rutherford Collapse!</button>
+            <button class="pbtn" onclick="triggerP2Jump()">⚡ Jump n → 1 (Emit!)</button>
+            <button class="pbtn" id="p2PlayBtn" onclick="toggleP2Play()">⏸ Pause</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-item"><label>कक्षा संख्या n <b id="p2NLbl">n = 3 (M)</b></label><input type="range" id="p2N" min="1" max="5" step="1" value="3" oninput="drawP2(0)"></div>
+            <div class="ctrl-item"><label>आयन परमाणु क्रमांक Z <b id="p2ZLbl">H (Z=1)</b></label><input type="range" id="p2Z" min="1" max="3" step="1" value="1" oninput="drawP2(0)"></div>
+            <div class="ctrl-item"><label>3D झुकाव कोण <b id="p2TiltLbl">52°</b></label><input type="range" id="p2Tilt" min="15" max="78" step="1" value="52" oninput="drawP2(0)"></div>
+          </div>
+          <div class="readout" id="p2Out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ENERGY LEVELS, K/U/E RELATIONS, EXCITATION & IONISATION ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: ऊर्जा, K-U-E व आयनन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: बोर कक्षा में कुल ऊर्जा (Eₙ), K–U–E संबंध तथा उत्तेजन व आयनन विभव</h2>
+        <div class="en-sub">Total Energy Eₙ = −13.6 Z²/n² eV • Relation K = −E = −U/2 • Excitation vs Ionisation Energy &amp; Potential</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: Eₙ = −13.6 Z²/n² eV | K = −E = −U/2 | E₁ = −13.6, E₂ = −3.40, E₃ = −1.51</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.7 n-वीं कक्षा में गतिज ऊर्जा (K), स्थितिज ऊर्जा (U) व कुल ऊर्जा (E_n = −13.6 Z²/n² eV) — 5-Mark" data-subtopic-id="c12_12_7">
+            <span class="box-tag">⚡ बोर कक्षा की ऊर्जा व्युत्पत्ति — 5-Mark Most VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>गतिज ऊर्जा (K):</strong> K = ½mv² = <strong>+ (1/8πε₀)·(Ze² / r)</strong> = <strong>+13.6 (Z² / n²) eV</strong> (सदैव धनात्मक)।</li>
+              <li><strong>स्थितिज ऊर्जा (U):</strong> U = <strong>− (1/4πε₀)·(Ze² / r)</strong> = <strong>−27.2 (Z² / n²) eV</strong> (सदैव ऋणात्मक)।</li>
+              <li><strong>कुल ऊर्जा (E = K + U):</strong> Eₙ = <strong>− (1/8πε₀)·(Ze² / r)</strong> = <strong>− (me⁴ / 8ε₀²h²)·(Z² / n²)</strong> = <strong>−13.6 (Z² / n²) eV</strong>।</li>
+            </ul>
+            <div class="formula-box">Eₙ = −13.6 (Z² / n²) eV &nbsp;|&nbsp; K = −E &nbsp;|&nbsp; U = 2E &nbsp;|&nbsp; U = −2K</div>
+            <div class="en-block">In the nth Bohr orbit: Kinetic energy K = +13.6 Z²/n² eV, Potential energy U = −27.2 Z²/n² eV, and Total energy Eₙ = K + U = −13.6 Z²/n² eV. Therefore K = −E = −U/2.</div>
+          </div>
+
+          <div class="box" data-subtopic="12.8 ऊर्जा अनुपात नियम (K = −E = −U/2) तथा ऋणात्मक ऊर्जा (बद्ध निकाय) का भौतिक अर्थ" data-subtopic-id="c12_12_8">
+            <span class="box-tag">📊 हाइड्रोजन ऊर्जा स्तर मान (रट लें!) व ऋणात्मक चिह्न का अर्थ <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>कक्षा (n)</th><th>Eₙ (eV)</th><th>K (eV)</th><th>U (eV)</th><th>n=1 से अंतर (ΔE)</th></tr>
+              <tr><td><strong>n = 1 (मूल अवस्था)</strong></td><td>−13.60</td><td>+13.60</td><td>−27.20</td><td>0 eV</td></tr>
+              <tr><td><strong>n = 2 (प्रथम उत्तेजित)</strong></td><td>−3.40</td><td>+3.40</td><td>−6.80</td><td><strong>10.20 eV</strong></td></tr>
+              <tr><td><strong>n = 3 (द्वितीय उत्तेजित)</strong></td><td>−1.51</td><td>+1.51</td><td>−3.02</td><td><strong>12.09 eV</strong></td></tr>
+              <tr><td><strong>n = 4 (तृतीय उत्तेजित)</strong></td><td>−0.85</td><td>+0.85</td><td>−1.70</td><td><strong>12.75 eV</strong></td></tr>
+              <tr><td><strong>n = ∞ (आयनित)</strong></td><td>0.00</td><td>0.00</td><td>0.00</td><td><strong>13.60 eV</strong></td></tr>
+            </table>
+            <div class="tip-pill"><strong>🔥 NEET Favorite Trap:</strong> जब इलेक्ट्रॉन उच्च कक्षा (n₁ → n₂) में जाता है तो <strong>K घटती है</strong>, पर <strong>U और कुल ऊर्जा E दोनों बढ़ते हैं</strong> (कम ऋणात्मक होते हैं)!</div>
+            <div class="en-block">Negative total energy signifies a bound electron–nucleus system; external work (+13.6 eV for ground-state H) is needed to free it. As n increases, kinetic energy K decreases while potential energy U and total energy E both increase (become less negative).</div>
+          </div>
+
+          <div class="box" data-subtopic="12.9 उत्तेजन ऊर्जा/विभव (10.2 eV, 12.09 eV) तथा आयनन ऊर्जा/विभव (13.6 eV) व बंधन ऊर्जा" data-subtopic-id="c12_12_9">
+            <span class="box-tag">🚀 उत्तेजन ऊर्जा बनाम आयनन ऊर्जा — 2-Mark VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>उत्तेजन ऊर्जा (Excitation Energy):</strong> इलेक्ट्रॉन को मूल अवस्था (n = 1) से किसी उच्च कक्षा (n = 2, 3...) में ले जाने के लिए आवश्यक ऊर्जा। H के लिए प्रथम उत्तेजन ऊर्जा = <strong>10.2 eV</strong> (प्रथम उत्तेजन विभव = <strong>10.2 V</strong>)।</li>
+              <li><strong>आयनन ऊर्जा (Ionisation Energy):</strong> इलेक्ट्रॉन को n = 1 से n = ∞ (परमाणु से पूर्णतः मुक्त) करने की न्यूनतम ऊर्जा = <strong>+13.6 Z² eV</strong>। H का आयनन विभव = <strong>13.6 V</strong>, He⁺ का = <strong>54.4 V</strong>!</li>
+              <li><strong>नोट:</strong> उत्तेजित अवस्था का औसत जीवनकाल मात्र <strong>~10⁻⁸ s</strong> होता है, जिसके बाद इलेक्ट्रॉन तुरंत फोटॉन छोड़कर नीचे कूदता है।</li>
+            </ul>
+            <div class="en-block">Excitation energy lifts an electron from ground state n=1 to a higher orbit (10.2 eV for H first excitation; potential = 10.2 V). Ionisation energy removes it completely to n=∞ (+13.6 Z² eV; 13.6 V for H, 54.4 V for He⁺).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 गृहकार्य (Class 3):</strong>
+            (1) यदि किसी कक्षा में इलेक्ट्रॉन की कुल ऊर्जा −3.4 eV है, तो उसकी गतिज ऊर्जा (K) व स्थितिज ऊर्जा (U) लिखें।
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">K = −E = <strong>+3.4 eV</strong> तथा U = 2E = <strong>−6.8 eV</strong>!</div>
+            (2) Li²⁺ (Z = 3) की मूल अवस्था आयनन ऊर्जा कितनी होती है?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">IE = 13.6 × Z² = 13.6 × 3² = 13.6 × 9 = <strong>122.4 eV</strong>।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-title">⚡ 3D Quantum Energy-Well, K/U/E Bars &amp; Electron Bombardment Lab</div>
+          <canvas id="p3Canvas" width="540" height="320" style="cursor:pointer" title="क्लिक कर इलेक्ट्रॉन पुंज दागें!"></canvas>
+          <div class="preset-row">
+            <button class="pbtn" onclick="setP3Beam(8.0)">💨 8 eV (No Excite)</button>
+            <button class="pbtn" onclick="setP3Beam(10.2)">✨ 10.2 eV (n=2)</button>
+            <button class="pbtn" onclick="setP3Beam(12.1)">🌟 12.1 eV (n=3)</button>
+            <button class="pbtn" onclick="setP3Beam(15.0)">💥 15 eV (Ionise!)</button>
+            <button class="pbtn" onclick="fireP3Beam()">🚀 Fire Beam!</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-item"><label>पुंज ऊर्जा E_beam <b id="p3ELbl">10.2 eV</b></label><input type="range" id="p3E" min="4" max="20" step="0.1" value="10.2" oninput="drawP3(0)"></div>
+            <div class="ctrl-item"><label>निरीक्षण कक्षा n <b id="p3NLbl">n = 1</b></label><input type="range" id="p3N" min="1" max="5" step="1" value="1" oninput="drawP3(0)"></div>
+            <div class="ctrl-item"><label>परमाणु Z <b id="p3ZLbl">H (Z=1)</b></label><input type="range" id="p3Z" min="1" max="3" step="1" value="1" oninput="drawP3(0)"></div>
+          </div>
+          <div class="readout" id="p3Out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: HYDROGEN SPECTRUM & 5 SPECTRAL SERIES ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: हाइड्रोजन स्पेक्ट्रम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: हाइड्रोजन स्पेक्ट्रम, रिडबर्ग सूत्र तथा पाँचों स्पेक्ट्रमी श्रेणियाँ (Lyman से Pfund)</h2>
+        <div class="en-sub">Rydberg Formula 1/λ = R(1/n₁² − 1/n₂²) • Five Spectral Series (UV, Visible, IR) • Series Limit &amp; Hα–Hδ</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1: R = 1.097×10⁷ m⁻¹ | 1/R = 912 Å | केवल Balmer दृश्य (Visible)!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.10 हाइड्रोजन का उत्सर्जन व अवशोषण रेखा स्पेक्ट्रम तथा रिडबर्ग सूत्र (1/λ = R(1/n₁² − 1/n₂²))" data-subtopic-id="c12_12_10">
+            <span class="box-tag">🌈 रिडबर्ग सूत्र व तरंग संख्या — 5-Mark Derivation <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>उत्पत्ति:</strong> जब इलेक्ट्रॉन उच्च कक्षा n₂ से निम्न कक्षा n₁ में कूदता है, तो <strong>hc/λ = Eₙ₂ − Eₙ₁ = 13.6 Z² (1/n₁² − 1/n₂²) eV</strong>।</li>
+              <li><strong>रिडबर्ग नियतांक (R):</strong> <strong>R = me⁴ / (8ε₀²ch³) = 1.097 × 10⁷ m⁻¹</strong> (और शानदार शॉर्टकट: <strong>1/R = 911.6 Å ≈ 912 Å</strong>!)।</li>
+              <li><strong>तरंग संख्या (Wave Number):</strong> ν̄ = 1/λ = R Z² (1/n₁² − 1/n₂²), SI मात्रक = <strong>m⁻¹</strong>।</li>
+            </ul>
+            <div class="formula-box">1/λ = R Z² (1/n₁² − 1/n₂²) &nbsp;|&nbsp; R = 1.097 × 10⁷ m⁻¹ &nbsp;|&nbsp; 1/R ≈ 912 Å</div>
+            <div class="en-block">Transition from n₂ to n₁ emits a photon with wave number 1/λ = RZ²(1/n₁² − 1/n₂²), where Rydberg constant R = 1.097×10⁷ m⁻¹ and 1/R ≈ 912 Å.</div>
+          </div>
+
+          <div class="box" data-subtopic="12.11 पाँचों स्पेक्ट्रमी श्रेणियाँ: लाइमन (UV), बामर (दृश्य Hα–Hδ), पाश्चन, ब्रैकेट व फुंड (IR) — 5-Mark VVI" data-subtopic-id="c12_12_11">
+            <span class="box-tag">🏆 पाँचों स्पेक्ट्रमी श्रेणियाँ (मास्टर तालिका) — 5-Mark Most VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>श्रेणी (Series)</th><th>n₁</th><th>n₂</th><th>EM क्षेत्र</th><th>λ_max (प्रथम)</th><th>λ_min (सीमा, ∞)</th></tr>
+              <tr><td><strong>लाइमन (Lyman)</strong></td><td>1</td><td>2, 3, 4...</td><td>पराबैंगनी (UV)</td><td>1216 Å</td><td>912 Å</td></tr>
+              <tr><td><strong>बामर (Balmer)</strong></td><td>2</td><td>3, 4, 5...</td><td><strong>दृश्य (Visible!)</strong></td><td><strong>6563 Å (लाल Hα)</strong></td><td><strong>3646 Å</strong></td></tr>
+              <tr><td><strong>पाश्चन (Paschen)</strong></td><td>3</td><td>4, 5, 6...</td><td>अवरक्त (IR)</td><td>18751 Å</td><td>8204 Å</td></tr>
+              <tr><td><strong>ब्रैकेट (Brackett)</strong></td><td>4</td><td>5, 6, 7...</td><td>अवरक्त (IR)</td><td>40512 Å</td><td>14584 Å</td></tr>
+              <tr><td><strong>फुंड (Pfund)</strong></td><td>5</td><td>6, 7, 8...</td><td>सुदूर अवरक्त (Far IR)</td><td>74578 Å</td><td>22788 Å</td></tr>
+            </table>
+            <div class="tip-pill"><strong>💡 याद रखने की ट्रिक:</strong> <em>"<strong>L</strong>a<strong>B</strong> <strong>P</strong>ar <strong>B</strong>aitho <strong>P</strong>adho"</em> → <strong>L</strong>yman(1-UV), <strong>B</strong>almer(2-Visible), <strong>P</strong>aschen(3-IR), <strong>B</strong>rackett(4-IR), <strong>P</strong>fund(5-IR)!</div>
+            <div class="en-block">The five hydrogen spectral series correspond to final orbit n₁ = 1 (Lyman, UV), n₁ = 2 (Balmer, Visible: Hα 656.3 nm red to limit 364.6 nm), n₁ = 3 (Paschen, IR), n₁ = 4 (Brackett, IR), and n₁ = 5 (Pfund, Far IR).</div>
+          </div>
+
+          <div class="box" data-subtopic="12.12 श्रेणी की सबसे लंबी (प्रथम रेखा) व सबसे छोटी (श्रेणी सीमा n₂=∞) तरंगदैर्घ्य के शॉर्टकट" data-subtopic-id="c12_12_12">
+            <span class="box-tag">⚡ NEET शॉर्टकट: सबसे लंबी बनाम सबसे छोटी तरंगदैर्घ्य <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सबसे लंबी तरंगदैर्घ्य (λ_max / न्यूनतम ऊर्जा / प्रथम रेखा / α-रेखा):</strong> ठीक अगली कक्षा से कूद ⇒ <strong>n₂ = n₁ + 1</strong>।</li>
+              <li><strong>सबसे छोटी तरंगदैर्घ्य (λ_min / अधिकतम ऊर्जा / श्रेणी सीमा):</strong> अनंत से कूद ⇒ <strong>n₂ = ∞</strong> ⇒ सीधे <strong>λ_min = n₁² / R = 912 × n₁² Å</strong>!</li>
+              <li><strong>बामर की 4 दृश्य रेखाएँ:</strong> Hα (3→2, <strong>656 nm लाल</strong>), Hβ (4→2, <strong>486 nm नीला-हरा</strong>), Hγ (5→2, <strong>434 nm नीला</strong>), Hδ (6→2, <strong>410 nm बैंगनी</strong>)।</li>
+            </ul>
+            <div class="formula-box">λ_min (Series Limit) = 912 × n₁² Å &nbsp;|&nbsp; λ_max / λ_min = (n₁ + 1)² / (2n₁ + 1)</div>
+            <div class="en-block">Longest wavelength (first/α line) occurs for n₂ = n₁ + 1; shortest wavelength (series limit) occurs for n₂ = ∞ giving λ_min = n₁²/R = 912 n₁² Å. Thus λ_max/λ_min = (n₁+1)²/(2n₁+1) — 4/3 for Lyman and 9/5 for Balmer!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 गृहकार्य (Class 4):</strong>
+            (1) लाइमन श्रेणी की सबसे लंबी (λ_max) व सबसे छोटी (λ_min) तरंगदैर्घ्य का अनुपात निकालें।
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">n₁ = 1 रखने पर λ_max / λ_min = (1+1)² / (2×1+1) = <strong>4 / 3</strong> (अर्थात् 1216 Å : 912 Å = 4 : 3)।</div>
+            (2) हाइड्रोजन की कौन-सी श्रेणी दृश्य प्रकाश (Visible) क्षेत्र में आती है?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">केवल <strong>बामर श्रेणी (Balmer Series, n₁ = 2)</strong> दृश्य प्रकाश क्षेत्र में आती है!</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-title">🌈🔭 3D Hydrogen Energy-Level Transitions &amp; Live Prism Spectrograph</div>
+          <canvas id="p4Canvas" width="540" height="320" style="cursor:pointer" title="क्लिक कर फोटॉन उत्सर्जित करें!"></canvas>
+          <div class="preset-row">
+            <button class="pbtn" onclick="setP4Series(1,2)">💜 Lyman-α</button>
+            <button class="pbtn" onclick="setP4Series(2,3)">🔴 Balmer Hα</button>
+            <button class="pbtn" onclick="setP4Series(2,4)">🩵 Balmer Hβ</button>
+            <button class="pbtn" onclick="setP4Series(3,4)">🟠 Paschen</button>
+            <button class="pbtn" onclick="setP4Series(2,99)">⚡ Balmer Limit (∞)</button>
+            <button class="pbtn" onclick="triggerP4Emit()">✨ Emit!</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-item"><label>निम्न कक्षा n₁ (श्रेणी) <b id="p4N1Lbl">n₁ = 2 (Balmer)</b></label><input type="range" id="p4N1" min="1" max="5" step="1" value="2" oninput="syncP4N(); drawP4(0)"></div>
+            <div class="ctrl-item"><label>उच्च कक्षा n₂ (प्रारंभ) <b id="p4N2Lbl">n₂ = 3</b></label><input type="range" id="p4N2" min="2" max="8" step="1" value="3" oninput="syncP4N(); drawP4(0)"></div>
+          </div>
+          <div class="readout" id="p4Out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: de BROGLIE EXPLANATION, ORBITAL MAGNETON & BOHR LIMITATIONS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: दे-ब्रॉगली व बोर सीमाएँ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: बोर अभिगृहीत की दे-ब्रॉगली व्याख्या, कक्षीय चुंबकीय आघूर्ण (μ_B) तथा बोर मॉडल की सीमाएँ</h2>
+        <div class="en-sub">de Broglie Proof of L = nh/2π (2πr = nλ) • Orbital Frequency, Period, Current &amp; Bohr Magneton • 4 Limitations of Bohr Model</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 3-Mark VVI: 2πrₙ = nλ ⇒ mvr = nh/2π | Tₙ ∝ n³/Z² | μ = n μ_B</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.13 दे-ब्रॉगली द्वारा बोर के द्वितीय अभिगृहीत (mvr = nh/2π) की पुष्टि (2πr = nλ) — 3-Mark VVI" data-subtopic-id="c12_12_13">
+            <span class="box-tag">🌊 दे-ब्रॉगली द्वारा बोर के द्वितीय अभिगृहीत का प्रमाण — 3-Mark #1 VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अप्रगामी तरंग शर्त (1924):</strong> दे-ब्रॉगली के अनुसार वृत्तीय कक्षा में इलेक्ट्रॉन एक तरंग की तरह व्यवहार करता है। कक्षा तभी स्थायी होगी जब परिधि <strong>2πrₙ</strong> में पूर्ण संख्या <strong>n</strong> तरंगदैर्घ्य समा जाएँ (संपोषी व्यतिकरण):</li>
+              <li><strong>गणितीय प्रमाण (2 लाइन!):</strong> <strong>2πrₙ = nλ</strong> तथा दे-ब्रॉगली सूत्र <strong>λ = h / mv</strong> रखने पर:<br>
+              2πrₙ = n(h / mv) ⇒ <strong>L = mvrₙ = nh / 2π</strong> (इति सिद्धम्!)।</li>
+              <li>यदि n अपूर्णांक (जैसे 3.5) हो, तो तरंग स्वयं को विनाशी व्यतिकरण से नष्ट कर देती है — अतः वैसी कक्षा संभव नहीं!</li>
+            </ul>
+            <div class="formula-box">2πrₙ = nλ &nbsp;+&nbsp; λ = h/mv &nbsp;⇒&nbsp; mvrₙ = nh / 2π</div>
+            <div class="en-block">de Broglie explained Bohr's quantization by treating the orbiting electron as a standing matter wave: constructive interference around circumference requires 2πrₙ = nλ. Substituting λ = h/(mv) directly yields mvrₙ = nh/(2π).</div>
+          </div>
+
+          <div class="box" data-subtopic="12.14 कक्षीय आवृत्ति (f ∝ Z²/n³), आवर्तकाल (T ∝ n³/Z²) तथा कक्षीय इलेक्ट्रॉन धारा (I = ef) व चुंबकीय आघूर्ण (μ = nμ_B)" data-subtopic-id="c12_12_14">
+            <span class="box-tag">🧲 आवर्तकाल, आवृत्ति, कक्षीय धारा व बोर मैग्नेटॉन — NEET Super-VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>आवर्तकाल (T) व आवृत्ति (f):</strong> Tₙ = 2πrₙ / vₙ ⇒ <strong>Tₙ ∝ n³ / Z²</strong> तथा <strong>fₙ = 1/Tₙ ∝ Z² / n³</strong>। (n=1 में f₁ = 6.57 × 10¹⁵ Hz)।</li>
+              <li><strong>कक्षीय विद्युत धारा (I):</strong> Iₙ = e / Tₙ = efₙ ⇒ <strong>Iₙ ∝ Z² / n³</strong>। (n=1 में I₁ ≈ <strong>1.05 mA</strong>)।</li>
+              <li><strong>कक्षीय चुंबकीय आघूर्ण (μ):</strong> μ = I·A = (e/2m) L = n·(eh/4πm) = <strong>n μ_B</strong> (Z से स्वतंत्र!), जहाँ <strong>μ_B = 9.27 × 10⁻²⁴ A·m²</strong>।</li>
+              <li><strong>नाभिक के केंद्र पर चुंबकीय क्षेत्र:</strong> B = μ₀I / (2r) ⇒ <strong>Bₙ ∝ Z³ / n⁵</strong>!</li>
+            </ul>
+            <div class="formula-box">Tₙ ∝ n³/Z² &nbsp;|&nbsp; Iₙ ∝ Z²/n³ &nbsp;|&nbsp; μₙ = n μ_B &nbsp;|&nbsp; B_center ∝ Z³/n⁵</div>
+            <div class="en-block">Key Bohr scaling laws: Period Tₙ ∝ n³/Z², frequency fₙ ∝ Z²/n³, orbital current Iₙ ∝ Z²/n³, magnetic moment μₙ = nμ_B (independent of Z!), and magnetic field at the nucleus Bₙ ∝ Z³/n⁵.</div>
+          </div>
+
+          <div class="box" data-subtopic="12.15 बोर मॉडल की 4 प्रमुख सीमाएँ (बहु-इलेक्ट्रॉन, सूक्ष्म संरचना, ज़ीमान व स्टार्क प्रभाव, तीव्रता)" data-subtopic-id="c12_12_15">
+            <span class="box-tag">🚫 बोर परमाणु मॉडल की 4 प्रमुख सीमाएँ — 3-Mark VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. केवल एक-इलेक्ट्रॉन तंत्र:</strong> यह केवल H, He⁺, Li²⁺ जैसे 1-इलेक्ट्रॉन परमाणुओं पर लागू है — He, Na जैसे बहु-इलेक्ट्रॉन परमाणुओं के स्पेक्ट्रम में विफल!</li>
+              <li><strong>2. स्पेक्ट्रमी रेखाओं की सापेक्ष तीव्रता:</strong> यह नहीं बताता कि कुछ रेखाएँ अत्यधिक चमकीली और कुछ धुँधली क्यों होती हैं।</li>
+              <li><strong>3. सूक्ष्म संरचना (Fine Structure):</strong> उच्च विभेदन पर एक रेखा कई अति-निकट रेखाओं (डबलेट) में बँटी दिखती है, जिसे बोर मॉडल नहीं समझा सका।</li>
+              <li><strong>4. ज़ीमान व स्टार्क प्रभाव:</strong> चुंबकीय क्षेत्र (<strong>Zeeman Effect</strong>) तथा विद्युत क्षेत्र (<strong>Stark Effect</strong>) में रेखाओं का विपाटन नहीं समझा सका।</li>
+            </ul>
+            <div class="en-block">Limitations of Bohr's model: (1) Valid only for single-electron species (H, He⁺, Li²⁺), (2) Cannot explain relative intensities of spectral lines, (3) Cannot explain fine-structure splitting, (4) Fails to explain Zeeman (magnetic) and Stark (electric) splitting.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 गृहकार्य (Class 5):</strong>
+            (1) तीसरी कक्षा (n = 3) में घूमते इलेक्ट्रॉन की दे-ब्रॉगली तरंगें कितनी पूर्ण तरंगें (Loops) बनाएँगी?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">2πr₃ = 3λ ⇒ ठीक <strong>3 पूर्ण दे-ब्रॉगली तरंगें</strong> बनेंगी!</div>
+            (2) हाइड्रोजन की पहली कक्षा (n=1) व दूसरी कक्षा (n=2) में आवर्तकाल का अनुपात (T₁ : T₂) क्या होगा?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">Tₙ ∝ n³ ⇒ T₁ : T₂ = 1³ : 2³ = <strong>1 : 8</strong>।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-title">🌊🧲 3D Tiltable de Broglie Standing Wave &amp; Bohr Magneton Studio</div>
+          <canvas id="p5Canvas" width="540" height="320"></canvas>
+          <div class="preset-row">
+            <button class="pbtn" onclick="setP5Mode('wave')">🌊 Standing Wave (2πr=nλ)</button>
+            <button class="pbtn" onclick="setP5Mode('bad')">💥 Unstable (n=3.5!)</button>
+            <button class="pbtn" onclick="setP5Mode('magnet')">🧲 Orbital Current &amp; μ_B</button>
+            <button class="pbtn" id="p5PlayBtn" onclick="toggleP5Play()">⏸ Pause</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-item"><label>क्वांटम संख्या n <b id="p5NLbl">n = 4</b></label><input type="range" id="p5N" min="1" max="6" step="1" value="4" oninput="if(p5Mode==='bad')p5Mode='wave'; drawP5(0)"></div>
+            <div class="ctrl-item"><label>3D झुकाव (Tilt) <b id="p5TiltLbl">56°</b></label><input type="range" id="p5Tilt" min="15" max="76" step="1" value="56" oninput="drawP5(0)"></div>
+          </div>
+          <div class="readout" id="p5Out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: EMISSION vs ABSORPTION, TOTAL SPECTRAL LINES & RECOIL ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: कुल रेखाएँ, अवशोषण व प्रतिक्षेप">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: उत्सर्जन बनाम अवशोषण स्पेक्ट्रम, कुल संभव रेखाएँ N = n(n−1)/2 तथा परमाणु प्रतिक्षेप</h2>
+        <div class="en-sub">Emission vs Absorption Spectrum • Why Only Lyman Absorbed at Room Temp • Total Spectral Lines Formula • Atomic Recoil</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ NEET #1 Shortcut: N = n(n−1)/2 | Δn(Δn+1)/2 | p_recoil = h/λ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="12.16 उत्सर्जन (Emission) बनाम अवशोषण (Absorption) स्पेक्ट्रम तथा कमरे के ताप पर केवल लाइमन अवशोषण क्यों?" data-subtopic-id="c12_12_16">
+            <span class="box-tag">🌗 उत्सर्जन बनाम अवशोषण स्पेक्ट्रम — 2-Mark Conceptual VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>उत्सर्जन स्पेक्ट्रम (Emission):</strong> काले पृष्ठभूमि पर रंगीन चमकीली रेखाएँ (इलेक्ट्रॉन उच्च से निम्न कक्षा में कूदता है)।</li>
+              <li><strong>अवशोषण स्पेक्ट्रम (Absorption):</strong> सतत रंगीन पृष्ठभूमि पर काली रेखाएँ (ठंडी गैस विशेष फोटॉन अवशोषित करती है)।</li>
+              <li><strong>कमरे के ताप पर केवल लाइमन अवशोषण क्यों?</strong> सामान्य ताप (~300 K) पर लगभग सभी हाइड्रोजन परमाणु <strong>मूल अवस्था (n = 1)</strong> में रहते हैं! अतः वे केवल n=1 से शुरू होने वाले (<strong>लाइमन श्रेणी</strong> के) फोटॉन ही अवशोषित कर सकते हैं!</li>
+            </ul>
+            <div class="en-block">At room temperature (~300 K), almost all hydrogen atoms reside in the ground state (n = 1). Hence cold hydrogen gas exhibits absorption lines exclusively belonging to the Lyman series (n = 1 → n₂).</div>
+          </div>
+
+          <div class="box" data-subtopic="12.17 कुल संभव स्पेक्ट्रमी रेखाएँ N = n(n−1)/2 तथा n₂ → n₁ में Δn(Δn+1)/2 (NEET #1 Trick)" data-subtopic-id="c12_12_17">
+            <span class="box-tag">🔢 कुल संभव स्पेक्ट्रमी रेखाएँ — NEET #1 Most Repeated <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>नमूने (गैस के लाखों परमाणु) में n-वीं कक्षा से n = 1 तक:</strong> अधिकतम भिन्न उत्सर्जन रेखाओं की संख्या = <strong>N = n(n − 1) / 2</strong>।</li>
+              <li><strong>यदि n₂ से n₁ तक सीमित हो:</strong> Δn = n₂ − n₁ रखें ⇒ <strong>N = Δn(Δn + 1) / 2</strong>।</li>
+              <li><strong>एकल (Single) परमाणु ट्रैप:</strong> यदि प्रश्न में <strong>"केवल एक हाइड्रोजन परमाणु"</strong> लिखा हो, तो n से 1 तक अधिकतम <strong>(n − 1)</strong> फोटॉन ही निकल सकते हैं (n(n−1)/2 नहीं)!</li>
+            </ul>
+            <div class="formula-box">Sample (गैस): N = n(n−1)/2 &nbsp;|&nbsp; Single Atom: Max = (n−1)</div>
+            <div class="tip-pill"><strong>🎯 क्विक चेक:</strong> n = 4 (गैस) ⇒ 4×3/2 = <strong>6 रेखाएँ</strong> (3 लाइमन + 2 बामर + 1 पाश्चन) | Single H-atom ⇒ अधिकतम <strong>3 फोटॉन</strong> (4→3→2→1)!</div>
+            <div class="en-block">For a gas sample excited to level n, maximum distinct emission lines = n(n−1)/2 (or Δn(Δn+1)/2 from n₂ to n₁). Watch the NEET trap: a single isolated atom can emit at most (n−1) photons!</div>
+          </div>
+
+          <div class="box" data-subtopic="12.18 परमाणु प्रतिक्षेप वेग (Recoil Velocity v = h/(Mλ)) तथा पॉज़िट्रोनियम / म्यूऑनिक परमाणु शॉर्टकट" data-subtopic-id="c12_12_18">
+            <span class="box-tag">💥 परमाणु प्रतिक्षेप (Recoil) व समानीत द्रव्यमान ट्रिक — JEE/NEET <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परमाणु प्रतिक्षेप (Recoil):</strong> विराम में स्थित द्रव्यमान M का परमाणु जब ऊर्जा ΔE का फोटॉन छोड़ता है, तो संवेग संरक्षण से विपरीत दिशा में पीछे हटता है: <strong>M v_recoil = h / λ = ΔE / c</strong>।</li>
+              <li><strong>प्रतिक्षेप गतिज ऊर्जा:</strong> K_recoil = p² / (2M) = <strong>(ΔE)² / (2Mc²)</strong> (बहुत छोटी, इसलिए ΔE ≈ hν)।</li>
+              <li><strong>म्यूऑनिक परमाणु (μ = 207 mₑ):</strong> चूँकि r ∝ 1/m व E ∝ m, अतः भारी म्यूऑन कक्षा <strong>207 गुना छोटी</strong> तथा ऊर्जा <strong>207 गुना अधिक</strong> हो जाती है!</li>
+            </ul>
+            <div class="formula-box">v_recoil = ΔE / (Mc) = h / (Mλ) &nbsp;|&nbsp; r ∝ 1/m, &nbsp; E ∝ m</div>
+            <div class="en-block">By momentum conservation, an atom of mass M emitting a photon of energy ΔE recoils with velocity v = ΔE/(Mc) = h/(Mλ). For exotic atoms (muonic atom, m_μ = 207 mₑ), radius shrinks by 207× and binding energy scales up by 207×.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 गृहकार्य (Class 6):</strong>
+            (1) n = 5 उत्तेजित अवस्था में हाइड्रोजन गैस के नमूने से कुल कितनी उत्सर्जन रेखाएँ (और उनमें कितनी दृश्य बामर रेखाएँ) मिलेंगी?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">कुल रेखाएँ = 5×4/2 = <strong>10 रेखाएँ</strong> (4 लाइमन + <strong>3 दृश्य बामर</strong> [5→2, 4→2, 3→2] + 2 पाश्चन + 1 ब्रैकेट)।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-title">🔢💥 3D Spectral Cascade Tree &amp; Atomic Recoil Studio</div>
+          <canvas id="p6Canvas" width="540" height="320" style="cursor:pointer"></canvas>
+          <div class="preset-row">
+            <button class="pbtn" onclick="setP6Mode('cascade')">🔢 Cascade Lines N=n(n−1)/2</button>
+            <button class="pbtn" onclick="setP6Mode('recoil')">💥 Atomic Recoil Lab</button>
+            <button class="pbtn" onclick="fireP6Recoil()">⚡ Emit &amp; Recoil!</button>
+            <button class="pbtn" id="p6PlayBtn" onclick="toggleP6Play()">⏸ Pause</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-item"><label>उत्तेजित स्तर n <b id="p6NLbl">n = 4 (6 Lines)</b></label><input type="range" id="p6N" min="2" max="6" step="1" value="4" oninput="drawP6(0)"></div>
+            <div class="ctrl-item"><label>नमूना बनाम एकल परमाणु <b id="p6KindLbl">Gas Sample</b></label><input type="range" id="p6Kind" min="0" max="1" step="1" value="0" oninput="drawP6(0)"></div>
+          </div>
+          <div class="readout" id="p6Out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — परमाणु (Atoms) मास्टर शीट</h2>
+        <div class="en-sub">Complete Formulas • Scaling Laws • 6 Golden Board/NEET Traps • Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="tbtn" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 संपूर्ण फॉर्मूला व स्केलिंग मैट्रिक्स</h3>
+          <ul>
+            <li><strong>रदरफोर्ड:</strong> r₀ = 2kZe²/K | b = kZe² cot(θ/2)/K | N(θ) ∝ 1/sin⁴(θ/2)</li>
+            <li><strong>बोर क्वांटमीकरण:</strong> L = mvr = nh/2π | 2πr = nλ (दे-ब्रॉगली)</li>
+            <li><strong>त्रिज्या व वेग:</strong> rₙ = 0.529 (n²/Z) Å | vₙ = (c/137)(Z/n)</li>
+            <li><strong>ऊर्जा नियम:</strong> Eₙ = −13.6 (Z²/n²) eV | K = −E = −U/2</li>
+            <li><strong>रिडबर्ग सूत्र:</strong> 1/λ = R Z² (1/n₁² − 1/n₂²) | 1/R ≈ 912 Å</li>
+            <li><strong>श्रेणी सीमा:</strong> λ_min = 912 n₁² / Z² Å</li>
+            <li><strong>आवर्तकाल / धारा / μ:</strong> T ∝ n³/Z² | I ∝ Z²/n³ | μ = n μ_B | B ∝ Z³/n⁵</li>
+            <li><strong>कुल रेखाएँ:</strong> गैस नमूना = n(n−1)/2 | एकल परमाणु max = n−1</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 6 Golden Board &amp; NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (कक्षा बढ़ने पर K, U, E):</strong> n बढ़ने पर <strong>K घटती है</strong>, पर <strong>U और E बढ़ते हैं</strong> (शून्य के करीब आते हैं)!</li>
+            <li><strong>Trap 2 (केवल Balmer दृश्य):</strong> Lyman = UV, <strong>Balmer = Visible</strong>, Paschen/Brackett/Pfund = IR!</li>
+            <li><strong>Trap 3 (अवशोषण श्रेणी):</strong> कमरे के ताप पर ठंडी H गैस में केवल <strong>Lyman</strong> अवशोषण रेखाएँ मिलती हैं।</li>
+            <li><strong>Trap 4 (Sample vs Single):</strong> n=4 से गैस में <strong>6 रेखाएँ</strong>, पर 1 परमाणु से अधिकतम <strong>3 फोटॉन</strong>!</li>
+            <li><strong>Trap 5 (U और E अनुपात):</strong> U = 2E (समान चिह्न, दोनों ऋणात्मक), जबकि K = −E (विपरीत चिह्न)!</li>
+            <li><strong>Trap 6 (प्रथम उत्तेजित अवस्था):</strong> "प्रथम उत्तेजित अवस्था" का अर्थ <strong>n = 2</strong> है (n = 1 नहीं!)।</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>🎤 Rapid-Fire Board Viva (1-Liners)</h3>
+          <ul>
+            <li><strong>परमाणु बनाम नाभिक आकार?</strong> 10⁻¹⁰ m बनाम 10⁻¹⁵ m (10⁵ गुना)।</li>
+            <li><strong>हाइड्रोजन की प्रथम बोर त्रिज्या (a₀)?</strong> 0.529 Å।</li>
+            <li><strong>हाइड्रोजन की आयनन ऊर्जा व प्रथम उत्तेजन ऊर्जा?</strong> 13.6 eV व 10.2 eV।</li>
+            <li><strong>रिडबर्ग नियतांक R का मान व मात्रक?</strong> 1.097 × 10⁷ m⁻¹।</li>
+            <li><strong>बामर Hα (लाल) की तरंगदैर्घ्य?</strong> 6563 Å (656.3 nm)।</li>
+            <li><strong>बोर मैग्नेटॉन (μ_B) का मान?</strong> 9.27 × 10⁻²⁴ J/T (A·m²)।</li>
+            <li><strong>चुंबकीय क्षेत्र में स्पेक्ट्रम विपाटन?</strong> ज़ीमान प्रभाव (Zeeman Effect)।</li>
+            <li><strong>विद्युत क्षेत्र में स्पेक्ट्रम विपाटन?</strong> स्टार्क प्रभाव (Stark Effect)।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT + NEET NUMERICALS + 3D ION COMPARATOR ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Ion Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals तथा 3D Hydrogen-Like Ion Comparator</h2>
+        <div class="en-sub">Closest Approach r₀ • K/U/E Energy • 12.5 eV Bombardment • Orbital Current • Balmer Ratios • He⁺/Li²⁺ Scaling</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल दिखाएं</button>
+        <button class="tbtn" onclick="toggleAllQa(this, false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <div style="font-weight:800;color:#fde047;font-size:0.98rem;margin-bottom:6px">⚖️⚛️ 3D Hydrogen-Like Ion Comparator (H • He⁺ • Li²⁺ • Be³⁺)</div>
+          <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:8px">कक्षा <strong>n</strong> बदलकर देखें कि नाभिकीय आवेश <strong>Z</strong> बढ़ने से त्रिज्या <strong>1/Z</strong> सिकुड़ती है, वेग <strong>Z</strong> गुना और ऊर्जा <strong>Z²</strong> गुना कैसे बढ़ती है!</p>
+          <div class="preset-row" style="margin-bottom:8px">
+            <button class="pbtn" onclick="setP8N(1)">n = 1 (Ground)</button>
+            <button class="pbtn" onclick="setP8N(2)">n = 2 (1st Exc)</button>
+            <button class="pbtn" onclick="setP8N(3)">n = 3 (2nd Exc)</button>
+            <button class="pbtn" onclick="setP8N(4)">n = 4 (3rd Exc)</button>
+          </div>
+          <div class="readout" id="p8Out"></div>
+        </div>
+        <canvas id="p8Canvas" width="460" height="220"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1 (NCERT Ex 12.3): एक 7.7 MeV ऊर्जा का α-कण सोने के नाभिक (Z = 79) की ओर सम्मुख गति करता है। इसके निकटतम पहुँच की दूरी (r₀) ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>दिया है:</strong> K = 7.7 MeV = 7.7 × 1.6 × 10⁻¹³ = 1.232 × 10⁻¹² J, Z = 79।<br>
+            <strong>सूत्र:</strong> r₀ = (1/4πε₀) · (2Ze² / K)<br>
+            r₀ = [9 × 10⁹ × 2 × 79 × (1.6 × 10⁻¹⁹)²] / (1.232 × 10⁻¹²)<br>
+            r₀ = (3.64 × 10⁻²⁶) / (1.232 × 10⁻¹²) = <strong>2.95 × 10⁻¹⁴ m ≈ 30 fm</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2 (NCERT Ex 12.4): हाइड्रोजन परमाणु की निम्नतम अवस्था (n = 1) में ऊर्जा −13.6 eV है। इस अवस्था में इलेक्ट्रॉन की गतिज ऊर्जा (K) व स्थितिज ऊर्जा (U) क्या होगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>सूत्र:</strong> K = −E तथा U = 2E<br>
+            (a) गतिज ऊर्जा K = −(−13.6 eV) = <strong>+13.6 eV</strong>।<br>
+            (b) स्थितिज ऊर्जा U = 2 × (−13.6 eV) = <strong>−27.2 eV</strong>।<br>
+            <em>जाँच:</em> K + U = +13.6 − 27.2 = −13.6 eV = E ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3 (NCERT Ex 12.6 — Most VVI!): कमरे के ताप पर गैसीय हाइड्रोजन पर 12.5 eV के इलेक्ट्रॉन पुंज की बमबारी की गई। किस श्रेणी की और कुल कितनी तरंगदैर्घ्य उत्सर्जित होंगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            कमरे के ताप पर H परमाणु n = 1 (E₁ = −13.6 eV) में है।<br>
+            बमबारी के बाद अधिकतम संभव ऊर्जा = −13.6 + 12.5 = <strong>−1.1 eV</strong>।<br>
+            चूँकि E₃ = −1.51 eV और E₄ = −0.85 eV, अतः इलेक्ट्रॉन अधिकतम <strong>n = 3</strong> तक ही उत्तेजित हो सकता है (n = 4 के लिए 12.75 eV चाहिए)!<br>
+            कुल उत्सर्जन रेखाएँ = 3(3−1)/2 = <strong>3 रेखाएँ</strong>: <strong>2 लाइमन</strong> (3→1: 102.6 nm, 2→1: 121.6 nm) तथा <strong>1 बामर</strong> (3→2: 656.3 nm Hα)!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4 (NCERT Ex 12.7): बोर मॉडल से हाइड्रोजन की प्रथम कक्षा (r₁ = 5.3×10⁻¹¹ m, v₁ = 2.2×10⁶ m/s) में इलेक्ट्रॉन की कक्षीय आवृत्ति व तुल्य विद्युत धारा निकालें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (a) <strong>आवृत्ति f = v / (2πr)</strong> = (2.2 × 10⁶) / (2 × 3.14 × 5.3 × 10⁻¹¹) = <strong>6.6 × 10¹⁵ Hz</strong>।<br>
+            (b) <strong>कक्षीय धारा I = e · f</strong> = 1.6 × 10⁻¹⁹ × 6.6 × 10¹⁵ = <strong>1.06 × 10⁻³ A ≈ 1.06 mA</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5 (Bihar Board VVI): हाइड्रोजन की बामर श्रेणी की सबसे लंबी (λ_max) तथा सबसे छोटी (λ_min) तरंगदैर्घ्य की गणना करें व उनका अनुपात निकालें। (1/R = 912 Å)</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            बामर श्रेणी के लिए n₁ = 2:<br>
+            (a) <strong>λ_max (n₂ = 3):</strong> 1/λ_max = R(1/4 − 1/9) = 5R/36 ⇒ λ_max = (36/5) × 912 = <strong>6566 Å (≈ 6563 Å)</strong>।<br>
+            (b) <strong>λ_min (n₂ = ∞):</strong> 1/λ_min = R(1/4 − 0) = R/4 ⇒ λ_min = 4 × 912 = <strong>3648 Å (≈ 3646 Å)</strong>।<br>
+            (c) <strong>अनुपात:</strong> λ_max / λ_min = (36/5) / 4 = <strong>9 : 5</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6 (NEET Super-VVI): हाइड्रोजन परमाणु की लाइमन-α रेखा की तरंगदैर्घ्य λ है। He⁺ (Z = 2) आयन के किस संक्रमण की तरंगदैर्घ्य ठीक इसी λ के बराबर होगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            हाइड्रोजन (Z = 1) लाइमन-α (2 → 1): 1/λ = R(1)² (1/1² − 1/2²)।<br>
+            He⁺ (Z = 2) के लिए: 1/λ' = R(2)² (1/n₁² − 1/n₂²) = R [1/(n₁/2)² − 1/(n₂/2)²]।<br>
+            तुलना करने पर n₁/2 = 1 ⇒ <strong>n₁ = 2</strong> तथा n₂/2 = 2 ⇒ <strong>n₂ = 4</strong>!<br>
+            अतः <strong>He⁺ में n = 4 → n = 2 (बामर-β)</strong> की तरंगदैर्घ्य ठीक हाइड्रोजन लाइमन-α के बराबर होगी!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: Bihar Board 5-Mark महत्वपूर्ण निगमन (Derivations) व Viva Q&amp;A</h2>
+        <div class="en-sub">Bohr Postulates + Radius/Energy 5-Mark • Hydrogen Spectrum 5-Mark • Rutherford Scattering • de Broglie Quantization</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this, true)">👁️ सभी उत्तर दिखाएं</button>
+        <button class="tbtn" onclick="toggleAllQa(this, false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Board Q&amp;A लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1 (Bihar Board 5-Mark #1): नील्स बोर के परमाणु मॉडल के तीनों अभिगृहीत लिखें तथा हाइड्रोजन की n-वीं कक्षा की त्रिज्या व कुल ऊर्जा का व्यंजक प्राप्त करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>(1) तीनों अभिगृहीत:</strong> (i) स्थायी कक्षा व mv²/r = kZe²/r², (ii) कोणीय संवेग mvr = nh/2π, (iii) संक्रमण hν = Eᵢ − E_f।<br>
+            <strong>(2) त्रिज्या:</strong> v = nh/(2πmr) समीकरण (i) में रखने पर ⇒ <strong>rₙ = ε₀h²n² / (πmZe²) = 0.529 (n²/Z) Å</strong>।<br>
+            <strong>(3) कुल ऊर्जा:</strong> K = +kZe²/(2r), U = −kZe²/r ⇒ Eₙ = K + U = −kZe²/(2rₙ)। rₙ रखने पर:<br>
+            <strong>Eₙ = −(me⁴ / 8ε₀²h²)(Z²/n²) = −13.6 (Z²/n²) eV</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2 (Bihar Board 5-Mark VVI): हाइड्रोजन परमाणु के स्पेक्ट्रम की पाँचों श्रेणियों का ऊर्जा-स्तर आरेख बनाकर रिडबर्ग सूत्र व प्रत्येक का विद्युत-चुंबकीय क्षेत्र लिखें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>रिडबर्ग सूत्र:</strong> 1/λ = R(1/n₁² − 1/n₂²), जहाँ R = 1.097 × 10⁷ m⁻¹।<br>
+            (1) <strong>लाइमन (n₁=1):</strong> पराबैंगनी (UV) | (2) <strong>बामर (n₁=2):</strong> दृश्य (Visible) | (3) <strong>पाश्चन (n₁=3):</strong> अवरक्त (IR) | (4) <strong>ब्रैकेट (n₁=4):</strong> अवरक्त (IR) | (5) <strong>फुंड (n₁=5):</strong> सुदूर अवरक्त (Far IR)।<br>
+            <em>कॉपी टिप:</em> n=1 (−13.6), n=2 (−3.40), n=3 (−1.51), n=4 (−0.85), n=∞ (0 eV) की सीढ़ीदार रेखाएँ साफ बनाएँ!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3 (Board 3-Mark VVI): रदरफोर्ड के α-कण प्रकीर्णन प्रयोग के मुख्य प्रेक्षण व निष्कर्ष लिखें तथा इसके दो प्रमुख दोष बताएँ।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>प्रेक्षण/निष्कर्ष:</strong> (1) 99.86% कण सीधे निकले ⇒ अधिकांश भाग खोखला; (2) कुछ छोटे कोण पर मुड़े ⇒ धनावेशित नाभिक; (3) ~8000 में 1 कण 180° लौटा ⇒ संपूर्ण द्रव्यमान व धनावेश 10⁻¹⁵ m के सूक्ष्म नाभिक में केंद्रित।<br>
+            <strong>दो दोष:</strong> (1) परमाणु के स्थायित्व की व्याख्या न कर पाना (10⁻⁸ s में सर्पिल पतन), (2) विविक्त रेखा स्पेक्ट्रम की व्याख्या में असफल।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4 (Board 3-Mark VVI): दे-ब्रॉगली की द्रव्य तरंग परिकल्पना से बोर के कोणीय संवेग क्वांटमीकरण नियम (mvr = nh/2π) को कैसे सिद्ध किया जाता है?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            स्थायी कक्षा में इलेक्ट्रॉन तरंग का संपोषी व्यतिकरण (अप्रगामी तरंग) बनने के लिए कक्षा की परिधि तरंगदैर्घ्य की पूर्ण गुणज होनी चाहिए:<br>
+            <strong>2πrₙ = nλ</strong> (n = 1, 2, 3...)<br>
+            दे-ब्रॉगली सूत्र <strong>λ = h / mv</strong> रखने पर: 2πrₙ = n(h / mv) ⇒ <strong>mvrₙ = nh / 2π</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5 (Board 2-Mark Viva): परमाणु में इलेक्ट्रॉन की कुल ऊर्जा ऋणात्मक क्यों होती है? और जब इलेक्ट्रॉन उच्च कक्षा में जाता है तो K व U पर क्या प्रभाव पड़ता है?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>ऋणात्मक ऊर्जा का अर्थ:</strong> इलेक्ट्रॉन नाभिक के आकर्षण बल से <strong>बँधा (Bound)</strong> है — इसे मुक्त (E = 0) करने के लिए बाहर से धनात्मक कार्य (+13.6 eV) करना होगा।<br>
+            <strong>उच्च कक्षा (n बढ़ने) पर:</strong> गतिज ऊर्जा <strong>K घटती है</strong> (∝ 1/n²), जबकि स्थितिज ऊर्जा <strong>U</strong> व कुल ऊर्जा <strong>E बढ़ती हैं</strong> (कम ऋणात्मक होती हैं)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6 (Board 2-Mark Viva): बोर के परमाणु मॉडल की किन्हीं 3 सीमाओं को लिखें। ज़ीमान प्रभाव तथा स्टार्क प्रभाव क्या हैं?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>सीमाएँ:</strong> (1) बहु-इलेक्ट्रॉन परमाणुओं के लिए अमान्य, (2) रेखाओं की सापेक्ष तीव्रता व सूक्ष्म संरचना नहीं समझाता, (3) ज़ीमान व स्टार्क प्रभाव की व्याख्या नहीं करता।<br>
+            <strong>ज़ीमान प्रभाव:</strong> चुंबकीय क्षेत्र में स्पेक्ट्रमी रेखाओं का विपाटन। <strong>स्टार्क प्रभाव:</strong> विद्युत क्षेत्र में स्पेक्ट्रमी रेखाओं का विपाटन।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: परमाणु (Atoms) — 10-MCQ बिहार बोर्ड + NEET महा-क्विज़</h2>
+        <div class="en-sub">Poll Mode • Countdown Timer • Instant Board/NEET Explanations</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>टेस्ट शुरू होने पर खुलेगा।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch12Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottombar">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch12_atoms_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  // ===================== WEBAUDIO SFX ENGINE =====================
+  let atAC = null;
+  function playAtSfx(type, freq) {
+    try {
+      if (!atAC) atAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (atAC.state === 'suspended') atAC.resume();
+      const o = atAC.createOscillator(), g = atAC.createGain();
+      o.connect(g); g.connect(atAC.destination);
+      const now = atAC.currentTime;
+      if (type === 'photon') {
+        const f0 = freq || 640;
+        o.type = 'sine'; o.frequency.setValueAtTime(f0, now); o.frequency.exponentialRampToValueAtTime(f0 * 1.4, now + 0.14);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        o.start(now); o.stop(now + 0.19);
+      } else if (type === 'tick') {
+        o.type = 'square'; o.frequency.setValueAtTime(1400, now);
+        g.gain.setValueAtTime(0.05, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+        o.start(now); o.stop(now + 0.035);
+      } else if (type === 'collapse') {
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(95, now + 0.45);
+        g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        o.start(now); o.stop(now + 0.5);
+      } else if (type === 'ionise') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(320, now); o.frequency.exponentialRampToValueAtTime(1480, now + 0.22);
+        g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        o.start(now); o.stop(now + 0.26);
+      } else if (type === 'dull') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(175, now); o.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.start(now); o.stop(now + 0.15);
+      } else if (type === 'recoil') {
+        o.type = 'sine'; o.frequency.setValueAtTime(240, now); o.frequency.exponentialRampToValueAtTime(75, now + 0.16);
+        g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        o.start(now); o.stop(now + 0.19);
+      }
+    } catch (e) {}
+  }
+
+  function wlToRgb(nm) {
+    if (nm < 380) return '#a855f7';
+    if (nm > 740) return '#f97316';
+    let r = 0, g = 0, b = 0;
+    if (nm < 440) { r = -(nm - 440) / 60; b = 1; }
+    else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+    else if (nm < 510) { g = 1; b = -(nm - 510) / 20; }
+    else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+    else if (nm < 645) { r = 1; g = -(nm - 645) / 65; }
+    else { r = 1; }
+    return `rgb(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)})`;
+  }
+
+  // ===================== LAB 1: 3D RUTHERFORD ALPHA-SCATTERING STUDIO =====================
+  let p1Play = true, p1Slow = false, p1Mode = 'beam', p1Time = 0;
+  let p1Alphas = [], p1Flashes = [];
+  function setP1Preset(m) {
+    p1Mode = m; p1Alphas = []; p1Flashes = [];
+    if (m === 'headon') document.getElementById('p1B').value = 0;
+    if (m === 'single' && +document.getElementById('p1B').value === 0) document.getElementById('p1B').value = 28;
+    playAtSfx('tick');
+    drawP1(0);
+  }
+  function toggleP1Slow() {
+    p1Slow = !p1Slow;
+    document.getElementById('p1SlowBtn').textContent = p1Slow ? '⚡ Normal 1×' : '🐢 Slow-Mo';
+  }
+  function toggleP1Play() {
+    p1Play = !p1Play;
+    document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸ Pause' : '▶ Play';
+  }
+  document.getElementById('p1Canvas').addEventListener('click', () => {
+    const bVal = +document.getElementById('p1B').value;
+    p1Alphas.push({ x: 45, y: 160 - bVal * 1.15, vx: 210, vy: 0, trail: [], hit: false });
+    playAtSfx('tick');
+  });
+
+  function drawP1(dt) {
+    const cv = document.getElementById('p1Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    const K = +document.getElementById('p1K').value;
+    const Z = +document.getElementById('p1Z').value;
+    const bFm = +document.getElementById('p1B').value;
+    const zName = Z === 79 ? 'Au (79)' : Z === 47 ? 'Ag (47)' : Z === 13 ? 'Al (13)' : `Z = ${Z}`;
+    document.getElementById('p1KLbl').textContent = `${K.toFixed(1)} MeV`;
+    document.getElementById('p1ZLbl').textContent = zName;
+    document.getElementById('p1BLbl').textContent = `${bFm} fm`;
+
+    // Physics: r0 (in fm) = (2 * Z * 1.44 MeV·fm) / K = 2.88 * Z / K
+    const r0 = (2.88 * Z) / K;
+    const halfCot = (2 * bFm) / Math.max(0.01, r0);
+    const thetaRad = bFm === 0 ? Math.PI : 2 * Math.atan(1 / halfCot);
+    const thetaDeg = thetaRad * 180 / Math.PI;
+
+    const effDt = (p1Slow ? 0.35 : 1) * dt;
+    if (p1Play && dt > 0) {
+      p1Time += effDt;
+      const rate = p1Mode === 'beam' ? 0.14 : 0.65;
+      if (Math.random() < effDt / rate && p1Alphas.length < (p1Mode === 'beam' ? 28 : 5)) {
+        const bSpawn = p1Mode === 'beam'
+          ? (Math.random() < 0.12 ? (Math.random() - 0.5) * 14 : (Math.random() - 0.5) * 210)
+          : (p1Mode === 'headon' ? 0 : -bFm * 1.15);
+        p1Alphas.push({ x: 52, y: 160 + bSpawn, vx: 155 + K * 11, vy: 0, trail: [], hit: false });
+      }
+    }
+
+    const nx = 325, ny = 160;
+    const kSim = 9800 * (Z / 79) * (5.5 / K);
+
+    // Background cosmic studio
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#071124'); bg.addColorStop(1, '#0c1b36');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Subtle polar grid around nucleus
+    ctx.strokeStyle = 'rgba(56,189,248,0.1)'; ctx.lineWidth = 1;
+    [45, 90, 135].forEach(rad => {
+      ctx.beginPath(); ctx.arc(nx, ny, rad, 0, Math.PI * 2); ctx.stroke();
+    });
+
+    // Circular ZnS Detector Screen (3D glow ring)
+    ctx.strokeStyle = 'rgba(74,222,128,0.45)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(nx, ny, 142, -Math.PI * 0.88, Math.PI * 0.88); ctx.stroke();
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('ZnS पर्दा (Scintillation Screen)', nx - 72, 16);
+
+    // Lead Box Alpha Source
+    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.fillRect(10, 128, 42, 64); ctx.strokeRect(10, 128, 42, 64);
+    ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(38, 160, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('α-स्रोत', 12, 122); ctx.fillText('(Bi-214)', 10, 206);
+
+    // Thin Gold Foil vertical glow plane
+    const foilGrad = ctx.createLinearGradient(nx - 4, 30, nx + 4, 290);
+    foilGrad.addColorStop(0, 'rgba(250,204,21,0.12)');
+    foilGrad.addColorStop(0.5, 'rgba(250,204,21,0.45)');
+    foilGrad.addColorStop(1, 'rgba(250,204,21,0.12)');
+    ctx.fillStyle = foilGrad; ctx.fillRect(nx - 3, 28, 6, 264);
+
+    // Axis & Impact Parameter guide
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(52, ny); ctx.lineTo(w - 15, ny); ctx.stroke();
+    if (p1Mode !== 'beam') {
+      const bPy = ny - bFm * 1.15;
+      ctx.strokeStyle = '#fde047';
+      ctx.beginPath(); ctx.moveTo(140, ny); ctx.lineTo(140, bPy); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`b = ${bFm} fm`, 146, (ny + bPy) / 2 + 4);
+    }
+    ctx.setLineDash([]);
+
+    // 3D Glowing Gold Nucleus (+Ze)
+    const ng = ctx.createRadialGradient(nx - 4, ny - 4, 2, nx, ny, 22);
+    ng.addColorStop(0, '#fef08a'); ng.addColorStop(0.45, '#f59e0b'); ng.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(nx, ny, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 9px Plus Jakarta Sans';
+    ctx.fillText('+Ze', nx - 9, ny + 3);
+
+    // Closest approach dashed circle (visual scale)
+    const r0Px = Math.min(72, Math.max(16, r0 * 0.72));
+    ctx.strokeStyle = 'rgba(244,114,182,0.55)'; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.arc(nx, ny, r0Px, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#f472b6'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText(`r₀ = ${r0.toFixed(1)} fm`, nx - r0Px - 44, ny + r0Px + 12);
+
+    // Integrate Coulomb repulsion on alpha particles
+    for (let i = p1Alphas.length - 1; i >= 0; i--) {
+      const p = p1Alphas[i];
+      if (p1Play && effDt > 0) {
+        const sub = 6, sdt = effDt / sub;
+        for (let s = 0; s < sub; s++) {
+          const dx = p.x - nx, dy = p.y - ny;
+          const r2 = Math.max(180, dx * dx + dy * dy);
+          const r = Math.sqrt(r2);
+          const acc = (kSim * 28) / r2;
+          p.vx += (acc * dx / r) * sdt;
+          p.vy += (acc * dy / r) * sdt;
+          p.x += p.vx * sdt;
+          p.y += p.vy * sdt;
+        }
+        p.trail.push([p.x, p.y]);
+        if (p.trail.length > 48) p.trail.shift();
+      }
+      // Draw glowing trajectory
+      if (p.trail.length > 1) {
+        const deflected = Math.abs(p.vy) > 45 || p.vx < 0;
+        ctx.strokeStyle = p.vx < 0 ? '#f43f5e' : (deflected ? '#facc15' : '#22d3ee');
+        ctx.lineWidth = p.vx < 0 ? 2.4 : 1.7;
+        ctx.beginPath();
+        p.trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+
+      const distN = Math.hypot(p.x - nx, p.y - ny);
+      if (distN > 142 && p.x > 65) {
+        if (!p.hit) {
+          p.hit = true;
+          p1Flashes.push({ x: p.x, y: p.y, life: 1.0, big: p.vx < 0 });
+          if (p.vx < 0) playAtSfx('tick');
+        }
+      }
+      if (p.x < 45 || p.x > w + 10 || p.y < -10 || p.y > h + 10) p1Alphas.splice(i, 1);
+    }
+
+    // Draw ZnS Flashes
+    for (let i = p1Flashes.length - 1; i >= 0; i--) {
+      const f = p1Flashes[i];
+      if (p1Play) f.life -= effDt * 0.9;
+      if (f.life <= 0) { p1Flashes.splice(i, 1); continue; }
+      ctx.fillStyle = f.big ? `rgba(244,63,94,${f.life})` : `rgba(74,222,128,${f.life})`;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.big ? 7 : 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>निकटतम दूरी r₀</span><b style="color:#f472b6">${r0.toFixed(1)} fm</b></div>` +
+      `<div class="readout-item"><span>प्रकीर्णन कोण θ</span><b style="color:#fde047">${thetaDeg.toFixed(1)}°</b></div>` +
+      `<div class="readout-item"><span>निष्कर्ष</span><b style="color:#4ade80">${thetaDeg > 150 ? '🎯 180° बाउंस!' : (thetaDeg < 15 ? 'सीधा पार' : 'बड़ा विक्षेपण')}</b></div>`;
+  }
+
+  // ===================== LAB 2: 3D BOHR ORBITS vs RUTHERFORD COLLAPSE =====================
+  let p2Play = true, p2Mode = 'bohr', p2Ang = 0, p2CollapseR = 120, p2Photon = null;
+  function setP2Mode(m) {
+    p2Mode = m; p2CollapseR = 118; p2Photon = null;
+    if (m === 'collapse') playAtSfx('collapse'); else playAtSfx('photon', 560);
+    drawP2(0);
+  }
+  function triggerP2Jump() {
+    p2Mode = 'bohr';
+    const nEl = document.getElementById('p2N');
+    const oldN = +nEl.value;
+    if (oldN > 1) {
+      p2Photon = { t: 0, fromN: oldN, col: oldN === 3 ? '#ef4444' : (oldN === 4 ? '#22d3ee' : '#a855f7') };
+      nEl.value = 1;
+      playAtSfx('photon', 520 + oldN * 140);
+    } else {
+      nEl.value = 3;
+      playAtSfx('photon', 440);
+    }
+    drawP2(0);
+  }
+  function toggleP2Play() {
+    p2Play = !p2Play;
+    document.getElementById('p2PlayBtn').textContent = p2Play ? '⏸ Pause' : '▶ Play';
+  }
+
+  function drawP2(dt) {
+    const cv = document.getElementById('p2Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    const n = +document.getElementById('p2N').value;
+    const Z = +document.getElementById('p2Z').value;
+    const tiltDeg = +document.getElementById('p2Tilt').value;
+    const shells = ['', 'K', 'L', 'M', 'N', 'O'];
+    const ions = ['', 'H (Z=1)', 'He⁺ (Z=2)', 'Li²⁺ (Z=3)'];
+    document.getElementById('p2NLbl').textContent = `n = ${n} (${shells[n]})`;
+    document.getElementById('p2ZLbl').textContent = ions[Z];
+    document.getElementById('p2TiltLbl').textContent = `${tiltDeg}°`;
+
+    const rAng = 0.529 * n * n / Z;
+    const vM = 2.18 * Z / n;
+    const eV = -13.6 * Z * Z / (n * n);
+    const cosT = Math.cos(tiltDeg * Math.PI / 180);
+
+    if (p2Play && dt > 0) {
+      if (p2Mode === 'bohr') {
+        p2Ang += dt * (3.2 * Z / Math.pow(n, 1.3));
+        if (p2Photon) { p2Photon.t += dt * 1.4; if (p2Photon.t > 1.3) p2Photon = null; }
+      } else {
+        p2Ang += dt * (3.5 + (120 - p2CollapseR) * 0.14);
+        p2CollapseR -= dt * 36;
+        if (p2CollapseR < 14) { p2CollapseR = 118; playAtSfx('collapse'); }
+      }
+    }
+
+    const bg = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, w*0.7);
+    bg.addColorStop(0, '#0f1d3a'); bg.addColorStop(1, '#060c1a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.48, cy = h * 0.52;
+
+    if (p2Mode === 'bohr') {
+      // Draw 5 quantized 3D orbits (visual compressed spacing)
+      for (let k = 1; k <= 5; k++) {
+        const rx = 26 + k * 24;
+        const ry = rx * cosT;
+        ctx.strokeStyle = k === n ? '#22d3ee' : 'rgba(56,189,248,0.22)';
+        ctx.lineWidth = k === n ? 2.6 : 1.2;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = k === n ? '#fde047' : 'rgba(148,163,184,0.65)';
+        ctx.font = 'bold 10px Plus Jakarta Sans';
+        ctx.fillText(`n=${k}`, cx + rx + 4, cy + 3);
+      }
+
+      // 3D Nucleus
+      const ng = ctx.createRadialGradient(cx - 3, cy - 3, 2, cx, cy, 18);
+      ng.addColorStop(0, '#fef08a'); ng.addColorStop(0.5, '#f97316'); ng.addColorStop(1, 'rgba(249,115,22,0)');
+      ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 9px Plus Jakarta Sans';
+      ctx.fillText(`+${Z}e`, cx - 8, cy + 3);
+
+      // Orbiting 3D Electron with depth scaling
+      const rx = 26 + n * 24, ry = rx * cosT;
+      const ex = cx + rx * Math.cos(p2Ang), ey = cy + ry * Math.sin(p2Ang);
+      const depth = 0.8 + 0.35 * Math.sin(p2Ang);
+      ctx.fillStyle = 'rgba(34,211,238,0.3)'; ctx.beginPath(); ctx.arc(ex, ey, 11 * depth, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, ey, 6 * depth, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#082f49'; ctx.font = 'bold 9px Plus Jakarta Sans';
+      ctx.fillText('e⁻', ex - 4, ey + 3);
+
+      // Emitted Photon Wave Packet
+      if (p2Photon) {
+        const px = cx + 40 + p2Photon.t * 170, py = cy - 45 - p2Photon.t * 35;
+        ctx.strokeStyle = p2Photon.col; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const sx = px + i * 2.2, sy = py + Math.sin(i * 0.7 - p2Photon.t * 16) * 8;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(`hν (n=${p2Photon.fromN}→1)!`, px, py - 14);
+      }
+
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`✅ बोर स्थायी कक्षा: L = ${n}h / 2π (कोई विकिरण नहीं!)`, 14, 24);
+    } else {
+      // Rutherford Spiral Collapse Simulation
+      ctx.strokeStyle = 'rgba(244,63,94,0.45)'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let t = 0; t < 180; t++) {
+        const rr = 118 - t * 0.58;
+        const aa = t * 0.22;
+        const sx = cx + rr * Math.cos(aa), sy = cy + rr * cosT * Math.sin(aa);
+        if (t === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+
+      // Continuous EM Radiation rings
+      ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = 1.4;
+      for (let k = 0; k < 4; k++) {
+        const rad = ((p2Ang * 22 + k * 38) % 150) + 12;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+      const ex = cx + p2CollapseR * Math.cos(p2Ang), ey = cy + p2CollapseR * cosT * Math.sin(p2Ang);
+      ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(ex, ey, 6.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#f43f5e'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText('💥 रदरफोर्ड दोष: त्वरित e⁻ लगातार ऊर्जा खोकर 10⁻⁸ s में नाभिक में गिरेगा!', 14, 24);
+    }
+
+    document.getElementById('p2Out').innerHTML =
+      `<div class="readout-item"><span>त्रिज्या rₙ</span><b style="color:#22d3ee">${rAng.toFixed(3)} Å</b></div>` +
+      `<div class="readout-item"><span>कक्षीय वेग vₙ</span><b style="color:#4ade80">${vM.toFixed(2)}×10⁶ m/s</b></div>` +
+      `<div class="readout-item"><span>कुल ऊर्जा Eₙ</span><b style="color:#fde047">${eV.toFixed(2)} eV</b></div>`;
+  }
+
+  // ===================== LAB 3: 3D ENERGY-WELL & ELECTRON BOMBARDMENT =====================
+  let p3Play = true, p3Beam = null, p3StateN = 1, p3Msg = 'पुंज दागने के लिए कैनवास या 🚀 बटन दबाएँ';
+  function setP3Beam(v) {
+    document.getElementById('p3E').value = v;
+    fireP3Beam();
+  }
+  function fireP3Beam() {
+    p3Beam = { x: 20, phase: 'in', hit: false, t: 0 };
+    drawP3(0);
+  }
+  document.getElementById('p3Canvas').addEventListener('click', fireP3Beam);
+
+  function drawP3(dt) {
+    const cv = document.getElementById('p3Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    const eBeam = +document.getElementById('p3E').value;
+    const nSel = +document.getElementById('p3N').value;
+    const Z = +document.getElementById('p3Z').value;
+    const ions = ['', 'H (Z=1)', 'He⁺ (Z=2)', 'Li²⁺ (Z=3)'];
+    document.getElementById('p3ELbl').textContent = `${eBeam.toFixed(1)} eV`;
+    document.getElementById('p3NLbl').textContent = `n = ${nSel}`;
+    document.getElementById('p3ZLbl').textContent = ions[Z];
+
+    const E_n = -13.6 * Z * Z / (nSel * nSel);
+    const K_n = -E_n, U_n = 2 * E_n;
+    const IE = 13.6 * Z * Z;
+
+    if (p3Beam && dt > 0) {
+      p3Beam.t += dt;
+      if (p3Beam.phase === 'in') {
+        p3Beam.x += dt * 310;
+        if (p3Beam.x >= 168) {
+          p3Beam.phase = 'out';
+          // Determine excitation for H (Z=1 scaled by Z^2)
+          const req2 = 10.2 * Z * Z, req3 = 12.09 * Z * Z, req4 = 12.75 * Z * Z;
+          if (eBeam >= IE) {
+            p3StateN = 99;
+            p3Msg = `💥 आयनन (Ionised)! शेष KE = ${(eBeam - IE).toFixed(2)} eV`;
+            playAtSfx('ionise');
+          } else if (eBeam >= req4) {
+            p3StateN = 4; p3Msg = `🌟 उत्तेजित n=1 → n=4 (${req4.toFixed(2)} eV अवशोषित)`; playAtSfx('photon', 920);
+          } else if (eBeam >= req3) {
+            p3StateN = 3; p3Msg = `✨ उत्तेजित n=1 → n=3 (${req3.toFixed(2)} eV अवशोषित)`; playAtSfx('photon', 780);
+          } else if (eBeam >= req2) {
+            p3StateN = 2; p3Msg = `✨ प्रथम उत्तेजन n=1 → n=2 (${req2.toFixed(2)} eV अवशोषित)`; playAtSfx('photon', 640);
+          } else {
+            p3StateN = 1; p3Msg = `❌ प्रत्यास्थ टक्कर! (न्यूनतम ${req2.toFixed(1)} eV चाहिए)`; playAtSfx('dull');
+          }
+        }
+      } else {
+        p3Beam.x += dt * 240;
+        if (p3Beam.x > 310) p3Beam = null;
+      }
+    }
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#071226'); bg.addColorStop(1, '#0e1c38');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Left Panel: 3D Coulomb Potential Well & Energy Rungs
+    const y0 = 56, yBot = 280;
+    const eToY = (ev) => y0 + (Math.abs(ev) / (13.6 * Z * Z)) * (yBot - y0);
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('ऊर्जा कूप (Potential Well)', 22, 22);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(72, y0); ctx.lineTo(260, y0); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('n = ∞ (0 eV — मुक्त)', 166, y0 - 6);
+
+    [1, 2, 3, 4].forEach(lv => {
+      const ev = -13.6 * Z * Z / (lv * lv);
+      const yy = eToY(ev);
+      const active = (p3StateN === lv) || (lv === nSel);
+      ctx.strokeStyle = lv === p3StateN ? '#4ade80' : (lv === nSel ? '#fde047' : 'rgba(148,163,184,0.45)');
+      ctx.lineWidth = active ? 2.6 : 1.4;
+      ctx.beginPath(); ctx.moveTo(85, yy); ctx.lineTo(255, yy); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText(`n=${lv} (${ev.toFixed(2)} eV)`, 10, yy + 4);
+    });
+
+    // Electron dot in its excited/ionised level
+    const eY = p3StateN === 99 ? 32 : eToY(-13.6 * Z * Z / (p3StateN * p3StateN));
+    ctx.fillStyle = p3StateN === 99 ? '#f43f5e' : '#22d3ee';
+    ctx.beginPath(); ctx.arc(170, eY, 7.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#082f49'; ctx.font = 'bold 9px Plus Jakarta Sans';
+    ctx.fillText('e⁻', 166, eY + 3);
+
+    // Incoming electron beam projectile
+    if (p3Beam) {
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(p3Beam.x, yBot, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(p3Beam.x - 24, yBot); ctx.lineTo(p3Beam.x, yBot); ctx.stroke();
+    }
+
+    // Right Panel: Live K, E, U Bar Chart (K = -E = -U/2)
+    const rx = 292, midY = 158;
+    ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.beginPath(); ctx.moveTo(rx, 24); ctx.lineTo(rx, h - 18); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(`कक्षा n=${nSel} में K, E, U संबंध`, rx + 14, 24);
+
+    // Zero line
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(rx + 12, midY); ctx.lineTo(w - 14, midY); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 9px Plus Jakarta Sans';
+    ctx.fillText('0 eV', w - 38, midY - 4);
+
+    const maxBar = 98;
+    const scale = maxBar / Math.max(1, Math.abs(U_n));
+    const bars = [
+      { lbl: 'K (+)', val: K_n, col: '#4ade80', x: rx + 26 },
+      { lbl: 'E (−)', val: E_n, col: '#38bdf8', x: rx + 102 },
+      { lbl: 'U (−)', val: U_n, col: '#f472b6', x: rx + 178 }
+    ];
+    bars.forEach(b => {
+      const bh = Math.abs(b.val) * scale;
+      ctx.fillStyle = b.col;
+      if (b.val >= 0) {
+        ctx.fillRect(b.x, midY - bh, 46, bh);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Plus Jakarta Sans';
+        ctx.fillText(`+${b.val.toFixed(1)}`, b.x + 2, midY - bh - 5);
+      } else {
+        ctx.fillRect(b.x, midY, 46, bh);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Plus Jakarta Sans';
+        ctx.fillText(`${b.val.toFixed(1)}`, b.x + 2, midY + bh + 13);
+      }
+      ctx.fillStyle = b.col; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(b.lbl, b.x + 8, h - 10);
+    });
+
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(p3Msg, 12, h - 10);
+
+    document.getElementById('p3Out').innerHTML =
+      `<div class="readout-item"><span>K = −E</span><b style="color:#4ade80">+${K_n.toFixed(2)} eV</b></div>` +
+      `<div class="readout-item"><span>U = 2E</span><b style="color:#f472b6">${U_n.toFixed(2)} eV</b></div>` +
+      `<div class="readout-item"><span>आयनन ऊर्जा</span><b style="color:#38bdf8">${IE.toFixed(1)} eV</b></div>`;
+  }
+
+  // ===================== LAB 4: 3D HYDROGEN SPECTRUM & PRISM SPECTROGRAPH =====================
+  let p4Play = true, p4Anim = 1.0, p4Limit = false;
+  function setP4Series(n1, n2) {
+    p4Limit = (n2 === 99);
+    document.getElementById('p4N1').value = n1;
+    document.getElementById('p4N2').value = p4Limit ? 8 : n2;
+    triggerP4Emit();
+  }
+  function syncP4N() {
+    p4Limit = false;
+    const n1El = document.getElementById('p4N1'), n2El = document.getElementById('p4N2');
+    if (+n2El.value <= +n1El.value) n2El.value = Math.min(8, +n1El.value + 1);
+  }
+  function triggerP4Emit() {
+    p4Anim = 0;
+    const n1 = +document.getElementById('p4N1').value;
+    const n2 = p4Limit ? 999 : +document.getElementById('p4N2').value;
+    const dE = 13.6 * (1/(n1*n1) - 1/(n2*n2));
+    playAtSfx('photon', 280 + dE * 70);
+    drawP4(0);
+  }
+  document.getElementById('p4Canvas').addEventListener('click', triggerP4Emit);
+
+  function drawP4(dt) {
+    const cv = document.getElementById('p4Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    const n1 = +document.getElementById('p4N1').value;
+    const n2Ui = +document.getElementById('p4N2').value;
+    const n2 = p4Limit ? 1e9 : Math.max(n1 + 1, n2Ui);
+    const sNames = ['', 'Lyman (UV)', 'Balmer (Visible)', 'Paschen (IR)', 'Brackett (IR)', 'Pfund (IR)'];
+    document.getElementById('p4N1Lbl').textContent = `n₁ = ${n1} (${sNames[n1]})`;
+    document.getElementById('p4N2Lbl').textContent = p4Limit ? 'n₂ = ∞ (सीमा)' : `n₂ = ${n2}`;
+
+    const dE = 13.6 * (1/(n1*n1) - 1/(n2*n2));
+    const lamNm = 1239.84 / dE;
+    const lamAng = lamNm * 10;
+    const col = wlToRgb(lamNm);
+    const reg = lamNm < 380 ? 'पराबैंगनी (UV)' : (lamNm <= 740 ? '🌈 दृश्य (Visible)' : 'अवरक्त (IR)');
+
+    if (p4Play && dt > 0 && p4Anim < 1) p4Anim = Math.min(1, p4Anim + dt * 1.4);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#070f21'); bg.addColorStop(1, '#0e172e');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Energy levels map (top: ∞ at y=28, bottom: n=1 at y=218)
+    const lvY = { 1: 218, 2: 146, 3: 108, 4: 84, 5: 66, 6: 52, 7: 42, 8: 34 };
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(k => {
+      const y = lvY[k];
+      ctx.strokeStyle = (k === n1 || (!p4Limit && k === n2) || (p4Limit && k === 8)) ? '#38bdf8' : 'rgba(148,163,184,0.28)';
+      ctx.lineWidth = (k === n1 || (!p4Limit && k === n2)) ? 2.2 : 1.1;
+      ctx.beginPath(); ctx.moveTo(76, y); ctx.lineTo(315, y); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      const lbl = k === 8 ? 'n=∞ (0 eV)' : `n=${k} (${(-13.6/(k*k)).toFixed(2)})`;
+      ctx.fillText(lbl, 6, y + 3);
+    });
+
+    // Animated transition arrow
+    const yStart = p4Limit ? lvY[8] : lvY[n2];
+    const yEnd = lvY[n1];
+    const yCurr = yStart + (yEnd - yStart) * p4Anim;
+    const ax = 195;
+
+    ctx.strokeStyle = col; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(ax, yStart); ctx.lineTo(ax, yCurr); ctx.stroke();
+    // Arrowhead
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(ax, yCurr + 6); ctx.lineTo(ax - 7, yCurr - 5); ctx.lineTo(ax + 7, yCurr - 5); ctx.closePath(); ctx.fill();
+
+    // Emitted Photon Wave flying right
+    const wx = ax + 24 + p4Anim * 95, wy = (yStart + yEnd) / 2;
+    ctx.strokeStyle = col; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 42; i++) {
+      const sx = wx + i * 2.1, sy = wy + Math.sin(i * 0.65 - p4Anim * 18) * 9;
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(`λ = ${Math.round(lamAng)} Å`, wx + 12, wy - 14);
+    ctx.fillStyle = col; ctx.fillText(`ΔE = ${dE.toFixed(2)} eV`, wx + 12, wy + 22);
+
+    // Bottom Spectrograph Bar (Log Wavelength Scale 80 nm to 8000 nm)
+    const sy = 252, sh = 46;
+    ctx.fillStyle = '#020617'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+    ctx.fillRect(18, sy, w - 36, sh); ctx.strokeRect(18, sy, w - 36, sh);
+
+    // Subtle UV / Visible / IR zone tints
+    const logX = (nm) => 22 + ((Math.log10(Math.max(80, Math.min(8000, nm))) - Math.log10(80)) / (Math.log10(8000) - Math.log10(80))) * (w - 44);
+    const xVis1 = logX(380), xVis2 = logX(740);
+    const visG = ctx.createLinearGradient(xVis1, 0, xVis2, 0);
+    visG.addColorStop(0, 'rgba(139,92,246,0.28)'); visG.addColorStop(0.3, 'rgba(34,211,238,0.28)');
+    visG.addColorStop(0.55, 'rgba(74,222,128,0.28)'); visG.addColorStop(0.8, 'rgba(250,204,21,0.28)'); visG.addColorStop(1, 'rgba(239,68,68,0.28)');
+    ctx.fillStyle = visG; ctx.fillRect(xVis1, sy + 1, xVis2 - xVis1, sh - 2);
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 9px Plus Jakarta Sans';
+    ctx.fillText('← UV (Lyman)', 26, sy - 5);
+    ctx.fillStyle = '#4ade80'; ctx.fillText('🌈 Visible (Balmer)', xVis1 - 6, sy - 5);
+    ctx.fillStyle = '#fb923c'; ctx.fillText('IR (Paschen / Brackett / Pfund) →', xVis2 + 12, sy - 5);
+
+    // Glowing Spectral Line at exact lamNm
+    const lx = logX(lamNm);
+    ctx.strokeStyle = col; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(lx, sy + 2); ctx.lineTo(lx, sy + sh - 2); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(lx - 1, sy + 2, 2, sh - 4);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText(`${lamNm.toFixed(1)} nm`, Math.min(w - 76, Math.max(22, lx - 22)), sy + sh + 13);
+
+    document.getElementById('p4Out').innerHTML =
+      `<div class="readout-item"><span>तरंगदैर्घ्य λ</span><b style="color:${col}">${Math.round(lamAng)} Å (${lamNm.toFixed(1)} nm)</b></div>` +
+      `<div class="readout-item"><span>फोटॉन ऊर्जा ΔE</span><b style="color:#fde047">${dE.toFixed(2)} eV</b></div>` +
+      `<div class="readout-item"><span>स्पेक्ट्रम क्षेत्र</span><b style="color:#38bdf8">${reg}</b></div>`;
+  }
+
+  // ===================== LAB 5: 3D de BROGLIE STANDING WAVE & BOHR MAGNETON =====================
+  let p5Play = true, p5Mode = 'wave', p5Phase = 0;
+  function setP5Mode(m) {
+    p5Mode = m;
+    playAtSfx(m === 'bad' ? 'dull' : 'photon', 620);
+    drawP5(0);
+  }
+  function toggleP5Play() {
+    p5Play = !p5Play;
+    document.getElementById('p5PlayBtn').textContent = p5Play ? '⏸ Pause' : '▶ Play';
+  }
+
+  function drawP5(dt) {
+    const cv = document.getElementById('p5Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    const nVal = p5Mode === 'bad' ? 3.5 : +document.getElementById('p5N').value;
+    const tiltDeg = +document.getElementById('p5Tilt').value;
+    document.getElementById('p5NLbl').textContent = p5Mode === 'bad' ? 'n = 3.5 (अस्थायी!)' : `n = ${nVal}`;
+    document.getElementById('p5TiltLbl').textContent = `${tiltDeg}°`;
+
+    if (p5Play && dt > 0) p5Phase += dt * 3.8;
+
+    const bg = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, w*0.7);
+    bg.addColorStop(0, '#0f1c3a'); bg.addColorStop(1, '#060c1b');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h * 0.54;
+    const R = 104, cosT = Math.cos(tiltDeg * Math.PI / 180);
+
+    // Base Orbit Ring
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * cosT, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Nucleus
+    const ng = ctx.createRadialGradient(cx, cy, 2, cx, cy, 16);
+    ng.addColorStop(0, '#fef08a'); ng.addColorStop(0.5, '#f59e0b'); ng.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
+
+    if (p5Mode !== 'magnet') {
+      const ok = (p5Mode !== 'bad');
+      const amp = 14 * Math.cos(p5Phase);
+      ctx.strokeStyle = ok ? '#22d3ee' : '#f43f5e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const steps = 220;
+      for (let i = 0; i <= steps; i++) {
+        const th = (i / steps) * Math.PI * 2;
+        const rr = R + amp * Math.sin(nVal * th);
+        const x = cx + rr * Math.cos(th);
+        const y = cy + rr * cosT * Math.sin(th);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Secondary envelope for standing wave nodes
+      ctx.strokeStyle = ok ? 'rgba(56,189,248,0.32)' : 'rgba(244,63,94,0.28)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const th = (i / steps) * Math.PI * 2;
+        const rr = R - amp * Math.sin(nVal * th);
+        const x = cx + rr * Math.cos(th);
+        const y = cy + rr * cosT * Math.sin(th);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = ok ? '#4ade80' : '#f43f5e';
+      ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(ok ? `✅ संपोषी अप्रगामी तरंग: 2πr = ${nVal}λ ⇒ mvr = ${nVal}h/2π` : '💥 विनाशी व्यतिकरण (n=3.5): सिरे नहीं मिलते ⇒ कक्षा असंभव!', 14, 24);
+    } else {
+      // Orbital Current Loop & Bohr Magneton Vector
+      const ex = cx + R * Math.cos(p5Phase), ey = cy + R * cosT * Math.sin(p5Phase);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, R, R * cosT, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Electron dot
+      ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(ex, ey, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#082f49'; ctx.font = 'bold 9px Plus Jakarta Sans'; ctx.fillText('e⁻', ex - 4, ey + 3);
+
+      // Angular momentum L arrow (UP) & Magnetic Moment μ arrow (DOWN — opposite for negative electron!)
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 88); ctx.stroke();
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`↑ L = ${nVal}h/2π`, cx + 10, cy - 72);
+
+      ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 88); ctx.stroke();
+      ctx.fillStyle = '#f472b6';
+      ctx.fillText(`↓ μ = ${nVal} μ_B (विपरीत!)`, cx + 10, cy + 78);
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`🧲 कक्षीय धारा I ∝ 1/n³ | चुंबकीय आघूर्ण μ = ${nVal} × 9.27×10⁻²⁴ J/T`, 14, 24);
+    }
+
+    const nInt = Math.round(nVal);
+    const I_mA = 1.05 / (nInt * nInt * nInt);
+    const muVal = (nInt * 9.27).toFixed(2);
+    document.getElementById('p5Out').innerHTML =
+      `<div class="readout-item"><span>तरंग संख्या</span><b style="color:${p5Mode==='bad'?'#f43f5e':'#22d3ee'}">2πr = ${nVal}λ</b></div>` +
+      `<div class="readout-item"><span>कक्षीय धारा I</span><b style="color:#4ade80">${I_mA.toFixed(3)} mA</b></div>` +
+      `<div class="readout-item"><span>चुंबकीय आघूर्ण μ</span><b style="color:#f472b6">${muVal}×10⁻²⁴ J/T</b></div>`;
+  }
+
+  // ===================== LAB 6: 3D SPECTRAL CASCADE & ATOMIC RECOIL =====================
+  let p6Play = true, p6Mode = 'cascade', p6T = 0, p6Rec = null;
+  function setP6Mode(m) {
+    p6Mode = m; p6Rec = null;
+    playAtSfx('photon', 540);
+    drawP6(0);
+  }
+  function fireP6Recoil() {
+    p6Mode = 'recoil';
+    p6Rec = { t: 0, ax: 240, px: 240 };
+    playAtSfx('recoil');
+    drawP6(0);
+  }
+  function toggleP6Play() {
+    p6Play = !p6Play;
+    document.getElementById('p6PlayBtn').textContent = p6Play ? '⏸ Pause' : '▶ Play';
+  }
+  document.getElementById('p6Canvas').addEventListener('click', () => {
+    if (p6Mode === 'recoil') fireP6Recoil(); else { p6T = 0; playAtSfx('photon', 680); }
+  });
+
+  function drawP6(dt) {
+    const cv = document.getElementById('p6Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    const nMax = +document.getElementById('p6N').value;
+    const isSingle = +document.getElementById('p6Kind').value === 1;
+    const totalLines = isSingle ? (nMax - 1) : (nMax * (nMax - 1)) / 2;
+    document.getElementById('p6NLbl').textContent = `n = ${nMax} (${totalLines} Lines)`;
+    document.getElementById('p6KindLbl').textContent = isSingle ? 'Single Atom (n−1)' : 'Gas Sample n(n−1)/2';
+
+    if (p6Play && dt > 0) {
+      p6T += dt * 1.3;
+      if (p6Rec) { p6Rec.t += dt; p6Rec.ax -= dt * 42; p6Rec.px += dt * 210; if (p6Rec.t > 1.8) p6Rec = null; }
+    }
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#071226'); bg.addColorStop(1, '#0f1c38');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    if (p6Mode === 'cascade') {
+      const yMap = {};
+      for (let k = 1; k <= nMax; k++) {
+        yMap[k] = 278 - ((k - 1) / Math.max(1, nMax - 1)) * 226;
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(64, yMap[k]); ctx.lineTo(w - 20, yMap[k]); ctx.stroke();
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(`n = ${k}`, 14, yMap[k] + 4);
+      }
+
+      // Build transition list
+      const jumps = [];
+      if (isSingle) {
+        for (let k = nMax; k > 1; k--) jumps.push([k, k - 1]);
+      } else {
+        for (let lo = 1; lo < nMax; lo++) {
+          for (let hi = lo + 1; hi <= nMax; hi++) jumps.push([hi, lo]);
+        }
+      }
+      const gap = (w - 115) / Math.max(1, jumps.length);
+      let uv = 0, vis = 0, ir = 0;
+      jumps.forEach((j, idx) => {
+        const [hi, lo] = j;
+        if (lo === 1) uv++; else if (lo === 2) vis++; else ir++;
+        const x = 86 + idx * gap;
+        const col = lo === 1 ? '#a855f7' : (lo === 2 ? (hi === 3 ? '#ef4444' : (hi === 4 ? '#22d3ee' : '#60a5fa')) : '#fb923c');
+        const pulse = 0.55 + 0.45 * Math.sin(p6T * 3 - idx * 0.5);
+        ctx.strokeStyle = col; ctx.lineWidth = 2.4 + pulse;
+        ctx.beginPath(); ctx.moveTo(x, yMap[hi]); ctx.lineTo(x, yMap[lo]); ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(x, yMap[lo]); ctx.lineTo(x - 5, yMap[lo] - 8); ctx.lineTo(x + 5, yMap[lo] - 8); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 9px Plus Jakarta Sans';
+        ctx.fillText(`${hi}→${lo}`, x - 10, yMap[hi] - 5);
+      });
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(isSingle ? `⚠️ एकल परमाणु: अधिकतम (n−1) = ${totalLines} फोटॉन (सीढ़ी-दर-सीढ़ी)` : `🔢 गैस नमूना: कुल संभव रेखाएँ = n(n−1)/2 = ${totalLines}`, 14, 22);
+
+      document.getElementById('p6Out').innerHTML =
+        `<div class="readout-item"><span>कुल रेखाएँ</span><b style="color:#fde047">${totalLines}</b></div>` +
+        `<div class="readout-item"><span>UV / Visible / IR</span><b style="color:#22d3ee">${uv} UV • ${vis} Vis • ${ir} IR</b></div>`;
+    } else {
+      // Atomic Recoil Physics (H Lyman-alpha: dE = 10.2 eV, v_recoil = 3.26 m/s)
+      const dE = 13.6 * (1 - 1 / (nMax * nMax));
+      const vRec = (dE * 1.602e-19) / (1.673e-27 * 3e8);
+      const ax = p6Rec ? p6Rec.ax : 240;
+      const cy = 165;
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(240, 50); ctx.lineTo(240, 270); ctx.stroke(); ctx.setLineDash([]);
+
+      // Hydrogen Atom recoiling LEFT
+      const ag = ctx.createRadialGradient(ax, cy, 3, ax, cy, 26);
+      ag.addColorStop(0, '#38bdf8'); ag.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(ax, cy, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(ax, cy, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('H', ax - 4, cy + 4);
+      ctx.fillStyle = '#f472b6'; ctx.fillText(`← Recoil v = ${vRec.toFixed(2)} m/s`, ax - 125, cy - 28);
+
+      // Emitted Photon shooting RIGHT
+      if (p6Rec) {
+        const px = p6Rec.px;
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const sx = px + i * 2.2, sy = cy + Math.sin(i * 0.7 - p6Rec.t * 20) * 10;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.fillText(`Photon p = h/λ →`, px, cy - 22);
+      }
+
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`💥 संवेग संरक्षण: M·v_recoil = ΔE / c (n=${nMax} → 1, ΔE = ${dE.toFixed(2)} eV)`, 14, 24);
+      document.getElementById('p6Out').innerHTML =
+        `<div class="readout-item"><span>फोटॉन ऊर्जा ΔE</span><b style="color:#fde047">${dE.toFixed(2)} eV</b></div>` +
+        `<div class="readout-item"><span>प्रतिक्षेप वेग v</span><b style="color:#f472b6">${vRec.toFixed(2)} m/s</b></div>`;
+    }
+  }
+
+  // ===================== LAB 7 (SLIDE 8): 3D HYDROGEN-LIKE ION COMPARATOR =====================
+  let p8N = 1;
+  function setP8N(n) { p8N = n; playAtSfx('photon', 480 + n * 80); drawP8(); }
+  function drawP8() {
+    const cv = document.getElementById('p8Canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    ctx.fillStyle = '#071226'; ctx.fillRect(0, 0, w, h);
+
+    const ions = [
+      { sym: 'H (Z=1)', Z: 1, col: '#22d3ee' },
+      { sym: 'He⁺ (Z=2)', Z: 2, col: '#4ade80' },
+      { sym: 'Li²⁺ (Z=3)', Z: 3, col: '#fde047' },
+      { sym: 'Be³⁺ (Z=4)', Z: 4, col: '#f472b6' }
+    ];
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(`कक्षा n = ${p8N} तुलना:  rₙ ∝ n²/Z  |  vₙ ∝ Z/n  |  Eₙ ∝ Z²/n²`, 12, 18);
+
+    ions.forEach((ion, idx) => {
+      const y = 44 + idx * 44;
+      const rA = (0.529 * p8N * p8N / ion.Z).toFixed(2);
+      const eV = (-13.6 * ion.Z * ion.Z / (p8N * p8N)).toFixed(1);
+      const radPx = Math.max(8, Math.min(20, 20 / ion.Z));
+      ctx.strokeStyle = ion.col; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(34, y + 6, radPx, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(34, y + 6, 3.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = ion.col; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(ion.sym, 66, y + 4);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText(`r = ${rA} Å`, 146, y + 4);
+      ctx.fillText(`E = ${eV} eV`, 224, y + 4);
+
+      // Energy magnitude bar
+      const bw = Math.min(140, (ion.Z * ion.Z / 16) * 140);
+      ctx.fillStyle = ion.col; ctx.fillRect(306, y - 6, bw, 13);
+    });
+
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>आयनन ऊर्जा अनुपात (H : He⁺ : Li²⁺ : Be³⁺)</span><b style="color:#fde047">1 : 4 : 9 : 16 (Z²)</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0 && p1Play) drawP1(dt);
+    if (cs === 1 && p2Play) drawP2(dt);
+    if (cs === 2 && p3Beam) drawP3(dt);
+    if (cs === 3 && p4Anim < 1) drawP4(dt);
+    if (cs === 4 && p5Play) drawP5(dt);
+    if (cs === 5 && p6Play) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch12QuizData = [
+    { q: "हाइड्रोजन स्पेक्ट्रम की कौन-सी श्रेणी दृश्य (Visible) भाग में पड़ती है? [Bihar Board #1 Most VVI]", opts: ["लाइमन श्रेणी", "बामर श्रेणी", "पाश्चन श्रेणी", "ब्रैकेट श्रेणी"], ans: 1, exp: "केवल बामर श्रेणी (n₁ = 2) दृश्य प्रकाश क्षेत्र (3646 Å से 6563 Å) में पड़ती है; लाइमन UV में तथा शेष IR में!" },
+    { q: "बोर के द्वितीय अभिगृहीत के अनुसार किसी स्थायी कक्षा में इलेक्ट्रॉन का कोणीय संवेग होता है: [Bihar Board VVI]", opts: ["nh / π", "nh / 2π", "2π / nh", "n²h / 2π"], ans: 1, exp: "बोर क्वांटमीकरण शर्त: L = mvr = nh / 2π (जहाँ n = 1, 2, 3...)।" },
+    { q: "हाइड्रोजन परमाणु की प्रथम बोर कक्षा की त्रिज्या (a₀) का मान लगभग होता है: [Bihar Board VVI]", opts: ["0.529 Å", "5.29 Å", "1.529 Å", "0.0529 Å"], ans: 0, exp: "r₁ = a₀ = 0.529 Å = 5.29 × 10⁻¹¹ m तथा n-वीं कक्षा में rₙ = 0.529 n² Å।" },
+    { q: "रदरफोर्ड α-कण प्रकीर्णन प्रयोग में किस मान पर प्रकीर्णन कोण θ = 180° होता है? [Board / NEET]", opts: ["संघट्ट प्राचल b = ∞", "संघट्ट प्राचल b = 0", "संघट्ट प्राचल b = r₀", "K = 0"], ans: 1, exp: "b = kZe² cot(θ/2)/K ⇒ b = 0 (सम्मुख टक्कर) होने पर cot(θ/2) = 0 ⇒ θ = 180°!" },
+    { q: "हाइड्रोजन परमाणु की मूल अवस्था (n = 1) में इलेक्ट्रॉन की कुल ऊर्जा −13.6 eV है। इसकी गतिज ऊर्जा व स्थितिज ऊर्जा क्रमशः होंगी: [Board Most VVI]", opts: ["−13.6 eV व +27.2 eV", "+13.6 eV व −27.2 eV", "+27.2 eV व −13.6 eV", "+6.8 eV व −20.4 eV"], ans: 1, exp: "बोर ऊर्जा नियम K = −E = +13.6 eV तथा U = 2E = −27.2 eV!" },
+    { q: "हाइड्रोजन परमाणु की प्रथम उत्तेजन ऊर्जा (First Excitation Energy) होती है: [Bihar Board VVI]", opts: ["13.6 eV", "3.4 eV", "10.2 eV", "12.09 eV"], ans: 2, exp: "n = 1 (−13.6 eV) से n = 2 (−3.4 eV) तक उत्तेजित करने की ऊर्जा = −3.4 − (−13.6) = 10.2 eV!" },
+    { q: "रिडबर्ग नियतांक (R) का SI मात्रक क्या होता है? [Bihar Board #1 VVI]", opts: ["m", "m⁻¹", "s⁻¹", "J·s"], ans: 1, exp: "1/λ = R(1/n₁² − 1/n₂²) ⇒ R का मात्रक वही है जो 1/λ का है, अर्थात् m⁻¹ (मान 1.097 × 10⁷ m⁻¹)।" },
+    { q: "जब हाइड्रोजन परमाणु में इलेक्ट्रॉन n = 4 स्तर पर उत्तेजित है, तो गैस के नमूने से मूल अवस्था तक कुल कितनी अधिकतम स्पेक्ट्रमी रेखाएँ उत्सर्जित हो सकती हैं? [NEET Most VVI]", opts: ["3", "4", "6", "10"], ans: 2, exp: "गैस के नमूने के लिए N = n(n−1)/2 = 4×3/2 = 6 रेखाएँ (3 लाइमन + 2 बामर + 1 पाश्चन)!" },
+    { q: "बोर कक्षा में इलेक्ट्रॉन के उच्च कक्षा (n₁ → n₂) में जाने पर गतिज ऊर्जा (K) तथा स्थितिज ऊर्जा (U): [NEET Favorite Trap]", opts: ["दोनों बढ़ती हैं", "दोनों घटती हैं", "K घटती है व U बढ़ती है", "K बढ़ती है व U घटती है"], ans: 2, exp: "K = +13.6/n² (n बढ़ने पर घटती है), जबकि U = −27.2/n² (कम ऋणात्मक होकर बढ़ती है)!" },
+    { q: "He⁺ आयन (Z = 2) की मूल अवस्था आयनन ऊर्जा (Ionisation Energy) कितनी होगी? [NEET / Board]", opts: ["13.6 eV", "27.2 eV", "54.4 eV", "122.4 eV"], ans: 2, exp: "IE = 13.6 × Z² eV ⇒ He⁺ (Z = 2) के लिए 13.6 × 4 = 54.4 eV!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch12Quiz', c12Ch12QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

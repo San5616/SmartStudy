@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 10: तरंग प्रकाशिकी (Wave Optics) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 4px 6px; text-align: center;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.16); color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#38bdf8">🌊 तरंग प्रकाशिकी (Wave Optics — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: HUYGENS PRINCIPLE & WAVEFRONTS ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: हाइगेंस व तरंगाग्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: तरंगाग्र (Wavefront), हाइगेंस का सिद्धांत तथा परावर्तन के नियम का निगमन</h2>
+        <div class="en-sub">Spherical, Cylindrical &amp; Plane Wavefronts • Huygens' Secondary Wavelets (3-Mark) • Reflection Proof (5-Mark)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: किरण ⊥ तरंगाग्र | बिंदु→गोलीय, रेखा→बेलनाकार, अनंत→समतल | ∠i = ∠r</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="10.1 तरंगाग्र (Wavefront): परिभाषा, प्रकार (गोलीय, बेलनाकार, समतल) तथा किरणों का तरंगाग्र के लंबवत होना" data-subtopic-id="c12_10_1">
+            <span class="box-tag">🌊 तरंगाग्र (Wavefront) और इसके 3 प्रकार <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परिभाषा:</strong> माध्यम में खींचा गया वह काल्पनिक पृष्ठ जिस पर स्थित सभी कण <strong>समान कला (Same Phase)</strong> में कंपन करते हैं, <strong>तरंगाग्र (Wavefront)</strong> कहलाता है।</li>
+              <li><strong>प्रकार:</strong> (1) <strong>बिंदु स्रोत</strong> ⇒ गोलीय (Spherical, I ∝ 1/r²), (2) <strong>रेखीय स्लिट स्रोत</strong> ⇒ बेलनाकार (Cylindrical, I ∝ 1/r), (3) <strong>अनंत दूरी (जैसे सूर्य)</strong> ⇒ समतल (Plane, I = नियत)।</li>
+              <li><strong>गोल्डन नियम:</strong> प्रकाश की किरण (Ray) सदैव तरंगाग्र के <strong>अभिलंबवत (90°)</strong> होती है और ऊर्जा संचरण की दिशा बताती है।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card"><strong>🔵 गोलीय (Point)</strong>A ∝ 1/r, I ∝ 1/r²</div>
+              <div class="v-card"><strong>🧪 बेलनाकार (Line)</strong>A ∝ 1/√r, I ∝ 1/r</div>
+              <div class="v-card"><strong>🟦 समतल (∞)</strong>A = नियत, I = नियत</div>
+            </div>
+            <div class="en-block"><strong>Wavefront:</strong> Locus of all particles vibrating in the same phase. Rays are always perpendicular to wavefronts. Point→Spherical, Line→Cylindrical, Distant→Plane.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.2 हाइगेंस का द्वितीयक तरंगिकाओं का सिद्धांत (Huygens' Principle — 3-Mark VVI) व लेंस/प्रिज्म द्वारा तरंगाग्र आकार" data-subtopic-id="c12_10_2">
+            <span class="box-tag">✨ हाइगेंस का द्वितीयक तरंगिकाओं का सिद्धांत (3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">नया तरंगाग्र = आगे की ओर द्वितीयक तरंगिकाओं का स्पर्शीय आवरण (Forward Envelope)</div>
+            <ul>
+              <li><strong>नियम 1:</strong> प्राथमिक तरंगाग्र का प्रत्येक बिंदु एक नए विक्षोभ स्रोत जैसा कार्य करता है जिससे <strong>द्वितीयक तरंगिकाएँ (Secondary Wavelets)</strong> माध्यम की चाल v से चारों ओर फैलती हैं।</li>
+              <li><strong>नियम 2:</strong> समय t पश्चात् इन सभी तरंगिकाओं (त्रिज्या r = vt) को <strong>आगे की दिशा में</strong> स्पर्श करने वाला पृष्ठ नया तरंगाग्र देता है। <em>(पश्चगामी तरंग की तीव्रता शून्य होती है!)</em></li>
+              <li><strong>आकृति परिवर्तन (Board VVI):</strong> समतल तरंगाग्र उत्तल लेंस से गुजरकर <strong>अभिसारी गोलीय</strong>, प्रिज्म से <strong>झुका समतल</strong>, और अवतल दर्पण से परावर्तित होकर <strong>अभिसारी गोलीय</strong> बन जाता है।</li>
+            </ul>
+            <div class="en-block"><strong>Huygens' Principle:</strong> Every point on a wavefront acts as a source of secondary wavelets spreading at speed v. Their common forward tangent envelope gives the new wavefront.</div>
+          </div>
+
+          <div class="box" data-subtopic="10.3 हाइगेंस के सिद्धांत से परावर्तन के नियम (∠i = ∠r — 5-Mark VVI) का निगमन" data-subtopic-id="c12_10_3">
+            <span class="box-tag">🪞 हाइगेंस सिद्धांत से परावर्तन नियम प्रमाण (5-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ΔABC ≅ ΔADC (RHS सर्वांगसमता) &nbsp;⇒&nbsp; ∠BAC = ∠DCA &nbsp;⇒&nbsp; ∠i = ∠r</div>
+            <ul>
+              <li>समतल तरंगाग्र AB दर्पण MN पर कोण i से गिरता है। जितने समय t में B से तरंग C तक (BC = vt) पहुँचती है, उतने ही समय में A से द्वितीयक तरंगिका AD = vt दूरी तय करती है।</li>
+              <li>समकोण त्रिभुजों ΔABC तथा ΔADC में: BC = AD = vt, AC उभयनिष्ठ और ∠B = ∠D = 90° ⇒ दोनों सर्वांगसम ⇒ <strong>∠i = ∠r</strong> (सिद्ध!)।</li>
+            </ul>
+            <div class="en-block"><strong>Reflection via Huygens:</strong> In right triangles ΔABC and ΔADC, BC = AD = vt and AC is common ⇒ congruent ⇒ ∠i = ∠r.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 1 Notes):</strong> तरंगाग्र की परिभाषा व 3 प्रकार, हाइगेंस के दोनों सिद्धांत, प्रिज्म/लेंस से निकलता तरंगाग्र चित्र, और ∠i = ∠r का प्रमाण।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            1) एक रेखीय प्रकाश स्रोत (जैसे ट्यूबलाइट) से उत्पन्न तरंगाग्र का आकार कैसा होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>बेलनाकार तरंगाग्र (Cylindrical Wavefront)</strong> — और इसकी तीव्रता I ∝ 1/r घटती है!</div><br>
+            2) जब एक समतल तरंगाग्र उत्तल लेंस पर आपतित होता है, तो निर्गत तरंगाग्र का आकार कैसा होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">फोकस बिंदु की ओर <strong>अभिसारी गोलीय तरंगाग्र (Converging Spherical Wavefront)</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌊✨ 3D Huygens Wavefront &amp; Wavelets Studio</span>
+            <button class="sbtn primary" id="p1PlayBtn" onclick="toggleP1Play()">⏸ Pause</button>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p1m_sph" onclick="setP1Mode('sph')">🔵 Spherical</button>
+            <button class="sbtn" id="p1m_cyl" onclick="setP1Mode('cyl')">🧪 Cylindrical</button>
+            <button class="sbtn" id="p1m_pln" onclick="setP1Mode('pln')">🟦 Plane</button>
+            <button class="sbtn amber" id="p1m_lens" onclick="setP1Mode('lens')">🔎 Convex Lens</button>
+            <button class="sbtn success" id="p1WavBtn" onclick="toggleP1Wavelets()">✨ Wavelets: ON</button>
+          </div>
+          <canvas id="c10p1" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>तरंग गति (Speed)</label><input type="range" id="p1Spd" min="0.25" max="2.0" step="0.05" value="1.0" oninput="document.getElementById('p1SpdV').textContent=this.value+'x'"><span class="val-pill" id="p1SpdV">1.0x</span></div>
+          <div class="readout" id="p1Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>✨ Wavelets: ON</strong> रखकर दिखाएँ कि प्राथमिक तरंगाग्र के हर चमकते बिंदु से अर्धगोलाकार द्वितीयक तरंगिकाएँ निकलती हैं और उनका बाहरी स्पर्शीय आवरण नया तरंगाग्र बनाता है; फिर <strong>🔎 Convex Lens</strong> दबाकर समतल से अभिसारी गोलीय तरंगाग्र दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: HUYGENS REFRACTION, DOPPLER & COHERENCE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: हाइगेंस अपवर्तन (5-Mark)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: हाइगेंस से स्नेल नियम (5-Mark), माध्यम में λ व डॉप्लर प्रभाव एवं कला-संबद्ध स्रोत</h2>
+        <div class="en-sub">Huygens' Proof of Snell's Law (5-Mark #1 VVI) • Speed &amp; Wavelength in Medium • Optical Doppler Effect • Coherent Sources</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: sin i / sin r = v₁/v₂ = n₂/n₁ | ν अपरिवर्तित, λ' = λ/n | Δλ/λ = v/c</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="10.4 हाइगेंस सिद्धांत से अपवर्तन / स्नेल नियम (sin i / sin r = v₁/v₂ = n₂/n₁ — 5-Mark Most VVI!)" data-subtopic-id="c12_10_4">
+            <span class="box-tag">💎 हाइगेंस सिद्धांत से अपवर्तन / स्नेल नियम (5-Mark #1 VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">sin i / sin r = (v₁ t / AC) / (v₂ t / AC) = v₁ / v₂ = n₂ / n₁</div>
+            <ul>
+              <li><strong>निगमन:</strong> समतल तरंगाग्र AB विरल माध्यम-1 (चाल v₁) से सघन माध्यम-2 (चाल v₂ < v₁) के पृष्ठ PP' पर कोण i से गिरता है। समय t में B → C दूरी BC = v₁t और A → E द्वितीयक तरंगिका दूरी AE = v₂t चलती है।</li>
+              <li>ΔABC में sin i = BC/AC = v₁t/AC तथा ΔAEC में sin r = AE/AC = v₂t/AC ⇒ भाग देने पर <strong>sin i / sin r = v₁/v₂ = n₂/n₁</strong> (स्नेल का नियम सिद्ध!)।</li>
+              <li><strong>ऐतिहासिक विजय:</strong> न्यूटन के कणिका सिद्धांत ने गलत कहा था कि सघन माध्यम में प्रकाश तेज़ चलता है; हाइगेंस ने सिद्ध किया v₂ < v₁ (जिसे फोकाल्ट ने 1850 में प्रयोग से सत्य सिद्ध किया!)।</li>
+            </ul>
+            <div class="en-block"><strong>Snell's Law via Huygens:</strong> BC = v₁t and AE = v₂t yield sin i / sin r = v₁/v₂ = n₂/n₁. Light slows down in denser medium (v₂ &lt; v₁).</div>
+          </div>
+
+          <div class="box" data-subtopic="10.5 माध्यम में प्रकाश की चाल, तरंगदैर्घ्य (λ' = λ/n) तथा आवृत्ति (अपरिवर्तित!) एवं डॉप्लर प्रभाव (Red/Blue Shift)" data-subtopic-id="c12_10_5">
+            <span class="box-tag">🌌 माध्यम में चाल–λ व प्रकाश का डॉप्लर प्रभाव <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">v' = c / n &nbsp;|&nbsp; λ' = λ / n &nbsp;|&nbsp; ν' = ν (नियत!) &nbsp;|&nbsp; Δν/ν = −v_radial / c</div>
+            <ul>
+              <li><strong>गोल्डन तथ्य:</strong> अपवर्तन में प्रकाश का रंग/आवृत्ति (ν) <strong>अपरिवर्तित</strong> रहती है क्योंकि यह स्रोत का गुण है, जबकि चाल v और तरंगदैर्घ्य λ दोनों 1/n गुना घट जाते हैं!</li>
+              <li><strong>डॉप्लर प्रभाव (Doppler Effect):</strong> जब कोई तारा या आकाशगंगा पृथ्वी से <strong>दूर</strong> जाती है, तो तरंगदैर्घ्य बढ़ता है — इसे <strong>लाल विस्थापन (Red Shift)</strong> कहते हैं (बिग बैंग / ब्रह्मांड विस्तार का प्रमाण!); पास आने पर <strong>नीला विस्थापन (Blue Shift)</strong> होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Medium &amp; Doppler:</strong> Frequency ν stays constant across boundaries while v and λ drop by factor n. Receding galaxies show Red Shift (Δλ/λ = +v/c).</div>
+          </div>
+
+          <div class="box" data-subtopic="10.6 कला-संबद्ध स्रोत (Coherent Sources) तथा स्थायी व्यतिकरण की आवश्यक शर्तें (3-Mark)" data-subtopic-id="c12_10_6">
+            <span class="box-tag">🔗 कला-संबद्ध स्रोत (Coherent Sources — 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परिभाषा:</strong> वे दो प्रकाश स्रोत जो <strong>समान आवृत्ति (Same Frequency)</strong> की तरंगें उत्सर्जित करते हैं तथा जिनके बीच <strong>कलांतर (φ) समय के साथ नियत</strong> रहता है, कला-संबद्ध स्रोत कहलाते हैं।</li>
+              <li><strong>क्यों दो स्वतंत्र बल्ब कला-संबद्ध नहीं होते?</strong> क्योंकि अलग-अलग बल्बों के परमाणु हर 10⁻⁸ s में यादृच्छिक कला बदलते हैं ⇒ कलांतर लगातार बदलता है और फ्रिंजें अदृश्य हो जाती हैं! अतः दोनों स्रोत <strong>एक ही मुख्य स्रोत से विभाजित</strong> किए जाते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Coherent Sources:</strong> Emit waves of identical frequency and constant phase difference. Two independent bulbs can never be coherent because atomic emissions change phase every ~10⁻⁸ s.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 2 Notes):</strong> हाइगेंस अपवर्तन का नामांकित चित्र व sin i / sin r = v₁/v₂ निगमन (5-Mark), λ' = λ/n, और कला-संबद्ध स्रोत की परिभाषा।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            1) 600 nm तरंगदैर्घ्य का प्रकाश हवा से काँच (n = 1.5) में प्रवेश करता है। काँच में इसका नया तरंगदैर्घ्य क्या होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">λ' = λ/n = 600 / 1.5 = <strong>400 nm</strong> (पर आवृत्ति वही रहेगी!)।</div><br>
+            2) क्या दो समान 100 W के बल्ब स्थायी व्यतिकरण उत्पन्न कर सकते हैं? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>नहीं!</strong> दो स्वतंत्र स्रोत कभी कला-संबद्ध (Coherent) नहीं होते।</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">💎🌊 3D Huygens Refraction &amp; Doppler Studio</span>
+            <button class="sbtn primary" id="p2PlayBtn" onclick="toggleP2Play()">⏸ Pause</button>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p2m_ref" onclick="setP2Mode('ref')">🌊 Snell Refraction</button>
+            <button class="sbtn" id="p2m_dop" onclick="setP2Mode('dop')">🌌 Galaxy Doppler</button>
+            <button class="sbtn amber" onclick="setP2N(1.33)">💧 Water 1.33</button>
+            <button class="sbtn" onclick="setP2N(1.5)">🪟 Glass 1.5</button>
+            <button class="sbtn success" onclick="setP2N(2.42)">💎 Diamond 2.42</button>
+          </div>
+          <canvas id="c10p2" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label id="p2L1">आपतन कोण i (°)</label><input type="range" id="p2Ang" min="15" max="70" step="1" value="45" oninput="drawP2(0)"><span class="val-pill" id="p2AngV">45°</span></div>
+          <div class="ctrl-row"><label id="p2L2">अपवर्तनांक n₂</label><input type="range" id="p2N" min="1.0" max="2.42" step="0.02" value="1.50" oninput="drawP2(0)"><span class="val-pill" id="p2NV">1.50</span></div>
+          <div class="readout" id="p2Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> काँच में प्रवेश करते ही देखें कैसे तरंगाग्रों के बीच की दूरी (λ' = λ/n) सिकुड़ जाती है और तरंगाग्र अभिलंब की ओर मुड़ जाता है! <strong>🌌 Galaxy Doppler</strong> दबाकर Red Shift / Blue Shift दिखाएँ।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: INTERFERENCE & INTENSITY ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: व्यतिकरण व तीव्रता">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: प्रकाश का व्यतिकरण, संपोषी–विनाशी शर्तें, तीव्रता सूत्र (I = 4I₀ cos² φ/2) व ऊर्जा संरक्षण</h2>
+        <div class="en-sub">Superposition Principle • Constructive &amp; Destructive Conditions • I_max / I_min Ratio • Energy Redistribution</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board + NEET: I = I₁ + I₂ + 2√(I₁I₂)cosφ | I = 4I₀ cos²(φ/2) | Δφ = (2π/λ)·Δx</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="10.7 तरंगों का अध्यारोपण, संपोषी (Constructive) व विनाशी (Destructive) व्यतिकरण की शर्तें (Δx व φ)" data-subtopic-id="c12_10_7">
+            <span class="box-tag">〰️ संपोषी (Constructive) व विनाशी (Destructive) शर्तें <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">कलांतर φ = (2π / λ) × पथांतर (Δx)</div>
+            <table class="cmp-table">
+              <tr><th>प्रकार</th><th>कलांतर (φ)</th><th>पथांतर (Δx)</th><th>परिणामी तीव्रता</th></tr>
+              <tr><td><strong>🌟 संपोषी (Bright)</strong></td><td>0, 2π, 4π ... (2nπ)</td><td>0, λ, 2λ ... (nλ)</td><td>I_max = (√I₁ + √I₂)² = 4I₀</td></tr>
+              <tr><td><strong>🌑 विनाशी (Dark)</strong></td><td>π, 3π, 5π ... (2n−1)π</td><td>λ/2, 3λ/2 ... (2n−1)λ/2</td><td>I_min = (√I₁ − √I₂)² = 0</td></tr>
+            </table>
+            <div class="en-block"><strong>Phase–Path Relation:</strong> φ = (2π/λ)Δx. Constructive at Δx = nλ (bright); Destructive at Δx = (n − ½)λ (dark).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.8 परिणामी आयाम व तीव्रता सूत्र: I = I₁ + I₂ + 2√(I₁I₂)cosφ तथा समान स्रोतों हेतु I = 4I₀ cos²(φ/2)" data-subtopic-id="c12_10_8">
+            <span class="box-tag">📐 परिणामी आयाम व तीव्रता का गणितीय सूत्र (3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">A² = a₁² + a₂² + 2a₁a₂ cosφ &nbsp;|&nbsp; I = I₁ + I₂ + 2√(I₁I₂) cosφ</div>
+            <ul>
+              <li>यदि दोनों कला-संबद्ध स्रोतों की तीव्रता समान हो (I₁ = I₂ = I₀): I = 2I₀(1 + cos φ) = <strong>4I₀ cos²(φ/2)</strong>!</li>
+              <li><strong>अकला-संबद्ध (Incoherent) स्रोत:</strong> cos φ का औसत शून्य ⇒ हर बिंदु पर एकसमान तीव्रता I = I₁ + I₂ = 2I₀ (कोई फ्रिंज नहीं!)।</li>
+            </ul>
+            <div class="en-block"><strong>Resultant Intensity:</strong> I = I₁ + I₂ + 2√(I₁I₂)cosφ. For identical coherent sources, I = 4I₀ cos²(φ/2); for incoherent sources, I = 2I₀ everywhere.</div>
+          </div>
+
+          <div class="box" data-subtopic="10.9 I_max/I_min = (√I₁+√I₂)²/(√I₁−√I₂)² अनुपात तथा व्यतिकरण में ऊर्जा संरक्षण (ऊर्जा नष्ट नहीं, पुनर्वितरित!)" data-subtopic-id="c12_10_9">
+            <span class="box-tag">⚖️ I_max / I_min शॉर्टकट व ऊर्जा संरक्षण (Board Trap!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I_max / I_min = (a₁ + a₂)² / (a₁ − a₂)² = (√I₁ + √I₂)² / (√I₁ − √I₂)² &nbsp;|&nbsp; I ∝ w (स्लिट चौड़ाई)</div>
+            <ul>
+              <li><strong>ऊर्जा संरक्षण (Board #1 प्रश्न):</strong> क्या विनाशी व्यतिकरण में अदीप्त फ्रिंज पर प्रकाश ऊर्जा नष्ट हो जाती है? <strong>बिल्कुल नहीं!</strong> औसत तीव्रता I_avg = (I_max + I_min)/2 = (4I₀ + 0)/2 = 2I₀ = I₁ + I₂ ⇒ अदीप्त स्थान की ऊर्जा बस <strong>दीप्त स्थान पर स्थानांतरित (Redistributed)</strong> हो जाती है!</li>
+            </ul>
+            <div class="en-block"><strong>Energy Conservation:</strong> In interference, energy is NOT destroyed at dark fringes; it is merely redistributed to bright fringes since I_avg = (4I₀ + 0)/2 = 2I₀.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 3 Notes):</strong> संपोषी/विनाशी शर्त सारणी, I = 4I₀ cos²(φ/2) निगमन, I_max / I_min सूत्र और ऊर्जा संरक्षण का तर्क।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            1) यदि दो कला-संबद्ध तरंगों के आयामों का अनुपात 3 : 1 हो, तो I_max : I_min क्या होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">I_max / I_min = (3+1)² / (3−1)² = 16/4 = <strong>4 : 1</strong>!</div><br>
+            2) दो समान तरंगें (φ = 60°) अध्यारोपित हों तो परिणामी तीव्रता I₀ के पदों में कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">I = 4I₀ cos²(30°) = 4I₀ × 3/4 = <strong>3I₀</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">〰️⚡ 3D Wave Superposition &amp; Intensity Studio</span>
+            <button class="sbtn primary" id="p3PlayBtn" onclick="toggleP3Play()">⏸ Pause</button>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn success" onclick="setP3Phi(0)">🌟 Constructive (0°)</button>
+            <button class="sbtn amber" onclick="setP3Phi(90)">⚖️ 90° (2I₀)</button>
+            <button class="sbtn danger" onclick="setP3Phi(180)">🌑 Destructive (180°)</button>
+            <button class="sbtn" id="p3SweepBtn" onclick="toggleP3Sweep()">🔄 Auto-Sweep φ</button>
+          </div>
+          <canvas id="c10p3" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>कलांतर φ (°)</label><input type="range" id="p3Phi" min="0" max="360" step="2" value="0" oninput="drawP3(0)"><span class="val-pill" id="p3PhiV">0° (Δx = 0.00λ)</span></div>
+          <div class="ctrl-row"><label>तीव्रता अनुपात I₁/I₂</label><input type="range" id="p3Rat" min="1" max="9" step="0.5" value="1" oninput="drawP3(0)"><span class="val-pill" id="p3RatV">1.0 : 1</span></div>
+          <div class="readout" id="p3Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🌑 Destructive (180°)</strong> दबाकर दिखाएँ कि जब I₁ = I₂ हो तो दोनों तरंगें एक-दूसरे को पूरा काटकर सीधी रेखा (I = 0) बना देती हैं; पर I₁/I₂ = 4 करते ही I_min ≠ 0 (पूर्ण अंधेरा नहीं)!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: YOUNG'S DOUBLE-SLIT EXPERIMENT (YDSE) ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: यंग द्वि-स्लिट (5-Mark)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: यंग का द्वि-स्लिट प्रयोग (YDSE — 5-Mark #1 VVI!), फ्रिंज चौड़ाई β = λD/d व काँच पट्टी</h2>
+        <div class="en-sub">Young's Double-Slit Derivation • Fringe Width β = λD/d • Angular Width θ = λ/d • Water &amp; White Light • Slab Shift</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1: β = λD/d | θ = λ/d | पानी में β' = β/n | Δy = (n−1)tD/d</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="10.10 यंग का द्वि-स्लिट प्रयोग (YDSE — 5-Mark #1 VVI!): पथांतर Δx = yd/D व फ्रिंज चौड़ाई β = λD/d का निगमन" data-subtopic-id="c12_10_10">
+            <span class="box-tag">🔬 यंग का द्वि-स्लिट प्रयोग (YDSE — 5-Mark #1 VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Δx = S₂P − S₁P = y d / D &nbsp;|&nbsp; β = y_(n+1) − y_n = λ D / d</div>
+            <ul>
+              <li><strong>पथांतर निगमन:</strong> पर्दे पर केंद्र O से y दूरी पर बिंदु P हेतु: S₂P² − S₁P² = [D² + (y + d/2)²] − [D² + (y − d/2)²] = 2yd। चूंकि D ≫ d, S₂P + S₁P ≈ 2D ⇒ <strong>Δx = yd / D</strong>!</li>
+              <li><strong>दीप्त फ्रिंज की स्थिति:</strong> yd/D = nλ ⇒ y_n = nλD / d (n = 0, 1, 2 ...)।</li>
+              <li><strong>अदीप्त फ्रिंज की स्थिति:</strong> y_n' = (2n − 1)λD / 2d। दो क्रमागत दीप्त (या अदीप्त) फ्रिंजों के बीच की दूरी <strong>β = λD / d</strong> (सभी फ्रिंजें बराबर चौड़ी!)।</li>
+            </ul>
+            <div class="en-block"><strong>YDSE Derivation:</strong> Path difference Δx = yd/D gives bright fringes at y_n = nλD/d and uniform fringe width β = λD/d.</div>
+          </div>
+
+          <div class="box" data-subtopic="10.11 कोणीय फ्रिंज चौड़ाई (θ = λ/d), पानी में YDSE (β' = β/n) तथा श्वेत प्रकाश में केंद्रीय श्वेत फ्रिंज" data-subtopic-id="c12_10_11">
+            <span class="box-tag">💧 कोणीय चौड़ाई, पानी में YDSE व श्वेत प्रकाश (3 Super-Traps!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">θ = β / D = λ / d (D से स्वतंत्र!) &nbsp;|&nbsp; पानी में: β' = β / n = 3β / 4</div>
+            <ul>
+              <li><strong>ट्रैप 1 (पानी में YDSE):</strong> पूरे उपकरण को पानी (n = 4/3) में डुबोने पर λ' = λ/n घट जाता है ⇒ <strong>फ्रिंज चौड़ाई β सिकुड़कर β/n हो जाती है!</strong></li>
+              <li><strong>ट्रैप 2 (श्वेत प्रकाश — Board VVI):</strong> एकवर्णी के स्थान पर <strong>श्वेत प्रकाश</strong> लेने पर केंद्रीय फ्रिंज (O, Δx = 0) <strong>सफेद (White)</strong> होती है, इसके ठीक पास कुछ रंगीन (पहले बैंगनी, फिर लाल) फ्रिंजें और उसके बाद एकसमान सफेद चमक!</li>
+              <li><strong>ट्रैप 3 (लाल बनाम नीला):</strong> चूंकि λ_Red > λ_Violet, अतः लाल प्रकाश में फ्रिंजें सबसे <strong>चौड़ी</strong> व बैंगनी में सबसे <strong>पतली</strong> बनती हैं।</li>
+            </ul>
+            <div class="en-block"><strong>YDSE Traps:</strong> Angular width θ = λ/d is independent of D. Immersing in liquid shrinks β to β/n. White light gives a white central fringe flanked by colored edges.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.12 एक स्लिट के सामने काँच पट्टी (t, n) रखने पर फ्रिंज विस्थापन Δy = (n−1)tD/d (NEET Super-Topic!)" data-subtopic-id="c12_10_12">
+            <span class="box-tag">🪟 स्लिट पर काँच की पतली पट्टी रखने का प्रभाव (NEET Gold!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Δy = (n − 1) t D / d = (β / λ)(n − 1) t &nbsp;|&nbsp; विस्थापित फ्रिंज संख्या N = (n − 1) t / λ</div>
+            <ul>
+              <li>एक स्लिट S₁ के आगे t मोटाई व n अपवर्तनांक की पट्टी रखने पर अतिरिक्त प्रकाशिक पथांतर (n − 1)t जुड़ जाता है ⇒ पूरा फ्रिंज पैटर्न <strong>उसी स्लिट की ओर Δy खिसक जाता है</strong>, पर फ्रिंज चौड़ाई <strong>β अपरिवर्तित</strong> रहती है!</li>
+            </ul>
+            <div class="en-block"><strong>Thin Slab in YDSE:</strong> Shifts the entire pattern toward the slab side by Δy = (n−1)tD/d without changing fringe width β.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 4 Notes):</strong> YDSE का पूरा 5-Mark निगमन (β = λD/d), पानी में β/n नियम, श्वेत प्रकाश प्रभाव व काँच पट्टी विस्थापन सूत्र।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            1) YDSE में पर्दे की दूरी D दोगुनी व स्लिट दूरी d आधी कर दी जाए, तो फ्रिंज चौड़ाई β कितने गुना हो जाएगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">β' = λ(2D) / (d/2) = <strong>4β (चार गुना!)</strong>।</div><br>
+            2) YDSE में श्वेत प्रकाश का उपयोग करने पर केंद्रीय फ्रिंज का रंग कैसा होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>श्वेत (White)</strong> — क्योंकि केंद्र O पर सभी रंगों के लिए पथांतर Δx = 0 (संपोषी) होता है!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔬🌈 3D Young's Double-Slit (YDSE) Live Ripple Lab</span>
+            <button class="sbtn primary" id="p4PlayBtn" onclick="toggleP4Play()">⏸ Pause</button>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn" onclick="setP4Preset(650,false,false)">🔴 Red 650nm</button>
+            <button class="sbtn primary" id="p4m_grn" onclick="setP4Preset(530,false,false)">🟢 Green 530nm</button>
+            <button class="sbtn" onclick="setP4Preset(420,false,false)">🟣 Violet 420nm</button>
+            <button class="sbtn amber" id="p4m_wht" onclick="setP4Preset(550,true,false)">🌈 White Light</button>
+            <button class="sbtn success" id="p4WaterBtn" onclick="toggleP4Water()">💧 Water: OFF</button>
+          </div>
+          <canvas id="c10p4" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>तरंगदैर्घ्य λ (nm)</label><input type="range" id="p4Lam" min="400" max="700" step="10" value="530" oninput="drawP4(0)"><span class="val-pill" id="p4LamV">530 nm</span></div>
+          <div class="ctrl-row"><label>स्लिट दूरी d (mm)</label><input type="range" id="p4D" min="0.4" max="2.4" step="0.1" value="1.0" oninput="drawP4(0)"><span class="val-pill" id="p4DV">1.0 mm</span></div>
+          <div class="ctrl-row"><label>पर्दा दूरी D (m)</label><input type="range" id="p4Dist" min="0.6" max="2.4" step="0.1" value="1.5" oninput="drawP4(0)"><span class="val-pill" id="p4DistV">1.5 m</span></div>
+          <div class="readout" id="p4Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>💧 Water: ON</strong> दबाते ही देखें कैसे फ्रिंज चौड़ाई तुरंत 25% सिकुड़ जाती है; फिर <strong>🌈 White Light</strong> दबाकर ठीक केंद्र पर चमकती सफेद फ्रिंज और किनारों पर इंद्रधनुषी रंग दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SINGLE-SLIT DIFFRACTION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: एकल स्लिट विवर्तन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: एकल स्लिट से प्रकाश का विवर्तन (Diffraction), केंद्रीय उच्चिष्ठ (2λD/a) व विभेदन क्षमता</h2>
+        <div class="en-sub">Fraunhofer Single-Slit Diffraction (5-Mark) • Interference vs Diffraction (4-Mark) • Fresnel Distance &amp; Resolving Power</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: निम्निष्ठ a sinθ = nλ | केंद्रीय चौड़ाई W = 2λD/a | Z_F = a²/λ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="10.13 प्रकाश का विवर्तन (Diffraction), एकल स्लिट निम्निष्ठ (a sinθ = nλ) व द्वितीयक उच्चिष्ठ शर्तें (5-Mark VVI)" data-subtopic-id="c12_10_13">
+            <span class="box-tag">🌟 एकल स्लिट द्वारा प्रकाश का विवर्तन (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">निम्निष्ठ (Minima): a sinθ = nλ &nbsp;|&nbsp; द्वितीयक उच्चिष्ठ: a sinθ = (2n + 1)λ / 2</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी छोटे अवरोध या संकीर्ण छिद्र (आकार ~ λ) के तीक्ष्ण किनारों से प्रकाश तरंगों का मुड़कर ज्यामितीय छाया में प्रवेश करना <strong>विवर्तन (Diffraction)</strong> कहलाता है। <em>(ध्वनि का λ बड़ा होने से ध्वनि का विवर्तन आसानी से दिखता है!)</em></li>
+              <li><strong>सावधान (सबसे बड़ा बोर्ड/NEET ट्रैप!):</strong> YDSE में d sinθ = nλ से <strong>दीप्त (Maxima)</strong> मिलता था, पर एकल स्लिट विवर्तन में a sinθ = nλ (n = ±1, ±2 ...) से <strong>अदीप्त (Minima)</strong> मिलता है!</li>
+            </ul>
+            <div class="en-block"><strong>Single-Slit Diffraction:</strong> Bending of light around corners of size ~ λ. Minima occur at a sinθ = nλ (opposite to YDSE!); secondary maxima at (2n+1)λ/2.</div>
+          </div>
+
+          <div class="box" data-subtopic="10.14 केंद्रीय उच्चिष्ठ की चौड़ाई (W = 2λD/a — अन्य से दोगुनी!) तथा व्यतिकरण बनाम विवर्तन (4-Mark VVI)" data-subtopic-id="c12_10_14">
+            <span class="box-tag">📊 केंद्रीय उच्चिष्ठ चौड़ाई व व्यतिकरण बनाम विवर्तन (4-Mark #1 VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">केंद्रीय चौड़ाई W_0 = 2λD / a (कोणीय 2λ/a) &nbsp;|&nbsp; द्वितीयक चौड़ाई = λD / a</div>
+            <table class="cmp-table">
+              <tr><th>आधार</th><th>व्यतिकरण (Interference)</th><th>विवर्तन (Diffraction)</th></tr>
+              <tr><td><strong>स्रोत</strong></td><td>2 अलग कला-संबद्ध स्लिटें (S₁, S₂)</td><td>1 ही स्लिट के विभिन्न बिंदुओं की तरंगिकाएँ</td></tr>
+              <tr><td><strong>फ्रिंज चौड़ाई</strong></td><td>सभी फ्रिंजें <strong>समान चौड़ी</strong> (β = λD/d)</td><td>केंद्रीय उच्चिष्ठ <strong>दोगुना चौड़ा</strong> (2λD/a)</td></tr>
+              <tr><td><strong>तीव्रता</strong></td><td>सभी दीप्त फ्रिंजें <strong>एकसमान चमकीली</strong> (4I₀)</td><td>तीव्रता तेज़ी से <strong>घटती</strong> है (1 : 1/22 : 1/62)</td></tr>
+              <tr><td><strong>अदीप्त फ्रिंज</strong></td><td>पूर्णतः काली (I_min = 0, उच्च कंट्रास्ट)</td><td>पूर्णतः काली नहीं (कम कंट्रास्ट)</td></tr>
+            </table>
+            <div class="en-block"><strong>Interference vs Diffraction:</strong> Interference fringes have equal width and equal brightness; diffraction has a double-wide central maximum with rapidly fading side maxima.</div>
+          </div>
+
+          <div class="box" data-subtopic="10.15 फ्रेनेल दूरी (Z_F = a²/λ) तथा सूक्ष्मदर्शी/दूरदर्शी की विभेदन क्षमता (Resolving Power — 1.22λ/D)" data-subtopic-id="c12_10_15">
+            <span class="box-tag">🔭 फ्रेनेल दूरी व प्रकाशिक यंत्रों की विभेदन क्षमता (NEET VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Z_F = a² / λ &nbsp;|&nbsp; दूरदर्शी RP = D / (1.22 λ) &nbsp;|&nbsp; सूक्ष्मदर्शी RP = 2 n sinβ / λ</div>
+            <ul>
+              <li><strong>फ्रेनेल दूरी (Z_F = a²/λ):</strong> वह अधिकतम दूरी जहाँ तक किरण प्रकाशिकी (सीधी रेखा संचरण) मान्य रहती है; इसके आगे विवर्तन प्रभावी हो जाता है।</li>
+              <li><strong>विभेदन क्षमता:</strong> दूरदर्शी के अभिदृश्यक का व्यास D बड़ा रखने से (या नीले/UV प्रकाश व इलेक्ट्रॉन सूक्ष्मदर्शी से λ घटाने से) दो समीपवर्ती वस्तुएँ स्पष्ट अलग-अलग दिखती हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Fresnel Distance &amp; Resolving Power:</strong> Ray optics holds up to Z_F = a²/λ. Larger aperture D and smaller wavelength λ increase resolving power.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 5 Notes):</strong> एकल स्लिट विवर्तन का तीव्रता वक्र, W₀ = 2λD/a, व्यतिकरण बनाम विवर्तन की 4-अंतर सारणी व फ्रेनेल दूरी।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            1) यदि एकल स्लिट की चौड़ाई a को आधा कर दिया जाए, तो केंद्रीय उच्चिष्ठ की चौड़ाई पर क्या प्रभाव पड़ेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">W₀ = 2λD/a ∝ 1/a ⇒ चौड़ाई <strong>दोगुनी (2×)</strong> हो जाएगी (अर्थात् स्लिट जितनी संकरी, फैलाव उतना ज़्यादा!)।</div><br>
+            2) यदि a = 3 mm व λ = 500 nm, तो फ्रेनेल दूरी Z_F कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">Z_F = (3×10⁻³)² / (5×10⁻⁷) = 9×10⁻⁶ / 5×10⁻⁷ = <strong>18 m</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌟📉 3D Single-Slit Diffraction &amp; Envelope Studio</span>
+            <button class="sbtn primary" id="p5PlayBtn" onclick="toggleP5Play()">⏸ Pause</button>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p5m_nar" onclick="setP5Preset(0.18, 620)">🔍 Narrow Slit (Wide)</button>
+            <button class="sbtn" id="p5m_mid" onclick="setP5Preset(0.35, 530)">⚖️ Standard (Green)</button>
+            <button class="sbtn amber" id="p5m_wid" onclick="setP5Preset(0.70, 450)">📏 Wide Slit (Sharp)</button>
+            <button class="sbtn success" id="p5CmpBtn" onclick="toggleP5Cmp()">🆚 Overlay YDSE</button>
+          </div>
+          <canvas id="c10p5" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>स्लिट चौड़ाई a (mm)</label><input type="range" id="p5A" min="0.12" max="0.80" step="0.02" value="0.28" oninput="drawP5(0)"><span class="val-pill" id="p5AV">0.28 mm</span></div>
+          <div class="ctrl-row"><label>तरंगदैर्घ्य λ (nm)</label><input type="range" id="p5Lam" min="400" max="700" step="10" value="530" oninput="drawP5(0)"><span class="val-pill" id="p5LamV">530 nm</span></div>
+          <div class="readout" id="p5Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> स्लिट चौड़ाई a को धीरे-धीरे छोटा करें — बच्चे तुरंत देखेंगे कि संकरी स्लिट से केंद्रीय उच्चिष्ठ और ज़्यादा चौड़ा फैलता है! <strong>🆚 Overlay YDSE</strong> से दोनों ग्राफों का अंतर लाइव दिखाएँ।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: POLARISATION, MALUS & BREWSTER LAW ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: प्रकाश का ध्रुवण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: प्रकाश का ध्रुवण (Polarisation), मैलस नियम (I = I₀ cos²θ) व ब्रूस्टर का नियम (tan i_p = n)</h2>
+        <div class="en-sub">Proof of Transverse Nature • Polaroids • Malus' Law &amp; 3-Polaroid Trick • Brewster's Law (5-Mark VVI!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: I = I₀ cos²θ | अध्रुवित→P1 = I_u/2 | tan i_p = n | i_p + r = 90°</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="10.16 अध्रुवित व समतल-ध्रुवित प्रकाश (अनुप्रस्थ प्रकृति का प्रमाण!) तथा पोलैरॉइड के उपयोग" data-subtopic-id="c12_10_16">
+            <span class="box-tag">🕶️ प्रकाश का ध्रुवण — अनुप्रस्थ प्रकृति का एकमात्र प्रमाण! <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अध्रुवित बनाम ध्रुवित:</strong> सामान्य प्रकाश में E⃗ के कंपन संचरण दिशा के लंबवत सभी तलों में होते हैं। जब किसी पोलैरॉइड से गुजरकर ये कंपन <strong>केवल एक ही तल</strong> में सीमित हो जाएँ, तो इसे <strong>समतल-ध्रुवित प्रकाश</strong> कहते हैं।</li>
+              <li><strong>बोर्ड #1 प्रश्न:</strong> ध्वनि तरंगें (अनुदैर्ध्य) ध्रुवित <strong>नहीं</strong> हो सकतीं! अतः केवल <strong>ध्रुवण (Polarisation)</strong> ही सिद्ध करता है कि प्रकाश तरंगें <strong>अनुप्रस्थ (Transverse)</strong> होती हैं।</li>
+              <li><strong>पोलैरॉइड उपयोग:</strong> धूप के चश्मे (चकाचौंध रोकना), 3D फ़िल्म चश्मे, कार की हेडलाइट/विंडशील्ड, LCD स्क्रीन व खिड़कियाँ।</li>
+            </ul>
+            <div class="en-block"><strong>Polarisation:</strong> Restricts E-field vibrations to a single plane. Only transverse waves can be polarised — thus polarisation proves light is transverse (sound cannot be polarised).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.17 मैलस का नियम (Malus' Law: I = I₀ cos²θ — 3-Mark VVI) व 3-पोलैरॉइड क्रॉस्ड ट्रिक" data-subtopic-id="c12_10_17">
+            <span class="box-tag">📐 मैलस का नियम (Malus' Law — 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">अध्रुवित → P₁ : I₀ = I_u / 2 &nbsp;|&nbsp; P₁ → P₂ : I = I₀ cos²θ</div>
+            <ul>
+              <li>जब समतल-ध्रुवित प्रकाश (I₀) विश्लेषक (Analyser P₂) से कोण θ पर गुजरता है, तो निर्गत तीव्रता <strong>I = I₀ cos²θ</strong> होती है (θ = 0° ⇒ I₀; θ = 90° क्रॉस्ड स्थिति ⇒ I = 0 पूर्ण अंधकार!)।</li>
+              <li><strong>जादुई 3-पोलैरॉइड ट्रिक (NEET VVI!):</strong> दो क्रॉस्ड (90°) पोलैरॉइड्स के बीच एक तीसरा पोलैरॉइड 45° पर रख दें, तो अंधकार की जगह <strong>I = I₀ cos²45° · cos²45° = I₀/4 = I_u/8</strong> प्रकाश बाहर निकलने लगता है!</li>
+            </ul>
+            <div class="en-block"><strong>Malus' Law:</strong> Unpolarised light drops to I₀ = I_u/2 after first polaroid, then I = I₀ cos²θ after analyser. Inserting a 45° polaroid between crossed polaroids transmits I₀/4 (I_u/8).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="10.18 परावर्तन द्वारा ध्रुवण व ब्रूस्टर का नियम (Brewster's Law: tan i_p = n तथा i_p + r = 90° — 5-Mark VVI)" data-subtopic-id="c12_10_18">
+            <span class="box-tag">💎 ब्रूस्टर का नियम (Brewster's Law — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">n = tan i_p &nbsp;|&nbsp; ध्रुवण कोण पर: i_p + r = 90° (परावर्तित ⊥ अपवर्तित!)</div>
+            <ul>
+              <li><strong>नियम:</strong> किसी पारदर्शी माध्यम (जैसे काँच n = 1.5) का अपवर्तनांक ध्रुवण कोण (i_p) की स्पर्शज्या (tangent) के बराबर होता है: <strong>n = tan i_p</strong>। (काँच हेतु i_p ≈ 56.3°, जल हेतु 53.1°)।</li>
+              <li><strong>लंबवत प्रमाण (Board VVI):</strong> स्नेल नियम से n = sin i_p / sin r और ब्रूस्टर नियम से n = sin i_p / cos i_p ⇒ sin r = cos i_p = sin(90° − i_p) ⇒ <strong>i_p + r = 90°</strong> ⇒ परावर्तित व अपवर्तित किरणों के बीच कोण <strong>90°</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Brewster's Law:</strong> At polarising angle i_p, reflected light is 100% plane-polarised, tan i_p = n, and reflected ray is strictly perpendicular to refracted ray (i_p + r = 90°).</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 6 Notes):</strong> ध्रुवण से अनुप्रस्थ प्रमाण, मैलस नियम (I = I₀ cos²θ), 3-पोलैरॉइड ट्रिक और ब्रूस्टर नियम (n = tan i_p ⇒ i_p + r = 90°) का प्रमाण।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            1) यदि किसी माध्यम का अपवर्तनांक n = √3 है, तो उसका ब्रूस्टर ध्रुवण कोण i_p तथा अपवर्तन कोण r कितना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">tan i_p = √3 ⇒ <strong>i_p = 60°</strong>, तथा r = 90° − 60° = <strong>30°</strong>!</div><br>
+            2) कौन-सी घटना केवल अनुप्रस्थ तरंगों में होती है — व्यतिकरण, विवर्तन या ध्रुवण? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>केवल ध्रुवण (Polarisation)</strong>! (व्यतिकरण व विवर्तन ध्वनि जैसी अनुदैर्ध्य तरंगों में भी होते हैं।)</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🕶️💎 3D Malus Law, 3-Polaroid &amp; Brewster Lab</span>
+            <button class="sbtn primary" id="p6PlayBtn" onclick="toggleP6Play()">⏸ Pause</button>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p6m_mal" onclick="setP6Mode('malus')">🕶️ Malus Law</button>
+            <button class="sbtn amber" id="p6m_tri" onclick="setP6Mode('triple')">🎩 3-Polaroid Magic!</button>
+            <button class="sbtn success" id="p6m_brw" onclick="setP6Mode('brewster')">💎 Brewster Angle</button>
+            <button class="sbtn" id="p6SnapBtn" onclick="snapP6Special()">🎯 Snap 90° / i_p</button>
+          </div>
+          <canvas id="c10p6" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label id="p6L1">विश्लेषक कोण θ (°)</label><input type="range" id="p6Ang" min="0" max="180" step="1" value="30" oninput="drawP6(0)"><span class="val-pill" id="p6AngV">30°</span></div>
+          <div class="ctrl-row" id="p6Row2" style="display:none"><label>माध्यम n (Brewster)</label><input type="range" id="p6N" min="1.20" max="2.42" step="0.02" value="1.50" oninput="drawP6(0)"><span class="val-pill" id="p6NV">1.50 (Glass)</span></div>
+          <div class="readout" id="p6Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> Malus में θ = 90° पर पूरा अंधेरा दिखाएँ, फिर तुरंत <strong>🎩 3-Polaroid Magic!</strong> दबाएँ — बीच में 45° शीट आते ही अंधेरे से प्रकाश बाहर निकलता दिखेगा! <strong>💎 Brewster</strong> में <strong>🎯 Snap</strong> दबाकर 90° लंबवत किरणें दिखाएँ।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision Sheet (Wave Optics — Bihar Board + NEET Express)</h2>
+        <div class="en-sub">Complete Formula Matrix • 6 Golden Exam Traps • Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="sbtn success" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Revision लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>🌊 1. हाइगेंस व व्यतिकरण सूत्र</h3>
+          <ul>
+            <li><strong>स्नेल नियम:</strong> sin i / sin r = v₁/v₂ = λ₁/λ₂ = n₂/n₁</li>
+            <li><strong>माध्यम प्रभाव:</strong> v' = c/n, λ' = λ/n, <strong>ν नियत</strong></li>
+            <li><strong>डॉप्लर प्रभाव:</strong> Δν/ν = −v_radial / c (दूर → Red Shift)</li>
+            <li><strong>कलांतर–पथांतर:</strong> φ = (2π/λ) · Δx</li>
+            <li><strong>तीव्रता:</strong> I = I₁ + I₂ + 2√(I₁I₂)cosφ = 4I₀ cos²(φ/2)</li>
+            <li><strong>अनुपात:</strong> I_max / I_min = (a₁+a₂)²/(a₁−a₂)² = (√I₁+√I₂)²/(√I₁−√I₂)²</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>🔬 2. YDSE, विवर्तन व ध्रुवण सूत्र</h3>
+          <ul>
+            <li><strong>YDSE फ्रिंज चौड़ाई:</strong> β = λD / d, कोणीय θ = λ/d</li>
+            <li><strong>पानी में YDSE:</strong> β' = β/n (सिकुड़ती है!)</li>
+            <li><strong>काँच पट्टी विस्थापन:</strong> Δy = (n−1)tD / d, N = (n−1)t / λ</li>
+            <li><strong>विवर्तन निम्निष्ठ:</strong> a sinθ = nλ</li>
+            <li><strong>केंद्रीय चौड़ाई:</strong> W₀ = 2λD / a (2θ = 2λ / a), Z_F = a² / λ</li>
+            <li><strong>मैलस व ब्रूस्टर:</strong> I = I₀ cos²θ, n = tan i_p, i_p + r = 90°</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚠️ 3. 6 Golden Board + NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1:</strong> YDSE में d sinθ = nλ = <strong>दीप्त</strong>; पर विवर्तन में a sinθ = nλ = <strong>अदीप्त (Minima)</strong>!</li>
+            <li><strong>Trap 2:</strong> अध्रुवित प्रकाश (I_u) पहले पोलैरॉइड से गुजरते ही हमेशा <strong>I_u / 2</strong> (आधा!) हो जाता है।</li>
+            <li><strong>Trap 3:</strong> क्रॉस्ड पोलैरॉइड्स के बीच 45° पर तीसरा रखने से I = I₀/4 = I_u/8 निकलता है!</li>
+            <li><strong>Trap 4:</strong> व्यतिकरण में ऊर्जा नष्ट नहीं होती — केवल अदीप्त से दीप्त पर <strong>पुनर्वितरित</strong> होती है।</li>
+            <li><strong>Trap 5:</strong> केवल <strong>ध्रुवण</strong> प्रकाश की अनुप्रस्थ प्रकृति सिद्ध करता है (ध्वनि ध्रुवित नहीं होती)।</li>
+            <li><strong>Trap 6:</strong> यदि YDSE में एक स्लिट ढँक दें तो व्यतिकरण गायब होकर एकल-स्लिट विवर्तन दिखने लगता है!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: NUMERICALS + INLINE SLAB SHIFT LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 बोर्ड + NEET Numericals तथा 3D YDSE Glass-Slab Shift Lab</h2>
+        <div class="en-sub">NCERT Ex 10.1–10.8 + NEET Classics • Interactive Thin-Slab Optical Path Shift Verifier</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="toggleAllQa(this, true)">👁️ सभी हल देखें</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:var(--cyan);margin-bottom:6px">🪟✨ 3D YDSE Glass-Slab Fringe Shift Lab (NEET Gold!)</h3>
+          <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:8px">स्लिट S₁ के आगे पतली काँच पट्टी (t, n) रखकर देखें कि केंद्रीय श्वेत फ्रिंज कितनी ऊपर खिसकती है (Δy = (n−1)tD / d व N = (n−1)t / λ)!</p>
+          <div class="btn-row">
+            <button class="sbtn primary" onclick="setP8Preset(0, 1.5)">❌ No Slab</button>
+            <button class="sbtn amber" onclick="setP8Preset(2.0, 1.5)">🪟 t=2μm (2β)</button>
+            <button class="sbtn success" onclick="setP8Preset(5.0, 1.5)">🎯 t=5μm (5β)</button>
+          </div>
+          <div class="ctrl-row"><label>पट्टी मोटाई t (μm)</label><input type="range" id="p8T" min="0" max="10" step="0.2" value="2.0" oninput="drawP8()"><span class="val-pill" id="p8TV">2.0 μm</span></div>
+          <div class="ctrl-row"><label>अपवर्तनांक n</label><input type="range" id="p8N" min="1.2" max="2.0" step="0.05" value="1.50" oninput="drawP8()"><span class="val-pill" id="p8NV">1.50</span></div>
+          <div class="readout" id="p8Out"></div>
+        </div>
+        <canvas id="c10p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (NCERT Ex 10.1):</strong> 589 nm तरंगदैर्घ्य का एकवर्णी प्रकाश हवा से काँच (n = 1.5) में प्रवेश करता है। काँच में अपवर्तित प्रकाश की चाल, आवृत्ति तथा तरंगदैर्घ्य ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            दिया है: λ_a = 589 nm = 5.89×10⁻⁷ m, n = 1.5, c = 3×10⁸ m/s।<br>
+            1) <strong>चाल:</strong> v = c/n = (3×10⁸)/1.5 = <strong>2.0×10⁸ m/s</strong><br>
+            2) <strong>आवृत्ति (नियत!):</strong> ν = c/λ_a = (3×10⁸)/(5.89×10⁻⁷) = <strong>5.09×10¹⁴ Hz</strong><br>
+            3) <strong>नया तरंगदैर्घ्य:</strong> λ_g = λ_a/n = 589/1.5 = <strong>392.7 nm</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (NCERT Ex 10.4 — VVI):</strong> यंग के द्वि-स्लिट प्रयोग में d = 0.28 mm तथा पर्दा D = 1.4 m दूर है। केंद्रीय दीप्त फ्रिंज से चौथी दीप्त फ्रिंज की दूरी 1.2 cm है। प्रयुक्त प्रकाश का तरंगदैर्घ्य λ व फ्रिंज चौड़ाई β निकालें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            दिया है: n = 4, y₄ = 1.2 cm = 1.2×10⁻² m, d = 0.28×10⁻³ m, D = 1.4 m।<br>
+            चौथी दीप्त फ्रिंज: y₄ = 4λD/d ⇒ λ = (y₄·d)/(4D) = (1.2×10⁻² × 0.28×10⁻³)/(4 × 1.4)<br>
+            λ = 6.0×10⁻⁷ m = <strong>600 nm (6000 Å)</strong>।<br>
+            फ्रिंज चौड़ाई β = y₄/4 = 1.2 cm / 4 = <strong>0.3 cm = 3 mm</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (Bihar Board VVI):</strong> दो कला-संबद्ध स्रोतों की तीव्रताओं का अनुपात 9 : 1 है। व्यतिकरण प्रतिरूप में अधिकतम तथा न्यूनतम तीव्रता का अनुपात (I_max : I_min) ज्ञात कीजिए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            दिया है: I₁/I₂ = 9/1 ⇒ √I₁/√I₂ = 3/1।<br>
+            I_max/I_min = (√I₁ + √I₂)² / (√I₁ − √I₂)² = (3+1)²/(3−1)² = (4/2)² = <strong>4 : 1</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (Board + NEET):</strong> 0.2 mm चौड़ी एकल स्लिट पर 600 nm तरंगदैर्घ्य का प्रकाश लंबवत आपतित है। 2 m दूर रखे पर्दे पर <strong>केंद्रीय उच्चिष्ठ की रेखीय चौड़ाई (W₀)</strong> तथा कोणीय चौड़ाई ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            दिया है: a = 0.2×10⁻³ m, λ = 6×10⁻⁷ m, D = 2 m।<br>
+            1) <strong>रेखीय चौड़ाई:</strong> W₀ = 2λD/a = (2 × 6×10⁻⁷ × 2) / (2×10⁻⁴) = 1.2×10⁻² m = <strong>12 mm (1.2 cm)</strong>।<br>
+            2) <strong>कोणीय चौड़ाई:</strong> 2θ = 2λ/a = (12×10⁻⁷)/(2×10⁻⁴) = <strong>6×10⁻³ rad</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (NEET Classic 3-Polaroid):</strong> 32 W/m² तीव्रता का अध्रुवित प्रकाश दो क्रॉस्ड (90°) पोलैरॉइड्स P₁ व P₃ से गुजरता है। यदि इनके ठीक बीच में एक तीसरा पोलैरॉइड P₂, P₁ से 45° कोण पर रख दिया जाए, तो निर्गत अंतिम तीव्रता क्या होगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1) P₁ के बाद (अध्रुवित आधा हो जाता है): I₁ = I_u/2 = 32/2 = 16 W/m²।<br>
+            2) P₂ (45°) के बाद: I₂ = I₁ cos²45° = 16 × 1/2 = 8 W/m²।<br>
+            3) P₃ (शेष 90° − 45° = 45°) के बाद: I₃ = I₂ cos²45° = 8 × 1/2 = <strong>4 W/m²</strong> (= I_u / 8)!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (Board + NEET Combo):</strong> (a) यदि किसी काँच का अपवर्तनांक √3 हो तो ब्रूस्टर कोण i_p व अपवर्तन कोण r निकालें। (b) YDSE (λ = 500 nm) में एक स्लिट पर t = 10 μm, n = 1.5 की पट्टी रखने पर कितनी फ्रिंजें विस्थापित होंगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (a) ब्रूस्टर नियम: tan i_p = n = √3 ⇒ <strong>i_p = 60°</strong>, तथा r = 90° − 60° = <strong>30°</strong>।<br>
+            (b) विस्थापित फ्रिंज संख्या N = (n−1)t / λ = (0.5 × 10×10⁻⁶) / (500×10⁻⁹) = 5×10⁻⁶ / 5×10⁻⁷ = <strong>10 फ्रिंजें</strong>!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark Proofs &amp; Viva Q&amp;A (Most Expected Questions)</h2>
+        <div class="en-sub">Huygens Snell Proof • YDSE β Derivation • Interference vs Diffraction • Brewster Law • Coherence &amp; Energy</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="toggleAllQa(this, true)">👁️ सभी हल देखें</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Board Q&amp;A लॉक हैं</h3></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1 (5-Mark #1 VVI):</strong> हाइगेंस के द्वितीयक तरंगिकाओं के सिद्धांत को लिखें तथा इसके आधार पर प्रकाश के अपवर्तन (स्नेल के नियम) को सिद्ध करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. सिद्धांत:</strong> प्राथमिक तरंगाग्र का प्रत्येक बिंदु नई द्वितीयक तरंगिकाओं का स्रोत है और समय t बाद उनका आगे का स्पर्शीय आवरण नया तरंगाग्र देता है।<br>
+            <strong>2. स्नेल प्रमाण:</strong> विरल माध्यम-1 (v₁) से सघन माध्यम-2 (v₂) में AB तरंगाग्र कोण i पर आपतित होता है। समय t में BC = v₁t तथा द्वितीयक तरंगिका द्वारा AE = v₂t दूरी तय होती है। ΔABC में sin i = v₁t / AC व ΔAEC में sin r = v₂t / AC ⇒ <strong>sin i / sin r = v₁/v₂ = n₂/n₁</strong> (सिद्ध!)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2 (5-Mark #1 VVI):</strong> यंग के द्वि-स्लिट प्रयोग (YDSE) में दीप्त व अदीप्त फ्रिंजों की स्थितियाँ तथा फ्रिंज चौड़ाई β = λD / d का व्यंजक प्राप्त करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            स्लिटों S₁, S₂ के बीच दूरी d व पर्दे की दूरी D ≫ d। केंद्र O से y दूरी पर बिंदु P पर: S₂P² − S₁P² = [D² + (y + d/2)²] − [D² + (y − d/2)²] = 2yd। चूंकि S₂P + S₁P ≈ 2D, अतः पथांतर <strong>Δx = yd / D</strong>।<br>
+            दीप्त हेतु Δx = nλ ⇒ y_n = nλD / d तथा अदीप्त हेतु y_n' = (2n − 1)λD / 2d। अतः <strong>β = y_(n+1) − y_n = λD / d</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3 (4/5-Mark Most VVI):</strong> प्रकाश के व्यतिकरण (Interference) तथा विवर्तन (Diffraction) में चार प्रमुख अंतर स्पष्ट करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            1) <strong>स्रोत:</strong> व्यतिकरण दो अलग कला-संबद्ध स्रोतों के अध्यारोपण से होता है; विवर्तन एक ही तरंगाग्र/स्लिट के विभिन्न बिंदुओं की द्वितीयक तरंगिकाओं से।<br>
+            2) <strong>चौड़ाई:</strong> व्यतिकरण की सभी फ्रिंजें बराबर चौड़ी (λD/d) होती हैं; विवर्तन में केंद्रीय उच्चिष्ठ अन्य से दोगुना चौड़ा (2λD/a) होता है।<br>
+            3) <strong>चमक:</strong> व्यतिकरण में सभी दीप्त फ्रिंजें समान चमकीली (4I₀) होती हैं; विवर्तन में क्रम बढ़ने पर तीव्रता तेज़ी से घटती है।<br>
+            4) <strong>अदीप्त:</strong> व्यतिकरण में अदीप्त फ्रिंज पूर्ण काली (I = 0) होती है; विवर्तन में पूर्ण काली नहीं होती।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4 (3/5-Mark VVI):</strong> ब्रूस्टर का नियम लिखें तथा सिद्ध करें कि ध्रुवण कोण (i_p) पर परावर्तित एवं अपवर्तित किरणें परस्पर लंबवत (90°) होती हैं।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>ब्रूस्टर नियम:</strong> जब अध्रुवित प्रकाश पारदर्शी पृष्ठ पर ध्रुवण कोण i_p पर आपतित होता है, तो परावर्तित प्रकाश पूर्णतः समतल-ध्रुवित होता है और n = tan i_p।<br>
+            <strong>लंबवत प्रमाण:</strong> n = sin i_p / cos i_p तथा स्नेल नियम से n = sin i_p / sin r ⇒ sin r = cos i_p = sin(90° − i_p) ⇒ r = 90° − i_p ⇒ <strong>i_p + r = 90°</strong>। चूंकि आपतन कोण = परावर्तन कोण = i_p, अतः दोनों किरणों के बीच कोण = 180° − (i_p + r) = <strong>90°</strong> (सिद्ध!)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5 (2/3-Mark Viva):</strong> दो स्वतंत्र प्रकाश स्रोत स्थायी व्यतिकरण क्यों नहीं देते? और क्या व्यतिकरण में ऊर्जा संरक्षण के नियम का उल्लंघन होता है?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            • दो स्वतंत्र स्रोतों के परमाणु हर 10⁻⁸ s में स्वतंत्र रूप से कला बदलते हैं ⇒ कलांतर नियत नहीं रहता (अकला-संबद्ध), अतः हमारी आँख केवल औसत समान चमक I₁ + I₂ देख पाती है।<br>
+            • <strong>ऊर्जा संरक्षण:</strong> कोई उल्लंघन नहीं होता! अदीप्त फ्रिंज (I = 0) की ऊर्जा नष्ट नहीं होती बल्कि दीप्त फ्रिंज (4I₀) पर स्थानांतरित हो जाती है, जिससे औसत तीव्रता (4I₀ + 0)/2 = 2I₀ नियत रहती है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6 (2/3-Mark Viva):</strong> (a) यदि YDSE को पानी में डुबो दें तो फ्रिंज चौड़ाई पर क्या प्रभाव होगा? (b) प्रकाश तरंगों का ध्रुवण क्यों संभव है जबकि ध्वनि का नहीं?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (a) पानी में प्रकाश का तरंगदैर्घ्य λ' = λ/n घट जाता है ⇒ नई फ्रिंज चौड़ाई β' = β/n हो जाएगी अर्थात् <strong>फ्रिंजें सिकुड़कर पास-पास</strong> आ जाएँगी!<br>
+            (b) प्रकाश <strong>अनुप्रस्थ</strong> विद्युत चुंबकीय तरंग है जिसमें कंपन संचरण के लंबवत कई दिशाओं में होते हैं (अतः एक तल में सीमित किए जा सकते हैं); ध्वनि <strong>अनुदैर्ध्य</strong> तरंग है जिसमें कंपन केवल संचरण की दिशा में होते हैं, अतः ध्रुवण असंभव है।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ स्मार्ट क्विज़ (Wave Optics — तरंग प्रकाशिकी)</h2>
+        <div class="en-sub">Poll Mode + Countdown Timer Supported • Live Stars Ready</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3></div>
+    <div class="slide-body">
+      <div id="c12Ch10Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch10_waveoptics_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  let woAC = null;
+  function playWoSfx(type) {
+    try {
+      if (!woAC) woAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (woAC.state === 'suspended') woAC.resume();
+      const o = woAC.createOscillator(), g = woAC.createGain();
+      o.connect(g); g.connect(woAC.destination);
+      const now = woAC.currentTime;
+      if (type === 'chime') {
+        o.type = 'sine'; o.frequency.setValueAtTime(784, now); o.frequency.setValueAtTime(1046, now + 0.08);
+        g.gain.setValueAtTime(0.10, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.start(now); o.stop(now + 0.24);
+      } else {
+        o.type = 'triangle'; o.frequency.setValueAtTime(600, now);
+        g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        o.start(now); o.stop(now + 0.06);
+      }
+    } catch (e) {}
+  }
+
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 500, h = parseInt(c.getAttribute('height') || '255', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.0) {
+    if (Math.hypot(x2 - x1, y2 - y1) < 3) return;
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 7;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function lamToHex(nm) {
+    let r = 0, g = 0, b = 0;
+    if (nm < 440) { r = -(nm - 440) / 60; g = 0; b = 1; }
+    else if (nm < 490) { r = 0; g = (nm - 440) / 50; b = 1; }
+    else if (nm < 510) { r = 0; g = 1; b = -(nm - 510) / 20; }
+    else if (nm < 580) { r = (nm - 510) / 70; g = 1; b = 0; }
+    else if (nm < 645) { r = 1; g = -(nm - 645) / 65; b = 0; }
+    else { r = 1; g = 0; b = 0; }
+    const toH = v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0');
+    return '#' + toH(r) + toH(g) + toH(b);
+  }
+
+  // ===================== SIM 1: HUYGENS WAVEFRONT & WAVELETS STUDIO =====================
+  let p1Mode = 'sph', p1Play = true, p1Wavelets = true, p1T = 0;
+  function setP1Mode(m) {
+    p1Mode = m;
+    ['sph', 'cyl', 'pln', 'lens'].forEach(k => document.getElementById('p1m_' + k).classList.toggle('primary', k === m));
+    playWoSfx('tick'); drawP1(0);
+  }
+  function toggleP1Play() {
+    p1Play = !p1Play;
+    document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸ Pause' : '▶ Play';
+  }
+  function toggleP1Wavelets() {
+    p1Wavelets = !p1Wavelets;
+    document.getElementById('p1WavBtn').textContent = p1Wavelets ? '✨ Wavelets: ON' : '✨ Wavelets: OFF';
+    playWoSfx('tick'); drawP1(0);
+  }
+  function drawP1(dt) {
+    const p = prepCv('c10p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const spd = parseFloat(document.getElementById('p1Spd').value || '1');
+    if (p1Play) p1T = (p1T + dt * spd * 45) % 10000;
+
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.7);
+    bg.addColorStop(0, '#0f1c3a'); bg.addColorStop(1, '#040814');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.5;
+    let info1 = '', info2 = '';
+
+    if (p1Mode === 'sph') {
+      info1 = 'बिंदु स्रोत ⇒ गोलीय (Spherical)'; info2 = 'I ∝ 1/r², किरण ⊥ तरंगाग्र';
+      const step = 30;
+      const offset = p1T % step;
+      for (let r = offset; r < Math.min(w, h) * 0.48; r += step) {
+        if (r < 6) continue;
+        const alpha = Math.max(0.15, 1 - r / (Math.min(w, h) * 0.5));
+        ctx.strokeStyle = `rgba(56,189,248,${alpha.toFixed(2)})`; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      // Secondary wavelets on ring r ~ 58
+      if (p1Wavelets) {
+        const rBase = 48, wr = (p1T % step);
+        for (let k = 0; k < 10; k++) {
+          const ang = (k / 10) * Math.PI * 2;
+          const sx = cx + rBase * Math.cos(ang), sy = cy + rBase * Math.sin(ang);
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(sx, sy, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(253,224,71,0.55)'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.arc(sx, sy, wr, ang - 1.0, ang + 1.0); ctx.stroke();
+        }
+      }
+      // Perpendicular rays
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2;
+        drawArrow(ctx, cx + 14 * Math.cos(a), cy + 14 * Math.sin(a), cx + 106 * Math.cos(a), cy + 106 * Math.sin(a), 'rgba(244,114,182,0.75)', 1.5);
+      }
+      const sg = ctx.createRadialGradient(cx, cy, 1, cx, cy, 14);
+      sg.addColorStop(0, '#fff'); sg.addColorStop(0.5, '#38bdf8'); sg.addColorStop(1, 'transparent');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+    } else if (p1Mode === 'cyl') {
+      info1 = 'रेखीय स्लिट ⇒ बेलनाकार (Cylindrical)'; info2 = 'I ∝ 1/r, A ∝ 1/√r';
+      const step = 28, off = p1T % step;
+      for (let rx = off + 14; rx < 118; rx += step) {
+        const al = Math.max(0.18, 1 - rx / 130);
+        ctx.strokeStyle = `rgba(56,189,248,${al.toFixed(2)})`; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - 66, rx, rx * 0.25, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 66, rx, rx * 0.25, 0, 0, Math.PI); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - rx, cy - 66); ctx.lineTo(cx - rx, cy + 66);
+        ctx.moveTo(cx + rx, cy - 66); ctx.lineTo(cx + rx, cy + 66); ctx.stroke();
+      }
+      if (p1Wavelets) {
+        const wr = p1T % step;
+        for (let y = cy - 46; y <= cy + 46; y += 23) {
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(cx + 42, y, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx - 42, y, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(253,224,71,0.55)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(cx + 42, y, wr, -1.2, 1.2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx - 42, y, wr, Math.PI - 1.2, Math.PI + 1.2); ctx.stroke();
+        }
+      }
+      // Glowing linear slit source
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 68); ctx.lineTo(cx, cy + 68); ctx.stroke(); ctx.shadowBlur = 0;
+      drawArrow(ctx, cx + 10, cy, cx + 125, cy, '#f472b6', 1.8);
+      drawArrow(ctx, cx - 10, cy, cx - 125, cy, '#f472b6', 1.8);
+    } else if (p1Mode === 'pln') {
+      info1 = 'अनंत स्रोत (सूर्य) ⇒ समतल (Plane)'; info2 = 'I = नियत, समांतर किरणें ⊥ पृष्ठ';
+      const step = 36, off = p1T % step;
+      for (let x = 40 + off; x < w - 35; x += step) {
+        ctx.fillStyle = 'rgba(56,189,248,0.12)';
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x - 12, 48); ctx.lineTo(x + 12, 28); ctx.lineTo(x + 12, h - 48); ctx.lineTo(x - 12, h - 28);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      if (p1Wavelets) {
+        const bx = w * 0.42, wr = p1T % step;
+        for (let y = 55; y <= h - 55; y += 28) {
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(bx, y, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(253,224,71,0.65)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(bx, y, wr, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+        }
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(bx + wr, 42); ctx.lineTo(bx + wr, h - 42); ctx.stroke();
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText("नया तरंगाग्र A'B'", bx + wr + 6, 40);
+      }
+      for (let y = 62; y <= h - 62; y += 44) drawArrow(ctx, 22, y, w - 26, y, 'rgba(244,114,182,0.8)', 1.7);
+    } else {
+      info1 = 'उत्तल लेंस ⇒ समतल से अभिसारी गोलीय'; info2 = 'लेंस केंद्र मोटा (धीमा) ⇒ किनारा आगे!';
+      const lx = w * 0.44, fx = w * 0.84;
+      // Draw 3D convex lens
+      ctx.fillStyle = 'rgba(125,211,252,0.22)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(lx, cy, 16, 86, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Plane wavefronts before lens
+      const step = 30, off = p1T % step;
+      for (let x = 25 + off; x < lx - 14; x += step) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(x, cy - 72); ctx.lineTo(x, cy + 72); ctx.stroke();
+      }
+      // Converging spherical arcs after lens toward F
+      for (let r = Math.max(12, (180 - off) % step); r < (fx - lx - 14); r += step) {
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(fx, cy, r, Math.PI - 0.55, Math.PI + 0.55); ctx.stroke();
+      }
+      // Rays
+      [-56, 0, 56].forEach(dy => {
+        ctx.strokeStyle = 'rgba(244,114,182,0.75)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(18, cy + dy); ctx.lineTo(lx, cy + dy); ctx.lineTo(fx, cy); ctx.stroke();
+      });
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(fx, cy, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.fillText('F (Focus)', fx - 18, cy + 20);
+    }
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>तरंगाग्र प्रकार</span><b style="color:#38bdf8">${info1}</b></div>
+       <div class="readout-item"><span>प्रमुख नियम</span><b style="color:#fde047">${info2}</b></div>`;
+  }
+
+  // ===================== SIM 2: HUYGENS REFRACTION & DOPPLER STUDIO =====================
+  let p2Mode = 'ref', p2Play = true, p2T = 0;
+  function setP2Mode(m) {
+    p2Mode = m;
+    document.getElementById('p2m_ref').classList.toggle('primary', m === 'ref');
+    document.getElementById('p2m_dop').classList.toggle('primary', m === 'dop');
+    document.getElementById('p2L1').textContent = m === 'ref' ? 'आपतन कोण i (°)' : 'तारे का वेग v (% of c)';
+    document.getElementById('p2L2').textContent = m === 'ref' ? 'अपवर्तनांक n₂' : 'दिशा (0=पास, 2=दूर)';
+    if (m === 'dop') {
+      document.getElementById('p2Ang').min = 0; document.getElementById('p2Ang').max = 45; document.getElementById('p2Ang').value = 20;
+      document.getElementById('p2N').min = 0; document.getElementById('p2N').max = 2; document.getElementById('p2N').step = 1; document.getElementById('p2N').value = 2;
+    } else {
+      document.getElementById('p2Ang').min = 15; document.getElementById('p2Ang').max = 70; document.getElementById('p2Ang').value = 45;
+      document.getElementById('p2N').min = 1.0; document.getElementById('p2N').max = 2.42; document.getElementById('p2N').step = 0.02; document.getElementById('p2N').value = 1.50;
+    }
+    playWoSfx('tick'); drawP2(0);
+  }
+  function setP2N(val) {
+    if (p2Mode !== 'ref') setP2Mode('ref');
+    document.getElementById('p2N').value = val;
+    playWoSfx('chime'); drawP2(0);
+  }
+  function toggleP2Play() {
+    p2Play = !p2Play;
+    document.getElementById('p2PlayBtn').textContent = p2Play ? '⏸ Pause' : '▶ Play';
+  }
+  function drawP2(dt) {
+    const p = prepCv('c10p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    if (p2Play) p2T = (p2T + dt * 42) % 10000;
+
+    ctx.fillStyle = '#060c1d'; ctx.fillRect(0, 0, w, h);
+
+    if (p2Mode === 'ref') {
+      const iDeg = parseFloat(document.getElementById('p2Ang').value);
+      const n2 = parseFloat(document.getElementById('p2N').value);
+      document.getElementById('p2AngV').textContent = iDeg + '°';
+      document.getElementById('p2NV').textContent = n2.toFixed(2);
+
+      const iRad = iDeg * Math.PI / 180;
+      const rRad = Math.asin(Math.min(0.99, Math.sin(iRad) / n2));
+      const rDeg = rRad * 180 / Math.PI;
+      const midY = h * 0.50;
+
+      // Medium 2 (glass/water)
+      const g2 = ctx.createLinearGradient(0, midY, 0, h);
+      g2.addColorStop(0, `rgba(14,165,233,${Math.min(0.38, 0.1 + (n2 - 1) * 0.22)})`);
+      g2.addColorStop(1, 'rgba(30,58,138,0.42)');
+      ctx.fillStyle = g2; ctx.fillRect(0, midY, w, h - midY);
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+
+      // Normal
+      const hitX = w * 0.48;
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(hitX, 14); ctx.lineTo(hitX, h - 14); ctx.stroke(); ctx.setLineDash([]);
+
+      // Animated incident & refracted wavefronts
+      const lam1 = 26, lam2 = lam1 / n2;
+      const phase = (p2T % lam1) / lam1;
+      const ux1 = Math.sin(iRad), uy1 = Math.cos(iRad);
+      const px1 = -uy1, py1 = ux1; // perpendicular to incident ray
+      const ux2 = Math.sin(rRad), uy2 = Math.cos(rRad);
+      const px2 = -uy2, py2 = ux2;
+
+      // Incident beam & wavefronts
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, w, midY); ctx.clip();
+      for (let k = -8; k <= 6; k++) {
+        const dist = (k + phase) * lam1;
+        const bx = hitX - 75 * ux1 + dist * ux1;
+        const by = midY - 75 * uy1 + dist * uy1;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(bx - 42 * px1, by - 42 * py1);
+        ctx.lineTo(bx + 42 * px1, by + 42 * py1);
+        ctx.stroke();
+      }
+      drawArrow(ctx, hitX - 130 * ux1, midY - 130 * uy1, hitX - 4 * ux1, midY - 4 * uy1, '#fde047', 2.2);
+      ctx.restore();
+
+      // Refracted beam & wavefronts (compressed λ₂ = λ₁/n₂!)
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, midY, w, h - midY); ctx.clip();
+      for (let k = -4; k <= 12; k++) {
+        const dist = (k + phase) * lam2;
+        const bx = hitX + dist * ux2;
+        const by = midY + dist * uy2;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(bx - 44 * px2, by - 44 * py2);
+        ctx.lineTo(bx + 44 * px2, by + 44 * py2);
+        ctx.stroke();
+      }
+      drawArrow(ctx, hitX, midY, hitX + 120 * ux2, midY + 120 * uy2, '#f472b6', 2.2);
+      ctx.restore();
+
+      // Labels
+      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+      ctx.fillText('माध्यम-1: हवा (n₁=1, v₁=c, λ₁)', 12, 22);
+      ctx.fillText(`माध्यम-2: n₂=${n2.toFixed(2)} (v₂=${(3 / n2).toFixed(2)}×10⁸, λ₂=λ₁/${n2.toFixed(2)})`, 12, h - 12);
+      ctx.fillStyle = '#fde047'; ctx.fillText(`i = ${iDeg}°`, hitX - 42, midY - 26);
+      ctx.fillStyle = '#f472b6'; ctx.fillText(`r = ${rDeg.toFixed(1)}°`, hitX + 12, midY + 34);
+
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>sin i / sin r</span><b style="color:#38bdf8">${(Math.sin(iRad)/Math.sin(rRad)).toFixed(2)} = n₂</b></div>
+         <div class="readout-item"><span>चाल v₂</span><b style="color:#34d399">${(3 / n2).toFixed(2)}×10⁸ m/s</b></div>
+         <div class="readout-item"><span>λ₂ / λ₁</span><b style="color:#fbbf24">${(1 / n2).toFixed(2)} (ν नियत!)</b></div>`;
+    } else {
+      const vPct = parseFloat(document.getElementById('p2Ang').value);
+      const dir = parseFloat(document.getElementById('p2N').value); // 0=approaching, 1=rest, 2=receding
+      document.getElementById('p2AngV').textContent = vPct + '% c';
+      document.getElementById('p2NV').textContent = dir === 2 ? 'दूर (Red Shift)' : dir === 0 ? 'पास (Blue Shift)' : 'स्थिर';
+
+      const obsX = 56, cy = h * 0.5;
+      const starBaseX = w * 0.65;
+      const sign = dir === 2 ? 1 : dir === 0 ? -1 : 0;
+      const lamBase = 520; // green
+      const lamObs = lamBase * (1 + sign * (vPct / 100));
+      const obsCol = lamToHex(Math.max(400, Math.min(700, lamObs)));
+
+      // Draw Observer (Earth)
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(obsX, cy, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('🌍 Earth', obsX, cy + 32);
+
+      // Draw Wavefronts stretched or compressed
+      const waveSpacing = 22 * (1 + sign * (vPct / 100) * 1.4);
+      const off = (p2T * 0.9) % waveSpacing;
+      for (let x = starBaseX - off; x > obsX + 18; x -= waveSpacing) {
+        ctx.strokeStyle = obsCol; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(x + 28, cy, 28, Math.PI * 0.72, Math.PI * 1.28); ctx.stroke();
+      }
+      // Galaxy/Star
+      const gx = starBaseX + Math.sin(p2T * 0.04) * 6 * sign;
+      const sg = ctx.createRadialGradient(gx, cy, 3, gx, cy, 28);
+      sg.addColorStop(0, '#fff'); sg.addColorStop(0.5, obsCol); sg.addColorStop(1, 'transparent');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(gx, cy, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.fillText('🌌 Galaxy', gx, cy + 36);
+      if (sign !== 0) drawArrow(ctx, gx, cy - 36, gx + sign * 48, cy - 36, '#fde047', 2.4);
+      ctx.textAlign = 'left';
+
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>वास्तविक λ</span><b style="color:#34d399">520 nm</b></div>
+         <div class="readout-item"><span>प्रेक्षित λ'</span><b style="color:${obsCol}">${lamObs.toFixed(0)} nm</b></div>
+         <div class="readout-item"><span>विस्थापन</span><b style="color:#fde047">${sign > 0 ? '🔴 Red Shift' : sign < 0 ? '🔵 Blue Shift' : '⚪ No Shift'}</b></div>`;
+    }
+  }
+
+  // ===================== SIM 3: SUPERPOSITION & INTERFERENCE INTENSITY =====================
+  let p3Play = true, p3Sweep = false, p3T = 0;
+  function toggleP3Play() {
+    p3Play = !p3Play;
+    document.getElementById('p3PlayBtn').textContent = p3Play ? '⏸ Pause' : '▶ Play';
+  }
+  function toggleP3Sweep() {
+    p3Sweep = !p3Sweep;
+    document.getElementById('p3SweepBtn').classList.toggle('primary', p3Sweep);
+  }
+  function setP3Phi(val) {
+    p3Sweep = false; document.getElementById('p3SweepBtn').classList.remove('primary');
+    document.getElementById('p3Phi').value = val;
+    playWoSfx('chime'); drawP3(0);
+  }
+  function drawP3(dt) {
+    const p = prepCv('c10p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    if (p3Play) p3T += dt * 4.2;
+    if (p3Sweep && p3Play) {
+      let cur = (parseFloat(document.getElementById('p3Phi').value) + dt * 55) % 360;
+      document.getElementById('p3Phi').value = Math.round(cur);
+    }
+
+    const phiDeg = parseFloat(document.getElementById('p3Phi').value);
+    const phiRad = phiDeg * Math.PI / 180;
+    const rat = parseFloat(document.getElementById('p3Rat').value);
+    document.getElementById('p3PhiV').textContent = `${phiDeg}° (Δx = ${(phiDeg / 360).toFixed(2)}λ)`;
+    document.getElementById('p3RatV').textContent = `${rat.toFixed(1)} : 1`;
+
+    ctx.fillStyle = '#060c1d'; ctx.fillRect(0, 0, w, h);
+
+    const a2 = 24, a1 = a2 * Math.sqrt(rat);
+    const scale = 34 / Math.max(36, a1 + a2);
+    const yTop = h * 0.28, yBot = h * 0.72, plotW = w * 0.76;
+
+    // Axis lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(14, yTop); ctx.lineTo(plotW, yTop); ctx.moveTo(14, yBot); ctx.lineTo(plotW, yBot); ctx.stroke();
+
+    // Draw Wave 1 (cyan) & Wave 2 (amber) on top half
+    const drawSine = (y0, amp, ph, col, lw) => {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+      for (let x = 14; x <= plotW; x += 2) {
+        const y = y0 - amp * scale * Math.sin((x - 14) * 0.055 - p3T + ph);
+        if (x === 14) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    };
+    drawSine(yTop, a1, 0, '#38bdf8', 2.0);
+    drawSine(yTop, a2, phiRad, '#fbbf24', 2.0);
+
+    // Draw Resultant Wave on bottom half
+    const aRes = Math.sqrt(a1 * a1 + a2 * a2 + 2 * a1 * a2 * Math.cos(phiRad));
+    const iRel = rat + 1 + 2 * Math.sqrt(rat) * Math.cos(phiRad);
+    const iMax = Math.pow(Math.sqrt(rat) + 1, 2);
+    const iMin = Math.pow(Math.sqrt(rat) - 1, 2);
+    const resCol = iRel > (iMax * 0.7) ? '#34d399' : iRel < (iMin + 0.35) ? '#f87171' : '#c084fc';
+
+    ctx.strokeStyle = resCol; ctx.lineWidth = 3.2; ctx.beginPath();
+    for (let x = 14; x <= plotW; x += 2) {
+      const y1 = a1 * Math.sin((x - 14) * 0.055 - p3T);
+      const y2 = a2 * Math.sin((x - 14) * 0.055 - p3T + phiRad);
+      const y = yBot - (y1 + y2) * scale;
+      if (x === 14) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('Wave 1 (y₁)', 16, 18);
+    ctx.fillStyle = '#fbbf24'; ctx.fillText('Wave 2 (y₂)', 98, 18);
+    ctx.fillStyle = resCol; ctx.fillText('परिणामी तरंग y = y₁ + y₂', 16, h * 0.52);
+
+    // Right side glowing Intensity Bar Meter
+    const bx = plotW + 18, bw = w - bx - 16, bh = h - 54;
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.4;
+    ctx.fillRect(bx, 28, bw, bh); ctx.strokeRect(bx, 28, bw, bh);
+    const fillH = Math.max(3, (iRel / iMax) * (bh - 6));
+    const grd = ctx.createLinearGradient(0, 28 + bh - fillH, 0, 28 + bh);
+    grd.addColorStop(0, resCol); grd.addColorStop(1, '#0ea5e9');
+    ctx.fillStyle = grd; ctx.fillRect(bx + 3, 28 + bh - fillH - 3, bw - 6, fillH);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('I = ' + iRel.toFixed(2) + ' I₂', bx + bw / 2, 20);
+    ctx.fillStyle = '#94a3b8'; ctx.fillText('I_avg=' + (rat + 1).toFixed(1), bx + bw / 2, h - 8);
+    ctx.textAlign = 'left';
+
+    const nature = iRel > iMax - 0.15 ? '🌟 संपोषी (Constructive)' : iRel < iMin + 0.15 ? '🌑 विनाशी (Destructive)' : '〰️ आंशिक (Partial)';
+    document.getElementById('p3Out').innerHTML =
+      `<div class="readout-item"><span>प्रकृति</span><b style="color:${resCol}">${nature}</b></div>
+       <div class="readout-item"><span>I / I₂</span><b style="color:#38bdf8">${iRel.toFixed(2)}</b></div>
+       <div class="readout-item"><span>I_max : I_min</span><b style="color:#fbbf24">${iMin < 0.01 ? '∞ (पूर्ण काला!)' : (iMax / iMin).toFixed(2) + ' : 1'}</b></div>`;
+  }
+
+  // ===================== SIM 4: YOUNG'S DOUBLE-SLIT EXPERIMENT (YDSE) =====================
+  let p4Play = true, p4White = false, p4Water = false, p4T = 0;
+  function toggleP4Play() {
+    p4Play = !p4Play;
+    document.getElementById('p4PlayBtn').textContent = p4Play ? '⏸ Pause' : '▶ Play';
+  }
+  function setP4Preset(lam, white, water) {
+    p4White = white;
+    if (water !== undefined) p4Water = water;
+    document.getElementById('p4Lam').value = lam;
+    document.getElementById('p4m_wht').classList.toggle('primary', white);
+    document.getElementById('p4WaterBtn').textContent = p4Water ? '💧 Water: ON (n=1.33)' : '💧 Water: OFF';
+    playWoSfx('chime'); drawP4(0);
+  }
+  function toggleP4Water() {
+    p4Water = !p4Water;
+    document.getElementById('p4WaterBtn').textContent = p4Water ? '💧 Water: ON (n=1.33)' : '💧 Water: OFF';
+    playWoSfx('chime'); drawP4(0);
+  }
+  function drawP4(dt) {
+    const p = prepCv('c10p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    if (p4Play) p4T = (p4T + dt * 52) % 10000;
+
+    const lamNm = parseFloat(document.getElementById('p4Lam').value);
+    const dMm = parseFloat(document.getElementById('p4D').value);
+    const Dm = parseFloat(document.getElementById('p4Dist').value);
+    const nMed = p4Water ? 1.333 : 1.0;
+
+    document.getElementById('p4LamV').textContent = p4White ? '🌈 White (400–700nm)' : lamNm + ' nm';
+    document.getElementById('p4DV').textContent = dMm.toFixed(1) + ' mm';
+    document.getElementById('p4DistV').textContent = Dm.toFixed(1) + ' m';
+
+    ctx.fillStyle = p4Water ? '#061a2e' : '#050a18'; ctx.fillRect(0, 0, w, h);
+
+    const slitX = w * 0.24, scrX = w * 0.72, cy = h * 0.5;
+    const slitGapPx = 18 + (dMm - 0.4) * 14;
+    const s1y = cy - slitGapPx * 0.5, s2y = cy + slitGapPx * 0.5;
+    const colHex = p4White ? '#e2e8f0' : lamToHex(lamNm);
+
+    // Incoming plane waves left of barrier
+    const wStep = Math.max(11, (lamNm / 32) / nMed);
+    const off = p4T % wStep;
+    for (let x = 10 + off; x < slitX - 4; x += wStep) {
+      ctx.strokeStyle = colHex; ctx.globalAlpha = 0.55; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, h - 20); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // Expanding coherent ripples from S1 and S2
+    ctx.save();
+    ctx.beginPath(); ctx.rect(slitX, 0, scrX - slitX, h); ctx.clip();
+    const maxR = scrX - slitX + 60;
+    for (let r = off; r < maxR; r += wStep) {
+      const al = Math.max(0.08, 0.52 * (1 - r / maxR));
+      ctx.strokeStyle = colHex; ctx.globalAlpha = al; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(slitX, s1y, r, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(slitX, s2y, r, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // Double-slit barrier
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(slitX - 4, 8, 8, s1y - 12);
+    ctx.fillRect(slitX - 4, s1y + 4, 8, (s2y - s1y) - 8);
+    ctx.fillRect(slitX - 4, s2y + 4, 8, h - s2y - 12);
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('S₁', slitX - 20, s1y + 4); ctx.fillText('S₂', slitX - 20, s2y + 4);
+
+    // Screen fringe pattern (exact cos² formula)
+    const betaMm = ((lamNm * 1e-6) * (Dm * 1000)) / (dMm * nMed); // mm
+    const pxPerMm = 22;
+    const scrW = 34;
+
+    for (let py = 12; py < h - 12; py++) {
+      const yMm = (py - cy) / pxPerMm;
+      if (p4White) {
+        let rr = 0, gg = 0, bb = 0;
+        const bands = [
+          [650, 1, 0.1, 0.05], [580, 0.9, 0.8, 0.05], [530, 0.1, 1, 0.15], [470, 0.1, 0.5, 1], [420, 0.55, 0.1, 1]
+        ];
+        bands.forEach(([l, r, g, b]) => {
+          const bM = ((l * 1e-6) * (Dm * 1000)) / (dMm * nMed);
+          const inten = Math.pow(Math.cos(Math.PI * yMm / bM), 2);
+          rr += inten * r; gg += inten * g; bb += inten * b;
+        });
+        const norm = 255 / 2.2;
+        ctx.fillStyle = `rgb(${Math.min(255, rr * norm)},${Math.min(255, gg * norm)},${Math.min(255, bb * norm)})`;
+      } else {
+        const inten = Math.pow(Math.cos(Math.PI * yMm / betaMm), 2);
+        ctx.fillStyle = colHex; ctx.globalAlpha = Math.max(0.05, inten);
+      }
+      ctx.fillRect(scrX, py, scrW, 1.5);
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5; ctx.strokeRect(scrX, 12, scrW, h - 24);
+
+    // Right side Intensity graph (I = 4I₀ cos²(πy/β))
+    const gx0 = scrX + scrW + 8, gW = w - gx0 - 12;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let py = 12; py < h - 12; py += 2) {
+      const yMm = (py - cy) / pxPerMm;
+      const inten = Math.pow(Math.cos(Math.PI * yMm / betaMm), 2);
+      const gx = gx0 + inten * gW;
+      if (py === 12) ctx.moveTo(gx, py); else ctx.lineTo(gx, py);
+    }
+    ctx.stroke();
+
+    // Central bright marker
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillText('O (Central)', scrX - 58, cy + 4);
+    if (p4Water) {
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('💧 IMMERSED IN WATER (β\' = β/1.33)', 10, 18);
+    }
+
+    const thetaMrad = ((lamNm * 1e-6) / (dMm * nMed)) * 1000;
+    document.getElementById('p4Out').innerHTML =
+      `<div class="readout-item"><span>फ्रिंज चौड़ाई β</span><b style="color:#34d399">${betaMm.toFixed(2)} mm</b></div>
+       <div class="readout-item"><span>कोणीय चौड़ाई θ</span><b style="color:#38bdf8">${thetaMrad.toFixed(2)} mrad</b></div>
+       <div class="readout-item"><span>माध्यम</span><b style="color:#fde047">${p4Water ? '💧 Water (n=1.33)' : '🌬️ Air (n=1.00)'}</b></div>`;
+  }
+
+  // ===================== SIM 5: SINGLE-SLIT DIFFRACTION STUDIO =====================
+  let p5Play = true, p5Cmp = false, p5T = 0;
+  function toggleP5Play() {
+    p5Play = !p5Play;
+    document.getElementById('p5PlayBtn').textContent = p5Play ? '⏸ Pause' : '▶ Play';
+  }
+  function setP5Preset(aVal, lamVal) {
+    document.getElementById('p5A').value = aVal;
+    document.getElementById('p5Lam').value = lamVal;
+    playWoSfx('chime'); drawP5(0);
+  }
+  function toggleP5Cmp() {
+    p5Cmp = !p5Cmp;
+    document.getElementById('p5CmpBtn').classList.toggle('primary', p5Cmp);
+    playWoSfx('tick'); drawP5(0);
+  }
+  function drawP5(dt) {
+    const p = prepCv('c10p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    if (p5Play) p5T = (p5T + dt * 45) % 10000;
+
+    const aMm = parseFloat(document.getElementById('p5A').value);
+    const lamNm = parseFloat(document.getElementById('p5Lam').value);
+    document.getElementById('p5AV').textContent = aMm.toFixed(2) + ' mm';
+    document.getElementById('p5LamV').textContent = lamNm + ' nm';
+
+    ctx.fillStyle = '#050a18'; ctx.fillRect(0, 0, w, h);
+    const col = lamToHex(lamNm);
+    const slitX = w * 0.22, scrX = w * 0.56, cy = h * 0.5;
+    const slitPx = Math.max(8, aMm * 44);
+
+    // Incoming laser beam
+    const step = 16, off = p5T % step;
+    for (let x = 10 + off; x < slitX - 4; x += step) {
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.65; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, cy - slitPx * 0.9); ctx.lineTo(x, cy + slitPx * 0.9); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // Diffracting cone waves
+    const spreadAng = Math.min(0.68, (lamNm / 500) * (0.22 / aMm) * 0.55);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(slitX, 0, scrX - slitX, h); ctx.clip();
+    for (let r = off; r < scrX - slitX + 30; r += step) {
+      ctx.strokeStyle = col; ctx.globalAlpha = Math.max(0.12, 0.65 * (1 - r / (scrX - slitX + 40)));
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(slitX, cy, r, -spreadAng, spreadAng); ctx.stroke();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // Single slit barrier
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(slitX - 4, 8, 8, cy - slitPx / 2 - 8);
+    ctx.fillRect(slitX - 4, cy + slitPx / 2, 8, h - (cy + slitPx / 2) - 8);
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('a', slitX - 16, cy + 4);
+
+    // Diffraction screen + sinc² curve (D = 1.5 m)
+    const D = 1.5; // m
+    const firstMinMm = ((lamNm * 1e-6) * (D * 1000)) / aMm; // λD/a in mm
+    const pxPerMm = 7.5;
+    const scrW = 30;
+
+    for (let py = 12; py < h - 12; py++) {
+      const yMm = (py - cy) / pxPerMm;
+      const alpha = Math.PI * yMm / firstMinMm;
+      const sinc = Math.abs(alpha) < 1e-4 ? 1 : Math.sin(alpha) / alpha;
+      const inten = Math.pow(sinc, 2);
+      ctx.fillStyle = col; ctx.globalAlpha = Math.max(0.03, Math.pow(inten, 0.55));
+      ctx.fillRect(scrX, py, scrW, 1.5);
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4; ctx.strokeRect(scrX, 12, scrW, h - 24);
+
+    // Right side intensity curve
+    const gx0 = scrX + scrW + 10, gW = w - gx0 - 14;
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(gx0, 12); ctx.lineTo(gx0, h - 12); ctx.stroke();
+
+    if (p5Cmp) {
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let py = 12; py < h - 12; py += 2) {
+        const yMm = (py - cy) / pxPerMm;
+        const iy = Math.pow(Math.cos(Math.PI * yMm / firstMinMm), 2);
+        const gx = gx0 + iy * gW;
+        if (py === 12) ctx.moveTo(gx, py); else ctx.lineTo(gx, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let py = 12; py < h - 12; py += 1.5) {
+      const yMm = (py - cy) / pxPerMm;
+      const alpha = Math.PI * yMm / firstMinMm;
+      const sinc = Math.abs(alpha) < 1e-4 ? 1 : Math.sin(alpha) / alpha;
+      const gx = gx0 + Math.pow(sinc, 2) * gW;
+      if (py === 12) ctx.moveTo(gx, py); else ctx.lineTo(gx, py);
+    }
+    ctx.stroke();
+
+    // Mark Central Max width 2λD/a
+    const halfPx = Math.min(h * 0.44, firstMinMm * pxPerMm);
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gx0 + 18, cy - halfPx); ctx.lineTo(gx0 + 18, cy + halfPx); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillText('2λD/a', gx0 + 24, cy - halfPx + 10);
+    if (p5Cmp) {
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('--- YDSE (समान शिखर)', gx0 + 4, 22);
+    }
+
+    const zfM = (aMm * 1e-3) * (aMm * 1e-3) / (lamNm * 1e-9);
+    document.getElementById('p5Out').innerHTML =
+      `<div class="readout-item"><span>केंद्रीय चौड़ाई W₀</span><b style="color:#fb923c">${(2 * firstMinMm).toFixed(2)} mm</b></div>
+       <div class="readout-item"><span>प्रथम निम्निष्ठ (λD/a)</span><b style="color:#38bdf8">±${firstMinMm.toFixed(2)} mm</b></div>
+       <div class="readout-item"><span>फ्रेनेल दूरी Z_F</span><b style="color:#fde047">${(zfM * 100).toFixed(1)} cm</b></div>`;
+  }
+
+  // ===================== SIM 6: POLARISATION — MALUS, 3-POLAROID & BREWSTER =====================
+  let p6Mode = 'malus', p6Play = true, p6T = 0;
+  function setP6Mode(m) {
+    p6Mode = m;
+    ['mal', 'tri', 'brw'].forEach(k => {
+      const map = { mal: 'malus', tri: 'triple', brw: 'brewster' };
+      document.getElementById('p6m_' + k).classList.toggle('primary', map[k] === m);
+    });
+    document.getElementById('p6Row2').style.display = m === 'brewster' ? 'flex' : 'none';
+    if (m === 'brewster') {
+      document.getElementById('p6L1').textContent = 'आपतन कोण i (°)';
+      document.getElementById('p6Ang').min = 15; document.getElementById('p6Ang').max = 80; document.getElementById('p6Ang').value = 56;
+    } else if (m === 'triple') {
+      document.getElementById('p6L1').textContent = 'बीच वाला P₂ कोण θ (°)';
+      document.getElementById('p6Ang').min = 0; document.getElementById('p6Ang').max = 90; document.getElementById('p6Ang').value = 45;
+    } else {
+      document.getElementById('p6L1').textContent = 'विश्लेषक कोण θ (°)';
+      document.getElementById('p6Ang').min = 0; document.getElementById('p6Ang').max = 180; document.getElementById('p6Ang').value = 30;
+    }
+    playWoSfx('tick'); drawP6(0);
+  }
+  function toggleP6Play() {
+    p6Play = !p6Play;
+    document.getElementById('p6PlayBtn').textContent = p6Play ? '⏸ Pause' : '▶ Play';
+  }
+  function snapP6Special() {
+    if (p6Mode === 'brewster') {
+      const n = parseFloat(document.getElementById('p6N').value);
+      const ip = Math.round(Math.atan(n) * 180 / Math.PI);
+      document.getElementById('p6Ang').value = ip;
+    } else if (p6Mode === 'triple') {
+      document.getElementById('p6Ang').value = 45;
+    } else {
+      const cur = parseFloat(document.getElementById('p6Ang').value);
+      document.getElementById('p6Ang').value = cur === 90 ? 0 : 90;
+    }
+    playWoSfx('chime'); drawP6(0);
+  }
+  function drawP6(dt) {
+    const p = prepCv('c10p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    if (p6Play) p6T += dt * 4.5;
+
+    ctx.fillStyle = '#060c1d'; ctx.fillRect(0, 0, w, h);
+    const angDeg = parseFloat(document.getElementById('p6Ang').value);
+    document.getElementById('p6AngV').textContent = angDeg + '°';
+
+    if (p6Mode === 'malus' || p6Mode === 'triple') {
+      const cy = h * 0.52;
+      const p1x = w * 0.24, p2x = p6Mode === 'triple' ? w * 0.50 : w * 0.62, p3x = w * 0.76;
+
+      // Optical axis
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.stroke();
+
+      // Unpolarised wave left of P1 (multi-angle sticks)
+      for (let x = 22; x < p1x - 16; x += 14) {
+        for (let k = 0; k < 4; k++) {
+          const a = k * Math.PI / 4 + p6T * 0.3;
+          const amp = 24 * Math.sin(x * 0.08 - p6T);
+          ctx.strokeStyle = 'rgba(251,146,60,0.65)'; ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x - amp * Math.cos(a) * 0.5, cy - amp * Math.sin(a));
+          ctx.lineTo(x + amp * Math.cos(a) * 0.5, cy + amp * Math.sin(a));
+          ctx.stroke();
+        }
+      }
+
+      // Draw Polariser plate helper
+      const drawSheet = (px, deg, label, col) => {
+        ctx.save(); ctx.translate(px, cy);
+        ctx.fillStyle = 'rgba(148,163,184,0.22)'; ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(-12, -62); ctx.lineTo(12, -50); ctx.lineTo(12, 62); ctx.lineTo(-12, 50); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Slit orientation indicator
+        const r = deg * Math.PI / 180;
+        drawArrow(ctx, -26 * Math.sin(r), 26 * Math.cos(r), 26 * Math.sin(r), -26 * Math.cos(r), '#fde047', 2.2);
+        ctx.fillStyle = col; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(label, 0, -70); ctx.textAlign = 'left';
+        ctx.restore();
+      };
+
+      // Vertically polarised wave after P1 (I₀ = 50% I_u)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let x = p1x + 12; x < p2x - 12; x += 2) {
+        const y = cy - 34 * Math.sin(x * 0.075 - p6T);
+        if (x === p1x + 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      drawSheet(p1x, 0, 'P₁ (0°)', '#38bdf8');
+
+      if (p6Mode === 'malus') {
+        const th = angDeg * Math.PI / 180;
+        const frac = Math.pow(Math.cos(th), 2);
+        drawSheet(p2x, angDeg, `Analyser (${angDeg}°)`, '#c084fc');
+
+        // Output wave after Analyser
+        const outAmp = 34 * Math.abs(Math.cos(th));
+        ctx.strokeStyle = frac < 0.01 ? '#ef4444' : '#34d399'; ctx.lineWidth = 2.8; ctx.beginPath();
+        for (let x = p2x + 14; x < w - 42; x += 2) {
+          const y = cy - outAmp * Math.sin(x * 0.075 - p6T);
+          if (x === p2x + 14) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Detector glow bulb
+        const detX = w - 26;
+        ctx.fillStyle = `rgba(52,211,153,${(0.08 + 0.92 * frac).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(detX, cy, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.stroke();
+
+        document.getElementById('p6Out').innerHTML =
+          `<div class="readout-item"><span>P₁ के बाद I₀</span><b style="color:#38bdf8">50% I_u</b></div>
+           <div class="readout-item"><span>निर्गत I = I₀cos²θ</span><b style="color:${frac < 0.01 ? '#f87171' : '#34d399'}">${(frac * 100).toFixed(1)}% I₀ (${(frac * 50).toFixed(1)}% I_u)</b></div>
+           <div class="readout-item"><span>स्थिति</span><b style="color:#fde047">${frac < 0.01 ? '🌑 Crossed Blackout!' : frac > 0.99 ? '☀️ Max Brightness' : '✨ Partial'}</b></div>`;
+      } else {
+        const th = angDeg * Math.PI / 180;
+        const f1 = Math.pow(Math.cos(th), 2);
+        const f2 = Math.pow(Math.cos(Math.PI / 2 - th), 2);
+        const totalOfI0 = f1 * f2; // max 0.25 at 45°!
+
+        drawSheet(p2x, angDeg, `Middle P₂ (${angDeg}°)`, '#fbbf24');
+        // Wave between P2 and P3
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let x = p2x + 12; x < p3x - 12; x += 2) {
+          const y = cy - 34 * Math.abs(Math.cos(th)) * Math.sin(x * 0.075 - p6T);
+          if (x === p2x + 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        drawSheet(p3x, 90, 'P₃ (90° Crossed)', '#f472b6');
+        const outAmp = 34 * Math.sqrt(totalOfI0);
+        ctx.strokeStyle = totalOfI0 < 0.01 ? '#ef4444' : '#34d399'; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let x = p3x + 12; x < w - 28; x += 2) {
+          const y = cy - outAmp * Math.sin(x * 0.075 - p6T);
+          if (x === p3x + 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        const detX = w - 18;
+        ctx.fillStyle = `rgba(52,211,153,${(0.08 + 3.6 * totalOfI0).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(detX, cy, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4; ctx.stroke();
+
+        document.getElementById('p6Out').innerHTML =
+          `<div class="readout-item"><span>बिना P₂ के (0°→90°)</span><b style="color:#f87171">0% (अंधेरा!)</b></div>
+           <div class="readout-item"><span>P₂ (${angDeg}°) के साथ</span><b style="color:#34d399">${(totalOfI0 * 100).toFixed(1)}% I₀ (${(totalOfI0 * 50).toFixed(1)}% I_u)</b></div>
+           <div class="readout-item"><span>45° पर जादू</span><b style="color:#fde047">I₀/4 = I_u/8 (12.5%!)</b></div>`;
+      }
+    } else {
+      // Brewster angle slab
+      const n = parseFloat(document.getElementById('p6N').value);
+      document.getElementById('p6NV').textContent = n.toFixed(2) + (Math.abs(n - 1.5) < 0.03 ? ' (Glass)' : Math.abs(n - 1.33) < 0.03 ? ' (Water)' : '');
+      const iRad = angDeg * Math.PI / 180;
+      const rRad = Math.asin(Math.min(0.99, Math.sin(iRad) / n));
+      const rDeg = rRad * 180 / Math.PI;
+      const ipDeg = Math.atan(n) * 180 / Math.PI;
+      const betweenDeg = 180 - (angDeg + rDeg);
+      const isBrewster = Math.abs(angDeg - ipDeg) <= 1.2;
+
+      const midY = h * 0.50, hitX = w * 0.5;
+      ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fillRect(w * 0.14, midY, w * 0.72, h * 0.42);
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2; ctx.strokeRect(w * 0.14, midY, w * 0.72, h * 0.42);
+
+      // Normal
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(hitX, 14); ctx.lineTo(hitX, h - 12); ctx.stroke(); ctx.setLineDash([]);
+
+      // Incident unpolarised ray
+      const ix = hitX - 115 * Math.sin(iRad), iy = midY - 115 * Math.cos(iRad);
+      drawArrow(ctx, ix, iy, hitX, midY, '#fb923c', 2.8);
+      // Reflected ray
+      const rx = hitX + 115 * Math.sin(iRad), ry = midY - 115 * Math.cos(iRad);
+      drawArrow(ctx, hitX, midY, rx, ry, isBrewster ? '#34d399' : '#38bdf8', 2.8);
+      // Dots along reflected ray showing perpendicular E-field (100% polarised at i_p!)
+      for (let t = 0.25; t <= 0.85; t += 0.2) {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(hitX + (rx - hitX) * t, midY + (ry - midY) * t, 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+      // Refracted ray
+      const tx = hitX + 100 * Math.sin(rRad), ty = midY + 100 * Math.cos(rRad);
+      drawArrow(ctx, hitX, midY, tx, ty, '#f472b6', 2.6);
+
+      ctx.fillStyle = isBrewster ? '#34d399' : '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(isBrewster ? '🎯 BREWSTER ANGLE! परावर्तित 100% ध्रुवित (90°!)' : `परावर्तित व अपवर्तित के बीच कोण = ${betweenDeg.toFixed(1)}°`, 16, 22);
+      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`i = ${angDeg}°`, hitX - 48, midY - 22);
+      ctx.fillText(`r = ${rDeg.toFixed(1)}°`, hitX + 10, midY + 34);
+
+      document.getElementById('p6Out').innerHTML =
+        `<div class="readout-item"><span>ब्रूस्टर कोण i_p</span><b style="color:#34d399">${ipDeg.toFixed(1)}° (tan⁻¹ n)</b></div>
+         <div class="readout-item"><span>i + r</span><b style="color:${isBrewster ? '#34d399' : '#fbbf24'}">${(angDeg + rDeg).toFixed(1)}°</b></div>
+         <div class="readout-item"><span>परावर्तित प्रकाश</span><b style="color:#38bdf8">${isBrewster ? '✅ 100% समतल ध्रुवित!' : 'आंशिक ध्रुवित'}</b></div>`;
+    }
+  }
+
+  // ===================== SIM 7 (SLIDE 8): YDSE GLASS-SLAB SHIFT LAB =====================
+  function setP8Preset(tVal, nVal) {
+    document.getElementById('p8T').value = tVal;
+    document.getElementById('p8N').value = nVal;
+    playWoSfx('chime'); drawP8();
+  }
+  function drawP8() {
+    const p = prepCv('c10p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const tUm = parseFloat(document.getElementById('p8T').value);
+    const n = parseFloat(document.getElementById('p8N').value);
+    document.getElementById('p8TV').textContent = tUm.toFixed(1) + ' μm';
+    document.getElementById('p8NV').textContent = n.toFixed(2);
+
+    ctx.fillStyle = '#060c1d'; ctx.fillRect(0, 0, w, h);
+    const slitX = w * 0.22, scrX = w * 0.72, cy = h * 0.5;
+    const s1y = cy - 30, s2y = cy + 30;
+    const lamUm = 0.5; // 500 nm
+    const nShift = ((n - 1) * tUm) / lamUm; // number of fringes shifted
+    const betaPx = 18;
+    const shiftPx = nShift * betaPx;
+
+    // Barrier & slits
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(slitX - 4, 12, 8, s1y - 16);
+    ctx.fillRect(slitX - 4, s1y + 4, 8, 52);
+    ctx.fillRect(slitX - 4, s2y + 4, 8, h - s2y - 16);
+
+    // Thin Glass Slab in front of S1
+    if (tUm > 0.05) {
+      const sw = 6 + tUm * 1.6;
+      ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.fillRect(slitX + 8, s1y - 14, sw, 28); ctx.strokeRect(slitX + 8, s1y - 14, sw, 28);
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText(`Slab t=${tUm}μm`, slitX + 6, s1y - 19);
+    }
+
+    // Center shifted point O'
+    const oPrimeY = Math.max(20, cy - shiftPx);
+    // Rays from S1 & S2 to O'
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(slitX + 4, s1y); ctx.lineTo(scrX, oPrimeY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(slitX + 4, s2y); ctx.lineTo(scrX, oPrimeY); ctx.stroke();
+    // Old center line O
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+    ctx.beginPath(); ctx.moveTo(slitX, cy); ctx.lineTo(scrX, cy); ctx.stroke(); ctx.setLineDash([]);
+
+    // Shifted fringes on screen
+    for (let py = 14; py < h - 14; py++) {
+      const dy = (py - (cy - shiftPx));
+      const inten = Math.pow(Math.cos(Math.PI * dy / betaPx), 2);
+      ctx.fillStyle = '#34d399'; ctx.globalAlpha = Math.max(0.06, inten);
+      ctx.fillRect(scrX, py, 28, 1.5);
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#64748b'; ctx.strokeRect(scrX, 14, 28, h - 28);
+
+    // Marker for O and O'
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10.5px Plus Jakarta Sans'; ctx.fillText('O (Old)', scrX + 34, cy + 4);
+    ctx.fillStyle = '#fde047'; ctx.fillText("O' (New Central)", scrX + 34, oPrimeY + 4);
+    if (shiftPx > 4) drawArrow(ctx, scrX - 10, cy, scrX - 10, oPrimeY, '#f472b6', 2);
+
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>अतिरिक्त पथांतर</span><b style="color:#38bdf8">${((n - 1) * tUm).toFixed(2)} μm</b></div>
+       <div class="readout-item"><span>विस्थापित फ्रिंजें N</span><b style="color:#fde047">${nShift.toFixed(1)} β (S₁ की ओर!)</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0 && p1Play) drawP1(dt);
+    if (cs === 1 && p2Play) drawP2(dt);
+    if (cs === 2 && p3Play) drawP3(dt);
+    if (cs === 3 && p4Play) drawP4(dt);
+    if (cs === 4 && p5Play) drawP5(dt);
+    if (cs === 5 && p6Play) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch10QuizData = [
+    { q: "निम्नलिखित में से कौन-सी प्रकाशिक घटना सिद्ध करती है कि प्रकाश तरंगें अनुप्रस्थ (Transverse) होती हैं? [Bihar Board #1 VVI]", opts: ["परावर्तन", "व्यतिकरण", "विवर्तन", "ध्रुवण (Polarisation)"], ans: 3, exp: "केवल अनुप्रस्थ तरंगों का ही ध्रुवण संभव है (ध्वनि जैसी अनुदैर्ध्य तरंगें ध्रुवित नहीं हो सकतीं)!" },
+    { q: "ब्रूस्टर का नियम (Brewster's Law) है: [Bihar Board Most VVI]", opts: ["n = sin i_p", "n = cos i_p", "n = tan i_p", "n = cot i_p"], ans: 2, exp: "ब्रूस्टर के नियम के अनुसार माध्यम का अपवर्तनांक n = tan i_p तथा ध्रुवण कोण पर i_p + r = 90° होता है।" },
+    { q: "यंग के द्वि-स्लिट प्रयोग (YDSE) में फ्रिंज चौड़ाई (β) का सूत्र है: [Bihar Board Most VVI]", opts: ["β = λd / D", "β = λD / d", "β = dD / λ", "β = 2λD / d"], ans: 1, exp: "YDSE में सभी दीप्त व अदीप्त फ्रिंजों की समान चौड़ाई β = λD / d होती है।" },
+    { q: "यदि यंग के द्वि-स्लिट प्रयोग (YDSE) के पूरे उपकरण को पानी (n = 4/3) में डुबो दिया जाए, तो फ्रिंज चौड़ाई: [NEET/Board VVI]", opts: ["बढ़ जाएगी", "घट जाएगी (β' = β/n)", "अपरिवर्तित रहेगी", "शून्य हो जाएगी"], ans: 1, exp: "पानी में प्रकाश का तरंगदैर्घ्य λ' = λ/n घट जाता है, अतः फ्रिंज चौड़ाई β' = β/n सिकुड़ जाती है!" },
+    { q: "एक बिंदु प्रकाश स्रोत (Point Source) से उत्पन्न तरंगाग्र का आकार होता है: [Bihar Board VVI]", opts: ["समतल", "बेलनाकार", "गोलीय (Spherical)", "परवलयाकार"], ans: 2, exp: "बिंदु स्रोत से गोलीय, रेखीय स्लिट से बेलनाकार और अनंत दूरी से समतल तरंगाग्र उत्पन्न होता है।" },
+    { q: "संपोषी व्यतिकरण (Constructive Interference) के लिए दो तरंगों के बीच कलांतर (φ) होना चाहिए: [Bihar Board VVI]", opts: ["(2n + 1)π", "2nπ", "(2n + 1)π/2", "nπ / 2"], ans: 1, exp: "संपोषी व्यतिकरण हेतु कलांतर φ = 2nπ (अथवा पथांतर Δx = nλ) होना चाहिए।" },
+    { q: "यदि दो कला-संबद्ध स्रोतों के आयामों का अनुपात 3 : 1 हो, तो अधिकतम तथा न्यूनतम तीव्रता का अनुपात (I_max : I_min) होगा: [NEET Classic]", opts: ["9 : 1", "3 : 1", "4 : 1", "2 : 1"], ans: 2, exp: "I_max / I_min = (a₁ + a₂)² / (a₁ − a₂)² = (3 + 1)² / (3 − 1)² = 16 / 4 = 4 : 1!" },
+    { q: "एकल स्लिट विवर्तन में प्रथम निम्निष्ठ (First Minimum) की शर्त है: [NEET/Board Trap]", opts: ["a sin θ = λ / 2", "a sin θ = λ", "a sin θ = 3λ / 2", "a cos θ = λ"], ans: 1, exp: "याद रखें: एकल स्लिट विवर्तन में निम्निष्ठ (Minima) a sin θ = nλ (n = 1 ⇒ a sin θ = λ) पर बनता है!" },
+    { q: "मैलस के नियम (Malus' Law) के अनुसार विश्लेषक से निर्गत प्रकाश की तीव्रता होती है: [Bihar Board VVI]", opts: ["I = I₀ cos θ", "I = I₀ sin² θ", "I = I₀ cos² θ", "I = I₀ tan² θ"], ans: 2, exp: "मैलस का नियम I = I₀ cos² θ है (θ = 90° क्रॉस्ड स्थिति में I = 0)।" },
+    { q: "यदि दो क्रॉस्ड (90°) पोलैरॉइड्स के बीच एक तीसरा पोलैरॉइड 45° पर रख दें, तो अध्रुवित प्रकाश (I_u) का कितना भाग बाहर निकलेगा? [NEET Super-VVI]", opts: ["शून्य (0)", "I_u / 2", "I_u / 4", "I_u / 8"], ans: 3, exp: "P₁ से I_u/2, फिर 45° पर cos²45° = 1/2 (⇒ I_u/4), फिर शेष 45° पर 1/2 ⇒ अंतिम निर्गत तीव्रता I_u / 8!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch10Quiz', c12Ch10QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

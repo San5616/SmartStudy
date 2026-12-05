@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Ch 5: ऊर्जा के स्रोत (Sources of Energy) — Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 54px; display: block; margin: 0 auto 3px; }
+  .v-card .v-ico { font-size: 1.5rem; display: block; line-height: 1.1; margin-bottom: 2px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(250,204,21,0.14), rgba(56,189,248,0.11));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+  .speed-row { display: inline-flex; gap: 4px; align-items: center; }
+  .spd-btn {
+    padding: 3px 7px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .spd-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+  .mini-tbl { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.84rem; }
+  .mini-tbl th, .mini-tbl td { border: 1px solid var(--border); padding: 6px 7px; text-align: left; }
+  .mini-tbl th { background: var(--sub-bg); color: var(--cyan); font-weight: 800; }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .rev-card {
+    background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--cyan);
+    border-radius: 15px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .rev-card.amber { border-top-color: var(--amber); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 1.02rem; color: var(--yellow); margin-bottom: 8px; }
+  .rev-card li { margin-bottom: 5px; font-size: 0.92rem; line-height: 1.48; }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 10</a>
+    <span class="ch-title" style="color:#10b981">🌍 Ch 5: ऊर्जा के स्रोत (Sources of Energy)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: GOOD SOURCE & FOSSIL FUELS ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: ईंधन-जीवाश्म">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: ऊर्जा का उत्तम स्रोत, जीवाश्म ईंधन व तापीय विद्युत संयंत्र (Fossil Fuels &amp; Thermal Plant)</h2>
+        <div class="en-sub">Characteristics of a Good Source of Energy • Conventional vs Renewable • Fossil Fuels, Acid Rain &amp; Thermal Power</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: उत्तम ईंधन = उच्च ऊष्मीय मान + कम धुआँ + सस्ता + सुरक्षित भंडारण</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.1 ऊर्जा का उत्तम स्रोत (Good Source of Energy) व उत्तम ईंधन के 5 गुण" data-subtopic-id="c10e_1_1">
+            <span class="box-tag">🔥 उत्तम ऊर्जा स्रोत के 5 गुण (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>प्रति एकांक आयतन या द्रव्यमान <strong>अधिक कार्य (उच्च ऊष्मीय मान)</strong> दे।</li>
+              <li><strong>सरलता से सुलभ</strong> व <strong>सस्ता</strong> हो।</li>
+              <li><strong>भंडारण व परिवहन (Storage &amp; Transport)</strong> में आसान व सुरक्षित हो।</li>
+              <li>जलने पर <strong>कम से कम धुआँ व राख</strong> (कम प्रदूषण) उत्पन्न करे।</li>
+            </ul>
+            <div class="en-block"><strong>Good Source of Energy:</strong> High calorific value (large work per unit mass/volume), easily accessible, economical, safe to store/transport, and produces minimal smoke/ash.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.2 पारंपरिक (Conventional) बनाम गैर-पारंपरिक (Non-Conventional) स्रोत" data-subtopic-id="c10e_1_2">
+            <span class="box-tag">⚡ पारंपरिक बनाम गैर-पारंपरिक स्रोत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip">
+              <div class="v-card" style="border-color:var(--coral);"><span class="v-ico">⛏️</span><strong>जीवाश्म ईंधन</strong>कोयला, पेट्रोल, गैस (अनवीकरणीय)</div>
+              <div class="v-card" style="border-color:var(--cyan);"><span class="v-ico">🌊</span><strong>जल व बायोगैस</strong>पारंपरिक पर नवीकरणीय</div>
+              <div class="v-card" style="border-color:var(--green);"><span class="v-ico">☀️</span><strong>सौर, पवन, नाभिकीय</strong>गैर-पारंपरिक (वैकल्पिक)</div>
+            </div>
+            <div class="en-block">Conventional: Fossil fuels, Thermal, Hydro, Biomass/Wind. Non-conventional: Solar, Tidal/Wave/OTEC, Geothermal, Nuclear.</div>
+          </div>
+
+          <div class="box alert" data-subtopic="5.3 जीवाश्म ईंधन की हानियाँ — वायु प्रदूषण, अम्लीय वर्षा (SO₂, NO₂) व तापीय संयंत्र" data-subtopic-id="c10e_1_3">
+            <span class="box-tag">🏭 जीवाश्म ईंधन के दुष्परिणाम व तापीय विद्युत संयंत्र <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अम्लीय वर्षा (Acid Rain):</strong> जीवाश्म ईंधन जलाने पर C, N, S के <strong>अम्लीय ऑक्साइड (CO₂, NO₂, SO₂)</strong> बनते हैं जो जल व मृदा को अम्लीय करते हैं।</li>
+              <li><strong>ग्रीनहाउस प्रभाव:</strong> CO₂ की वृद्धि से भूमंडलीय तापन (Global Warming) बढ़ता है।</li>
+              <li><strong>तापीय संयंत्र (Thermal Plant):</strong> कोयले/तेल को जलाकर पानी की <strong>भाप (Steam)</strong> बनाई जाती है जो टरबाइन घुमाकर बिजली बनाती है। इन्हें <strong>कोयला क्षेत्रों के पास</strong> लगाया जाता है क्योंकि कोयला ढोने की अपेक्षा <strong>विद्युत संचरण</strong> सस्ता है।</li>
+            </ul>
+            <div class="en-block">Burning fossil fuels releases acidic oxides (SO₂, NO₂ → acid rain) and CO₂ (greenhouse effect). Thermal power plants are built near coal fields because transmitting electricity is cheaper than transporting coal.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🏭 3D Thermal Power Plant &amp; Fuel Comparator</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="thCoal" onclick="setFuel('coal')">⛏️ Coal</button>
+              <button class="sim-tab" id="thPetrol" onclick="setFuel('petrol')">🛢️ Oil</button>
+              <button class="sim-tab" id="thCng" onclick="setFuel('cng')">💨 CNG</button>
+            </div>
+          </div>
+          <canvas id="thCanvas" class="sim-canvas" style="height:245px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="thPlayBtn" onclick="toggleThPlay()">⏸ Pause</button>
+            <input type="range" id="thHeat" class="sc-range" min="20" max="100" step="5" value="75" oninput="drawThSim()">
+            <span class="sc-lbl" id="thHeatLbl">Burn: 75%</span>
+            <div class="speed-row">
+              <button class="spd-btn" id="thSpd05" onclick="setThSpd(0.5)">0.5x</button>
+              <button class="spd-btn active" id="thSpd1" onclick="setThSpd(1)">1x</button>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>ऊष्मीय मान</small><strong id="thCalOut" style="color:var(--yellow)">30 kJ/g</strong></div>
+            <div class="readout-item"><small>विद्युत उत्पादन</small><strong id="thMwOut" style="color:var(--cyan)">420 MW</strong></div>
+            <div class="readout-item"><small>धुआँ व SO₂/CO₂</small><strong id="thPolOut" style="color:var(--coral)">उच्च (अम्ल वर्षा!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>तापीय संयंत्र क्रम:</strong> रासायनिक ऊर्जा (कोयला) → ऊष्मा → भाप की गतिज ऊर्जा → टरबाइन/जनित्र → <strong>विद्युत ऊर्जा</strong>। अम्लीय वर्षा का कारण: <strong>SO₂ व NO₂</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 1 होमवर्क</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>ऊर्जा का उत्तम स्रोत व उत्तम ईंधन किसे कहते हैं? 4 गुण लिखें। (NCERT Intext)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">उच्च ऊष्मीय मान, सस्ता व आसानी से उपलब्ध, सुरक्षित भंडारण/परिवहन, कम धुआँ व राख।</div>
+              <div class="en-block">What is a good source of energy and a good fuel? Write 4 qualities.</div>
+            </li>
+            <li>जीवाश्म ईंधन की क्या हानियाँ हैं? (NCERT VVI)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">(1) अनवीकरणीय/सीमित भंडार, (2) वायु प्रदूषण, (3) SO₂/NO₂ से अम्लीय वर्षा, (4) CO₂ से ग्रीनहाउस प्रभाव।</div>
+              <div class="en-block">What are the disadvantages of fossil fuels?</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: HYDROELECTRIC & BIOGAS PLANT ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: जल-बायोगैस">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: जलविद्युत संयंत्र (Hydroelectric Dam) व बायोगैस संयंत्र (Gobar Gas — 5-Mark VVI!)</h2>
+        <div class="en-sub">Hydroelectric Energy Transformation • Charcoal vs Wood • Fixed-Dome Biogas Plant (75% Methane CH₄)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: जलविद्युत = भारत की 25% बिजली | बायोगैस = 75% CH₄ (मीथेन) — धुआँरहित!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.4 जलविद्युत संयंत्र (PE → KE → विद्युत) व बड़े बाँधों के 3 लाभ तथा 3 हानियाँ" data-subtopic-id="c10e_2_1">
+            <span class="box-tag">🌊 जलविद्युत संयंत्र (Hydroelectric Power Plant) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>ऊर्जा रूपांतरण:</strong> बाँध में रुके जल की <strong>स्थितिज ऊर्जा (PE)</strong> → गिरते जल की <strong>गतिज ऊर्जा (KE)</strong> → टरबाइन/जनित्र → <strong>विद्युत ऊर्जा</strong> (भारत की ~25% ऊर्जा)।</p>
+            <ul>
+              <li><strong>लाभ:</strong> नवीकरणीय (वर्षा से पुनः भरण), धुआँरहित, सिंचाई व बाढ़ नियंत्रण।</li>
+              <li><strong>हानि (टिहरी / सरदार सरोवर विवाद):</strong> उपजाऊ भूमि व वन डूबना, जन-विस्थापन, डूबी वनस्पति के सड़ने से <strong>मीथेन (CH₄)</strong> ग्रीनहाउस गैस बनना।</li>
+            </ul>
+            <div class="en-block">Dam water PE → falling water KE → Turbine → Electricity. Pros: renewable, smokeless. Cons: submergence of fertile land/forests, displacement, methane from rotting vegetation.</div>
+          </div>
+
+          <div class="box example" data-subtopic="5.5 जैव-मात्रा (Biomass) व लकड़ी से चारकोल (Charcoal) बेहतर क्यों?" data-subtopic-id="c10e_2_2">
+            <span class="box-tag">🪵 जैव-मात्रा व चारकोल (Charcoal Advantage) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>जब लकड़ी को <strong>वायु की सीमित आपूर्ति</strong> में जलाया जाता है तो जल व वाष्पशील पदार्थ निकल जाते हैं और <strong>चारकोल (Charcoal)</strong> बचता है। यह बिना ज्वाला व <strong>बिना धुएँ</strong> के जलता है तथा इसका ऊष्मीय मान लकड़ी से अधिक होता है।</p>
+            <div class="en-block">Burning wood in limited oxygen yields <strong>Charcoal</strong> — burns without flames/smoke and has higher heat efficiency.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.6 बायोगैस (गोबर गैस) संयंत्र की संरचना, अवायवीय सूक्ष्मजीव व 75% मीथेन (5-Mark VVI!)" data-subtopic-id="c10e_2_3">
+            <span class="box-tag">⛽ बायोगैस / गोबर गैस संयंत्र (5-Mark Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सिद्धांत:</strong> गोबर + जल की कर्दम (Slurry) का बंद ईंट के <strong>संपचित्र (Digester)</strong> में <strong>ऑक्सीजन की अनुपस्थिति (Anaerobic)</strong> में सूक्ष्मजीवों द्वारा अपघटन।</li>
+              <li><strong>संघटन:</strong> <strong>75% मीथेन (CH₄)</strong> + CO₂ + H₂ + H₂S।</li>
+              <li><strong>3 बड़े लाभ:</strong> (1) बिना धुएँ जलती है व राख नहीं छोड़ती, (2) उच्च तापन क्षमता, (3) बची स्लरी में <strong>नाइट्रोजन व फॉस्फोरस</strong> प्रचुर — उत्तम जैविक खाद!</li>
+            </ul>
+            <div class="en-block">Anaerobic microbes decompose cow-dung slurry in a sealed brick digester producing <strong>Biogas (75% Methane CH₄)</strong>. Smokeless, zero ash, plus N &amp; P rich manure!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌊⛽ 3D Hydroelectric Dam &amp; Biogas Plant Studio</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="c2HydBtn" onclick="setC2Mode('hydro')">🌊 3D Hydro Dam</button>
+              <button class="sim-tab" id="c2BioBtn" onclick="setC2Mode('biogas')">⛽ 3D Biogas Plant</button>
+            </div>
+          </div>
+          <canvas id="c2Canvas" class="sim-canvas" style="height:240px;"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="c2PlayBtn" onclick="toggleC2Play()">⏸ Pause</button>
+            <input type="range" id="c2Ctrl" class="sc-range" min="20" max="100" step="5" value="75" oninput="drawC2Sim()">
+            <span class="sc-lbl" id="c2CtrlLbl">Gate: 75%</span>
+            <button class="sc-btn" onclick="toggleC2Sound()" id="c2SndBtn">🔊 SFX</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="c2L1">ऊर्जा चरण 1</small><strong id="c2O1" style="color:var(--cyan)">PE (बाँध ऊँचाई)</strong></div>
+            <div class="readout-item"><small id="c2L2">टरबाइन / गैस</small><strong id="c2O2" style="color:var(--yellow)">450 RPM</strong></div>
+            <div class="readout-item"><small id="c2L3">आउटपुट</small><strong id="c2O3" style="color:var(--green)">310 MW (Clean!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>बायोगैस का मुख्य घटक:</strong> <strong>मीथेन (CH₄ ≈ 75%)</strong>। यह <strong>अवायवीय (O₂ रहित)</strong> अपघटन से बनती है और बची स्लरी <strong>N व P युक्त खाद</strong> होती है।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 2 होमवर्क</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>बायोगैस संयंत्र का स्वच्छ नामांकित चित्र बनाएं व इसके 3 लाभ लिखें। (5-Mark VVI)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ संकेत देखें</button>
+              <div class="hw-ans-box">मिश्रण टंकी → संपचित्र (Digester) → गैस गुंबद (75% CH₄) → निर्गम टंकी (खाद)। लाभ: धुआँरहित, राख नहीं, उच्च ऊष्मा, उत्तम खाद।</div>
+              <div class="en-block">Draw a neat labelled diagram of a fixed-dome biogas plant and list 3 advantages.</div>
+            </li>
+            <li>जलविद्युत संयंत्र में ऊर्जा का कौन-सा रूपांतरण होता है? बड़े बाँधों के 2 नुकसान लिखें।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">PE → KE → विद्युत ऊर्जा। नुकसान: कृषि भूमि/वन डूबना, विस्थापन व सड़ते पेड़ों से CH₄ गैस।</div>
+              <div class="en-block">State energy transformation in a hydro plant and 2 drawbacks of large dams.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: WIND & SOLAR ENERGY ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: सौर व पवन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: पवन ऊर्जा (>15 km/h), सौर कुकर (Greenhouse) तथा सौर सेल पैनल (Solar &amp; Wind)</h2>
+        <div class="en-sub">Wind Farms (Denmark &amp; Tamil Nadu) • Solar Constant (1.4 kW/m²) • Box Solar Cooker (5-Mark) • Silicon Solar Cells</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: पवन चाल > 15 km/h | सौर स्थिरांक = 1.4 kW/m² | 1 सौर सेल = 0.5–1 V, 0.7 W</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.7 पवन ऊर्जा (Wind Energy > 15 km/h), डेनमार्क व तमिलनाडु पवन ऊर्जा फार्म" data-subtopic-id="c10e_3_1">
+            <span class="box-tag">🌬️ पवन ऊर्जा (Wind Energy — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>टरबाइन चलाने के लिए न्यूनतम पवन चाल <strong>15 km/h से अधिक</strong> होनी चाहिए (1 MW के लिए ~2 हेक्टेयर भूमि)।</li>
+              <li><strong>डेनमार्क</strong> को <strong>"पवनों का देश"</strong> कहा जाता है (>25% बिजली पवन से)। भारत का सबसे बड़ा पवन फार्म <strong>कन्याकुमारी (तमिलनाडु, 380 MW)</strong> में है।</li>
+            </ul>
+            <div class="en-block">Minimum wind speed needed: <strong>&gt; 15 km/h</strong>. Denmark is called the "Country of Winds". India's largest wind farm: Kanyakumari, Tamil Nadu (380 MW).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.8 सौर स्थिरांक (1.4 kW/m²) व बॉक्स-टाइप सौर कुकर के 3 प्रमुख भाग (काला रंग, दर्पण, काँच)" data-subtopic-id="c10e_3_2">
+            <span class="box-tag">🍳 सौर स्थिरांक व बॉक्स-टाइप सौर कुकर (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">सौर स्थिरांक (Solar Constant) = 1.4 kW/m² = 1.4 kJ s⁻¹ m⁻²</div>
+            <ul>
+              <li><strong>काला रंग (Black Surface):</strong> काली सतह अन्य रंगों की तुलना में <strong>अधिकतम ऊष्मा अवशोषित</strong> करती है।</li>
+              <li><strong>समतल दर्पण (Plane Mirror):</strong> सूर्य की अतिरिक्त किरणों को परावर्तित कर बक्से के अंदर भेजता है।</li>
+              <li><strong>काँच की शीट (Glass Sheet):</strong> <strong>ग्रीनहाउस प्रभाव (Greenhouse Effect)</strong> उत्पन्न कर अंदर की ऊष्मा को बाहर निकलने से रोकती है (100°C–140°C तापमान!)।</li>
+            </ul>
+            <div class="en-block">Solar Cooker parts: <strong>Black interior</strong> (max heat absorption), <strong>Plane mirror</strong> (reflects extra sunlight), <strong>Glass lid</strong> (traps heat via Greenhouse effect).</div>
+          </div>
+
+          <div class="box example" data-subtopic="5.9 सौर सेल (सिलिकॉन Si — 0.5–1 V, 0.7 W), चाँदी संयोजन व सौर पैनल के उपयोग" data-subtopic-id="c10e_3_3">
+            <span class="box-tag">☀️ सौर सेल व सौर पैनल (Silicon Solar Panel) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सौर सेल:</strong> सौर ऊर्जा को सीधे <strong>विद्युत ऊर्जा</strong> में बदलता है। यह विशेष श्रेणी के <strong>सिलिकॉन (Si)</strong> से बनता है।</li>
+              <li>एक सामान्य सौर सेल <strong>0.5 V से 1 V</strong> वोल्टता व लगभग <strong>0.7 W</strong> विद्युत देता है; अनेक सेलों को <strong>चाँदी (Silver)</strong> के तार से जोड़कर <strong>सौर पैनल</strong> बनता है।</li>
+              <li><strong>उपयोग:</strong> कृत्रिम उपग्रह (Satellites), मार्स ऑर्बिटर, ट्रैफिक सिग्नल, कैलकुलेटर, दूरस्थ गाँव।</li>
+            </ul>
+            <div class="en-block">Solar cells use special-grade <strong>Silicon</strong> (0.5–1 V, ~0.7 W each) interconnected with <strong>Silver</strong> to form Solar Panels for satellites &amp; remote power.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🍳🌬️ 3D Solar Cooker &amp; Wind/PV Farm Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="c3CookBtn" onclick="setC3Mode('cooker')">🍳 Solar Cooker</button>
+              <button class="sim-tab" id="c3WindBtn" onclick="setC3Mode('wind')">🌬️ Wind + PV</button>
+            </div>
+          </div>
+          <canvas id="c3Canvas" class="sim-canvas" style="height:235px;"></canvas>
+          <div id="c3CookCtrls" class="controls">
+            <div class="ctrl-row"><label>☀️ धूप की तीव्रता:</label><input type="range" id="scSun" min="20" max="100" step="5" value="85" oninput="drawC3Sim()"><span class="val-pill" id="scSunVal">85%</span></div>
+            <div class="btn-row">
+              <button type="button" class="sbtn primary" id="scLidBtn" onclick="toggleScOpt('lid')">🪟 Glass Lid: ON</button>
+              <button type="button" class="sbtn amber" id="scMirBtn" onclick="toggleScOpt('mir')">🪞 Mirror: ON</button>
+              <button type="button" class="sbtn success" id="scBlkBtn" onclick="toggleScOpt('blk')">⬛ Black Box: ON</button>
+            </div>
+          </div>
+          <div id="c3WindCtrls" class="controls" style="display:none;">
+            <div class="ctrl-row"><label>🌬️ पवन चाल (Min 15 km/h):</label><input type="range" id="wSpdIn" min="4" max="36" step="2" value="22" oninput="drawC3Sim()"><span class="val-pill" id="wSpdVal">22 km/h</span></div>
+            <div class="ctrl-row"><label>☀️ सौर सेल संख्या (0.7W each):</label><input type="range" id="pvCnt" min="10" max="200" step="10" value="100" oninput="drawC3Sim()"><span class="val-pill" id="pvCntVal">100 Cells</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="c3L1">कुकर तापमान</small><strong id="c3O1" style="color:var(--yellow)">128 °C</strong></div>
+            <div class="readout-item"><small id="c3L2">ग्रीनहाउस स्थिति</small><strong id="c3O2" style="color:var(--green)">ऊष्मा कैद ✓</strong></div>
+            <div class="readout-item"><small id="c3L3">खाना पकना</small><strong id="c3O3" style="color:var(--cyan)">तेज़ (दाल/चावल)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>सौर कुकर:</strong> काला रंग (अवशोषण) + समतल दर्पण (परावर्तन) + काँच शीट (ग्रीनहाउस)। <strong>सौर सेल:</strong> सिलिकॉन (Si), <strong>0.5–1 V, 0.7 W</strong>, चाँदी संयोजन। <strong>पवन चाल &gt; 15 km/h</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 3 होमवर्क</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>सौर कुकर में काला रंग, समतल दर्पण और काँच की शीट की भूमिका स्पष्ट करें। (NCERT VVI)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">काला रंग अधिकतम ऊष्मा सोखता है; समतल दर्पण अतिरिक्त धूप अंदर परावर्तित करता है; काँच की शीट ग्रीनहाउस प्रभाव से ऊष्मा बाहर जाने से रोकती है।</div>
+              <div class="en-block">Explain the role of black surface, plane mirror, and glass sheet in a solar cooker.</div>
+            </li>
+            <li>सौर पैनल बनाने में किस तत्व व धातु का उपयोग होता है? इसके 2 लाभ व 2 सीमाएँ लिखें।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">सिलिकॉन (Si) व चाँदी (Ag)। लाभ: कोई गतिमान पुर्जा नहीं, कम रखरखाव। सीमा: उच्च लागत, रात/बादल में नहीं चलता।</div>
+              <div class="en-block">Which element and metal are used in solar panels? Write 2 advantages and 2 limitations.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: OCEAN (TIDAL, WAVE, OTEC) & GEOTHERMAL ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: सागर-भूतापीय">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: महासागरों से ऊर्जा (ज्वारीय, तरंग, OTEC) तथा भूतापीय ऊर्जा (Ocean &amp; Geothermal)</h2>
+        <div class="en-sub">Tidal Barrage (Moon's Gravity) • Wave Energy • OTEC (ΔT ≥ 20°C Ammonia) • Geothermal Hot Spots</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: OTEC शर्त = सतह व 2 km गहराई में ΔT ≥ 20°C | भूतापीय = तप्त स्थल (Hot Spots)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.10 ज्वारीय ऊर्जा (Tidal Energy) व तरंग ऊर्जा (Wave Energy)" data-subtopic-id="c10e_4_1">
+            <span class="box-tag">🌊 ज्वारीय व तरंग ऊर्जा (Tidal &amp; Wave Energy) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>ज्वारीय ऊर्जा (Tidal):</strong> घूर्णन करती पृथ्वी पर मुख्यतः <strong>चंद्रमा के गुरुत्वीय खिंचाव</strong> से सागर में ज्वार-भाटा आता है। सागर के संकीर्ण मुहाने पर बाँध बनाकर टरबाइन घुमाया जाता है।</li>
+              <li><strong>तरंग ऊर्जा (Wave):</strong> तट पर चलने वाली तेज़ हवाओं से उत्पन्न विशाल लहरों की <strong>गतिज ऊर्जा</strong> से जनित्र चलाया जाता है।</li>
+            </ul>
+            <div class="en-block"><strong>Tidal Energy:</strong> Caused by Moon's gravitational pull; harnessed via dams across narrow sea openings. <strong>Wave Energy:</strong> Kinetic energy of strong coastal ocean waves.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.11 महासागरीय तापीय ऊर्जा (OTEC — ΔT ≥ 20°C, 2 km गहराई व अमोनिया वाष्प)" data-subtopic-id="c10e_4_2">
+            <span class="box-tag">🌡️ महासागरीय तापीय ऊर्जा (OTEC — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">OTEC आवश्यक शर्त: T_सतह − T_(2 km गहराई) ≥ 20°C</div>
+            <p>सूर्य द्वारा तप्त ऊपरी जल से <strong>अमोनिया (NH₃)</strong> जैसे वाष्पशील द्रव को उबालकर वाष्प बनाई जाती है, जो टरबाइन घुमाती है; फिर 2 km गहराई के ठंडे जल से वाष्प को पुनः द्रव में संघनित करते हैं।</p>
+            <div class="en-block"><strong>OTEC:</strong> Works only when temperature difference between surface water and 2 km deep water is <strong>≥ 20°C</strong>. Warm water boils volatile liquid (Ammonia) to spin a turbine.</div>
+          </div>
+
+          <div class="box example" data-subtopic="5.12 भूतापीय ऊर्जा (Geothermal Energy — तप्त स्थल / Hot Spots व गर्म जल चश्मे)" data-subtopic-id="c10e_4_3">
+            <span class="box-tag">🌋 भूतापीय ऊर्जा (Geothermal Energy) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>भौमिकीय परिवर्तनों से भूपर्पटी की गहराई में पिघली चट्टानें ऊपर आकर <strong>तप्त स्थल (Hot Spots)</strong> बनाती हैं।</li>
+              <li>भूमिगत जल इन गर्म चट्टानों के संपर्क में आकर उच्च दाब की <strong>भाप (Steam)</strong> बन जाता है, जिसे पाइप से निकालकर टरबाइन चलाते हैं (उदा: न्यूजीलैंड, USA, भारत में मणिकरण व पूगा घाटी)।</li>
+            </ul>
+            <div class="en-block">Underground water contacting molten <strong>Hot Spots</strong> turns into high-pressure steam piped to turbines. Clean 24×7 power, but commercially viable sites are few (NZ, USA).</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌋🌊 3D Geothermal &amp; OTEC / Tidal Cutaway Lab</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="c4GeoBtn" onclick="setC4Mode('geo')">🌋 Geothermal</button>
+              <button class="sim-tab" id="c4OtecBtn" onclick="setC4Mode('otec')">🌊 OTEC (20°C)</button>
+            </div>
+          </div>
+          <canvas id="c4Canvas" class="sim-canvas" style="height:240px;"></canvas>
+          <div class="controls" id="c4GeoCtrl">
+            <div class="ctrl-row"><label>🌋 तप्त चट्टान ताप (°C):</label><input type="range" id="geoT" min="110" max="320" step="10" value="230" oninput="drawC4Sim()"><span class="val-pill" id="geoTVal">230 °C</span></div>
+          </div>
+          <div class="controls" id="c4OtecCtrl" style="display:none;">
+            <div class="ctrl-row"><label>☀️ सतह जल ताप (°C):</label><input type="range" id="otTop" min="18" max="34" step="1" value="28" oninput="drawC4Sim()"><span class="val-pill" id="otTopVal">28 °C</span></div>
+            <div class="ctrl-row"><label>❄️ 2 km गहराई जल ताप:</label><input type="range" id="otBot" min="4" max="16" step="1" value="6" oninput="drawC4Sim()"><span class="val-pill" id="otBotVal">6 °C</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small id="c4L1">भाप दाब / ΔT</small><strong id="c4O1" style="color:var(--yellow)">उच्च दाब भाप</strong></div>
+            <div class="readout-item"><small id="c4L2">टरबाइन स्थिति</small><strong id="c4O2" style="color:var(--green)">24×7 चालू ✓</strong></div>
+            <div class="readout-item"><small id="c4L3">विद्युत उत्पादन</small><strong id="c4O3" style="color:var(--cyan)">165 MW</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>OTEC शर्त:</strong> 2 km गहराई तक तापांतर <strong>≥ 20°C</strong> (द्रव = <strong>अमोनिया</strong>)। <strong>ज्वारीय कारण:</strong> चंद्रमा का गुरुत्व। <strong>भूतापीय:</strong> पृथ्वी के भीतर <strong>तप्त स्थल (Hot Spots)</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 4 होमवर्क</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>महासागरों से प्राप्त हो सकने वाली ऊर्जाओं की क्या सीमाएँ हैं? (NCERT Intext)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">(1) उपयुक्त तटीय/बाँध स्थान बहुत सीमित हैं, (2) तरंगें हर समय प्रबल नहीं होतीं, (3) OTEC हेतु ΔT ≥ 20°C आवश्यक है व रखरखाव महंगा है।</div>
+              <div class="en-block">What are the limitations of energy obtainable from the oceans?</div>
+            </li>
+            <li>भूतापीय ऊर्जा क्या है? इसके 2 लाभ लिखें।
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">भूपर्पटी के तप्त स्थलों की ऊष्मा से बनी भाप से प्राप्त ऊर्जा। लाभ: 24×7 उपलब्ध व प्रदूषण-मुक्त।</div>
+              <div class="en-block">What is geothermal energy? State 2 advantages.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: NUCLEAR FISSION & FUSION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: नाभिकीय ऊर्जा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: नाभिकीय ऊर्जा — विखंडन (U-235), आइंस्टीन समीकरण (E = Δmc²) व सूर्य का संलयन</h2>
+        <div class="en-sub">Nuclear Fission Chain Reaction • Einstein's E = Δmc² • India's 6 Nuclear Plants • Nuclear Fusion in the Sun</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: E = Δmc² | 1 u = 931.5 MeV | विखंडन = परमाणु भट्ठी | संलयन = सूर्य</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.13 नाभिकीय विखंडन (Nuclear Fission — U-235 + मंद न्यूट्रॉन → Ba + Kr + 3n + ऊर्जा)" data-subtopic-id="c10e_5_1">
+            <span class="box-tag">☢️ नाभिकीय विखंडन (Nuclear Fission — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">²³⁵U + ¹n (मंद) ──▶ ¹⁴¹Ba + ⁹²Kr + 3 ¹n + विशाल ऊर्जा</div>
+            <p>भारी नाभिक (यूरेनियम-235, प्लूटोनियम या थोरियम) पर <strong>निम्न-ऊर्जा (मंद) न्यूट्रॉन</strong> की बमबारी से वह दो हल्के नाभिकों में टूटकर अपार ऊर्जा देता है। कोयले के 1 कार्बन परमाणु से ~<strong>1 करोड़ गुना</strong> अधिक ऊर्जा!</p>
+            <div class="en-block">A heavy nucleus (U-235) bombarded by a slow neutron splits into lighter nuclei + 3 neutrons + tremendous energy (~10 million times coal combustion per atom!).</div>
+          </div>
+
+          <div class="box" data-subtopic="5.14 आइंस्टीन समीकरण (E = Δmc²), 1 u = 931.5 MeV व भारत के 6 परमाणु संयंत्र" data-subtopic-id="c10e_5_2">
+            <span class="box-tag">💡 E = Δmc² व भारत के प्रमुख परमाणु संयंत्र <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>द्रव्यमान क्षति ऊर्जा:</strong> E = Δm · c² (जहाँ c = 3 × 10⁸ m/s; <strong>1 eV = 1.6 × 10⁻¹⁹ J</strong>; <strong>1 u = 931.5 MeV</strong>)।</li>
+              <li><strong>भारत के 6 प्रमुख संयंत्र:</strong> <strong>तारापुर</strong> (महाराष्ट्र), <strong>रावतभाटा</strong> (राजस्थान), <strong>कलपक्कम</strong> (तमिलनाडु), <strong>नरोरा</strong> (UP), <strong>काकरापार</strong> (गुजरात), <strong>कैगा</strong> (कर्नाटक)।</li>
+              <li><strong>सबसे बड़ा खतरा:</strong> प्रयुक्त नाभिकीय ईंधन (रेडियोधर्मी कचरे) का सुरक्षित भंडारण व विकिरण रिसाव।</li>
+            </ul>
+            <div class="en-block">Einstein's relation E = Δmc² (1 u = 931.5 MeV). India's nuclear plants: Tarapur, Rana Pratap Sagar, Kalpakkam, Narora, Kakrapar, Kaiga. Major hazard: Radioactive waste disposal.</div>
+          </div>
+
+          <div class="box example" data-subtopic="5.15 नाभिकीय संलयन (Nuclear Fusion — सूर्य की ऊर्जा) व विखंडन बनाम संलयन अंतर" data-subtopic-id="c10e_5_3">
+            <span class="box-tag">☀️ नाभिकीय संलयन (Sun's Power) बनाम विखंडन <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">²H + ²H ──▶ ³He + ¹n + अपार ऊर्जा (लाखों °C ताप व दाब)</div>
+            <table class="mini-tbl">
+              <tr><th>आधार</th><th>नाभिकीय विखंडन (Fission)</th><th>नाभिकीय संलयन (Fusion)</th></tr>
+              <tr><td><strong>प्रक्रिया</strong></td><td>1 भारी नाभिक टूटता है</td><td>2 हल्के नाभिक जुड़ते हैं</td></tr>
+              <tr><td><strong>उदाहरण</strong></td><td>परमाणु रिएक्टर, परमाणु बम</td><td><strong>सूर्य व तारे</strong>, हाइड्रोजन बम</td></tr>
+              <tr><td><strong>कचरा</strong></td><td>अत्यधिक रेडियोधर्मी कचरा</td><td>अपेक्षाकृत स्वच्छ (हीलियम)</td></tr>
+            </table>
+            <div class="en-block">Fusion joins light nuclei (Hydrogen → Helium) at millions of degrees inside the Sun &amp; stars — releasing even more energy than fission with minimal radioactive waste.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">☢️☀️ 3D Nuclear Fission &amp; Sun Fusion Lab (Click to Fire!)</span>
+            <div class="sim-tabs">
+              <button class="sim-tab active" id="c5FisBtn" onclick="setC5Mode('fission')">☢️ U-235 Fission</button>
+              <button class="sim-tab" id="c5FusBtn" onclick="setC5Mode('fusion')">☀️ Sun Fusion</button>
+            </div>
+          </div>
+          <canvas id="c5Canvas" class="sim-canvas" style="height:240px;cursor:pointer;" onclick="fireNuclearAction()"></canvas>
+          <div class="play-scrubber-bar">
+            <button class="sc-btn play" id="c5FireBtn" onclick="fireNuclearAction()">🚀 Fire Neutron!</button>
+            <button class="sc-btn" id="c5RodBtn" onclick="toggleControlRods()">🛡️ Control Rods: OUT</button>
+            <input type="range" id="c5Scrub" class="sc-range" min="0" max="100" step="1" value="0" oninput="scrubC5(this.value)">
+            <div class="speed-row">
+              <button class="spd-btn" id="c5Spd05" onclick="setC5Spd(0.5)">0.5x</button>
+              <button class="spd-btn active" id="c5Spd1" onclick="setC5Spd(1)">1x</button>
+            </div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>अभिक्रिया</small><strong id="c5O1" style="color:var(--yellow)">²³⁵U विखंडन</strong></div>
+            <div class="readout-item"><small>मुक्त ऊर्जा</small><strong id="c5O2" style="color:var(--green)">~200 MeV / नाभिक</strong></div>
+            <div class="readout-item"><small>स्थिति</small><strong id="c5O3" style="color:var(--cyan)">फायर करने को क्लिक करें</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>विखंडन:</strong> ²³⁵U टूटता है (रिएक्टर/परमाणु बम)। <strong>संलयन:</strong> ²H जुड़कर He बनता है (<strong>सूर्य की ऊर्जा</strong> / हाइड्रोजन बम)। <strong>E = Δmc²</strong>।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 5 होमवर्क</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>नाभिकीय विखंडन और नाभिकीय संलयन में 3 प्रमुख अंतर उदाहरण सहित लिखें। (5-Mark VVI)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ संकेत देखें</button>
+              <div class="hw-ans-box">टूटने vs जुड़ने की क्रिया, आवश्यक ताप (सामान्य बनाम करोड़ों °C), उदाहरण (रिएक्टर बनाम सूर्य), रेडियोधर्मी कचरा।</div>
+              <div class="en-block">Write 3 key differences between nuclear fission and nuclear fusion with examples.</div>
+            </li>
+            <li>नाभिकीय ऊर्जा का क्या महत्व है और इसकी प्रमुख समस्या क्या है? (NCERT)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">महत्व: थोड़े ईंधन से अपार बिजली व CO₂ नहीं। समस्या: रेडियोधर्मी कचरे का निपटान, उच्च लागत व विकिरण खतरा।</div>
+              <div class="en-block">What is the importance of nuclear energy and its main hazard?</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ENVIRONMENTAL CONSEQUENCES & ECO-GRID ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: पर्यावरण-तुलना">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: पर्यावरणीय परिणाम, नवीकरणीय बनाम अनवीकरणीय व Smart City Eco-Grid</h2>
+        <div class="en-sub">Environmental Consequences • Why No Source is 100% Pollution-Free • Cleanest Energy Mix Builder</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: कोई भी स्रोत 100% प्रदूषण-मुक्त नहीं — CNG, बायोगैस व सौर अपेक्षाकृत स्वच्छ!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.16 नवीकरणीय (समाप्य नहीं) बनाम अनवीकरणीय (समाप्य) ऊर्जा स्रोतों में अंतर" data-subtopic-id="c10e_6_1">
+            <span class="box-tag">♻️ नवीकरणीय बनाम अनवीकरणीय स्रोत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>नवीकरणीय (Renewable)</th><th>अनवीकरणीय (Non-Renewable)</th></tr>
+              <tr><td>प्रकृति में लगातार पुनः उत्पन्न होते हैं</td><td>सीमित भंडार — एक दिन समाप्त हो जाएँगे</td></tr>
+              <tr><td>प्रदूषण बहुत कम</td><td>अधिक वायु प्रदूषण व ग्लोबल वार्मिंग</td></tr>
+              <tr><td><strong>उदा:</strong> सौर, पवन, जल, बायोगैस, भूतापीय</td><td><strong>उदा:</strong> कोयला, पेट्रोलियम, प्राकृतिक गैस</td></tr>
+            </table>
+            <div class="en-block">Renewable sources replenish naturally (Solar, Wind, Hydro, Biogas); Non-renewable have finite reserves (Coal, Oil, Natural Gas).</div>
+          </div>
+
+          <div class="box alert" data-subtopic="5.17 क्या कोई ऊर्जा स्रोत 100% प्रदूषण-मुक्त हो सकता है? (NCERT VVI!)" data-subtopic-id="c10e_6_2">
+            <span class="box-tag">🌿 क्या कोई स्रोत 100% प्रदूषण-मुक्त है? (NCERT VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>उत्तर: नहीं!</strong> कोई भी ऊर्जा स्रोत पूर्णतः प्रदूषण-मुक्त नहीं हो सकता। उदाहरण के लिए <strong>सौर सेल</strong> उपयोग के समय तो बिल्कुल स्वच्छ है, लेकिन उसे <strong>बनाने (सिलिकॉन शोधन व असेंबली)</strong> में कुछ पर्यावरणीय क्षति होती है। इसी तरह हाइड्रोजन सबसे स्वच्छ ईंधन है पर उसके उत्पादन व भंडारण की चुनौतियाँ हैं।</p>
+            <div class="en-block"><strong>No!</strong> Even a solar cell causes some environmental damage during its manufacturing/assembly, though its operation is completely clean.</div>
+          </div>
+
+          <div class="box example" data-subtopic="5.18 स्वच्छ ईंधन चयन (CNG, बायोगैस, हाइड्रोजन रॉकेट ईंधन) व ऊर्जा बचत" data-subtopic-id="c10e_6_3">
+            <span class="box-tag">🚀 रॉकेट ईंधन हाइड्रोजन बनाम CNG <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>हाइड्रोजन (H₂)</strong> का ऊष्मीय मान सर्वाधिक (<strong>150 kJ/g</strong>) है और जलने पर केवल <strong>जल वाष्प (H₂O)</strong> बनता है (CO₂ नहीं) — अतः यह CNG से अधिक स्वच्छ है व रॉकेट में प्रयुक्त होता है।</p>
+            <div class="en-block">Hydrogen (150 kJ/g) produces only water vapour (H₂O) upon burning, making it cleaner than CNG (which produces CO₂).</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌍 3D Bihar Smart City Eco-Grid Builder (1000 MW)</span>
+          </div>
+          <canvas id="c6Canvas" class="sim-canvas" style="height:205px;"></canvas>
+          <div class="controls">
+            <div class="ctrl-row"><label>⛏️ कोयला (Thermal):</label><input type="range" id="gCoal" min="0" max="100" step="10" value="50" oninput="drawC6Sim()"><span class="val-pill" id="gCoalV">50%</span></div>
+            <div class="ctrl-row"><label>☀️ सौर + 🌬️ पवन:</label><input type="range" id="gSol" min="0" max="100" step="10" value="30" oninput="drawC6Sim()"><span class="val-pill" id="gSolV">30%</span></div>
+            <div class="ctrl-row"><label>🌊 जल + ⛽ बायोगैस:</label><input type="range" id="gHyd" min="0" max="100" step="10" value="20" oninput="drawC6Sim()"><span class="val-pill" id="gHydV">20%</span></div>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><small>नवीकरणीय हिस्सा</small><strong id="gRenOut" style="color:var(--green)">50%</strong></div>
+            <div class="readout-item"><small>शहर वायु गुणवत्ता</small><strong id="gAqiOut" style="color:var(--yellow)">मध्यम (AQI 145)</strong></div>
+            <div class="readout-item"><small>CO₂ उत्सर्जन</small><strong id="gCo2Out" style="color:var(--coral)">मध्यम</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end-class-grid">
+        <div class="copy-box"><div class="cb-title">📝 कॉपी में लिखें (Write in Notebook)</div><p><strong>स्वच्छता क्रम:</strong> हाइड्रोजन (150 kJ/g, केवल H₂O) &gt; सौर/पवन/जल &gt; बायोगैस/CNG &gt; पेट्रोल &gt; कोयला।</p></div>
+        <div class="hw-box">
+          <div class="hw-title"><span>📚 Class 6 होमवर्क</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></div>
+          <ol>
+            <li>क्या कोई ऊर्जा स्रोत प्रदूषण मुक्त हो सकता है? क्यों अथवा क्यों नहीं? (NCERT VVI)
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">नहीं — क्योंकि सौर सेल जैसे स्वच्छ उपकरणों के निर्माण/असेंबली में भी कुछ पर्यावरणीय क्षति होती है।</div>
+              <div class="en-block">Can any source of energy be pollution-free? Why or why not?</div>
+            </li>
+            <li>हाइड्रोजन का उपयोग रॉकेट ईंधन के रूप में किया जाता है। क्या आप इसे CNG की तुलना में अधिक स्वच्छ ईंधन मानते हैं?
+              <button type="button" class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+              <div class="hw-ans-box">हाँ — हाइड्रोजन जलने पर केवल जल (H₂O) देता है, जबकि CNG से CO₂ (ग्रीनहाउस गैस) निकलती है।</div>
+              <div class="en-block">Is hydrogen cleaner than CNG as a fuel? Explain.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: त्वरित पुनरावृत्ति शीट (One-Page Board Exam Cheat-Sheet)</h2>
+        <div class="en-sub">All Golden Board Numbers • Energy Conversions • India's 6 Nuclear Plants • 1-Line Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>🔢 सभी गोल्डन बोर्ड आंकड़े (Must Memorize!)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>बायोगैस में मीथेन (CH₄):</strong> लगभग <strong>75%</strong></li>
+            <li><strong>पवन टरबाइन हेतु न्यूनतम चाल:</strong> <strong>&gt; 15 km/h</strong></li>
+            <li><strong>सौर स्थिरांक (Solar Constant):</strong> <strong>1.4 kW/m²</strong></li>
+            <li><strong>1 सौर सेल (Silicon):</strong> <strong>0.5–1 V</strong> व <strong>0.7 W</strong> (चाँदी से जुड़ा)</li>
+            <li><strong>OTEC आवश्यक तापांतर:</strong> 2 km गहराई में <strong>≥ 20°C</strong></li>
+            <li><strong>आइंस्टीन समीकरण:</strong> <strong>E = Δmc²</strong> | <strong>1 u = 931.5 MeV</strong></li>
+            <li><strong>भारत की जलविद्युत हिस्सेदारी:</strong> लगभग <strong>25%</strong></li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>⚡ मुख्य ऊर्जा रूपांतरण (1-Line Board MCQs)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>जलविद्युत बाँध:</strong> स्थितिज (PE) → गतिज (KE) → विद्युत</li>
+            <li><strong>सौर सेल:</strong> सौर (प्रकाश) ऊर्जा → सीधे विद्युत ऊर्जा</li>
+            <li><strong>सौर कुकर:</strong> सौर ऊर्जा → ऊष्मीय ऊर्जा (ग्रीनहाउस प्रभाव)</li>
+            <li><strong>पवन चक्की:</strong> पवन की गतिज ऊर्जा → विद्युत ऊर्जा</li>
+            <li><strong>सूर्य की ऊर्जा का स्रोत:</strong> <strong>नाभिकीय संलयन</strong> (H → He)</li>
+            <li><strong>परमाणु बिजलीघर:</strong> <strong>नाभिकीय विखंडन</strong> (U-235)</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>🇮🇳 भारत के 6 परमाणु संयंत्र व विशेष तथ्य</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>6 संयंत्र:</strong> तारापुर (MH), रावतभाटा (RJ), कलपक्कम (TN), नरोरा (UP), काकरापार (GJ), कैगा (KA)।</li>
+            <li><strong>पवनों का देश:</strong> डेनमार्क | <strong>भारत का बड़ा विंड फार्म:</strong> कन्याकुमारी (TN, 380 MW)।</li>
+            <li><strong>सभी ऊर्जाओं का अंतिम स्रोत:</strong> <strong>सूर्य</strong> (अपवाद: नाभिकीय, भूतापीय व ज्वारीय)।</li>
+            <li><strong>सबसे स्वच्छ रॉकेट ईंधन:</strong> <strong>हाइड्रोजन (150 kJ/g)</strong>।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NUMERICALS & PYQs ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: हल किए गए संख्यात्मक प्रश्न (6 Board + NTSE Numericals)</h2>
+        <div class="en-sub">Solar Constant • Solar Panel Sizing • Hydro Dam Power • Einstein E = Δmc² • Calorific Value</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('c10eNums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('c10eNums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('c10eNums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="c10eNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Solar Constant • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> यदि सौर स्थिरांक 1.4 kW/m² है, तो 2 m² क्षेत्रफल के सौर कुकर पर 10 मिनट में कितनी सौर ऊर्जा आपतित होगी?<div class="en-block">If solar constant is 1.4 kW/m², how much solar energy falls on a 2 m² solar cooker in 10 minutes?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: शक्ति/क्षेत्रफल = 1.4 kW/m² = 1.4 kJ/(s·m²), A = 2 m², t = 10 × 60 = 600 s।<br>कुल ऊर्जा E = 1.4 × 2 × 600 = <strong>1680 kJ = 1.68 MJ</strong>।<div class="en-block">E = 1.4 × 2 × 600 = <strong>1680 kJ (1.68 MJ)</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Solar Panel • Board</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> यदि एक सिलिकॉन सौर सेल 0.5 V पर 0.7 W शक्ति देता है, तो 12 V वोल्टेज व 70 W शक्ति प्राप्त करने के लिए कुल कितने सौर सेलों की आवश्यकता होगी?<div class="en-block">A silicon solar cell gives 0.7 W at 0.5 V. How many cells are required to obtain 70 W power, and how many in series for 12 V?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">कुल सेल संख्या = कुल शक्ति / 1 सेल की शक्ति = 70 / 0.7 = <strong>100 सौर सेल</strong>।<br>12 V के लिए श्रेणीक्रम (Series) में = 12 / 0.5 = <strong>24 सेल</strong>।<div class="en-block">Total cells = 70/0.7 = <strong>100 cells</strong>; in series for 12 V = 12/0.5 = <strong>24 cells</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Hydro Dam • Power</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> एक जलविद्युत बाँध से 50 m ऊँचाई से प्रति सेकंड 2000 kg जल टरबाइन पर गिरता है। यदि दक्षता 80% हो (g = 10 m/s²), तो उत्पन्न विद्युत शक्ति ज्ञात करें।<div class="en-block">2000 kg/s of water falls from 50 m height onto a hydro turbine (80% efficiency, g = 10 m/s²). Find electrical power generated.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">इनपुट जल शक्ति = (m/t)gh = 2000 × 10 × 50 = 10⁶ W = 1 MW।<br>विद्युत शक्ति P = 80% × 1 MW = <strong>0.8 MW = 800 kW</strong>।<div class="en-block">P_in = 1 MW ⇒ P_out = 0.80 × 1 MW = <strong>800 kW (0.8 MW)</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Einstein E = Δmc² • NTSE</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> यदि किसी नाभिकीय अभिक्रिया में 1 g (10⁻³ kg) द्रव्यमान पूर्णतः ऊर्जा में बदल जाए, तो कितनी ऊर्जा उत्पन्न होगी (c = 3 × 10⁸ m/s)?<div class="en-block">How much energy is released if 1 g (10⁻³ kg) of mass is completely converted into energy?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">E = Δm · c² = 10⁻³ × (3 × 10⁸)² = 10⁻³ × 9 × 10¹⁶ = <strong>9 × 10¹³ J</strong> (= 2.5 × 10⁷ kWh!)।<div class="en-block">E = 10⁻³ × 9 × 10¹⁶ = <strong>9 × 10¹³ J</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Calorific Value</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> यदि बायोगैस का ऊष्मीय मान 40 kJ/g है, तो 2000 kJ ऊष्मा प्राप्त करने के लिए कितने ग्राम बायोगैस जलानी होगी?<div class="en-block">If calorific value of biogas is 40 kJ/g, how many grams of biogas are needed to get 2000 kJ heat?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">आवश्यक द्रव्यमान = कुल ऊष्मा / ऊष्मीय मान = 2000 / 40 = <strong>50 g</strong>।<div class="en-block">Mass = 2000 / 40 = <strong>50 g</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Wind Farm • Board</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> यदि 1 MW पवन ऊर्जा जनित्र के लिए लगभग 2 हेक्टेयर भूमि चाहिए, तो 380 MW के कन्याकुमारी पवन फार्म के लिए कितनी भूमि चाहिए?<div class="en-block">If a 1 MW wind farm requires 2 hectares of land, how much land is needed for a 380 MW wind farm?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">आवश्यक भूमि = 380 × 2 = <strong>760 हेक्टेयर</strong>।<div class="en-block">Land required = 380 × 2 = <strong>760 hectares</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT EXERCISE & BOARD VIVA ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT Ex">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बिहार बोर्ड 5-Mark प्रश्नोत्तर (Conceptual &amp; Viva Q&amp;A)</h2>
+        <div class="en-sub">Tap "👁️ हल देखें" to Reveal Answer • Bilingual Exam-Ready Answers</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('c10eEx', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('c10eEx', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('c10eEx', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>NCERT Ex लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="c10eEx">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> हम ऊर्जा के वैकल्पिक (गैर-पारंपरिक) स्रोतों की ओर क्यों ध्यान दे रहे हैं?<div class="en-block">Why are we looking at alternate sources of energy?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">(1) कोयला-पेट्रोलियम जैसे जीवाश्म ईंधन अनवीकरणीय हैं और तेज़ी से समाप्त हो रहे हैं; (2) बढ़ती जनसंख्या व उद्योगों से ऊर्जा की माँग बढ़ रही है; (3) जीवाश्म ईंधनों से भारी वायु प्रदूषण, अम्लीय वर्षा व ग्लोबल वार्मिंग होती है।<div class="en-block">Fossil fuels are exhaustible, energy demand is rising rapidly, and fossil fuels cause severe air pollution &amp; global warming.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> सौर कुकर के उपयोग करने के क्या लाभ तथा हानियाँ हैं? क्या ऐसे क्षेत्र भी हैं जहाँ सौर कुकर की सीमित उपयोगिता है?<div class="en-block">What are the advantages and disadvantages of using a solar cooker? Are there places where it has limited utility?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>लाभ:</strong> सस्ता, धुआँरहित, भोजन के पोषक तत्व सुरक्षित। <strong>हानियाँ:</strong> धीमा पकना, रात या बादल वाले दिन काम नहीं करता, रोटी/तलने का काम नहीं हो सकता। अधिक वर्षा या बर्फीले/पहाड़ी क्षेत्रों में इसकी उपयोगिता सीमित है।<div class="en-block">Pros: cheap, smokeless, retains nutrients. Cons: slow, useless at night/cloudy days, cannot fry/bake chapatis. Limited in cloudy/polar regions.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> ऊर्जा के आदर्श स्रोत में क्या गुण होते हैं? जैव-मात्रा व जलविद्युत की तुलना कीजिए।<div class="en-block">What are the qualities of an ideal source of energy? Compare biomass and hydroelectricity.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">आदर्श स्रोत: उच्च ऊष्मीय मान, सस्ता, सुलभ, धुआँरहित व सुरक्षित। <strong>तुलना:</strong> दोनों नवीकरणीय हैं; जैव-मात्रा (बायोगैस) गाँवों में सस्ती व खाद देती है जबकि जलविद्युत बड़े पैमाने पर बिजली देती है पर बड़े बाँधों से विस्थापन होता है।<div class="en-block">Both are renewable. Biomass/biogas is low-cost rural energy yielding manure, while hydro produces large-scale electricity but dams cause ecological/human displacement.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Bihar Board 5-Mark</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> दो ऐसे ऊर्जा स्रोतों के नाम लिखिए जिन्हें आप नवीकरणीय (अक्षय) मानते हैं और दो अनवीकरणीय। अपने चयन का कारण बताइए।<div class="en-block">Name two renewable and two non-renewable sources of energy. Give reasons for your choices.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>नवीकरणीय:</strong> सौर ऊर्जा व पवन ऊर्जा (प्रकृति में स्वतः पुनः प्राप्त होती हैं)। <strong>अनवीकरणीय:</strong> कोयला व पेट्रोलियम (बनने में करोड़ों वर्ष लगते हैं व भंडार सीमित हैं)।<div class="en-block">Renewable: Solar &amp; Wind (naturally replenished). Non-renewable: Coal &amp; Petroleum (take millions of years to form, finite reserves).</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board Viva</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> सूर्य को सभी ऊर्जाओं का परम स्रोत क्यों कहा जाता है? कौन-सी ऊर्जाएँ सूर्य से प्राप्त नहीं होतीं?<div class="en-block">Why is the Sun called the ultimate source of energy? Which energies do NOT come from the Sun?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">पवन, जलचक्र, जैव-मात्रा, जीवाश्म ईंधन व OTEC सब प्रत्यक्ष या अप्रत्यक्ष रूप से सौर ऊष्मा से ही बनते हैं। <strong>अपवाद (सूर्य से नहीं):</strong> (1) <strong>नाभिकीय ऊर्जा</strong>, (2) <strong>भूतापीय ऊर्जा</strong>, (3) <strong>ज्वारीय ऊर्जा</strong> (चंद्रमा गुरुत्व)।<div class="en-block">Wind, rain/hydro, biomass, fossil fuels &amp; OTEC all stem from the Sun. Exceptions: <strong>Nuclear, Geothermal, and Tidal</strong> energy.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 5-Mark</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> नाभिकीय ऊर्जा से बिजली बनाने के 2 लाभ और 2 प्रमुख खतरे लिखें।<div class="en-block">State 2 advantages and 2 major hazards of nuclear power generation.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>लाभ:</strong> (1) बहुत कम यूरेनियम से विशाल बिजली, (2) CO₂ या ग्रीनहाउस गैस नहीं निकलती। <strong>खतरे:</strong> (1) रेडियोधर्मी कचरे का निपटान कठिन, (2) दुर्घटना में घातक विकिरण रिसाव (चेर्नोबिल/फुकुशिमा) व संयंत्र की अत्यधिक लागत।<div class="en-block">Pros: huge energy from tiny fuel, zero CO₂. Hazards: radioactive waste storage, radiation leak risk, very high plant cost.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NCERT 10 MCQs — Poll Mode!)</h2>
+        <div class="en-sub">Class 10 Ch 5: Sources of Energy • Turn ON Poll Mode for Smart TV Voting!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">🎯 लक्ष्य: 10/10 — Poll Mode चालू करें व बच्चों से वोटिंग कराएँ!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="c10eQuiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class10_ch5_energy_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 235;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const b = btn.nextElementSibling; if (!b) return;
+    btn.textContent = b.classList.toggle('open') ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  let _ac = null, sfxOn = true;
+  function beep(type, f1, f2, dur, vol = 0.14) {
+    if (!sfxOn) return;
+    try {
+      if (!_ac) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) _ac = new AC(); }
+      if (_ac && _ac.state === 'suspended') _ac.resume().catch(() => {});
+      if (!_ac) return;
+      const o = _ac.createOscillator(), g = _ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, _ac.currentTime);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, _ac.currentTime + dur);
+      g.gain.setValueAtTime(vol, _ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime + dur);
+      o.connect(g); g.connect(_ac.destination);
+      o.start(); o.stop(_ac.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+
+  // ==================== SLIDE 1: 3D THERMAL POWER PLANT ====================
+  let thFuel = 'coal', thPlay = true, thSpd = 1, thTick = 0;
+  const FUELS = {
+    coal:   { cal: '30 kJ/g', mw: 420, pol: 'उच्च (SO₂ + धुआँ)', col: '#ef4444', smoke: 0.85 },
+    petrol: { cal: '45 kJ/g', mw: 510, pol: 'मध्यम (NO₂ + CO₂)', col: '#f59e0b', smoke: 0.55 },
+    cng:    { cal: '50 kJ/g', mw: 560, pol: 'कम (स्वच्छ गैस)', col: '#38bdf8', smoke: 0.2 }
+  };
+  function setFuel(f) {
+    thFuel = f;
+    [['thCoal','coal'],['thPetrol','petrol'],['thCng','cng']].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === f));
+    drawThSim();
+  }
+  function toggleThPlay() { thPlay = !thPlay; document.getElementById('thPlayBtn').textContent = thPlay ? '⏸ Pause' : '▶ Play'; }
+  function setThSpd(s) { thSpd = s; [['thSpd05',0.5],['thSpd1',1]].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawThSim() {
+    const p = prepCv('thCanvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const burn = Number(document.getElementById('thHeat').value);
+    document.getElementById('thHeatLbl').textContent = 'Burn: ' + burn + '%';
+    const info = FUELS[thFuel];
+
+    ctx.fillStyle = '#081224'; ctx.fillRect(0, 0, w, h);
+    // Chimney + Animated Smoke Puffs
+    const chX = 62;
+    ctx.fillStyle = '#475569'; ctx.fillRect(chX - 10, 32, 20, 72);
+    for (let i = 0; i < 6; i++) {
+      const sy = 30 - ((thTick * 0.7 + i * 16) % 42);
+      const sx = chX + Math.sin(thTick * 0.05 + i) * 14 + (30 - sy) * 0.6;
+      ctx.fillStyle = `rgba(148,163,184,${(info.smoke * (1 - (30 - sy) / 48)).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(sx, sy, 6 + (30 - sy) * 0.2, 0, Math.PI * 2); ctx.fill();
+    }
+    // Boiler Furnace Box
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.fillRect(30, 102, 92, 92); ctx.strokeRect(30, 102, 92, 92);
+    // Fire glow inside boiler
+    const fg = ctx.createRadialGradient(76, 174, 4, 76, 174, 34);
+    fg.addColorStop(0, '#fef08a'); fg.addColorStop(0.5, info.col); fg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(76, 174, 24 + (burn / 100) * 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(38, 114, 76, 36);
+    ctx.fillStyle = '#fff'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('BOILER (भाप)', 76, 136);
+
+    // Steam Pipe -> Turbine
+    const tx = w * 0.52, ty = 136;
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(122, 126); ctx.lineTo(tx - 32, 126); ctx.stroke();
+    // Moving steam dots
+    for (let k = 0; k < 5; k++) {
+      const px = 126 + ((thTick * 2.2 + k * 28) % Math.max(20, tx - 160));
+      ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(px, 126, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 3D Spinning Turbine Wheel
+    ctx.save(); ctx.translate(tx, ty); ctx.rotate(thTick * 0.04 * (burn / 50));
+    for (let b = 0; b < 8; b++) {
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(-4, -30, 8, 28);
+    }
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#7dd3fc'; ctx.font = '800 10.5px sans-serif';
+    ctx.fillText('TURBINE', tx, ty + 46);
+
+    // Shaft -> Generator -> Glowing Bulb
+    const gx = w * 0.78;
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(tx + 12, ty - 4, gx - tx - 38, 8);
+    ctx.fillStyle = '#0f766e'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+    ctx.fillRect(gx - 26, ty - 24, 52, 48); ctx.strokeRect(gx - 26, ty - 24, 52, 48);
+    ctx.fillStyle = '#fff'; ctx.font = '800 10px sans-serif'; ctx.fillText('GEN', gx, ty + 4);
+
+    // Glowing city bulb above generator
+    const glowR = 14 + (burn / 100) * 20;
+    const bg = ctx.createRadialGradient(gx, 52, 2, gx, 52, glowR);
+    bg.addColorStop(0, '#fef08a'); bg.addColorStop(1, 'rgba(250,204,21,0)');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(gx, 52, glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '28px sans-serif'; ctx.fillText('💡', gx, 62);
+
+    const mwOut = Math.round(info.mw * (burn / 100));
+    document.getElementById('thCalOut').textContent = info.cal;
+    document.getElementById('thMwOut').textContent = mwOut + ' MW';
+    document.getElementById('thPolOut').textContent = info.pol;
+  }
+
+  // ==================== SLIDE 2: 3D HYDRO DAM & BIOGAS PLANT ====================
+  let c2Mode = 'hydro', c2Play = true, c2Tick = 0;
+  function setC2Mode(m) {
+    c2Mode = m;
+    document.getElementById('c2HydBtn').classList.toggle('active', m === 'hydro');
+    document.getElementById('c2BioBtn').classList.toggle('active', m === 'biogas');
+    drawC2Sim();
+  }
+  function toggleC2Play() { c2Play = !c2Play; document.getElementById('c2PlayBtn').textContent = c2Play ? '⏸ Pause' : '▶ Play'; }
+  function toggleC2Sound() { sfxOn = !sfxOn; document.getElementById('c2SndBtn').textContent = sfxOn ? '🔊 SFX' : '🔇 Off'; }
+
+  function drawC2Sim() {
+    const p = prepCv('c2Canvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const val = Number(document.getElementById('c2Ctrl').value);
+    document.getElementById('c2CtrlLbl').textContent = (c2Mode === 'hydro' ? 'Gate: ' : 'Slurry: ') + val + '%';
+    ctx.fillStyle = '#081224'; ctx.fillRect(0, 0, w, h);
+
+    if (c2Mode === 'hydro') {
+      // Reservoir Water (PE)
+      const resH = 60 + (val / 100) * 70;
+      const wGrad = ctx.createLinearGradient(0, h - resH - 25, 0, h - 25);
+      wGrad.addColorStop(0, '#0284c7'); wGrad.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = wGrad; ctx.fillRect(14, h - resH - 25, w * 0.34, resH);
+      ctx.fillStyle = '#bae6fd'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('जलाशय (PE)', 14 + w * 0.17, h - resH / 2 - 22);
+
+      // Concrete 3D Dam Wall
+      const dx = 14 + w * 0.34;
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath(); ctx.moveTo(dx, 32); ctx.lineTo(dx + 28, 32); ctx.lineTo(dx + 58, h - 25); ctx.lineTo(dx, h - 25); ctx.closePath(); ctx.fill();
+
+      // Penstock Water Jet -> Spinning Turbine
+      const tx = dx + 108, ty = h - 62;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4 + (val / 100) * 9;
+      ctx.beginPath(); ctx.moveTo(dx + 14, h - 98); ctx.lineTo(tx - 18, ty); ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const f = ((c2Tick * 0.03 + i / 6) % 1);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.arc(dx + 14 + f * (tx - 32 - dx), (h - 98) + f * (ty - (h - 98)), 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      // Turbine
+      ctx.save(); ctx.translate(tx, ty); ctx.rotate(c2Tick * 0.06 * (val / 50));
+      for (let b = 0; b < 6; b++) { ctx.rotate(Math.PI / 3); ctx.fillStyle = '#facc15'; ctx.fillRect(-3.5, -24, 7, 22); }
+      ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      // Power lines to top-right
+      const gx = w - 62;
+      ctx.fillStyle = '#10b981'; ctx.fillRect(gx - 22, ty - 22, 44, 40);
+      ctx.fillStyle = '#fff'; ctx.font = '800 10px sans-serif'; ctx.fillText('GEN', gx, ty + 2);
+      ctx.font = '26px sans-serif'; ctx.fillText('⚡', gx, 48);
+
+      document.getElementById('c2L1').textContent = 'ऊर्जा रूपांतरण';
+      document.getElementById('c2L2').textContent = 'टरबाइन गति';
+      document.getElementById('c2L3').textContent = 'स्वच्छ बिजली';
+      document.getElementById('c2O1').textContent = 'PE → KE → विद्युत';
+      document.getElementById('c2O2').textContent = Math.round(val * 6) + ' RPM';
+      document.getElementById('c2O3').textContent = Math.round(val * 4.2) + ' MW';
+    } else {
+      // Fixed-Dome Biogas Plant Cutaway
+      const cx = w * 0.5, cy = h * 0.62, R = 64;
+      // Soil cross section
+      ctx.fillStyle = '#3f2e1d'; ctx.fillRect(14, h * 0.45, w - 28, h * 0.52);
+      // Mixing Tank (Left) & Overflow Tank (Right)
+      ctx.fillStyle = '#78350f'; ctx.fillRect(26, h * 0.34, 62, 54);
+      ctx.fillStyle = '#fde68a'; ctx.font = '800 9.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Slurry Mix', 57, h * 0.30);
+      ctx.fillStyle = '#14532d'; ctx.fillRect(w - 92, h * 0.48, 66, 52);
+      ctx.fillStyle = '#86efac'; ctx.fillText('Manure खाद', w - 59, h * 0.44);
+
+      // Brick Dome Digester
+      ctx.fillStyle = '#9a3412'; ctx.beginPath(); ctx.arc(cx, cy, R + 8, Math.PI, 0); ctx.lineTo(cx + R + 8, cy + 52); ctx.lineTo(cx - R - 8, cy + 52); ctx.closePath(); ctx.fill();
+      // Gas chamber (top glowing cyan/blue) + Slurry (bottom brown)
+      ctx.fillStyle = '#1e3a5f'; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#713f12'; ctx.fillRect(cx - R, cy, R * 2, 46);
+      // Rising Methane Bubbles!
+      for (let i = 0; i < 8; i++) {
+        const bx = cx - 42 + (i * 12);
+        const by = cy + 36 - ((c2Tick * 0.9 + i * 19) % 74);
+        ctx.fillStyle = 'rgba(56,189,248,0.8)';
+        ctx.beginPath(); ctx.arc(bx, by, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      // Top Gas Pipe + Blue Stove Flame!
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy - R - 6); ctx.lineTo(cx, 24); ctx.lineTo(cx + 84, 24); ctx.stroke();
+      const flR = 10 + (val / 100) * 10 + Math.sin(c2Tick * 0.25) * 2;
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + 92, 24, flR, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(cx + 92, 24, flR * 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7dd3fc'; ctx.font = '800 10.5px sans-serif';
+      ctx.fillText('75% CH₄ (मीथेन)', cx, cy - 22);
+
+      document.getElementById('c2L1').textContent = 'मुख्य गैस';
+      document.getElementById('c2L2').textContent = 'अपघटन प्रकार';
+      document.getElementById('c2L3').textContent = 'अवशेष उत्पाद';
+      document.getElementById('c2O1').textContent = '75% मीथेन (CH₄)';
+      document.getElementById('c2O2').textContent = 'अवायवीय (O₂ रहित)';
+      document.getElementById('c2O3').textContent = 'N व P युक्त खाद';
+    }
+  }
+
+  // ==================== SLIDE 3: 3D SOLAR COOKER & WIND/PV FARM ====================
+  let c3Mode = 'cooker', scOpts = { lid: true, mir: true, blk: true }, c3Tick = 0;
+  function setC3Mode(m) {
+    c3Mode = m;
+    document.getElementById('c3CookBtn').classList.toggle('active', m === 'cooker');
+    document.getElementById('c3WindBtn').classList.toggle('active', m === 'wind');
+    document.getElementById('c3CookCtrls').style.display = m === 'cooker' ? 'flex' : 'none';
+    document.getElementById('c3WindCtrls').style.display = m === 'wind' ? 'flex' : 'none';
+    drawC3Sim();
+  }
+  function toggleScOpt(k) {
+    scOpts[k] = !scOpts[k];
+    document.getElementById('scLidBtn').textContent = '🪟 Glass Lid: ' + (scOpts.lid ? 'ON' : 'OFF');
+    document.getElementById('scMirBtn').textContent = '🪞 Mirror: ' + (scOpts.mir ? 'ON' : 'OFF');
+    document.getElementById('scBlkBtn').textContent = '⬛ Black Box: ' + (scOpts.blk ? 'ON' : 'OFF');
+    drawC3Sim();
+  }
+
+  function drawC3Sim() {
+    const p = prepCv('c3Canvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#081224'; ctx.fillRect(0, 0, w, h);
+
+    if (c3Mode === 'cooker') {
+      const sun = Number(document.getElementById('scSun').value);
+      document.getElementById('scSunVal').textContent = sun + '%';
+      const temp = Math.round(28 + sun * (scOpts.blk ? 0.55 : 0.25) + (scOpts.mir ? sun * 0.35 : 0) + (scOpts.lid ? sun * 0.38 : 0));
+
+      // Glowing Sun top-left
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(54, 42, 22, 0, Math.PI * 2); ctx.fill();
+      // 3D Solar Cooker Box
+      const bx = w * 0.38, by = h * 0.52, bw = 154, bh = 74;
+      ctx.fillStyle = '#92400e'; ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = scOpts.blk ? '#0f172a' : '#e2e8f0';
+      ctx.fillRect(bx + 10, by + 10, bw - 20, bh - 20);
+      // Cooking pots inside
+      ctx.fillStyle = scOpts.blk ? '#1e293b' : '#cbd5e1';
+      ctx.fillRect(bx + 26, by + 28, 38, 28); ctx.fillRect(bx + 86, by + 28, 38, 28);
+
+      // Tilted Plane Mirror
+      if (scOpts.mir) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(bx + bw, by); ctx.lineTo(bx + bw + 44, by - 78); ctx.stroke();
+        // Reflected Sun Rays
+        ctx.strokeStyle = 'rgba(250,204,21,0.75)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(76, 48); ctx.lineTo(bx + bw + 22, by - 40); ctx.lineTo(bx + 76, by + 36); ctx.stroke();
+      }
+      // Direct Sun Rays
+      ctx.strokeStyle = 'rgba(250,204,21,0.75)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(74, 54); ctx.lineTo(bx + 45, by + 34); ctx.stroke();
+
+      // Transparent Glass Sheet Lid + Greenhouse Glow
+      if (scOpts.lid) {
+        ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+        ctx.fillRect(bx + 4, by - 4, bw - 8, 12); ctx.strokeRect(bx + 4, by - 4, bw - 8, 12);
+        // Trapped Red IR heat waves bouncing inside
+        ctx.fillStyle = `rgba(249,115,22,${Math.min(0.45, temp / 260).toFixed(2)})`;
+        ctx.fillRect(bx + 10, by + 10, bw - 20, bh - 20);
+      }
+
+      ctx.fillStyle = '#fde047'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🌡️ ' + temp + ' °C' + (scOpts.lid ? ' (Greenhouse Trap!)' : ' (Heat Escaping!)'), bx + bw / 2, h - 10);
+
+      document.getElementById('c3L1').textContent = 'कुकर तापमान';
+      document.getElementById('c3L2').textContent = 'ग्रीनहाउस स्थिति';
+      document.getElementById('c3L3').textContent = 'खाना पकना';
+      document.getElementById('c3O1').textContent = temp + ' °C';
+      document.getElementById('c3O2').textContent = scOpts.lid ? 'ऊष्मा कैद ✓' : 'ऊष्मा बाहर जा रही ❌';
+      document.getElementById('c3O3').textContent = temp >= 100 ? 'उत्तम (100°C+)' : 'धीमा (<100°C)';
+    } else {
+      const ws = Number(document.getElementById('wSpdIn').value);
+      const pv = Number(document.getElementById('pvCnt').value);
+      document.getElementById('wSpdVal').textContent = ws + ' km/h';
+      document.getElementById('pvCntVal').textContent = pv + ' Cells';
+      const activeWind = ws >= 15;
+
+      // Left: 3D Spinning Wind Turbine
+      const wx = w * 0.28, wy = 88;
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(wx - 4, wy, 8, h - wy - 18);
+      ctx.save(); ctx.translate(wx, wy); ctx.rotate(activeWind ? c3Tick * 0.01 * ws : 0.2);
+      for (let b = 0; b < 3; b++) {
+        ctx.rotate((Math.PI * 2) / 3);
+        ctx.fillStyle = activeWind ? '#38bdf8' : '#64748b';
+        ctx.beginPath(); ctx.ellipse(26, 0, 26, 6, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = activeWind ? '#4ade80' : '#fb7185'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(activeWind ? '🌬️ ON (' + ws + ' km/h)' : '⚠️ < 15 km/h STALLED!', wx, h - 4);
+
+      // Right: Glowing Silicon Solar Panel
+      const px = w * 0.56, py = 46, pw = 136, ph = 94;
+      ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5;
+      ctx.fillRect(px, py, pw, ph); ctx.strokeRect(px, py, pw, ph);
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      for (let r = 1; r < 4; r++) { ctx.beginPath(); ctx.moveTo(px, py + r * ph / 4); ctx.lineTo(px + pw, py + r * ph / 4); ctx.stroke(); }
+      for (let c = 1; c < 5; c++) { ctx.beginPath(); ctx.moveTo(px + c * pw / 5, py); ctx.lineTo(px + c * pw / 5, py + ph); ctx.stroke(); }
+      ctx.fillStyle = '#fde047'; ctx.font = '800 11px sans-serif';
+      ctx.fillText('☀️ Silicon PV (' + (pv * 0.7).toFixed(0) + ' W)', px + pw / 2, py + ph + 20);
+
+      document.getElementById('c3L1').textContent = 'पवन टरबाइन';
+      document.getElementById('c3L2').textContent = 'सौर पैनल शक्ति';
+      document.getElementById('c3L3').textContent = 'सौर वोल्टता';
+      document.getElementById('c3O1').textContent = activeWind ? (ws * 15) + ' kW ✓' : '0 kW (<15 km/h)';
+      document.getElementById('c3O2').textContent = (pv * 0.7).toFixed(0) + ' W';
+      document.getElementById('c3O3').textContent = (pv * 0.5).toFixed(0) + ' V (Series)';
+    }
+  }
+
+  // ==================== SLIDE 4: GEOTHERMAL & OTEC ====================
+  let c4Mode = 'geo', c4Tick = 0;
+  function setC4Mode(m) {
+    c4Mode = m;
+    document.getElementById('c4GeoBtn').classList.toggle('active', m === 'geo');
+    document.getElementById('c4OtecBtn').classList.toggle('active', m === 'otec');
+    document.getElementById('c4GeoCtrl').style.display = m === 'geo' ? 'flex' : 'none';
+    document.getElementById('c4OtecCtrl').style.display = m === 'otec' ? 'flex' : 'none';
+    drawC4Sim();
+  }
+  function drawC4Sim() {
+    const p = prepCv('c4Canvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#081224'; ctx.fillRect(0, 0, w, h);
+
+    if (c4Mode === 'geo') {
+      const gt = Number(document.getElementById('geoT').value);
+      document.getElementById('geoTVal').textContent = gt + ' °C';
+      // Earth Layers + Glowing Magma Hot Rocks
+      ctx.fillStyle = '#14532d'; ctx.fillRect(0, 74, w, 14);
+      ctx.fillStyle = '#3f2e1d'; ctx.fillRect(0, 88, w, 92);
+      const mg = ctx.createLinearGradient(0, 172, 0, h);
+      mg.addColorStop(0, '#ea580c'); mg.addColorStop(1, '#991b1b');
+      ctx.fillStyle = mg; ctx.fillRect(0, 174, w, h - 174);
+      ctx.fillStyle = '#fef08a'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🌋 तप्त चट्टानें (Hot Spots: ' + gt + '°C)', w / 2, h - 14);
+
+      // Cold Water Down Pipe & Rising Steam Pipe
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(w * 0.34, 62); ctx.lineTo(w * 0.34, 182); ctx.stroke();
+      ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(w * 0.56, 182); ctx.lineTo(w * 0.56, 48); ctx.lineTo(w * 0.72, 48); ctx.stroke();
+      // Rising steam particles
+      for (let i = 0; i < 6; i++) {
+        const y = 178 - ((c4Tick * 2 + i * 22) % 130);
+        ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(w * 0.56, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      // Surface Turbine
+      const tx = w * 0.76, ty = 48;
+      ctx.save(); ctx.translate(tx, ty); ctx.rotate(c4Tick * 0.08 * (gt / 200));
+      for (let b = 0; b < 6; b++) { ctx.rotate(Math.PI / 3); ctx.fillStyle = '#34d399'; ctx.fillRect(-3, -18, 6, 16); }
+      ctx.restore();
+
+      document.getElementById('c4L1').textContent = 'तप्त स्थल ताप';
+      document.getElementById('c4L2').textContent = 'टरबाइन स्थिति';
+      document.getElementById('c4L3').textContent = 'विद्युत क्षमता';
+      document.getElementById('c4O1').textContent = gt + ' °C भाप';
+      document.getElementById('c4O2').textContent = '24×7 चालू ✓';
+      document.getElementById('c4O3').textContent = Math.round(gt * 0.72) + ' MW';
+    } else {
+      const tTop = Number(document.getElementById('otTop').value);
+      const tBot = Number(document.getElementById('otBot').value);
+      const dT = tTop - tBot;
+      const works = dT >= 20;
+      document.getElementById('otTopVal').textContent = tTop + ' °C';
+      document.getElementById('otBotVal').textContent = tBot + ' °C';
+
+      // Ocean thermal gradient
+      const og = ctx.createLinearGradient(0, 42, 0, h);
+      og.addColorStop(0, '#0ea5e9'); og.addColorStop(0.45, '#0369a1'); og.addColorStop(1, '#0f172a');
+      ctx.fillStyle = og; ctx.fillRect(0, 42, w, h - 42);
+      ctx.fillStyle = '#fef08a'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('☀️ Warm Surface: ' + tTop + '°C', 16, 62);
+      ctx.fillStyle = '#93c5fd'; ctx.fillText('❄️ Deep Water (2 km): ' + tBot + '°C', 16, h - 16);
+
+      // OTEC Platform & Pipe
+      const ox = w * 0.65;
+      ctx.fillStyle = '#334155'; ctx.fillRect(ox - 54, 18, 108, 34);
+      ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(ox, 52); ctx.lineTo(ox, h - 18); ctx.stroke();
+      ctx.fillStyle = works ? '#4ade80' : '#fb7185'; ctx.font = '800 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(works ? '✅ NH₃ Vapour Spinning Turbine!' : '❌ ΔT < 20°C (OTEC Stopped!)', ox, 39);
+
+      document.getElementById('c4L1').textContent = 'तापांतर (ΔT)';
+      document.getElementById('c4L2').textContent = 'अमोनिया टरबाइन';
+      document.getElementById('c4L3').textContent = 'आउटपुट';
+      document.getElementById('c4O1').textContent = dT + ' °C';
+      document.getElementById('c4O2').textContent = works ? 'सक्रिय (≥20°C) ✓' : 'बंद (<20°C) ❌';
+      document.getElementById('c4O3').textContent = works ? (dT * 4) + ' MW' : '0 MW';
+    }
+  }
+
+  // ==================== SLIDE 5: 3D NUCLEAR FISSION & SUN FUSION ====================
+  let c5Mode = 'fission', c5Run = false, c5Prog = 0, c5Spd = 1, c5RodsIn = false, c5BoomPlayed = false;
+  function setC5Mode(m) {
+    c5Mode = m; c5Run = false; c5Prog = 0; c5BoomPlayed = false;
+    document.getElementById('c5FisBtn').classList.toggle('active', m === 'fission');
+    document.getElementById('c5FusBtn').classList.toggle('active', m === 'fusion');
+    document.getElementById('c5FireBtn').textContent = m === 'fission' ? '🚀 Fire Neutron!' : '☀️ Start Fusion!';
+    document.getElementById('c5RodBtn').style.display = m === 'fission' ? 'inline-block' : 'none';
+    drawC5Sim();
+  }
+  function fireNuclearAction() { c5Prog = 0; c5Run = true; c5BoomPlayed = false; beep('triangle', 320, 520, 0.12, 0.14); drawC5Sim(); }
+  function toggleControlRods() {
+    c5RodsIn = !c5RodsIn;
+    document.getElementById('c5RodBtn').textContent = c5RodsIn ? '🛡️ Control Rods: IN (Safe)' : '🛡️ Control Rods: OUT';
+    drawC5Sim();
+  }
+  function scrubC5(v) { c5Run = false; c5Prog = Number(v); drawC5Sim(); }
+  function setC5Spd(s) { c5Spd = s; [['c5Spd05',0.5],['c5Spd1',1]].forEach(([id,v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawC5Sim() {
+    const p = prepCv('c5Canvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#081020'; ctx.fillRect(0, 0, w, h);
+    const cy = h / 2;
+
+    if (c5Mode === 'fission') {
+      const ux = w * 0.42;
+      if (c5Prog < 38) {
+        // Incoming slow neutron
+        const nx = 36 + (c5Prog / 38) * (ux - 64);
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(nx, cy, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('n', nx, cy + 3);
+        // Heavy U-235 Nucleus
+        const ug = ctx.createRadialGradient(ux - 6, cy - 6, 4, ux, cy, 28);
+        ug.addColorStop(0, '#fde047'); ug.addColorStop(0.5, '#ef4444'); ug.addColorStop(1, '#7f1d1d');
+        ctx.fillStyle = ug; ctx.beginPath(); ctx.arc(ux, cy, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif'; ctx.fillText('U-235', ux, cy + 4);
+      } else {
+        if (c5Run && !c5BoomPlayed) { c5BoomPlayed = true; beep('sawtooth', 180, 50, 0.25, 0.2); }
+        const t = (c5Prog - 38) / 62;
+        // Golden Energy Flash
+        const flashR = 16 + t * 75;
+        const fg = ctx.createRadialGradient(ux, cy, 2, ux, cy, flashR);
+        fg.addColorStop(0, `rgba(254,240,138,${(1 - t * 0.7).toFixed(2)})`); fg.addColorStop(1, 'rgba(249,115,22,0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(ux, cy, flashR, 0, Math.PI * 2); ctx.fill();
+        // Daughter Nuclei: Ba-141 & Kr-92
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(ux + t * 68, cy - t * 56, 17, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#a78bfa'; ctx.beginPath(); ctx.arc(ux + t * 62, cy + t * 56, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 9.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Ba-141', ux + t * 68, cy - t * 53); ctx.fillText('Kr-92', ux + t * 62, cy + t * 59);
+        // 3 Fast Neutrons (2 absorbed if Control Rods IN!)
+        const rodX = ux + 105;
+        if (c5RodsIn) {
+          ctx.fillStyle = '#64748b'; ctx.fillRect(rodX, 18, 12, 62); ctx.fillRect(rodX, h - 80, 12, 62);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '700 9px sans-serif'; ctx.fillText('Boron Rod', rodX + 6, 14);
+        }
+        [-24, 0, 24].forEach((dy, idx) => {
+          const stopped = c5RodsIn && idx !== 1;
+          const nx = stopped ? Math.min(rodX - 4, ux + t * 185) : (ux + t * 195);
+          ctx.fillStyle = stopped ? '#f43f5e' : '#38bdf8';
+          ctx.beginPath(); ctx.arc(nx, cy + t * dy * 2.2, 6, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#fde047'; ctx.font = '800 13px sans-serif';
+        ctx.fillText('⚡ E = Δmc² (~200 MeV!)', w * 0.52, 24);
+      }
+      document.getElementById('c5O1').textContent = '²³⁵U विखंडन';
+      document.getElementById('c5O2').textContent = '~200 MeV / नाभिक';
+      document.getElementById('c5O3').textContent = c5RodsIn ? 'नियंत्रित रिएक्टर ✓' : 'शृंखला अभिक्रिया ⚡';
+    } else {
+      // Sun Nuclear Fusion: ²H + ³H -> ⁴He + n + Energy
+      const cx = w * 0.5;
+      const sg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 110);
+      sg.addColorStop(0, 'rgba(250,204,21,0.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sg; ctx.fillRect(0, 0, w, h);
+      if (c5Prog < 48) {
+        const f = c5Prog / 48;
+        const x1 = 76 + f * (cx - 94), x2 = w - 76 - f * (cx - 94);
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x1, cy, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(x2, cy, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('²H', x1, cy + 4); ctx.fillText('³H', x2, cy + 4);
+      } else {
+        if (c5Run && !c5BoomPlayed) { c5BoomPlayed = true; beep('sine', 440, 880, 0.25, 0.2); }
+        const t = (c5Prog - 48) / 52;
+        const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 24 + t * 88);
+        rg.addColorStop(0, '#fef9c3'); rg.addColorStop(0.5, '#f59e0b'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cx, cy, 24 + t * 88, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(cx - t * 44, cy, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('⁴He', cx - t * 44, cy + 4);
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + t * 115, cy - t * 24, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde047'; ctx.font = '800 13px sans-serif'; ctx.fillText('☀️ सूर्य की अपार ऊर्जा (Fusion!)', cx, 24);
+      }
+      document.getElementById('c5O1').textContent = '²H + ³H → ⁴He संलयन';
+      document.getElementById('c5O2').textContent = '17.6 MeV (स्वच्छ!)';
+      document.getElementById('c5O3').textContent = 'सूर्य क्रोड (10⁷ K)';
+    }
+  }
+
+  // ==================== SLIDE 6: SMART CITY ECO-GRID ====================
+  function drawC6Sim() {
+    const p = prepCv('c6Canvas'); if (!p) return;
+    const { ctx, w, h } = p;
+    const coal = Number(document.getElementById('gCoal').value);
+    const sol = Number(document.getElementById('gSol').value);
+    const hyd = Number(document.getElementById('gHyd').value);
+    document.getElementById('gCoalV').textContent = coal + '%';
+    document.getElementById('gSolV').textContent = sol + '%';
+    document.getElementById('gHydV').textContent = hyd + '%';
+    const tot = Math.max(1, coal + sol + hyd);
+    const renPct = Math.round(((sol + hyd) / tot) * 100);
+    const coalPct = 100 - renPct;
+    const aqi = Math.round(35 + coalPct * 2.4);
+
+    // Sky color shifts from smoggy brown to crystal blue as renPct increases!
+    const skyG = ctx.createLinearGradient(0, 0, 0, h);
+    skyG.addColorStop(0, coalPct > 55 ? '#3b2f2f' : '#0c4a6e');
+    skyG.addColorStop(1, coalPct > 55 ? '#1f2937' : '#065f46');
+    ctx.fillStyle = skyG; ctx.fillRect(0, 0, w, h);
+
+    // City Skyline
+    const bld = [45, 72, 56, 92, 64, 80, 50];
+    bld.forEach((bh, i) => {
+      const bx = 26 + i * ((w - 52) / bld.length);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(bx, h - bh - 16, 36, bh);
+      ctx.fillStyle = '#fde047';
+      for (let r = 0; r < Math.floor(bh / 18); r++) ctx.fillRect(bx + 7, h - bh - 8 + r * 16, 8, 8);
+    });
+    // Renewable Progress Bar at Top
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(20, 14, w - 40, 24);
+    ctx.fillStyle = '#10b981'; ctx.fillRect(20, 14, (w - 40) * (renPct / 100), 24);
+    ctx.fillStyle = '#fff'; ctx.font = '800 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🌿 Clean Renewable Share: ' + renPct + '%   |   AQI: ' + aqi, w / 2, 31);
+
+    document.getElementById('gRenOut').textContent = renPct + '%';
+    document.getElementById('gAqiOut').textContent = aqi <= 80 ? ('स्वच्छ (AQI ' + aqi + ')') : (aqi <= 160 ? ('मध्यम (AQI ' + aqi + ')') : ('खराब (AQI ' + aqi + ')'));
+    document.getElementById('gCo2Out').textContent = coalPct <= 25 ? 'न्यूनतम ✓' : (coalPct <= 60 ? 'मध्यम' : 'खतरनाक ⚠️');
+  }
+
+  function animLoop() {
+    if (window.currentSlide === 0 && thPlay) { thTick += thSpd; drawThSim(); }
+    if (window.currentSlide === 1 && c2Play) { c2Tick++; drawC2Sim(); }
+    if (window.currentSlide === 2) { c3Tick++; drawC3Sim(); }
+    if (window.currentSlide === 3) { c4Tick++; drawC4Sim(); }
+    if (window.currentSlide === 4 && c5Run) {
+      c5Prog += 1.2 * c5Spd;
+      if (c5Prog >= 100) { c5Prog = 100; c5Run = false; }
+      document.getElementById('c5Scrub').value = Math.round(c5Prog);
+      drawC5Sim();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  const c10eQuizData = [
+    { q: "बायोगैस (गोबर गैस) का मुख्य घटक गैस कौन-सी है? [Bihar Board VVI]", opts: ["ऑक्सीजन (O₂)", "नाइट्रोजन (N₂)", "मीथेन (CH₄ ≈ 75%)", "कार्बन मोनोऑक्साइड"], ans: 2, exp: "बायोगैस में लगभग 75% मीथेन (CH₄) होती है जो बिना धुएँ के जलती है।" },
+    { q: "पवन विद्युत जनित्र में पवन की चाल कम से कम कितनी होनी चाहिए? [NCERT VVI]", opts: ["1.5 km/h", "15 km/h", "150 km/h", "1500 km/h"], ans: 1, exp: "पवन टरबाइन की गति बनाए रखने के लिए पवन चाल 15 km/h से अधिक होनी चाहिए।" },
+    { q: "सौर सेल बनाने के लिए किस अर्धचालक तत्व का उपयोग होता है? [Bihar Board VVI]", opts: ["लोहा", "ताँबा", "सिलिकॉन (Si)", "एल्युमिनियम"], ans: 2, exp: "सौर सेल विशेष श्रेणी के सिलिकॉन (Si) से बनाए जाते हैं और चाँदी (Ag) से जोड़े जाते हैं।" },
+    { q: "निम्नलिखित में से कौन जैव-मात्रा (Biomass) ऊर्जा स्रोत का उदाहरण नहीं है? [NCERT]", opts: ["लकड़ी", "गोबर गैस", "नाभिकीय ऊर्जा", "कोयला"], ans: 2, exp: "नाभिकीय ऊर्जा यूरेनियम जैसे भारी नाभिकों से मिलती है, जैव-मात्रा से नहीं।" },
+    { q: "सूर्य तथा अन्य तारों की विशाल ऊर्जा का मुख्य स्रोत क्या है? [Board VVI]", opts: ["नाभिकीय विखंडन", "नाभिकीय संलयन (Fusion)", "रासायनिक दहन", "गुरुत्वीय संकुचन"], ans: 1, exp: "सूर्य के क्रोड में हाइड्रोजन नाभिकों का संलयन (Fusion) होकर हीलियम व अपार ऊर्जा बनती है।" },
+    { q: "महासागरीय तापीय ऊर्जा (OTEC) संयंत्र हेतु सतह व 2 km गहराई के जल में न्यूनतम तापांतर कितना होना चाहिए?", opts: ["5°C", "10°C", "20°C", "50°C"], ans: 2, exp: "OTEC के लिए सतह व 2 km गहराई के बीच कम से कम 20°C का तापांतर आवश्यक है।" },
+    { q: "सौर कुकर में काँच की शीट (Glass Sheet) किस प्रभाव द्वारा ऊष्मा को अंदर रोकती है?", opts: ["टिंडल प्रभाव", "ग्रीनहाउस प्रभाव (Greenhouse Effect)", "प्रकाश-विद्युत प्रभाव", "डॉप्लर प्रभाव"], ans: 1, exp: "काँच की शीट सूर्य की किरणें अंदर आने देती है पर अवरक्त ऊष्मा को बाहर जाने से रोकती है (ग्रीनहाउस प्रभाव)।" },
+    { q: "'पवनों का देश' (Country of Winds) किस देश को कहा जाता है?", opts: ["भारत", "डेनमार्क", "जापान", "जर्मनी"], ans: 1, exp: "डेनमार्क अपनी कुल विद्युत का 25% से अधिक पवन ऊर्जा से प्राप्त करता है।" },
+    { q: "निम्न में से कौन-सा ऊर्जा स्रोत अंततः सौर ऊर्जा से व्युत्पन्न नहीं है? [NCERT Exemplar]", opts: ["जैव-मात्रा", "पवन ऊर्जा", "भूतापीय व नाभिकीय ऊर्जा", "जलविद्युत ऊर्जा"], ans: 2, exp: "भूतापीय (Hot Spots), नाभिकीय व ज्वारीय ऊर्जा सूर्य से प्राप्त नहीं होतीं।" },
+    { q: "जीवाश्म ईंधन के दहन से अम्लीय वर्षा (Acid Rain) किन गैसों के कारण होती है?", opts: ["O₂ व N₂", "SO₂ व NO₂ के ऑक्साइड", "H₂ व He", "केवल जल वाष्प"], ans: 1, exp: "सल्फर व नाइट्रोजन के ऑक्साइड (SO₂, NO₂) वर्षा जल से मिलकर अम्ल बनाते हैं।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawThSim, 30);
+    if (idx === 1) setTimeout(drawC2Sim, 30);
+    if (idx === 2) setTimeout(drawC3Sim, 30);
+    if (idx === 3) setTimeout(drawC4Sim, 30);
+    if (idx === 4) setTimeout(drawC5Sim, 30);
+    if (idx === 5) setTimeout(drawC6Sim, 30);
+  };
+  window.addEventListener('resize', () => { if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide); });
+
+  drawThSim(); drawC2Sim(); drawC3Sim(); drawC4Sim(); drawC5Sim(); drawC6Sim();
+  buildQuiz('c10eQuiz', c10eQuizData);
+  animLoop();
+</script>
+</body>
+</html>

@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 11: विकिरण तथा द्रव्य की द्वैत प्रकृति (Dual Nature) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 4px 6px; text-align: center;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.16); color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#38bdf8">⚛️ विकिरण तथा द्रव्य की द्वैत प्रकृति (Dual Nature — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: ELECTRON EMISSION, WORK FUNCTION & PHOTOELECTRIC DISCOVERY ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: उत्सर्जन व कार्यफलन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: इलेक्ट्रॉन उत्सर्जन, कार्यफलन (Work Function) तथा प्रकाश-विद्युत प्रभाव की खोज</h2>
+        <div class="en-sub">Electron Emission (4 Types) • Work Function φ₀ (eV) • Hertz, Hallwachs &amp; Lenard Observations</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: 1 eV = 1.6×10⁻¹⁹ J | Cs (2.14 eV न्यूनतम) | Pt (5.65 eV अधिकतम)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.1 इलेक्ट्रॉन उत्सर्जन व कार्यफलन (Work Function φ₀): 1 eV की परिभाषा तथा सीज़ियम/प्लैटिनम मान" data-subtopic-id="c12_11_1">
+            <span class="box-tag">⚡ कार्यफलन (Work Function, φ₀) — 2-Mark #1 VVI <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी धातु की सतह से एक मुक्त इलेक्ट्रॉन को ठीक बाहर निकालने के लिए आवश्यक <strong>न्यूनतम ऊर्जा</strong> को उस धातु का <strong>कार्यफलन (φ₀)</strong> कहते हैं।</li>
+              <li><strong>मात्रक — इलेक्ट्रॉन-वोल्ट (eV):</strong> 1 इलेक्ट्रॉन को 1 वोल्ट विभवांतर से त्वरित करने पर प्राप्त ऊर्जा = <strong>1 eV = 1.6 × 10⁻¹⁹ J</strong>।</li>
+              <li><strong>निर्भरता:</strong> φ₀ केवल <strong>धातु की प्रकृति</strong> व सतह के गुणों पर निर्भर करता है — क्षारीय धातुओं (Cs, K, Na) का φ₀ सबसे कम होता है।</li>
+            </ul>
+            <div class="formula-box">φ₀ = hν₀ = hc / λ₀ &nbsp;|&nbsp; 1 eV = 1.6 × 10⁻¹⁹ J</div>
+            <div class="visual-strip">
+              <div class="v-card"><strong>🥇 सीज़ियम (Cs)</strong>φ₀ = 2.14 eV (न्यूनतम!)</div>
+              <div class="v-card"><strong>🧂 सोडियम (Na)</strong>φ₀ = 2.75 eV (दृश्य प्रकाश)</div>
+              <div class="v-card"><strong>💍 प्लैटिनम (Pt)</strong>φ₀ = 5.65 eV (अधिकतम — UV)</div>
+            </div>
+            <div class="en-note">Work function (φ₀) is the minimum energy required by an electron to just escape from a metal surface. Measured in eV (1 eV = 1.6×10⁻¹⁹ J). Lowest for Cesium (2.14 eV), highest for Platinum (5.65 eV).</div>
+          </div>
+
+          <div class="box" data-subtopic="11.2 इलेक्ट्रॉन उत्सर्जन के 4 प्रकार: तापायनिक, क्षेत्र, प्रकाश-विद्युत तथा द्वितीयक उत्सर्जन" data-subtopic-id="c12_11_2">
+            <span class="box-tag">🔥 इलेक्ट्रॉन उत्सर्जन के 4 प्रकार (Types of Emission) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>प्रकार (Type)</th><th>ऊर्जा का स्रोत</th><th>प्रमुख उदाहरण</th></tr>
+              <tr><td><strong>तापायनिक (Thermionic)</strong></td><td>ऊष्मा (गर्म करना)</td><td>CRT टीवी, X-ray ट्यूब फिलामेंट</td></tr>
+              <tr><td><strong>क्षेत्र उत्सर्जन (Field)</strong></td><td>प्रबल विद्युत क्षेत्र (~10⁸ V/m)</td><td>स्पार्क प्लग, फील्ड माइक्रोस्कोप</td></tr>
+              <tr><td><strong>प्रकाश-विद्युत (Photoelectric)</strong></td><td>उपयुक्त आवृत्ति का प्रकाश</td><td>सोलर सेल, फोटोसेल, ऑप्टिकल सेंसर</td></tr>
+              <tr><td><strong>द्वितीयक (Secondary)</strong></td><td>तीव्र गतिमान इलेक्ट्रॉनों की टक्कर</td><td>फोटोमल्टीप्लायर ट्यूब (PMT)</td></tr>
+            </table>
+            <div class="en-note">Four modes of electron emission: Thermionic (heating), Field emission (strong E ~ 10⁸ V/m), Photoelectric (suitable frequency light), and Secondary emission (fast electron impact).</div>
+          </div>
+
+          <div class="box" data-subtopic="11.3 हर्ट्ज़ (1887), हॉलवाच्स व लेनार्ड के ऐतिहासिक प्रेक्षण तथा क्वार्ट्ज़ खिड़की का महत्व" data-subtopic-id="c12_11_3">
+            <span class="box-tag">🔬 हर्ट्ज़, हॉलवाच्स व लेनार्ड के प्रेक्षण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>हर्ट्ज़ (1887):</strong> स्पार्क-गैप प्रयोग में पाया कि कैथोड पर पराबैंगनी (UV) प्रकाश पड़ने से चिंगारी आसानी से उत्पन्न होती है।</li>
+              <li><strong>हॉलवाच्स व लेनार्ड (1888–1902):</strong> ऋणावेशित जस्ता (Zn) प्लेट पर UV प्रकाश डालते ही उसका ऋणावेश तुरंत समाप्त हो गया (अर्थात् ऋण कण = <strong>फोटोइलेक्ट्रॉन</strong> बाहर निकले); धनावेशित Zn प्लेट और अधिक धनावेशित हो गई।</li>
+              <li><strong>क्वार्ट्ज़ खिड़की (Quartz Window):</strong> प्रयोग नली में काँच के बजाय <strong>क्वार्ट्ज़</strong> लगाते हैं क्योंकि साधारण काँच UV किरणों को अवशोषित कर लेता है जबकि क्वार्ट्ज़ पार जाने देता है!</li>
+            </ul>
+            <div class="tip-pill">💡 <strong>Board Tip:</strong> क्षारीय धातुएँ (Li, Na, K, Rb, Cs) दृश्य प्रकाश से भी फोटोइलेक्ट्रॉन दे देती हैं, जबकि Zn, Cd, Mg को केवल पराबैंगनी (UV) प्रकाश चाहिए!</div>
+            <div class="en-note">Hertz (1887) discovered photoelectric emission; Hallwachs and Lenard showed UV light ejects electrons from Zinc plate. Quartz window is used because ordinary glass absorbs UV radiation.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            (1) कार्यफलन की परिभाषा व SI/प्रायोगिक मात्रक लिखें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">धातु पृष्ठ से इलेक्ट्रॉन निकालने की न्यूनतम ऊर्जा कार्यफलन (φ₀) है। SI मात्रक जूल (J) तथा प्रायोगिक मात्रक eV (1 eV = 1.6×10⁻¹⁹ J) है।</div>
+            <br>(2) प्रकाश-विद्युत नली में क्वार्ट्ज़ खिड़की क्यों लगाई जाती है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">क्योंकि साधारण काँच पराबैंगनी (UV) किरणों को सोख लेता है, जबकि क्वार्ट्ज़ UV किरणों के लिए पूर्णतः पारदर्शी होता है।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚡ 3D निर्वात प्रकाश-विद्युत नली (3D Phototube &amp; Metal Lab)</h3>
+              <span class="sim-badge">Live 3D + SFX</span>
+            </div>
+            <canvas id="c11p1" class="sim-canvas" height="275"></canvas>
+            <div class="preset-row">
+              <button class="pbtn active" id="p1mCs" onclick="setP1Metal('Cs',this)">🥇 Cs (2.14 eV)</button>
+              <button class="pbtn" id="p1mNa" onclick="setP1Metal('Na',this)">🧂 Na (2.75 eV)</button>
+              <button class="pbtn" id="p1mZn" onclick="setP1Metal('Zn',this)">🔩 Zn (4.30 eV)</button>
+              <button class="pbtn" id="p1mPt" onclick="setP1Metal('Pt',this)">💍 Pt (5.65 eV)</button>
+              <button class="pbtn" id="p1PlayBtn" onclick="toggleP1Play()">⏸️ Pause</button>
+              <button class="pbtn" id="p1SlowBtn" onclick="toggleP1Slow()">🐢 1× Speed</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl"><label>तरंगदैर्घ्य λ: <span id="p1LamV">350 nm (UV)</span></label><input type="range" id="p1Lam" min="180" max="700" step="5" value="350" oninput="drawP1(0)"></div>
+              <div class="ctrl"><label>तीव्रता (Intensity): <span id="p1IntV">70%</span></label><input type="range" id="p1Int" min="10" max="100" step="5" value="70" oninput="drawP1(0)"></div>
+            </div>
+            <div class="readout" id="p1Out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: EXPERIMENTAL STUDY & PHOTOELECTRIC GRAPHS ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: लेनार्ड प्रयोग व ग्राफ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: प्रकाश-विद्युत प्रभाव का प्रायोगिक अध्ययन — तीव्रता, विभव व आवृत्ति के ग्राफ</h2>
+        <div class="en-sub">Effect of Intensity, Collector Potential &amp; Frequency • Stopping Potential (V₀) • V₀ vs ν Graph (Slope = h/e)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: I ∝ Intensity | V₀ ∝ ν (तीव्रता से स्वतंत्र!) | ढाल (Slope) = h / e</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.4 प्रकाश की तीव्रता का प्रकाश-विद्युत धारा पर प्रभाव (सीधी रेखा ग्राफ)" data-subtopic-id="c12_11_4">
+            <span class="box-tag">💡 1. तीव्रता का प्रभाव (Effect of Intensity) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>नियत आवृत्ति (ν &gt; ν₀) व नियत धन विभव पर, प्रकाश-विद्युत धारा (I) आपतित प्रकाश की <strong>तीव्रता के अनुक्रमानुपाती</strong> होती है (<strong>I ∝ Intensity</strong>) — ग्राफ मूल बिंदु से जाने वाली सीधी रेखा है।</li>
+              <li><strong>कारण:</strong> तीव्रता बढ़ाने का अर्थ है प्रति सेकंड आपतित <strong>फोटॉनों की संख्या बढ़ना</strong> ⇒ प्रति सेकंड उत्सर्जित फोटोइलेक्ट्रॉनों की संख्या बढ़ती है ⇒ धारा बढ़ती है।</li>
+            </ul>
+            <div class="en-note">For fixed frequency (ν > ν₀), photocurrent increases linearly with light intensity because higher intensity supplies more photons per second, ejecting more photoelectrons per second.</div>
+          </div>
+
+          <div class="box" data-subtopic="11.5 संग्राहक विभव का प्रभाव: संतृप्त धारा (Saturation Current) तथा निरोधी विभव (Stopping Potential V₀)" data-subtopic-id="c12_11_5">
+            <span class="box-tag">🛑 2. विभव का प्रभाव व निरोधी विभव (Stopping Potential V₀) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>संतृप्त धारा (Saturation Current):</strong> संग्राहक प्लेट (A) का धन विभव बढ़ाने पर धारा बढ़कर एक अधिकतम नियत मान पर स्थिर हो जाती है (जब सभी उत्सर्जित इलेक्ट्रॉन A पर पहुँच जाएँ)।</li>
+              <li><strong>निरोधी / संस्तरण विभव (V₀) — 2-Mark Most VVI:</strong> संग्राहक प्लेट (A) को दिया गया वह न्यूनतम <strong>ऋणात्मक विभव</strong>, जिस पर सबसे तेज़ फोटोइलेक्ट्रॉन भी रुक जाए और प्रकाश-विद्युत धारा <strong>शून्य</strong> हो जाए।</li>
+              <li><strong>ऊर्जा संबंध:</strong> <strong>K_max = ½ m v_max² = e V₀</strong>। तीव्रता बदलने पर संतृप्त धारा बदलती है, पर <strong>निरोधी विभव V₀ नहीं बदलता!</strong></li>
+            </ul>
+            <div class="formula-box">K_max = e V₀ = ½ m v_max² &nbsp;|&nbsp; V₀ तीव्रता से स्वतंत्र है!</div>
+            <div class="en-note">Stopping potential (V₀) is the minimum negative collector potential that reduces photocurrent to zero: K_max = eV₀. Increasing intensity raises saturation current, but V₀ remains unchanged!</div>
+          </div>
+
+          <div class="box" data-subtopic="11.6 आवृत्ति का प्रभाव, देहली आवृत्ति (ν₀) तथा V₀ बनाम ν ग्राफ (Slope = h/e)" data-subtopic-id="c12_11_6">
+            <span class="box-tag">📈 3. आवृत्ति का प्रभाव व V₀–ν ग्राफ (NEET/Board #1!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>देहली आवृत्ति (Threshold Frequency, ν₀):</strong> वह न्यूनतम आवृत्ति जिससे कम आवृत्ति पर (कितनी भी तीव्रता हो!) कोई फोटोइलेक्ट्रॉन उत्सर्जित नहीं होता। इसी प्रकार अधिकतम तरंगदैर्घ्य को <strong>देहली तरंगदैर्घ्य (λ₀ = c/ν₀)</strong> कहते हैं।</li>
+              <li>आवृत्ति बढ़ाने पर (ν₃ &gt; ν₂ &gt; ν₁) निरोधी विभव रैखिक रूप से बढ़ता है (V₀₃ &gt; V₀₂ &gt; V₀₁), जबकि समान तीव्रता के लिए संतृप्त धारा समान रहती है।</li>
+              <li><strong>V₀ बनाम ν सरल रेखा ग्राफ:</strong> सभी धातुओं के लिए रेखाएँ <strong>समांतर</strong> होती हैं क्योंकि उनका ढाल <strong>Slope = tan θ = h / e = 4.14 × 10⁻¹⁵ V·s</strong> एक सार्वत्रिक नियतांक है! तथा y-अंतःखंड = <strong>−φ₀ / e</strong>।</li>
+            </ul>
+            <div class="tip-pill">🎯 <strong>NEET Trap:</strong> दो धातुओं A व B के V₀–ν ग्राफ हमेशा <strong>समांतर (Parallel)</strong> होंगे क्योंकि Slope = h/e धातु पर निर्भर नहीं करता!</div>
+            <div class="en-note">Threshold frequency ν₀ is the minimum cut-off frequency for emission. The V₀ vs ν plot is a straight line with universal slope h/e (parallel for all metals) and y-intercept −φ₀/e.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            (1) प्रकाश की तीव्रता दोगुनी करने पर (a) संतृप्त धारा तथा (b) निरोधी विभव पर क्या प्रभाव पड़ेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">(a) संतृप्त धारा दोगुनी हो जाएगी। (b) निरोधी विभव (V₀) अपरिवर्तित रहेगा क्योंकि वह केवल आवृत्ति व कार्यफलन पर निर्भर करता है।</div>
+            <br>(2) V₀ बनाम ν ग्राफ का ढाल (Slope) क्या दर्शाता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">ढाल = h / e (प्लांक नियतांक / इलेक्ट्रॉन आवेश) — जो सभी धातुओं के लिए समान (सार्वत्रिक नियतांक) है।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>📈 3D प्रकाश-विद्युत ग्राफ स्टूडियो (Interactive Graphs Lab)</h3>
+              <span class="sim-badge">3-in-1 Graphs</span>
+            </div>
+            <canvas id="c11p2" class="sim-canvas" height="275"></canvas>
+            <div class="preset-row">
+              <button class="pbtn active" id="p2mInt" onclick="setP2Mode('int',this)">💡 I vs V (तीव्रता)</button>
+              <button class="pbtn" id="p2mFreq" onclick="setP2Mode('freq',this)">🌈 I vs V (आवृत्ति)</button>
+              <button class="pbtn" id="p2mV0" onclick="setP2Mode('v0',this)">📐 V₀ vs ν (Slope=h/e)</button>
+              <button class="pbtn" id="p2PlayBtn" onclick="toggleP2Play()">⏸️ Pause</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl"><label>संग्राहक विभव V: <span id="p2VV">+1.5 V</span></label><input type="range" id="p2V" min="-3.5" max="4.0" step="0.1" value="1.5" oninput="drawP2(0)"></div>
+              <div class="ctrl"><label>आवृत्ति ν (×10¹⁴ Hz): <span id="p2FV">9.0</span></label><input type="range" id="p2F" min="4.0" max="15.0" step="0.2" value="9.0" oninput="drawP2(0)"></div>
+            </div>
+            <div class="readout" id="p2Out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: EINSTEIN'S PHOTOELECTRIC EQUATION ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: आइंस्टीन समीकरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: तरंग सिद्धांत की विफलता, आइंस्टीन का प्रकाश-विद्युत समीकरण (5-Mark) व मिलिकन सत्यापन</h2>
+        <div class="en-sub">Failure of Wave Theory • Einstein's Photoelectric Equation (K_max = hν − φ₀) • 1921 Nobel Prize</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1: hν = φ₀ + K_max ⇒ eV₀ = h(ν − ν₀) | ऊर्जा संरक्षण!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.7 प्रकाश-विद्युत प्रभाव समझाने में तरंग सिद्धांत की 3 विफलताएँ (3-Mark VVI)" data-subtopic-id="c12_11_7">
+            <span class="box-tag">❌ तरंग सिद्धांत की 3 विफलताएँ (Wave Theory Failed!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. गतिज ऊर्जा बनाम तीव्रता:</strong> तरंग सिद्धांत के अनुसार तीव्रता बढ़ाने से K_max बढ़नी चाहिए थी, परंतु प्रयोग में K_max तीव्रता से <strong>पूर्णतः स्वतंत्र</strong> निकली!</li>
+              <li><strong>2. देहली आवृत्ति (ν₀) का अस्तित्व:</strong> तरंग सिद्धांत कहता था कि किसी भी आवृत्ति का तीव्र प्रकाश इलेक्ट्रॉन निकाल देगा, जबकि ν &lt; ν₀ पर कोई उत्सर्जन नहीं होता।</li>
+              <li><strong>3. तात्क्षणिक उत्सर्जन (Zero Time Lag):</strong> तरंग ऊर्जा सभी इलेक्ट्रॉनों में बँटने से उत्सर्जन में घंटों लगने चाहिए थे, पर यह <strong>10⁻⁹ सेकंड</strong> से भी कम में हो जाता है!</li>
+            </ul>
+            <div class="en-note">Classical wave theory failed on 3 counts: (1) K_max is independent of intensity, (2) existence of threshold frequency ν₀, and (3) instantaneous emission (< 10⁻⁹ s) with no time lag.</div>
+          </div>
+
+          <div class="box" data-subtopic="11.8 आइंस्टीन का प्रकाश-विद्युत समीकरण (5-Mark #1 VVI) तथा चारों प्रायोगिक नियमों की व्याख्या" data-subtopic-id="c12_11_8">
+            <span class="box-tag">🏆 आइंस्टीन का प्रकाश-विद्युत समीकरण (1905 — 5-Mark #1!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>क्वांटम अवधारणा (ऊर्जा संरक्षण):</strong> प्रकाश <strong>फोटॉन (क्वांटा)</strong> के बंडलों के रूप में चलता है। एक फोटॉन (ऊर्जा E = hν) अपनी संपूर्ण ऊर्जा किसी एक इलेक्ट्रॉन को 1-से-1 टक्कर में दे देता है।</li>
+              <li>इस ऊर्जा का एक भाग कार्यफलन (φ₀) के रूप में इलेक्ट्रॉन को सतह तक लाने में व्यय होता है और शेष भाग इलेक्ट्रॉन की <strong>अधिकतम गतिज ऊर्जा (K_max)</strong> बन जाता है:</li>
+            </ul>
+            <div class="formula-box">hν = φ₀ + K_max &nbsp;⇒&nbsp; K_max = ½ m v_max² = hν − φ₀ = h(ν − ν₀)</div>
+            <div class="formula-box">eV₀ = hν − φ₀ &nbsp;⇒&nbsp; V₀ = (h/e)ν − (φ₀/e) &nbsp;[y = mx + c]</div>
+            <ul>
+              <li><strong>चारों नियमों की व्याख्या:</strong> (1) यदि ν &lt; ν₀ तो K_max ऋणात्मक (असंभव ⇒ उत्सर्जन नहीं); (2) K_max ∝ ν व तीव्रता से स्वतंत्र; (3) तीव्रता ↑ ⇒ फोटॉन संख्या ↑ ⇒ धारा ↑; (4) 1-से-1 टक्कर ⇒ तात्क्षणिक उत्सर्जन (&lt; 10⁻⁹ s)!</li>
+            </ul>
+            <div class="en-note">Einstein (1905) used energy conservation in 1-to-1 photon-electron collision: hν = φ₀ + K_max. Dividing by e gives V₀ = (h/e)ν − φ₀/e, neatly explaining all four experimental laws.</div>
+          </div>
+
+          <div class="box" data-subtopic="11.9 मिलिकन का सत्यापन (1916) तथा कार्यफलन से कम गतिज ऊर्जा वाले इलेक्ट्रॉन" data-subtopic-id="c12_11_9">
+            <span class="box-tag">🔬 मिलिकन का सत्यापन व अंदरूनी इलेक्ट्रॉन <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>मिलिकन (1916):</strong> विभिन्न क्षारीय धातुओं के लिए V₀ बनाम ν का सटीक ग्राफ खींचकर ढाल से <strong>h = 6.626 × 10⁻³⁴ J·s</strong> प्राप्त किया और आइंस्टीन समीकरण को 100% सत्य सिद्ध किया।</li>
+              <li><strong>शून्य से K_max तक परास:</strong> जो इलेक्ट्रॉन सतह के ठीक ऊपर होते हैं उन्हें K_max मिलती है; जो भीतर से टक्कर खाते हुए आते हैं उनकी गतिज ऊर्जा 0 से K_max के बीच कुछ भी हो सकती है।</li>
+            </ul>
+            <div class="tip-pill">⚡ <strong>Super Shortcut (NEET/Board):</strong> किसी फोटॉन की ऊर्जा eV में सीधे निकालें: <strong>E (eV) = 12400 / λ(Å) = 1240 / λ(nm)</strong>!</div>
+            <div class="en-note">Millikan verified Einstein's equation experimentally by measuring slope h/e and obtained h = 6.626×10⁻³⁴ J·s. Quick shortcut: E(eV) = 12400 / λ(Å).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            (1) आइंस्टीन का प्रकाश-विद्युत समीकरण किस संरक्षण नियम पर आधारित है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">यह पूर्णतः ऊर्जा संरक्षण के नियम (Law of Conservation of Energy) पर आधारित है: hν = φ₀ + K_max।</div>
+            <br>(2) 3100 Å तरंगदैर्घ्य के फोटॉन की ऊर्जा (eV में) कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">E = 12400 / 3100 = 4.0 eV!</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔋⚡ 3D ऊर्जा-कूप व आइंस्टीन फोटॉन लॉन्चर (Quantum Well Lab)</h3>
+              <span class="sim-badge">Click to Fire!</span>
+            </div>
+            <canvas id="c11p3" class="sim-canvas" height="275" onclick="fireP3Photon()" style="cursor:pointer" title="Click to fire photon!"></canvas>
+            <div class="preset-row">
+              <button class="pbtn active" onclick="fireP3Photon()">🚀 Fire Photon!</button>
+              <button class="pbtn" onclick="setP3Preset(620, 2.5)">🔴 Red (2.0 eV — Trap!)</button>
+              <button class="pbtn" onclick="setP3Preset(400, 2.14)">🟣 Violet (3.1 eV — Eject!)</button>
+              <button class="pbtn" onclick="setP3Preset(248, 3.0)">⚡ UV (5.0 eV — Fast!)</button>
+              <button class="pbtn" id="p3PlayBtn" onclick="toggleP3Play()">⏸️ Pause</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl"><label>फोटॉन λ: <span id="p3LamV">310 nm (4.00 eV)</span></label><input type="range" id="p3Lam" min="180" max="680" step="5" value="310" oninput="drawP3(0)"></div>
+              <div class="ctrl"><label>कार्यफलन φ₀: <span id="p3PhiV">2.14 eV</span></label><input type="range" id="p3Phi" min="1.5" max="5.7" step="0.05" value="2.14" oninput="drawP3(0)"></div>
+            </div>
+            <div class="readout" id="p3Out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: PHOTON PROPERTIES, RADIATION FORCE & PHOTOCELL ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: फोटॉन व फोटोसेल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: प्रकाश की कण प्रकृति — फोटॉन के गुणधर्म, विकिरण बल तथा प्रकाश-विद्युत सेल (Photocell)</h2>
+        <div class="en-sub">Particle Nature of Light • 6 Properties of Photon • Photon Flux &amp; Radiation Force • Photocell Applications</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: E = hν | p = h/λ = E/c | विराम द्रव्यमान m₀ = 0 | उदासीन (q = 0)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.10 फोटॉन की ऊर्जा, संवेग तथा गतिक द्रव्यमान (m = hν/c²)" data-subtopic-id="c12_11_10">
+            <span class="box-tag">✨ फोटॉन की ऊर्जा व संवेग (Photon Energy &amp; Momentum) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>कॉम्पटन प्रकीर्णन (1924) ने सिद्ध किया कि फोटॉन के पास केवल ऊर्जा ही नहीं, बल्कि निश्चित <strong>संवेग (Momentum)</strong> भी होता है।</li>
+              <li><strong>ऊर्जा:</strong> E = hν = hc / λ &nbsp; तथा &nbsp; <strong>संवेग:</strong> p = E / c = hν / c = h / λ।</li>
+              <li><strong>विराम बनाम गतिक द्रव्यमान:</strong> फोटॉन कभी विराम में नहीं रहता अतः इसका <strong>विराम द्रव्यमान m₀ = 0</strong>, जबकि इसका समतुल्य गतिक द्रव्यमान <strong>m = E / c² = h / (cλ)</strong> होता है।</li>
+            </ul>
+            <div class="formula-box">E = hν = hc / λ &nbsp;|&nbsp; p = h / λ = E / c &nbsp;|&nbsp; m₀ = 0</div>
+            <div class="en-note">A photon carries energy E = hν = hc/λ and momentum p = h/λ = E/c. Its rest mass m₀ is strictly zero, while its dynamic mass equivalent is m = h/(cλ).</div>
+          </div>
+
+          <div class="box" data-subtopic="11.11 फोटॉन के 6 प्रमुख गुणधर्म (2/3-Mark Most VVI)" data-subtopic-id="c12_11_11">
+            <span class="box-tag">📋 फोटॉन के 6 प्रमुख गुणधर्म (Properties of Photon) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. निर्वात में चाल:</strong> सभी फोटॉन निर्वात में समान चाल c = 3 × 10⁸ m/s से चलते हैं।</li>
+              <li><strong>2. विद्युत उदासीन (q = 0):</strong> ये विद्युत तथा चुंबकीय क्षेत्रों से <strong>विक्षेपित नहीं होते</strong>।</li>
+              <li><strong>3. माध्यम परिवर्तन:</strong> एक माध्यम से दूसरे माध्यम में जाने पर फोटॉन की <strong>आवृत्ति (ν) व ऊर्जा (E) नहीं बदलती</strong>, जबकि चाल (v) व तरंगदैर्घ्य (λ) बदल जाते हैं।</li>
+              <li><strong>4. तीव्रता का अर्थ:</strong> समान आवृत्ति के प्रकाश की तीव्रता बढ़ाने पर <strong>फोटॉनों की संख्या बढ़ती है</strong>, प्रत्येक फोटॉन की ऊर्जा वही रहती है।</li>
+              <li><strong>5. टक्कर नियम:</strong> फोटॉन-कण टक्कर में कुल ऊर्जा व संवेग संरक्षित रहते हैं, परंतु <strong>फोटॉनों की संख्या संरक्षित नहीं</strong> रहती (फोटॉन अवशोषित या नया उत्पन्न हो सकता है)।</li>
+            </ul>
+            <div class="en-note">Photons are electrically neutral (undeflected by E and B fields), travel at c in vacuum, keep frequency/energy constant across media, and conserve E and p (not photon count) in collisions.</div>
+          </div>
+
+          <div class="box" data-subtopic="11.12 फोटॉन संख्या प्रति सेकंड (N = Pλ/hc), विकिरण बल (F = P/c या 2P/c) तथा फोटोसेल के उपयोग" data-subtopic-id="c12_11_12">
+            <span class="box-tag">🚀 फोटॉन फ्लक्स, विकिरण बल व फोटोसेल (Photocell) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रति सेकंड फोटॉन संख्या (N):</strong> यदि शक्ति P (Watt) का स्रोत तरंगदैर्घ्य λ का प्रकाश दे: <strong>N = P / E = Pλ / hc</strong>।</li>
+              <li><strong>विकिरण बल (Radiation Force):</strong> पूर्ण अवशोषक सतह पर <strong>F = P / c</strong>, जबकि पूर्ण परावर्तक दर्पण पर संवेग परिवर्तन दोगुना होने से <strong>F = 2P / c</strong>!</li>
+              <li><strong>फोटोसेल (Electric Eye):</strong> प्रकाश ऊर्जा को सीधे विद्युत धारा में बदलता है — उपयोग: <strong>चोर अलार्म (Burglar Alarm)</strong>, स्वतः खुलने वाले दरवाज़े, सिनेमा साउंड ट्रैक, स्ट्रीट लाइट स्विच व वस्तु गिनती।</li>
+            </ul>
+            <div class="formula-box">N = Pλ / hc &nbsp;|&nbsp; F_abs = P / c &nbsp;|&nbsp; F_ref = 2P / c</div>
+            <div class="en-note">Photons emitted per second N = Pλ/hc. Radiation force is P/c on an absorber and 2P/c on a reflector. Photocells act as 'electric eyes' in burglar alarms, automatic doors, and counters.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            (1) क्या फोटॉन चुंबकीय क्षेत्र में विक्षेपित होता है? क्यों? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">नहीं, क्योंकि फोटॉन विद्युत रूप से पूर्णतः उदासीन (आवेश q = 0) होता है।</div>
+            <br>(2) 100 W का एक लाल बल्ब व 100 W का एक नीला बल्ब — प्रति सेकंड कौन अधिक फोटॉन उत्सर्जित करेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">लाल बल्ब! क्योंकि N = Pλ/hc ⇒ लाल प्रकाश की λ अधिक (ऊर्जा कम) होने से समान शक्ति हेतु अधिक फोटॉन निकलते हैं।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>💡🚀 3D लेज़र फोटॉन काउंटर व विकिरण बल लैब (Photon Flux Lab)</h3>
+              <span class="sim-badge">Live 3D Laser</span>
+            </div>
+            <canvas id="c11p4" class="sim-canvas" height="275"></canvas>
+            <div class="preset-row">
+              <button class="pbtn active" id="p4mAbs" onclick="setP4Surf('abs',this)">⬛ Absorber (P/c)</button>
+              <button class="pbtn" id="p4mRef" onclick="setP4Surf('ref',this)">🪞 Mirror (2P/c!)</button>
+              <button class="pbtn" id="p4mAlarm" onclick="setP4Surf('alarm',this)">🚨 Photocell Alarm</button>
+              <button class="pbtn" id="p4BlockBtn" onclick="toggleP4Block()" style="display:none">🖐️ Block Beam!</button>
+              <button class="pbtn" id="p4PlayBtn" onclick="toggleP4Play()">⏸️ Pause</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl"><label>लेज़र शक्ति P: <span id="p4PV">50 mW</span></label><input type="range" id="p4P" min="5" max="100" step="5" value="50" oninput="drawP4(0)"></div>
+              <div class="ctrl"><label>तरंगदैर्घ्य λ: <span id="p4LamV">532 nm</span></label><input type="range" id="p4Lam" min="250" max="680" step="2" value="532" oninput="drawP4(0)"></div>
+            </div>
+            <div class="readout" id="p4Out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: de BROGLIE MATTER WAVES & BOHR QUANTIZATION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: दे-ब्रॉगली तरंगें">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: दे-ब्रॉगली की द्रव्य तरंगें (Matter Waves), इलेक्ट्रॉन शॉर्टकट तथा बोर क्वांटमीकरण</h2>
+        <div class="en-sub">de Broglie Wavelength λ = h/p • Electron Shortcut 12.27/√V Å • Thermal Neutron • 2πr = nλ Proof</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: λ = h/mv = h/√(2mK) | λ_e = 12.27 / √V Å | 2πr = nλ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.13 दे-ब्रॉगली परिकल्पना (1924): द्रव्य तरंगदैर्घ्य λ = h/p = h/mv = h/√(2mK) (5-Mark)" data-subtopic-id="c12_11_13">
+            <span class="box-tag">🌊 दे-ब्रॉगली परिकल्पना (de Broglie Hypothesis — 1924) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रकृति में सममिति (Symmetry):</strong> लुई दे-ब्रॉगली ने कहा — यदि विकिरण (तरंग) कण की तरह व्यवहार कर सकता है, तो गतिमान द्रव्य कण (इलेक्ट्रॉन, प्रोटॉन, गेंद) भी <strong>तरंग (Matter Wave)</strong> की तरह व्यवहार करेंगे!</li>
+              <li><strong>द्रव्य तरंगदैर्घ्य सूत्र:</strong> गतिमान कण (द्रव्यमान m, वेग v, गतिज ऊर्जा K = p²/2m) से संबद्ध दे-ब्रॉगली तरंगदैर्घ्य:</li>
+            </ul>
+            <div class="formula-box">λ = h / p = h / mv = h / √(2mK)</div>
+            <ul>
+              <li><strong>महत्वपूर्ण तथ्य:</strong> द्रव्य तरंगें <strong>विद्युत चुंबकीय नहीं</strong> होतीं; ये आवेशित व उदासीन (न्यूट्रॉन) दोनों कणों के साथ जुड़ी होती हैं। भारी वस्तुओं (जैसे क्रिकेट गेंद) में m बड़ा होने से λ ≈ 10⁻³⁴ m अत्यंत सूक्ष्म होती है, अतः दिखाई नहीं देती।</li>
+            </ul>
+            <div class="en-note">de Broglie proposed every moving particle has an associated matter wave of wavelength λ = h/p = h/mv = h/√(2mK). Matter waves are non-EM and exist even for neutral particles like neutrons.</div>
+          </div>
+
+          <div class="box" data-subtopic="11.14 V विभवांतर से त्वरित आवेशित कण की दे-ब्रॉगली तरंगदैर्घ्य तथा इलेक्ट्रॉन हेतु λ_e = 12.27/√V Å" data-subtopic-id="c12_11_14">
+            <span class="box-tag">⚡ आवेशित कण व इलेक्ट्रॉन का गोल्डन सूत्र (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>यदि आवेश q व द्रव्यमान m का कण विराम से V वोल्ट विभवांतर द्वारा त्वरित हो, तो K = qV:</li>
+            </ul>
+            <div class="formula-box">λ = h / √(2mqV) &nbsp;⇒&nbsp; इलेक्ट्रॉन हेतु: λ_e = 12.27 / √V Å = 1.227 / √V nm</div>
+            <div class="visual-strip">
+              <div class="v-card"><strong>⚡ इलेक्ट्रॉन (e⁻)</strong>λ_e = 12.27 / √V Å</div>
+              <div class="v-card"><strong>➕ प्रोटॉन (p⁺)</strong>λ_p = 0.286 / √V Å</div>
+              <div class="v-card"><strong>⚛️ अल्फा (α²⁺)</strong>λ_α = 0.101 / √V Å</div>
+            </div>
+            <div class="tip-pill">🏆 <strong>NEET Super-Shortcut (समान V पर):</strong> λ_p : λ_d : λ_α = 1 : 1/√2 : 1/(2√2) = <strong>2√2 : 2 : 1</strong>!</div>
+            <div class="en-note">For a particle of charge q and mass m accelerated through V volts, λ = h/√(2mqV). For an electron, λ_e = 12.27/√V Å (1.227/√V nm).</div>
+          </div>
+
+          <div class="box" data-subtopic="11.15 तापीय न्यूट्रॉन तरंगदैर्घ्य तथा बोर के कोणीय संवेग क्वांटमीकरण (2πr = nλ) की दे-ब्रॉगली व्याख्या" data-subtopic-id="c12_11_15">
+            <span class="box-tag">⚛️ तापीय न्यूट्रॉन व बोर कक्षा अप्रगामी तरंग (2πr = nλ) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>तापीय न्यूट्रॉन (Thermal Neutron):</strong> परम ताप T पर औसत गतिज ऊर्जा K = (3/2)k_B T ⇒ <strong>λ = h / √(3 m k_B T)</strong> (λ ∝ 1/√T)।</li>
+              <li><strong>बोर द्वितीय अभिगृहीत की व्याख्या (3-Mark VVI):</strong> स्थायी कक्षा में इलेक्ट्रॉन अप्रगामी तरंग (Standing Wave) बनाता है, अतः कक्षा की परिधि तरंगदैर्घ्य का पूर्ण गुणज होनी चाहिए:</li>
+            </ul>
+            <div class="formula-box">2πr = nλ = n(h / mv) &nbsp;⇒&nbsp; L = mvr = n (h / 2π)</div>
+            <div class="en-note">Thermal neutrons have λ = h/√(3mk_BT). For a stable Bohr orbit, electron waves form closed standing waves: 2πr = nλ, directly deriving Bohr's quantization rule L = mvr = nh/2π!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            (1) 100 वोल्ट विभवांतर से त्वरित इलेक्ट्रॉन की दे-ब्रॉगली तरंगदैर्घ्य कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">λ_e = 12.27 / √100 = 12.27 / 10 = 1.227 Å (या 0.1227 nm)।</div>
+            <br>(2) यदि किसी कण की गतिज ऊर्जा 4 गुना कर दी जाए, तो उसकी दे-ब्रॉगली तरंगदैर्घ्य कितनी हो जाएगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">आधी (λ/2)! क्योंकि λ ∝ 1/√K ⇒ 1/√4 = 1/2।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🌊⚛️ 3D बोर अप्रगामी तरंग व दे-ब्रॉगली त्वरक (3D Matter Wave Lab)</h3>
+              <span class="sim-badge">3D Tilt + Live</span>
+            </div>
+            <canvas id="c11p5" class="sim-canvas" height="275"></canvas>
+            <div class="preset-row">
+              <button class="pbtn active" id="p5mBohr" onclick="setP5Mode('bohr',this)">⚛️ 3D Bohr (2πr=nλ)</button>
+              <button class="pbtn" id="p5mFrac" onclick="setP5Mode('frac',this)">💥 n=3.5 (अस्थायी!)</button>
+              <button class="pbtn" id="p5mAcc" onclick="setP5Mode('acc',this)">⚡ e⁻/p⁺/α²⁺ त्वरक</button>
+              <button class="pbtn" id="p5PlayBtn" onclick="toggleP5Play()">⏸️ Pause</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl"><label>कक्षा संख्या n / विभव V: <span id="p5NV">n = 4</span></label><input type="range" id="p5N" min="1" max="6" step="1" value="4" oninput="drawP5(0)"></div>
+              <div class="ctrl"><label>3D कैमरा झुकाव / V (Volt): <span id="p5TiltV">42°</span></label><input type="range" id="p5Tilt" min="15" max="75" step="1" value="42" oninput="drawP5(0)"></div>
+            </div>
+            <div class="readout" id="p5Out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: DAVISSON-GERMER EXPERIMENT & ELECTRON MICROSCOPE ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: डेविसन–जर्मर प्रयोग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: डेविसन–जर्मर प्रयोग (1927), इलेक्ट्रॉन विवर्तन, अनिश्चितता सिद्धांत व ग्राफ संकलन</h2>
+        <div class="en-sub">Davisson–Germer Experiment (54 V, 50°, 1.65 Å) • Electron Microscope • Master Dual-Nature Graphs</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: 54 V + φ = 50° (Ni क्रिस्टल) ⇒ λ_exp = 1.65 Å ≈ λ_th = 1.67 Å</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="11.16 डेविसन तथा जर्मर प्रयोग (1927): व्यवस्था, 54 V व 50° शिखर तथा ब्रैग नियम सत्यापन" data-subtopic-id="c12_11_16">
+            <span class="box-tag">🎯 डेविसन–जर्मर प्रयोग (इलेक्ट्रॉन की तरंग प्रकृति का प्रमाण!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>उद्देश्य:</strong> गतिमान इलेक्ट्रॉनों के <strong>विवर्तन (Diffraction)</strong> द्वारा दे-ब्रॉगली की द्रव्य-तरंग परिकल्पना का सीधा प्रयोगात्मक सत्यापन करना।</li>
+              <li><strong>व्यवस्था:</strong> इलेक्ट्रॉन गन (44 V से 68 V त्वरित पुंज) → निकेल (Ni) क्रिस्टल लक्ष्य → वृत्ताकार पैमाने पर घूमने वाला चल संसूचक (Movable Detector / Faraday Cylinder)।</li>
+              <li><strong>प्रमुख प्रेक्षण (Board #1 VVI):</strong> ठीक <strong>V = 54 वोल्ट</strong> तथा प्रकीर्णन कोण <strong>φ = 50°</strong> पर विवर्तित इलेक्ट्रॉनों की तीव्रता में एक तीव्र शिखर (Sharp Bump) मिला!</li>
+              <li><strong>सटीक मिलान:</strong> निकेल क्रिस्टल (D = 0.91 Å, ब्रैग कोण θ = (180°−50°)/2 = 65°) से <strong>λ_exp = 2d sin θ = 1.65 Å</strong> तथा दे-ब्रॉगली सूत्र <strong>12.27/√54 = 1.67 Å</strong> — शानदार पुष्टि!</li>
+            </ul>
+            <div class="formula-box">V = 54 V, φ = 50° (Ni) &nbsp;⇒&nbsp; λ_exp = 1.65 Å ≈ λ_deBroglie = 1.67 Å</div>
+            <div class="en-note">Davisson and Germer (1927) diffracted an electron beam off a Nickel crystal. A sharp intensity peak occurred at V = 54 V and scattering angle φ = 50°, giving λ = 1.65 Å matching de Broglie's 1.67 Å!</div>
+          </div>
+
+          <div class="box" data-subtopic="11.17 इलेक्ट्रॉन सूक्ष्मदर्शी की उच्च विभेदन क्षमता तथा हाइजेनबर्ग का अनिश्चितता सिद्धांत" data-subtopic-id="c12_11_17">
+            <span class="box-tag">🔬 इलेक्ट्रॉन सूक्ष्मदर्शी व अनिश्चितता सिद्धांत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>इलेक्ट्रॉन सूक्ष्मदर्शी (Electron Microscope):</strong> इलेक्ट्रॉन की दे-ब्रॉगली तरंगदैर्घ्य (~0.05 Å, 60 kV पर) दृश्य प्रकाश (~5000 Å) से <strong>1 लाख गुना छोटी</strong> होती है, अतः इसकी विभेदन क्षमता (Resolving Power ∝ 1/λ) प्रकाश सूक्ष्मदर्शी से लाख गुना अधिक होती है!</li>
+              <li><strong>हाइजेनबर्ग अनिश्चितता सिद्धांत:</strong> किसी सूक्ष्म कण की स्थिति (Δx) तथा संवेग (Δp) दोनों का एक साथ 100% यथार्थ मापन असंभव है: <strong>Δx · Δp ≥ h / 4π</strong>।</li>
+            </ul>
+            <div class="en-note">Electron microscopes achieve ~10⁵× better resolution than optical microscopes because electron de Broglie wavelength is ~10⁵ times smaller than visible light. Heisenberg principle: Δx·Δp ≥ h/4π.</div>
+          </div>
+
+          <div class="box" data-subtopic="11.18 द्वैत प्रकृति के सभी प्रमुख बोर्ड व NEET ग्राफ (λ–p, λ–1/√V, K_max–ν)" data-subtopic-id="c12_11_18">
+            <span class="box-tag">📊 सभी मास्टर ग्राफ (One-Glance Graph Table) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>ग्राफ (Y vs X)</th><th>आकार (Shape)</th><th>ढाल / विशेष बिंदु</th></tr>
+              <tr><td><strong>λ बनाम p</strong> (या √K)</td><td>आयताकार अतिपरवलय (Hyperbola)</td><td>λ = h/p (व्युत्क्रमानुपाती)</td></tr>
+              <tr><td><strong>λ बनाम 1/√V</strong></td><td>मूल बिंदु से सीधी रेखा</td><td>ढाल = h/√(2mq) (कम m ⇒ अधिक ढाल!)</td></tr>
+              <tr><td><strong>K_max बनाम ν</strong></td><td>धनात्मक ढाल सीधी रेखा</td><td>ढाल = h (सार्वत्रिक!), y-अंतःखंड = −φ₀</td></tr>
+              <tr><td><strong>V₀ बनाम ν</strong></td><td>समांतर सीधी रेखाएँ</td><td>ढाल = h/e, x-अंतःखंड = ν₀</td></tr>
+            </table>
+            <div class="en-note">Key graphs: λ vs p is a rectangular hyperbola; λ vs 1/√V is a straight line through origin (lighter particle has steeper slope); K_max vs ν has slope h; V₀ vs ν has slope h/e.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            (1) डेविसन–जर्मर प्रयोग किस गुण की पुष्टि करता है तथा शिखर किस वोल्टेज व कोण पर प्राप्त होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">इलेक्ट्रॉन की तरंग प्रकृति (विवर्तन) की पुष्टि करता है; तीव्र शिखर V = 54 V और प्रकीर्णन कोण φ = 50° पर मिलता है।</div>
+            <br>(2) दो कणों A व B के लिए λ बनाम 1/√V ग्राफ में A की रेखा अधिक खड़ी (steeper) है — कौन-सा कण हल्का है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button><div class="hw-ans-box">कण A हल्का है! क्योंकि ढाल = h/√(2mq) ∝ 1/√m (कम द्रव्यमान ⇒ अधिक ढाल)।</div>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🎯🔬 3D डेविसन–जर्मर इलेक्ट्रॉन विवर्तन कक्ष (Diffraction Lab)</h3>
+              <span class="sim-badge">54 V • 50° Peak</span>
+            </div>
+            <canvas id="c11p6" class="sim-canvas" height="275"></canvas>
+            <div class="preset-row">
+              <button class="pbtn active" onclick="snapP6Peak()">🎯 Snap 54V • 50° Peak!</button>
+              <button class="pbtn" onclick="setP6Preset(44, 50)">⬇️ 44 V (कमज़ोर)</button>
+              <button class="pbtn" onclick="setP6Preset(68, 50)">⬆️ 68 V (कमज़ोर)</button>
+              <button class="pbtn" id="p6PlayBtn" onclick="toggleP6Play()">⏸️ Pause</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl"><label>त्वरक विभव V: <span id="p6VV">54 V</span></label><input type="range" id="p6V" min="40" max="68" step="1" value="54" oninput="drawP6(0)"></div>
+              <div class="ctrl"><label>संसूचक कोण φ: <span id="p6AngV">50°</span></label><input type="range" id="p6Ang" min="20" max="85" step="1" value="50" oninput="drawP6(0)"></div>
+            </div>
+            <div class="readout" id="p6Out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: ⚡ Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: संपूर्ण अध्याय One-Page Quick Revision — सूत्र, NEET ट्रैप्स व रैपिड-फ़ायर वाइवा</h2>
+        <div class="en-sub">All Master Formulas • 6 Golden Board/NEET Traps • Rapid-Fire 1-Liners</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="tbtn" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. संपूर्ण फॉर्मूला मैट्रिक्स</h3>
+          <ul>
+            <li><strong>कार्यफलन व ऊर्जा:</strong> φ₀ = hν₀ = hc / λ₀ &nbsp;|&nbsp; 1 eV = 1.6 × 10⁻¹⁹ J</li>
+            <li><strong>आइंस्टीन समीकरण:</strong> K_max = eV₀ = hν − φ₀ = h(ν − ν₀)</li>
+            <li><strong>eV शॉर्टकट:</strong> E (eV) = 12400 / λ(Å) = 1240 / λ(nm)</li>
+            <li><strong>फोटॉन संवेग व संख्या:</strong> p = h / λ = E / c &nbsp;|&nbsp; N = Pλ / hc</li>
+            <li><strong>विकिरण बल:</strong> F = P / c (अवशोषक) &nbsp;|&nbsp; F = 2P / c (दर्पण)</li>
+            <li><strong>दे-ब्रॉगली:</strong> λ = h / p = h / √(2mK) = h / √(2mqV)</li>
+            <li><strong>इलेक्ट्रॉन शॉर्टकट:</strong> λ_e = 12.27 / √V Å = 1.227 / √V nm</li>
+            <li><strong>तापीय न्यूट्रॉन:</strong> λ = h / √(3 m k_B T) &nbsp;|&nbsp; बोर: 2πr = nλ</li>
+          </ul>
+        </div>
+
+        <div class="rev-card amber">
+          <h3>⚠️ 2. 6 गोल्डन बोर्ड / NEET ट्रैप्स</h3>
+          <ul>
+            <li><strong>Trap 1:</strong> तीव्रता बढ़ाने से केवल <strong>धारा (I)</strong> बढ़ती है — <strong>K_max व V₀ कभी नहीं बदलते!</strong></li>
+            <li><strong>Trap 2:</strong> V₀ vs ν ग्राफ की ढाल <strong>h / e</strong> सभी धातुओं के लिए समान (समांतर रेखाएँ) होती है; K_max vs ν की ढाल केवल <strong>h</strong> है।</li>
+            <li><strong>Trap 3:</strong> फोटॉन का <strong>विराम द्रव्यमान m₀ = 0</strong> तथा आवेश <strong>q = 0</strong> (विद्युत/चुंबकीय क्षेत्र में अविचलित)।</li>
+            <li><strong>Trap 4:</strong> यदि <strong>λ आधी</strong> कर दें, तो K_max दोगुनी से <strong>अधिक</strong> हो जाती है (क्योंकि K_max = hc/λ − φ₀)!</li>
+            <li><strong>Trap 5:</strong> समान विभव V पर <strong>λ_p : λ_d : λ_α = 2√2 : 2 : 1</strong>; समान गतिज ऊर्जा K पर <strong>λ_p : λ_α = 2 : 1</strong>!</li>
+            <li><strong>Trap 6:</strong> डेविसन–जर्मर शिखर ठीक <strong>54 V</strong> व <strong>50°</strong> पर (1.65 Å ≈ 1.67 Å) प्राप्त होता है।</li>
+          </ul>
+        </div>
+
+        <div class="rev-card purple">
+          <h3>⚡ 3. रैपिड-फ़ायर वाइवा (1-Liners)</h3>
+          <ul>
+            <li><strong>सबसे कम φ₀ वाली धातु?</strong> → सीज़ियम (Cs, 2.14 eV)।</li>
+            <li><strong>प्लांक नियतांक h का SI मात्रक व विमा?</strong> → J·s (या N·m·s) तथा <strong>[M L² T⁻¹]</strong> (कोणीय संवेग के समान!)।</li>
+            <li><strong>100 V पर इलेक्ट्रॉन की λ?</strong> → 12.27 / 10 = <strong>1.227 Å</strong>।</li>
+            <li><strong>फोटॉन माध्यम बदलने पर क्या नियत रहता है?</strong> → आवृत्ति (ν) व ऊर्जा (E)।</li>
+            <li><strong>आइंस्टीन को 1921 नोबेल किसके लिए मिला?</strong> → प्रकाश-विद्युत प्रभाव के नियम हेतु!</li>
+            <li><strong>प्रकाश-विद्युत उत्सर्जन में समय विलंब?</strong> → शून्य (&lt; 10⁻⁹ s, तात्क्षणिक)।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT + NEET NUMERICALS + 3D RATIO LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: 🧮 Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 महत्वपूर्ण हल किए गए NCERT + NEET Numericals तथा 3D कण अनुपात लैब</h2>
+        <div class="en-sub">6 Step-by-Step Solved Numericals + Interactive 3D e⁻/p⁺/d⁺/α²⁺ de Broglie Ratio Comparator</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल देखें</button>
+        <button class="tbtn" onclick="toggleAllQa(this,false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:var(--cyan);margin-bottom:6px;">⚖️🔬 3D कण दे-ब्रॉगली अनुपात तुलना (e⁻ / p⁺ / d⁺ / α²⁺ Lab)</h3>
+          <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:8px;">NEET का सबसे फेवरेट प्रश्न! नीचे समान राशि चुनें और तुरंत चारों कणों की 3D द्रव्य तरंगों व सटीक अनुपात की तुलना देखें:</p>
+          <div class="preset-row">
+            <button class="pbtn active" id="p8mV" onclick="setP8Cond('V',this)">⚡ Same V (1/√mq)</button>
+            <button class="pbtn" id="p8mK" onclick="setP8Cond('K',this)">🔥 Same K (1/√m)</button>
+            <button class="pbtn" id="p8mP" onclick="setP8Cond('p',this)">🎯 Same p (1:1:1!)</button>
+            <button class="pbtn" id="p8mVel" onclick="setP8Cond('v',this)">🏎️ Same v (1/m)</button>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl"><label>त्वरक विभव / ऊर्जा स्केल: <span id="p8ValV">100 V</span></label><input type="range" id="p8Val" min="25" max="400" step="25" value="100" oninput="drawP8()"></div>
+          </div>
+          <div class="readout" id="p8Out"></div>
+        </div>
+        <canvas id="c11p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1. [NCERT Ex 11.1] एक 9.42 mW शक्ति का He-Ne लेज़र 632.8 nm तरंगदैर्घ्य का प्रकाश उत्सर्जित करता है। (a) प्रत्येक फोटॉन की ऊर्जा व संवेग, तथा (b) प्रति सेकंड उत्सर्जित फोटॉनों की संख्या ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>दिया है:</strong> P = 9.42 × 10⁻³ W, λ = 632.8 × 10⁻⁹ m।<br>
+            (a) E = hc / λ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (632.8 × 10⁻⁹) = <strong>3.14 × 10⁻¹⁹ J = 1.96 eV</strong>।<br>
+            संवेग p = h / λ = 6.63 × 10⁻³⁴ / 632.8 × 10⁻⁹ = <strong>1.05 × 10⁻²⁷ kg·m/s</strong>।<br>
+            (b) फोटॉन संख्या N = P / E = (9.42 × 10⁻³) / (3.14 × 10⁻¹⁹) = <strong>3 × 10¹⁶ फोटॉन/सेकंड</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2. [NCERT Ex 11.2 — Board #1] सीज़ियम धातु का कार्यफलन 2.14 eV है। जब 6 × 10¹⁴ Hz आवृत्ति का प्रकाश इस पर आपतित होता है, तो (a) K_max (eV में), (b) निरोधी विभव V₀ तथा (c) अधिकतम चाल v_max ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>आपतित फोटॉन ऊर्जा:</strong> E = hν = 6.63 × 10⁻³⁴ × 6 × 10¹⁴ = 3.978 × 10⁻¹⁹ J = 3.978 / 1.6 = <strong>2.486 eV</strong>।<br>
+            (a) K_max = E − φ₀ = 2.486 − 2.14 = <strong>0.346 eV</strong> (≈ 0.34 eV)।<br>
+            (b) निरोधी विभव V₀ = K_max / e = <strong>0.346 V</strong>।<br>
+            (c) v_max = √(2 K_max / m) = √(2 × 0.346 × 1.6 × 10⁻¹⁹ / 9.1 × 10⁻³¹) = <strong>3.49 × 10⁵ m/s</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3. [NCERT Ex 11.5 — Board VVI] 56 V तथा 100 V विभवांतर से त्वरित इलेक्ट्रॉनों से संबद्ध दे-ब्रॉगली तरंगदैर्घ्य (Å में) तथा 56 V पर इलेक्ट्रॉन का संवेग ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>गोल्डन सूत्र:</strong> λ_e = 12.27 / √V Å।<br>
+            • V = 56 V पर: λ₁ = 12.27 / √56 = 12.27 / 7.483 = <strong>1.64 Å = 0.164 nm</strong>।<br>
+            संवेग p = h / λ₁ = 6.63 × 10⁻³⁴ / (1.64 × 10⁻¹⁰) = <strong>4.04 × 10⁻²⁴ kg·m/s</strong>।<br>
+            • V = 100 V पर: λ₂ = 12.27 / √100 = <strong>1.227 Å = 0.1227 nm</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4. [NEET Classic] एक प्रोटॉन (p⁺) तथा एक अल्फा कण (α²⁺) समान विभवांतर V से त्वरित किए जाते हैं। उनकी दे-ब्रॉगली तरंगदैर्घ्यों का अनुपात (λ_p : λ_α) ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>सूत्र:</strong> λ = h / √(2 m q V) ⇒ समान V के लिए <strong>λ ∝ 1 / √(m q)</strong>।<br>
+            हम जानते हैं: m_α = 4 m_p तथा q_α = 2 q_p।<br>
+            अतः λ_p / λ_α = √((m_α q_α) / (m_p q_p)) = √(4 × 2) = √8 = <strong>2√2 : 1</strong> ✅<br>
+            <em>(नोट: यदि समान गतिज ऊर्जा K दी होती, तो λ_p / λ_α = √(m_α / m_p) = 2 : 1 होता!)</em>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5. [NEET Super-VVI] 3100 Å तरंगदैर्घ्य का पराबैंगनी प्रकाश 2.5 eV कार्यफलन वाली धातु पर पड़ता है। उत्सर्जित सर्वाधिक तेज़ इलेक्ट्रॉन की दे-ब्रॉगली तरंगदैर्घ्य कितनी होगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>Step 1 (फोटॉन ऊर्जा):</strong> E = 12400 / λ(Å) = 12400 / 3100 = <strong>4.0 eV</strong>।<br>
+            <strong>Step 2 (आइंस्टीन समीकरण):</strong> K_max = E − φ₀ = 4.0 − 2.5 = <strong>1.5 eV</strong> ⇒ संगत विभव V₀ = 1.5 V।<br>
+            <strong>Step 3 (दे-ब्रॉगली तरंगदैर्घ्य):</strong> λ_min = 12.27 / √1.5 = 12.27 / 1.225 = <strong>10.02 Å ≈ 1.0 nm</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6. [NCERT Ex 11.16] किसी धातु की देहली आवृत्ति ν₀ = 3.3 × 10¹⁴ Hz है। यदि 8.2 × 10¹⁴ Hz आवृत्ति का प्रकाश धातु पर डाला जाए, तो प्रकाश-विद्युत उत्सर्जन के लिए अंतक (निरोधी) वोल्टता V₀ ज्ञात करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>सूत्र:</strong> e V₀ = h (ν − ν₀) ⇒ V₀ = (h / e)(ν − ν₀)।<br>
+            ν − ν₀ = (8.2 − 3.3) × 10¹⁴ = 4.9 × 10¹⁴ Hz।<br>
+            V₀ = (6.63 × 10⁻³⁴ × 4.9 × 10¹⁴) / (1.6 × 10⁻¹⁹) = 32.49 / 16 = <strong>2.03 V</strong> ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: 📝 Board 5-Mark">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark दीर्घ उत्तरीय प्रमाण व महत्वपूर्ण Viva Q&amp;A</h2>
+        <div class="en-sub">Board 5-Mark Derivations • Conceptual Short Answers • Viva Checklist</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल देखें</button>
+        <button class="tbtn" onclick="toggleAllQa(this,false)">🙈 सभी छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Board Q&amp;A लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1. [Bihar Board 5-Mark #1 Most VVI] आइंस्टीन का प्रकाश-विद्युत समीकरण स्थापित करें तथा इसके आधार पर प्रकाश-विद्युत उत्सर्जन के चारों नियमों की व्याख्या करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. क्वांटम सिद्धांत:</strong> प्रकाश E = hν ऊर्जा के फोटॉनों से बना है। एक फोटॉन अपनी पूरी ऊर्जा धातु के एक इलेक्ट्रॉन को देता है।<br>
+            <strong>2. ऊर्जा संरक्षण समीकरण:</strong> hν = φ₀ + K_max ⇒ <strong>K_max = ½ m v_max² = hν − φ₀ = h(ν − ν₀)</strong>।<br>
+            <strong>3. व्याख्या:</strong> (i) ν &lt; ν₀ पर K_max ऋणात्मक (असंभव ⇒ उत्सर्जन नहीं); (ii) K_max केवल ν पर निर्भर, तीव्रता से स्वतंत्र; (iii) तीव्रता ↑ ⇒ फोटॉन संख्या ↑ ⇒ धारा ↑; (iv) 1-से-1 टक्कर ⇒ तात्क्षणिक उत्सर्जन (&lt; 10⁻⁹ s)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2. [Bihar Board 5-Mark VVI] दे-ब्रॉगली तरंगदैर्घ्य क्या है? सिद्ध करें कि V वोल्ट विभवांतर से त्वरित इलेक्ट्रॉन की दे-ब्रॉगली तरंगदैर्घ्य λ = 12.27 / √V Å होती है।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. व्युत्पत्ति:</strong> फोटॉन हेतु E = hν = hc/λ तथा आइंस्टीन से E = mc² ⇒ mc = h/λ ⇒ <strong>λ = h / p</strong>। यही नियम गतिमान द्रव्य कण (p = mv) पर लागू करने पर λ = h/mv = h/√(2mK)।<br>
+            <strong>2. इलेक्ट्रॉन हेतु:</strong> K = eV रखने पर λ = h / √(2 m e V)।<br>
+            h = 6.626×10⁻³⁴, m = 9.11×10⁻³¹, e = 1.6×10⁻¹⁹ रखने पर: <strong>λ_e = 12.27 / √V Å = 1.227 / √V nm</strong> सिद्ध ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3. [Bihar Board 2/3-Mark Most VVI] (a) कार्यफलन (φ₀), (b) देहली आवृत्ति (ν₀), और (c) निरोधी विभव (V₀) को परिभाषित करें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>(a) कार्यफलन (φ₀):</strong> धातु की सतह से एक मुक्त इलेक्ट्रॉन बाहर निकालने की न्यूनतम ऊर्जा (φ₀ = hν₀, मात्रक eV)।<br>
+            <strong>(b) देहली आवृत्ति (ν₀):</strong> आपतित प्रकाश की वह न्यूनतम आवृत्ति जिससे कम आवृत्ति पर धातु से कोई फोटोइलेक्ट्रॉन नहीं निकलता।<br>
+            <strong>(c) निरोधी विभव (V₀):</strong> संग्राहक प्लेट का वह न्यूनतम ऋणात्मक विभव जिस पर प्रकाश-विद्युत धारा शून्य हो जाए (eV₀ = K_max)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4. [Bihar Board 3-Mark VVI] प्रकाश का तरंग सिद्धांत प्रकाश-विद्युत प्रभाव की व्याख्या करने में क्यों विफल रहा? तीन कारण लिखें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (1) तरंग सिद्धांत के अनुसार तीव्रता बढ़ाने पर इलेक्ट्रॉनों की K_max बढ़नी चाहिए थी, पर प्रयोग में K_max तीव्रता से स्वतंत्र पाई गई।<br>
+            (2) तरंग सिद्धांत देहली आवृत्ति (ν₀) के अस्तित्व की व्याख्या नहीं कर सका।<br>
+            (3) तरंग ऊर्जा सतत रूप से सभी इलेक्ट्रॉनों में बँटने से उत्सर्जन में घंटों का समय विलंब होना चाहिए था, पर प्रयोग में यह तात्क्षणिक (&lt; 10⁻⁹ s) होता है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5. [Bihar Board 2-Mark Most VVI] फोटॉन के कोई चार प्रमुख गुणधर्म लिखें।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (1) प्रत्येक फोटॉन की ऊर्जा E = hν व संवेग p = h/λ होता है।<br>
+            (2) फोटॉन का विराम द्रव्यमान शून्य (m₀ = 0) होता है।<br>
+            (3) फोटॉन विद्युत उदासीन होते हैं, अतः विद्युत व चुंबकीय क्षेत्रों से विक्षेपित नहीं होते।<br>
+            (4) निर्वात में सभी फोटॉन प्रकाश की चाल c = 3 × 10⁸ m/s से चलते हैं।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6. [Viva / Conceptual 2-Mark] (a) हमें दैनिक जीवन में चलती हुई क्रिकेट गेंद की तरंग प्रकृति क्यों नहीं दिखाई देती? (b) इलेक्ट्रॉन सूक्ष्मदर्शी प्रकाश सूक्ष्मदर्शी से बेहतर क्यों है?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>(a)</strong> क्रिकेट गेंद का द्रव्यमान (m ≈ 0.15 kg) बहुत बड़ा तथा h = 6.63 × 10⁻³⁴ अत्यंत सूक्ष्म है, अतः λ = h/mv ≈ 10⁻³⁴ m इतनी छोटी होती है कि इसका विवर्तन प्रेक्षित नहीं किया जा सकता।<br>
+            <strong>(b)</strong> त्वरित इलेक्ट्रॉन की दे-ब्रॉगली तरंगदैर्घ्य (~0.05 Å) दृश्य प्रकाश (~5000 Å) से लगभग 1 लाख गुना छोटी होती है, जिससे इसकी विभेदन क्षमता (∝ 1/λ) अत्यंत उच्च होती है!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 🎯 10-MCQ Quiz">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ महा-क्विज़ (Poll Mode &amp; Timer Enabled!)</h2>
+        <div class="en-sub">10 High-Yield PYQs with Instant Explanations &amp; Smart Class Poll Mode</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर शुरू करेंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch11Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottombar">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch11_dualnature_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  // ===================== WEBAUDIO SFX ENGINE =====================
+  let dnAC = null;
+  function playDnSfx(type) {
+    try {
+      if (!dnAC) dnAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (dnAC.state === 'suspended') dnAC.resume();
+      const o = dnAC.createOscillator(), g = dnAC.createGain();
+      o.connect(g); g.connect(dnAC.destination);
+      const now = dnAC.currentTime;
+      if (type === 'eject') {
+        o.type = 'sine'; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        o.start(now); o.stop(now + 0.17);
+      } else if (type === 'dull') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+        g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.start(now); o.stop(now + 0.15);
+      } else if (type === 'chime') {
+        o.type = 'sine'; o.frequency.setValueAtTime(660, now); o.frequency.setValueAtTime(880, now + 0.09);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        o.start(now); o.stop(now + 0.26);
+      } else if (type === 'alarm') {
+        o.type = 'square'; o.frequency.setValueAtTime(840, now); o.frequency.setValueAtTime(620, now + 0.08);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        o.start(now); o.stop(now + 0.19);
+      }
+    } catch (e) {}
+  }
+
+  function prepCv(id) {
+    const cv = document.getElementById(id); if (!cv) return null;
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || 440, h = parseInt(cv.getAttribute('height') || '275', 10);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function wlToColor(nm) {
+    if (nm < 380) return '#c084fc'; // UV glow violet
+    if (nm < 440) return '#818cf8'; // Violet
+    if (nm < 490) return '#38bdf8'; // Blue
+    if (nm < 520) return '#2dd4bf'; // Cyan
+    if (nm < 565) return '#4ade80'; // Green
+    if (nm < 590) return '#facc15'; // Yellow
+    if (nm < 625) return '#fb923c'; // Orange
+    return '#f87171'; // Red
+  }
+  function wlToName(nm) {
+    if (nm < 380) return 'UV';
+    if (nm < 450) return 'Violet';
+    if (nm < 495) return 'Blue';
+    if (nm < 570) return 'Green';
+    if (nm < 595) return 'Yellow';
+    if (nm < 625) return 'Orange';
+    return 'Red';
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2) {
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 7;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.45), y2 - hl * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.45), y2 - hl * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== SIM 1 (SLIDE 1): 3D VACUUM PHOTOTUBE & METAL WORK-FUNCTION LAB =====================
+  const P1_METALS = {
+    Cs: { name: 'Cesium (Cs)', phi: 2.14, col: '#fde047' },
+    Na: { name: 'Sodium (Na)', phi: 2.75, col: '#cbd5e1' },
+    Zn: { name: 'Zinc (Zn)', phi: 4.30, col: '#94a3b8' },
+    Pt: { name: 'Platinum (Pt)', phi: 5.65, col: '#e2e8f0' }
+  };
+  let p1Metal = 'Cs', p1Play = true, p1Slow = 1, p1T = 0;
+  let p1Electrons = [];
+  function setP1Metal(m, btn) {
+    p1Metal = m;
+    ['p1mCs', 'p1mNa', 'p1mZn', 'p1mPt'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    btn.classList.add('active');
+    p1Electrons = [];
+    playDnSfx('chime'); drawP1(0);
+  }
+  function toggleP1Play() { p1Play = !p1Play; document.getElementById('p1PlayBtn').textContent = p1Play ? '⏸️ Pause' : '▶ Play'; }
+  function toggleP1Slow() { p1Slow = p1Slow === 1 ? 0.4 : 1; document.getElementById('p1SlowBtn').textContent = p1Slow === 1 ? '🐢 1× Speed' : '🐢 0.4× Slow'; }
+
+  function drawP1(dt) {
+    const p = prepCv('c11p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const lam = parseFloat(document.getElementById('p1Lam').value);
+    const inten = parseFloat(document.getElementById('p1Int').value);
+    const E_ev = 1240 / lam;
+    const metal = P1_METALS[p1Metal];
+    const kMax = Math.max(0, E_ev - metal.phi);
+    const emitting = kMax > 0.001;
+    const lam0 = 1240 / metal.phi;
+    const beamCol = wlToColor(lam);
+    document.getElementById('p1LamV').textContent = `${lam} nm (${wlToName(lam)})`;
+    document.getElementById('p1IntV').textContent = `${inten}%`;
+
+    if (p1Play) p1T += dt * p1Slow;
+
+    // Cosmic dark backdrop
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#04091a'); bg.addColorStop(1, '#0b1633');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // 3D Evacuated Glass Quartz Tube
+    const tx = w * 0.24, ty = h * 0.16, tw = w * 0.56, th = h * 0.54;
+    const tubeGrad = ctx.createLinearGradient(tx, ty, tx, ty + th);
+    tubeGrad.addColorStop(0, 'rgba(148,163,184,0.22)');
+    tubeGrad.addColorStop(0.25, 'rgba(56,189,248,0.06)');
+    tubeGrad.addColorStop(0.8, 'rgba(15,23,42,0.45)');
+    tubeGrad.addColorStop(1, 'rgba(148,163,184,0.20)');
+    ctx.fillStyle = tubeGrad;
+    ctx.strokeStyle = 'rgba(148,163,184,0.6)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, th * 0.35); ctx.fill(); ctx.stroke();
+
+    // Quartz window highlight on left
+    ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(tx + 8, ty + th / 2, 7, th * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('Quartz Window', tx - 14, ty + th + 14);
+
+    // Incoming 3D glowing light beam + wave packets
+    const emX = tx + tw * 0.22, colX = tx + tw * 0.82, midY = ty + th / 2;
+    const beamGrad = ctx.createLinearGradient(12, midY, emX, midY);
+    beamGrad.addColorStop(0, beamCol);
+    beamGrad.addColorStop(1, 'rgba(255,255,255,0.12)');
+    ctx.save(); ctx.globalAlpha = 0.22 + 0.55 * (inten / 100);
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath(); ctx.moveTo(12, midY - 18); ctx.lineTo(emX, midY - 28); ctx.lineTo(emX, midY + 28); ctx.lineTo(12, midY + 18); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    // Photon wave crests moving toward emitter
+    const nPhot = Math.max(2, Math.round(inten / 22));
+    for (let i = 0; i < nPhot; i++) {
+      const prog = ((p1T * 1.1 + i / nPhot) % 1);
+      const px = 14 + prog * (emX - 20);
+      const py = midY + ((i % 3) - 1) * 14;
+      ctx.strokeStyle = beamCol; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let k = -10; k <= 10; k += 2) {
+        const yw = py + Math.sin(k * 0.7 - p1T * 12) * 4;
+        if (k === -10) ctx.moveTo(px + k, yw); else ctx.lineTo(px + k, yw);
+      }
+      ctx.stroke();
+    }
+    ctx.fillStyle = beamCol; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(`hν = ${E_ev.toFixed(2)} eV`, 12, midY - 28);
+
+    // 3D Emitter Plate (E) — curved metallic disc
+    ctx.fillStyle = metal.col; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(emX, midY, 8, th * 0.32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillText(`Emitter E (${p1Metal})`, emX - 28, ty - 7);
+
+    // 3D Collector Plate (A)
+    ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(colX, midY, 8, th * 0.32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('Collector (A)', colX - 28, ty - 7);
+
+    // Spawn & animate photoelectrons
+    if (emitting && p1Play) {
+      const spawnRate = inten * 0.24 * p1Slow;
+      if (Math.random() < spawnRate * dt * 2.5 && p1Electrons.length < 35) {
+        const speedFrac = 0.45 + 0.55 * Math.random();
+        p1Electrons.push({
+          x: emX + 8, y: midY + (Math.random() - 0.5) * th * 0.5,
+          vx: (95 + Math.sqrt(kMax) * 90) * speedFrac,
+          vy: (Math.random() - 0.5) * 18
+        });
+      }
+    }
+    for (let i = p1Electrons.length - 1; i >= 0; i--) {
+      const e = p1Electrons[i];
+      if (p1Play) { e.x += e.vx * dt * p1Slow; e.y += e.vy * dt * p1Slow; }
+      if (e.x >= colX - 6 || !emitting) { p1Electrons.splice(i, 1); continue; }
+      // Glowing cyan photoelectron + speed tail
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x - 14, e.y - e.vy * 0.05); ctx.stroke();
+      ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(e.x, e.y, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(e.x - 1, e.y - 1, 1.3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    if (!emitting) {
+      ctx.fillStyle = 'rgba(248,113,113,0.92)'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`❌ NO EMISSION! (hν = ${E_ev.toFixed(2)} < φ₀ = ${metal.phi} eV)`, emX + 18, midY + 4);
+    }
+
+    // Bottom External Circuit + Live Microammeter
+    const botY = h - 26;
+    ctx.strokeStyle = emitting ? '#38bdf8' : '#475569'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(emX, ty + th * 0.82); ctx.lineTo(emX, botY); ctx.lineTo(colX, botY); ctx.lineTo(colX, ty + th * 0.82);
+    ctx.stroke();
+
+    // Microammeter Dial
+    const mx = (emX + colX) / 2;
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = emitting ? '#4ade80' : '#64748b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(mx, botY, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const curr = emitting ? (inten * 0.42) : 0;
+    const needleAng = -Math.PI * 0.8 + (curr / 45) * Math.PI * 0.6;
+    drawArrow(ctx, mx, botY + 4, mx + Math.cos(needleAng) * 12, botY + 4 + Math.sin(needleAng) * 12, emitting ? '#4ade80' : '#f87171', 1.8);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 9.5px Plus Jakarta Sans';
+    ctx.fillText('μA', mx - 7, botY + 13);
+
+    const vMax = emitting ? Math.sqrt(2 * kMax * 1.6e-19 / 9.11e-31) / 1e5 : 0;
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>फोटॉन ऊर्जा hν</span><b style="color:${beamCol}">${E_ev.toFixed(2)} eV</b></div>
+       <div class="readout-item"><span>देहली λ₀ (${p1Metal})</span><b style="color:#fde047">${lam0.toFixed(0)} nm</b></div>
+       <div class="readout-item"><span>K_max / V₀</span><b style="color:${emitting ? '#4ade80' : '#f87171'}">${emitting ? kMax.toFixed(2) + ' eV (' + kMax.toFixed(2) + ' V)' : '0 (No Ejection!)'}</b></div>
+       <div class="readout-item"><span>v_max / धारा</span><b style="color:#38bdf8">${vMax.toFixed(2)}×10⁵ m/s | ${curr.toFixed(1)} μA</b></div>`;
+  }
+
+  // ===================== SIM 2 (SLIDE 2): 3-IN-1 PHOTOELECTRIC GRAPHS STUDIO =====================
+  let p2Mode = 'int', p2Play = true, p2T = 0;
+  function setP2Mode(m, btn) {
+    p2Mode = m;
+    ['p2mInt', 'p2mFreq', 'p2mV0'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    btn.classList.add('active');
+    playDnSfx('chime'); drawP2(0);
+  }
+  function toggleP2Play() { p2Play = !p2Play; document.getElementById('p2PlayBtn').textContent = p2Play ? '⏸️ Pause' : '▶ Play'; }
+
+  function drawP2(dt) {
+    const p = prepCv('c11p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const V = parseFloat(document.getElementById('p2V').value);
+    const freq14 = parseFloat(document.getElementById('p2F').value);
+    document.getElementById('p2VV').textContent = (V >= 0 ? '+' : '') + V.toFixed(1) + ' V';
+    document.getElementById('p2FV').textContent = freq14.toFixed(1) + '×10¹⁴ Hz';
+    if (p2Play) p2T += dt;
+
+    ctx.fillStyle = '#060c1d'; ctx.fillRect(0, 0, w, h);
+
+    const padL = 48, padR = 24, padT = 26, padB = 34;
+    const gw = w - padL - padR, gh = h - padT - padB;
+    const slope_he = 0.414; // V per 10^14 Hz (h/e * 10^14 = 0.4141 V)
+
+    if (p2Mode === 'int' || p2Mode === 'freq') {
+      // Axes: V from -4 to +4, I from 0 to 1
+      const zeroX = padL + gw * 0.5, baseY = padT + gh;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(w - padR, baseY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(zeroX, padT); ctx.lineTo(zeroX, baseY + 4); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+      ctx.fillText('← Retarding (−V)', padL, baseY + 22);
+      ctx.fillText('Accelerating (+V) →', zeroX + 12, baseY + 22);
+      ctx.fillText('Photocurrent (I)', zeroX + 6, padT + 10);
+
+      const curves = p2Mode === 'int'
+        ? [
+            { label: 'I₃ (High Int)', v0: Math.max(0.4, slope_he * freq14 - 2.14), sat: 0.88, col: '#22d3ee' },
+            { label: 'I₂ (Mid Int)', v0: Math.max(0.4, slope_he * freq14 - 2.14), sat: 0.58, col: '#fde047' },
+            { label: 'I₁ (Low Int)', v0: Math.max(0.4, slope_he * freq14 - 2.14), sat: 0.32, col: '#fb923c' }
+          ]
+        : [
+            { label: 'ν₃ (High ν)', v0: 2.8, sat: 0.78, col: '#c084fc' },
+            { label: 'ν₂ (Mid ν)', v0: 1.9, sat: 0.78, col: '#38bdf8' },
+            { label: 'ν₁ (Low ν)', v0: 1.0, sat: 0.78, col: '#4ade80' }
+          ];
+
+      curves.forEach(c => {
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        let started = false;
+        for (let vx = -3.8; vx <= 4.0; vx += 0.08) {
+          const px = zeroX + (vx / 4.0) * (gw * 0.5);
+          let val = 0;
+          if (vx > -c.v0) {
+            const u = (vx + c.v0) / (c.v0 + 1.1);
+            val = c.sat * (1 - Math.exp(-3.1 * u));
+          }
+          const py = baseY - val * (gh - 12);
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        // Stopping potential dot
+        const sx = zeroX - (c.v0 / 4.0) * (gw * 0.5);
+        ctx.fillStyle = c.col; ctx.beginPath(); ctx.arc(sx, baseY, 4.2, 0, Math.PI * 2); ctx.fill();
+        if (p2Mode === 'int') {
+          ctx.font = 'bold 10px Plus Jakarta Sans';
+          ctx.fillText(c.label, w - padR - 72, baseY - c.sat * (gh - 12) - 5);
+        } else {
+          ctx.font = 'bold 9.5px Plus Jakarta Sans';
+          ctx.fillText(`−V₀=${c.v0}V`, sx - 20, baseY + 13);
+        }
+      });
+
+      // Live vertical voltage probe line
+      const vxPx = zeroX + (V / 4.0) * (gw * 0.5);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(vxPx, padT); ctx.lineTo(vxPx, baseY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#f472b6'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText(`V = ${V.toFixed(1)}V`, vxPx + 4, padT + 22);
+
+      const mainV0 = curves[0].v0;
+      document.getElementById('p2Out').innerHTML = p2Mode === 'int'
+        ? `<div class="readout-item"><span>समान निरोधी विभव</span><b style="color:#fde047">−V₀ = −${mainV0.toFixed(2)} V</b></div>
+           <div class="readout-item"><span>मुख्य निष्कर्ष</span><b style="color:#38bdf8">I ∝ Intensity, पर V₀ नियत!</b></div>`
+        : `<div class="readout-item"><span>समान संतृप्त धारा</span><b style="color:#4ade80">I_sat समान (तीव्रता नियत)</b></div>
+           <div class="readout-item"><span>मुख्य निष्कर्ष</span><b style="color:#c084fc">ν₃ > ν₂ > ν₁ ⇒ V₀₃ > V₀₂ > V₀₁</b></div>`;
+    } else {
+      // V0 vs Frequency graph (Parallel lines for Cs, Na, Zn!)
+      const zeroY = padT + gh * 0.62;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(w - padR, zeroY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+      ctx.fillText('V₀ (Volt)', padL + 6, padT + 10);
+      ctx.fillText('Frequency ν (×10¹⁴ Hz) →', w - padR - 140, zeroY + 15);
+
+      const metals = [
+        { name: 'Cs (φ₀=2.14)', phi: 2.14, col: '#22d3ee' },
+        { name: 'Na (φ₀=2.75)', phi: 2.75, col: '#fde047' },
+        { name: 'Zn (φ₀=4.30)', phi: 4.30, col: '#f472b6' }
+      ];
+      metals.forEach(m => {
+        const nu0 = m.phi / slope_he;
+        const x0 = padL, yInt = zeroY + (m.phi / 6.0) * (gh * 0.42);
+        const xNu0 = padL + (nu0 / 16) * gw;
+        const xEnd = padL + (15.5 / 16) * gw;
+        const vEnd = slope_he * 15.5 - m.phi;
+        const yEnd = zeroY - (vEnd / 5.0) * (gh * 0.56);
+
+        // Dashed negative extension to y-intercept (-phi0/e)
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = m.col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x0, Math.min(h - 10, yInt)); ctx.lineTo(xNu0, zeroY); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+        // Solid line above threshold
+        ctx.strokeStyle = m.col; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(xNu0, zeroY); ctx.lineTo(xEnd, Math.max(padT, yEnd)); ctx.stroke();
+
+        ctx.fillStyle = m.col; ctx.beginPath(); ctx.arc(xNu0, zeroY, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 9.5px Plus Jakarta Sans';
+        ctx.fillText(m.name, xEnd - 64, Math.max(padT + 12, yEnd - 5));
+      });
+
+      // Live frequency cursor dot on Cs
+      const fx = padL + (freq14 / 16) * gw;
+      const vCs = Math.max(0, slope_he * freq14 - 2.14);
+      const fy = zeroY - (vCs / 5.0) * (gh * 0.56);
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(fx, padT); ctx.lineTo(fx, zeroY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(fx, fy, 5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('सभी रेखाएँ समांतर! Slope = h/e = 4.14×10⁻¹⁵ V·s', padL + 12, h - 10);
+
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>सार्वत्रिक ढाल (Slope)</span><b style="color:#fde047">h / e = 4.14×10⁻¹⁵ V·s</b></div>
+         <div class="readout-item"><span>Cs पर V₀ (ν=${freq14.toFixed(1)})</span><b style="color:#22d3ee">${vCs.toFixed(2)} V (y-int = −φ₀/e)</b></div>`;
+    }
+  }
+
+  // ===================== SIM 3 (SLIDE 3): 3D QUANTUM ENERGY-WELL PHOTON LAUNCHER =====================
+  let p3Play = true, p3T = 0, p3Anim = 0; // p3Anim: 0..1 fired animation
+  function fireP3Photon() {
+    p3Anim = 0.01;
+    const lam = parseFloat(document.getElementById('p3Lam').value);
+    const phi = parseFloat(document.getElementById('p3Phi').value);
+    playDnSfx((1240 / lam) > phi ? 'eject' : 'dull');
+  }
+  function setP3Preset(lam, phi) {
+    document.getElementById('p3Lam').value = lam;
+    document.getElementById('p3Phi').value = phi;
+    fireP3Photon(); drawP3(0);
+  }
+  function toggleP3Play() { p3Play = !p3Play; document.getElementById('p3PlayBtn').textContent = p3Play ? '⏸️ Pause' : '▶ Play'; }
+
+  function drawP3(dt) {
+    const p = prepCv('c11p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const lam = parseFloat(document.getElementById('p3Lam').value);
+    const phi = parseFloat(document.getElementById('p3Phi').value);
+    const E = 1240 / lam;
+    const kMax = Math.max(0, E - phi);
+    const ok = kMax > 0.001;
+    const col = wlToColor(lam);
+    document.getElementById('p3LamV').textContent = `${lam} nm (${E.toFixed(2)} eV)`;
+    document.getElementById('p3PhiV').textContent = `${phi.toFixed(2)} eV`;
+
+    if (p3Play) {
+      p3T += dt;
+      if (p3Anim > 0) { p3Anim += dt * 0.72; if (p3Anim >= 1) p3Anim = 0.01; }
+      else p3Anim = (p3T * 0.55) % 1;
+    }
+
+    ctx.fillStyle = '#050b1c'; ctx.fillRect(0, 0, w, h);
+
+    // 3D Metallic Lattice Surface (left-center)
+    const surfY = h * 0.56;
+    const latGrad = ctx.createLinearGradient(0, surfY, 0, h);
+    latGrad.addColorStop(0, '#1e293b'); latGrad.addColorStop(1, '#090f21');
+    ctx.fillStyle = latGrad; ctx.fillRect(0, surfY, w * 0.64, h - surfY);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, surfY); ctx.lineTo(w * 0.64, surfY); ctx.stroke();
+
+    // 3D Atom spheres grid
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 8; c++) {
+        const ax = 20 + c * 34 + (r % 2) * 14, ay = surfY + 18 + r * 28;
+        if (ax > w * 0.61) continue;
+        const sg = ctx.createRadialGradient(ax - 3, ay - 3, 1, ax, ay, 9);
+        sg.addColorStop(0, '#94a3b8'); sg.addColorStop(1, '#1e293b');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(ax, ay, 8.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Incoming Photon Wave Packet (phase 0..0.45)
+    const hitX = w * 0.30, hitY = surfY;
+    if (p3Anim < 0.48) {
+      const f = p3Anim / 0.48;
+      const px = hitX - (1 - f) * 115, py = hitY - (1 - f) * 120;
+      ctx.strokeStyle = col; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let s = -16; s <= 16; s += 2) {
+        const dx = s * 0.7, dy = s * 0.72 + Math.sin(s * 0.8 - p3T * 14) * 5;
+        if (s === -16) ctx.moveTo(px + dx, py + dy); else ctx.lineTo(px + dx, py + dy);
+      }
+      ctx.stroke();
+      ctx.fillStyle = col; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`Photon hν = ${E.toFixed(2)} eV`, Math.max(8, px - 42), Math.max(18, py - 14));
+    }
+
+    // Electron target / ejection (phase 0.48..1)
+    let ex = hitX, ey = surfY + 10;
+    if (p3Anim >= 0.48) {
+      const f = (p3Anim - 0.48) / 0.52;
+      if (ok) {
+        ex = hitX + f * (55 + kMax * 26);
+        ey = surfY - f * (50 + kMax * 30);
+        // Glowing ejection trail
+        ctx.strokeStyle = 'rgba(34,211,238,0.55)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(hitX, surfY); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(`e⁻ EJECTED! K_max = ${kMax.toFixed(2)} eV`, hitX + 12, surfY - 22);
+      } else {
+        // Bounces up slightly and falls back trapped!
+        const hop = Math.sin(f * Math.PI) * 22;
+        ey = surfY + 10 - hop;
+        ctx.fillStyle = '#f87171'; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText('❌ TRAPPED! (hν < φ₀)', hitX - 45, surfY - 18);
+      }
+    }
+    ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 9px Plus Jakarta Sans'; ctx.fillText('e⁻', ex - 4, ey + 3);
+
+    // Right Panel: Live Energy Accounting Bar Chart (hν = φ₀ + K_max)
+    const bx = w * 0.68, bw = w * 0.28, baseY = h - 28, maxH = h - 60, scale = maxH / 7.5;
+    ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(bx - 6, 16, bw + 12, h - 28, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillText('Energy Audit (eV)', bx + 6, 32);
+
+    // Bar 1: hν
+    const hE = Math.min(maxH, E * scale);
+    ctx.fillStyle = col; ctx.fillRect(bx + 8, baseY - hE, 26, hE);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px Plus Jakarta Sans';
+    ctx.fillText('hν', bx + 15, baseY + 12);
+    ctx.fillText(E.toFixed(1), bx + 9, baseY - hE - 4);
+
+    // Bar 2: Stacked φ₀ (amber) + K_max (green)
+    const hPhi = Math.min(maxH, phi * scale);
+    const hK = Math.min(maxH - hPhi, kMax * scale);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(bx + 54, baseY - hPhi, 26, hPhi);
+    if (ok) {
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(bx + 54, baseY - hPhi - hK, 26, hK);
+      ctx.fillStyle = '#4ade80'; ctx.fillText(`K=${kMax.toFixed(1)}`, bx + 48, baseY - hPhi - hK - 4);
+    }
+    ctx.fillStyle = '#fde047'; ctx.fillText('φ₀+K', bx + 53, baseY + 12);
+
+    document.getElementById('p3Out').innerHTML =
+      `<div class="readout-item"><span>फोटॉन hν</span><b style="color:${col}">${E.toFixed(2)} eV</b></div>
+       <div class="readout-item"><span>कार्यफलन φ₀</span><b style="color:#f59e0b">${phi.toFixed(2)} eV</b></div>
+       <div class="readout-item"><span>K_max = hν − φ₀</span><b style="color:${ok ? '#4ade80' : '#f87171'}">${ok ? kMax.toFixed(2) + ' eV ✅' : '0 eV (No Ejection!)'}</b></div>`;
+  }
+
+  // ===================== SIM 4 (SLIDE 4): 3D LASER PHOTON COUNTER & PHOTOCELL ALARM =====================
+  let p4Surf = 'abs', p4Block = false, p4Play = true, p4T = 0;
+  function setP4Surf(s, btn) {
+    p4Surf = s;
+    ['p4mAbs', 'p4mRef', 'p4mAlarm'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p4BlockBtn').style.display = s === 'alarm' ? 'inline-block' : 'none';
+    if (s !== 'alarm') p4Block = false;
+    playDnSfx('chime'); drawP4(0);
+  }
+  function toggleP4Block() {
+    p4Block = !p4Block;
+    document.getElementById('p4BlockBtn').textContent = p4Block ? '✅ Unblock Beam' : '🖐️ Block Beam!';
+    if (p4Block) playDnSfx('alarm');
+    drawP4(0);
+  }
+  function toggleP4Play() { p4Play = !p4Play; document.getElementById('p4PlayBtn').textContent = p4Play ? '⏸️ Pause' : '▶ Play'; }
+
+  function drawP4(dt) {
+    const p = prepCv('c11p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const P_mW = parseFloat(document.getElementById('p4P').value);
+    const lam = parseFloat(document.getElementById('p4Lam').value);
+    document.getElementById('p4PV').textContent = `${P_mW} mW`;
+    document.getElementById('p4LamV').textContent = `${lam} nm (${wlToName(lam)})`;
+    if (p4Play) p4T += dt;
+
+    const P_W = P_mW * 1e-3, lam_m = lam * 1e-9;
+    const h_c = 6.626e-34, c_v = 3e8;
+    const E_J = (h_c * c_v) / lam_m;
+    const E_eV = 1240 / lam;
+    const N_per_s = P_W / E_J;
+    const mom_p = h_c / lam_m;
+    const force_pN = (p4Surf === 'ref' ? 2 : 1) * (P_W / c_v) * 1e12;
+    const col = wlToColor(lam);
+
+    ctx.fillStyle = '#050b1c'; ctx.fillRect(0, 0, w, h);
+
+    // 3D Laser Gun on Left
+    const cy = h * 0.50, gunX = 18, targX = w * 0.74;
+    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(gunX, cy - 18, 66, 36, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col; ctx.fillRect(gunX + 62, cy - 8, 8, 16);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.fillText('LASER', gunX + 14, cy + 4);
+
+    const stopX = (p4Surf === 'alarm' && p4Block) ? w * 0.45 : targX;
+    // Glowing beam
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.globalAlpha = 0.28;
+    ctx.beginPath(); ctx.moveTo(gunX + 70, cy); ctx.lineTo(stopX, cy); ctx.stroke();
+    ctx.lineWidth = 2; ctx.globalAlpha = 0.95; ctx.stroke(); ctx.restore();
+
+    // Animated 3D photon spheres
+    const count = Math.min(12, Math.max(4, Math.round(P_mW / 9)));
+    for (let i = 0; i < count; i++) {
+      const f = (p4T * 0.95 + i / count) % 1;
+      const px = gunX + 72 + f * (stopX - gunX - 76);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, cy, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px - 1, cy - 1, 1.5, 0, Math.PI * 2); ctx.fill();
+      // Reflected photons if mirror!
+      if (p4Surf === 'ref') {
+        const rx = targX - f * (targX - gunX - 80);
+        const ry = cy + f * 38;
+        ctx.fillStyle = col; ctx.globalAlpha = 0.7;
+        ctx.beginPath(); ctx.arc(rx, ry, 3.4, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    if (p4Surf === 'alarm') {
+      // Photocell Receiver + Burglar Alarm Bell
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = p4Block ? '#f87171' : '#4ade80'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(targX, cy - 28, 38, 56, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 9.5px Plus Jakarta Sans'; ctx.fillText('Cell', targX + 9, cy + 4);
+      if (p4Block) {
+        // Intruder Hand blocking beam
+        ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.roundRect(stopX - 10, cy - 35, 20, 70, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText('🖐️', stopX - 8, cy + 5);
+        // Flashing Red Alarm Banner
+        const blink = Math.sin(p4T * 14) > 0;
+        ctx.fillStyle = blink ? '#ef4444' : '#991b1b';
+        ctx.beginPath(); ctx.roundRect(w * 0.25, 16, w * 0.5, 32, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+        ctx.fillText('🚨 BEAM BROKEN! ALARM RINGING!', w * 0.28, 36);
+      } else {
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+        ctx.fillText('✅ Photocurrent Flowing — Area Secure (Click Block Beam!)', w * 0.16, 30);
+      }
+    } else {
+      // Target Plate (Absorber vs Mirror)
+      const wobble = Math.sin(p4T * 5) * (p4Surf === 'ref' ? 4 : 2);
+      ctx.fillStyle = p4Surf === 'ref' ? '#e2e8f0' : '#1e293b';
+      ctx.strokeStyle = p4Surf === 'ref' ? '#38bdf8' : '#64748b'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(targX + wobble, cy - 48, 16, 96, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+      ctx.fillText(p4Surf === 'ref' ? '🪞 Mirror (Δp = 2h/λ)' : '⬛ Absorber (Δp = h/λ)', targX - 42, cy - 58);
+      drawArrow(ctx, targX + 20 + wobble, cy, targX + 20 + wobble + (p4Surf === 'ref' ? 56 : 30), cy, '#f472b6', 3);
+      ctx.fillStyle = '#f472b6'; ctx.fillText(`F = ${force_pN.toFixed(0)} pN`, targX + 18, cy + 20);
+    }
+
+    document.getElementById('p4Out').innerHTML =
+      `<div class="readout-item"><span>प्रति सेकंड फोटॉन N</span><b style="color:${col}">${(N_per_s / 1e16).toFixed(2)} × 10¹⁶ /s</b></div>
+       <div class="readout-item"><span>फोटॉन ऊर्जा E / p</span><b style="color:#fde047">${E_eV.toFixed(2)} eV | ${(mom_p * 1e27).toFixed(2)}×10⁻²⁷</b></div>
+       <div class="readout-item"><span>विकिरण बल F</span><b style="color:#f472b6">${force_pN.toFixed(1)} pN (${p4Surf === 'ref' ? '2P/c' : 'P/c'})</b></div>`;
+  }
+
+  // ===================== SIM 5 (SLIDE 5): 3D BOHR STANDING WAVE & ACCELERATOR =====================
+  let p5Mode = 'bohr', p5Play = true, p5T = 0;
+  function setP5Mode(m, btn) {
+    p5Mode = m;
+    ['p5mBohr', 'p5mFrac', 'p5mAcc'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    btn.classList.add('active');
+    playDnSfx(m === 'frac' ? 'dull' : 'chime'); drawP5(0);
+  }
+  function toggleP5Play() { p5Play = !p5Play; document.getElementById('p5PlayBtn').textContent = p5Play ? '⏸️ Pause' : '▶ Play'; }
+
+  function drawP5(dt) {
+    const p = prepCv('c11p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const nVal = parseInt(document.getElementById('p5N').value, 10);
+    const tiltDeg = parseFloat(document.getElementById('p5Tilt').value);
+    if (p5Play) p5T += dt;
+
+    ctx.fillStyle = '#050a1b'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 'bohr' || p5Mode === 'frac') {
+      const nEff = p5Mode === 'frac' ? 3.5 : nVal;
+      document.getElementById('p5NV').textContent = `n = ${nEff}`;
+      document.getElementById('p5TiltV').textContent = `${tiltDeg.toFixed(0)}° 3D`;
+
+      const cx = w * 0.5, cy = h * 0.52;
+      const R = Math.min(w * 0.34, h * 0.39);
+      const yScale = Math.cos(tiltDeg * Math.PI / 180);
+
+      // Base circular orbit ring in 3D perspective
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(cx, cy, R, R * yScale, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // 3D Nucleus glow
+      const ng = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 12);
+      ng.addColorStop(0, '#fde047'); ng.addColorStop(0.6, '#f97316'); ng.addColorStop(1, 'rgba(249,115,22,0)');
+      ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px Plus Jakarta Sans'; ctx.fillText('+Ze', cx - 9, cy + 3);
+
+      // 3D Standing Wave around orbit (2πr = nλ)
+      const amp = 16 * Math.cos(p5T * 3.8);
+      const waveCol = p5Mode === 'frac' ? '#f87171' : '#22d3ee';
+      // Draw envelope + live wave
+      [1, -1].forEach(sign => {
+        ctx.strokeStyle = p5Mode === 'frac' ? 'rgba(248,113,113,0.35)' : 'rgba(56,189,248,0.28)';
+        ctx.lineWidth = 1.4; ctx.beginPath();
+        for (let i = 0; i <= 240; i++) {
+          const th = (i / 240) * Math.PI * 2;
+          const rCur = R + sign * 16 * Math.sin(nEff * th);
+          const x = cx + rCur * Math.cos(th), y = cy + rCur * Math.sin(th) * yScale;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      ctx.strokeStyle = waveCol; ctx.lineWidth = 2.8; ctx.beginPath();
+      for (let i = 0; i <= 240; i++) {
+        const th = (i / 240) * Math.PI * 2;
+        const rCur = R + amp * Math.sin(nEff * th);
+        const x = cx + rCur * Math.cos(th), y = cy + rCur * Math.sin(th) * yScale;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Highlight mismatch point if n=3.5
+      if (p5Mode === 'frac') {
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx + R, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+        ctx.fillText('💥 MISMATCH! Destructive Interference (Not Allowed!)', 14, 24);
+      } else {
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+        ctx.fillText(`✅ Stable Standing Wave: 2πr = ${nVal}λ ⇒ L = ${nVal}(h/2π)`, 14, 24);
+      }
+
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>पूर्ण तरंगें (n)</span><b style="color:${waveCol}">${nEff} λ</b></div>
+         <div class="readout-item"><span>कोणीय संवेग L</span><b style="color:#fde047">${p5Mode === 'frac' ? 'अस्थायी (विनाशी!)' : nVal + ' h / 2π ✅'}</b></div>`;
+    } else {
+      // Charged particle accelerator bar comparison at V = tiltDeg * 2
+      const V = Math.round(tiltDeg * 2);
+      document.getElementById('p5NV').textContent = `V = ${V} V`;
+      document.getElementById('p5TiltV').textContent = `${V} Volt`;
+      const parts = [
+        { name: 'Electron (e⁻)', lam: 12.27 / Math.sqrt(V), col: '#22d3ee', ratio: '42.9× p⁺' },
+        { name: 'Proton (p⁺)', lam: 0.286 / Math.sqrt(V), col: '#4ade80', ratio: '2√2 (2.83)' },
+        { name: 'Deuteron (d⁺)', lam: 0.202 / Math.sqrt(V), col: '#fde047', ratio: '2.00' },
+        { name: 'Alpha (α²⁺)', lam: 0.101 / Math.sqrt(V), col: '#f472b6', ratio: '1.00 (न्यूनतम)' }
+      ];
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+      ctx.fillText(`समान विभवांतर V = ${V} V से त्वरित कणों की दे-ब्रॉगली तरंगदैर्घ्य:`, 14, 24);
+      parts.forEach((pt, idx) => {
+        const y = 52 + idx * 54;
+        ctx.fillStyle = pt.col; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(`${pt.name}: λ = ${pt.lam.toFixed(4)} Å`, 16, y);
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px Plus Jakarta Sans';
+        ctx.fillText(`Ratio: ${pt.ratio}`, w - 125, y);
+        // Animated sinusoidal matter wave (visual wavelength proportional to log/sqrt scale)
+        const visualWL = idx === 0 ? 58 : (idx === 1 ? 34 : (idx === 2 ? 24 : 15));
+        ctx.strokeStyle = pt.col; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let x = 16; x < w - 18; x += 2) {
+          const yw = y + 20 + Math.sin((x / visualWL) * Math.PI * 2 - p5T * 6) * 10;
+          if (x === 16) ctx.moveTo(x, yw); else ctx.lineTo(x, yw);
+        }
+        ctx.stroke();
+      });
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>इलेक्ट्रॉन λ_e</span><b style="color:#22d3ee">${(12.27 / Math.sqrt(V)).toFixed(3)} Å</b></div>
+         <div class="readout-item"><span>p⁺ : d⁺ : α²⁺</span><b style="color:#fde047">2√2 : 2 : 1 (समान V पर)</b></div>`;
+    }
+  }
+
+  // ===================== SIM 6 (SLIDE 6): 3D DAVISSON-GERMER ELECTRON DIFFRACTION LAB =====================
+  let p6Play = true, p6T = 0;
+  function snapP6Peak() {
+    document.getElementById('p6V').value = 54;
+    document.getElementById('p6Ang').value = 50;
+    playDnSfx('chime'); drawP6(0);
+  }
+  function setP6Preset(v, a) {
+    document.getElementById('p6V').value = v;
+    document.getElementById('p6Ang').value = a;
+    playDnSfx('dull'); drawP6(0);
+  }
+  function toggleP6Play() { p6Play = !p6Play; document.getElementById('p6PlayBtn').textContent = p6Play ? '⏸️ Pause' : '▶ Play'; }
+
+  function drawP6(dt) {
+    const p = prepCv('c11p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const V = parseFloat(document.getElementById('p6V').value);
+    const phi = parseFloat(document.getElementById('p6Ang').value);
+    document.getElementById('p6VV').textContent = `${V} V`;
+    document.getElementById('p6AngV').textContent = `${phi}°`;
+    if (p6Play) p6T += dt;
+
+    const lamTh = 12.27 / Math.sqrt(V);
+    const thetaDeg = (180 - phi) / 2;
+    const lamBragg = 2 * 0.91 * Math.sin(thetaDeg * Math.PI / 180);
+    // Resonance bump strength peaking at V=54V, phi=50 deg
+    const bump = Math.exp(-Math.pow((V - 54) / 6.5, 2)) * Math.exp(-Math.pow((phi - 50) / 8.5, 2));
+    const intensity = 22 + 78 * bump;
+    const isPeak = Math.abs(V - 54) <= 1 && Math.abs(phi - 50) <= 2;
+
+    ctx.fillStyle = '#050a1b'; ctx.fillRect(0, 0, w, h);
+
+    // Left 62%: 3D Diffraction Chamber
+    const nx = w * 0.30, ny = h * 0.78;
+    // Nickel 3D crystal lattice rows
+    for (let r = 0; r < 2; r++) {
+      for (let c = -3; c <= 3; c++) {
+        const ax = nx + c * 17 + r * 6, ay = ny + r * 14;
+        const sg = ctx.createRadialGradient(ax - 2, ay - 2, 1, ax, ay, 7);
+        sg.addColorStop(0, '#93c5fd'); sg.addColorStop(1, '#1e3a8a');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('Nickel Crystal (d = 0.91 Å)', nx - 58, ny + 32);
+
+    // Electron Gun at top firing straight down to Nickel crystal
+    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(nx - 14, 16, 28, 36, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 9.5px Plus Jakarta Sans'; ctx.fillText(`${V}V Gun`, nx - 18, 12);
+
+    // Incident electron beam
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(nx, 52); ctx.lineTo(nx, ny - 6); ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      const fy = 56 + ((p6T * 1.4 + i / 4) % 1) * (ny - 64);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(nx, fy, 2.8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Circular Detector Scale Arc
+    const Rdet = h * 0.56;
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(nx, ny, Rdet, -Math.PI * 0.5, -Math.PI * 0.03); ctx.stroke();
+
+    // Diffracted Beam at angle phi from vertical incident axis
+    const phiRad = phi * Math.PI / 180;
+    const dx = nx + Math.sin(phiRad) * Rdet;
+    const dy = ny - Math.cos(phiRad) * Rdet;
+    ctx.strokeStyle = isPeak ? '#4ade80' : '#38bdf8';
+    ctx.lineWidth = 1.8 + 2.8 * bump;
+    ctx.beginPath(); ctx.moveTo(nx, ny - 4); ctx.lineTo(dx, dy); ctx.stroke();
+    // Moving diffracted electrons
+    for (let i = 0; i < 4; i++) {
+      const f = (p6T * 1.4 + i / 4) % 1;
+      ctx.fillStyle = isPeak ? '#fde047' : '#7dd3fc';
+      ctx.beginPath(); ctx.arc(nx + (dx - nx) * f, ny + (dy - ny) * f, 2.5 + bump, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Angle arc φ
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(nx, ny, 38, -Math.PI / 2, -Math.PI / 2 + phiRad); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillText(`φ=${phi}°`, nx + 14, ny - 44);
+
+    // Movable Detector Cylinder
+    ctx.save(); ctx.translate(dx, dy); ctx.rotate(phiRad);
+    ctx.fillStyle = isPeak ? '#16a34a' : '#475569'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4;
+    ctx.fillRect(-9, -16, 18, 22); ctx.strokeRect(-9, -16, 18, 22);
+    ctx.restore();
+
+    // Right Panel: Polar Bump Plot + Concentric Diffraction Rings
+    const rx = w * 0.78, ry1 = h * 0.30, ry2 = h * 0.76;
+    // Diffraction Rings
+    ctx.fillStyle = '#091126'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(w * 0.62, 14, w * 0.35, h - 28, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Plus Jakarta Sans';
+    ctx.fillText('Diffraction Rings', w * 0.67, 30);
+    [12, 24, 36].forEach((rad, i) => {
+      ctx.strokeStyle = isPeak ? '#4ade80' : '#22d3ee';
+      ctx.globalAlpha = Math.max(0.18, (0.35 + 0.65 * bump) * (1 - i * 0.22));
+      ctx.lineWidth = i === 1 ? 3.5 : 2;
+      ctx.beginPath(); ctx.arc(rx, ry1 + 18, rad, 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(rx, ry1 + 18, 3, 0, Math.PI * 2); ctx.fill();
+
+    // Mini Intensity vs phi Curve with sharp 50° bump
+    const gx = w * 0.65, gw = w * 0.29, gy = h - 32;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let a = 20; a <= 85; a += 1) {
+      const px = gx + ((a - 20) / 65) * gw;
+      const bVal = Math.exp(-Math.pow((V - 54) / 6.5, 2)) * Math.exp(-Math.pow((a - 50) / 8.5, 2));
+      const py = gy - (12 + 46 * bVal);
+      if (a === 20) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    // Current φ marker dot
+    const curX = gx + ((phi - 20) / 65) * gw;
+    const curY = gy - (12 + 46 * bump);
+    ctx.fillStyle = isPeak ? '#4ade80' : '#f472b6';
+    ctx.beginPath(); ctx.arc(curX, curY, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = isPeak ? '#4ade80' : '#94a3b8'; ctx.font = 'bold 9.5px Plus Jakarta Sans';
+    ctx.fillText(isPeak ? '🎯 SHARP 50° PEAK!' : `I = ${intensity.toFixed(0)}%`, gx + 6, gy + 13);
+
+    document.getElementById('p6Out').innerHTML =
+      `<div class="readout-item"><span>दे-ब्रॉगली λ (12.27/√V)</span><b style="color:#22d3ee">${lamTh.toFixed(2)} Å</b></div>
+       <div class="readout-item"><span>ब्रैग λ (2d sinθ)</span><b style="color:#fde047">${lamBragg.toFixed(2)} Å</b></div>
+       <div class="readout-item"><span>विवर्तन तीव्रता</span><b style="color:${isPeak ? '#4ade80' : '#f472b6'}">${intensity.toFixed(0)}% ${isPeak ? '🎯 MATCH!' : ''}</b></div>`;
+  }
+
+  // ===================== SIM 7 (SLIDE 8): 3D e-/p+/d+/alpha RATIO COMPARATOR =====================
+  let p8Cond = 'V';
+  function setP8Cond(c, btn) {
+    p8Cond = c;
+    ['p8mV', 'p8mK', 'p8mP', 'p8mVel'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    btn.classList.add('active');
+    playDnSfx('chime'); drawP8();
+  }
+  function drawP8() {
+    const p = prepCv('c11p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const V = parseFloat(document.getElementById('p8Val').value);
+    document.getElementById('p8ValV').textContent = p8Cond === 'V' ? `${V} V` : (p8Cond === 'K' ? `${V} eV` : `Scale ${V}`);
+
+    ctx.fillStyle = '#060c1d'; ctx.fillRect(0, 0, w, h);
+    // Relative wavelengths normalized to alpha = 1 (for p+, d+, alpha) and e- separately
+    let rows = [];
+    if (p8Cond === 'V') {
+      rows = [
+        { lbl: 'Proton (p⁺)', rel: 2.828, txt: '2√2 (2.83)', col: '#4ade80' },
+        { lbl: 'Deuteron (d⁺)', rel: 2.000, txt: '2.00', col: '#fde047' },
+        { lbl: 'Alpha (α²⁺)', rel: 1.000, txt: '1.00', col: '#f472b6' },
+        { lbl: 'Electron (e⁻)', rel: 4.2, txt: `λ_e = ${(12.27 / Math.sqrt(V)).toFixed(2)} Å (सबसे बड़ा!)`, col: '#22d3ee' }
+      ];
+    } else if (p8Cond === 'K') {
+      rows = [
+        { lbl: 'Proton (p⁺)', rel: 2.000, txt: '2.00', col: '#4ade80' },
+        { lbl: 'Deuteron (d⁺)', rel: 1.414, txt: '√2 (1.41)', col: '#fde047' },
+        { lbl: 'Alpha (α²⁺)', rel: 1.000, txt: '1.00', col: '#f472b6' },
+        { lbl: 'Electron (e⁻)', rel: 4.2, txt: '42.9× p⁺ (सबसे हल्का!)', col: '#22d3ee' }
+      ];
+    } else if (p8Cond === 'p') {
+      rows = [
+        { lbl: 'Proton (p⁺)', rel: 2.2, txt: '1 (समान!)', col: '#4ade80' },
+        { lbl: 'Deuteron (d⁺)', rel: 2.2, txt: '1 (समान!)', col: '#fde047' },
+        { lbl: 'Alpha (α²⁺)', rel: 2.2, txt: '1 (समान!)', col: '#f472b6' },
+        { lbl: 'Electron (e⁻)', rel: 2.2, txt: '1 (λ = h/p द्रव्यमान से स्वतंत्र!)', col: '#22d3ee' }
+      ];
+    } else {
+      rows = [
+        { lbl: 'Proton (p⁺)', rel: 4.0, txt: '4.00', col: '#4ade80' },
+        { lbl: 'Deuteron (d⁺)', rel: 2.0, txt: '2.00', col: '#fde047' },
+        { lbl: 'Alpha (α²⁺)', rel: 1.0, txt: '1.00', col: '#f472b6' },
+        { lbl: 'Electron (e⁻)', rel: 4.4, txt: '1836× p⁺ (1/m!)', col: '#22d3ee' }
+      ];
+    }
+
+    rows.forEach((r, idx) => {
+      const y = 24 + idx * 48;
+      ctx.fillStyle = r.col; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(r.lbl, 12, y);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillText(r.txt, 118, y);
+      // Visual wave bar
+      const wlPx = 12 + r.rel * 11;
+      ctx.strokeStyle = r.col; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let x = 12; x < w - 14; x += 2) {
+        const yw = y + 18 + Math.sin((x / wlPx) * Math.PI * 2) * 8;
+        if (x === 12) ctx.moveTo(x, yw); else ctx.lineTo(x, yw);
+      }
+      ctx.stroke();
+    });
+
+    const summary = {
+      V: 'λ_p : λ_d : λ_α = 2√2 : 2 : 1 (λ ∝ 1/√mq)',
+      K: 'λ_p : λ_d : λ_α = 2 : √2 : 1 (λ ∝ 1/√m)',
+      p: 'सभी कणों की λ बराबर (1 : 1 : 1 : 1)!',
+      v: 'λ_p : λ_d : λ_α = 4 : 2 : 1 (λ ∝ 1/m)'
+    }[p8Cond];
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>NEET गोल्डन अनुपात</span><b style="color:#fde047">${summary}</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0 && p1Play) drawP1(dt);
+    if (cs === 1 && p2Play) drawP2(dt);
+    if (cs === 2 && p3Play) drawP3(dt);
+    if (cs === 3 && p4Play) drawP4(dt);
+    if (cs === 4 && p5Play) drawP5(dt);
+    if (cs === 5 && p6Play) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch11QuizData = [
+    { q: "फोटॉन का विराम द्रव्यमान (Rest Mass) होता है: [Bihar Board #1 Most VVI]", opts: ["9.1 × 10⁻³¹ kg", "1.67 × 10⁻²⁷ kg", "शून्य (Zero)", "अनंत (Infinity)"], ans: 2, exp: "फोटॉन कभी विराम में नहीं रहता; इसका विराम द्रव्यमान m₀ सदैव शून्य (0) होता है।" },
+    { q: "प्लांक नियतांक (h) की विमा (Dimensions) निम्नलिखित में से किसके समान होती है? [Bihar Board VVI]", opts: ["बल", "ऊर्जा", "कोणीय संवेग (Angular Momentum)", "शक्ति"], ans: 2, exp: "h = E/ν ⇒ [ML²T⁻²] / [T⁻¹] = [ML²T⁻¹], जो ठीक कोणीय संवेग (L = mvr) के समान है!" },
+    { q: "प्रकाश-विद्युत प्रभाव में उत्सर्जित फोटोइलेक्ट्रॉनों की अधिकतम गतिज ऊर्जा (K_max) निर्भर करती है: [Bihar Board VVI]", opts: ["आपतित प्रकाश की तीव्रता पर", "आपतित प्रकाश की आवृत्ति पर", "केवल धातु के क्षेत्रफल पर", "प्रकाश के वेग पर"], ans: 1, exp: "आइंस्टीन समीकरण K_max = hν − φ₀ के अनुसार K_max केवल आवृत्ति (ν) व कार्यफलन पर निर्भर करती है, तीव्रता पर नहीं!" },
+    { q: "यदि किसी धातु पर आपतित प्रकाश की तीव्रता दोगुनी कर दी जाए, तो निरोधी विभव (V₀): [NEET / Board Trap]", opts: ["दोगुना हो जाएगा", "आधा हो जाएगा", "अपरिवर्तित रहेगा", "चार गुना हो जाएगा"], ans: 2, exp: "तीव्रता बढ़ाने से केवल संतृप्त धारा दोगुनी होती है; निरोधी विभव V₀ पूर्णतः अपरिवर्तित रहता है!" },
+    { q: "निरोधी विभव (V₀) तथा आवृत्ति (ν) के बीच खींचे गए ग्राफ का ढाल (Slope) होता है: [Bihar Board Most VVI]", opts: ["h", "h / e", "e / h", "φ₀ / e"], ans: 1, exp: "V₀ = (h/e)ν − φ₀/e ⇒ ढाल = h/e, जो सभी धातुओं के लिए समान (सार्वत्रिक नियतांक) है।" },
+    { q: "V वोल्ट विभवांतर से त्वरित इलेक्ट्रॉन की दे-ब्रॉगली तरंगदैर्घ्य (Å में) होती है: [Bihar Board #1 VVI]", opts: ["12.27 / V", "12.27 / √V", "1.227 / V", "√V / 12.27"], ans: 1, exp: "λ_e = h / √(2meV) = 12.27 / √V Å (या 1.227 / √V nm)!" },
+    { q: "निम्नलिखित में से किस धातु का कार्यफलन (Work Function) सबसे कम होता है? [Bihar Board VVI]", opts: ["प्लैटिनम (Pt)", "ताँबा (Cu)", "जस्ता (Zn)", "सीज़ियम (Cs)"], ans: 3, exp: "सीज़ियम (Cs) का कार्यफलन सबसे कम (2.14 eV) तथा प्लैटिनम (Pt) का सबसे अधिक (5.65 eV) होता है।" },
+    { q: "एक फोटॉन का संवेग (Momentum) होता है: [Bihar Board Most VVI]", opts: ["h λ", "h / λ", "h c / λ", "h ν"], ans: 1, exp: "फोटॉन की ऊर्जा E = hc/λ तथा संवेग p = E/c = h / λ होता है।" },
+    { q: "डेविसन तथा जर्मर प्रयोग में निकेल क्रिस्टल से विवर्तित इलेक्ट्रॉन पुंज का तीव्र शिखर किस विभव व कोण पर प्राप्त हुआ? [Board VVI]", opts: ["44 V व 30°", "54 V व 50°", "68 V व 60°", "100 V व 90°"], ans: 1, exp: "ठीक V = 54 V तथा φ = 50° पर तीव्र शिखर (λ = 1.65 Å ≈ 1.67 Å) प्राप्त हुआ!" },
+    { q: "समान गतिज ऊर्जा (Same KE) वाले एक इलेक्ट्रॉन, प्रोटॉन तथा अल्फा कण में से किसकी दे-ब्रॉगली तरंगदैर्घ्य सबसे अधिक होगी? [NEET Super-VVI]", opts: ["इलेक्ट्रॉन (e⁻)", "प्रोटॉन (p⁺)", "अल्फा कण (α²⁺)", "तीनों की बराबर"], ans: 0, exp: "λ = h / √(2mK) ⇒ समान K के लिए λ ∝ 1/√m! इलेक्ट्रॉन सबसे हल्का है, अतः इसकी दे-ब्रॉगली तरंगदैर्घ्य सबसे अधिक होगी!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch11Quiz', c12Ch11QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

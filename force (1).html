@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Ch 2: बल तथा गति के नियम (Force &amp; Laws of Motion) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 62px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(249,115,22,0.16), rgba(250,204,21,0.12));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .speed-row { display: inline-flex; gap: 4px; align-items: center; }
+  .spd-btn {
+    padding: 3px 7px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .spd-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .drag-hint {
+    font-size: 0.72rem; color: #fb923c; font-weight: 700;
+    background: rgba(249,115,22,0.14); padding: 2px 8px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:#f97316">💪 बल तथा गति के नियम (Force &amp; Laws — 3D Lab)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: FORCE, BALANCED & UNBALANCED FORCES ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: बल व संतुलन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: बल के प्रभाव तथा संतुलित बनाम असंतुलित बल (Balanced &amp; Unbalanced Forces)</h2>
+        <div class="en-sub">Push or Pull • Effects of Force • Balanced (F_net = 0) vs Unbalanced (F_net ≠ 0) • Friction Role</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: बल = धक्का या खिंचाव (सदिश) | SI: न्यूटन (N) | संतुलित ⇒ F_net = 0 | असंतुलित ⇒ गति/त्वरण</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.1 बल (Force) की परिभाषा, SI मात्रक (न्यूटन) तथा बल के 5 मुख्य प्रभाव" data-subtopic-id="frc_1_1">
+            <span class="box-tag">💪 बल क्या है और यह क्या कर सकता है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>बल (Force)</strong> वह बाह्य कारक (धक्का या खिंचाव) है जो किसी वस्तु की विराम या गति की अवस्था अथवा आकृति बदल दे या बदलने का प्रयास करे। यह एक <strong>सदिश राशि</strong> है और इसका SI मात्रक <strong>न्यूटन (N)</strong> है।</p>
+            <ul>
+              <li>स्थिर वस्तु को <strong>गतिमान</strong> कर सकता है या गतिमान को <strong>रोक</strong> सकता है।</li>
+              <li>वस्तु की <strong>चाल (Speed)</strong>, <strong>दिशा (Direction)</strong> या <strong>आकृति/आकार (Shape)</strong> बदल सकता है (जैसे स्प्रिंग खींचना, आटा गूँथना)।</li>
+            </ul>
+            <div class="en-block"><strong>Force:</strong> An external push or pull (vector, SI unit: Newton, N) that can start/stop motion, change speed/direction, or deform shape/size.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.2 संतुलित बल (Balanced Force: F_net = 0) बनाम असंतुलित बल (Unbalanced Force: F_net ≠ 0)" data-subtopic-id="frc_1_2">
+            <span class="box-tag">⚖️ संतुलित बनाम असंतुलित बल (Board 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>गुण</th><th>संतुलित बल (Balanced)</th><th>असंतुलित बल (Unbalanced)</th></tr>
+              <tr><td>परिणामी बल</td><td><strong>F_net = 0</strong> (बराबर व विपरीत)</td><td><strong>F_net ≠ 0</strong> (एक तरफ अधिक)</td></tr>
+              <tr><td>गति पर प्रभाव</td><td>विराम या एकसमान गति में कोई बदलाव नहीं</td><td>गति शुरू/बंद करता है या <strong>त्वरण (a)</strong> पैदा करता है</td></tr>
+              <tr><td>आकृति (Shape)</td><td><strong>आकृति बदल सकता है!</strong> (जैसे गुब्बारा दबाना)</td><td>गति व आकृति दोनों बदल सकता है</td></tr>
+            </table>
+            <div class="en-block"><strong>Balanced Forces (F_net = 0):</strong> Do not change state of rest/uniform motion, but can change shape (e.g., squeezing a balloon). <strong>Unbalanced Forces (F_net ≠ 0):</strong> Cause acceleration or change in velocity.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.3 घर्षण बल (Friction) की भूमिका — वस्तु को एकसमान गति में रखने हेतु आवश्यक बल" data-subtopic-id="frc_1_3">
+            <span class="box-tag">🧱 घर्षण बल व सामान्य भ्रम <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>भारी बक्से को धकेलते समय जब तक हमारा धक्का <strong>घर्षण बल (Friction)</strong> से कम रहता है, बल <strong>संतुलित</strong> रहते हैं और बक्सा नहीं हिलता। धक्का घर्षण से अधिक होते ही <strong>असंतुलित बल</strong> बक्से को चला देता है।</p>
+            <div class="tip-pill"><strong>💡 NCERT महा-तथ्य:</strong> यदि घर्षण शून्य हो, तो किसी वस्तु को <strong>नियत वेग से चलाते रहने के लिए शून्य बाह्य बल (F_net = 0)</strong> चाहिए — बल केवल वेग बदलने (त्वरण) के लिए आवश्यक है!</div>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><line x1="12" y1="28" x2="88" y2="28" stroke="#facc15" stroke-width="3.5"/><line x1="36" y1="16" x2="14" y2="16" stroke="#22c55e" stroke-width="3"/><polygon points="10,16 17,12 17,20" fill="#22c55e"/><line x1="64" y1="16" x2="86" y2="16" stroke="#22c55e" stroke-width="3"/><polygon points="90,16 83,12 83,20" fill="#22c55e"/><text x="50" y="46" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="800">50N = 50N (0)</text></svg>
+                <strong>संतुलित बल</strong>F_net = 0 (स्थिर)
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><line x1="12" y1="28" x2="88" y2="28" stroke="#facc15" stroke-width="3.5"/><line x1="34" y1="16" x2="18" y2="16" stroke="#38bdf8" stroke-width="3"/><polygon points="14,16 20,12 20,20" fill="#38bdf8"/><line x1="56" y1="16" x2="88" y2="16" stroke="#f97316" stroke-width="4"/><polygon points="94,16 85,11 85,21" fill="#f97316"/><text x="50" y="46" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="800">80N &gt; 40N (→)</text></svg>
+                <strong>असंतुलित बल</strong>दाईं ओर त्वरण
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><ellipse cx="50" cy="27" rx="16" ry="18" fill="#ec4899" opacity="0.8"/><line x1="12" y1="27" x2="30" y2="27" stroke="#facc15" stroke-width="3"/><polygon points="34,27 27,23 27,31" fill="#facc15"/><line x1="88" y1="27" x2="70" y2="27" stroke="#facc15" stroke-width="3"/><polygon points="66,27 73,23 73,31" fill="#facc15"/></svg>
+                <strong>आकृति परिवर्तन</strong>संतुलित बल से संभव
+              </div>
+            </div>
+            <div class="en-block"><strong>Friction &amp; Uniform Motion:</strong> An object moves with uniform velocity when all forces (pushing force &amp; friction) are balanced (F_net = 0).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>यदि किसी रबड़ की गेंद को दोनों हथेलियों से बराबर बल लगाकर दबाया जाए, तो यह संतुलित बल है या असंतुलित? क्या प्रभाव होगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">यह <strong>संतुलित बल (F_net = 0)</strong> है — गेंद गति नहीं करेगी, परंतु उसकी <strong>आकृति (Shape) बदल</strong> जाएगी।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🪢 3D Tug-of-War &amp; Friction Box Force Lab</h3>
+              <span class="drag-hint">Interactive Force Arena</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="f1Pre0" onclick="setF1Preset(0)">⚖️ Balanced (50 vs 50)</button>
+              <button class="pbtn" id="f1Pre1" onclick="setF1Preset(1)">➡️ Right Wins (80 vs 40)</button>
+              <button class="pbtn" id="f1Pre2" onclick="setF1Preset(2)">⬅️ Left Wins (90 vs 35)</button>
+              <button class="pbtn" id="f1Pre3" onclick="setF1Preset(3)">🧱 Friction Box</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvFrc1" height="255"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="f1PlayBtn" onclick="toggleF1Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="resetF1()">🔄 Reset Center</button>
+              <input type="range" id="f1Scrub" min="-100" max="100" value="0" oninput="scrubF1(this.value)" style="flex:1">
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="f1LName">⬅️ Left Team Force</span><span id="f1LVal">50 N</span></label><input type="range" id="f1L" min="0" max="100" step="5" value="50" oninput="drawFrc1()"></div>
+              <div class="slider-item"><label><span id="f1RName">➡️ Right Team Force</span><span id="f1RVal">50 N</span></label><input type="range" id="f1R" min="0" max="100" step="5" value="50" oninput="drawFrc1()"></div>
+            </div>
+            <div class="readout-bar" id="f1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: NEWTON'S 1ST LAW & INERTIA ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: प्रथम नियम व जड़त्व">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: न्यूटन का प्रथम नियम, जड़त्व के 3 प्रकार तथा द्रव्यमान (1st Law &amp; Inertia)</h2>
+        <div class="en-sub">Law of Inertia • Inertia of Rest, Motion &amp; Direction • Mass is the Measure of Inertia</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: जड़त्व ∝ द्रव्यमान (Mass) | गिलास-सिक्का = विराम जड़त्व | बस ब्रेक = गति जड़त्व</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.4 न्यूटन का गति का प्रथम नियम (जड़त्व का नियम / गैलीलियो का सिद्धांत)" data-subtopic-id="frc_2_1">
+            <span class="box-tag">📜 न्यूटन का प्रथम नियम (Newton's 1st Law) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>नियम:</strong> प्रत्येक वस्तु अपनी <strong>विरामावस्था</strong> या सरल रेखा में <strong>एकसमान गति</strong> की अवस्था में तब तक बनी रहती है, जब तक कि उस पर कोई <strong>बाह्य असंतुलित बल</strong> कार्य न करे।</p>
+            <p>इसे <strong>जड़त्व का नियम (Law of Inertia)</strong> भी कहते हैं। वस्तु की अपनी अवस्था परिवर्तन का विरोध करने की प्राकृतिक प्रवृत्ति को <strong>जड़त्व (Inertia)</strong> कहते हैं।</p>
+            <div class="en-block"><strong>Newton's First Law:</strong> An object remains in a state of rest or of uniform motion in a straight line unless compelled to change that state by an applied unbalanced force.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.5 जड़त्व के तीन प्रकार — विराम, गति व दिशा का जड़त्व (दैनिक उदाहरण)" data-subtopic-id="frc_2_2">
+            <span class="box-tag">🚌 जड़त्व के 3 प्रकार व VVI उदाहरण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. विराम का जड़त्व (Inertia of Rest):</strong>
+                (a) गिलास पर रखे कार्ड को झटका देने पर सिक्का सीधे गिलास में गिरता है;
+                (b) पेड़ की टहनी हिलाने पर पके फल/पत्ते झड़ जाते हैं;
+                (c) दरी को डंडे से पीटने पर धूल अलग हो जाती है;
+                (d) बस अचानक चलने पर यात्री <strong>पीछे</strong> की ओर झुकते हैं।</li>
+              <li><strong>2. गति का जड़त्व (Inertia of Motion):</strong>
+                (a) चलती बस में अचानक ब्रेक लगने पर यात्री <strong>आगे</strong> की ओर झुकते हैं;
+                (b) लंबी कूद से पहले खिलाड़ी कुछ दूर दौड़कर आता है;
+                (c) चलती ट्रेन से अचानक उतरने पर आगे की ओर गिरने का खतरा।</li>
+              <li><strong>3. दिशा का जड़त्व (Inertia of Direction):</strong>
+                तेज़ मोड़ पर मुड़ती कार में बैठे यात्री बाहर की ओर झुक जाते हैं; चाकू की धार तेज़ करते समय चिंगारियाँ स्पर्शरेखा पर उड़ती हैं।</li>
+            </ul>
+            <div class="en-block"><strong>3 Types:</strong> Inertia of Rest (coin-card trick, shaking tree, beating carpet, bus starts → backward jerk); Inertia of Motion (bus brakes → forward jerk); Inertia of Direction (sharp turn outward lean).</div>
+          </div>
+
+          <div class="box" data-subtopic="2.6 जड़त्व तथा द्रव्यमान का संबंध — द्रव्यमान जड़त्व की माप है (Mass = Measure of Inertia)" data-subtopic-id="frc_2_3">
+            <span class="box-tag">🪨 द्रव्यमान ही जड़त्व की माप है (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>किसी वस्तु का द्रव्यमान (Mass) उसके जड़त्व की माप है।</strong> भारी वस्तु का जड़त्व अधिक व हल्की वस्तु का जड़त्व कम होता है।</p>
+            <div class="tip-pill"><strong>🔥 NCERT प्रश्न:</strong> समान आकार के रबड़ की गेंद और पत्थर में किसका जड़त्व अधिक है? <strong>उत्तर: पत्थर का</strong>, क्योंकि पत्थर का द्रव्यमान अधिक है! (इसी तरह रेलगाड़ी का जड़त्व साइकिल से हज़ारों गुना अधिक है)।</div>
+            <div class="en-block"><strong>Mass &amp; Inertia:</strong> The mass of an object is a quantitative measure of its inertia. Heavier objects (stone, train) have greater inertia than lighter ones (rubber ball, bicycle).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>बस की छत पर रखे सामान को रस्सी से क्यों बाँधा जाता है? (NCERT VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>विराम व गति के जड़त्व</strong> के कारण — अचानक चलने पर सामान पीछे और अचानक ब्रेक लगने पर आगे गिर सकता है; रस्सी इसे सुरक्षित रखती है।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🪙🚌 3D Inertia Magic Studio (Click-to-Act!)</h3>
+              <button class="sbtn amber" id="f2ActBtn" onclick="triggerF2Action()">👉 Flick Card!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="f2Mode0" onclick="setF2Mode(0)">🪙 Coin-Card-Glass</button>
+              <button class="pbtn" id="f2Mode1" onclick="setF2Mode(1)">🚌 Bus Brake / Start</button>
+              <button class="pbtn" id="f2Mode2" onclick="setF2Mode(2)">🪨 Ball vs Stone Kick</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvFrc2" height="260" style="cursor:pointer" title="Tap canvas to trigger experiment!"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" onclick="triggerF2Action()">⚡ Trigger Demo</button>
+              <button class="sbtn" onclick="resetF2()">🔄 Reset</button>
+              <input type="range" id="f2Scrub" min="0" max="100" value="0" oninput="scrubF2(this.value)" style="flex:1">
+              <div class="speed-row">
+                <button class="spd-btn" id="f2s50" onclick="setF2Spd(0.4)">Slow</button>
+                <button class="spd-btn active" id="f2s100" onclick="setF2Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="readout-bar" id="f2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MOMENTUM & NEWTON'S 2ND LAW ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: संवेग व F = ma">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: संवेग (p = mv) तथा न्यूटन का द्वितीय नियम (F = ma — 5-Mark Proof!)</h2>
+        <div class="en-sub">Momentum p = mv • Rate of Change of Momentum • Derivation of F = ma • Cricket Catch &amp; High Jump Cushion</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): p = mv (kg·m/s) | F = (mv − mu)/t = ma | 1 N = 1 kg·m/s²</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.7 संवेग (Momentum p = mv) की परिभाषा, सदिश प्रकृति व SI मात्रक (kg m s⁻¹)" data-subtopic-id="frc_3_1">
+            <span class="box-tag">⚡ संवेग (Momentum) क्या है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>किसी वस्तु के <strong>द्रव्यमान (m)</strong> और <strong>वेग (v)</strong> के गुणनफल को <strong>संवेग (p)</strong> कहते हैं। यह एक <strong>सदिश राशि</strong> है जिसकी दिशा वेग की दिशा में होती है।</p>
+            <div class="big-formula">p = m × v &nbsp;&nbsp;(SI मात्रक: kg m s⁻¹)</div>
+            <p><em>क्यों ज़रूरी है?</em> हल्की गोली (10 g) भी बहुत तेज़ वेग से घातक होती है और धीमा भारी ट्रक भी — क्योंकि चोट दोनों के <strong>संवेग (m × v)</strong> पर निर्भर करती है!</p>
+            <div class="en-block"><strong>Momentum:</strong> Product of mass and velocity, p = mv. Vector quantity; SI unit is <strong>kg m s⁻¹</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.8 न्यूटन का द्वितीय नियम तथा F = ma की गणितीय व्युत्पत्ति (5-Mark Board VVI)" data-subtopic-id="frc_3_2">
+            <span class="box-tag">📐 न्यूटन का द्वितीय नियम व F = ma प्रमाण (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>नियम:</strong> किसी वस्तु के <strong>संवेग में परिवर्तन की दर</strong> उस पर लगे असंतुलित बल के <strong>समानुपाती</strong> होती है और बल की दिशा में होती है।</p>
+            <p><strong>व्युत्पत्ति:</strong> माना $m$ द्रव्यमान का वेग समय $t$ में $u$ से बढ़कर $v$ हो जाता है:<br>
+            प्रारंभिक संवेग $p_1 = mu$, अंतिम संवेग $p_2 = mv$<br>
+            संवेग परिवर्तन दर $\propto \frac{p_2 - p_1}{t} = \frac{m(v - u)}{t} = ma$<br>
+            अतः $F = k \cdot ma$ (जहाँ $k = 1$ चुनने पर) ⇒ <strong>F = ma</strong> (सिद्ध)।</p>
+            <div class="big-formula">F = ma = m(v − u)/t &nbsp;&nbsp;|&nbsp;&nbsp; 1 N = 1 kg × 1 m/s²</div>
+            <div class="en-block"><strong>Newton's 2nd Law:</strong> Rate of change of momentum is directly proportional to applied unbalanced force: F ∝ (mv − mu)/t = ma ⇒ <strong>F = ma</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.9 द्वितीय नियम के दैनिक अनुप्रयोग — क्रिकेट कैच में हाथ पीछे खींचना, ऊँची कूद गद्दा व प्रथम नियम का निगमन" data-subtopic-id="frc_3_3">
+            <span class="box-tag">🏏 क्रिकेट कैच व गद्दे का रहस्य ($F \propto 1/\Delta t$) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>क्रिकेट खिलाड़ी कैच लेते समय हाथ पीछे क्यों खींचता है?</strong> हाथ पीछे खींचने से गेंद को रोकने का <strong>समय ($t$) बढ़ जाता है</strong>। सूत्र $F = \frac{m(v-u)}{t}$ से $t$ बढ़ने पर संवेग परिवर्तन की दर घटती है और हाथ पर <strong>कम बल (चोट नहीं!)</strong> लगता है।</li>
+              <li><strong>ऊँची कूद (High Jump) में कुशन/बालू:</strong> गिरने का समय $t$ बढ़ाकर चोट कम करने के लिए।</li>
+              <li><strong>द्वितीय नियम से प्रथम नियम:</strong> $F = m(v-u)/t$ में यदि $F = 0$, तो $v = u$ — अर्थात् बिना बल के वेग नहीं बदलता!</li>
+            </ul>
+            <div class="en-block"><strong>Applications:</strong> Pulling hands back while catching increases time Δt, reducing impact force F = Δp/Δt. Putting F = 0 in F = m(v−u)/t yields v = u (1st Law).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>2 kg द्रव्यमान की वस्तु को 5 m/s² से त्वरित करने और 4 kg की वस्तु को 2 m/s² से त्वरित करने में किसमें अधिक बल लगेगा? (NCERT)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">F₁ = 2 × 5 = <strong>10 N</strong>, F₂ = 4 × 2 = <strong>8 N</strong> ⇒ पहली वस्तु (2 kg) में अधिक बल लगेगा!</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🏏🛒 3D F = ma Carts &amp; Cricket Catch Impulse Lab</h3>
+              <button class="sbtn amber" id="f3ThrowBtn" onclick="triggerF3()">⚡ Launch / Throw!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="f3Mode0" onclick="setF3Mode(0)">🛒 F = ma Twin Carts</button>
+              <button class="pbtn" id="f3Mode1" onclick="setF3Mode(1)">🏏 Cricket Catch (Δt vs F)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvFrc3" height="255"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="f3PlayBtn" onclick="toggleF3Play()">⏸ Pause</button>
+              <input type="range" id="f3Scrub" min="0" max="100" value="40" oninput="scrubF3(this.value)" style="flex:1">
+              <div class="speed-row">
+                <button class="spd-btn" id="f3s50" onclick="setF3Spd(0.4)">Slow</button>
+                <button class="spd-btn active" id="f3s100" onclick="setF3Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="f3L1">Force F (N)</span><span id="f3V1">24 N</span></label><input type="range" id="f3S1" min="6" max="60" step="2" value="24" oninput="drawFrc3()"></div>
+              <div class="slider-item"><label><span id="f3L2">Cart 1 Mass m (kg)</span><span id="f3V2">4 kg</span></label><input type="range" id="f3S2" min="1" max="10" step="1" value="4" oninput="drawFrc3()"></div>
+            </div>
+            <div class="readout-bar" id="f3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: NEWTON'S 3RD LAW (ACTION & REACTION) ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: तृतीय नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: न्यूटन का तृतीय नियम — क्रिया एवं प्रतिक्रिया (Newton's 3rd Law)</h2>
+        <div class="en-sub">F_AB = −F_BA • Equal &amp; Opposite on TWO DIFFERENT Bodies • Rocket, Boat Jump &amp; Spring Scales</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F₁₂ = −F₂₁ | क्रिया व प्रतिक्रिया सदैव दो अलग-अलग वस्तुओं पर लगती हैं (निरस्त नहीं होतीं!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.10 न्यूटन का तृतीय नियम — प्रत्येक क्रिया के बराबर और विपरीत प्रतिक्रिया" data-subtopic-id="frc_4_1">
+            <span class="box-tag">🚀 न्यूटन का तृतीय नियम (3rd Law of Motion) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F_AB = − F_BA &nbsp;&nbsp;(क्रिया = − प्रतिक्रिया)</div>
+            <p><strong>नियम:</strong> प्रत्येक <strong>क्रिया (Action)</strong> के सदैव <strong>बराबर एवं विपरीत दिशा में प्रतिक्रिया (Reaction)</strong> होती है, और ये दोनों बल सदैव <strong>दो अलग-अलग वस्तुओं</strong> पर एक ही क्षण कार्य करते हैं।</p>
+            <div class="tip-pill"><strong>🔥 सबसे ज़रूरी बोर्ड ट्रैप:</strong> जब क्रिया और प्रतिक्रिया बराबर व विपरीत होती हैं, तो वे एक-दूसरे को काटकर शून्य क्यों नहीं करतीं?<br>
+            <strong>उत्तर:</strong> क्योंकि वे एक ही वस्तु पर नहीं, बल्कि <strong>दो अलग-अलग वस्तुओं</strong> पर लगती हैं! (साथ ही अलग द्रव्यमान के कारण दोनों का त्वरण $a = F/m$ अलग-अलग होता है!)</div>
+            <div class="en-block"><strong>Newton's 3rd Law:</strong> To every action there is an equal and opposite reaction, acting on <strong>two different bodies</strong> simultaneously (so they never cancel each other!).</div>
+          </div>
+
+          <div class="box" data-subtopic="2.11 तृतीय नियम के 5 मुख्य उदाहरण — रॉकेट, नाव, चलना, बंदूक व फायरमैन पाइप" data-subtopic-id="frc_4_2">
+            <span class="box-tag">⛵ दैनिक जीवन के 5 शानदार उदाहरण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. रॉकेट प्रक्षेपण (Rocket Launch):</strong> गर्म गैसें नीचे निकलती हैं (क्रिया) ⇒ रॉकेट ऊपर उठता है (प्रतिक्रिया)।</li>
+              <li><strong>2. नाव से किनारे कूदना:</strong> नाविक पैर से नाव को पीछे धकेलता है (क्रिया) ⇒ नाव नाविक को आगे किनारे पर धकेलती है (प्रतिक्रिया) और नाव पीछे हट जाती है।</li>
+              <li><strong>3. ज़मीन पर चलना / तैरना:</strong> पैर ज़मीन को पीछे धकेलते हैं ⇒ ज़मीन हमें आगे धकेलती है।</li>
+              <li><strong>4. फायरमैन का पानी पाइप:</strong> तेज़ पानी आगे निकलता है ⇒ पाइप पर तेज़ पीछे की ओर प्रतिक्रिया बल लगता है, इसलिए पकड़ना कठिन होता है।</li>
+              <li><strong>5. स्प्रिंग तुला प्रयोग:</strong> दो जुड़ी स्प्रिंग तुलाओं A व B को खींचने पर दोनों ठीक <strong>समान पाठ्यांक</strong> दिखाती हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Examples:</strong> Rocket propulsion, jumping from boat to shore, walking/swimming, fireman holding high-speed hosepipe, linked twin spring balances reading identical forces.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.12 दो भिन्न द्रव्यमानों पर समान बल से असमान त्वरण (बंदूक बनाम गोली प्रभाव)" data-subtopic-id="frc_4_3">
+            <span class="box-tag">⚖️ समान बल, पर अलग त्वरण क्यों? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>गोली दागने पर बंदूक गोली पर जितना बल आगे लगाती है, गोली भी ठीक उतना ही बल बंदूक पर पीछे लगाती है। परंतु <strong>बंदूक का द्रव्यमान बहुत अधिक</strong> होने से उसका त्वरण ($a = F/M$) बहुत कम (केवल हल्का झटका) होता है, जबकि हल्की गोली का त्वरण ($a = F/m$) बहुत अधिक होता है!</p>
+            <div class="en-block">Equal opposite forces produce different accelerations ($a = F/m$): heavy gun recoils slowly while light bullet shoots out at very high acceleration.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>अग्निशमन कर्मचारी (Fireman) को तेज़ गति से पानी फेंकने वाले पाइप को पकड़ने में कठिनाई क्यों होती है? (NCERT VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">न्यूटन के <strong>तृतीय नियम</strong> के अनुसार, आगे निकलती तेज़ जलधारा (क्रिया) पाइप पर बराबर व विपरीत <strong>पीछे की ओर प्रतिक्रिया बल</strong> लगाती है।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🚀⛵ 3D Action = −Reaction Studio</h3>
+              <button class="sbtn amber" id="f4ActBtn" onclick="triggerF4()">🚀 Launch / Jump!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="f4Mode0" onclick="setF4Mode(0)">🚀 Space Rocket</button>
+              <button class="pbtn" id="f4Mode1" onclick="setF4Mode(1)">⛵ Boat Jump</button>
+              <button class="pbtn" id="f4Mode2" onclick="setF4Mode(2)">⚖️ Twin Spring Scales</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvFrc4" height="255" style="cursor:pointer"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="f4PlayBtn" onclick="toggleF4Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="resetF4()">🔄 Reset</button>
+              <input type="range" id="f4Scrub" min="0" max="100" value="35" oninput="scrubF4(this.value)" style="flex:1">
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="f4SLbl">Thrust / Pull Force</span><span id="f4SVal">40 N</span></label><input type="range" id="f4Slider" min="5" max="80" step="5" value="40" oninput="drawFrc4()"></div>
+            </div>
+            <div class="readout-bar" id="f4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: CONSERVATION OF MOMENTUM ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: संवेग संरक्षण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: संवेग संरक्षण का नियम — प्रमाण, बंदूक प्रतिक्षेप व टक्कर (Conservation of Momentum)</h2>
+        <div class="en-sub">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ • Proof via 2nd &amp; 3rd Law • Gun Recoil Formula V = −mv/M</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ | बंदूक प्रतिक्षेप वेग: V = −(m·v)/M</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="2.13 संवेग संरक्षण का नियम तथा 2nd व 3rd नियम द्वारा गणितीय प्रमाण (5-Mark VVI)" data-subtopic-id="frc_5_1">
+            <span class="box-tag">🎱 संवेग संरक्षण का नियम व प्रमाण (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>नियम:</strong> यदि किसी निकाय पर कोई <strong>बाह्य असंतुलित बल कार्य न करे</strong>, तो टकराने से पहले का <strong>कुल संवेग</strong> टकराने के बाद के <strong>कुल संवेग</strong> के सदैव बराबर (संरक्षित) रहता है।</p>
+            <div class="big-formula">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</div>
+            <p><strong>प्रमाण:</strong> टकराते समय (समय $t$ तक) तृतीय नियम से $F_{AB} = -F_{BA}$:<br>
+            $m_1\frac{(v_1 - u_1)}{t} = -m_2\frac{(v_2 - u_2)}{t}$<br>
+            $t$ कटने पर: $m_1v_1 - m_1u_1 = -m_2v_2 + m_2u_2$<br>
+            ⇒ <strong>m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</strong> (सिद्ध!)।</p>
+            <div class="en-block"><strong>Proof:</strong> By 3rd Law, F_AB = −F_BA ⇒ m₁(v₁−u₁)/t = −m₂(v₂−u₂)/t ⇒ <strong>m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</strong> (Total momentum before collision = Total momentum after collision).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="2.14 बंदूक का प्रतिक्षेप वेग (Recoil Velocity V = −mv/M) तथा चिह्न परिपाटी" data-subtopic-id="frc_5_2">
+            <span class="box-tag">🔫 बंदूक का प्रतिक्षेप वेग (Recoil Velocity) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>गोली चलने से पहले बंदूक ($M$) और गोली ($m$) दोनों विराम में हैं ⇒ <strong>कुल प्रारंभिक संवेग = 0</strong>।<br>
+            गोली चलने के बाद: $m v + M V = 0$ ⇒</p>
+            <div class="big-formula">V = −(m × v)/M</div>
+            <p>यहाँ <strong>ऋणात्मक चिह्न (−)</strong> दर्शाता है कि बंदूक गोली की <strong>विपरीत दिशा</strong> (पीछे) में प्रतिक्षेपित (Recoil) होती है।</p>
+            <div class="en-block"><strong>Gun Recoil:</strong> Initial momentum = 0 ⇒ mv + MV = 0 ⇒ <strong>V = −mv/M</strong>. Negative sign indicates backward recoil opposite to bullet.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.15 जुड़कर चलने वाली टक्कर (Inelastic Coupling: (m₁+m₂)V = m₁u₁ + m₂u₂)" data-subtopic-id="frc_5_3">
+            <span class="box-tag">🛹 ट्रॉली पर कूदना / चिपककर चलना <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>जब कोई लड़की ($m_1, u_1$) स्थिर पहिये वाली गाड़ी ($m_2, u_2=0$) पर कूदती है और दोनों साथ चलते हैं, तो उभयनिष्ठ वेग:</p>
+            <div class="big-formula">V = (m₁u₁ + m₂u₂)/(m₁ + m₂)</div>
+            <div class="en-block"><strong>Combined Motion:</strong> When two bodies stick/move together after collision, common velocity V = (m₁u₁ + m₂u₂)/(m₁ + m₂).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>2 kg की पिस्तौल से 20 g (0.02 kg) की गोली 150 m/s के वेग से छोड़ी जाती है। पिस्तौल का प्रतिक्षेप वेग ज्ञात करें। (NCERT VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">V = −(0.02 × 150)/2 = −3/2 = <strong>−1.5 m/s</strong> (पीछे की ओर)।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔫🎱 3D Gun Recoil &amp; Collision Momentum Lab</h3>
+              <button class="sbtn amber" id="f5ActBtn" onclick="triggerF5()">💥 Fire Bullet!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="f5Mode0" onclick="setF5Mode(0)">🔫 Gun &amp; Bullet Recoil</button>
+              <button class="pbtn" id="f5Mode1" onclick="setF5Mode(1)">🎱 2-Ball Collision</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvFrc5" height="255" style="cursor:pointer"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" onclick="triggerF5()">💥 Fire / Collide</button>
+              <button class="sbtn" onclick="resetF5()">🔄 Reset</button>
+              <input type="range" id="f5Scrub" min="0" max="100" value="0" oninput="scrubF5(this.value)" style="flex:1">
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="f5L1">Bullet Mass m (g)</span><span id="f5V1">20 g</span></label><input type="range" id="f5S1" min="10" max="100" step="10" value="20" oninput="drawFrc5()"></div>
+              <div class="slider-item"><label><span id="f5L2">Gun Mass M (kg)</span><span id="f5V2">2.0 kg</span></label><input type="range" id="f5S2" min="1" max="8" step="0.5" value="2" oninput="drawFrc5()"></div>
+              <div class="slider-item"><label><span id="f5L3">Bullet Speed v (m/s)</span><span id="f5V3">150 m/s</span></label><input type="range" id="f5S3" min="50" max="300" step="25" value="150" oninput="drawFrc5()"></div>
+            </div>
+            <div class="readout-bar" id="f5Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: GALILEO RAMP, CARROM & SEATBELT SAFETY ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: गैलीलियो व सुरक्षा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: गैलीलियो का आनत तल, कैरम स्टैक तथा सीटबेल्ट–एयरबैग सुरक्षा (Physics in Daily Safety)</h2>
+        <div class="en-sub">Galileo's Double Inclined Plane • Seatbelt &amp; Airbag Impulse Physics • Carrom Striker Inertia</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: घर्षण = 0 ⇒ गेंद अनंत तक चलेगी (गैलीलियो) | सीटबेल्ट/एयरबैग: Δt बढ़ाकर F घटाते हैं!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="2.16 गैलीलियो का दोहरा आनत तल (Double Inclined Plane) व अरस्तू की भ्रांति का खंडन" data-subtopic-id="frc_6_1">
+            <span class="box-tag">🎢 गैलीलियो का क्रांतिकारी प्रयोग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>गैलीलियो ने दो घर्षण-रहित आनत तलों (Inclined Planes) पर कंचा लुढ़काकर दिखाया कि कंचा दूसरी ओर <strong>उसी ऊँचाई $h$</strong> तक चढ़ता है। यदि दायाँ तल बिल्कुल क्षैतिज (0°) कर दिया जाए और घर्षण शून्य हो, तो कंचा <strong>सदैव एकसमान वेग से चलता रहेगा</strong>!</p>
+            <div class="en-block"><strong>Galileo's Experiment:</strong> On frictionless double ramps, a marble climbs to the same height. Making the right ramp horizontal means it moves forever with uniform velocity without any net force.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.17 कार सीटबेल्ट व एयरबैग का विज्ञान (प्रथम व द्वितीय नियम का संयुक्त प्रयोग)" data-subtopic-id="frc_6_2">
+            <span class="box-tag">🛡️ कार सीटबेल्ट व एयरबैग क्यों जान बचाते हैं? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>अचानक टक्कर होने पर <strong>गति के जड़त्व (1st Law)</strong> से यात्री तेज़ी से आगे डैशबोर्ड की ओर जाता है।</li>
+              <li><strong>सीटबेल्ट और एयरबैग</strong> यात्री को धीरे से रोककर <strong>रुकने का समय $\Delta t$ बढ़ा देते हैं</strong> (2nd Law: $F = \Delta p / \Delta t$), जिससे सीने व सिर पर लगने वाला घातक बल <strong>80–90% तक कम</strong> हो जाता है!</li>
+            </ul>
+            <div class="en-block"><strong>Seatbelt &amp; Airbag:</strong> Prevent forward throw (1st Law) and increase stopping time Δt (2nd Law), dramatically reducing impact force on the body.</div>
+          </div>
+
+          <div class="box" data-subtopic="2.18 कैरम की गोटियाँ, काँच की खिड़की में गोली का छेद व तीनों नियमों की तुलना" data-subtopic-id="frc_6_3">
+            <span class="box-tag">🎯 कैरम स्टैक व तीनों नियमों का एक-नज़र सार <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>नियम</th><th>मुख्य भौतिक राशि</th><th>1-लाइन पहचान</th></tr>
+              <tr><td><strong>प्रथम नियम</strong></td><td>जड़त्व व बल की परिभाषा</td><td>बिना बल के अवस्था नहीं बदलती</td></tr>
+              <tr><td><strong>द्वितीय नियम</strong></td><td>बल का परिमाण ($F = ma$)</td><td>संवेग परिवर्तन की दर = बल</td></tr>
+              <tr><td><strong>तृतीय नियम</strong></td><td>बल का युग्म ($F_{AB}=-F_{BA}$)</td><td>सदैव 2 अलग वस्तुओं पर बराबर-विपरीत</td></tr>
+            </table>
+            <div class="en-block"><strong>Summary:</strong> 1st Law defines Force &amp; Inertia; 2nd Law measures Force (F = ma); 3rd Law shows Forces always occur in equal-opposite pairs on two different bodies.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>कैरम की गोटियों की ढेरी के सबसे नीचे वाली गोटी को स्ट्राइकर से तेज़ मारने पर ऊपर की ढेरी क्यों नहीं बिखरती?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>विराम के जड़त्व</strong> के कारण ऊपर की गोटियाँ अपनी जगह बनी रहती हैं और केवल सबसे नीचे की गोटी निकल जाने पर सीधे नीचे गिर जाती हैं।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🎢🛡️ 3D Galileo Ramp, Carrom &amp; Airbag Crash Lab</h3>
+              <button class="sbtn amber" id="f6ActBtn" onclick="triggerF6()">▶ Run Test!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="f6Mode0" onclick="setF6Mode(0)">🎢 Galileo Ramp</button>
+              <button class="pbtn" id="f6Mode1" onclick="setF6Mode(1)">🛡️ Airbag Crash Test</button>
+              <button class="pbtn" id="f6Mode2" onclick="setF6Mode(2)">🎯 Carrom Stack</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvFrc6" height="255" style="cursor:pointer"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" onclick="triggerF6()">⚡ Start / Strike</button>
+              <button class="sbtn" id="f6TogBtn" onclick="toggleF6Opt()">⚙️ Friction: OFF</button>
+              <input type="range" id="f6Scrub" min="0" max="100" value="10" oninput="scrubF6(this.value)" style="flex:1">
+            </div>
+            <div class="readout-bar" id="f6Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: त्वरित पुनरावृत्ति शीट (One-Page Quick Revision &amp; Board Cheat-Sheet)</h2>
+        <div class="en-sub">All Master Formulas • SI Units • Three Laws Comparison • Exam Traps</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>📐 सभी प्रमुख सूत्र (All Master Formulas)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>संवेग (Momentum):</strong> p = m × v (SI: kg m s⁻¹)</li>
+            <li><strong>संवेग में परिवर्तन:</strong> Δp = m(v − u)</li>
+            <li><strong>न्यूटन द्वितीय नियम:</strong> F = ma = m(v − u)/t</li>
+            <li><strong>1 न्यूटन:</strong> 1 N = 1 kg × 1 m/s² (10⁵ dyne)</li>
+            <li><strong>न्यूटन तृतीय नियम:</strong> F_AB = −F_BA</li>
+            <li><strong>संवेग संरक्षण:</strong> m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</li>
+            <li><strong>बंदूक प्रतिक्षेप वेग:</strong> V = −(m·v)/M</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>💡 बोर्ड महा-ट्रिक्स (Exam Traps!)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>जड़त्व की माप:</strong> सदैव <strong>द्रव्यमान (Mass)</strong> — वेग नहीं!</li>
+            <li><strong>संतुलित बल (F_net = 0):</strong> गति नहीं बदल सकता, पर <strong>आकृति बदल सकता है</strong>!</li>
+            <li><strong>क्रिया–प्रतिक्रिया निरस्त क्यों नहीं?</strong> क्योंकि ये <strong>दो अलग वस्तुओं</strong> पर लगती हैं।</li>
+            <li><strong>क्रिकेट कैच / एयरबैग:</strong> समय $\Delta t$ बढ़ाकर बल $F$ घटाते हैं (2nd Law)।</li>
+            <li><strong>प्रथम नियम = बल की परिभाषा</strong> | <strong>द्वितीय नियम = बल का सूत्र/माप</strong>।</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 1-लाइनर रैपिड फायर (Rapid-Fire Viva)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>रॉकेट किस सिद्धांत पर चलता है?</strong> न्यूटन तृतीय नियम / संवेग संरक्षण।</li>
+            <li><strong>संवेग का SI मात्रक?</strong> kg m s⁻¹ (या N·s) — सदिश राशि।</li>
+            <li><strong>यदि कोई वस्तु एकसमान वेग से चल रही है तो कुल बल?</strong> शून्य (F_net = 0)।</li>
+            <li><strong>पेड़ हिलाने पर फल गिरना?</strong> विराम का जड़त्व।</li>
+            <li><strong>ग्राम को kg में बदलना न भूलें!</strong> 20 g = 0.02 kg।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: हल किए गए NCERT संख्यात्मक प्रश्न (6 Bilingual Solved Numericals)</h2>
+        <div class="en-sub">Step-by-Step Board Numericals • F=ma, Car Braking, Pistol Recoil, Cart Jump, Hockey Ball &amp; Bullet Block</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('frcNums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('frcNums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('frcNums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="frcNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.1</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> एक 5 kg द्रव्यमान वाली वस्तु पर 2 s के लिए एक नियत बल कार्यरत होता है। यह वस्तु के वेग को 3 m/s से बढ़ाकर 7 m/s कर देता है। लगाए गए बल की मात्रा ज्ञात कीजिए। यदि इस बल को 5 s के लिए आरोपित किया जाए, तो वस्तु का अंतिम वेग क्या होगा?<div class="en-block">A constant force acts on a 5 kg object for 2 s, increasing its velocity from 3 m/s to 7 m/s. Find the force. If applied for 5 s, what would be the final velocity?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: m = 5 kg, u = 3 m/s, v = 7 m/s, t = 2 s।<br>(i) F = m(v − u)/t = 5 × (7 − 3)/2 = 5 × 4/2 = <strong>10 N</strong>।<br>(ii) t = 5 s के लिए: v = u + (F/m)t = 3 + (10/5)×5 = 3 + 10 = <strong>13 m/s</strong>।<div class="en-block">(i) F = 5(7−3)/2 = <strong>10 N</strong>; (ii) For 5 s: v = 3 + (10/5)×5 = <strong>13 m/s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.3</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> एक मोटरकार 108 km/h की गति से चल रही है और ब्रेक लगाने के बाद रुकने में 4 s का समय लेती है। यदि कार का यात्रियों सहित कुल द्रव्यमान 1000 kg है, तो ब्रेक द्वारा लगाए गए बल की गणना कीजिए।<div class="en-block">A 1000 kg car moving at 108 km/h takes 4 s to stop after brakes are applied. Calculate the braking force.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">u = 108 × 5/18 = <strong>30 m/s</strong>, v = 0, t = 4 s, m = 1000 kg।<br>F = m(v − u)/t = 1000 × (0 − 30)/4 = <strong>−7500 N</strong> (ऋणात्मक चिह्न गति के विपरीत ब्रेक बल दर्शाता है)।<div class="en-block">u = 30 m/s, v = 0 ⇒ F = 1000 × (0 − 30)/4 = <strong>−7500 N</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.6 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> 2 kg के एक पिस्तौल से 20 g द्रव्यमान की एक गोली 150 m/s के क्षैतिज वेग से छोड़ी जाती है। पिस्तौल के पीछे हटने (प्रतिक्षेप) के वेग का परिकलन कीजिए।<div class="en-block">A 20 g bullet is horizontally fired at 150 m/s from a 2 kg pistol. Calculate the recoil velocity of the pistol.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">m = 20 g = <strong>0.02 kg</strong>, v = 150 m/s, M = 2 kg।<br>संवेग संरक्षण से: mv + MV = 0 ⇒ V = −(m·v)/M = −(0.02 × 150)/2 = −3/2 = <strong>−1.5 m/s</strong>।<div class="en-block">V = −mv/M = −(0.02 × 150)/2 = <strong>−1.5 m/s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.7</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> 40 kg द्रव्यमान वाली एक लड़की 5 m/s के क्षैतिज वेग से एक 3 kg द्रव्यमान वाली स्थिर घर्षणरहित पहिये वाली गाड़ी पर कूदती है। गाड़ी के गति प्रारंभ करने की अवस्था में लड़की का वेग क्या होगा?<div class="en-block">A 40 kg girl jumps at 5 m/s onto a stationary 3 kg cart with frictionless wheels. What is her velocity as the cart starts moving?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">प्रारंभिक संवेग = 40×5 + 3×0 = <strong>200 kg·m/s</strong>।<br>अंतिम संवेग = (40 + 3) × V = 43V।<br>संवेग संरक्षण से: 43V = 200 ⇒ V = 200/43 = <strong>+4.65 m/s</strong>।<div class="en-block">(40 + 3)V = 40 × 5 ⇒ V = 200/43 = <strong>+4.65 m/s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q13</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> 200 g द्रव्यमान की एक हॉकी की गेंद 10 m/s के वेग से सीधी रेखा में चलती हुई हॉकी स्टिक से टकराकर उसी पथ पर 5 m/s के वेग से वापस लौटती है। संवेग में परिवर्तन ज्ञात करें।<div class="en-block">A 200 g hockey ball travelling at 10 m/s is struck by a hockey stick so as to return along its original path at 5 m/s. Find the change in momentum.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">m = 200 g = 0.2 kg, u = +10 m/s, v = <strong>−5 m/s</strong> (विपरीत दिशा!)।<br>Δp = m(v − u) = 0.2 × (−5 − 10) = 0.2 × (−15) = <strong>−3 kg m s⁻¹</strong> (परिमाण = 3 kg m s⁻¹)।<div class="en-block">u = +10 m/s, v = −5 m/s ⇒ Δp = 0.2(−5 − 10) = <strong>−3 kg m s⁻¹</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q14</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> 10 g द्रव्यमान की एक गोली 150 m/s के वेग से एक लकड़ी के गुटके से टकराती है और 0.03 s में विराम अवस्था में आ जाती है। लकड़ी के गुटके द्वारा गोली पर लगाए गए बल का परिमाण ज्ञात करें।<div class="en-block">A 10 g bullet moving at 150 m/s strikes a wooden block and comes to rest in 0.03 s. Find the magnitude of force exerted by the wooden block on the bullet.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">m = 10 g = 0.01 kg, u = 150 m/s, v = 0, t = 0.03 s।<br>a = (0 − 150)/0.03 = −5000 m/s² ⇒ F = m × a = 0.01 × (−5000) = <strong>−50 N</strong> (परिमाण = <strong>50 N</strong>)।<div class="en-block">F = m(v − u)/t = 0.01 × (0 − 150)/0.03 = −50 N (Magnitude = <strong>50 N</strong>).</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT Q&A">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बोर्ड Viva प्रश्न-उत्तर (6 High-Yield Q&amp;A)</h2>
+        <div class="en-sub">Conceptual Board Questions • Action–Reaction Paradox • 5-Mark Exam Proofs</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('frcQa', true)">👁️ सभी उत्तर देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('frcQa', false)">🙈 सभी छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('frcQa', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>NCERT Q&amp;A लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="frcQa">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q2 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> जब किसी छड़ी से एक दरी (कार्पेट) को पीटा जाता है, तो धूल के कण बाहर आ जाते हैं। स्पष्ट कीजिए।<div class="en-block">When a carpet is beaten with a stick, dust comes out of it. Explain.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">छड़ी से पीटने पर दरी तो अचानक गति में आ जाती है, परंतु धूल के कण <strong>विराम के जड़त्व (Inertia of Rest)</strong> के कारण वहीं स्थिर रहना चाहते हैं — इसलिए वे दरी से अलग होकर नीचे गिर जाते हैं।<div class="en-block">Beating sets the carpet into sudden motion, while dust particles tend to remain at rest due to <strong>inertia of rest</strong> and fall away.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Intext • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> यदि क्रिया सदैव प्रतिक्रिया के बराबर है, तो स्पष्ट कीजिए कि घोड़ा गाड़ी को कैसे खींच पाता है?<div class="en-block">If action is always equal to reaction, explain how a horse can pull a cart.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">घोड़ा अपने खुरों से <strong>पृथ्वी को तिरछा पीछे धकेलता</strong> है (क्रिया); प्रतिक्रिया स्वरूप <strong>पृथ्वी घोड़े को आगे धकेलती</strong> है। जब पृथ्वी का यह आगे वाला प्रतिक्रिया बल गाड़ी के घर्षण से अधिक होता है, तो घोड़ा गाड़ी को आगे खींच लेता है (क्योंकि क्रिया-प्रतिक्रिया अलग वस्तुओं पर लगती हैं)।<div class="en-block">The horse pushes the ground backward with its hooves; the ground pushes the horse forward. When this forward reaction exceeds cart friction, the cart moves forward!</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 3-Mark</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> क्रिकेट खिलाड़ी तेज़ आती गेंद को कैच करते समय अपने हाथ पीछे की ओर क्यों खींचता है?<div class="en-block">Why does a cricket fielder pull his hands backward while catching a fast-moving ball?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">हाथ पीछे खींचने से गेंद के वेग को शून्य करने का <strong>समय ($\Delta t$) बढ़ जाता है</strong>। न्यूटन के द्वितीय नियम $F = \frac{m(v-u)}{t}$ के अनुसार समय बढ़ने से संवेग परिवर्तन की दर कम होती है, जिससे हथेली पर कम बल लगता है और चोट नहीं लगती।<div class="en-block">Pulling hands back increases the stopping time Δt, reducing the rate of change of momentum (F = Δp/Δt) and preventing hand injury.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q1</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> कोई वस्तु शून्य बाह्य असंतुलित बल अनुभव करती है। क्या किसी भी वस्तु के लिए अशून्य वेग से गति करना संभव है?<div class="en-block">An object experiences a net zero external unbalanced force. Is it possible for the object to be travelling with a non-zero velocity?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>हाँ!</strong> न्यूटन के प्रथम नियम के अनुसार, यदि वस्तु पहले से गति में है और उस पर परिणामी बाह्य बल शून्य है, तो वह बिना रुके <strong>एकसमान वेग (नियत परिमाण व दिशा)</strong> से सीधी रेखा में चलती रहेगी।<div class="en-block"><strong>Yes!</strong> By Newton's 1st Law, if it is already moving, it continues moving with constant velocity (fixed magnitude &amp; direction) when F_net = 0.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q9</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> सड़क किनारे खड़े भारी ट्रक को धक्का देने पर वह क्यों नहीं हिलता? एक छात्र कहता है कि दोनों बल बराबर व विपरीत हैं इसलिए निरस्त हो गए — क्या वह सही है?<div class="en-block">A student claims a parked heavy truck doesn't move when pushed because action and reaction cancel out. Is the student right?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>छात्र का तर्क गलत है!</strong> क्रिया और प्रतिक्रिया कभी एक-दूसरे को निरस्त नहीं करतीं (वे अलग वस्तुओं पर लगती हैं)। ट्रक इसलिए नहीं हिलता क्योंकि हमारे द्वारा लगाया गया धक्का ट्रक के टायरों और सड़क के बीच लगने वाले <strong>विशाल स्थैतिक घर्षण बल (Static Friction)</strong> द्वारा संतुलित हो जाता है।<div class="en-block"><strong>Student is wrong!</strong> Action &amp; reaction act on different bodies and never cancel. The truck doesn't move because the push is balanced by large <strong>static friction</strong> between tyres and road.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Exam Checklist</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> बिहार बोर्ड में न्यूटन के द्वितीय नियम से $F = ma$ तथा प्रथम नियम की व्युत्पत्ति 5 अंकों के लिए कैसे लिखें?<div class="en-block">How to write the 5-mark proof of F = ma and deduction of 1st Law from 2nd Law?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>4 स्पष्ट चरण:</strong> (1) द्वितीय नियम का सटीक कथन लिखें; (2) $p_1 = mu$, $p_2 = mv$ से $\frac{\Delta p}{t} = m\frac{v-u}{t} = ma$; (3) $F = k \cdot ma$ में $1\text{ N}$ की परिभाषा से $k = 1 \Rightarrow F = ma$; (4) अंत में $Ft = m(v-u)$ में $F = 0 \Rightarrow v = u$ लिखकर प्रथम नियम सिद्ध करें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NTSE QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NTSE 10 MCQs)</h2>
+        <div class="en-sub">Interactive Smart Class Quiz • Poll Mode • Reveal Answer • Instant Hindi Explanation</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="forceQuiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class9_force_locks_v3';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 255;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+
+  let _sfxAc = null;
+  function getSfxAc() {
+    if (!_sfxAc) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) _sfxAc = new AC();
+    }
+    if (_sfxAc && _sfxAc.state === 'suspended') _sfxAc.resume().catch(() => {});
+    return _sfxAc;
+  }
+  function playTone(type, f1, f2, dur, vol = 0.16) {
+    try {
+      const ac = getSfxAc(); if (!ac) return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, ac.currentTime);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, ac.currentTime + dur);
+      g.gain.setValueAtTime(vol, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 3.5) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const hl = 9 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ==================== SIM 1: 3D TUG-OF-WAR & FRICTION BOX ====================
+  let f1Mode = 0, f1Play = true, f1Pos = 0, f1Vel = 0;
+  function setF1Preset(k) {
+    f1Mode = k === 3 ? 1 : 0; f1Pos = 0; f1Vel = 0;
+    [0, 1, 2, 3].forEach(i => document.getElementById('f1Pre' + i).classList.toggle('active', i === k));
+    if (k === 0) { document.getElementById('f1L').value = 50; document.getElementById('f1R').value = 50; }
+    if (k === 1) { document.getElementById('f1L').value = 40; document.getElementById('f1R').value = 80; }
+    if (k === 2) { document.getElementById('f1L').value = 90; document.getElementById('f1R').value = 35; }
+    if (k === 3) { document.getElementById('f1L').value = 45; document.getElementById('f1R').value = 70; }
+    document.getElementById('f1LName').textContent = f1Mode === 1 ? '🧱 Max Friction Force' : '⬅️ Left Team Force';
+    document.getElementById('f1RName').textContent = f1Mode === 1 ? '👐 Push Force (Right)' : '➡️ Right Team Force';
+    playTone('sine', 480, 660, 0.1, 0.08);
+    drawFrc1();
+  }
+  function toggleF1Play() { f1Play = !f1Play; document.getElementById('f1PlayBtn').textContent = f1Play ? '⏸ Pause' : '▶ Play'; }
+  function resetF1() { f1Pos = 0; f1Vel = 0; document.getElementById('f1Scrub').value = 0; drawFrc1(); }
+  function scrubF1(v) { f1Play = false; document.getElementById('f1PlayBtn').textContent = '▶ Play'; f1Pos = Number(v); f1Vel = 0; drawFrc1(); }
+
+  function drawPuller(ctx, x, y, dir, col) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1);
+    // Leaning body
+    ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(10, 26); ctx.moveTo(-6, 0); ctx.lineTo(-14, 26); ctx.stroke(); // legs
+    ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(-18, -28); ctx.stroke(); // torso leaning back
+    ctx.beginPath(); ctx.moveTo(-14, -20); ctx.lineTo(10, -14); ctx.stroke(); // arms grabbing rope
+    ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(-20, -37, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrc1() {
+    const p = prepCv('cvFrc1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const fL = Number(document.getElementById('f1L').value);
+    const fR = Number(document.getElementById('f1R').value);
+    document.getElementById('f1LVal').textContent = fL + ' N';
+    document.getElementById('f1RVal').textContent = fR + ' N';
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1226'); bg.addColorStop(1, '#16233f');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // 3D Floor
+    const gY = h * 0.72;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, gY, w, h - gY);
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(w / 2, gY - 12); ctx.lineTo(w / 2, h); ctx.stroke();
+
+    const cx = w / 2 + (f1Pos / 100) * (w * 0.28);
+    let fNet = fR - fL;
+    let stateTxt = '';
+
+    if (f1Mode === 0) {
+      // Rope + Red Center Flag
+      const ropeY = gY - 40;
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(cx - 165, ropeY); ctx.lineTo(cx + 165, ropeY); ctx.stroke();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(cx - 165, ropeY); ctx.lineTo(cx + 165, ropeY); ctx.stroke(); ctx.setLineDash([]);
+      // Center Flag
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx, ropeY); ctx.lineTo(cx - 10, ropeY + 26); ctx.lineTo(cx + 10, ropeY + 26); ctx.closePath(); ctx.fill();
+
+      // Pullers (scale count 1–3 based on force)
+      const nL = Math.max(1, Math.ceil(fL / 34)), nR = Math.max(1, Math.ceil(fR / 34));
+      for (let i = 0; i < nL; i++) drawPuller(ctx, cx - 75 - i * 36, gY - 26, 1, '#38bdf8');
+      for (let i = 0; i < nR; i++) drawPuller(ctx, cx + 75 + i * 36, gY - 26, -1, '#f97316');
+
+      // Force Arrows
+      if (fL > 0) drawArrow(ctx, cx - 35, 62, cx - 35 - fL * 1.1, 62, '#38bdf8', 4);
+      if (fR > 0) drawArrow(ctx, cx + 35, 62, cx + 35 + fR * 1.1, 62, '#f97316', 4);
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText(`⬅️ ${fL} N`, Math.max(12, cx - 105), 48);
+      ctx.fillStyle = '#fb923c'; ctx.fillText(`${fR} N ➡️`, Math.min(w - 65, cx + 45), 48);
+
+      stateTxt = fNet === 0 ? '⚖️ संतुलित बल (No Motion)' : (fNet > 0 ? `➡️ असंतुलित (${fNet} N Right)` : `⬅️ असंतुलित (${Math.abs(fNet)} N Left)`);
+    } else {
+      // Heavy Crate + Static Friction
+      const effFriction = Math.min(fR, fL);
+      fNet = Math.max(0, fR - fL);
+      const bx = w * 0.25 + ((f1Pos + 100) / 200) * (w * 0.45);
+      // 3D Crate
+      const cg = ctx.createLinearGradient(bx - 36, gY - 72, bx + 36, gY);
+      cg.addColorStop(0, '#f59e0b'); cg.addColorStop(1, '#92400e');
+      ctx.fillStyle = cg; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(bx - 36, gY - 70, 72, 70, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('20 kg', bx, gY - 32); ctx.textAlign = 'left';
+      if (fR > 0) drawArrow(ctx, bx - 42 - fR * 0.8, gY - 36, bx - 40, gY - 36, '#22c55e', 4);
+      if (effFriction > 0) drawArrow(ctx, bx + 38, gY - 8, bx + 38 - effFriction * 0.8, gY - 8, '#ef4444', 3.5);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`Push = ${fR} N`, Math.max(10, bx - 120), gY - 46);
+      ctx.fillStyle = '#f87171'; ctx.fillText(`Friction = ${effFriction} N`, bx - 20, gY + 18);
+      stateTxt = fNet === 0 ? '🧱 घर्षण द्वारा संतुलित (Box Stuck!)' : `🚀 धक्का > घर्षण (Net = +${fNet} N, Moving!)`;
+    }
+
+    // Banner
+    ctx.fillStyle = fNet === 0 ? '#4ade80' : '#facc15';
+    ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(fNet === 0 ? 'BALANCED FORCES (F_net = 0 N)' : `UNBALANCED FORCE (F_net = ${Math.abs(fNet)} N ${fNet > 0 ? '→' : '←'})`, w / 2, 24);
+    ctx.textAlign = 'left';
+
+    document.getElementById('f1Read').innerHTML =
+      `<span>⚖️ परिणामी बल (F_net): <strong>${Math.abs(fNet)} N</strong></span>` +
+      `<span>📌 अवस्था: <strong>${stateTxt}</strong></span>`;
+  }
+
+  // ==================== SIM 2: 3D INERTIA MAGIC STUDIO ====================
+  let f2Mode = 0, f2Active = false, f2Prog = 0, f2Spd = 1, f2BusBrake = true;
+  function setF2Mode(m) {
+    f2Mode = m; f2Active = false; f2Prog = 0;
+    [0, 1, 2].forEach(i => document.getElementById('f2Mode' + i).classList.toggle('active', i === m));
+    const lbls = ['👉 Flick Card!', '🛑 Toggle Brake/Start!', '⚽ Kick Both!'];
+    document.getElementById('f2ActBtn').textContent = lbls[m];
+    document.getElementById('f2Scrub').value = 0;
+    drawFrc2();
+  }
+  function triggerF2Action() {
+    if (f2Mode === 1 && f2Prog > 60) f2BusBrake = !f2BusBrake;
+    f2Prog = 0; f2Active = true;
+    if (f2Mode === 0) playTone('triangle', 920, 220, 0.12, 0.16);
+    if (f2Mode === 1) playTone('sawtooth', f2BusBrake ? 780 : 220, f2BusBrake ? 190 : 520, 0.28, 0.1);
+    if (f2Mode === 2) playTone('sine', 180, 70, 0.18, 0.2);
+    drawFrc2();
+  }
+  function resetF2() { f2Active = false; f2Prog = 0; document.getElementById('f2Scrub').value = 0; drawFrc2(); }
+  function scrubF2(v) { f2Active = false; f2Prog = Number(v); drawFrc2(); }
+  function setF2Spd(s) { f2Spd = s; [['f2s50', 0.4], ['f2s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+  (function bindF2() { const c = document.getElementById('cvFrc2'); if (c) c.addEventListener('click', triggerF2Action); })();
+
+  function drawFrc2() {
+    const p = prepCv('cvFrc2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = f2Prog / 100;
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1226'); bg.addColorStop(1, '#15223e');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    if (f2Mode === 0) {
+      // Coin-Card-Glass
+      const gx = w * 0.5, gTop = 104, gBot = 228;
+      // Glass tumbler
+      ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(gx - 42, gTop); ctx.lineTo(gx - 32, gBot); ctx.lineTo(gx + 32, gBot); ctx.lineTo(gx + 42, gTop); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Water inside glass
+      ctx.fillStyle = 'rgba(14,165,233,0.38)';
+      ctx.beginPath(); ctx.moveTo(gx - 36, gBot - 44); ctx.lineTo(gx - 32, gBot); ctx.lineTo(gx + 32, gBot); ctx.lineTo(gx + 36, gBot - 44); ctx.closePath(); ctx.fill();
+
+      // Playing Card flying left
+      const cardX = gx - f * 260;
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(cardX - 58, gTop - 9, 116, 10, 3); ctx.fill(); ctx.stroke();
+
+      // Finger flick arrow
+      if (f < 0.3) {
+        drawArrow(ctx, gx + 120, gTop - 4, gx + 65, gTop - 4, '#facc15', 4);
+        ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('👉 तेज़ झटका (Flick)', gx + 70, gTop - 16);
+      }
+
+      // Shiny ₹5 Coin dropping straight down into glass
+      const dropF = Math.max(0, (f - 0.12) / 0.88);
+      const coinY = (gTop - 22) + Math.min(1, dropF * dropF * 1.4) * (gBot - gTop + 6);
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(gx, coinY, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#78350f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('₹5', gx, coinY + 4); ctx.textAlign = 'left';
+
+      // Splash ripples when coin lands
+      if (dropF > 0.72) {
+        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(gx, gBot - 44, 18 + (dropF - 0.72) * 45, 5, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🪙 विराम का जड़त्व: कार्ड उड़ गया, पर सिक्का सीधे गिलास में गिरा!', w / 2, 26); ctx.textAlign = 'left';
+      document.getElementById('f2Read').innerHTML = `<span>🪙 प्रयोग: <strong>गिलास–कार्ड–सिक्का</strong></span><span>📌 नियम: <strong>विराम का जड़त्व (Inertia of Rest)</strong></span>`;
+    } else if (f2Mode === 1) {
+      // 3D Cutaway Bus Brake / Start
+      const roadY = 205;
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, roadY, w, h - roadY);
+      const busX = f2BusBrake ? (w * 0.25 + Math.sin(f * Math.PI * 0.5) * w * 0.35) : (w * 0.2 + f * f * w * 0.45);
+      // Bus shell
+      ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(busX - 88, roadY - 96, 176, 80, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(busX - 74, roadY - 84, 148, 44); // window cutaway
+      // Wheels
+      [busX - 54, busX + 54].forEach(wx => {
+        ctx.fillStyle = '#090d16'; ctx.beginPath(); ctx.arc(wx, roadY - 12, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(wx, roadY - 12, 6, 0, Math.PI * 2); ctx.fill();
+      });
+      // Passenger leaning forward (brake) or backward (start)
+      const jerkAmt = Math.sin(Math.min(1, f * 1.4) * Math.PI) * 26;
+      const lean = f2BusBrake ? jerkAmt : -jerkAmt;
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(busX, roadY - 40); ctx.lineTo(busX + lean, roadY - 68); ctx.stroke();
+      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(busX + lean, roadY - 76, 8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = f2BusBrake ? '#f87171' : '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(f2BusBrake ? '🛑 अचानक ब्रेक ⇒ यात्री आगे की ओर झुका (गति का जड़त्व!)' : '🚀 बस अचानक चली ⇒ यात्री पीछे की ओर झुका (विराम का जड़त्व!)', w / 2, 28);
+      ctx.textAlign = 'left';
+      document.getElementById('f2Read').innerHTML = `<span>🚌 स्थिति: <strong>${f2BusBrake ? 'अचानक ब्रेक (Forward Jerk)' : 'अचानक चलना (Backward Jerk)'}</strong></span><span>📌 नियम: <strong>${f2BusBrake ? 'गति का जड़त्व' : 'विराम का जड़त्व'}</strong></span>`;
+    } else {
+      // Football (0.5 kg) vs Heavy Stone (10 kg) kicked with same force
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 118, w, 14); ctx.fillRect(0, 212, w, 14);
+      const ballX = 85 + f * (w - 150);
+      const stoneX = 85 + f * 18;
+      // Football
+      ctx.font = '32px sans-serif'; ctx.fillText('⚽', ballX, 112);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Football (0.5 kg) — कम जड़त्व ⇒ दूर उड़ गई!', 20, 62);
+      // Heavy Stone
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(stoneX + 16, 194, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f97316'; ctx.fillText('Stone (10 kg) — 20× अधिक जड़त्व ⇒ लगभग वहीं रहा!', 20, 160);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🪨 द्रव्यमान ही जड़त्व की माप है (More Mass = More Inertia!)', w / 2, 26); ctx.textAlign = 'left';
+      document.getElementById('f2Read').innerHTML = `<span>⚽ गेंद (0.5 kg): <strong>कम जड़त्व → तेज़ गति</strong></span><span>🪨 पत्थर (10 kg): <strong>अधिक जड़त्व → पैर में चोट!</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 3: F = ma TWIN CARTS & CRICKET CATCH IMPULSE ====================
+  let f3Mode = 0, f3Play = true, f3Prog = 40, f3Spd = 1;
+  function setF3Mode(m) {
+    f3Mode = m; f3Prog = 0; f3Play = true;
+    [0, 1].forEach(i => document.getElementById('f3Mode' + i).classList.toggle('active', i === m));
+    if (m === 0) {
+      document.getElementById('f3L1').textContent = 'Applied Force F (N)'; document.getElementById('f3S1').min = 6; document.getElementById('f3S1').max = 60; document.getElementById('f3S1').value = 24;
+      document.getElementById('f3L2').textContent = 'Cart 1 Mass m (kg)'; document.getElementById('f3S2').min = 1; document.getElementById('f3S2').max = 10; document.getElementById('f3S2').value = 4;
+    } else {
+      document.getElementById('f3L1').textContent = 'Ball Speed u (m/s)'; document.getElementById('f3S1').min = 10; document.getElementById('f3S1').max = 40; document.getElementById('f3S1').value = 30;
+      document.getElementById('f3L2').textContent = 'Catch Time Δt (×0.05s)'; document.getElementById('f3S2').min = 1; document.getElementById('f3S2').max = 10; document.getElementById('f3S2').value = 8;
+    }
+    drawFrc3();
+  }
+  function triggerF3() { f3Prog = 0; f3Play = true; document.getElementById('f3PlayBtn').textContent = '⏸ Pause'; playTone('sine', 220, 90, 0.14, 0.14); drawFrc3(); }
+  function toggleF3Play() { f3Play = !f3Play; document.getElementById('f3PlayBtn').textContent = f3Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubF3(v) { f3Play = false; document.getElementById('f3PlayBtn').textContent = '▶ Play'; f3Prog = Number(v); drawFrc3(); }
+  function setF3Spd(s) { f3Spd = s; [['f3s50', 0.4], ['f3s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawFrc3() {
+    const p = prepCv('cvFrc3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const s1 = Number(document.getElementById('f3S1').value);
+    const s2 = Number(document.getElementById('f3S2').value);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1226'); bg.addColorStop(1, '#14223d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const f = f3Prog / 100;
+
+    if (f3Mode === 0) {
+      const F = s1, m1 = s2, m2 = s2 * 2;
+      const a1 = F / m1, a2 = F / m2;
+      document.getElementById('f3V1').textContent = F + ' N';
+      document.getElementById('f3V2').textContent = m1 + ' kg (Cart 2 = ' + m2 + ' kg)';
+
+      const t = f * 3;
+      const sMax = Math.max(0.5 * a1 * 9, 25);
+      const x1 = 76 + Math.min(1, (0.5 * a1 * t * t) / sMax) * (w - 165);
+      const x2 = 76 + Math.min(1, (0.5 * a2 * t * t) / sMax) * (w - 165);
+
+      // Two tracks
+      [96, 190].forEach(ry => { ctx.fillStyle = '#1e293b'; ctx.fillRect(16, ry, w - 32, 12); });
+
+      // Cart 1 (mass m)
+      ctx.fillStyle = '#06b6d4'; ctx.beginPath(); ctx.roundRect(x1 - 24, 62, 48, 30, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(m1 + ' kg', x1, 81);
+      drawArrow(ctx, x1 - 62, 77, x1 - 26, 77, '#facc15', 3.5);
+      ctx.fillStyle = '#4ade80'; ctx.textAlign = 'left'; ctx.fillText(`a₁ = ${a1.toFixed(1)} m/s² (2× तेज़!)`, 22, 48);
+
+      // Cart 2 (mass 2m)
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.roundRect(x2 - 30, 152, 60, 34, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(m2 + ' kg', x2, 174);
+      drawArrow(ctx, x2 - 68, 170, x2 - 32, 170, '#facc15', 3.5);
+      ctx.fillStyle = '#fb923c'; ctx.textAlign = 'left'; ctx.fillText(`a₂ = ${a2.toFixed(1)} m/s² (आधा त्वरण!)`, 22, 140);
+
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`समान बल F = ${F} N ⇒ कम द्रव्यमान का त्वरण दोगुना (a = F/m)`, w / 2, 24); ctx.textAlign = 'left';
+
+      document.getElementById('f3Read').innerHTML =
+        `<span>⚡ Cart 1 (m): <strong>a₁ = ${a1.toFixed(2)} m/s² | p = ${(m1 * a1 * t).toFixed(1)} kg·m/s</strong></span>` +
+        `<span>🟠 Cart 2 (2m): <strong>a₂ = ${a2.toFixed(2)} m/s²</strong></span>`;
+    } else {
+      // Cricket Catch Lab
+      const u = s1, dt = s2 * 0.05, mBall = 0.15;
+      const dp = mBall * u;
+      const impactF = dp / dt;
+      document.getElementById('f3V1').textContent = u + ' m/s';
+      document.getElementById('f3V2').textContent = dt.toFixed(2) + ' s ' + (dt >= 0.3 ? '(Pull Back ✅)' : '(Stiff 💥)');
+
+      // Ball flying right to left into hands
+      const handBase = w * 0.28;
+      const pullBack = dt >= 0.25 ? Math.max(0, (f - 0.5) * 2) * 58 : 0;
+      const handX = handBase - pullBack;
+      const ballX = f < 0.5 ? (w - 40 - (f / 0.5) * (w - 40 - handBase)) : handX + 12;
+
+      // Fielder hands emoji + impact ring
+      ctx.font = '34px sans-serif'; ctx.fillText('🧤', handX - 18, 148);
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(ballX, 134, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ballX, 134, 7, 0.5, 2.5); ctx.stroke();
+
+      // Impact Force Bar Meter on right
+      const barMax = 120;
+      const fillRatio = Math.min(1, impactF / 120);
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(w - 150, 62, 126, 124, 10); ctx.fill();
+      ctx.fillStyle = impactF > 35 ? '#ef4444' : '#22c55e';
+      ctx.beginPath(); ctx.roundRect(w - 114, 168 - fillRatio * 84, 54, fillRatio * 84, 6); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Impact Force', w - 87, 78);
+      ctx.fillStyle = impactF > 35 ? '#fca5a5' : '#4ade80';
+      ctx.fillText(impactF.toFixed(1) + ' N', w - 87, 182);
+      ctx.fillText(impactF > 35 ? '💥 हाथ में चोट!' : '✅ सुरक्षित कैच!', w * 0.35, 210);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`🏏 F = Δp / Δt = ${dp.toFixed(2)} / ${dt.toFixed(2)} = ${impactF.toFixed(1)} N`, w / 2, 26); ctx.textAlign = 'left';
+
+      document.getElementById('f3Read').innerHTML =
+        `<span>🏏 संवेग Δp: <strong>${dp.toFixed(2)} kg·m/s</strong></span>` +
+        `<span>⏱️ समय Δt: <strong>${dt.toFixed(2)} s</strong></span>` +
+        `<span>💥 चोट बल F: <strong>${impactF.toFixed(1)} N ${impactF > 35 ? '(अधिक!)' : '(कम ✅)'}</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 4: 3D ACTION = -REACTION STUDIO ====================
+  let f4Mode = 0, f4Play = true, f4Prog = 35;
+  function setF4Mode(m) {
+    f4Mode = m; f4Prog = 0; f4Play = true;
+    [0, 1, 2].forEach(i => document.getElementById('f4Mode' + i).classList.toggle('active', i === m));
+    document.getElementById('f4ActBtn').textContent = m === 0 ? '🚀 Launch!' : (m === 1 ? '🏃 Jump!' : '⚖️ Pull Scales!');
+    document.getElementById('f4SLbl').textContent = m === 0 ? 'Rocket Exhaust Thrust' : (m === 1 ? 'Jump Push Force' : 'Pull Force (N)');
+    drawFrc4();
+  }
+  function triggerF4() { f4Prog = 0; f4Play = true; document.getElementById('f4PlayBtn').textContent = '⏸ Pause'; playTone('sawtooth', 140, 60, 0.35, 0.1); drawFrc4(); }
+  function toggleF4Play() { f4Play = !f4Play; document.getElementById('f4PlayBtn').textContent = f4Play ? '⏸ Pause' : '▶ Play'; }
+  function resetF4() { f4Prog = 0; drawFrc4(); }
+  function scrubF4(v) { f4Play = false; document.getElementById('f4PlayBtn').textContent = '▶ Play'; f4Prog = Number(v); drawFrc4(); }
+  (function bindF4() { const c = document.getElementById('cvFrc4'); if (c) c.addEventListener('click', triggerF4); })();
+
+  function drawFrc4() {
+    const p = prepCv('cvFrc4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const F = Number(document.getElementById('f4Slider').value);
+    document.getElementById('f4SVal').textContent = F + ' N';
+    const f = f4Prog / 100;
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#070e1f'); bg.addColorStop(1, '#122140');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    if (f4Mode === 0) {
+      // ISRO Space Rocket
+      const rx = w * 0.48, ry = h - 55 - f * (h - 115);
+      // Launch pad
+      ctx.fillStyle = '#334155'; ctx.fillRect(rx - 60, h - 22, 120, 22);
+      // Exhaust flame
+      const flH = 24 + F * 0.6 + Math.sin(f * 60) * 6;
+      const fg = ctx.createLinearGradient(rx, ry + 18, rx, ry + 18 + flH);
+      fg.addColorStop(0, '#fef08a'); fg.addColorStop(0.5, '#f97316'); fg.addColorStop(1, 'rgba(239,68,68,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(rx - 10, ry + 18); ctx.lineTo(rx, ry + 18 + flH); ctx.lineTo(rx + 10, ry + 18); ctx.closePath(); ctx.fill();
+      // Rocket body
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(rx - 12, ry - 32, 24, 50, 5); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(rx - 12, ry - 32); ctx.lineTo(rx, ry - 52); ctx.lineTo(rx + 12, ry - 32); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(rx, ry - 12, 5, 0, Math.PI * 2); ctx.fill();
+      // Action / Reaction Arrows
+      drawArrow(ctx, rx + 36, ry + 12, rx + 36, ry + 56, '#38bdf8', 4);
+      drawArrow(ctx, rx - 36, ry + 6, rx - 36, ry - 38, '#f97316', 4);
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText(`Action: गैस नीचे (${F} N)`, rx + 46, ry + 42);
+      ctx.fillStyle = '#fb923c'; ctx.fillText(`Reaction: रॉकेट ऊपर (${F} N)`, Math.max(10, rx - 195), ry - 18);
+      document.getElementById('f4Read').innerHTML = `<span>⬇️ क्रिया (गैस नीचे): <strong>${F} N</strong></span><span>⬆️ प्रतिक्रिया (रॉकेट ऊपर): <strong>${F} N</strong></span>`;
+    } else if (f4Mode === 1) {
+      // Sailor Jumping from Boat
+      const watY = 182;
+      ctx.fillStyle = '#0369a1'; ctx.fillRect(0, watY, w, h - watY);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(w - 115, watY - 26, 115, 28); // pier
+      const boatX = w * 0.48 - f * 85;
+      // Wooden boat
+      ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.moveTo(boatX - 55, watY - 12); ctx.lineTo(boatX + 55, watY - 12); ctx.lineTo(boatX + 38, watY + 12); ctx.lineTo(boatX - 38, watY + 12); ctx.closePath(); ctx.fill();
+      // Sailor leaping right
+      const sx = w * 0.50 + f * (w * 0.36);
+      const sy = watY - 30 - Math.sin(f * Math.PI) * 65;
+      ctx.font = '28px sans-serif'; ctx.fillText('🏃', sx - 12, sy);
+      drawArrow(ctx, boatX - 10, watY + 26, boatX - 65, watY + 26, '#facc15', 3.5);
+      drawArrow(ctx, sx + 12, sy - 24, sx + 66, sy - 24, '#4ade80', 3.5);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`⬅️ नाव पीछे हटी (${F} N)`, Math.max(10, boatX - 110), watY + 46);
+      ctx.fillStyle = '#4ade80'; ctx.fillText(`नाविक आगे कूदा (${F} N) ➡️`, Math.min(w - 175, sx - 20), Math.max(24, sy - 38));
+      document.getElementById('f4Read').innerHTML = `<span>⬅️ क्रिया (नाव पीछे): <strong>−${F} N</strong></span><span>➡️ प्रतिक्रिया (नाविक आगे): <strong>+${F} N</strong></span>`;
+    } else {
+      // Twin Linked Spring Balances A and B
+      const cy = h * 0.52;
+      ctx.fillStyle = '#475569'; ctx.fillRect(18, cy - 44, 14, 88); // fixed wall
+      // Balance A
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.roundRect(46, cy - 22, 165, 44, 8); ctx.fill();
+      // Balance B
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.roundRect(225, cy - 22, 165, 44, 8); ctx.fill();
+      // Hook link
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(32, cy); ctx.lineTo(46, cy); ctx.moveTo(211, cy); ctx.lineTo(225, cy); ctx.stroke();
+      drawArrow(ctx, 390, cy, 390 + Math.min(85, F), cy, '#22c55e', 4);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`Scale A: ${F} N`, 128, cy + 5);
+      ctx.fillText(`Scale B: ${F} N`, 308, cy + 5);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('⚖️ दोनों स्प्रिंग तुलाएँ ठीक समान बल दिखाती हैं (F_AB = −F_BA)!', w / 2, 34); ctx.textAlign = 'left';
+      document.getElementById('f4Read').innerHTML = `<span>🔵 तुला A पाठ्यांक: <strong>${F} N</strong></span><span>🟠 तुला B पाठ्यांक: <strong>${F} N (बराबर व विपरीत!)</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 5: GUN RECOIL & 2-BALL COLLISION ====================
+  let f5Mode = 0, f5Active = false, f5Prog = 0;
+  function setF5Mode(m) {
+    f5Mode = m; f5Active = false; f5Prog = 0;
+    [0, 1].forEach(i => document.getElementById('f5Mode' + i).classList.toggle('active', i === m));
+    document.getElementById('f5ActBtn').textContent = m === 0 ? '💥 Fire Bullet!' : '🎱 Collide Balls!';
+    if (m === 0) {
+      document.getElementById('f5L1').textContent = 'Bullet Mass m (g)'; document.getElementById('f5S1').min = 10; document.getElementById('f5S1').max = 100; document.getElementById('f5S1').step = 10; document.getElementById('f5S1').value = 20;
+      document.getElementById('f5L2').textContent = 'Gun Mass M (kg)'; document.getElementById('f5S2').min = 1; document.getElementById('f5S2').max = 8; document.getElementById('f5S2').step = 0.5; document.getElementById('f5S2').value = 2;
+      document.getElementById('f5L3').textContent = 'Bullet Speed v (m/s)'; document.getElementById('f5S3').min = 50; document.getElementById('f5S3').max = 300; document.getElementById('f5S3').step = 25; document.getElementById('f5S3').value = 150;
+    } else {
+      document.getElementById('f5L1').textContent = 'Ball 1 Mass m₁ (kg)'; document.getElementById('f5S1').min = 1; document.getElementById('f5S1').max = 6; document.getElementById('f5S1').step = 1; document.getElementById('f5S1').value = 2;
+      document.getElementById('f5L2').textContent = 'Ball 2 Mass m₂ (kg)'; document.getElementById('f5S2').min = 1; document.getElementById('f5S2').max = 6; document.getElementById('f5S2').step = 1; document.getElementById('f5S2').value = 2;
+      document.getElementById('f5L3').textContent = 'Ball 1 Speed u₁ (m/s)'; document.getElementById('f5S3').min = 4; document.getElementById('f5S3').max = 20; document.getElementById('f5S3').step = 2; document.getElementById('f5S3').value = 12;
+    }
+    drawFrc5();
+  }
+  function triggerF5() {
+    f5Prog = 0; f5Active = true;
+    playTone(f5Mode === 0 ? 'sawtooth' : 'sine', f5Mode === 0 ? 520 : 880, 70, 0.18, 0.2);
+    drawFrc5();
+  }
+  function resetF5() { f5Active = false; f5Prog = 0; document.getElementById('f5Scrub').value = 0; drawFrc5(); }
+  function scrubF5(v) { f5Active = false; f5Prog = Number(v); drawFrc5(); }
+  (function bindF5() { const c = document.getElementById('cvFrc5'); if (c) c.addEventListener('click', triggerF5); })();
+
+  function drawFrc5() {
+    const p = prepCv('cvFrc5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const s1 = Number(document.getElementById('f5S1').value);
+    const s2 = Number(document.getElementById('f5S2').value);
+    const s3 = Number(document.getElementById('f5S3').value);
+    const f = f5Prog / 100;
+
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+
+    if (f5Mode === 0) {
+      const mKg = s1 / 1000, M = s2, vBul = s3;
+      const pBul = mKg * vBul;
+      const vGun = -pBul / M;
+      document.getElementById('f5V1').textContent = s1 + ' g (' + mKg.toFixed(2) + ' kg)';
+      document.getElementById('f5V2').textContent = M.toFixed(1) + ' kg';
+      document.getElementById('f5V3').textContent = vBul + ' m/s';
+
+      const cy = h * 0.52;
+      const gx = w * 0.36 + Math.max(-70, vGun * 18 * f);
+      // Rifle graphic
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.roundRect(gx - 42, cy - 12, 118, 14, 4); ctx.fill();
+      ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.roundRect(gx - 74, cy - 8, 44, 24, 5); ctx.fill();
+      ctx.fillStyle = '#334155'; ctx.fillRect(gx - 12, cy + 2, 14, 24);
+      // Muzzle flash
+      if (f > 0.02 && f < 0.25) {
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx + 82, cy - 5, 16, 0, Math.PI * 2); ctx.fill();
+      }
+      // Golden bullet shooting right
+      const bx = gx + 80 + f * (w - gx - 105);
+      if (f > 0.01) {
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.roundRect(bx, cy - 9, 18, 8, 4); ctx.fill();
+        drawArrow(ctx, bx + 22, cy - 5, bx + 62, cy - 5, '#38bdf8', 3.5);
+        drawArrow(ctx, gx - 78, cy + 4, gx - 126, cy + 4, '#ef4444', 3.5);
+      }
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText(`+m·v = +${pBul.toFixed(2)} kg·m/s`, w * 0.56, 56);
+      ctx.fillStyle = '#f87171'; ctx.fillText(`M·V = −${pBul.toFixed(2)} kg·m/s`, 20, 56);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`कुल संवेग: पहले = 0  |  बाद में = +${pBul.toFixed(2)} − ${pBul.toFixed(2)} = 0 ✅`, w / 2, 26); ctx.textAlign = 'left';
+
+      document.getElementById('f5Read').innerHTML =
+        `<span>🟡 गोली संवेग (+mv): <strong>+${pBul.toFixed(2)} kg·m/s</strong></span>` +
+        `<span>🔴 बंदूक प्रतिक्षेप वेग (V): <strong>${vGun.toFixed(2)} m/s</strong></span>` +
+        `<span>✅ कुल संवेग: <strong>0 (संरक्षित!)</strong></span>`;
+    } else {
+      // Elastic 1D Collision (Ball 2 initially at rest u2 = 0)
+      const m1 = s1, m2 = s2, u1 = s3, u2 = 0;
+      const v1 = ((m1 - m2) / (m1 + m2)) * u1;
+      const v2 = ((2 * m1) / (m1 + m2)) * u1;
+      document.getElementById('f5V1').textContent = m1 + ' kg';
+      document.getElementById('f5V2').textContent = m2 + ' kg';
+      document.getElementById('f5V3').textContent = u1 + ' m/s';
+
+      const ty = h * 0.6;
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(16, ty + 20, w - 32, 10);
+      const midX = w * 0.48;
+      let x1, x2;
+      if (f <= 0.45) {
+        const k = f / 0.45;
+        x1 = 56 + k * (midX - 24 - 56);
+        x2 = midX + 24;
+      } else {
+        const k = (f - 0.45) / 0.55;
+        x1 = (midX - 24) + v1 * k * 9;
+        x2 = (midX + 24) + v2 * k * 9;
+      }
+      // Ball 1 (Red)
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x1, ty, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(m1 + 'kg', x1, ty + 4);
+      // Ball 2 (Blue)
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(x2, ty, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(m2 + 'kg', x2, ty + 4);
+
+      const pBefore = m1 * u1 + m2 * u2;
+      const pAfter = m1 * v1 + m2 * v2;
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`टक्कर से पहले: ${pBefore.toFixed(1)} kg·m/s  =  टक्कर के बाद: ${pAfter.toFixed(1)} kg·m/s ✅`, w / 2, 28); ctx.textAlign = 'left';
+
+      document.getElementById('f5Read').innerHTML =
+        `<span>🔴 टक्कर बाद v₁: <strong>${v1.toFixed(1)} m/s</strong></span>` +
+        `<span>🔵 टक्कर बाद v₂: <strong>${v2.toFixed(1)} m/s</strong></span>` +
+        `<span>✅ संवेग: <strong>${pBefore.toFixed(1)} = ${pAfter.toFixed(1)}</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 6: GALILEO RAMP, AIRBAG & CARROM ====================
+  let f6Mode = 0, f6Active = false, f6Prog = 10, f6Opt = false; // f6Opt: friction/airbag toggle
+  function setF6Mode(m) {
+    f6Mode = m; f6Active = false; f6Prog = 0; f6Opt = (m === 1);
+    [0, 1, 2].forEach(i => document.getElementById('f6Mode' + i).classList.toggle('active', i === m));
+    updateF6TogLabel();
+    drawFrc6();
+  }
+  function toggleF6Opt() { f6Opt = !f6Opt; updateF6TogLabel(); drawFrc6(); }
+  function updateF6TogLabel() {
+    const b = document.getElementById('f6TogBtn');
+    if (f6Mode === 0) b.textContent = f6Opt ? '⚙️ Friction: HIGH' : '⚙️ Friction: ZERO';
+    else if (f6Mode === 1) b.textContent = f6Opt ? '🛡️ Airbag + Belt: ON' : '⚠️ Airbag + Belt: OFF';
+    else b.textContent = f6Opt ? '🐢 Slow Hit' : '⚡ Fast Strike';
+  }
+  function triggerF6() { f6Prog = 0; f6Active = true; playTone('triangle', 600, 180, 0.14, 0.14); drawFrc6(); }
+  function scrubF6(v) { f6Active = false; f6Prog = Number(v); drawFrc6(); }
+  (function bindF6() { const c = document.getElementById('cvFrc6'); if (c) c.addEventListener('click', triggerF6); })();
+
+  function drawFrc6() {
+    const p = prepCv('cvFrc6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = f6Prog / 100;
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+
+    if (f6Mode === 0) {
+      // Galileo Double Ramp
+      const yTop = 64, yBot = 200;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(40, yTop); ctx.lineTo(150, yBot);
+      if (!f6Opt) ctx.lineTo(w - 25, yBot); else ctx.lineTo(w - 50, yBot);
+      ctx.stroke();
+      let bx, by;
+      if (f < 0.35) {
+        const k = f / 0.35; bx = 45 + k * 105; by = yTop + k * (yBot - yTop) - 12;
+      } else {
+        const k = (f - 0.35) / 0.65;
+        const maxRoll = f6Opt ? 140 : (w - 190);
+        bx = 150 + (f6Opt ? Math.sin(k * Math.PI * 0.5) : k) * maxRoll;
+        by = yBot - 12;
+      }
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(bx, by, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(f6Opt ? '🧱 घर्षण है ⇒ गेंद थोड़ी दूर जाकर रुक गई!' : '✨ घर्षण = 0 ⇒ गेंद बिना बल के अनंत तक एकसमान चलती रहती है!', w / 2, 28); ctx.textAlign = 'left';
+      document.getElementById('f6Read').innerHTML = `<span>🎢 गैलीलियो नियम: <strong>${f6Opt ? 'घर्षण से रुकी' : 'बिना बाह्य बल अनंत गति!'}</strong></span>`;
+    } else if (f6Mode === 1) {
+      // Car Airbag & Seatbelt Crash Test
+      const wallX = w - 70, gY = 195;
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(wallX, 75, 22, 120);
+      const carX = 80 + Math.min(1, f * 1.4) * (wallX - 160);
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.roundRect(carX, gY - 62, 120, 48, 10); ctx.fill();
+      // Airbag puff if ON and crashed
+      const crashed = f > 0.68;
+      if (crashed && f6Opt) {
+        ctx.fillStyle = 'rgba(248,250,252,0.9)'; ctx.beginPath(); ctx.arc(carX + 94, gY - 46, 18, 0, Math.PI * 2); ctx.fill();
+      }
+      const dShift = crashed ? (f6Opt ? 8 : 34) : 0;
+      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(carX + 58 + dShift, gY - 52, 9, 0, Math.PI * 2); ctx.fill();
+      const forceVal = f6Opt ? '1,200 N (Safe ✅)' : '14,000 N (Danger 💥)';
+      ctx.fillStyle = f6Opt ? '#4ade80' : '#f87171'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(f6Opt ? '🛡️ Airbag + Seatbelt: Δt बढ़ा ⇒ चोट 90% कम!' : '💥 बिना सीटबेल्ट: जड़त्व से डैशबोर्ड से घातक टक्कर!', w / 2, 28); ctx.textAlign = 'left';
+      document.getElementById('f6Read').innerHTML = `<span>⏱️ रुकने का समय Δt: <strong>${f6Opt ? '0.45 s' : '0.04 s'}</strong></span><span>💥 यात्री पर बल: <strong>${forceVal}</strong></span>`;
+    } else {
+      // Carrom Stack
+      const sx = w * 0.55, baseY = 206;
+      const strikerX = 50 + f * (w * 0.5);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.roundRect(strikerX, baseY - 12, 34, 12, 4); ctx.fill();
+      const hit = f > 0.45;
+      // Bottom coin flies right on fast hit
+      const botX = hit ? sx + (f - 0.45) * 380 : sx;
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(botX, baseY - 12, 44, 11, 3); ctx.fill();
+      // Upper 4 coins stay in place and drop straight down 12px
+      const dropY = hit ? Math.min(12, (f - 0.45) * 80) : 0;
+      for (let i = 1; i <= 4; i++) {
+        const wobble = (hit && f6Opt) ? (f - 0.45) * i * 55 : 0;
+        ctx.fillStyle = i % 2 ? '#e2e8f0' : '#334155';
+        ctx.beginPath(); ctx.roundRect(sx + wobble, baseY - 12 - i * 12 + dropY, 44, 11, 3); ctx.fill();
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(f6Opt ? '🐢 धीमे मारने पर पूरी ढेरी बिखर गई!' : '🎯 तेज़ स्ट्राइक: केवल नीचे की गोटी निकली, ऊपर की ढेरी सीधी गिरी!', w / 2, 28); ctx.textAlign = 'left';
+      document.getElementById('f6Read').innerHTML = `<span>🎯 कैरम प्रयोग: <strong>विराम का जड़त्व (Inertia of Rest)</strong></span>`;
+    }
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const sIdx = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+
+    if (sIdx === 0 && f1Play) {
+      const fL = Number(document.getElementById('f1L').value);
+      const fR = Number(document.getElementById('f1R').value);
+      const fNet = f1Mode === 0 ? (fR - fL) : Math.max(0, fR - fL);
+      if (fNet !== 0) {
+        f1Pos += Math.sign(fNet) * (12 + Math.abs(fNet) * 0.45) * dt;
+        if (Math.abs(f1Pos) > 100) { f1Pos = 0; playTone('sine', 740, 980, 0.1, 0.06); }
+        document.getElementById('f1Scrub').value = Math.round(f1Pos);
+        drawFrc1();
+      }
+    } else if (sIdx === 1 && f2Active) {
+      f2Prog += dt * 48 * f2Spd;
+      if (f2Prog >= 100) { f2Prog = 100; f2Active = false; }
+      document.getElementById('f2Scrub').value = Math.round(f2Prog);
+      drawFrc2();
+    } else if (sIdx === 2 && f3Play) {
+      f3Prog += dt * 28 * f3Spd;
+      if (f3Prog > 100) f3Prog = 0;
+      document.getElementById('f3Scrub').value = Math.round(f3Prog);
+      drawFrc3();
+    } else if (sIdx === 3 && f4Play && f4Mode !== 2) {
+      f4Prog += dt * 28;
+      if (f4Prog > 100) f4Prog = 0;
+      document.getElementById('f4Scrub').value = Math.round(f4Prog);
+      drawFrc4();
+    } else if (sIdx === 4 && f5Active) {
+      f5Prog += dt * 52;
+      if (f5Prog >= 100) { f5Prog = 100; f5Active = false; }
+      document.getElementById('f5Scrub').value = Math.round(f5Prog);
+      drawFrc5();
+    } else if (sIdx === 5 && f6Active) {
+      f6Prog += dt * 42;
+      if (f6Prog >= 100) { f6Prog = 100; f6Active = false; }
+      document.getElementById('f6Scrub').value = Math.round(f6Prog);
+      drawFrc6();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BOARD + NTSE MCQs ====================
+  const forceQuizData = [
+    { q: "किसी वस्तु का जड़त्व (Inertia) किस भौतिक राशि पर निर्भर करता है? [Board Most VVI]", opts: ["वेग (Velocity)", "द्रव्यमान (Mass)", "आकार (Shape)", "त्वरण (Acceleration)"], ans: 1, exp: "द्रव्यमान ही जड़त्व की माप है — अधिक द्रव्यमान वाली वस्तु का जड़त्व अधिक होता है।" },
+    { q: "संवेग (Momentum) का SI मात्रक क्या है? [Board VVI]", opts: ["kg m/s²", "kg m s⁻¹", "N/m", "kg/m"], ans: 1, exp: "p = m × v ⇒ मात्रक = kg × m/s = kg m s⁻¹ (या N·s)।" },
+    { q: "न्यूटन के किस नियम से बल का सूत्र (F = ma) प्राप्त होता है?", opts: ["प्रथम नियम", "द्वितीय नियम (2nd Law)", "तृतीय नियम", "गुरुत्वाकर्षण नियम"], ans: 1, exp: "प्रथम नियम बल की परिभाषा देता है, जबकि द्वितीय नियम बल का परिमाण/सूत्र F = ma देता है।" },
+    { q: "चलती हुई बस में अचानक ब्रेक लगने पर यात्री आगे की ओर झुक जाते हैं। इसका कारण है:", opts: ["विराम का जड़त्व", "गति का जड़त्व", "दिशा का जड़त्व", "गुरुत्वाकर्षण बल"], ans: 1, exp: "निचला शरीर बस के साथ रुक जाता है, पर ऊपरी हिस्सा गति के जड़त्व के कारण आगे बढ़ता रहता है।" },
+    { q: "रॉकेट का प्रक्षेपण (Rocket Launch) किस सिद्धांत पर कार्य करता है? [Board VVI]", opts: ["ऊर्जा संरक्षण", "द्रव्यमान संरक्षण", "संवेग संरक्षण / न्यूटन का तृतीय नियम", "आर्किमिडीज सिद्धांत"], ans: 2, exp: "गैसें नीचे निकलती हैं (क्रिया) और रॉकेट ऊपर उठता है (प्रतिक्रिया) — यह संवेग संरक्षण पर आधारित है।" },
+    { q: "1 न्यूटन (1 N) बराबर होता है:", opts: ["1 kg × 1 m/s", "1 kg × 1 m/s²", "1 g × 1 cm/s²", "10 kg × 1 m/s²"], ans: 1, exp: "F = ma से 1 N = 1 kg × 1 m/s²।" },
+    { q: "क्रिया और प्रतिक्रिया बल एक-दूसरे को निरस्त (Cancel) क्यों नहीं करते? [NCERT Trick!]", opts: ["क्योंकि वे बराबर नहीं होते", "क्योंकि वे एक ही दिशा में होते हैं", "क्योंकि वे दो अलग-अलग वस्तुओं पर लगते हैं", "क्योंकि वे अलग-अलग समय पर लगते हैं"], ans: 2, exp: "दो बराबर व विपरीत बल तभी निरस्त होते हैं जब वे एक ही वस्तु पर लगें; क्रिया-प्रतिक्रिया सदा 2 भिन्न वस्तुओं पर लगती हैं।" },
+    { q: "क्रिकेट खिलाड़ी कैच लेते समय अपने हाथ पीछे खींचता है ताकि:", opts: ["संवेग बढ़ जाए", "रुकने का समय Δt बढ़ जाए और चोट बल कम हो", "गेंद की चाल बढ़ जाए", "जड़त्व शून्य हो जाए"], ans: 1, exp: "F = Δp/Δt ⇒ समय Δt बढ़ाने पर हाथ पर लगने वाला आवेगी बल कम हो जाता है।" },
+    { q: "2 kg द्रव्यमान की वस्तु में 5 m/s² का त्वरण उत्पन्न करने के लिए कितना बल चाहिए?", opts: ["2.5 N", "7 N", "10 N", "20 N"], ans: 2, exp: "F = m × a = 2 × 5 = 10 N।" },
+    { q: "यदि किसी वस्तु पर लगने वाला कुल परिणामी बल शून्य (F_net = 0) हो, तो संतुलित बल क्या बदल सकता है?", opts: ["वस्तु की आकृति (Shape)", "वस्तु का त्वरण", "वस्तु का संवेग", "इनमें से कुछ नहीं"], ans: 0, exp: "संतुलित बल गति की अवस्था नहीं बदलता, पर गुब्बारे/स्प्रिंग की आकृति बदल सकता है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawFrc1, 40);
+    if (idx === 1) setTimeout(drawFrc2, 40);
+    if (idx === 2) setTimeout(drawFrc3, 40);
+    if (idx === 3) setTimeout(drawFrc4, 40);
+    if (idx === 4) setTimeout(drawFrc5, 40);
+    if (idx === 5) setTimeout(drawFrc6, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawFrc1();
+  drawFrc2();
+  drawFrc3();
+  drawFrc4();
+  drawFrc5();
+  drawFrc6();
+  buildQuiz('forceQuiz', forceQuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

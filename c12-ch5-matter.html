@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 5: चुंबकत्व एवं द्रव्य (Magnetism &amp; Matter) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 62px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.16), rgba(6,182,212,0.15));
+    border-left: 4px solid var(--purple); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--purple);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.cyan { border-top-color: var(--cyan); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #a855f7; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .drag-hint {
+    font-size: 0.72rem; color: #c084fc; font-weight: 700;
+    background: rgba(192,132,252,0.16); padding: 2px 8px; border-radius: 999px;
+  }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: center;
+  }
+  .cmp-table th { background: rgba(168,85,247,0.16); color: #d8b4fe; }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#c084fc">🧲 चुंबकत्व एवं द्रव्य (Magnetism &amp; Matter — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: BAR MAGNET, EQUIVALENT SOLENOID & CUTTING RULES ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: छड़ चुंबक व परिनालिका">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: छड़ चुंबक, चुंबकीय क्षेत्र रेखाएँ, काटने का नियम व समतुल्य परिनालिका</h2>
+        <div class="en-sub">Bar Magnet Properties • Pole Strength q_m • Magnetic Moment m = q_m·2l • Cutting &amp; Bending Rules • Equivalent Solenoid (Axial = 2 × Equatorial)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: m = q_m·2l (S→N) | B_ax = (μ₀/4π)(2m/r³) | B_eq = (μ₀/4π)(m/r³) | Semicircle: m' = 2m/π</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.1 छड़ चुंबक के गुण, ध्रुव सामर्थ्य (q_m — SI: A·m) व चुंबकीय द्विध्रुव आघूर्ण (m⃗ = q_m · 2l, दिशा S → N, SI: A·m² / J·T⁻¹)" data-subtopic-id="c12_5_1">
+            <span class="box-tag">🧲 छड़ चुंबक व चुंबकीय आघूर्ण (Bar Magnet &amp; Dipole Moment) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">m⃗ = q_m · (2l) &nbsp;|&nbsp; दिशा: S → N &nbsp;|&nbsp; SI: A·m² या J/T &nbsp;|&nbsp; L_mag ≈ 0.84 L_geo</div>
+            <ul>
+              <li><strong>द्विध्रुव युग्म नियम:</strong> चुंबकीय ध्रुव सदैव जोड़े (N–S) में होते हैं — एकल चुंबकीय ध्रुव (Monopole) का अस्तित्व नहीं है। स्वतंत्रतापूर्वक लटकाने पर चुंबक उत्तर–दक्षिण दिशा में ठहरता है।</li>
+              <li><strong>ध्रुव सामर्थ्य ($q_m$):</strong> चुंबकीय ध्रुव की आकर्षण/प्रतिकर्षण शक्ति। SI मात्रक <strong>A·m</strong> (या N/T), विमा <strong>$[\text{L A}]$</strong>। यह अनुप्रस्थ काट क्षेत्रफल $A$ के समानुपाती ($q_m \propto A$) होता है।</li>
+              <li><strong>चुंबकीय द्विध्रुव आघूर्ण ($\vec{m}$):</strong> सदिश राशि जिसकी दिशा चुंबक के भीतर <strong>दक्षिणी ध्रुव (S) से उत्तरी ध्रुव (N)</strong> की ओर होती है। मात्रक <strong>$\text{A}\cdot\text{m}^2$ या $\text{J/T}$</strong>, विमा <strong>$[\text{L}^2\text{A}]$</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Bar Magnet:</strong> Poles always exist in pairs (no monopoles). Magnetic dipole moment $\vec{m} = q_m (2\vec{l})$ points from South to North with SI unit $\text{A}\cdot\text{m}^2$ or $\text{J/T}$. Magnetic length is about $84\%$ of geometric length.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.2 चुंबकीय क्षेत्र रेखाओं के 5 गुण (सतत बंद वक्र!) तथा चुंबक को काटने (अनुप्रस्थ/अनुदैर्ध्य) व मोड़ने (L-आकार / अर्धवृत्त) के नियम" data-subtopic-id="c12_5_2">
+            <span class="box-tag">✂️ क्षेत्र रेखाएँ व चुंबक काटने–मोड़ने के नियम (NEET/Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">अनुप्रस्थ कट: m' = m/2 &nbsp;|&nbsp; अनुदैर्ध्य कट: m' = m/2 &nbsp;|&nbsp; अर्धवृत्त: m' = 2m/π</div>
+            <ul>
+              <li><strong>बंद लूप (Closed Loops):</strong> विद्युत क्षेत्र रेखाओं के विपरीत, चुंबकीय क्षेत्र रेखाएँ सदैव <strong>सतत बंद वक्र</strong> बनाती हैं — चुंबक के बाहर <strong>N → S</strong> और भीतर <strong>S → N</strong>। दो रेखाएँ कभी नहीं काटतीं (कटान बिंदु पर दो दिशाएँ असंभव)।</li>
+              <li><strong>अनुप्रस्थ कट (लंबाई के लंबवत 2 टुकड़े):</strong> अनुप्रस्थ क्षेत्रफल वही ⇒ $q_m' = q_m$, पर लंबाई आधी ($l' = l/2$) ⇒ <strong>$m' = m/2$</strong>।</li>
+              <li><strong>अनुदैर्ध्य कट (लंबाई के समांतर 2 टुकड़े):</strong> क्षेत्रफल आधा ⇒ $q_m' = q_m/2$, लंबाई वही ⇒ <strong>$m' = m/2$</strong>।</li>
+              <li><strong>मोड़ने के NEET शॉर्टकट:</strong> मध्य से $90^\circ$ L-आकार मोड़ने पर $m' = m/\sqrt{2}$; $60^\circ$ पर $m' = m/2$; <strong>अर्धवृत्त (Semicircle)</strong> बनाने पर नई दूरी $2R = 2L/\pi \Rightarrow \mathbf{m' = 2m/\pi}$!</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 110 62">
+                  <rect x="8" y="20" width="22" height="22" rx="3" fill="#2563eb"/><rect x="30" y="20" width="20" height="22" rx="3" fill="#dc2626"/>
+                  <line x1="55" y1="8" x2="55" y2="54" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3,2"/>
+                  <rect x="60" y="20" width="20" height="22" rx="3" fill="#2563eb"/><rect x="80" y="20" width="22" height="22" rx="3" fill="#dc2626"/>
+                  <text x="18" y="34" fill="#fff" font-size="9" text-anchor="middle">S</text><text x="40" y="34" fill="#fff" font-size="9" text-anchor="middle">N</text>
+                  <text x="70" y="34" fill="#fff" font-size="9" text-anchor="middle">S</text><text x="90" y="34" fill="#fff" font-size="9" text-anchor="middle">N</text>
+                </svg>
+                <strong>⊥ लंबाई कट</strong>q_m वही, m' = m/2
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 62">
+                  <rect x="14" y="10" width="41" height="14" rx="2" fill="#2563eb"/><rect x="55" y="10" width="41" height="14" rx="2" fill="#dc2626"/>
+                  <line x1="8" y1="31" x2="102" y2="31" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3,2"/>
+                  <rect x="14" y="38" width="41" height="14" rx="2" fill="#2563eb"/><rect x="55" y="38" width="41" height="14" rx="2" fill="#dc2626"/>
+                </svg>
+                <strong>∥ अक्ष कट</strong>q_m/2, m' = m/2
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 62">
+                  <path d="M22,46 A33,33 0 0,1 88,46" fill="none" stroke="url(#scGrad)" stroke-width="9" stroke-linecap="round"/>
+                  <defs><linearGradient id="scGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs>
+                  <line x1="22" y1="53" x2="88" y2="53" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2"/>
+                  <text x="55" y="45" fill="#fbbf24" font-size="9" text-anchor="middle">2R = 2L/π</text>
+                </svg>
+                <strong>अर्धवृत्त मोड़</strong>m' = 2m / π
+              </div>
+            </div>
+            <div class="en-block"><strong>Field Lines &amp; Cutting:</strong> Magnetic lines form continuous closed loops (N→S outside, S→N inside). Cutting into 2 halves either transversely or longitudinally gives $m'=m/2$. Bending into a semicircle gives $m' = 2m/\pi$.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.3 छड़ चुंबक एक समतुल्य परिनालिका के रूप में (m = NIA) तथा अक्षीय (2m/r³) व निरक्षीय (m/r³) चुंबकीय क्षेत्र (5-Mark VVI)" data-subtopic-id="c12_5_3">
+            <span class="box-tag">🌀 छड़ चुंबक = समतुल्य परिनालिका (5-Mark Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">B_axial = (μ₀/4π) · (2m/r³) &nbsp;|&nbsp; B_eq = (μ₀/4π) · (m/r³) &nbsp;|&nbsp; m = NIA</div>
+            <ul>
+              <li><strong>परिनालिका की समतुल्यता:</strong> लंबाई $2l$, त्रिज्या $a$, $n$ फेरे/मीटर व धारा $I$ वाली लंबी परिनालिका के अक्ष पर दूर बिंदु $r \gg l$ के लिए समाकलन करने पर <strong>$B = \frac{\mu_0}{4\pi}\frac{2(NIA)}{r^3}$</strong> आता है — जो ठीक छड़ चुंबक के अक्षीय सूत्र जैसा है!</li>
+              <li><strong>अक्षीय बनाम निरक्षीय अनुपात:</strong> छोटे चुंबक ($r \gg l$) के लिए समान दूरी पर <strong>$B_{\text{axial}} : B_{\text{equatorial}} = 2 : 1$</strong>। अक्षीय क्षेत्र $\vec{m}$ की दिशा में, जबकि निरक्षीय क्षेत्र $\vec{m}$ के <strong>विपरीत ($\theta = 180^\circ$)</strong> होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Bar Magnet as Equivalent Solenoid:</strong> Integrating circular rings of a solenoid of length $2l$ and radius $a$ gives $B_{\text{ax}} = (\mu_0/4\pi)(2m/r^3)$ with $m = NIA$, identical to a bar magnet. $B_{\text{ax}} = 2 B_{\text{eq}}$ at equal large distance $r$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 होमवर्क (Class 1):</strong> छड़ चुंबक के अक्षीय व निरक्षीय क्षेत्र में अनुपात लिखें। यदि $m = 3.14\text{ A}\cdot\text{m}^2$ वाले पतले चुंबक को अर्धवृत्त में मोड़ दें तो नया चुंबकीय आघूर्ण क्या होगा?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>उत्तर:</strong> $B_{\text{ax}}/B_{\text{eq}} = 2:1$। अर्धवृत्त में मोड़ने पर $m' = 2m/\pi = (2 \times 3.14)/3.14 = \mathbf{2\text{ A}\cdot\text{m}^2}$।</div>
+          </div>
+          <div class="visual-notes-box" data-vn-slide="0"></div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-title">
+            <span>🧲 3D Bar Magnet ↔ Equivalent Solenoid &amp; Cut/Bend Lab</span>
+            <span class="drag-hint">Interactive 3D</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn active" id="p1m_eq" onclick="setP1Mode('equiv')">🧲 Bar vs Solenoid</button>
+            <button class="sbtn" id="p1m_cut" onclick="setP1Mode('cut')">✂️ Cut / Bend Magnet</button>
+            <button class="sbtn" id="p1FilBtn" onclick="p1Fil=!p1Fil;drawP1()">✨ Iron Filings</button>
+          </div>
+          <canvas id="c5p1" class="sim-canvas" height="275"></canvas>
+          <div id="p1EqCtrl">
+            <div class="ctrl-row"><label>चुंबकीय आघूर्ण m (A·m²)</label><input type="range" id="p1M" min="0.5" max="5" step="0.5" value="2" oninput="drawP1()"><span class="val" id="p1MV">2.0</span></div>
+            <div class="ctrl-row"><label>प्रोब दूरी r (cm)</label><input type="range" id="p1R" min="10" max="30" step="2" value="16" oninput="drawP1()"><span class="val" id="p1RV">16 cm</span></div>
+          </div>
+          <div id="p1CutCtrl" style="display:none">
+            <div class="btn-row">
+              <button class="sbtn active" id="p1c_trans" onclick="setP1Cut('trans')">✂️ ⊥ लंबाई कट</button>
+              <button class="sbtn" id="p1c_long" onclick="setP1Cut('long')">✂️ ∥ अक्ष कट</button>
+              <button class="sbtn" id="p1c_L" onclick="setP1Cut('L')">📐 90° L-मोड़</button>
+              <button class="sbtn" id="p1c_semi" onclick="setP1Cut('semi')">🌙 अर्धवृत्त</button>
+            </div>
+            <div class="ctrl-row"><label>एनिमेशन प्रगति (Cut/Bend)</label><input type="range" id="p1Prog" min="0" max="100" value="100" oninput="drawP1()"><span class="val" id="p1ProgV">100%</span></div>
+          </div>
+          <div class="sim-readout" id="p1Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> पहले <strong>Bar vs Solenoid</strong> में दोनों के समान बंद लूप दिखाएँ, फिर <strong>✂️ Cut / Bend</strong> पर स्लाइडर चलाकर लाइव दिखाएँ कि काटने पर नए N–S ध्रुव अपने आप बन जाते हैं!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: DIPOLE IN UNIFORM FIELD, TORQUE, PE & SHM ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: बल आघूर्ण, PE व SHM">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: एकसमान चुंबकीय क्षेत्र में द्विध्रुव — बल आघूर्ण, स्थितिज ऊर्जा व SHM आवर्तकाल</h2>
+        <div class="en-sub">Torque τ⃗ = m⃗ × B⃗ • Potential Energy U = −mB cosθ • Work W = mB(cosθ₁ − cosθ₂) • Oscillation T = 2π√(I/mB) • Electrostatic Analogy</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: τ = mB sinθ | U = −mB cosθ | W = mB(cosθ₁−cosθ₂) | T = 2π√(I/mB)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.4 एकसमान चुंबकीय क्षेत्र में चुंबकीय द्विध्रुव पर बल आघूर्ण (τ⃗ = m⃗ × B⃗ = mB sinθ) व नेट बल F = 0" data-subtopic-id="c12_5_4">
+            <span class="box-tag">🔄 एकसमान क्षेत्र में बल आघूर्ण (Torque on Dipole) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F_net = 0 &nbsp;|&nbsp; τ⃗ = m⃗ × B⃗ &nbsp;|&nbsp; τ = mB sinθ</div>
+            <ul>
+              <li><strong>नेट स्थानांतरण बल = 0:</strong> N-ध्रुव पर $+q_m\vec{B}$ तथा S-ध्रुव पर $-q_m\vec{B}$ बल लगते हैं — एकसमान क्षेत्र में योग <strong>शून्य</strong> होता है, पर इनकी क्रिया रेखाएँ भिन्न होने से <strong>प्रत्यानयन बल-युग्म (Restoring Torque)</strong> बनता है!</li>
+              <li><strong>विशेष मान:</strong> $\theta = 0^\circ$ या $180^\circ$ पर $\tau = 0$; <strong>$\theta = 90^\circ$</strong> पर <strong>$\tau_{\max} = mB$</strong>।</li>
+              <li><strong>असमान क्षेत्र (Non-Uniform B):</strong> यदि क्षेत्र असमान हो, तो द्विध्रुव पर <strong>नेट बल व बल आघूर्ण दोनों</strong> लग सकते हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Torque on Magnetic Dipole:</strong> In a uniform field $\vec{B}$, net force is zero while restoring torque $\vec{\tau} = \vec{m}\times\vec{B}$ aligns $\vec{m}$ with $\vec{B}$. Maximum torque is $mB$ at $\theta = 90^\circ$.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.5 चुंबकीय स्थितिज ऊर्जा (U = −mB cosθ), घुमाने में कार्य W = mB(cosθ₁ − cosθ₂) व स्थायी (0°) बनाम अस्थायी (180°) संतुलन" data-subtopic-id="c12_5_5">
+            <span class="box-tag">⚡ स्थितिज ऊर्जा व घुमाने में कार्य (PE &amp; Work — VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">U = −m⃗ · B⃗ = −mB cosθ &nbsp;|&nbsp; W = mB(cosθ₁ − cosθ₂)</div>
+            <ul>
+              <li><strong>न्यूनतम ऊर्जा / स्थायी संतुलन ($\theta = 0^\circ$):</strong> $U_{\min} = -mB$, $\tau = 0$। थोड़ा विस्थापित करने पर चुंबक वापस $0^\circ$ पर लौट आता है।</li>
+              <li><strong>शून्य संदर्भ ऊर्जा ($\theta = 90^\circ$):</strong> $U = 0$ और $\tau = mB$ (अधिकतम)।</li>
+              <li><strong>अधिकतम ऊर्जा / अस्थायी संतुलन ($\theta = 180^\circ$):</strong> $U_{\max} = +mB$, $\tau = 0$। $0^\circ$ से $180^\circ$ घुमाने में कार्य <strong>$W = 2mB$</strong>, तथा $0^\circ$ से $90^\circ$ घुमाने में <strong>$W = mB$</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Potential Energy &amp; Work:</strong> $U = -\vec{m}\cdot\vec{B} = -mB\cos\theta$. Stable equilibrium at $\theta=0^\circ$ ($U=-mB$), unstable at $180^\circ$ ($U=+mB$). Work to flip from $0^\circ$ to $180^\circ$ is $2mB$.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.6 दोलन चुंबकत्वमापी (SHM आवर्तकाल T = 2π√(I/mB)) तथा स्थिरवैद्युत–चुंबकत्व समतुल्यता सारणी (Electrostatic Analogy)" data-subtopic-id="c12_5_6">
+            <span class="box-tag">🕰️ चुंबकीय सुई का SHM आवर्तकाल व स्थिरवैद्युत समतुल्यता <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I(d²θ/dt²) = −mBθ &nbsp;⇒&nbsp; T = 2π √(I / mB)</div>
+            <table class="cmp-table">
+              <tr><th>भौतिक राशि</th><th>स्थिरवैद्युतिकी (Ch 1)</th><th>चुंबकत्व (Ch 5)</th></tr>
+              <tr><td>स्थिरांक</td><td>$1/(4\pi\varepsilon_0)$</td><td>$\mu_0/(4\pi)$</td></tr>
+              <tr><td>द्विध्रुव आघूर्ण</td><td>$\vec{p} = q \cdot 2\vec{a}$</td><td>$\vec{m} = q_m \cdot 2\vec{l}$</td></tr>
+              <tr><td>अक्षीय / निरक्षीय</td><td>$2kp/r^3$ &nbsp;/&nbsp; $kp/r^3$</td><td>$(\mu_0/4\pi)(2m/r^3)$ &nbsp;/&nbsp; $(m/r^3)$</td></tr>
+              <tr><td>बल आघूर्ण / ऊर्जा</td><td>$\vec{p}\times\vec{E}$ &nbsp;/&nbsp; $-\vec{p}\cdot\vec{E}$</td><td>$\vec{m}\times\vec{B}$ &nbsp;/&nbsp; $-\vec{m}\cdot\vec{B}$</td></tr>
+            </table>
+            <div class="en-block"><strong>SHM &amp; Electrostatic Analogy:</strong> For small oscillations about $\theta=0^\circ$, restoring torque $\tau \approx -mB\theta$ gives $T = 2\pi\sqrt{I/mB}$. Every magnetic dipole formula maps directly from electrostatics via $\vec{p}\to\vec{m}$, $\vec{E}\to\vec{B}$, $1/\varepsilon_0\to\mu_0$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 होमवर्क (Class 2):</strong> एक चुंबकीय सुई ($m = 0.4\text{ J/T}$) को $0.25\text{ T}$ क्षेत्र में स्थायी ($0^\circ$) से अस्थायी ($180^\circ$) स्थिति तक घुमाने में कितना कार्य करना होगा?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>उत्तर:</strong> $W = mB(\cos 0^\circ - \cos 180^\circ) = 2mB = 2 \times 0.4 \times 0.25 = \mathbf{0.20\text{ J}}$।</div>
+          </div>
+          <div class="visual-notes-box" data-vn-slide="1"></div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-title">
+            <span>🔄 3D Compass Dipole Rotor, SHM &amp; U(θ) Energy Well</span>
+            <span class="drag-hint">Play / Presets</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn active" id="p2PlayBtn" onclick="toggleP2Play()">▶ Release SHM!</button>
+            <button class="sbtn" onclick="setP2Ang(0)">✅ 0° Stable</button>
+            <button class="sbtn" onclick="setP2Ang(90)">⚡ 90° Max τ</button>
+            <button class="sbtn" onclick="setP2Ang(180)">⚠️ 180° Unstable</button>
+          </div>
+          <canvas id="c5p2" class="sim-canvas" height="275"></canvas>
+          <div class="ctrl-row"><label>कोण θ (0°–180°)</label><input type="range" id="p2Th" min="0" max="180" value="45" oninput="setP2Manual()"><span class="val" id="p2ThV">45°</span></div>
+          <div class="ctrl-row"><label>आघूर्ण m (J/T)</label><input type="range" id="p2M" min="0.2" max="2.0" step="0.2" value="1.0" oninput="drawP2()"><span class="val" id="p2MV">1.0</span></div>
+          <div class="ctrl-row"><label>चुंबकीय क्षेत्र B (T)</label><input type="range" id="p2B" min="0.1" max="1.0" step="0.1" value="0.5" oninput="drawP2()"><span class="val" id="p2BV">0.5 T</span></div>
+          <div class="sim-readout" id="p2Out"></div>
+          <div class="tip-pill"><strong>🎯 लाइव अनुभव:</strong> कोण को `60°` पर रखकर <strong>▶ Release SHM!</strong> दबाएँ — दाएँ तरफ़ <strong>Potential Well $U(\theta)$</strong> में लाल गेंद को ठीक पेंडुलम की तरह घाटी के तले ($0^\circ$) पर दोलन करते देखें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: GAUSS'S LAW & EARTH'S MAGNETISM ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: गाउस व भू-चुंबकत्व">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: चुंबकत्व का गाउस नियम तथा पृथ्वी का चुंबकत्व (Gauss's Law &amp; Earth's Magnetism)</h2>
+        <div class="en-sub">Gauss's Law ∮ B⃗·dS⃗ = 0 (No Monopoles) • Earth's Magnetic Elements: Declination θ, Dip δ, Horizontal Component B_H • Poles (90°) vs Equator (0°)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ∮ B⃗·dS⃗ = 0 | B_H = B cosδ | B_V = B sinδ | tanδ = B_V/B_H | Pole δ=90°, Eq δ=0°</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.7 चुंबकत्व के लिए गाउस का नियम (∮ B⃗·dS⃗ = 0): एकल चुंबकीय ध्रुव का अभाव तथा विद्युत गाउस नियम से अंतर" data-subtopic-id="c12_5_7">
+            <span class="box-tag">📦 चुंबकत्व का गाउस नियम (Gauss's Law — 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Φ_B = ∮ B⃗ · dS⃗ = 0 &nbsp;(प्रत्येक बंद पृष्ठ के लिए सदैव शून्य!)</div>
+            <ul>
+              <li><strong>कथन:</strong> किसी भी बंद काल्पनिक पृष्ठ (Closed Surface) से गुजरने वाला <strong>नेट चुंबकीय फ्लक्स सदैव शून्य</strong> होता है।</li>
+              <li><strong>भौतिक अर्थ:</strong> जितनी चुंबकीय क्षेत्र रेखाएँ पृष्ठ के भीतर प्रवेश करती हैं, ठीक उतनी ही बाहर निकल जाती हैं! इसका सीधा प्रमाण है कि <strong>विलगित एकल चुंबकीय ध्रुव (Isolated Magnetic Monopole) प्रकृति में मौजूद नहीं है</strong>।</li>
+              <li><strong>विद्युत गाउस नियम से अंतर:</strong> स्थिरवैद्युतिकी में $\oint\vec{E}\cdot d\vec{S} = q/\varepsilon_0 \ne 0$ हो सकता है (क्योंकि अकेला $+q$ या $-q$ आवेश संभव है), पर चुंबकत्व में सदैव शून्य!</li>
+            </ul>
+            <div class="en-block"><strong>Gauss's Law for Magnetism:</strong> Net magnetic flux through any closed surface is always zero ($\oint\vec{B}\cdot d\vec{S}=0$), proving that isolated magnetic monopoles do not exist and field lines form closed loops.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.8 पृथ्वी के चुंबकत्व (भू-चुंबकत्व) के 3 तत्व: दिक्पात कोण (θ), नमन/नति कोण (δ) तथा क्षैतिज घटक (B_H — Board Most VVI!)" data-subtopic-id="c12_5_8">
+            <span class="box-tag">🌍 पृथ्वी के चुंबकत्व के 3 तत्व (Bihar Board 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>पृथ्वी का विशाल चुंबक:</strong> पृथ्वी के भीतर तरल धातु क्रोड में संवहन धाराओं (<strong>Dynamo Effect</strong>) से $B \approx 10^{-5}\text{ T}$ का चुंबकीय क्षेत्र बनता है। चुंबकीय दक्षिणी ध्रुव भौगोलिक उत्तर के निकट और चुंबकीय उत्तरी ध्रुव भौगोलिक दक्षिण के निकट होता है (अक्ष $\approx 11.3^\circ$ झुका)।</li>
+              <li><strong>1. दिक्पात कोण (Angle of Declination $\theta$):</strong> किसी स्थान पर भौगोलिक याम्योत्तर और चुंबकीय याम्योत्तर के बीच का न्यून कोण।</li>
+              <li><strong>2. नमन / नति कोण (Angle of Dip / Inclination $\delta$):</strong> पृथ्वी के परिणामी चुंबकीय क्षेत्र $\vec{B}$ तथा क्षैतिज दिशा के बीच बना कोण।</li>
+              <li><strong>3. क्षैतिज घटक ($B_H$):</strong> पृथ्वी के कुल चुंबकीय क्षेत्र $\vec{B}$ का क्षैतिज दिशा में घटक ($B_H = B\cos\delta$)।</li>
+            </ul>
+            <div class="en-block"><strong>Elements of Earth's Magnetism:</strong> (1) Declination $\theta$ (angle between geographic &amp; magnetic meridians), (2) Angle of dip $\delta$ (angle $\vec{B}$ makes with horizontal), and (3) Horizontal component $B_H = B\cos\delta$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.9 B_H = B cosδ, B_V = B sinδ, tanδ = B_V/B_H — चुंबकीय ध्रुव (δ = 90°) बनाम विषुवत वृत्त (δ = 0°) तथा आभासी नमन कोण" data-subtopic-id="c12_5_9">
+            <span class="box-tag">🧭 नमन कोण सूत्र, ध्रुव बनाम विषुवत व आभासी नमन (NEET VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">B_H = B cosδ &nbsp;|&nbsp; B_V = B sinδ &nbsp;|&nbsp; tanδ = B_V / B_H &nbsp;|&nbsp; B = √(B_H² + B_V²)</div>
+            <ul>
+              <li><strong>चुंबकीय विषुवत वृत्त (Magnetic Equator):</strong> नति सुई पूर्णतः क्षैतिज ⇒ <strong>$\delta = 0^\circ$</strong>, $B_V = 0$, $B_H = B$ (अधिकतम)।</li>
+              <li><strong>चुंबकीय ध्रुव (Magnetic Poles):</strong> नति सुई पूर्णतः ऊर्ध्वाधर ⇒ <strong>$\delta = 90^\circ$</strong>, $B_H = 0$, $B_V = B$ (अधिकतम)।</li>
+              <li><strong>आभासी नमन (Apparent Dip — NEET):</strong> चुंबकीय याम्योत्तर से $\alpha$ कोण पर $\tan\delta' = \tan\delta / \cos\alpha$; तथा दो लंबवत तलों में आभासी नमन $\delta_1, \delta_2$ हों तो <strong>$\cot^2\delta = \cot^2\delta_1 + \cot^2\delta_2$</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Dip Relations:</strong> $B_H = B\cos\delta$, $B_V = B\sin\delta$, $\tan\delta = B_V/B_H$. At Magnetic Equator $\delta=0^\circ$ ($B_V=0$); at Magnetic Poles $\delta=90^\circ$ ($B_H=0$). In two perpendicular planes: $\cot^2\delta = \cot^2\delta_1 + \cot^2\delta_2$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 होमवर्क (Class 3):</strong> किसी स्थान पर पृथ्वी के चुंबकीय क्षेत्र का ऊर्ध्वाधर घटक क्षैतिज घटक के $\sqrt{3}$ गुना है ($B_V = \sqrt{3}B_H$)। उस स्थान पर नमन कोण ($\delta$) कितना होगा?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>उत्तर:</strong> $\tan\delta = B_V/B_H = \sqrt{3} \Rightarrow \mathbf{\delta = 60^\circ}$।</div>
+          </div>
+          <div class="visual-notes-box" data-vn-slide="2"></div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-title">
+            <span>🌍 3D Earth Dip-Circle &amp; 📦 Gauss Monopole Chamber</span>
+            <span class="drag-hint">2-in-1 3D Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn active" id="p3m_earth" onclick="setP3Mode('earth')">🌍 Earth Dip Circle</button>
+            <button class="sbtn" id="p3m_gauss" onclick="setP3Mode('gauss')">📦 Gauss ∮B·dS = 0</button>
+          </div>
+          <canvas id="c5p3" class="sim-canvas" height="275"></canvas>
+          <div id="p3EarthCtrl">
+            <div class="btn-row">
+              <button class="sbtn" onclick="setP3Lat(0)">☀️ Equator (0°)</button>
+              <button class="sbtn" onclick="setP3Lat(25)">🇮🇳 Patna (25°N)</button>
+              <button class="sbtn" onclick="setP3Lat(45)">📍 Mid (45°N)</button>
+              <button class="sbtn" onclick="setP3Lat(90)">❄️ Pole (90°N)</button>
+            </div>
+            <div class="ctrl-row"><label>चुंबकीय अक्षांश λ (−90° से +90°)</label><input type="range" id="p3Lat" min="-90" max="90" value="25" oninput="drawP3()"><span class="val" id="p3LatV">25°N</span></div>
+          </div>
+          <div id="p3GaussCtrl" style="display:none">
+            <div class="ctrl-row"><label>गाउसीय गोला स्थिति (x)</label><input type="range" id="p3Gx" min="-90" max="90" value="45" oninput="drawP3()"><span class="val" id="p3GxV">N-Pole</span></div>
+          </div>
+          <div class="sim-readout" id="p3Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>Equator → Patna → Pole</strong> क्लिक करके दिखाएँ कि कैसे नति सुई `0°` से झुककर ध्रुव पर ठीक `90°` खड़ी हो जाती है; और <strong>Gauss</strong> टैब में गोला कहीं भी ले जाएँ — `Flux In = Flux Out ⇒ Φ = 0`!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: MAGNETISATION M, INTENSITY H, χ & μ_r ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: चुंबकन M, H, χ, μ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: चुंबकन ($M$), चुंबकीय तीव्रता ($H$), चुंबकीय प्रवृत्ति ($\chi$) व पारगम्यता ($\mu_r$)</h2>
+        <div class="en-sub">Magnetisation M = m_net/V • Magnetic Intensity H = nI • Total Field B = μ₀(H + M) • Susceptibility χ = M/H • Golden Relation μ_r = 1 + χ</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: M = m/V (A/m) | H = nI (A/m) | B = μ₀(H+M) | χ = M/H (विमाहीन!) | μ_r = 1 + χ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.10 चुंबकन सदिश (M⃗ = m⃗_net / V, SI: A/m) तथा चुंबकीय तीव्रता (H⃗ = B₀/μ₀ = nI, SI: A/m)" data-subtopic-id="c12_5_10">
+            <span class="box-tag">🧲 चुंबकन (M) व चुंबकीय तीव्रता (H) — परिभाषा व मात्रक <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">M⃗ = m⃗_net / V &nbsp;(A/m) &nbsp;|&nbsp; H⃗ = B⃗₀ / μ₀ = nI &nbsp;(A/m)</div>
+            <ul>
+              <li><strong>चुंबकन सदिश (Magnetisation $\vec{M}$):</strong> किसी चुंबकीय पदार्थ के <strong>एकांक आयतन में उत्पन्न नेट चुंबकीय द्विध्रुव आघूर्ण</strong> को चुंबकन कहते हैं। SI मात्रक <strong>$\text{A m}^{-1}$</strong>, विमा $[\text{L}^{-1}\text{A}]$।</li>
+              <li><strong>चुंबकीय तीव्रता / चुंबकन क्षेत्र ($\vec{H}$):</strong> बाह्य मुक्त धारा (जैसे परिनालिका धारा $I$) की वह क्षमता जो पदार्थ को चुंबकित करती है। परिनालिका के भीतर <strong>$H = nI$</strong> (यह क्रोड के पदार्थ पर निर्भर नहीं करता!)। मात्रक <strong>$\text{A m}^{-1}$</strong>।</li>
+              <li><strong>बोर्ड याद रखने योग्य:</strong> $M$ और $H$ <strong>दोनों के SI मात्रक ($\text{A/m}$) व विमा ($[\text{L}^{-1}\text{A}]$) समान</strong> होते हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Magnetisation &amp; Intensity:</strong> Magnetisation $\vec{M} = \vec{m}_{\text{net}}/V$ is magnetic moment per unit volume. Magnetic intensity $\vec{H} = nI$ depends only on external free current. Both share SI unit $\text{A m}^{-1}$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.11 परिनालिका क्रोड में कुल चुंबकीय क्षेत्र B⃗ = μ₀(H⃗ + M⃗) तथा चुंबकीय प्रवृत्ति χ = M/H (मात्रकहीन व विमाहीन)" data-subtopic-id="c12_5_11">
+            <span class="box-tag">⚡ कुल चुंबकीय क्षेत्र व चुंबकीय प्रवृत्ति (χ — Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">B⃗ = B⃗₀ + B⃗_m = μ₀(H⃗ + M⃗) &nbsp;|&nbsp; χ = M / H &nbsp;(मात्रकहीन!)</div>
+            <ul>
+              <li><strong>दो योगदान:</strong> क्रोड युक्त परिनालिका के भीतर कुल चुंबकीय क्षेत्र $\vec{B}$ दो भागों का योग है — (1) मुक्त धारा के कारण $\vec{B}_0 = \mu_0\vec{H}$ और (2) क्रोड के चुंबकन के कारण $\vec{B}_m = \mu_0\vec{M}$।</li>
+              <li><strong>चुंबकीय प्रवृत्ति (Magnetic Susceptibility $\chi$):</strong> यह बताती है कि कोई पदार्थ बाह्य क्षेत्र में कितनी आसानी से चुंबकित होता है: $\vec{M} = \chi\vec{H} \Rightarrow \chi = M/H$। चूंकि $M$ व $H$ दोनों के मात्रक A/m हैं, अतः <strong>$\chi$ मात्रकहीन व विमाहीन</strong> राशि है!</li>
+            </ul>
+            <div class="en-block"><strong>Total Field &amp; Susceptibility:</strong> Inside a core-filled solenoid, $\vec{B} = \mu_0\vec{H} + \mu_0\vec{M} = \mu_0(\vec{H}+\vec{M})$. Susceptibility $\chi = M/H$ is dimensionless and measures how easily a material magnetises.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.12 आपेक्षिक पारगम्यता (μ_r = μ/μ₀) तथा स्वर्णिम संबंध μ_r = 1 + χ व B = μH (3-Mark Board Proof)" data-subtopic-id="c12_5_12">
+            <span class="box-tag">🏆 स्वर्णिम संबंध: μ_r = 1 + χ (3-Mark Most VVI Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">μ = μ₀ μ_r = μ₀(1 + χ) &nbsp;|&nbsp; μ_r = 1 + χ &nbsp;|&nbsp; B = μH = μ₀(1+χ)H</div>
+            <ul>
+              <li><strong>3-स्टेप बोर्ड निगमन:</strong>
+                (1) $B = \mu_0(H + M)$, &nbsp;
+                (2) $M = \chi H$ रखने पर $B = \mu_0(H + \chi H) = \mu_0(1 + \chi)H$, &nbsp;
+                (3) पर $B = \mu H = \mu_0\mu_r H$ से तुलना करने पर <strong>$\mu_r = 1 + \chi$</strong> सिद्ध!</li>
+              <li><strong>निर्वात के लिए:</strong> $\chi = 0 \Rightarrow \mu_r = 1$। &nbsp;<strong>अतिचालक (Superconductor) के लिए:</strong> $B_{\text{in}} = 0 \Rightarrow \mu_r = 0 \Rightarrow \mathbf{\chi = -1}$!</li>
+            </ul>
+            <div class="en-block"><strong>Derivation of $\mu_r = 1 + \chi$:</strong> Substituting $M = \chi H$ into $B = \mu_0(H+M)$ gives $B = \mu_0(1+\chi)H = \mu H$, hence $\mu_r = \mu/\mu_0 = 1 + \chi$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 होमवर्क (Class 4):</strong> सिद्ध करें कि $\mu_r = 1 + \chi$। यदि किसी लोहे के क्रोड की आपेक्षिक पारगम्यता $\mu_r = 400$ है, तो उसकी चुंबकीय प्रवृत्ति ($\chi$) क्या होगी?
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>उत्तर:</strong> $\chi = \mu_r - 1 = 400 - 1 = \mathbf{399}$ (मात्रकहीन)।</div>
+          </div>
+          <div class="visual-notes-box" data-vn-slide="3"></div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-title">
+            <span>🎛️ 3D Solenoid Core Amplifier: B = μ₀(H + M)</span>
+            <span class="drag-hint">Swap Core Live</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn" id="p4c_vac" onclick="setP4Core('vac')">🌌 Vacuum (χ=0)</button>
+            <button class="sbtn" id="p4c_bi" onclick="setP4Core('bi')">🔷 Bismuth (χ&lt;0)</button>
+            <button class="sbtn" id="p4c_al" onclick="setP4Core('al')">🟢 Al (χ&gt;0)</button>
+            <button class="sbtn active" id="p4c_fe" onclick="setP4Core('fe')">🧲 Iron (χ=400)</button>
+          </div>
+          <canvas id="c5p4" class="sim-canvas" height="275"></canvas>
+          <div class="ctrl-row"><label>धारा I (A)</label><input type="range" id="p4I" min="0.5" max="5" step="0.5" value="2" oninput="drawP4()"><span class="val" id="p4IV">2.0 A</span></div>
+          <div class="ctrl-row"><label>फेरे घनत्व n (फेरे/m)</label><input type="range" id="p4N" min="500" max="2000" step="250" value="1000" oninput="drawP4()"><span class="val" id="p4NV">1000/m</span></div>
+          <div class="sim-readout" id="p4Out"></div>
+          <div class="tip-pill"><strong>💡 NCERT Ex 5.10 लाइव:</strong> `Iron (χ=400)`, `I = 2 A`, `n = 1000/m` पर ठीक NCERT का उत्तर देखें — $H = 2000\text{ A/m}$, $M = 8\times 10^5\text{ A/m}$, और $B \approx 1.0\text{ T}$ (हवा से 401 गुना अधिक!)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: DIA, PARA & FERROMAGNETIC MATERIALS + 3D DOMAINS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: प्रति-अनु-लौहचुंबकीय">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: प्रतिचुंबकीय, अनुचुंबकीय तथा लौहचुंबकीय पदार्थ व डोमेन सिद्धांत (5-Mark Most VVI!)</h2>
+        <div class="en-sub">Diamagnetic (Bi, Cu, Water, Meissner Effect) • Paramagnetic (Al, Na, O₂) • Ferromagnetic (Fe, Ni, Co) • 3D Domain Alignment</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: Dia (−1≤χ&lt;0) | Para (0&lt;χ&lt;ε) | Ferro (χ≫1) | Meissner: B=0, χ=−1</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.13 प्रतिचुंबकीय पदार्थ (Diamagnetic — Bi, Cu, Pb, H₂O, Si, N₂) तथा अतिचालक में माइसनर प्रभाव (Meissner Effect: B=0, χ=−1)" data-subtopic-id="c12_5_13">
+            <span class="box-tag">🔷 प्रतिचुंबकीय पदार्थ व माइसनर प्रभाव (Diamagnetic &amp; Meissner) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रकृति:</strong> चुंबक द्वारा <strong>दुर्बल प्रतिकर्षित</strong> होते हैं; असमान क्षेत्र में <strong>प्रबल से दुर्बल क्षेत्र</strong> की ओर जाते हैं तथा क्षेत्र रेखाओं को बाहर की ओर धकेलते (Expel) हैं।</li>
+              <li><strong>कारण व ताप:</strong> युग्मित इलेक्ट्रॉनों के कारण स्थायी द्विध्रुव आघूर्ण शून्य होता है (बाह्य क्षेत्र से प्रेरित विपरीत आघूर्ण बनता है)। यह <strong>सार्वत्रिक गुण</strong> है और <strong>ताप $T$ से स्वतंत्र</strong> होता है!</li>
+              <li><strong>उदाहरण व माइसनर प्रभाव:</strong> <strong>बिस्मथ (Bi), ताँबा (Cu), सीसा (Pb), सिलिकॉन, जल ($\text{H}_2\text{O}$), NaCl, $\text{N}_2$</strong>। <strong>अतिचालक (Superconductors)</strong> पूर्ण प्रतिचुंबकीय होते हैं — क्षेत्र रेखाओं को 100% बाहर निकाल देते हैं ($B=0, \chi = -1, \mu_r = 0$, <strong>Meissner Effect</strong> — Maglev ट्रेनों में प्रयुक्त!)।</li>
+            </ul>
+            <div class="en-block"><strong>Diamagnetism &amp; Meissner Effect:</strong> Weakly repelled by magnets; move from stronger to weaker field; independent of temperature. Superconductors exhibit perfect diamagnetism ($\chi=-1, \mu_r=0, B=0$) called Meissner Effect.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.14 अनुचुंबकीय पदार्थ (Paramagnetic — Al, Na, Ca, O₂, CuCl₂) — स्थायी परमाणु द्विध्रुव व दुर्बल आकर्षण" data-subtopic-id="c12_5_14">
+            <span class="box-tag">🟢 अनुचुंबकीय पदार्थ (Paramagnetic Materials) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रकृति:</strong> चुंबक द्वारा <strong>दुर्बल आकर्षित</strong> होते हैं; असमान क्षेत्र में <strong>दुर्बल से प्रबल क्षेत्र</strong> की ओर चलते हैं तथा क्षेत्र रेखाओं को हल्का भीतर खींचते हैं।</li>
+              <li><strong>कारण व उदाहरण:</strong> अयुग्मित इलेक्ट्रॉनों के कारण प्रत्येक परमाणु का स्थायी द्विध्रुव आघूर्ण होता है। उदाहरण: <strong>ऐल्यूमिनियम (Al), सोडियम (Na), कैल्शियम (Ca), ऑक्सीजन ($\text{O}_2$ — STP पर!), कॉपर क्लोराइड ($\text{CuCl}_2$)</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Paramagnetism:</strong> Atoms have permanent dipole moments due to unpaired electrons. Weakly attracted toward stronger field ($\chi$ small &amp; positive). Examples: Al, Na, Ca, $\text{O}_2$, $\text{CuCl}_2$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.15 लौहचुंबकीय पदार्थ (Ferromagnetic — Fe, Ni, Co, Gd), डोमेन सिद्धांत (Domain Theory) व तीनों पदार्थों की 5-Mark तुलना सारणी" data-subtopic-id="c12_5_15">
+            <span class="box-tag">🏆 तीनों चुंबकीय पदार्थों की 5-Mark तुलना सारणी व डोमेन सिद्धांत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>गुण (Property)</th><th>प्रतिचुंबकीय (Dia)</th><th>अनुचुंबकीय (Para)</th><th>लौहचुंबकीय (Ferro)</th></tr>
+              <tr><td><strong>प्रवृत्ति ($\chi$)</strong></td><td>ऋणात्मक ($-1 \le \chi &lt; 0$)</td><td>अल्प धनात्मक ($0 &lt; \chi &lt; \varepsilon$)</td><td>अति उच्च ($\chi \gg 1$)</td></tr>
+              <tr><td><strong>आपेक्षिक $\mu_r$</strong></td><td>$0 \le \mu_r &lt; 1$</td><td>$1 &lt; \mu_r &lt; 1+\varepsilon$</td><td>$\mu_r \gg 1$ (हज़ारों में)</td></tr>
+              <tr><td><strong>असमान क्षेत्र में</strong></td><td>प्रबल → दुर्बल</td><td>दुर्बल → प्रबल (धीमे)</td><td>दुर्बल → प्रबल (तेज़ी से)</td></tr>
+              <tr><td><strong>ताप ($T$) प्रभाव</strong></td><td><strong>स्वतंत्र (No effect)</strong></td><td>क्यूरी नियम ($\chi \propto 1/T$)</td><td>$T &gt; T_c$ पर अनुचुंबकीय!</td></tr>
+              <tr><td><strong>उदाहरण</strong></td><td>Bi, Cu, $\text{H}_2\text{O}$, Au</td><td>Al, Na, $\text{O}_2$, Pt</td><td><strong>Fe, Ni, Co, Gd</strong></td></tr>
+            </table>
+            <ul style="margin-top:6px;">
+              <li><strong>डोमेन सिद्धांत (Domain Theory):</strong> लौहचुंबकीय पदार्थ में परमाणु स्वतः सूक्ष्म क्षेत्रों (<strong>Domains</strong>, आकार $\sim 1\text{ mm}$, $\approx 10^{11}$ परमाणु) में एक ही दिशा में संरेखित रहते हैं। बाह्य क्षेत्र लगाने पर अनुकूल डोमेन फैल जाते हैं और अति प्रबल चुंबकत्व उत्पन्न होता है!</li>
+            </ul>
+            <div class="en-block"><strong>Ferromagnetism &amp; Domains:</strong> Strong interaction aligns atoms into macroscopic regions called domains ($\sim 10^{11}$ atoms each). External field aligns all domains producing $\chi \gg 1$ and $\mu_r \gg 1$ (Fe, Ni, Co, Gd).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 होमवर्क (Class 5):</strong> प्रतिचुंबकीय, अनुचुंबकीय और लौहचुंबकीय पदार्थों में 5 मुख्य अंतर उदाहरण सहित सारणी बनाकर लिखें। (Bihar Board 5-Mark Most VVI!)
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>उत्तर:</strong> ऊपर की 5-पंक्ति तुलना सारणी ($\chi$, $\mu_r$, असमान क्षेत्र व्यवहार, ताप प्रभाव, तथा उदाहरण Bi/Al/Fe) स्वच्छ रेखाचित्र (क्षेत्र रेखाओं सहित) के साथ लिखें।</div>
+          </div>
+          <div class="visual-notes-box" data-vn-slide="4"></div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-title">
+            <span>🔬 3D Magnetic Specimen &amp; Domain Microscope Studio</span>
+            <span class="drag-hint">Interactive 3D</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn active" id="p5m_field" onclick="setP5Mode('field')">🌊 Field Lines &amp; Specimen</button>
+            <button class="sbtn" id="p5m_dom" onclick="setP5Mode('domain')">🔬 3D Ferromagnetic Domains</button>
+          </div>
+          <canvas id="c5p5" class="sim-canvas" height="275"></canvas>
+          <div id="p5FieldCtrl">
+            <div class="btn-row">
+              <button class="sbtn" id="p5s_dia" onclick="setP5Spec('dia')">🔷 Dia (Bi)</button>
+              <button class="sbtn" id="p5s_sc" onclick="setP5Spec('sc')">❄️ Supercond (Meissner)</button>
+              <button class="sbtn" id="p5s_para" onclick="setP5Spec('para')">🟢 Para (Al)</button>
+              <button class="sbtn active" id="p5s_ferro" onclick="setP5Spec('ferro')">🧲 Ferro (Fe)</button>
+            </div>
+          </div>
+          <div id="p5DomCtrl" style="display:none">
+            <div class="ctrl-row"><label>बाह्य क्षेत्र H (Domain Align)</label><input type="range" id="p5H" min="0" max="100" value="40" oninput="drawP5()"><span class="val" id="p5HV">40%</span></div>
+            <div class="ctrl-row"><label>तापमान T (300–1300 K)</label><input type="range" id="p5T" min="300" max="1300" step="20" value="300" oninput="drawP5()"><span class="val" id="p5TV">300 K</span></div>
+          </div>
+          <div class="sim-readout" id="p5Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>❄️ Supercond (Meissner)</strong> दबाकर दिखाएँ कि एक भी क्षेत्र रेखा अंदर नहीं जाती; फिर <strong>🔬 3D Domains</strong> में $H$ बढ़ाएँ व ताप `> 1043 K` ले जाकर डोमेन टूटते हुए दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: CURIE LAW, HYSTERESIS LOOP & SOFT IRON vs STEEL ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: क्यूरी नियम व शैथिल्य">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: क्यूरी नियम, शैथिल्य लूप ($B$–$H$) तथा स्थायी व विद्युत चुंबक (Soft Iron vs Steel)</h2>
+        <div class="en-sub">Curie Law χ = C/T • Curie-Weiss Law χ = C/(T − T_c) • Hysteresis Loop (Retentivity &amp; Coercivity) • Soft Iron vs Steel Applications</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: χ = C/T | T &gt; T_c: Ferro → Para | Fe T_c = 1043 K | Soft Iron = Electromagnet, Steel = Permanent</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.16 क्यूरी का नियम (Curie's Law: χ = C/T, M = CB₀/T) तथा क्यूरी–वाइस नियम (χ = C/(T − T_c) for T > T_c; Fe: 1043 K)" data-subtopic-id="c12_5_16">
+            <span class="box-tag">🔥 क्यूरी का नियम व क्यूरी ताप $T_c$ (Curie &amp; Curie-Weiss Law) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">अनुचुंबकीय: χ = C / T &nbsp;|&nbsp; लौहचुंबकीय (T &gt; T_c): χ = C / (T − T_c)</div>
+            <ul>
+              <li><strong>क्यूरी का नियम (पियरे क्यूरी, 1895):</strong> अनुचुंबकीय पदार्थ का चुंबकन बाह्य क्षेत्र के समानुपाती और परम ताप ($T$, केल्विन में!) के व्युत्क्रमानुपाती होता है: <strong>$M = C B_0 / T \Rightarrow \chi \propto 1/T$</strong>। (ताप बढ़ाने पर ऊष्मीय विक्षोभ से संरेखण घटता है!)</li>
+              <li><strong>क्यूरी ताप ($T_c$):</strong> वह क्रांतिक ताप जिससे ऊपर गरम करने पर <strong>लौहचुंबकीय पदार्थ, अनुचुंबकीय (Paramagnetic)</strong> बन जाता है! प्रमुख मान: <strong>लोहा (Fe) = 1043 K</strong>, <strong>कोबाल्ट (Co) = 1394 K</strong>, <strong>निकल (Ni) = 631 K</strong>, <strong>गैडोलिनियम (Gd) = 317 K</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Curie &amp; Curie-Weiss Law:</strong> For paramagnets $\chi = C/T$ (in Kelvin!). Above Curie temperature $T_c$ (Fe: 1043 K, Ni: 631 K, Co: 1394 K), ferromagnets lose domain order and become paramagnetic obeying $\chi = C/(T-T_c)$.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.17 शैथिल्य वक्र (B–H Hysteresis Loop): धारणशीलता (Retentivity), निग्राहिता (Coercivity) तथा प्रति चक्र ऊर्जा ह्रास" data-subtopic-id="c12_5_17">
+            <span class="box-tag">🔄 शैथिल्य लूप (B–H Hysteresis Loop — 5-Mark Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>शैथिल्य (Hysteresis):</strong> लौहचुंबकीय पदार्थ में चुंबकन ($B$) का चुंबकन क्षेत्र ($H$) से सदैव <strong>पीछे रह जाना (Lagging Behind)</strong> शैथिल्य कहलाता है।</li>
+              <li><strong>धारणशीलता (Retentivity / Remanence $B_r$):</strong> बाह्य क्षेत्र शून्य ($H = 0$) करने पर भी पदार्थ में शेष बचा चुंबकत्व ($B_r$)।</li>
+              <li><strong>निग्राहिता (Coercivity $H_c$):</strong> शेष चुंबकत्व को पूर्णतः शून्य ($B = 0$) करने के लिए विपरीत दिशा में आवश्यक चुंबकन क्षेत्र ($-H_c$)।</li>
+              <li><strong>शैथिल्य हानि (Energy Loss):</strong> <strong>$B$–$H$ लूप का क्षेत्रफल</strong> प्रति एकांक आयतन प्रति चक्र ऊष्मा के रूप में <strong>ऊर्जा ह्रास</strong> को दर्शाता है!</li>
+            </ul>
+            <div class="en-block"><strong>Hysteresis Loop:</strong> Lagging of $B$ behind $H$ in ferromagnets. Retentivity is residual $B$ at $H=0$; Coercivity is reverse $H$ needed to reduce $B$ to zero. Area of $B$–$H$ loop equals energy lost as heat per unit volume per cycle.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.18 नर्म लोहा (विद्युत चुंबक व ट्रांसफ़ॉर्मर क्रोड) बनाम स्टील / अलनिको (स्थायी चुंबक) — 4-Mark तुलना" data-subtopic-id="c12_5_18">
+            <span class="box-tag">⚙️ नर्म लोहा बनाम स्टील / अलनिको (Soft Iron vs Steel — VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>अनुप्रयोग</th><th>सर्वोत्तम पदार्थ</th><th>आवश्यक चुंबकीय गुण</th></tr>
+              <tr><td><strong>स्थायी चुंबक</strong><br>(Permanent Magnet)</td><td><strong>स्टील, अलनिको (Alnico), टिकोनाल</strong></td><td><strong>उच्च धारणशीलता</strong> + <strong>अति उच्च निग्राहिता (चौड़ा लूप)</strong> ताकि झटके/बाह्य क्षेत्र से चुंबकत्व न खोए।</td></tr>
+              <tr><td><strong>विद्युत चुंबक</strong><br>(Electromagnet)</td><td><strong>नर्म लोहा (Soft Iron)</strong></td><td><strong>उच्च पारगम्यता ($\mu_r$)</strong> + <strong>अल्प निग्राहिता</strong> (धारा बंद करते ही तुरंत विचुंबकित!)।</td></tr>
+              <tr><td><strong>ट्रांसफ़ॉर्मर / मोटर क्रोड</strong><br>(AC Core, 50 Hz)</td><td><strong>नर्म लोहा / सिलिकॉन स्टील</strong></td><td><strong>पतला संकीर्ण लूप (न्यूनतम क्षेत्रफल)</strong> ताकि प्रति सेकंड 50 चक्रों में ऊष्मा हानि न्यूनतम हो!</td></tr>
+            </table>
+            <div class="en-block"><strong>Soft Iron vs Steel:</strong> Permanent magnets need high retentivity and high coercivity (Steel/Alnico). Electromagnets and AC transformer cores need high permeability, low coercivity, and narrow loop area (Soft Iron) for low hysteresis loss.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 होमवर्क (Class 6):</strong> ट्रांसफ़ॉर्मर के क्रोड में नर्म लोहा (Soft Iron) और स्थायी चुंबक में स्टील/अलनिको का उपयोग क्यों किया जाता है? $B$–$H$ लूप बनाकर स्पष्ट करें। (Board 5-Mark VVI!)
+            <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>उत्तर:</strong> नर्म लोहे का $B$–$H$ लूप पतला (कम क्षेत्रफल ⇒ न्यूनतम ऊष्मा हानि) व उच्च $\mu_r$ होता है, जबकि स्टील/अलनिको की निग्राहिता ($H_c$) व धारणशीलता ($B_r$) उच्च होने से चुंबकत्व स्थायी रहता है।</div>
+          </div>
+          <div class="visual-notes-box" data-vn-slide="5"></div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-title">
+            <span>📈 3D B–H Hysteresis Tracer &amp; 🔥 Curie Furnace</span>
+            <span class="drag-hint">Play / Furnace</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn active" id="p6m_hys" onclick="setP6Mode('hys')">📈 B–H Hysteresis</button>
+            <button class="sbtn" id="p6m_curie" onclick="setP6Mode('curie')">🔥 Curie Furnace</button>
+            <button class="sbtn" id="p6PlayBtn" onclick="p6Play=!p6Play;this.textContent=p6Play?'⏸ Pause':'▶ Trace AC'">⏸ Pause</button>
+          </div>
+          <canvas id="c5p6" class="sim-canvas" height="275"></canvas>
+          <div id="p6HysCtrl">
+            <div class="btn-row">
+              <button class="sbtn" id="p6s_soft" onclick="setP6Mat('soft')">⚡ Soft Iron</button>
+              <button class="sbtn" id="p6s_steel" onclick="setP6Mat('steel')">🧲 Steel</button>
+              <button class="sbtn active" id="p6s_both" onclick="setP6Mat('both')">⚖️ Compare Both</button>
+            </div>
+            <div class="ctrl-row"><label>AC चक्र चरण (0°–360°)</label><input type="range" id="p6Ph" min="0" max="360" value="60" oninput="p6Play=false;document.getElementById('p6PlayBtn').textContent='▶ Trace AC';drawP6()"><span class="val" id="p6PhV">60°</span></div>
+          </div>
+          <div id="p6CurieCtrl" style="display:none">
+            <div class="btn-row">
+              <button class="sbtn active" id="p6f_fe" onclick="setP6Metal('Fe')">Fe (1043 K)</button>
+              <button class="sbtn" id="p6f_ni" onclick="setP6Metal('Ni')">Ni (631 K)</button>
+              <button class="sbtn" id="p6f_co" onclick="setP6Metal('Co')">Co (1394 K)</button>
+            </div>
+            <div class="ctrl-row"><label>भट्ठी ताप T (300–1500 K)</label><input type="range" id="p6Temp" min="300" max="1500" step="10" value="400" oninput="drawP6()"><span class="val" id="p6TempV">400 K</span></div>
+          </div>
+          <div class="sim-readout" id="p6Out"></div>
+          <div class="tip-pill"><strong>🔥 लाइव भट्ठी प्रयोग:</strong> <strong>Curie Furnace</strong> में ताप `1043 K` के पार ले जाते ही देखें — लोहे का चुंबकत्व तुरंत ख़त्म होकर चिपकी हुई कीलें आवाज़ के साथ नीचे गिर पड़ती हैं!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — चुंबकत्व एवं द्रव्य (Board + NEET Cheat-Sheet)</h2>
+        <div class="en-sub">All Master Formulas • Material Ranges • 6 Golden Board/NEET Traps • Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn active" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button class="sbtn" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>🧲 द्विध्रुव, बल आघूर्ण व आवर्तकाल</h3>
+          <ul>
+            <li><strong>चुंबकीय आघूर्ण:</strong> $m = q_m \cdot 2l = NIA$ ($\text{A}\cdot\text{m}^2$ या $\text{J/T}$)</li>
+            <li><strong>अक्षीय / निरक्षीय:</strong> $B_{\text{ax}} = \frac{\mu_0}{4\pi}\frac{2m}{r^3} = 2 B_{\text{eq}}$</li>
+            <li><strong>बल आघूर्ण व ऊर्जा:</strong> $\tau = mB\sin\theta$, $U = -mB\cos\theta$</li>
+            <li><strong>कार्य:</strong> $W = mB(\cos\theta_1 - \cos\theta_2)$ ($0^\circ\to 180^\circ: 2mB$)</li>
+            <li><strong>SHM आवर्तकाल:</strong> $T = 2\pi\sqrt{I / mB}$</li>
+            <li><strong>चुंबक मोड़ना:</strong> अर्धवृत्त $\Rightarrow 2m/\pi$; $90^\circ$ L $\Rightarrow m/\sqrt{2}$</li>
+          </ul>
+        </div>
+        <div class="rev-card cyan">
+          <h3>🌍 गाउस नियम, भू-चुंबकत्व व पदार्थ</h3>
+          <ul>
+            <li><strong>गाउस नियम:</strong> $\oint\vec{B}\cdot d\vec{S} = 0$ (कोई एकल ध्रुव नहीं!)</li>
+            <li><strong>पृथ्वी चुंबकत्व:</strong> $B_H = B\cos\delta$, $B_V = B\sin\delta$, $\tan\delta = B_V/B_H$</li>
+            <li><strong>ध्रुव / विषुवत:</strong> ध्रुव $\delta = 90^\circ$ ($B_H=0$); विषुवत $\delta = 0^\circ$ ($B_V=0$)</li>
+            <li><strong>चुंबकन संबंध:</strong> $B = \mu_0(H+M)$, $H = nI$, $\chi = M/H$</li>
+            <li><strong>स्वर्णिम सूत्र:</strong> <strong>$\mu_r = 1 + \chi$</strong>, $\mu = \mu_0(1+\chi)$</li>
+            <li><strong>क्यूरी नियम:</strong> Para: $\chi = C/T$; Ferro ($T&gt;T_c$): $\chi = C/(T-T_c)$</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 6 Golden Board / NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (माइसनर):</strong> अतिचालक के लिए $\chi = \mathbf{-1}$ और $\mu_r = \mathbf{0}$ (पूर्ण प्रतिचुंबकीय)!</li>
+            <li><strong>Trap 2 (प्रतिचुंबकीय व ताप):</strong> प्रतिचुंबकीय पदार्थ की प्रवृत्ति $\chi$ <strong>ताप से स्वतंत्र</strong> होती है — क्यूरी नियम केवल अनुचुंबकीय पर लागू!</li>
+            <li><strong>Trap 3 (चुंबक काटना व $T$):</strong> लंबाई के ⊥ $n$ टुकड़ों पर $T' = \mathbf{T/n}$, पर लंबाई के ∥ काटने पर $T' = \mathbf{T}$ (अपरिवर्तित)!</li>
+            <li><strong>Trap 4 ($B_H = B_V$):</strong> जहाँ $B_H = B_V$, वहाँ नमन कोण $\delta = \mathbf{45^\circ}$!</li>
+            <li><strong>Trap 5 (अर्धवृत्त):</strong> त्रिज्या $R = L/\pi$ से नई दूरी $2R = 2L/\pi \Rightarrow m' = \mathbf{2m/\pi}$।</li>
+            <li><strong>Trap 6 (मात्रक):</strong> $M$ और $H$ दोनों $\text{A/m}$, जबकि $\chi$ व $\mu_r$ <strong>मात्रकहीन</strong> हैं!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rev-card green" style="margin-top:10px;">
+        <h3>⚡ 60-Second Rapid-Fire Board Viva</h3>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px 16px;font-size:0.88rem;">
+          <div>• $B_{\text{ax}}$ व $\vec{m}$ के बीच कोण? <strong>$0^\circ$ (समान दिशा)</strong></div>
+          <div>• $B_{\text{eq}}$ व $\vec{m}$ के बीच कोण? <strong>$180^\circ$ (विपरीत दिशा)</strong></div>
+          <div>• लोहे का क्यूरी ताप ($T_c$)? <strong>1043 K (770°C)</strong></div>
+          <div>• ऑक्सीजन ($\text{O}_2$) कैसा पदार्थ है? <strong>अनुचुंबकीय (Paramagnetic!)</strong></div>
+          <div>• ट्रांसफ़ॉर्मर क्रोड के लिए सर्वोत्तम? <strong>नर्म लोहा (संकीर्ण B–H लूप)</strong></div>
+          <div>• स्थायी चुंबक के लिए सर्वोत्तम? <strong>स्टील / अलनिको (उच्च $H_c$ व $B_r$)</strong></div>
+        </div>
+      </div>
+      <div class="visual-notes-box" data-vn-slide="6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + 3D VIBRATION MAGNETOMETER ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: 6 Numericals + Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals &amp; 3D Vibration Magnetometer Lab</h2>
+        <div class="en-sub">Torque &amp; Work • Equivalent Solenoid • Axial/Equatorial • Earth's Dip • Magnetisation μ_r • Cut Magnet Period T' = T/n</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(7, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(7, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <div class="sim-title" style="margin-bottom:6px;">
+            <span>⚖️ 3D Vibration Magnetometer &amp; Cut-Magnet $T'$ Lab</span>
+            <span class="drag-hint">NEET Classic!</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn active" id="p8m_trans" onclick="setP8Mode('trans')">✂️ ⊥ लंबाई कट (T/n)</button>
+            <button class="sbtn" id="p8m_long" onclick="setP8Mode('long')">✂️ ∥ अक्ष कट (T वही!)</button>
+            <button class="sbtn" id="p8m_sd" onclick="setP8Mode('sd')">🧲 Sum vs Diff (m₁/m₂)</button>
+          </div>
+          <div class="ctrl-row"><label>टुकड़ों की संख्या n (1–4)</label><input type="range" id="p8N" min="1" max="4" value="2" oninput="drawP8()"><span class="val" id="p8NV">n = 2</span></div>
+          <div class="ctrl-row"><label>मूल आवर्तकाल T₀ (s)</label><input type="range" id="p8T0" min="2" max="12" step="2" value="8" oninput="drawP8()"><span class="val" id="p8T0V">8 s</span></div>
+          <div class="sim-readout" id="p8Out"></div>
+        </div>
+        <canvas id="c5p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1 (NCERT Ex 5.4 — VVI): $0.32\text{ J T}^{-1}$ चुंबकीय आघूर्ण वाला छड़ चुंबक $0.15\text{ T}$ के एकसमान क्षेत्र में रखा है। स्थायी व अस्थायी संतुलन में स्थितिज ऊर्जा तथा $0^\circ$ से $180^\circ$ घुमाने में कार्य ज्ञात करें।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>दिया है:</strong> $m = 0.32\text{ J/T}$, $B = 0.15\text{ T}$<br>
+            (a) स्थायी संतुलन ($\theta = 0^\circ$): $U_{\min} = -mB = -(0.32)(0.15) = \mathbf{-0.048\text{ J}}$<br>
+            (b) अस्थायी संतुलन ($\theta = 180^\circ$): $U_{\max} = +mB = \mathbf{+0.048\text{ J}}$<br>
+            (c) घुमाने में कार्य: $W = U_{\max} - U_{\min} = 2mB = \mathbf{0.096\text{ J}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2 (NCERT Ex 5.5 &amp; 5.6): $800$ फेरों व $2.5\times 10^{-4}\text{ m}^2$ अनुप्रस्थ क्षेत्रफल वाली परिनालिका में $3.0\text{ A}$ धारा बह रही है। इसका चुंबकीय आघूर्ण क्या है? यदि यह $0.25\text{ T}$ क्षेत्र से $30^\circ$ कोण पर हो, तो बल आघूर्ण निकालें।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. चुंबकीय आघूर्ण:</strong> $m = NIA = 800 \times 3.0 \times 2.5\times 10^{-4} = \mathbf{0.60\text{ J T}^{-1}}$<br>
+            <strong>2. बल आघूर्ण:</strong> $\tau = mB\sin 30^\circ = 0.60 \times 0.25 \times 0.5 = \mathbf{0.075\text{ N}\cdot\text{m}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3 (NCERT Ex 5.9): एक छोटे छड़ चुंबक का चुंबकीय आघूर्ण $0.48\text{ J T}^{-1}$ है। चुंबक के केंद्र से $10\text{ cm}$ दूरी पर (a) अक्षीय स्थिति व (b) निरक्षीय स्थिति में चुंबकीय क्षेत्र का परिमाण व दिशा ज्ञात करें।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>दिया है:</strong> $m = 0.48\text{ J/T}$, $r = 0.1\text{ m} \Rightarrow r^3 = 10^{-3}\text{ m}^3$, $\frac{\mu_0}{4\pi} = 10^{-7}$<br>
+            (a) <strong>अक्षीय:</strong> $B_{\text{ax}} = 10^{-7} \times \frac{2 \times 0.48}{10^{-3}} = \mathbf{0.96 \times 10^{-4}\text{ T} = 0.96\text{ G}}$ (S → N दिशा में)<br>
+            (b) <strong>निरक्षीय:</strong> $B_{\text{eq}} = \frac{1}{2} B_{\text{ax}} = \mathbf{0.48 \times 10^{-4}\text{ T} = 0.48\text{ G}}$ (N → S दिशा में) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4 (Bihar Board VVI): किसी स्थान पर पृथ्वी के चुंबकीय क्षेत्र का क्षैतिज घटक $B_H = 0.35\text{ G}$ तथा नमन कोण $\delta = 30^\circ$ है। उस स्थान पर कुल चुंबकीय क्षेत्र $B$ व ऊर्ध्वाधर घटक $B_V$ ज्ञात करें।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. कुल क्षेत्र:</strong> $B_H = B\cos 30^\circ \Rightarrow B = \frac{0.35}{\sqrt{3}/2} = \frac{0.70}{1.732} \approx \mathbf{0.404\text{ G}}$<br>
+            <strong>2. ऊर्ध्वाधर घटक:</strong> $B_V = B_H\tan 30^\circ = \frac{0.35}{1.732} \approx \mathbf{0.202\text{ G}}$ (या $B\sin 30^\circ = 0.202\text{ G}$) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5 (NCERT Example 5.10 — VVI): एक परिनालिका के क्रोड की आपेक्षिक पारगम्यता $\mu_r = 400$ है। यदि $n = 1000\text{ फेरे/m}$ व $I = 2\text{ A}$ हो, तो (a) $H$, (b) $M$, तथा (c) $B$ की गणना करें।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (a) $H = nI = 1000 \times 2 = \mathbf{2 \times 10^3\text{ A m}^{-1}}$<br>
+            (b) $\chi = \mu_r - 1 = 399$; $M = \chi H = 399 \times 2000 \approx \mathbf{8.0 \times 10^5\text{ A m}^{-1}}$<br>
+            (c) $B = \mu_r \mu_0 H = 400 \times (4\pi\times 10^{-7}) \times 2000 \approx \mathbf{1.0\text{ T}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6 (NEET PYQ — Cut Magnet &amp; Curie): (a) $T = 4\text{ s}$ आवर्तकाल वाले पतले छड़ चुंबक को लंबाई के लंबवत दो बराबर टुकड़ों में काटने पर प्रत्येक टुकड़े का नया आवर्तकाल क्या होगा? (b) $27^\circ\text{C}$ पर अनुचुंबकीय की प्रवृत्ति $1.2\times 10^{-4}$ है, $327^\circ\text{C}$ पर क्या होगी?</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (a) ⊥ काटने पर $M' = M/2$, $L' = L/2 \Rightarrow I' = \frac{1}{12}(M/2)(L/2)^2 = I/8$, और $m' = m/2$।<br>
+            $T' = 2\pi\sqrt{\frac{I/8}{(m/2)B}} = \frac{1}{2}T = \mathbf{2\text{ s}}$ (सूत्र: $T' = T/n$)!<br>
+            (b) केल्विन में: $T_1 = 300\text{ K}$, $T_2 = 600\text{ K}$। क्यूरी नियम से $\chi_2 = \chi_1(T_1/T_2) = 1.2\times 10^{-4} \times (300/600) = \mathbf{0.6 \times 10^{-4}}$ ✅
+          </div>
+        </div>
+      </div>
+      <div class="visual-notes-box" data-vn-slide="7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark प्रमाण व महत्वपूर्ण Viva Q&amp;A</h2>
+        <div class="en-sub">Dia-Para-Ferro 5-Mark • Bar Magnet as Solenoid • Gauss's Law • Soft Iron vs Steel • Earth's Elements • Cutting/Bending Rules</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(8, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(8, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1 [Bihar Board 5-Mark Most VVI]: प्रतिचुंबकीय (Diamagnetic), अनुचुंबकीय (Paramagnetic) तथा लौहचुंबकीय (Ferromagnetic) पदार्थों में 5 प्रमुख अंतर लिखिए और प्रत्येक के 2–2 उदाहरण दीजिए।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. प्रवृत्ति ($\chi$):</strong> Dia: अल्प ऋणात्मक ($&lt;0$); Para: अल्प धनात्मक ($&gt;0$); Ferro: अति उच्च धनात्मक ($\gg 1$)।<br>
+            <strong>2. पारगम्यता ($\mu_r$):</strong> Dia: $&lt;1$; Para: $&gt;1$; Ferro: $\gg 1$।<br>
+            <strong>3. असमान क्षेत्र:</strong> Dia प्रबल→दुर्बल भागता है; Para दुर्बल→प्रबल धीमे; Ferro प्रबल की ओर तेज़ी से खिंचता है।<br>
+            <strong>4. ताप प्रभाव:</strong> Dia स्वतंत्र; Para में $\chi \propto 1/T$; Ferro में $T &gt; T_c$ पर अनुचुंबकीय हो जाता है।<br>
+            <strong>5. उदाहरण:</strong> Dia (Bi, Cu, $\text{H}_2\text{O}$), Para (Al, Na, $\text{O}_2$), Ferro (Fe, Ni, Co)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2 [5-Mark VVI]: सिद्ध कीजिए कि धारावाही परिनालिका एक छड़ चुंबक की भाँति व्यवहार करती है तथा अक्षीय बिंदु पर $B = \frac{\mu_0}{4\pi}\frac{2m}{r^3}$ व्युत्पन्न करें।</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            लंबाई $2l$, त्रिज्या $a$, फेरे घनत्व $n$ व धारा $I$ वाली परिनालिका में केंद्र से $x$ दूरी पर $dx$ मोटाई का वलय लें (फेरे $n\,dx$)।<br>
+            दूर बिंदु $r \gg a, l$ पर इस वलय का क्षेत्र: $dB = \frac{\mu_0 n\,dx\, I a^2}{2[(r-x)^2+a^2]^{3/2}} \approx \frac{\mu_0 n I a^2}{2 r^3} dx$।<br>
+            $-l$ से $+l$ तक समाकलन करने पर: $B = \frac{\mu_0 n I a^2 (2l)}{2 r^3} = \frac{\mu_0}{4\pi}\frac{2(n\cdot 2l \cdot I \cdot \pi a^2)}{r^3} = \mathbf{\frac{\mu_0}{4\pi}\frac{2m}{r^3}}$ (जहाँ $m = NIA$) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3 [Board 3-Mark VVI]: चुंबकत्व में गाउस का नियम लिखिए। यह स्थिरवैद्युतिकी के गाउस नियम से किस प्रकार भिन्न है और इससे क्या महत्वपूर्ण निष्कर्ष निकलता है?</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>नियम:</strong> किसी भी बंद पृष्ठ से गुजरने वाला कुल चुंबकीय फ्लक्स सदैव शून्य होता है: $\oint \vec{B}\cdot d\vec{S} = 0$।<br>
+            <strong>अंतर:</strong> विद्युत गाउस नियम में $\oint\vec{E}\cdot d\vec{S} = q_{\text{in}}/\varepsilon_0$ शून्य से भिन्न हो सकता है क्योंकि एकल आवेश संभव है, जबकि चुंबकत्व में कभी नहीं।<br>
+            <strong>निष्कर्ष:</strong> विलगित एकल चुंबकीय ध्रुव (Monopole) का अस्तित्व नहीं है; चुंबकीय क्षेत्र रेखाएँ सदैव बंद लूप बनाती हैं।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4 [Board 5-Mark VVI]: शैथिल्य वक्र ($B$–$H$ लूप) क्या है? धारणशीलता और निग्राहिता को परिभाषित कीजिए तथा बताइए कि नर्म लोहा ट्रांसफ़ॉर्मर क्रोड के लिए व स्टील स्थायी चुंबक के लिए क्यों चुना जाता है?</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>शैथिल्य:</strong> $B$ का $H$ से पीछे रह जाना। $H=0$ पर बचा $B$ = <strong>धारणशीलता</strong>; $B=0$ करने हेतु आवश्यक विपरीत $H$ = <strong>निग्राहिता</strong>।<br>
+            • <strong>ट्रांसफ़ॉर्मर क्रोड (नर्म लोहा):</strong> संकीर्ण लूप ⇒ कम क्षेत्रफल ⇒ 50 Hz AC में प्रति चक्र ऊष्मा हानि न्यूनतम + उच्च $\mu_r$।<br>
+            • <strong>स्थायी चुंबक (स्टील/अलनिको):</strong> उच्च धारणशीलता + अति उच्च निग्राहिता (चौड़ा लूप) ⇒ बाह्य क्षेत्र या झटके से चुंबकत्व नष्ट नहीं होता।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5 [Board Viva VVI]: पृथ्वी के चुंबकीय ध्रुवों तथा चुंबकीय विषुवत वृत्त पर (a) एक सामान्य क्षैतिज कंपास सुई और (b) एक नति सुई (Dip Needle) कैसा व्यवहार करेगी?</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>(a) चुंबकीय ध्रुवों ($\delta = 90^\circ, B_H = 0$) पर:</strong> क्षैतिज कंपास सुई पर कोई क्षैतिज बल आघूर्ण नहीं लगता, अतः वह <strong>किसी भी दिशा में रुक सकती है</strong>; जबकि ऊर्ध्वाधर तल में घूमने वाली नति सुई ठीक <strong>ऊर्ध्वाधर ($90^\circ$)</strong> खड़ी हो जाएगी।<br>
+            <strong>(b) चुंबकीय विषुवत ($\delta = 0^\circ, B_V = 0$) पर:</strong> कंपास सुई स्पष्ट N–S दिशा दिखाती है और नति सुई ठीक <strong>क्षैतिज ($0^\circ$)</strong> रहती है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6 [NEET/Board Conceptual]: एक छड़ चुंबक के केंद्र पर $B$ शून्य क्यों प्रतीत होता है, जबकि भीतर क्षेत्र रेखाएँ मौजूद हैं? और क्या चुंबकीय क्षेत्र रेखाएँ किसी बंद पृष्ठ से केवल बाहर निकल सकती हैं?</div>
+          <button class="qa-toggle" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            • छड़ चुंबक की बाहरी सतह के मध्य में लौह चूर्ण नहीं चिपकता क्योंकि क्षेत्र रेखाएँ चुंबक के <strong>भीतर से S → N</strong> समांतर गुजरती हैं और बाहर केवल ध्रुवों पर सघनता से निकलती/प्रवेश करती हैं (भीतर क्षेत्र शून्य नहीं, बल्कि प्रबल होता है!)।<br>
+            • नहीं! गाउस नियम ($\oint\vec{B}\cdot d\vec{S} = 0$) के अनुसार किसी बंद पृष्ठ से रेखाएँ केवल बाहर नहीं निकल सकतीं — जितनी बाहर जाएँगी, उतनी ही वापस प्रवेश करेंगी।
+          </div>
+        </div>
+      </div>
+      <div class="visual-notes-box" data-vn-slide="8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ — चुंबकत्व एवं द्रव्य (Bihar Board 12th + NEET 10 MCQs)</h2>
+        <div class="en-sub">Poll Mode + Countdown Timer Supported • Live Stars Ready</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 10 लॉक है</h3></div>
+    <div class="slide-body">
+      <div id="c12Ch5Quiz"></div>
+      <div class="visual-notes-box" data-vn-slide="9"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nbtn" id="prevBtn" onclick="changeSlide(-1)">⬅ पिछला</button>
+  <div class="pill-bar" id="pillBar"></div>
+  <button class="nbtn" id="nextBtn" onclick="changeSlide(1)">अगला ➡</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch5_matter_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 उत्तर छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleSol(btn) {
+    const sol = btn.nextElementSibling;
+    if (!sol) return;
+    const op = sol.classList.toggle('open');
+    btn.textContent = op ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+  }
+  function toggleAllQa(slideIdx, open) {
+    const sec = document.querySelector(`section.slide[data-slide="${slideIdx}"]`);
+    if (!sec) return;
+    sec.querySelectorAll('.qa-sol').forEach(s => s.classList.toggle('open', open));
+    sec.querySelectorAll('.qa-toggle').forEach(b => b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें');
+  }
+
+  let audioCtx = null;
+  function playCh5Sfx(type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'snap') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(140, now + 0.12);
+        g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.start(now); o.stop(now + 0.14);
+      } else if (type === 'tick') {
+        o.type = 'sine'; o.frequency.setValueAtTime(760, now);
+        g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        o.start(now); o.stop(now + 0.06);
+      } else if (type === 'drop') {
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(75, now + 0.22);
+        g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.start(now); o.stop(now + 0.24);
+      }
+    } catch (e) {}
+  }
+
+  function prepCanvas(id) {
+    const c = document.getElementById(id);
+    if (!c) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 500, h = parseInt(c.getAttribute('height') || '270', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.4) {
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== LAB 1: BAR MAGNET vs EQUIVALENT SOLENOID & CUT/BEND =====================
+  let p1Mode = 'equiv', p1Cut = 'trans', p1Fil = false, p1T = 0;
+  function setP1Mode(m) {
+    p1Mode = m;
+    document.getElementById('p1m_eq').classList.toggle('active', m === 'equiv');
+    document.getElementById('p1m_cut').classList.toggle('active', m === 'cut');
+    document.getElementById('p1EqCtrl').style.display = m === 'equiv' ? '' : 'none';
+    document.getElementById('p1CutCtrl').style.display = m === 'cut' ? '' : 'none';
+    drawP1();
+  }
+  function setP1Cut(c) {
+    p1Cut = c;
+    ['trans', 'long', 'L', 'semi'].forEach(k => document.getElementById('p1c_' + k).classList.toggle('active', k === c));
+    document.getElementById('p1Prog').value = 100;
+    playCh5Sfx('snap');
+    drawP1();
+  }
+  function drawP1() {
+    const p = prepCanvas('c5p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    if (p1Mode === 'equiv') {
+      const m = parseFloat(document.getElementById('p1M').value);
+      const rCm = parseFloat(document.getElementById('p1R').value);
+      document.getElementById('p1MV').textContent = m.toFixed(1);
+      document.getElementById('p1RV').textContent = rCm + ' cm';
+      const r = rCm / 100;
+      const Bax = 1e-7 * (2 * m) / (r * r * r) * 1e4; // Gauss
+      const Beq = Bax / 2;
+
+      const drawDipolePanel = (cx, cy, isSol) => {
+        // Magnetic field loops
+        [28, 48, 70].forEach((ry, idx) => {
+          ctx.strokeStyle = `rgba(56,189,248,${0.85 - idx * 0.2})`;
+          ctx.lineWidth = 1.9 - idx * 0.25;
+          ctx.beginPath(); ctx.ellipse(cx, cy - ry * 0.72, 54 + idx * 14, ry * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy + ry * 0.72, 54 + idx * 14, ry * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+          // Moving field pulse dot
+          const ph = (p1T * 1.4 + idx * 0.33) % 1;
+          const ang = ph * Math.PI * 2;
+          const dx = cx + (54 + idx * 14) * Math.cos(ang);
+          const dy = cy - ry * 0.72 + ry * 0.72 * Math.sin(ang);
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(dx, dy, 2.5, 0, Math.PI * 2); ctx.fill();
+        });
+        if (p1Fil) {
+          ctx.fillStyle = 'rgba(226,232,240,0.45)';
+          for (let i = 0; i < 42; i++) {
+            const a = i * 0.9, rr = 38 + (i % 5) * 15;
+            ctx.fillRect(cx + Math.cos(a) * rr * 1.2, cy + Math.sin(a) * rr * 0.9, 4, 1.5);
+          }
+        }
+        if (!isSol) {
+          // 3D Bar magnet
+          const gS = ctx.createLinearGradient(cx - 48, cy - 14, cx - 48, cy + 14);
+          gS.addColorStop(0, '#3b82f6'); gS.addColorStop(1, '#1d4ed8');
+          ctx.fillStyle = gS; ctx.fillRect(cx - 48, cy - 14, 48, 28);
+          const gN = ctx.createLinearGradient(cx, cy - 14, cx, cy + 14);
+          gN.addColorStop(0, '#ef4444'); gN.addColorStop(1, '#b91c1c');
+          ctx.fillStyle = gN; ctx.fillRect(cx, cy - 14, 48, 28);
+          ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2; ctx.strokeRect(cx - 48, cy - 14, 96, 28);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+          ctx.fillText('S', cx - 24, cy + 5); ctx.fillText('N', cx + 24, cy + 5);
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Plus Jakarta Sans';
+          ctx.fillText('Bar Magnet (m = qₘ·2l)', cx, 22);
+        } else {
+          // 3D Copper Solenoid
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 48, cy - 13, 96, 26);
+          for (let k = -44; k <= 44; k += 8) {
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.ellipse(cx + k, cy, 4, 15, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+          ctx.fillText('Equivalent Solenoid (m = NIA)', cx, 22);
+          ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('S-Face', cx - 48, cy + 28);
+          ctx.fillStyle = '#fca5a5'; ctx.fillText('N-Face', cx + 48, cy + 28);
+        }
+      };
+
+      drawDipolePanel(w * 0.27, h * 0.54, false);
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(w * 0.52, 16); ctx.lineTo(w * 0.52, h - 16); ctx.stroke(); ctx.setLineDash([]);
+      drawDipolePanel(w * 0.75, h * 0.54, true);
+
+      // Axial & Equatorial probe markers on Left panel
+      const pr = 56 + (rCm - 10) * 1.4;
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(w * 0.27 + Math.min(pr, w * 0.22), h * 0.54, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 10px Plus Jakarta Sans'; ctx.fillText('P_ax', w * 0.27 + Math.min(pr, w * 0.22), h * 0.54 - 10);
+      ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(w * 0.27, h * 0.54 - Math.min(pr * 0.85, 88), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText('P_eq', w * 0.27 + 16, h * 0.54 - Math.min(pr * 0.85, 88) + 4);
+
+      document.getElementById('p1Out').innerHTML =
+        `<span><b>B_axial</b> = ${Bax.toFixed(2)} G</span><span><b>B_eq</b> = ${Beq.toFixed(2)} G</span><span><b>अनुपात:</b> B_ax : B_eq = 2 : 1 ✅</span>`;
+    } else {
+      const prog = parseFloat(document.getElementById('p1Prog').value) / 100;
+      document.getElementById('p1ProgV').textContent = Math.round(prog * 100) + '%';
+      const cx = w / 2, cy = h / 2 + 8;
+      let formulaTxt = '', qTxt = '', lTxt = '', mTxt = '';
+      if (p1Cut === 'trans') {
+        const gap = prog * 34;
+        const drawHalf = (x0) => {
+          ctx.fillStyle = '#2563eb'; ctx.fillRect(x0, cy - 18, 42, 36);
+          ctx.fillStyle = '#dc2626'; ctx.fillRect(x0 + 42, cy - 18, 42, 36);
+          ctx.strokeStyle = '#fff'; ctx.strokeRect(x0, cy - 18, 84, 36);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+          ctx.fillText('S', x0 + 21, cy + 5); ctx.fillText('N', x0 + 63, cy + 5);
+        };
+        drawHalf(cx - 84 - gap); drawHalf(cx + gap);
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('✂️ Transverse Cut (लंबाई के लंबवत) — नए N–S ध्रुव स्वतः बन गए!', cx, 28);
+        qTxt = 'qₘ वही'; lTxt = 'L / 2'; mTxt = 'm / 2'; formulaTxt = 'T\' = T / 2';
+      } else if (p1Cut === 'long') {
+        const gap = prog * 24;
+        const drawStrip = (y0) => {
+          ctx.fillStyle = '#2563eb'; ctx.fillRect(cx - 95, y0, 95, 22);
+          ctx.fillStyle = '#dc2626'; ctx.fillRect(cx, y0, 95, 22);
+          ctx.strokeStyle = '#fff'; ctx.strokeRect(cx - 95, y0, 190, 22);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+          ctx.fillText('S', cx - 48, y0 + 16); ctx.fillText('N', cx + 48, y0 + 16);
+        };
+        drawStrip(cy - 22 - gap); drawStrip(cy + gap);
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('✂️ Longitudinal Cut (लंबाई के समांतर) — क्षेत्रफल आधा ⇒ qₘ आधा!', cx, 28);
+        qTxt = 'qₘ / 2'; lTxt = 'L वही'; mTxt = 'm / 2'; formulaTxt = 'T\' = T (अपरिवर्तित!)';
+      } else if (p1Cut === 'L') {
+        const ang = prog * Math.PI / 2;
+        const len = 85;
+        ctx.save(); ctx.translate(cx - 25, cy + 35);
+        // Horizontal leg (S half)
+        ctx.fillStyle = '#2563eb'; ctx.fillRect(0, -12, len, 24);
+        ctx.strokeStyle = '#fff'; ctx.strokeRect(0, -12, len, 24);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('S', len - 14, 5);
+        // Rotating leg (N half)
+        ctx.rotate(-ang);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(-len, -12, len, 24);
+        ctx.strokeStyle = '#fff'; ctx.strokeRect(-len, -12, len, 24);
+        ctx.fillStyle = '#fff'; ctx.fillText('N', -len + 14, 5);
+        ctx.restore();
+        const sx = cx - 25 + len, sy = cy + 35;
+        const nx = cx - 25 - len * Math.cos(ang), ny = cy + 35 - len * Math.sin(ang);
+        drawArrow(ctx, sx, sy, nx, ny, '#22c55e', 2.6);
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('📐 90° L-आकार मोड़: नई दूरी d = L/√2 ⇒ m\' = m / √2', cx, 28);
+        qTxt = 'qₘ वही'; lTxt = 'L / √2'; mTxt = '0.707 m'; formulaTxt = 'm\' = m / √2';
+      } else {
+        const R = 72;
+        ctx.lineWidth = 22; ctx.lineCap = 'butt';
+        const sweep = 0.05 + prog * (Math.PI - 0.05);
+        if (prog < 0.08) {
+          ctx.fillStyle = '#2563eb'; ctx.fillRect(cx - 100, cy - 11, 100, 22);
+          ctx.fillStyle = '#dc2626'; ctx.fillRect(cx, cy - 11, 100, 22);
+        } else {
+          const arcR = 112 / (sweep / Math.PI * 1.55 + 0.5);
+          ctx.strokeStyle = '#2563eb';
+          ctx.beginPath(); ctx.arc(cx, cy + 40, arcR, Math.PI, Math.PI + sweep / 2); ctx.stroke();
+          ctx.strokeStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(cx, cy + 40, arcR, Math.PI + sweep / 2, Math.PI + sweep); ctx.stroke();
+          const x1 = cx - arcR, y1 = cy + 40;
+          const x2 = cx + arcR * Math.cos(Math.PI + sweep), y2 = cy + 40 + arcR * Math.sin(Math.PI + sweep);
+          drawArrow(ctx, x1, y1, x2, y2, '#22c55e', 2.8);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+          ctx.fillText('S', x1, y1 + 22); ctx.fillText('N', x2, y2 + 22);
+        }
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText('🌙 अर्धवृत्त मोड़: L = πR ⇒ नई ध्रुव दूरी 2R = 2L/π ⇒ m\' = 2m/π!', cx, 28);
+        qTxt = 'qₘ वही'; lTxt = '2L / π'; mTxt = '0.637 m'; formulaTxt = 'm\' = 2m / π';
+      }
+      document.getElementById('p1Out').innerHTML =
+        `<span><b>ध्रुव सामर्थ्य:</b> ${qTxt}</span><span><b>प्रभावी लंबाई:</b> ${lTxt}</span><span><b>नया आघूर्ण:</b> ${mTxt} (${formulaTxt})</span>`;
+    }
+  }
+
+  // ===================== LAB 2: DIPOLE IN UNIFORM FIELD + SHM + U(θ) WELL =====================
+  let p2Play = false, p2AngRad = 45 * Math.PI / 180, p2Omega = 0;
+  function setP2Ang(deg) {
+    p2Play = false; p2AngRad = deg * Math.PI / 180; p2Omega = 0;
+    document.getElementById('p2Th').value = deg;
+    document.getElementById('p2PlayBtn').textContent = '▶ Release SHM!';
+    drawP2();
+  }
+  function setP2Manual() {
+    p2Play = false; p2Omega = 0;
+    p2AngRad = parseFloat(document.getElementById('p2Th').value) * Math.PI / 180;
+    document.getElementById('p2PlayBtn').textContent = '▶ Release SHM!';
+    drawP2();
+  }
+  function toggleP2Play() {
+    p2Play = !p2Play;
+    if (p2Play && Math.abs(p2AngRad) < 0.04) p2AngRad = 50 * Math.PI / 180;
+    if (p2Play && Math.abs(p2AngRad - Math.PI) < 0.04) p2AngRad = 176 * Math.PI / 180;
+    document.getElementById('p2PlayBtn').textContent = p2Play ? '⏸ Pause' : '▶ Release SHM!';
+  }
+  function drawP2(dt = 0) {
+    const p = prepCanvas('c5p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const m = parseFloat(document.getElementById('p2M').value);
+    const B = parseFloat(document.getElementById('p2B').value);
+    document.getElementById('p2MV').textContent = m.toFixed(1);
+    document.getElementById('p2BV').textContent = B.toFixed(1) + ' T';
+
+    const I_mom = 0.08; // kg m^2
+    if (p2Play && dt > 0) {
+      const prevSign = Math.sign(p2AngRad);
+      const alpha = -(m * B / I_mom) * Math.sin(p2AngRad);
+      p2Omega = (p2Omega + alpha * dt) * 0.996;
+      p2AngRad += p2Omega * dt;
+      if (prevSign !== 0 && Math.sign(p2AngRad) !== prevSign && Math.abs(p2Omega) > 0.3) playCh5Sfx('tick');
+      const degClamped = Math.min(180, Math.round(Math.abs(p2AngRad * 180 / Math.PI) % 360));
+      document.getElementById('p2Th').value = degClamped;
+    }
+    const degDisp = (p2AngRad * 180 / Math.PI);
+    document.getElementById('p2ThV').textContent = Math.round(Math.abs(degDisp)) + '°';
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // Left 56%: Uniform B field + rotating 3D magnet
+    const lx = w * 0.28, ly = h * 0.54;
+    for (let y = 36; y <= h - 28; y += 34) {
+      drawArrow(ctx, 18, y, w * 0.53, y, 'rgba(56,189,248,0.38)', 1.8);
+    }
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'left';
+    ctx.fillText('Uniform B⃗ →', 20, 22);
+
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(-p2AngRad);
+    ctx.fillStyle = '#2563eb'; ctx.fillRect(-58, -13, 58, 26);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(0, -13, 58, 26);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.strokeRect(-58, -13, 116, 26);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('S', -30, 5); ctx.fillText('N', 30, 5);
+    drawArrow(ctx, -38, 0, 38, 0, '#fbbf24', 2.4);
+    ctx.restore();
+
+    // Force arrows on N and S poles
+    const nx = lx + 58 * Math.cos(p2AngRad), ny = ly - 58 * Math.sin(p2AngRad);
+    const sx = lx - 58 * Math.cos(p2AngRad), sy = ly + 58 * Math.sin(p2AngRad);
+    drawArrow(ctx, nx, ny, nx + 34, ny, '#22c55e', 2.2);
+    drawArrow(ctx, sx, sy, sx - 34, sy, '#f472b6', 2.2);
+
+    // Pivot
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2); ctx.fill();
+
+    // Right 44%: Potential Energy U(θ) = -mB cos θ curve
+    const gx = w * 0.60, gw = w * 0.36, gy = h * 0.54, gh = 82;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx + gw / 2, gy - gh - 8); ctx.lineTo(gx + gw / 2, gy + gh + 10); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('Potential Well U(θ) = −mB cosθ', gx + gw / 2, 22);
+    ctx.font = '10px Plus Jakarta Sans'; ctx.fillStyle = '#94a3b8';
+    ctx.fillText('−180°', gx + 10, gy + 14); ctx.fillText('0° (Stable)', gx + gw / 2, gy + gh + 22); ctx.fillText('+180°', gx + gw - 12, gy + 14);
+
+    ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const a = -Math.PI + (i / 60) * 2 * Math.PI;
+      const px = gx + (i / 60) * gw;
+      const py = gy + Math.cos(a) * gh * 0.85;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const aNorm = ((p2AngRad + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    const bx = gx + ((aNorm + Math.PI) / (2 * Math.PI)) * gw;
+    const by = gy + Math.cos(aNorm) * gh * 0.85;
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    const tau = Math.abs(m * B * Math.sin(p2AngRad));
+    const U = -m * B * Math.cos(p2AngRad);
+    const T_shm = 2 * Math.PI * Math.sqrt(I_mom / (m * B));
+    document.getElementById('p2Out').innerHTML =
+      `<span><b>τ</b> = ${tau.toFixed(3)} N·m</span><span><b>U</b> = ${U >= 0 ? '+' : ''}${U.toFixed(3)} J</span><span><b>SHM T</b> = ${T_shm.toFixed(2)} s</span>`;
+  }
+
+  // ===================== LAB 3: EARTH DIP CIRCLE & GAUSS MONOPOLE =====================
+  let p3Mode = 'earth';
+  function setP3Mode(m) {
+    p3Mode = m;
+    document.getElementById('p3m_earth').classList.toggle('active', m === 'earth');
+    document.getElementById('p3m_gauss').classList.toggle('active', m === 'gauss');
+    document.getElementById('p3EarthCtrl').style.display = m === 'earth' ? '' : 'none';
+    document.getElementById('p3GaussCtrl').style.display = m === 'gauss' ? '' : 'none';
+    drawP3();
+  }
+  function setP3Lat(v) { document.getElementById('p3Lat').value = v; drawP3(); }
+  function drawP3() {
+    const p = prepCanvas('c5p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    if (p3Mode === 'earth') {
+      const lat = parseFloat(document.getElementById('p3Lat').value);
+      document.getElementById('p3LatV').textContent = Math.abs(lat) + (lat >= 0 ? '°N' : '°S');
+      const latRad = lat * Math.PI / 180;
+      const dipRad = Math.atan(2 * Math.tan(latRad)); // tan δ = 2 tan λ
+      const dipDeg = dipRad * 180 / Math.PI;
+      const B_tot = 0.31 * Math.sqrt(1 + 3 * Math.sin(latRad) * Math.sin(latRad)); // Gauss
+      const BH = B_tot * Math.cos(dipRad);
+      const BV = B_tot * Math.sin(dipRad);
+
+      // Left: 3D Earth with dipole field
+      const ex = w * 0.28, ey = h * 0.54, er = 68;
+      // Outer field loops
+      [96, 122].forEach((rr, i) => {
+        ctx.strokeStyle = `rgba(56,189,248,${0.55 - i * 0.18})`; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(ex - rr * 0.48, ey, rr * 0.48, rr * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(ex + rr * 0.48, ey, rr * 0.48, rr * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+      const eg = ctx.createRadialGradient(ex - 20, ey - 20, 10, ex, ey, er);
+      eg.addColorStop(0, '#38bdf8'); eg.addColorStop(0.55, '#1d4ed8'); eg.addColorStop(1, '#0f172a');
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 1.6; ctx.stroke();
+
+      // Internal bar magnet (S near North Pole, N near South Pole)
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(ex - 9, ey - 32, 18, 32);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(ex - 9, ey, 18, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('S_m', ex, ey - 13); ctx.fillText('N_m', ex, ey + 20);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText('Geo North', ex, ey - er - 8); ctx.fillText('Geo South', ex, ey + er + 14);
+
+      // Location marker on Earth
+      const mx = ex + er * Math.cos(latRad), my = ey - er * Math.sin(latRad);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(mx, my, 6, 0, Math.PI * 2); ctx.fill();
+
+      // Right: 3D Dip Circle & Vector Triangle
+      const dx = w * 0.74, dy = h * 0.54, dr = 68;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(dx - dr, dy); ctx.lineTo(dx + dr, dy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(dx, dy - dr); ctx.lineTo(dx, dy + dr); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Plus Jakarta Sans';
+      ctx.fillText('0° (Horiz)', dx + dr - 24, dy - 6); ctx.fillText('90°', dx + 14, dy + dr - 6);
+
+      // Dip needle tilted at dipRad
+      ctx.save(); ctx.translate(dx, dy); ctx.rotate(dipRad);
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(56, 0); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(-56, 0); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(dx, dy, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // BH & BV vectors
+      const vLen = 55;
+      drawArrow(ctx, dx, dy, dx + vLen * Math.cos(dipRad), dy, '#22c55e', 2.3);
+      drawArrow(ctx, dx + vLen * Math.cos(dipRad), dy, dx + vLen * Math.cos(dipRad), dy + vLen * Math.sin(dipRad), '#f472b6', 2.3);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Dip Circle: δ = ${dipDeg.toFixed(1)}°`, dx, 22);
+
+      document.getElementById('p3Out').innerHTML =
+        `<span><b>नमन कोण δ</b> = ${dipDeg.toFixed(1)}°</span><span><b>B_H</b> = ${BH.toFixed(2)} G</span><span><b>B_V</b> = ${Math.abs(BV).toFixed(2)} G</span><span><b>कुल B</b> = ${B_tot.toFixed(2)} G</span>`;
+    } else {
+      const gxOff = parseFloat(document.getElementById('p3Gx').value);
+      document.getElementById('p3GxV').textContent = Math.abs(gxOff) < 18 ? 'Center' : (gxOff > 0 ? 'N-Pole Only' : 'S-Pole Only');
+      const cx = w / 2, cy = h / 2 + 6;
+      // Closed field loops
+      [34, 58, 82].forEach(ry => {
+        ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(cx, cy - ry * 0.7, 92, ry * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cy + ry * 0.7, 92, ry * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(cx - 75, cy - 16, 75, 32);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(cx, cy - 16, 75, 32);
+      ctx.strokeStyle = '#fff'; ctx.strokeRect(cx - 75, cy - 16, 150, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('S', cx - 38, cy + 5); ctx.fillText('N', cx + 38, cy + 5);
+
+      // Translucent 3D Gaussian sphere
+      const sx = cx + gxOff;
+      const sg = ctx.createRadialGradient(sx - 18, cy - 18, 6, sx, cy, 62);
+      sg.addColorStop(0, 'rgba(192,132,252,0.34)'); sg.addColorStop(1, 'rgba(168,85,247,0.08)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, cy, 62, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText('Gaussian Surface: Lines IN (6) = Lines OUT (6) ⇒ ∮B⃗·dS⃗ = 0 ✅', cx, 24);
+      document.getElementById('p3Out').innerHTML =
+        `<span><b>प्रवेश फ्लक्स:</b> −6 Φ₀</span><span><b>निर्गत फ्लक्स:</b> +6 Φ₀</span><span><b>नेट फ्लक्स:</b> ∮B⃗·dS⃗ = 0 (No Monopole!)</span>`;
+    }
+  }
+
+  // ===================== LAB 4: SOLENOID CORE AMPLIFIER B = μ0(H + M) =====================
+  const P4_CORES = {
+    vac: { name: 'Vacuum (निर्वात)', chi: 0, col: '#1e293b', stroke: '#64748b' },
+    bi: { name: 'Bismuth (प्रतिचुंबकीय)', chi: -0.00016, col: '#1e3a8a', stroke: '#38bdf8' },
+    al: { name: 'Aluminium (अनुचुंबकीय)', chi: 0.000023, col: '#064e3b', stroke: '#34d399' },
+    fe: { name: 'Soft Iron (लौहचुंबकीय)', chi: 399, col: '#78350f', stroke: '#f59e0b' }
+  };
+  let p4Core = 'fe';
+  function setP4Core(k) {
+    p4Core = k;
+    ['vac', 'bi', 'al', 'fe'].forEach(x => document.getElementById('p4c_' + x).classList.toggle('active', x === k));
+    drawP4();
+  }
+  function drawP4() {
+    const p = prepCanvas('c5p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const I = parseFloat(document.getElementById('p4I').value);
+    const n = parseFloat(document.getElementById('p4N').value);
+    document.getElementById('p4IV').textContent = I.toFixed(1) + ' A';
+    document.getElementById('p4NV').textContent = n + '/m';
+    const c = P4_CORES[p4Core];
+    const mu0 = 4 * Math.PI * 1e-7;
+    const H = n * I;
+    const M = c.chi * H;
+    const mu_r = 1 + c.chi;
+    const B0 = mu0 * H;
+    const B = mu0 * (H + M);
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    // 3D Solenoid with core
+    const sx = w * 0.34, sy = h * 0.52;
+    ctx.fillStyle = c.col; ctx.fillRect(sx - 105, sy - 30, 210, 60);
+    ctx.strokeStyle = c.stroke; ctx.lineWidth = 2; ctx.strokeRect(sx - 105, sy - 30, 210, 60);
+
+    // Flux arrows inside core
+    const nLines = p4Core === 'fe' ? 7 : (p4Core === 'bi' ? 2 : 3);
+    for (let i = 0; i < nLines; i++) {
+      const yy = sy - 22 + (i / Math.max(1, nLines - 1)) * 44;
+      drawArrow(ctx, sx - 132, yy, sx + 132, yy, p4Core === 'fe' ? '#facc15' : '#38bdf8', p4Core === 'fe' ? 2.4 : 1.7);
+    }
+
+    // Copper coil turns
+    for (let x = -92; x <= 92; x += 14) {
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.ellipse(sx + x, sy, 6, 36, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+    }
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(`Core: ${c.name}  (μ_r = 1 + χ = ${mu_r.toFixed(c.chi > 1 ? 0 : 5)})`, sx, 24);
+
+    // Right Bar Meter: B0 vs B_total (log-scaled visual)
+    const bx = w * 0.72, by = h - 38;
+    const h0 = Math.min(130, 18 + Math.log10(1 + B0 * 1e4) * 32);
+    const hT = Math.min(185, 18 + Math.log10(1 + B * 1e4) * 42);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx, by - h0, 34, h0);
+    ctx.fillStyle = p4Core === 'fe' ? '#f59e0b' : (p4Core === 'bi' ? '#60a5fa' : '#22c55e');
+    ctx.fillRect(bx + 54, by - hT, 34, hT);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('B₀ (Air)', bx + 17, by + 16); ctx.fillText('B (Core)', bx + 71, by + 16);
+    ctx.fillStyle = '#fde047';
+    ctx.fillText((B0 * 1e3).toFixed(2) + ' mT', bx + 17, by - h0 - 6);
+    ctx.fillText(B >= 0.1 ? B.toFixed(2) + ' T' : (B * 1e3).toFixed(2) + ' mT', bx + 71, by - hT - 6);
+
+    document.getElementById('p4Out').innerHTML =
+      `<span><b>H = nI</b> = ${H.toFixed(0)} A/m</span><span><b>M = χH</b> = ${Math.abs(M) > 1000 ? (M / 1e5).toFixed(2) + '×10⁵' : M.toFixed(3)} A/m</span><span><b>B</b> = ${B >= 0.05 ? B.toFixed(3) + ' T' : (B * 1e3).toFixed(3) + ' mT'}</span>`;
+  }
+
+  // ===================== LAB 5: DIA / PARA / FERRO + 3D DOMAINS =====================
+  let p5Mode = 'field', p5Spec = 'ferro';
+  function setP5Mode(m) {
+    p5Mode = m;
+    document.getElementById('p5m_field').classList.toggle('active', m === 'field');
+    document.getElementById('p5m_dom').classList.toggle('active', m === 'domain');
+    document.getElementById('p5FieldCtrl').style.display = m === 'field' ? '' : 'none';
+    document.getElementById('p5DomCtrl').style.display = m === 'domain' ? '' : 'none';
+    drawP5();
+  }
+  function setP5Spec(s) {
+    p5Spec = s;
+    ['dia', 'sc', 'para', 'ferro'].forEach(k => document.getElementById('p5s_' + k).classList.toggle('active', k === s));
+    drawP5();
+  }
+  function drawP5() {
+    const p = prepCanvas('c5p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 'field') {
+      const cx = w / 2, cy = h / 2 + 8, r = 46;
+      const specMeta = {
+        dia: { lbl: 'Diamagnetic (Bi, Cu, Water) — Field Lines Slightly Expelled', col: '#3b82f6', bend: -18, chi: '−1.6×10⁻⁴', mur: '0.9998' },
+        sc: { lbl: 'Superconductor (Meissner Effect!) — 100% Expelled, B_in = 0', col: '#38bdf8', bend: -52, chi: '−1 (Perfect!)', mur: '0' },
+        para: { lbl: 'Paramagnetic (Al, Na, O₂) — Gently Drawn Inward', col: '#10b981', bend: 16, chi: '+2.3×10⁻⁵', mur: '1.00002' },
+        ferro: { lbl: 'Ferromagnetic (Fe, Ni, Co) — Strongly Concentrated Inside!', col: '#f59e0b', bend: 44, chi: '+1000 to 10⁵', mur: '≫ 1' }
+      }[p5Spec];
+
+      // N & S pole pieces
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(14, cy - 52, 34, 104);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(w - 48, cy - 52, 34, 104);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('N', 31, cy + 6); ctx.fillText('S', w - 31, cy + 6);
+
+      // Glowing 3D specimen sphere
+      const sg = ctx.createRadialGradient(cx - 14, cy - 14, 6, cx, cy, r);
+      sg.addColorStop(0, '#fff'); sg.addColorStop(0.25, specMeta.col); sg.addColorStop(1, '#0f172a');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = specMeta.col; ctx.lineWidth = 2; ctx.stroke();
+
+      // Magnetic field lines bending around or into specimen
+      for (let i = -4; i <= 4; i++) {
+        const y0 = cy + i * 22;
+        const sign = i === 0 ? 1 : Math.sign(i);
+        const distFactor = Math.max(0.15, 1 - Math.abs(i) * 0.17);
+        let yMid = y0;
+        if (p5Spec === 'sc') {
+          if (Math.abs(i) <= 2) yMid = cy + (i === 0 ? -1 : sign) * (r + 12 + Math.abs(i) * 14);
+          else yMid = y0 + sign * 12;
+        } else if (p5Spec === 'dia') {
+          yMid = y0 + (i === 0 ? 0 : sign * 14 * distFactor);
+        } else if (p5Spec === 'para') {
+          yMid = y0 - i * 4.5 * distFactor;
+        } else {
+          yMid = cy + i * 7.5; // pulled tightly inside!
+        }
+        ctx.strokeStyle = p5Spec === 'ferro' ? '#facc15' : '#38bdf8';
+        ctx.lineWidth = p5Spec === 'ferro' ? 2.2 : 1.8;
+        ctx.beginPath();
+        ctx.moveTo(52, y0);
+        ctx.bezierCurveTo(cx - 85, y0, cx - 55, yMid, cx, yMid);
+        ctx.bezierCurveTo(cx + 55, yMid, cx + 85, y0, w - 52, y0);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(specMeta.lbl, cx, 22);
+      document.getElementById('p5Out').innerHTML =
+        `<span><b>प्रवृत्ति χ:</b> ${specMeta.chi}</span><span><b>पारगम्यता μ_r:</b> ${specMeta.mur}</span><span><b>व्यवहार:</b> ${p5Spec === 'dia' || p5Spec === 'sc' ? 'प्रतिकर्षित (Repelled)' : 'आकर्षित (Attracted)'}</span>`;
+    } else {
+      const Hpct = parseFloat(document.getElementById('p5H').value);
+      const T = parseFloat(document.getElementById('p5T').value);
+      document.getElementById('p5HV').textContent = Hpct + '%';
+      document.getElementById('p5TV').textContent = T + ' K';
+      const aboveTc = T > 1043;
+      const align = aboveTc ? (Hpct / 100) * 0.14 : (Hpct / 100);
+
+      // Draw 3x5 domain grid
+      const cols = 5, rows = 3, cw = (w - 80) / cols, ch = (h - 76) / rows;
+      const baseAngles = [0.6, 2.3, -1.2, 1.8, -2.5, -0.8, 3.0, 1.1, -1.9, 0.4, 2.1, -0.5, 1.4, -2.2, 2.8];
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = 40 + c * cw, y = 44 + r * ch;
+          ctx.fillStyle = aboveTc ? 'rgba(239,68,68,0.16)' : `rgba(245,158,11,${0.12 + align * 0.22})`;
+          ctx.fillRect(x + 2, y + 2, cw - 4, ch - 4);
+          ctx.strokeStyle = aboveTc ? '#f87171' : '#f59e0b'; ctx.lineWidth = 1.4;
+          ctx.strokeRect(x + 2, y + 2, cw - 4, ch - 4);
+          const ang = baseAngles[idx] * (1 - align) + (aboveTc ? Math.sin(p1T * 6 + idx) * 0.7 : 0);
+          const cx = x + cw / 2, cy = y + ch / 2, len = 18;
+          drawArrow(ctx, cx - Math.cos(ang) * len, cy - Math.sin(ang) * len, cx + Math.cos(ang) * len, cy + Math.sin(ang) * len, aboveTc ? '#fca5a5' : '#fde047', 2.6);
+          idx++;
+        }
+      }
+      ctx.fillStyle = aboveTc ? '#f87171' : '#34d399'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(aboveTc ? '🔥 T > T_c (1043 K): डोमेन टूट गए! (Ferro → Paramagnetic)' : `🧲 3D Magnetic Domains Alignment: ${Math.round(align * 100)}% (External H⃗ →)`, w / 2, 24);
+      document.getElementById('p5Out').innerHTML =
+        `<span><b>अवस्था:</b> ${aboveTc ? 'Paramagnetic (डोमेन भंग)' : 'Ferromagnetic (डोमेन सक्रिय)'}</span><span><b>संरेखण:</b> ${Math.round(align * 100)}%</span><span><b>T_c (Fe):</b> 1043 K</span>`;
+    }
+  }
+
+  // ===================== LAB 6: B-H HYSTERESIS TRACER & CURIE FURNACE =====================
+  let p6Mode = 'hys', p6Mat = 'both', p6Metal = 'Fe', p6Play = true, p6PhAnim = 60, p6Dropped = false;
+  const P6_TC = { Fe: 1043, Ni: 631, Co: 1394 };
+  function setP6Mode(m) {
+    p6Mode = m;
+    document.getElementById('p6m_hys').classList.toggle('active', m === 'hys');
+    document.getElementById('p6m_curie').classList.toggle('active', m === 'curie');
+    document.getElementById('p6HysCtrl').style.display = m === 'hys' ? '' : 'none';
+    document.getElementById('p6CurieCtrl').style.display = m === 'curie' ? '' : 'none';
+    drawP6();
+  }
+  function setP6Mat(m) {
+    p6Mat = m;
+    ['soft', 'steel', 'both'].forEach(k => document.getElementById('p6s_' + k).classList.toggle('active', k === m));
+    drawP6();
+  }
+  function setP6Metal(m) {
+    p6Metal = m; p6Dropped = false;
+    ['fe', 'ni', 'co'].forEach(k => document.getElementById('p6f_' + k).classList.toggle('active', k === m.toLowerCase()));
+    drawP6();
+  }
+  function drawP6() {
+    const p = prepCanvas('c5p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+
+    if (p6Mode === 'hys') {
+      const phDeg = parseFloat(document.getElementById('p6Ph').value);
+      document.getElementById('p6PhV').textContent = Math.round(phDeg) + '°';
+      const cx = w / 2, cy = h / 2 + 8, sx = w * 0.37, sy = h * 0.37;
+
+      // Axes
+      drawArrow(ctx, cx - sx - 18, cy, cx + sx + 18, cy, '#64748b', 1.5);
+      drawArrow(ctx, cx, cy + sy + 14, cx, cy - sy - 16, '#64748b', 1.5);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('H (A/m) →', cx + sx + 4, cy + 16); ctx.fillText('B (T) ↑', cx + 26, cy - sy - 4);
+
+      const traceLoop = (hc, br, bMax, col, fillCol) => {
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const a = (i / 180) * Math.PI * 2;
+          const Hn = Math.cos(a);
+          const Bn = bMax * Math.tanh(2.6 * (Hn + hc * Math.sin(a)));
+          const px = cx + Hn * sx, py = cy - Bn * sy;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fillCol; ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.stroke();
+
+        // Live moving dot
+        const aDot = phDeg * Math.PI / 180;
+        const Hd = Math.cos(aDot), Bd = bMax * Math.tanh(2.6 * (Hd + hc * Math.sin(aDot)));
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx + Hd * sx, cy - Bd * sy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+      };
+
+      if (p6Mat === 'steel' || p6Mat === 'both') traceLoop(0.42, 0.72, 0.82, '#f59e0b', 'rgba(245,158,11,0.14)');
+      if (p6Mat === 'soft' || p6Mat === 'both') traceLoop(0.11, 0.92, 0.98, '#38bdf8', 'rgba(56,189,248,0.14)');
+
+      ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('● Soft Iron: संकीर्ण लूप (Low Loss — Transformer)', 14, 20);
+      ctx.fillStyle = '#f59e0b'; ctx.fillText('● Steel: चौड़ा लूप (High Coercivity — Permanent Magnet)', 14, 36);
+
+      document.getElementById('p6Out').innerHTML =
+        `<span><b>Soft Iron:</b> कम $H_c$, न्यूनतम ऊर्जा ह्रास</span><span><b>Steel:</b> उच्च $H_c$ व $B_r$ (स्थायी चुंबक)</span>`;
+    } else {
+      const T = parseFloat(document.getElementById('p6Temp').value);
+      document.getElementById('p6TempV').textContent = T + ' K';
+      const Tc = P6_TC[p6Metal];
+      const melted = T >= Tc;
+      if (melted && !p6Dropped) { p6Dropped = true; playCh5Sfx('drop'); }
+      if (!melted) p6Dropped = false;
+
+      // Left: Glowing Furnace + Magnet holding/dropping nails
+      const fx = w * 0.28, fy = h * 0.42;
+      const heatGlow = Math.min(1, (T - 300) / 1100);
+      // Burner flames
+      ctx.fillStyle = `rgba(249,115,22,${0.25 + heatGlow * 0.7})`;
+      ctx.beginPath(); ctx.ellipse(fx, fy + 62, 46, 18, 0, 0, Math.PI * 2); ctx.fill();
+      // Metal bar
+      ctx.fillStyle = `rgb(${120 + Math.round(heatGlow * 135)}, ${80 + Math.round(heatGlow * 40)}, ${110 - Math.round(heatGlow * 80)})`;
+      ctx.fillRect(fx - 56, fy - 16, 112, 32);
+      ctx.strokeStyle = '#fff'; ctx.strokeRect(fx - 56, fy - 16, 112, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`${p6Metal} (${T} K)`, fx, fy + 5);
+
+      // Clinging or fallen iron nails
+      for (let i = -2; i <= 2; i++) {
+        const nx = fx + i * 18, ny = melted ? h - 22 : fy + 26;
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(nx - 2, ny, 4, 22);
+      }
+      ctx.fillStyle = melted ? '#f87171' : '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(melted ? '💥 T ≥ T_c: कीलें गिर गईं! (Paramagnetic)' : '🧲 T < T_c: कीलें चिपकी हैं! (Ferromagnetic)', fx, 24);
+
+      // Right: χ vs T Curie-Weiss graph
+      const gx = w * 0.57, gy = h - 34, gw = w * 0.37, gh = 185;
+      drawArrow(ctx, gx, gy, gx + gw, gy, '#64748b', 1.5);
+      drawArrow(ctx, gx, gy, gx, gy - gh, '#64748b', 1.5);
+      const tcX = gx + ((Tc - 200) / 1400) * gw;
+      ctx.strokeStyle = '#f87171'; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(tcX, gy); ctx.lineTo(tcX, gy - gh + 10); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#fca5a5'; ctx.font = '10px Plus Jakarta Sans'; ctx.fillText(`T_c=${Tc}K`, tcX, gy - gh + 6);
+
+      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let t = Tc + 25; t <= 1600; t += 15) {
+        const px = gx + ((t - 200) / 1400) * gw;
+        const py = gy - Math.min(gh - 18, 9500 / (t - Tc));
+        if (t === Tc + 25) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      const curX = gx + ((T - 200) / 1400) * gw;
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(curX, gy - (melted ? Math.min(gh - 18, 9500 / Math.max(25, T - Tc)) : gh - 25), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('Curie-Weiss: χ = C / (T − T_c)', gx + gw / 2, 24);
+
+      document.getElementById('p6Out').innerHTML =
+        `<span><b>धातु:</b> ${p6Metal} (T_c = ${Tc} K)</span><span><b>वर्तमान ताप:</b> ${T} K</span><span><b>अवस्था:</b> ${melted ? 'अनुचुंबकीय (Para!)' : 'लौहचुंबकीय (Ferro)'}</span>`;
+    }
+  }
+
+  // ===================== LAB 7 (SLIDE 8): VIBRATION MAGNETOMETER & CUT PERIOD =====================
+  let p8Mode = 'trans', p8T = 0;
+  function setP8Mode(m) {
+    p8Mode = m;
+    ['trans', 'long', 'sd'].forEach(k => document.getElementById('p8m_' + k).classList.toggle('active', k === m));
+    drawP8();
+  }
+  function drawP8() {
+    const p = prepCanvas('c5p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const n = parseInt(document.getElementById('p8N').value, 10);
+    const T0 = parseFloat(document.getElementById('p8T0').value);
+    document.getElementById('p8NV').textContent = 'n = ' + n;
+    document.getElementById('p8T0V').textContent = T0 + ' s';
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.56;
+
+    if (p8Mode === 'sd') {
+      const T1 = 3.0, T2 = 5.0; // Sum vs Diff demo
+      const ratio = (T2 * T2 + T1 * T1) / (T2 * T2 - T1 * T1);
+      const drawPair = (cx, lbl, same, Tper) => {
+        const ang = 0.42 * Math.sin(p8T * (2 * Math.PI / Tper) * 2.5);
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+        ctx.fillStyle = '#2563eb'; ctx.fillRect(-46, -20, 46, 16); ctx.fillStyle = '#dc2626'; ctx.fillRect(0, -20, 46, 16);
+        ctx.fillStyle = same ? '#2563eb' : '#dc2626'; ctx.fillRect(-46, 4, 46, 16);
+        ctx.fillStyle = same ? '#dc2626' : '#2563eb'; ctx.fillRect(0, 4, 46, 16);
+        ctx.restore();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, cx, 24);
+      };
+      drawPair(w * 0.27, 'Sum Position (m₁+m₂): T₁ = 3 s', true, T1);
+      drawPair(w * 0.73, 'Diff Position (m₁−m₂): T₂ = 5 s', false, T2);
+      document.getElementById('p8Out').innerHTML =
+        `<span><b>सूत्र:</b> m₁/m₂ = (T₂²+T₁²)/(T₂²−T₁²)</span><span><b>मान:</b> (25+9)/(25−9) = <b>${ratio.toFixed(2)}</b></span>`;
+    } else {
+      const Tnew = p8Mode === 'trans' ? T0 / n : T0;
+      const drawOsc = (cx, len, thick, Tper, lbl, col) => {
+        const ang = 0.45 * Math.sin(p8T * (2 * Math.PI / Tper) * 3.0);
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+        ctx.fillStyle = '#2563eb'; ctx.fillRect(-len / 2, -thick / 2, len / 2, thick);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(0, -thick / 2, len / 2, thick);
+        ctx.strokeStyle = '#fff'; ctx.strokeRect(-len / 2, -thick / 2, len, thick);
+        ctx.restore();
+        ctx.fillStyle = col; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, cx, 24);
+      };
+      drawOsc(w * 0.27, 108, 22, T0, `मूल चुंबक: T₀ = ${T0.toFixed(1)} s`, '#38bdf8');
+      drawOsc(w * 0.73, p8Mode === 'trans' ? 108 / n : 108, p8Mode === 'long' ? Math.max(7, 22 / n) : 22, Tnew,
+        `1/${n} टुकड़ा: T' = ${Tnew.toFixed(2)} s`, '#fde047');
+      document.getElementById('p8Out').innerHTML = p8Mode === 'trans'
+        ? `<span><b>⊥ कट:</b> I' = I/n³, m' = m/n</span><span><b>नया आवर्तकाल:</b> T' = T₀/n = <b>${Tnew.toFixed(2)} s</b></span>`
+        : `<span><b>∥ कट:</b> I' = I/n, m' = m/n</span><span><b>नया आवर्तकाल:</b> T' = T₀ = <b>${Tnew.toFixed(2)} s (अपरिवर्तित!)</b></span>`;
+    }
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    p1T += dt; p8T += dt;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0 && p1Mode === 'equiv') drawP1();
+    if (cs === 1 && p2Play) drawP2(dt);
+    if (cs === 4 && p5Mode === 'domain') drawP5();
+    if (cs === 5 && p6Mode === 'hys' && p6Play) {
+      p6PhAnim = (p6PhAnim + dt * 80) % 360;
+      document.getElementById('p6Ph').value = Math.round(p6PhAnim);
+      drawP6();
+    }
+    if (cs === 7) drawP8();
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch5QuizData = [
+    { q: "चुंबकीय द्विध्रुव आघूर्ण (Magnetic Dipole Moment m) का SI मात्रक है: [Bihar Board Most VVI]", opts: ["A·m", "A·m² (या J/T)", "Wb/m²", "T·m"], ans: 1, exp: "m = q_m·2l = NIA, अतः इसका SI मात्रक A·m² या J/T होता है।" },
+    { q: "चुंबकत्व के लिए गाउस का नियम (∮ B⃗·dS⃗ = 0) किस तथ्य को सिद्ध करता है? [Board VVI]", opts: ["चुंबकीय बल संरक्षी है", "एकल चुंबकीय ध्रुव (Monopole) का अस्तित्व नहीं है", "विद्युत आवेश संरक्षित है", "चुंबकीय क्षेत्र सदैव एकसमान है"], ans: 1, exp: "नेट फ्लक्स सदैव शून्य होने का अर्थ है कि चुंबकीय ध्रुव सदा N–S जोड़े में रहते हैं और क्षेत्र रेखाएँ बंद वक्र बनाती हैं।" },
+    { q: "अतिचालक (Superconductor — Meissner Effect) की चुंबकीय प्रवृत्ति χ तथा आपेक्षिक पारगम्यता μ_r क्रमशः होती हैं: [NEET Most VVI]", opts: ["χ = 0, μ_r = 1", "χ = −1, μ_r = 0", "χ = +1, μ_r = 2", "χ = ∞, μ_r = ∞"], ans: 1, exp: "अतिचालक पूर्ण प्रतिचुंबकीय होते हैं (B_in = 0), अतः μ_r = 0 तथा χ = μ_r − 1 = −1 होता है!" },
+    { q: "आपेक्षिक पारगम्यता (μ_r) तथा चुंबकीय प्रवृत्ति (χ) के बीच सही संबंध है: [Bihar Board Most VVI]", opts: ["μ_r = χ − 1", "μ_r = 1 − χ", "μ_r = 1 + χ", "μ_r = 1 / χ"], ans: 2, exp: "B = μ₀(H + M) = μ₀(1 + χ)H = μ₀μ_r H ⇒ μ_r = 1 + χ।" },
+    { q: "पृथ्वी के चुंबकीय विषुवत वृत्त (Equator) तथा चुंबकीय ध्रुवों (Poles) पर नमन कोण (δ) के मान क्रमशः होते हैं: [Bihar Board VVI]", opts: ["90° तथा 0°", "0° तथा 90°", "45° तथा 90°", "0° तथा 45°"], ans: 1, exp: "विषुवत पर नति सुई क्षैतिज (δ = 0°) तथा ध्रुवों पर ऊर्ध्वाधर (δ = 90°) होती है!" },
+    { q: "किस प्रकार के चुंबकीय पदार्थ की चुंबकीय प्रवृत्ति (χ) ताप (T) से स्वतंत्र होती है? [NEET/Board Trap]", opts: ["अनुचुंबकीय (Paramagnetic)", "लौहचुंबकीय (Ferromagnetic)", "प्रतिचुंबकीय (Diamagnetic)", "उपरोक्त सभी"], ans: 2, exp: "प्रतिचुंबकीय पदार्थों की प्रवृत्ति χ ताप पर निर्भर नहीं करती, जबकि अनुचुंबकीय क्यूरी नियम (χ ∝ 1/T) मानते हैं।" },
+    { q: "m चुंबकीय आघूर्ण वाले पतले छड़ चुंबक को मोड़कर अर्धवृत्त (Semicircle) बना दिया जाए, तो इसका नया चुंबकीय आघूर्ण होगा: [NEET VVI]", opts: ["m / 2", "m / π", "2m / π", "π m / 2"], ans: 2, exp: "L = πR ⇒ नई ध्रुव दूरी 2R = 2L/π, अतः m' = q_m(2L/π) = 2m/π!" },
+    { q: "क्यूरी ताप (T_c) से अधिक ताप पर गरम करने पर लौहचुंबकीय पदार्थ किसमें बदल जाता है? [Bihar Board VVI]", opts: ["प्रतिचुंबकीय (Diamagnetic)", "अनुचुंबकीय (Paramagnetic)", "अतिचालक (Superconductor)", "स्थायी चुंबक"], ans: 1, exp: "T > T_c पर ऊष्मीय विक्षोभ से डोमेन टूट जाते हैं और लौहचुंबकीय पदार्थ अनुचुंबकीय बन जाता है।" },
+    { q: "विद्युत चुंबक तथा ट्रांसफ़ॉर्मर के क्रोड बनाने के लिए नर्म लोहे (Soft Iron) का चयन किया जाता है क्योंकि इसकी: [Board Most VVI]", opts: ["पारगम्यता कम व निग्राहिता उच्च होती है", "पारगम्यता उच्च व शैथिल्य हानि (लूप क्षेत्रफल) न्यूनतम होती है", "धारणशीलता शून्य व प्रतिरोध अनंत होता है", "कीमत अधिक होती है"], ans: 1, exp: "नर्म लोहे का संकीर्ण B–H लूप 50 Hz AC में न्यूनतम ऊष्मा हानि देता है तथा उच्च μ_r प्रबल क्षेत्र बनाता है।" },
+    { q: "यदि किसी स्थान पर पृथ्वी के चुंबकीय क्षेत्र के क्षैतिज (B_H) और ऊर्ध्वाधर (B_V) घटक बराबर हों, तो नमन कोण (δ) होगा: [Bihar Board VVI]", opts: ["0°", "30°", "45°", "60°"], ans: 2, exp: "tan δ = B_V / B_H = 1 ⇒ δ = 45°!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawP1, 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(drawP3, 40);
+    if (idx === 3) setTimeout(drawP4, 40);
+    if (idx === 4) setTimeout(drawP5, 40);
+    if (idx === 5) setTimeout(drawP6, 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1();
+  drawP2(0);
+  drawP3();
+  drawP4();
+  drawP5();
+  drawP6();
+  drawP8();
+  buildQuiz('c12Ch5Quiz', c12Ch5QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

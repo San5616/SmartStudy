@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Ch 5: ध्वनि (Sound) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 62px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(56,189,248,0.12));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .speed-row { display: inline-flex; gap: 4px; align-items: center; }
+  .spd-btn {
+    padding: 3px 7px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .spd-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .ear-chips {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px;
+  }
+  .ear-chip {
+    padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--sub-bg); color: var(--text-soft); font-size: 0.74rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .ear-chip.active { background: var(--purple); color: #fff; border-color: transparent; }
+  .ear-info-pill {
+    margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+    background: rgba(139,92,246,0.14); border-left: 3px solid var(--purple);
+    font-size: 0.82rem; color: var(--text);
+  }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .drag-hint {
+    font-size: 0.72rem; color: var(--purple); font-weight: 700;
+    background: rgba(139,92,246,0.16); padding: 2px 8px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:#a855f7">🔊 ध्वनि (Sound — 3D Audio Lab)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: PRODUCTION & PROPAGATION OF SOUND ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: ध्वनि संचरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: ध्वनि का उत्पादन, संचरण, संपीडन–विरलन व अनुदैर्ध्य तरंग (Production &amp; Propagation)</h2>
+        <div class="en-sub">Vibration Produces Sound • Mechanical Longitudinal Wave • Compressions (C) &amp; Rarefactions (R) • Bell-Jar Vacuum Proof</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: कंपन ⇒ ध्वनि | यांत्रिक अनुदैर्ध्य तरंग | निर्वात में ध्वनि नहीं चलती! (C = उच्च दाब, R = निम्न दाब)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.1 ध्वनि का उत्पादन — कंपन (Vibration) ही ध्वनि का स्रोत है (स्वरित्र व वाद्य यंत्र)" data-subtopic-id="snd_1_1">
+            <span class="box-tag">🎵 ध्वनि कैसे उत्पन्न होती है? <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>ध्वनि (Sound)</strong> ऊर्जा का एक रूप है जो हमारे कानों में सुनने की संवेदना उत्पन्न करती है। यह सदैव किसी वस्तु के <strong>कंपन (Vibration)</strong> — अर्थात् अपनी माध्य स्थिति के इधर-उधर तेज़ गति — से उत्पन्न होती है (जैसे स्वरित्र द्विभुज, गिटार का तार, तबले की झिल्ली, मानव वाक्-तंतु)।</p>
+            <div class="en-block"><strong>Production of Sound:</strong> Sound is a form of mechanical energy produced whenever an object <strong>vibrates</strong> (moves rapidly to and fro about its mean position).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.2 संपीडन (Compression) व विरलन (Rarefaction) तथा बेल-जार निर्वात प्रयोग (माध्यम आवश्यक)" data-subtopic-id="snd_1_2">
+            <span class="box-tag">🌊 माध्यम में संचरण व बेल-जार प्रयोग (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>संपीडन (Compression, C):</strong> जब कंपित वस्तु आगे बढ़ती है, तो वायु कण पास-पास दब जाते हैं — <strong>उच्च दाब व उच्च घनत्व</strong> का क्षेत्र।</li>
+              <li><strong>विरलन (Rarefaction, R):</strong> जब वस्तु पीछे हटती है, तो वायु कण फैल जाते हैं — <strong>निम्न दाब व निम्न घनत्व</strong> का क्षेत्र।</li>
+              <li><strong>बेल-जार प्रयोग (Vacuum Proof):</strong> काँच के बेल-जार से वैक्यूम पंप द्वारा हवा निकालने पर घंटी का हथौड़ा टकराता दिखता है, पर <strong>आवाज़ बिल्कुल बंद</strong> हो जाती है — सिद्ध होता है कि <strong>ध्वनि को संचरण हेतु माध्यम (ठोस, द्रव या गैस) चाहिए; निर्वात में ध्वनि नहीं चलती!</strong></li>
+            </ul>
+            <div class="en-block"><strong>Propagation &amp; Bell-Jar:</strong> Vibrations create alternating high-pressure <strong>Compressions (C)</strong> and low-pressure <strong>Rarefactions (R)</strong>. Sound is a mechanical wave and <strong>cannot travel through vacuum</strong> (proved by the Bell-Jar experiment).</div>
+          </div>
+
+          <div class="box" data-subtopic="5.3 अनुदैर्ध्य तरंग (Longitudinal — ध्वनि) बनाम अनुप्रस्थ तरंग (Transverse — प्रकाश/डोरी) में अंतर" data-subtopic-id="snd_1_3">
+            <span class="box-tag">↔️ अनुदैर्ध्य बनाम अनुप्रस्थ तरंग (3-Mark Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>गुण</th><th>अनुदैर्ध्य तरंग (Longitudinal)</th><th>अनुप्रस्थ तरंग (Transverse)</th></tr>
+              <tr><td>कणों का कंपन</td><td>तरंग संचरण की दिशा के <strong>समांतर (∥)</strong></td><td>तरंग संचरण की दिशा के <strong>लंबवत (⊥)</strong></td></tr>
+              <tr><td>रूप</td><td>संपीडन (C) और विरलन (R)</td><td>शृंग (Crest) और गर्त (Trough)</td></tr>
+              <tr><td>उदाहरण</td><td><strong>ध्वनि तरंगें</strong>, स्लिंकी को आगे-पीछे धक्का</td><td>पानी की सतह की तरंगें, तनी डोरी, <strong>प्रकाश</strong></td></tr>
+            </table>
+            <div class="tip-pill"><strong>💡 याद रखें:</strong> तरंग संचरण में माध्यम के <strong>कण आगे नहीं बढ़ते</strong>, वे केवल अपनी जगह पर कंपन करते हैं — केवल <strong>विक्षोभ (ऊर्जा)</strong> आगे जाता है!</div>
+            <div class="en-block"><strong>Longitudinal vs Transverse:</strong> In sound (longitudinal), particles vibrate <strong>parallel</strong> to wave travel (C &amp; R). In transverse waves, particles vibrate <strong>perpendicular</strong> (crests &amp; troughs).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>चंद्रमा पर दो अंतरिक्ष यात्री एक-दूसरे की आवाज़ सीधे क्यों नहीं सुन सकते? (NCERT VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">क्योंकि चंद्रमा पर <strong>वायुमंडल नहीं है (निर्वात है)</strong> और ध्वनि एक यांत्रिक तरंग है जिसे चलने के लिए भौतिक माध्यम चाहिए।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔊🔔 3D Longitudinal Wave &amp; Vacuum Bell-Jar Lab</h3>
+              <button class="sbtn amber" id="s1BellBtn" onclick="toggleS1Bell()">🔔 Ring Bell</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="s1Mode0" onclick="setS1Mode(0)">🌊 Tuning Fork (C &amp; R Wave)</button>
+              <button class="pbtn" id="s1Mode1" onclick="setS1Mode(1)">🔔 Bell-Jar Vacuum Proof</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvSnd1" height="255"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="s1PlayBtn" onclick="toggleS1Play()">⏸ Pause</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="s1s40" onclick="setS1Spd(0.4)">Slow</button>
+                <button class="spd-btn active" id="s1s100" onclick="setS1Spd(1)">1x</button>
+              </div>
+              <div class="slider-item" style="flex:1;margin:0;"><label><span id="s1SLbl">Frequency</span><span id="s1SVal">3 Hz</span></label><input type="range" id="s1Slider" min="0" max="100" value="55" oninput="drawSnd1()"></div>
+            </div>
+            <div class="readout-bar" id="s1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: WAVE CHARACTERISTICS, PITCH, LOUDNESS & v = fλ ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: तारत्व, प्रबलता व v=fλ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: ध्वनि तरंग के अभिलक्षण — तरंगदैर्घ्य, आवृत्ति, तारत्व, प्रबलता व v = fλ</h2>
+        <div class="en-sub">Wavelength (λ), Frequency (Hz), Time Period (T = 1/f), Amplitude • Pitch vs Loudness vs Quality • Live TV Speaker!</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v = f · λ | f = 1/T (Hz) | तारत्व ∝ आवृत्ति (f) | प्रबलता ∝ आयाम² (A²)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.4 तरंगदैर्घ्य (λ), आवृत्ति (f / ν, Hz), आवर्तकाल (T = 1/f) तथा तरंग चाल संबंध v = fλ" data-subtopic-id="snd_2_1">
+            <span class="box-tag">📐 ध्वनि तरंग की 4 मूल परिभाषाएँ व सूत्र <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>तरंगदैर्घ्य ($\lambda$):</strong> दो क्रमागत संपीडनों (C–C) या विरलनों (R–R) के बीच की दूरी। SI मात्रक = <strong>मीटर (m)</strong>।</li>
+              <li><strong>आवृत्ति ($f$ या $\nu$):</strong> 1 सेकंड में पूर्ण दोलनों की संख्या। SI मात्रक = <strong>हर्ट्ज़ (Hz = s⁻¹)</strong> (हेनरिक हर्ट्ज़ के सम्मान में)।</li>
+              <li><strong>आवर्तकाल ($T$):</strong> 1 पूर्ण दोलन में लगा समय (SI: सेकंड s) ⇒ <strong>$T = 1/f$</strong>।</li>
+              <li><strong>आयाम ($A$):</strong> माध्य स्थिति से अधिकतम विक्षोभ (ऊँचाई)।</li>
+            </ul>
+            <div class="big-formula">v = λ/T = f × λ &nbsp;&nbsp;|&nbsp;&nbsp; f = 1/T</div>
+            <div class="en-block"><strong>Wave Equation:</strong> Speed = Wavelength / Time Period = Frequency × Wavelength ⇒ <strong>v = f · λ</strong> (SI unit of frequency: Hertz, Hz).</div>
+          </div>
+
+          <div class="box" data-subtopic="5.5 तारत्व (Pitch ∝ आवृत्ति), प्रबलता (Loudness ∝ आयाम² — dB) तथा गुणता (Quality/Timbre)" data-subtopic-id="snd_2_2">
+            <span class="box-tag">🎤 तारत्व, प्रबलता व गुणता (Board 4-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>अभिलक्षण</th><th>किस पर निर्भर?</th><th>व्यावहारिक पहचान</th></tr>
+              <tr><td><strong>तारत्व (Pitch)</strong></td><td><strong>आवृत्ति (Frequency, f)</strong></td><td>अधिक $f \Rightarrow$ तीखी/पतली आवाज़ (कोयल, महिला, मच्छर); कम $f \Rightarrow$ मोटी/भारी आवाज़ (शेर, ढोल)</td></tr>
+              <tr><td><strong>प्रबलता (Loudness)</strong></td><td><strong>आयाम का वर्ग ($A^2$)</strong></td><td>तेज़ या धीमी आवाज़ (मात्रक: <strong>डेसीबल, dB</strong>; सामान्य बातचीत ~60 dB)</td></tr>
+              <tr><td><strong>गुणता (Quality / Timbre)</strong></td><td><strong>तरंग का रूप (Waveform)</strong></td><td>समान तारत्व व प्रबलता पर भी गिटार, बाँसुरी व तबले की आवाज़ अलग पहचानना</td></tr>
+            </table>
+            <div class="en-block"><strong>Characteristics:</strong> <strong>Pitch</strong> depends on Frequency; <strong>Loudness</strong> depends on Amplitude² (measured in dB); <strong>Quality (Timbre)</strong> distinguishes instruments of same pitch &amp; loudness.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.6 टोन (Tone — एकल आवृत्ति), स्वर (Note — मिश्रित आवृत्ति) तथा शोर बनाम संगीत" data-subtopic-id="snd_2_3">
+            <span class="box-tag">🎶 टोन, स्वर, तीव्रता व संगीत बनाम शोर <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>टोन (Tone):</strong> एकल आवृत्ति (Single Frequency) की ध्वनि; <strong>स्वर (Note):</strong> अनेक आवृत्तियों के मधुर मिश्रण से बनी ध्वनि।</li>
+              <li><strong>तीव्रता (Intensity):</strong> प्रति सेकंड एकांक क्षेत्रफल से गुजरने वाली ध्वनि ऊर्जा ($\text{W/m}^2$) — यह एक वस्तुनिष्ठ भौतिक राशि है, जबकि प्रबलता कानों की संवेदनशीलता पर भी निर्भर करती है।</li>
+            </ul>
+            <div class="en-block"><strong>Tone vs Note:</strong> Single frequency = Tone; pleasant mix of frequencies = Note. Intensity is sound power per unit area (W/m²).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>शेर की दहाड़ और मच्छर की भिनभिनाहट में किसका तारत्व (Pitch) अधिक और किसकी प्रबलता (Loudness) अधिक होती है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>मच्छर</strong> की आवृत्ति अधिक होने से उसका <strong>तारत्व अधिक</strong> है, जबकि <strong>शेर</strong> की दहाड़ का आयाम बड़ा होने से उसकी <strong>प्रबलता अधिक</strong> है!</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🎛️ LIVE TV Speaker Pitch, Loudness &amp; Wave Studio</h3>
+              <button class="sbtn amber" id="s2AudioBtn" onclick="toggleS2LiveAudio()">🔊 Play Live Sound!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="s2W0" onclick="setS2Wave('sine')">〰️ Pure Tone (Sine)</button>
+              <button class="pbtn" id="s2W1" onclick="setS2Wave('triangle')">🎵 Flute (Soft)</button>
+              <button class="pbtn" id="s2W2" onclick="setS2Wave('sawtooth')">🎸 Violin/Guitar (Rich)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvSnd2" height="250"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>🎵 Frequency f (Pitch)</span><span id="s2FVal">440 Hz (A4)</span></label><input type="range" id="s2Freq" min="180" max="1100" step="10" value="440" oninput="updateS2Audio();drawSnd2()"></div>
+              <div class="slider-item"><label><span>📢 Amplitude A (Loudness)</span><span id="s2AVal">60% (68 dB)</span></label><input type="range" id="s2Amp" min="10" max="100" step="5" value="60" oninput="updateS2Audio();drawSnd2()"></div>
+            </div>
+            <div class="readout-bar" id="s2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: SPEED OF SOUND IN DIFFERENT MEDIA & SONIC BOOM ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: माध्यमों में चाल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: विभिन्न माध्यमों में ध्वनि की चाल, ताप प्रभाव व ध्वनि बूम (Speed of Sound &amp; Sonic Boom)</h2>
+        <div class="en-sub">Solid &gt; Liquid &gt; Gas • 331 m/s (0°C) vs 344 m/s (22°C) • Thunder vs Lightning Delay • Supersonic &amp; Sonic Boom</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: चाल क्रम: ठोस (5960) &gt; द्रव (1498) &gt; गैस (344 m/s) | ताप बढ़ने पर ध्वनि की चाल बढ़ती है!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.7 ठोस, द्रव व गैस में ध्वनि की चाल का क्रम (Solid > Liquid > Gas) व NCERT सारणी" data-subtopic-id="snd_3_1">
+            <span class="box-tag">🚄 विभिन्न माध्यमों में ध्वनि की चाल (25°C पर) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">v_ठोस (Solid) &gt; v_द्रव (Liquid) &gt; v_गैस (Gas)</div>
+            <table class="mini-tbl">
+              <tr><th>अवस्था</th><th>माध्यम (Medium)</th><th>ध्वनि की चाल (m s⁻¹)</th></tr>
+              <tr><td>ठोस (Solid)</td><td>एल्युमिनियम / स्टील</td><td><strong>6420 / 5960 m/s</strong></td></tr>
+              <tr><td>द्रव (Liquid)</td><td>समुद्री जल / शुद्ध जल</td><td><strong>1531 / 1498 m/s</strong></td></tr>
+              <tr><td>गैस (Gas)</td><td>वायु (0°C / 22°C)</td><td><strong>331 / 344 m/s</strong></td></tr>
+            </table>
+            <p><strong>कारण:</strong> ठोसों में कण अत्यंत पास व प्रत्यास्थ होते हैं, जिससे कंपन बहुत तेज़ी से आगे बढ़ते हैं। इसीलिए रेल की पटरी पर कान लगाने से दूर आती ट्रेन की आवाज़ हवा से पहले सुनाई देती है!</p>
+            <div class="en-block"><strong>Speed Order:</strong> Sound travels fastest in Solids (Steel ~5960 m/s), slower in Liquids (Water ~1498 m/s), and slowest in Gases (Air ~344 m/s at 22°C).</div>
+          </div>
+
+          <div class="box" data-subtopic="5.8 ताप का प्रभाव (T बढ़ने पर v बढ़ती है) तथा बिजली की चमक व गरज में समय अंतर" data-subtopic-id="snd_3_2">
+            <span class="box-tag">⚡ ताप प्रभाव व बिजली–गरज का रहस्य <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>ताप का प्रभाव:</strong> माध्यम का ताप बढ़ाने पर कणों की गतिज ऊर्जा बढ़ती है, जिससे <strong>ध्वनि की चाल बढ़ जाती है</strong> (वायु में प्रति 1°C ताप वृद्धि पर लगभग $+0.6\text{ m/s}$ बढ़ती है: $0^\circ\text{C}$ पर $331\text{ m/s}$, $22^\circ\text{C}$ पर $344\text{ m/s}$)।</li>
+              <li><strong>बिजली पहले क्यों दिखती है?</strong> प्रकाश की चाल ($3 \times 10^8\text{ m/s}$) ध्वनि की चाल ($344\text{ m/s}$) से लगभग <strong>9 लाख गुना अधिक</strong> होती है — इसलिए चमक तुरंत दिखती है और गरज कुछ सेकंड बाद सुनाई देती है!</li>
+            </ul>
+            <div class="en-block"><strong>Temperature &amp; Lightning:</strong> Sound speed increases with temperature (331 m/s at 0°C → 344 m/s at 22°C). Lightning is seen before thunder is heard because $c \gg v_{\text{sound}}$.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.9 पराध्वनिक चाल (Supersonic Speed), प्रघाती तरंगें (Shock Waves) व ध्वनि बूम (Sonic Boom)" data-subtopic-id="snd_3_3">
+            <span class="box-tag">✈️ पराध्वनिक चाल व ध्वनि बूम (Sonic Boom) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>जब कोई पिंड (जैसे जेट विमान या गोली) वायु में ध्वनि की चाल ($344\text{ m/s}$) से भी अधिक तेज़ चलता है, तो उसे <strong>पराध्वनिक चाल (Supersonic Speed)</strong> कहते हैं। इससे वायु में अत्यधिक ऊर्जा वाली <strong>प्रघाती तरंगें (Shock Waves)</strong> बनती हैं, जो तेज़ धमाके जैसी आवाज़ पैदा करती हैं — इसे <strong>ध्वनि बूम (Sonic Boom)</strong> कहते हैं (जो खिड़की के शीशे तक चटका सकती है!)।</p>
+            <div class="en-block"><strong>Sonic Boom:</strong> Objects moving faster than sound (Supersonic) generate intense <strong>shock waves</strong> that produce a very sharp, loud explosion-like sound called a Sonic Boom.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>बिजली चमकने के 5 सेकंड बाद बादल की गरज सुनाई दी। यदि ध्वनि की चाल 344 m/s हो, तो बादल कितनी दूर है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">दूरी = $v \times t = 344 \times 5 =$ <strong>1720 m (1.72 km)</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🚄⚡ 3D Medium Sound Race &amp; Thunder-Lightning Lab</h3>
+              <button class="sbtn amber" id="s3GoBtn" onclick="triggerS3()">🏁 Start Race!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="s3M0" onclick="setS3Mode(0)">🚄 Steel vs Water vs Air</button>
+              <button class="pbtn" id="s3M1" onclick="setS3Mode(1)">⚡ Lightning vs Thunder</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvSnd3" height="255" style="cursor:pointer"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="s3SLbl">🌡️ Air Temperature (°C)</span><span id="s3SVal">22 °C (344 m/s)</span></label><input type="range" id="s3Slider" min="0" max="50" value="22" oninput="drawSnd3()"></div>
+            </div>
+            <div class="readout-bar" id="s3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: REFLECTION, 17.2 m ECHO & REVERBERATION ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: प्रतिध्वनि (17.2 m)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: ध्वनि का परावर्तन, प्रतिध्वनि (17.2 m नियम), अनुरणन व बहुल परावर्तन (Echo &amp; Reverberation)</h2>
+        <div class="en-sub">Laws of Sound Reflection • Persistence 0.1 s → 17.2 m Proof • Reverberation Control • Stethoscope &amp; Megaphone</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): स्पष्ट प्रतिध्वनि हेतु न्यूनतम समय = 0.1 s | न्यूनतम दूरी = 17.2 m (22°C पर)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.10 ध्वनि का परावर्तन तथा स्पष्ट प्रतिध्वनि (Echo) के लिए 17.2 m न्यूनतम दूरी का प्रमाण (5-Mark VVI)" data-subtopic-id="snd_4_1">
+            <span class="box-tag">🏔️ प्रतिध्वनि (Echo) व 17.2 m सिद्ध करना (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>किसी ऊँची इमारत या पहाड़ से ध्वनि का टकराकर दोबारा सुनाई देना <strong>प्रतिध्वनि (Echo)</strong> कहलाता है। हमारे मस्तिष्क में ध्वनि की संवेदना लगभग <strong>0.1 सेकंड</strong> तक बनी रहती है।</p>
+            <p><strong>गणितीय प्रमाण (22°C पर, $v = 344\text{ m/s}$):</strong><br>
+            ध्वनि द्वारा तय कुल दूरी (जाना + आना) = $2d = v \times t = 344 \times 0.1 = 34.4\text{ m}$<br>
+            अतः परावर्तक सतह की न्यूनतम दूरी $d = 34.4 / 2 =$ <strong>17.2 m</strong> (सिद्ध!)।</p>
+            <div class="big-formula">2d = v × t &nbsp;⇒&nbsp; d_min = (344 × 0.1)/2 = 17.2 m</div>
+            <div class="en-block"><strong>Echo (17.2 m Proof):</strong> Persistence of hearing = 0.1 s. Total distance $2d = 344 \times 0.1 = 34.4\text{ m} \Rightarrow d_{\min} = \mathbf{17.2\text{ m}}$.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.11 अनुरणन (Reverberation) तथा बड़े सभाभवनों में इसे कम करने के 4 उपाय" data-subtopic-id="snd_4_2">
+            <span class="box-tag">🎭 अनुरणन (Reverberation) व रोकथाम <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>बड़े हॉल की दीवारों व छत से बारंबार परावर्तन के कारण ध्वनि का काफी समय तक गूँजते रहना <strong>अनुरणन (Reverberation)</strong> कहलाता है। अत्यधिक अनुरणन से आवाज़ अस्पष्ट हो जाती है।</p>
+            <p><strong>कम करने के उपाय:</strong> छत व दीवारों पर <strong>ध्वनि अवशोषक पदार्थ</strong> (संपीडित फ़ाइबर बोर्ड, खुरदरा प्लास्टर, भारी पर्दे) तथा गद्देदार कुर्सियाँ लगाई जाती हैं।</p>
+            <div class="en-block"><strong>Reverberation:</strong> Persistence of sound due to repeated reflections in a hall. Reduced using sound-absorbent fiberboards, rough plaster, heavy curtains &amp; cushioned seats.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.12 ध्वनि के बहुल परावर्तन के 3 प्रमुख उपयोग — मेगाफ़ोन, स्टेथोस्कोप व वक्राकार छत" data-subtopic-id="snd_4_3">
+            <span class="box-tag">🩺 बहुल परावर्तन के 3 VVI उपयोग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. मेगाफ़ोन, हॉर्न व शहनाई:</strong> शंक्वाकार नली ध्वनि को सभी दिशाओं में फैलने से रोककर एक ही दिशा में केंद्रित भेजती है।</li>
+              <li><strong>2. स्टेथोस्कोप (Stethoscope):</strong> रोगी के हृदय व फेफड़ों की धड़कन नली में बहुल परावर्तन से सीधे डॉक्टर के कानों तक पहुँचती है।</li>
+              <li><strong>3. कॉन्सर्ट हॉल की वक्राकार छत (Curved Ceiling) व ध्वनि पट्ट:</strong> परावर्तन के बाद ध्वनि हॉल के हर कोने में एकसमान पहुँचती है।</li>
+            </ul>
+            <div class="en-block"><strong>Multiple Reflection Uses:</strong> Megaphones/horns (directional sound), Stethoscope (heartbeat to doctor's ears), and Curved Auditorium Ceilings (uniform sound distribution).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>गर्मी के दिनों में जब ताप बढ़कर 34°C हो जाता है, तो क्या स्पष्ट प्रतिध्वनि सुनने की न्यूनतम दूरी 17.2 m से बढ़ेगी या घटेगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>बढ़ेगी!</strong> क्योंकि ताप बढ़ने पर ध्वनि की चाल $v$ बढ़ती है, और $d_{\min} = (v \times 0.1)/2$ होने से दूरी भी बढ़ जाती है।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🏔️🔊 3D 17.2 m Echo Cliff (LIVE Audio!) &amp; Hall Lab</h3>
+              <button class="sbtn amber" id="s4ShoutBtn" onclick="triggerS4Shout()">🗣️ Shout &amp; Hear Echo!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="s4M0" onclick="setS4Mode(0)">🏔️ Echo Cliff (Live Audio)</button>
+              <button class="pbtn" id="s4M1" onclick="setS4Mode(1)">🎭 Hall Reverberation</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvSnd4" height="255" style="cursor:pointer" title="Tap canvas to Shout & Hear Real Echo!"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="s4SLbl">📏 Cliff Distance d (m)</span><span id="s4SVal">25 m</span></label><input type="range" id="s4Slider" min="6" max="60" value="25" oninput="drawSnd4()"></div>
+            </div>
+            <div class="readout-bar" id="s4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: RANGE OF HEARING, ULTRASOUND & SONAR ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: पराध्वनि व SONAR">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: श्रव्यता का परिसर (20 Hz–20 kHz), पराध्वनि के अनुप्रयोग व SONAR (Ultrasound &amp; SONAR)</h2>
+        <div class="en-sub">Infrasound (&lt;20 Hz) • Audible (20 Hz–20 kHz) • Ultrasound (&gt;20 kHz) • ECG/USG, Crack Detection &amp; SONAR (d = vt/2)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: श्रव्य = 20 Hz – 20,000 Hz | पराध्वनि &gt; 20 kHz | SONAR: 2d = v × t ⇒ d = vt/2</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="5.13 श्रव्यता परिसर (20 Hz – 20 kHz), अवश्रव्य (< 20 Hz) तथा पराध्वनि (> 20 kHz)" data-subtopic-id="snd_5_1">
+            <span class="box-tag">📊 ध्वनि के तीन आवृत्ति परिसर (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>प्रकार</th><th>आवृत्ति सीमा</th><th>उदाहरण व जीव</th></tr>
+              <tr><td><strong>अवश्रव्य (Infrasound)</strong></td><td><strong>&lt; 20 Hz</strong></td><td>भूकंप की मुख्य तरंगों से पहले की तरंगें, गैंडा (5 Hz), व्हेल व हाथी</td></tr>
+              <tr><td><strong>श्रव्य (Audible)</strong></td><td><strong>20 Hz – 20,000 Hz</strong></td><td>मानव कान (5 वर्ष से कम बच्चे 25 kHz तक सुन सकते हैं)</td></tr>
+              <tr><td><strong>पराध्वनि (Ultrasound)</strong></td><td><strong>&gt; 20,000 Hz (20 kHz)</strong></td><td>चमगादड़ (Bat), डॉल्फ़िन, पॉरपॉइज़ व मोथ</td></tr>
+            </table>
+            <div class="en-block"><strong>Hearing Range:</strong> Infrasound (&lt;20 Hz: whales, elephants, earthquakes); Human Audible Range (<strong>20 Hz – 20 kHz</strong>); Ultrasound (&gt;20 kHz: bats, dolphins).</div>
+          </div>
+
+          <div class="box" data-subtopic="5.14 पराध्वनि (Ultrasound) के 5 प्रमुख औद्योगिक व चिकित्सीय उपयोग (Board 5-Mark VVI)" data-subtopic-id="snd_5_2">
+            <span class="box-tag">🏥 पराध्वनि (Ultrasound) के 5 VVI उपयोग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ol style="padding-left:18px;">
+              <li><strong>कठिन पुर्ज़ों की सफ़ाई:</strong> घड़ी के पुर्ज़े, सर्पिल नली व इलेक्ट्रॉनिक घटक साफ़ करने में।</li>
+              <li><strong>धातु के ब्लॉकों में दरार (Cracks) का पता:</strong> पुल/मशीन के भीतर छिपी दरार से पराध्वनि परावर्तित हो जाती है (साधारण ध्वनि मुड़कर निकल जाती है)।</li>
+              <li><strong>इकोकार्डियोग्राफी (ECG):</strong> हृदय का प्रतिबिंब बनाने में।</li>
+              <li><strong>अल्ट्रासोनोग्राफी (Ultrasonography):</strong> यकृत, पित्ताशय, गुर्दे की पथरी व गर्भस्थ शिशु की जाँच में।</li>
+              <li><strong>गुर्दे की पथरी तोड़ना:</strong> बारीक कणों में तोड़कर मूत्र द्वारा बाहर निकालने में।</li>
+            </ol>
+            <div class="en-block"><strong>Ultrasound Uses:</strong> Cleaning delicate parts, detecting metal block cracks, Echocardiography (heart), Ultrasonography (organs/fetus), and breaking kidney stones.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.15 SONAR (Sound Navigation And Ranging) की कार्यविधि व सूत्र 2d = v × t तथा चमगादड़ का शिकार" data-subtopic-id="snd_5_3">
+            <span class="box-tag">🚢 SONAR व चमगादड़ इकोलोकेशन <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">2d = v × t &nbsp;⇒&nbsp; समुद्र की गहराई d = (v × t)/2</div>
+            <p><strong>SONAR (Sound Navigation And Ranging):</strong> जहाज में लगा <strong>प्रेषित्र (Transmitter)</strong> समुद्र में पराध्वनि स्पंद भेजता है जो तल या पनडुब्बी से टकराकर <strong>संसूचक (Detector)</strong> तक लौटता है। समय $t$ से गहराई $d = vt/2$ निकलती है। इसी विधि से <strong>चमगादड़</strong> अंधेरे में उड़कर कीट पकड़ते हैं!</p>
+            <div class="en-block"><strong>SONAR:</strong> Uses a Transmitter &amp; Detector with ultrasonic waves to measure sea depth or locate submarines using <strong>d = vt/2</strong>. Bats hunt insects using the same echolocation principle.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>SONAR का पूरा नाम लिखें। यदि समुद्री जल में ध्वनि चाल 1531 m/s है और स्पंद 4 s बाद लौटे, तो समुद्र की गहराई क्या होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>Sound Navigation And Ranging</strong>; $d = (1531 \times 4)/2 =$ <strong>3062 m (3.062 km)</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🚢🦇 3D SONAR Depth, Bat &amp; Crack Detector Lab</h3>
+              <button class="sbtn amber" id="s5PingBtn" onclick="triggerS5Ping()">📡 Send Ultrasound Ping!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="s5M0" onclick="setS5Mode(0)">🚢 Ocean SONAR</button>
+              <button class="pbtn" id="s5M1" onclick="setS5Mode(1)">🦇 Bat Echolocation</button>
+              <button class="pbtn" id="s5M2" onclick="setS5Mode(2)">🔩 Metal Crack Test</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvSnd5" height="255" style="cursor:pointer" title="Tap canvas to fire Ultrasound Ping!"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="s5SLbl">🌊 Target Depth d (m)</span><span id="s5SVal">2297 m</span></label><input type="range" id="s5Slider" min="500" max="4500" step="100" value="2300" oninput="drawSnd5()"></div>
+            </div>
+            <div class="readout-bar" id="s5Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: STRUCTURE OF HUMAN EAR ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: मानव कान (3D)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: मानव कान की संरचना व कार्यविधि (3D Detailed Marked Human Ear — 5-Mark VVI!)</h2>
+        <div class="en-sub">Outer Ear (Pinna, Canal, Eardrum) • Middle Ear (Hammer, Anvil, Stirrup) • Inner Ear (Cochlea &amp; Auditory Nerve)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): कर्ण पल्लव → कर्ण नलिका → कर्ण पटह → 3 हड्डियाँ (मुग्दरक-निहाई-वलयक) → कर्णावर्त → मस्तिष्क</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="5.16 बाहरी कान (Outer Ear): कर्ण पल्लव (Pinna), श्रवण नलिका तथा कर्ण पटह (Eardrum)" data-subtopic-id="snd_6_1">
+            <span class="box-tag">👂 1. बाहरी कान (Outer Ear) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>कर्ण पल्लव (Pinna):</strong> परिवेश से ध्वनि तरंगों को एकत्रित करता है।</li>
+              <li><strong>श्रवण नलिका (Auditory Canal):</strong> एकत्रित ध्वनि को भीतर कर्ण पटह तक पहुँचाती है।</li>
+              <li><strong>कर्ण पटह (Eardrum / Tympanic Membrane):</strong> पतली तनी हुई झिल्ली — संपीडन टकराने पर अंदर दबती व विरलन पर बाहर आकर <strong>कंपन</strong> करने लगती है।</li>
+            </ul>
+            <div class="en-block"><strong>Outer Ear:</strong> Pinna collects sound waves → passes through Auditory Canal → strikes the thin <strong>Eardrum (Tympanic Membrane)</strong> forcing it to vibrate.</div>
+          </div>
+
+          <div class="box" data-subtopic="5.17 मध्य कान (Middle Ear): तीन छोटी हड्डियाँ — मुग्दरक (Hammer), निहाई (Anvil) व वलयक (Stirrup)" data-subtopic-id="snd_6_2">
+            <span class="box-tag">🦴 2. मध्य कान (Middle Ear — प्रवर्धक / Amplifier) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>मध्य कान में तीन अत्यंत छोटी आपस में जुड़ी हड्डियाँ होती हैं — <strong>मुग्दरक (Hammer / Malleus)</strong>, <strong>निहाई (Anvil / Incus)</strong> तथा <strong>वलयक (Stirrup / Stapes — मानव शरीर की सबसे छोटी हड्डी!)</strong>। ये कर्ण पटह के कंपनों को <strong>कई गुना बढ़ाकर (Amplify)</strong> आंतरिक कान तक भेजती हैं।</p>
+            <div class="en-block"><strong>Middle Ear:</strong> Three tiny interlocked bones (<strong>Hammer, Anvil, Stirrup</strong>) amplify the eardrum's vibrations several times and transmit them to the inner ear.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="5.18 आंतरिक कान (Inner Ear): कर्णावर्त (Cochlea) व श्रवण तंत्रिका (Auditory Nerve) द्वारा मस्तिष्क तक सिग्नल" data-subtopic-id="snd_6_3">
+            <span class="box-tag">🧠 3. आंतरिक कान (Inner Ear — विद्युत सिग्नल रूपांतरण) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>कर्णावर्त (Cochlea):</strong> घोंघे के आकार की द्रव-भरी नली जो दाब परिवर्तनों को <strong>विद्युत संकेतों (Electrical Signals)</strong> में बदलती है।</li>
+              <li><strong>श्रवण तंत्रिका (Auditory Nerve):</strong> इन विद्युत संकेतों को सीधे <strong>मस्तिष्क (Brain)</strong> तक भेजती है, जहाँ मस्तिष्क इनकी ध्वनि के रूप में व्याख्या करता है!</li>
+            </ul>
+            <div class="tip-pill"><strong>🎯 5-Mark फ़्लोचार्ट:</strong> ध्वनि तरंग $\to$ कर्ण पल्लव $\to$ श्रवण नलिका $\to$ <strong>कर्ण पटह (कंपन)</strong> $\to$ <strong>3 हड्डियाँ (प्रवर्धन)</strong> $\to$ <strong>कर्णावर्त (विद्युत सिग्नल)</strong> $\to$ श्रवण तंत्रिका $\to$ मस्तिष्क!</div>
+            <div class="en-block"><strong>Inner Ear:</strong> The spiral <strong>Cochlea</strong> converts pressure variations into <strong>electrical signals</strong>, sent via the <strong>Auditory Nerve</strong> to the brain.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>मानव कान का स्वच्छ नामांकित चित्र बनाएं तथा मध्य कान की तीनों हड्डियों व कर्णावर्त (Cochlea) का कार्य लिखें। (5-Mark VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">तीनों हड्डियाँ (मुग्दरक, निहाई, वलयक) कंपनों को प्रवर्धित (Amplify) करती हैं और कर्णावर्त (Cochlea) उन्हें विद्युत संकेतों में बदलकर मस्तिष्क को भेजता है।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>👂 3D Detailed Marked Human Ear Interactive Studio</h3>
+              <button class="sbtn amber" id="s6PlayBtn" onclick="toggleS6Play()">⏸ Pause</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvSnd6" height="240" style="cursor:pointer"></canvas></div>
+            <div class="ear-chips" id="earChipsRow"></div>
+            <div class="ear-info-pill" id="earInfoBox">👆 किसी भी अंग (Pinna, Eardrum, 3 Bones, Cochlea, Nerve) पर क्लिक करें या ध्वनि तरंग को मस्तिष्क तक जाते हुए देखें!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: त्वरित पुनरावृत्ति शीट (One-Page Quick Revision &amp; Board Cheat-Sheet)</h2>
+        <div class="en-sub">All Master Formulas • Audible Range • Speed Order • 17.2 m Echo &amp; Human Ear Chain</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>📐 सभी प्रमुख सूत्र व आंकड़े</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>तरंग चाल:</strong> v = f × λ = λ/T | f = 1/T (SI: Hz)</li>
+            <li><strong>वायु में चाल:</strong> 331 m/s (0°C) | <strong>344 m/s (22°C)</strong></li>
+            <li><strong>प्रतिध्वनि (Echo) शर्त:</strong> t_min = 0.1 s | <strong>d_min = 17.2 m</strong></li>
+            <li><strong>SONAR गहराई:</strong> 2d = v × t ⇒ <strong>d = (v × t)/2</strong></li>
+            <li><strong>श्रव्य परिसर:</strong> <strong>20 Hz से 20,000 Hz (20 kHz)</strong></li>
+            <li><strong>अवश्रव्य:</strong> &lt; 20 Hz | <strong>पराध्वनि:</strong> &gt; 20 kHz</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>💡 बोर्ड महा-ट्रिक्स (Exam Traps!)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>ध्वनि कैसी तरंग है?</strong> यांत्रिक <strong>अनुदैर्ध्य (Longitudinal)</strong> तरंग — निर्वात में नहीं चलती!</li>
+            <li><strong>चाल क्रम:</strong> <strong>ठोस &gt; द्रव &gt; गैस</strong> (स्टील 5960 &gt; जल 1498 &gt; वायु 344 m/s)।</li>
+            <li><strong>तारत्व (Pitch) = आवृत्ति (f)</strong> | <strong>प्रबलता (Loudness) = आयाम² (A²)</strong>।</li>
+            <li><strong>SONAR / Echo न्यूमेरिकल:</strong> समय $t$ जाने + आने दोनों का होता है — अंत में <strong>2 से भाग</strong> करना न भूलें!</li>
+            <li><strong>कर्णावर्त (Cochlea):</strong> दाब तरंगों को <strong>विद्युत सिग्नल</strong> में बदलता है।</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 1-लाइनर रैपिड फायर (Rapid-Fire Viva)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>आवृत्ति का SI मात्रक?</strong> हर्ट्ज़ (Hz)।</li>
+            <li><strong>प्रबलता किसमें मापी जाती है?</strong> डेसीबल (dB)।</li>
+            <li><strong>चमगादड़ कौन-सी ध्वनि छोड़ते हैं?</strong> पराध्वनि (Ultrasound &gt; 20 kHz)।</li>
+            <li><strong>मानव शरीर की सबसे छोटी हड्डी?</strong> वलयक (Stirrup / Stapes — मध्य कान)।</li>
+            <li><strong>स्टेथोस्कोप किस सिद्धांत पर काम करता है?</strong> ध्वनि का बहुल परावर्तन।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: हल किए गए NCERT संख्यात्मक प्रश्न (6 Bilingual Solved Numericals)</h2>
+        <div class="en-sub">Step-by-Step Board Numericals • Wave Formula v=fλ, Echo Cliff, 500 m Tower Splash, SONAR &amp; Audible Wavelengths</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('sndNums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('sndNums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('sndNums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="sndNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 12.1</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> किसी ध्वनि तरंग की आवृत्ति 2 kHz और उसकी तरंगदैर्घ्य 35 cm है। यह 1.5 km दूरी चलने में कितना समय लेगी?<div class="en-block">A sound wave has a frequency of 2 kHz and wavelength 35 cm. How long will it take to travel 1.5 km?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: $f = 2\text{ kHz} = 2000\text{ Hz}$, $\lambda = 35\text{ cm} = 0.35\text{ m}$, दूरी $d = 1.5\text{ km} = 1500\text{ m}$।<br>तरंग चाल $v = f \times \lambda = 2000 \times 0.35 =$ <strong>700 m/s</strong>।<br>लगा समय $t = d / v = 1500 / 700 =$ <strong>2.14 s</strong>।<div class="en-block">v = 2000 × 0.35 = 700 m/s ⇒ t = 1500/700 = <strong>2.14 s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 12.2 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> किसी चट्टान के पास एक व्यक्ति ने ताली बजाई और उसकी प्रतिध्वनि 2 s बाद सुनाई दी। यदि ध्वनि की चाल 346 m/s हो, तो चट्टान तथा व्यक्ति के बीच की दूरी कितनी होगी?<div class="en-block">A person clapped hands near a cliff and heard the echo after 2 s. What is the distance of the cliff if speed of sound is 346 m/s?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: $v = 346\text{ m/s}, t = 2\text{ s}$।<br>चूँकि प्रतिध्वनि में ध्वनि को जाना व आना दोनों पड़ता है: $2d = v \times t$<br>$d = (346 \times 2) / 2 =$ <strong>346 m</strong>।<div class="en-block">d = (v × t)/2 = (346 × 2)/2 = <strong>346 m</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 12.3 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> एक जहाज पराध्वनि उत्सर्जित करता है जो समुद्र तल से परावर्तित होकर 3.42 s बाद संसूचित की जाती है। यदि समुद्री जल में पराध्वनि की चाल 1531 m/s हो, तो समुद्र तल से जहाज की दूरी कितनी है?<div class="en-block">A ship sends out ultrasound that returns from the seabed and is detected after 3.42 s. If speed in seawater is 1531 m/s, find depth of seabed.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">$2d = v \times t = 1531 \times 3.42 = 5236.02\text{ m}$।<br>समुद्र की गहराई $d = 5236.02 / 2 =$ <strong>2618 m (≈ 2.62 km)</strong>।<div class="en-block">d = (1531 × 3.42)/2 = <strong>2618 m (2.62 km)</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q13 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> किसी 500 m ऊँची मीनार की चोटी से एक पत्थर मीनार के आधार पर स्थित पानी के तालाब में गिराया जाता है। पानी में इसके गिरने की ध्वनि चोटी पर कब सुनाई देगी? ($g = 10\text{ m/s}^2, v = 340\text{ m/s}$)<div class="en-block">A stone is dropped from the top of a 500 m tall tower into a pond at the base. When is the splash heard at the top?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>चरण 1 (पत्थर गिरने का समय $t_1$):</strong> $h = \frac{1}{2}gt_1^2 \Rightarrow 500 = 5t_1^2 \Rightarrow t_1^2 = 100 \Rightarrow$ <strong>$t_1 = 10\text{ s}$</strong>।<br><strong>चरण 2 (ध्वनि के ऊपर आने का समय $t_2$):</strong> $t_2 = 500 / 340 =$ <strong>$1.47\text{ s}$</strong>।<br>कुल समय $T = t_1 + t_2 = 10 + 1.47 =$ <strong>11.47 s</strong>।<div class="en-block">Fall time t₁ = 10 s; Sound return t₂ = 500/340 = 1.47 s ⇒ Total time = <strong>11.47 s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q9</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> किसी दिए हुए माध्यम में एक ध्वनि तरंग की आवृत्ति 220 Hz तथा वेग 440 m/s है। इस तरंग की तरंगदैर्घ्य की गणना कीजिए।<div class="en-block">The frequency of a sound wave is 220 Hz and its speed is 440 m/s. Calculate its wavelength.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">$v = f \times \lambda \Rightarrow \lambda = v / f = 440 / 220 =$ <strong>2 m</strong>।<div class="en-block">λ = v / f = 440 / 220 = <strong>2 m</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q8 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> मानव कान की सामान्य श्रव्यता सीमा (20 Hz से 20 kHz) के अनुरूप वायु में ध्वनि तरंगों की तरंगदैर्घ्य ज्ञात कीजिए ($v = 344\text{ m/s}$)।<div class="en-block">Find the wavelengths of sound waves in air corresponding to audible limits 20 Hz and 20 kHz (v = 344 m/s).</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">(i) 20 Hz के लिए: $\lambda_1 = 344 / 20 =$ <strong>17.2 m</strong>।<br>(ii) 20,000 Hz के लिए: $\lambda_2 = 344 / 20000 = 0.0172\text{ m} =$ <strong>1.72 cm</strong>।<div class="en-block">λ₁ = 344/20 = <strong>17.2 m</strong>; λ₂ = 344/20000 = <strong>1.72 cm</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT Q&A">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बोर्ड Viva प्रश्न-उत्तर (6 High-Yield Q&amp;A)</h2>
+        <div class="en-sub">Conceptual Questions • Auditorium Ceilings • Metal Crack Detection • Human Ear Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('sndQa', true)">👁️ सभी उत्तर देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('sndQa', false)">🙈 सभी छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('sndQa', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>NCERT Q&amp;A लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="sndQa">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q3 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> ध्वनि तरंगों की प्रकृति अनुदैर्ध्य (Longitudinal) क्यों है?<div class="en-block">Why are sound waves called mechanical longitudinal waves?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">क्योंकि ध्वनि के संचरण में माध्यम के कण तरंग के आगे बढ़ने की <strong>दिशा के समांतर (आगे-पीछे)</strong> कंपन करते हुए संपीडन व विरलन बनाते हैं, और इसे संचरण के लिए भौतिक माध्यम चाहिए।<div class="en-block">Because particles of the medium vibrate <strong>parallel (to and fro)</strong> along the direction of wave propagation forming compressions and rarefactions, and require a material medium.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q4</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> ध्वनि का कौन-सा अभिलक्षण किसी अन्य अंधेरे कमरे में बैठे आपके मित्र की आवाज़ पहचानने में सहायता करता है?<div class="en-block">Which characteristic of sound helps you identify your friend's voice in a dark room?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>गुणता (Quality / Timbre)</strong> — हर व्यक्ति की आवाज़ का तरंग-रूप (Waveform) अद्वितीय होता है, इसलिए समान तारत्व व प्रबलता होने पर भी हम मित्र की आवाज़ पहचान लेते हैं।<div class="en-block"><strong>Quality (or Timbre)</strong> — every voice has a unique waveform.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q17 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> कॉन्सर्ट हॉल की छतें वक्राकार (Curved) क्यों बनाई जाती हैं?<div class="en-block">Why are the ceilings of concert halls curved?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">वक्राकार छत से ध्वनि तरंगें परावर्तित होकर हॉल के <strong>सभी कोनों (पीछे की सीटों तक) में एकसमान</strong> रूप से पहुँचती हैं, जिससे हर श्रोता को स्पष्ट आवाज़ सुनाई देती है।<div class="en-block">So that sound waves after reflection from the curved ceiling spread <strong>uniformly to all corners</strong> of the hall.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q20 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> धातु के ब्लॉकों में दोषों (दरारों) का पता लगाने के लिए पराध्वनि (Ultrasound) का उपयोग कैसे किया जाता है? साधारण ध्वनि क्यों नहीं?<div class="en-block">How is ultrasound used to detect flaws in metal blocks? Why not ordinary sound?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">पराध्वनि तरंगें धातु के ब्लॉक से गुजारी जाती हैं। यदि भीतर कोई छोटी-सी भी दरार है, तो पराध्वनि उससे टकराकर <strong>वापस परावर्तित</strong> हो जाती है और संसूचक तक नहीं पहुँचती। साधारण ध्वनि की तरंगदैर्घ्य बड़ी होने से वह दरार के कोनों से मुड़कर (विवर्तन) आगे निकल जाती है और दोष नहीं पकड़ पाती।<div class="en-block">Ultrasound has very short wavelength and reflects back from tiny internal cracks, whereas longer-wavelength ordinary sound bends around cracks.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q19</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> अनुरणन (Reverberation) क्या है? इसे कैसे कम किया जा सकता है?<div class="en-block">What is reverberation? How can it be reduced?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">बड़े हॉल में ध्वनि के बारंबार परावर्तन के कारण उसका देर तक बना रहना <strong>अनुरणन</strong> है। इसे छत व दीवारों पर <strong>संपीडित फ़ाइबर बोर्ड, खुरदरा प्लास्टर, भारी पर्दे</strong> और गद्देदार सीटें लगाकर कम किया जाता है।<div class="en-block">Repeated reflections causing sound persistence in halls is reverberation. Reduced via sound-absorbent panels, curtains, carpets and cushioned seats.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Exam Checklist</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> चमगादड़ अँधेरी रात में बिना टकराए अपना शिकार (कीट) कैसे पकड़ लेता है?<div class="en-block">Explain how bats use ultrasound to catch prey in the dark.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">चमगादड़ उड़ते समय उच्च तारत्व के <strong>पराध्वनि स्पंद (&gt; 20 kHz)</strong> उत्सर्जित करता है। ये स्पंद सामने स्थित कीट या बाधा से टकराकर परावर्तित होते हैं और चमगादड़ के कानों तक लौटते हैं। परावर्तित ध्वनि की प्रकृति व समय से चमगादड़ शिकार की <strong>सटीक दूरी और स्थिति</strong> जान लेता है।<div class="en-block">Bats emit high-pitched ultrasonic squeaks that reflect off insects/obstacles and return to their ears, revealing the exact distance and position of prey.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NTSE QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NTSE 10 MCQs)</h2>
+        <div class="en-sub">Interactive Smart Class Quiz • Poll Mode • Reveal Answer • Instant Hindi Explanation</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="soundQuiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class9_sound_locks_v3';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 255;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+
+  // Shared WebAudio Synthesizer (Auto-silenced on slide switch!)
+  let _ac = null, s2Osc = null, s2Gain = null, s2LiveOn = false, s2WaveType = 'sine';
+  let s1BellTimer = null, s1BellOn = false;
+  function getAc() {
+    if (!_ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) _ac = new AC();
+    }
+    if (_ac && _ac.state === 'suspended') _ac.resume().catch(() => {});
+    return _ac;
+  }
+  function stopAllAudio() {
+    if (s2Osc) { try { s2Osc.stop(); } catch (e) {} s2Osc = null; s2Gain = null; }
+    s2LiveOn = false;
+    const b2 = document.getElementById('s2AudioBtn'); if (b2) b2.textContent = '🔊 Play Live Sound!';
+    if (s1BellTimer) { clearInterval(s1BellTimer); s1BellTimer = null; }
+    s1BellOn = false;
+    const b1 = document.getElementById('s1BellBtn'); if (b1) b1.textContent = '🔔 Ring Bell';
+  }
+  function playBeep(type, f1, f2, dur, vol = 0.16, delaySec = 0) {
+    try {
+      const ac = getAc(); if (!ac) return;
+      const t0 = ac.currentTime + delaySec;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+      g.gain.setValueAtTime(Math.max(0.0001, vol), t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+
+  // ==================== SIM 1: 3D LONGITUDINAL WAVE & VACUUM BELL-JAR ====================
+  let s1Mode = 0, s1Play = true, s1Spd = 1, s1Phase = 0;
+  function setS1Mode(m) {
+    stopAllAudio(); s1Mode = m;
+    [0, 1].forEach(i => document.getElementById('s1Mode' + i).classList.toggle('active', i === m));
+    if (m === 0) {
+      document.getElementById('s1SLbl').textContent = 'Wave Frequency';
+      document.getElementById('s1Slider').value = 55;
+    } else {
+      document.getElementById('s1SLbl').textContent = '💨 Air Inside Jar (%)';
+      document.getElementById('s1Slider').value = 100;
+    }
+    drawSnd1();
+  }
+  function toggleS1Play() { s1Play = !s1Play; document.getElementById('s1PlayBtn').textContent = s1Play ? '⏸ Pause' : '▶ Play'; }
+  function setS1Spd(s) { s1Spd = s; [['s1s40', 0.4], ['s1s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+  function toggleS1Bell() {
+    s1BellOn = !s1BellOn;
+    document.getElementById('s1BellBtn').textContent = s1BellOn ? '🔇 Stop Bell' : '🔔 Ring Bell';
+    if (s1BellTimer) { clearInterval(s1BellTimer); s1BellTimer = null; }
+    if (s1BellOn) {
+      const ringOnce = () => {
+        const airPct = s1Mode === 1 ? Number(document.getElementById('s1Slider').value) : 100;
+        const vol = (airPct / 100) * 0.16;
+        if (vol > 0.004) playBeep('triangle', 1280, 1180, 0.14, vol);
+      };
+      ringOnce();
+      s1BellTimer = setInterval(ringOnce, 320);
+    }
+  }
+
+  function drawSnd1() {
+    const p = prepCv('cvSnd1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const sv = Number(document.getElementById('s1Slider').value);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#081022'); bg.addColorStop(1, '#141f3d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    if (s1Mode === 0) {
+      const kFreq = 1.5 + (sv / 100) * 3.5;
+      document.getElementById('s1SVal').textContent = kFreq.toFixed(1) + ' waves';
+
+      // 3D Tuning Fork on left
+      const vib = Math.sin(s1Phase * 6) * 4;
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(42, h * 0.5 + 48); ctx.lineTo(42, h * 0.5 + 14);
+      ctx.moveTo(26 - vib, h * 0.5 - 52); ctx.lineTo(26, h * 0.5 + 4); ctx.quadraticCurveTo(42, h * 0.5 + 22, 58, h * 0.5 + 4); ctx.lineTo(58 + vib, h * 0.5 - 52);
+      ctx.stroke();
+
+      // Longitudinal Air Particles (10 rows × 28 cols)
+      const xStart = 76, xEnd = w - 20, span = xEnd - xStart;
+      const rows = 8, cols = 30;
+      for (let r = 0; r < rows; r++) {
+        const py = 54 + r * ((h - 108) / (rows - 1));
+        for (let c = 0; c < cols; c++) {
+          const baseX = xStart + (c / (cols - 1)) * span;
+          const phase = (c / (cols - 1)) * Math.PI * 2 * kFreq - s1Phase * 3.2;
+          const dx = Math.sin(phase) * 11;
+          const density = Math.cos(phase); // +1 = Compression, -1 = Rarefaction
+          const isTagged = (r === 3 && c === 12);
+          ctx.fillStyle = isTagged ? '#facc15' : (density > 0.35 ? '#38bdf8' : 'rgba(148,163,184,0.55)');
+          ctx.beginPath(); ctx.arc(baseX + dx, py, isTagged ? 5.5 : 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Label C and R zones
+      ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('C (संपीडन — उच्च दाब)   |   R (विरलन — निम्न दाब)   |   🟡 कण केवल अपनी जगह हिलता है!', w * 0.54, 24);
+      ctx.fillStyle = '#facc15'; ctx.fillText('↔️ Longitudinal Wave: Particles vibrate PARALLEL (∥) to wave motion', w * 0.54, h - 14);
+      ctx.textAlign = 'left';
+
+      document.getElementById('s1Read').innerHTML =
+        `<span>🔵 संपीडन (C): <strong>उच्च दाब व घनत्व</strong></span>` +
+        `<span>⚪ विरलन (R): <strong>निम्न दाब व घनत्व</strong></span>` +
+        `<span>🟡 कण गति: <strong>माध्य स्थिति के इधर-उधर (∥)</strong></span>`;
+    } else {
+      // Bell-Jar Vacuum Proof
+      const airPct = sv;
+      document.getElementById('s1SVal').textContent = airPct + '% Air' + (airPct === 0 ? ' (VACUUM!)' : '');
+      const cx = w * 0.45, jTop = 40, jBot = h - 34;
+
+      // Glass Bell Jar dome
+      ctx.fillStyle = `rgba(56,189,248,${0.04 + (airPct / 100) * 0.14})`;
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, jTop + 62, 68, Math.PI, 0); ctx.lineTo(cx + 68, jBot); ctx.lineTo(cx - 68, jBot); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.fillRect(cx - 84, jBot, 168, 14);
+
+      // Air molecules inside jar proportional to airPct
+      const nAir = Math.round((airPct / 100) * 42);
+      ctx.fillStyle = '#7dd3fc';
+      for (let i = 0; i < nAir; i++) {
+        const ax = cx - 56 + ((i * 37 + Math.sin(s1Phase * 4 + i) * 14) % 112);
+        const ay = jTop + 34 + ((i * 29 + Math.cos(s1Phase * 3 + i) * 10) % (jBot - jTop - 48));
+        ctx.beginPath(); ctx.arc(ax, ay, 2.3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Electric Bell inside jar
+      const strike = Math.sin(s1Phase * 18) * 5;
+      ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(cx, jTop + 98, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx + 34, jTop + 128); ctx.lineTo(cx + 24 + strike, jTop + 102); ctx.stroke();
+      // Sound ripples outside jar fade with airPct
+      if (airPct > 5) {
+        ctx.strokeStyle = `rgba(74,222,128,${(airPct / 100) * 0.8})`; ctx.lineWidth = 2.5;
+        const rad = 28 + ((s1Phase * 45) % 85);
+        ctx.beginPath(); ctx.arc(cx, jTop + 98, rad, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Right dB Loudness Meter
+      const mx = w - 135;
+      ctx.fillStyle = '#0f1c36'; ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(mx, 44, 114, 140, 10); ctx.fill(); ctx.stroke();
+      const bh = (airPct / 100) * 86;
+      ctx.fillStyle = airPct === 0 ? '#ef4444' : '#22c55e';
+      ctx.beginPath(); ctx.roundRect(mx + 34, 158 - bh, 46, bh, 6); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('HEARD SOUND', mx + 57, 62);
+      ctx.fillStyle = airPct === 0 ? '#f87171' : '#4ade80';
+      ctx.fillText(airPct === 0 ? '0 dB (SILENT!)' : Math.round(airPct * 0.75) + ' dB', mx + 57, 174);
+
+      ctx.fillStyle = airPct === 0 ? '#f87171' : '#4ade80'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(airPct === 0 ? '🔕 VACUUM (0% Air): हथौड़ा बज रहा है पर आवाज़ शून्य!' : `🔔 ${airPct}% Air: ध्वनि माध्यम द्वारा बाहर सुनाई दे रही है!`, w / 2, 24);
+      ctx.textAlign = 'left';
+
+      document.getElementById('s1Read').innerHTML =
+        `<span>💨 जार में वायु: <strong>${airPct}%</strong></span>` +
+        `<span>🔊 ध्वनि स्तर: <strong>${airPct === 0 ? '0 dB (कोई ध्वनि नहीं!)' : Math.round(airPct * 0.75) + ' dB'}</strong></span>` +
+        `<span>✅ निष्कर्ष: <strong>निर्वात में ध्वनि नहीं चलती!</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 2: LIVE TV SPEAKER PITCH & LOUDNESS STUDIO ====================
+  function setS2Wave(t) {
+    s2WaveType = t;
+    [['s2W0', 'sine'], ['s2W1', 'triangle'], ['s2W2', 'sawtooth']].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === t));
+    if (s2Osc) s2Osc.type = t;
+    drawSnd2();
+  }
+  function toggleS2LiveAudio() {
+    if (s2LiveOn) {
+      stopAllAudio();
+    } else {
+      try {
+        const ac = getAc(); if (!ac) return;
+        s2Osc = ac.createOscillator(); s2Gain = ac.createGain();
+        s2Osc.type = s2WaveType;
+        s2Osc.connect(s2Gain); s2Gain.connect(ac.destination);
+        updateS2Audio();
+        s2Osc.start();
+        s2LiveOn = true;
+        document.getElementById('s2AudioBtn').textContent = '🔇 Mute Sound';
+      } catch (e) {}
+    }
+  }
+  function updateS2Audio() {
+    const f = Number(document.getElementById('s2Freq').value);
+    const a = Number(document.getElementById('s2Amp').value);
+    if (s2Osc && s2Gain && _ac) {
+      s2Osc.frequency.setTargetAtTime(f, _ac.currentTime, 0.03);
+      s2Gain.gain.setTargetAtTime((a / 100) * 0.22, _ac.currentTime, 0.03);
+    }
+  }
+
+  function drawSnd2() {
+    const p = prepCv('cvSnd2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = Number(document.getElementById('s2Freq').value);
+    const a = Number(document.getElementById('s2Amp').value);
+    const lam = 344 / f;
+    const Tms = 1000 / f;
+    const dB = Math.round(32 + (a / 100) * 60);
+    document.getElementById('s2FVal').textContent = f + ' Hz ' + (f > 650 ? '(High Pitch 🐦)' : (f < 300 ? '(Low Pitch 🦁)' : '(Mid)'));
+    document.getElementById('s2AVal').textContent = a + '% (' + dB + ' dB)';
+
+    ctx.fillStyle = '#070e1f'; ctx.fillRect(0, 0, w, h);
+    // Oscilloscope Grid
+    ctx.strokeStyle = 'rgba(56,189,248,0.14)'; ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    // Center axis
+    const midY = h * 0.54;
+    ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(16, midY); ctx.lineTo(w - 16, midY); ctx.stroke();
+
+    // Draw Glowing Wave
+    const maxAmpPx = (h * 0.34) * (a / 100);
+    const cycles = (f / 180) * 2.2;
+    ctx.save(); ctx.strokeStyle = s2LiveOn ? '#4ade80' : '#38bdf8';
+    ctx.shadowColor = s2LiveOn ? '#22c55e' : '#38bdf8'; ctx.shadowBlur = 10; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let x = 20; x <= w - 20; x += 2) {
+      const tNorm = ((x - 20) / (w - 40)) * cycles * Math.PI * 2 - s1Phase * 4;
+      let yv = Math.sin(tNorm);
+      if (s2WaveType === 'triangle') yv = (2 / Math.PI) * Math.asin(Math.sin(tNorm));
+      if (s2WaveType === 'sawtooth') yv = 2 * ((tNorm / (Math.PI * 2)) - Math.floor(0.5 + tNorm / (Math.PI * 2)));
+      const py = midY - yv * maxAmpPx;
+      x === 20 ? ctx.moveTo(x, py) : ctx.lineTo(x, py);
+    }
+    ctx.stroke(); ctx.restore();
+
+    // Amplitude arrow
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(w * 0.25, midY); ctx.lineTo(w * 0.25, midY - maxAmpPx); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('A (आयाम)', w * 0.25 + 6, midY - maxAmpPx * 0.5);
+
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`v = f × λ = 344 m/s  |  f = ${f} Hz  ⇒  λ = ${lam.toFixed(2)} m`, w / 2, 24); ctx.textAlign = 'left';
+
+    document.getElementById('s2Read').innerHTML =
+      `<span>🎵 आवृत्ति f: <strong>${f} Hz</strong></span>` +
+      `<span>📏 तरंगदैर्घ्य λ: <strong>${lam.toFixed(2)} m</strong></span>` +
+      `<span>⏱️ आवर्तकाल T: <strong>${Tms.toFixed(2)} ms</strong></span>` +
+      `<span>📢 प्रबलता: <strong>${dB} dB</strong></span>`;
+  }
+
+  // ==================== SIM 3: MEDIUM SPEED RACE & LIGHTNING VS THUNDER ====================
+  let s3Mode = 0, s3Active = false, s3Time = 0;
+  function setS3Mode(m) {
+    s3Mode = m; s3Active = false; s3Time = 0;
+    [0, 1].forEach(i => document.getElementById('s3M' + i).classList.toggle('active', i === m));
+    document.getElementById('s3GoBtn').textContent = m === 0 ? '🏁 Start Race!' : '⚡ Strike Lightning!';
+    document.getElementById('s3SLbl').textContent = m === 0 ? '🌡️ Air Temperature (°C)' : '☁️ Storm Cloud Distance (km)';
+    document.getElementById('s3Slider').min = m === 0 ? 0 : 1;
+    document.getElementById('s3Slider').max = m === 0 ? 50 : 6;
+    document.getElementById('s3Slider').value = m === 0 ? 22 : 2;
+    drawSnd3();
+  }
+  function triggerS3() {
+    s3Time = 0; s3Active = true;
+    if (s3Mode === 1) {
+      const distM = Number(document.getElementById('s3Slider').value) * 1000;
+      const delayS = Math.min(4, distM / 1000 * 0.65); // scaled demo delay
+      playBeep('sawtooth', 90, 42, 0.45, 0.2, delayS);
+    } else {
+      playBeep('sine', 660, 880, 0.1, 0.1);
+    }
+    drawSnd3();
+  }
+  (function bindS3() { const c = document.getElementById('cvSnd3'); if (c) c.addEventListener('click', triggerS3); })();
+
+  function drawSnd3() {
+    const p = prepCv('cvSnd3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const sv = Number(document.getElementById('s3Slider').value);
+
+    ctx.fillStyle = '#081022'; ctx.fillRect(0, 0, w, h);
+
+    if (s3Mode === 0) {
+      const vAir = 331 + 0.6 * sv;
+      document.getElementById('s3SVal').textContent = `${sv} °C (${vAir.toFixed(1)} m/s)`;
+      const lanes = [
+        { name: '🔩 Steel (Solid) — 5960 m/s', v: 5960, col: '#facc15', y: 68 },
+        { name: '💧 Water (Liquid) — 1498 m/s', v: 1498, col: '#38bdf8', y: 136 },
+        { name: `💨 Air (${sv}°C) — ${vAir.toFixed(0)} m/s`, v: vAir, col: '#c084fc', y: 204 }
+      ];
+      const trackLen = w - 60, distRace = 1500; // 1.5 km virtual track
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🏁 1500 m Sound Race: Solid (1st) ≫ Liquid (2nd) ≫ Gas (3rd)!', w / 2, 24); ctx.textAlign = 'left';
+
+      lanes.forEach(ln => {
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(24, ln.y - 16, trackLen, 32, 8); ctx.fill();
+        const frac = Math.min(1, (ln.v * s3Time) / distRace);
+        const px = 34 + frac * (trackLen - 22);
+        ctx.fillStyle = ln.col; ctx.beginPath(); ctx.roundRect(24, ln.y - 16, Math.max(12, px - 24), 32, 8); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(ln.name, 32, ln.y - 22);
+        ctx.fillText(frac >= 1 ? `✅ ${(distRace / ln.v).toFixed(2)}s` : `${Math.round(frac * distRace)}m`, Math.min(w - 64, px + 6), ln.y + 4);
+      });
+      document.getElementById('s3Read').innerHTML = `<span>🔩 स्टील: <strong>0.25 s (Winner!)</strong></span><span>💧 जल: <strong>1.00 s</strong></span><span>💨 वायु (${sv}°C): <strong>${(1500 / vAir).toFixed(2)} s</strong></span>`;
+    } else {
+      const km = sv, realDelay = (km * 1000) / 344;
+      document.getElementById('s3SVal').textContent = `${km} km (Thunder after ${realDelay.toFixed(1)} s)`;
+      // Cloud on left, Observer on right
+      ctx.font = '44px sans-serif'; ctx.fillText('⛈️', 36, 86);
+      ctx.font = '34px sans-serif'; ctx.fillText('🧍', w - 68, h - 40);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, h - 32, w, 32);
+
+      // Lightning flash immediately!
+      if (s3Active && s3Time < 0.35) {
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(64, 90); ctx.lineTo(52, 140); ctx.lineTo(72, 155); ctx.lineTo(54, h - 32); ctx.stroke();
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('⚡ प्रकाश तुरंत पहुँचा (0.000007 s)!', w * 0.34, 62);
+      }
+      // Expanding sound wave ring slowly traveling right
+      if (s3Active) {
+        const prog = Math.min(1, s3Time / (km * 0.65));
+        const wx = 74 + prog * (w - 145);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(74, 120, Math.max(10, wx - 74), -0.45, 0.55); ctx.stroke();
+        ctx.fillStyle = prog >= 1 ? '#4ade80' : '#38bdf8'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(prog >= 1 ? `🔊 गरज ${realDelay.toFixed(1)} s बाद सुनाई दी!` : '🔊 ध्वनि तरंग आ रही है (344 m/s)...', w * 0.34, 172);
+      }
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`⚡ प्रकाश (3×10⁸ m/s) पहले दिखता है, गरज (344 m/s) ${realDelay.toFixed(1)} s बाद!`, w / 2, 24); ctx.textAlign = 'left';
+      document.getElementById('s3Read').innerHTML = `<span>☁️ बादल दूरी: <strong>${km} km</strong></span><span>⚡ चमक समय: <strong>~0 s (तुरंत!)</strong></span><span>🔊 गरज समय: <strong>${realDelay.toFixed(2)} s</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 4: 17.2 m ECHO CLIFF (LIVE AUDIO!) & HALL REVERBERATION ====================
+  let s4Mode = 0, s4Active = false, s4Prog = 0, s4Absorb = false;
+  function setS4Mode(m) {
+    s4Mode = m; s4Active = false; s4Prog = 0;
+    [0, 1].forEach(i => document.getElementById('s4M' + i).classList.toggle('active', i === m));
+    document.getElementById('s4ShoutBtn').textContent = m === 0 ? '🗣️ Shout & Hear Echo!' : '🎭 Toggle Curtains/Panels';
+    document.getElementById('s4SLbl').textContent = m === 0 ? '📏 Cliff Distance d (m)' : '🔊 Sound Absorption (%)';
+    document.getElementById('s4Slider').min = m === 0 ? 6 : 0;
+    document.getElementById('s4Slider').max = m === 0 ? 60 : 100;
+    document.getElementById('s4Slider').value = m === 0 ? 25 : 20;
+    drawSnd4();
+  }
+  function triggerS4Shout() {
+    if (s4Mode === 1) {
+      const sl = document.getElementById('s4Slider');
+      sl.value = Number(sl.value) < 50 ? 90 : 15;
+      drawSnd4();
+      return;
+    }
+    const d = Number(document.getElementById('s4Slider').value);
+    const echoTime = (2 * d) / 344;
+    s4Prog = 0; s4Active = true;
+    // Play ORIGINAL shout beep + REAL DELAYED ECHO beep!
+    playBeep('triangle', 580, 420, 0.11, 0.22, 0);
+    playBeep('triangle', 580, 420, 0.11, 0.13, echoTime);
+    drawSnd4();
+  }
+  (function bindS4() { const c = document.getElementById('cvSnd4'); if (c) c.addEventListener('click', triggerS4Shout); })();
+
+  function drawSnd4() {
+    const p = prepCv('cvSnd4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const sv = Number(document.getElementById('s4Slider').value);
+    ctx.fillStyle = '#081022'; ctx.fillRect(0, 0, w, h);
+
+    if (s4Mode === 0) {
+      const d = sv, tEcho = (2 * d) / 344;
+      const distinct = d >= 17.2;
+      document.getElementById('s4SVal').textContent = `${d} m (t = ${tEcho.toFixed(3)} s)`;
+
+      // Ledge + Person (left) and Cliff (right based on d)
+      const px = 54, cliffX = 130 + ((d - 6) / 54) * (w - 190);
+      ctx.fillStyle = '#334155'; ctx.fillRect(0, h - 36, 95, 36);
+      ctx.font = '38px sans-serif'; ctx.fillText('🗣️', px - 14, h - 42);
+      // Rock Cliff
+      ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cliffX, h); ctx.lineTo(cliffX + 6, 44); ctx.lineTo(w, 44); ctx.lineTo(w, h); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // 17.2 m threshold marker line
+      const m17 = 130 + ((17.2 - 6) / 54) * (w - 190);
+      ctx.strokeStyle = 'rgba(74,222,128,0.5)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(m17, 46); ctx.lineTo(m17, h - 10); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('17.2 m', m17 - 16, h - 14);
+
+      // Outgoing cyan wave (0..0.5) & returning gold echo wave (0.5..1)
+      if (s4Active) {
+        const yMid = h - 72;
+        if (s4Prog <= 0.5) {
+          const wx = px + 24 + (s4Prog / 0.5) * (cliffX - px - 24);
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(wx - 12, yMid, 22, -0.7, 0.7); ctx.stroke();
+        } else {
+          const wx = cliffX - ((s4Prog - 0.5) / 0.5) * (cliffX - px - 24);
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(wx + 12, yMid, 22, Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = distinct ? '#4ade80' : '#f87171'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(distinct ? `✅ स्पष्ट प्रतिध्वनि (DISTINCT ECHO!): d = ${d}m ≥ 17.2m (t = ${tEcho.toFixed(2)}s)` : `❌ कोई स्पष्ट प्रतिध्वनि नहीं (d = ${d}m < 17.2m, t < 0.1s!)`, w / 2, 24);
+      ctx.textAlign = 'left';
+
+      document.getElementById('s4Read').innerHTML =
+        `<span>📏 दूरी d: <strong>${d} m</strong></span>` +
+        `<span>⏱️ लौटने का समय (2d/v): <strong>${tEcho.toFixed(3)} s</strong></span>` +
+        `<span>🔊 परिणाम: <strong>${distinct ? 'स्पष्ट Echo ✅' : 'आवाज़ मिल गई ❌'}</strong></span>`;
+    } else {
+      // Hall Reverberation vs Acoustic Absorption
+      const abs = sv;
+      document.getElementById('s4SVal').textContent = abs + '% Absorbers';
+      // Curved hall ceiling
+      ctx.strokeStyle = abs > 50 ? '#22c55e' : '#94a3b8'; ctx.lineWidth = abs > 50 ? 9 : 4;
+      ctx.beginPath(); ctx.moveTo(36, h - 30); ctx.lineTo(36, 90); ctx.quadraticCurveTo(w / 2, 16, w - 36, 90); ctx.lineTo(w - 36, h - 30); ctx.closePath(); ctx.stroke();
+      // Sound rays bouncing
+      const rays = abs > 60 ? 2 : 6;
+      ctx.strokeStyle = abs > 60 ? 'rgba(74,222,128,0.65)' : 'rgba(248,113,113,0.7)'; ctx.lineWidth = 2;
+      for (let i = 0; i < rays; i++) {
+        const tx = 100 + i * ((w - 200) / Math.max(1, rays - 1));
+        ctx.beginPath(); ctx.moveTo(84, h - 54); ctx.lineTo(tx, 62 + Math.abs(tx - w / 2) * 0.12); ctx.lineTo(w - 76 - i * 32, h - 42); ctx.stroke();
+      }
+      ctx.fillStyle = abs > 60 ? '#4ade80' : '#f87171'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(abs > 60 ? '✅ वक्राकार छत + ध्वनि अवशोषक: स्पष्ट आवाज़ (कम अनुरणन!)' : '⚠️ खाली कंक्रीट हॉल: अत्यधिक अनुरणन (आवाज़ गूँजकर बिगड़ी!)', w / 2, 24); ctx.textAlign = 'left';
+      document.getElementById('s4Read').innerHTML = `<span>🧱 अवशोषण: <strong>${abs}%</strong></span><span>⏱️ गूँज समय: <strong>${(3.2 - (abs / 100) * 2.7).toFixed(1)} s</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 5: SONAR, BAT & METAL CRACK DETECTOR ====================
+  let s5Mode = 0, s5Active = false, s5Prog = 0;
+  function setS5Mode(m) {
+    s5Mode = m; s5Active = false; s5Prog = 0;
+    [0, 1, 2].forEach(i => document.getElementById('s5M' + i).classList.toggle('active', i === m));
+    document.getElementById('s5SLbl').textContent = m === 0 ? '🌊 Seabed Depth d (m)' : (m === 1 ? '🦟 Insect Distance (m)' : '🔩 Internal Crack Depth (%)');
+    document.getElementById('s5Slider').min = m === 0 ? 500 : (m === 1 ? 2 : 0);
+    document.getElementById('s5Slider').max = m === 0 ? 4500 : (m === 1 ? 15 : 100);
+    document.getElementById('s5Slider').value = m === 0 ? 2300 : (m === 1 ? 8 : 55);
+    drawSnd5();
+  }
+  function triggerS5Ping() {
+    s5Prog = 0; s5Active = true;
+    playBeep('sine', 1650, 1480, 0.14, 0.14, 0);
+    playBeep('sine', 1650, 1480, 0.14, 0.08, 0.55);
+    drawSnd5();
+  }
+  (function bindS5() { const c = document.getElementById('cvSnd5'); if (c) c.addEventListener('click', triggerS5Ping); })();
+
+  function drawSnd5() {
+    const p = prepCv('cvSnd5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const sv = Number(document.getElementById('s5Slider').value);
+
+    ctx.fillStyle = '#061224'; ctx.fillRect(0, 0, w, h);
+
+    if (s5Mode === 0) {
+      const d = sv, tSec = (2 * d) / 1531;
+      document.getElementById('s5SVal').textContent = `${d} m (t = ${tSec.toFixed(2)} s)`;
+      const surfY = 58, bedY = 105 + ((d - 500) / 4000) * (h - 135);
+      // Ocean water
+      ctx.fillStyle = 'rgba(2,132,199,0.28)'; ctx.fillRect(0, surfY, w, h - surfY);
+      // Seabed + Wreck
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, bedY, w, h - bedY);
+      ctx.font = '26px sans-serif'; ctx.fillText('🛥️', w * 0.45, bedY - 4);
+      // Ship on surface
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(w * 0.34, surfY - 8); ctx.lineTo(w * 0.62, surfY - 8); ctx.lineTo(w * 0.56, surfY + 10); ctx.lineTo(w * 0.38, surfY + 10); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(w * 0.43, surfY - 26, 36, 18);
+
+      // Animated SONAR ping down (cyan) & echo up (gold)
+      if (s5Active) {
+        if (s5Prog <= 0.5) {
+          const py = surfY + 14 + (s5Prog / 0.5) * (bedY - surfY - 22);
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(w * 0.45, py - 12, 22, 0.3, Math.PI - 0.3); ctx.stroke();
+        } else {
+          const py = bedY - 12 - ((s5Prog - 0.5) / 0.5) * (bedY - surfY - 22);
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(w * 0.52, py + 12, 22, Math.PI + 0.3, Math.PI * 2 - 0.3); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`🚢 SONAR: d = (v × t)/2 = (1531 × ${tSec.toFixed(2)})/2 = ${d} m`, w / 2, 22); ctx.textAlign = 'left';
+      document.getElementById('s5Read').innerHTML = `<span>⏱️ Echo समय t: <strong>${tSec.toFixed(2)} s</strong></span><span>🌊 गहराई d: <strong>${d} m (${(d/1000).toFixed(2)} km)</strong></span>`;
+    } else if (s5Mode === 1) {
+      // Bat Echolocation
+      const d = sv, tMs = ((2 * d) / 344) * 1000;
+      document.getElementById('s5SVal').textContent = `${d} m (${tMs.toFixed(1)} ms)`;
+      const bx = 66, ix = 140 + ((d - 2) / 13) * (w - 200), cy = h * 0.55;
+      ctx.font = '42px sans-serif'; ctx.fillText('🦇', bx - 16, cy + 10);
+      ctx.font = '26px sans-serif'; ctx.fillText('🦟', ix, cy + 8);
+      if (s5Active) {
+        const xw = s5Prog <= 0.5 ? (bx + 26 + (s5Prog / 0.5) * (ix - bx - 26)) : (ix - ((s5Prog - 0.5) / 0.5) * (ix - bx - 26));
+        ctx.strokeStyle = s5Prog <= 0.5 ? '#38bdf8' : '#facc15'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(xw, cy, 18, s5Prog <= 0.5 ? -0.7 : Math.PI - 0.7, s5Prog <= 0.5 ? 0.7 : Math.PI + 0.7); ctx.stroke();
+      }
+      ctx.fillStyle = '#c084fc'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`🦇 चमगादड़ पराध्वनि (> 20 kHz): कीट ${d} m दूर है (Echo = ${tMs.toFixed(1)} ms)!`, w / 2, 26); ctx.textAlign = 'left';
+      document.getElementById('s5Read').innerHTML = `<span>🦇 तरंग: <strong>Ultrasound (&gt;20 kHz)</strong></span><span>🦟 शिकार दूरी: <strong>${d} m</strong></span>`;
+    } else {
+      // Metal Crack Detector
+      const hasCrack = sv > 15;
+      document.getElementById('s5SVal').textContent = hasCrack ? `Crack Present (${sv}%)` : 'No Crack (Solid ✅)';
+      const bx = 95, bw = w - 190, by = 64, bh = 130;
+      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+      ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+      // Transmitter (left) & Detectors (right)
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(bx - 26, by + 16, 22, bh - 32);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(bx + bw + 4, by + 16, 22, bh - 32);
+      // Hidden Crack
+      if (hasCrack) {
+        const cx = bx + (sv / 100) * (bw - 40) + 15;
+        ctx.fillStyle = '#090f1f'; ctx.fillRect(cx, by + 44, 14, 42);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.strokeRect(cx, by + 44, 14, 42);
+        // Top & bottom rays pass; middle ray bounces back!
+        ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.5;
+        [by + 28, by + bh - 28].forEach(ry => { ctx.beginPath(); ctx.moveTo(bx, ry); ctx.lineTo(bx + bw, ry); ctx.stroke(); });
+        ctx.strokeStyle = '#f87171'; ctx.beginPath(); ctx.moveTo(bx, by + 65); ctx.lineTo(cx, by + 65); ctx.stroke();
+        ctx.fillStyle = '#f87171'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚠️ भीतर दरार मिली! मध्य पराध्वनि किरण वापस लौट गई!', w / 2, 26);
+      } else {
+        ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.5;
+        [by + 28, by + 65, by + bh - 28].forEach(ry => { ctx.beginPath(); ctx.moveTo(bx, ry); ctx.lineTo(bx + bw, ry); ctx.stroke(); });
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('✅ कोई दरार नहीं — सभी पराध्वनि तरंगें सीधे संसूचक तक पहुँचीं!', w / 2, 26);
+      }
+      ctx.textAlign = 'left';
+      document.getElementById('s5Read').innerHTML = `<span>🔩 धातु ब्लॉक जाँच: <strong>${hasCrack ? 'दरार पकड़ी गई ⚠️' : '100% सुरक्षित ✅'}</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 6: 3D DETAILED MARKED HUMAN EAR STUDIO ====================
+  const EAR_PARTS = [
+    { id: 0, name: 'All 8 Marks', hi: 'सभी 8 भाग — बाहरी, मध्य व आंतरिक कान का पूरा पथ (ध्वनि → कंपन → प्रवर्धन → विद्युत सिग्नल → मस्तिष्क)' },
+    { id: 1, name: '1. Pinna (कर्ण पल्लव)', hi: 'बाहरी कान का कीप जैसा भाग — परिवेश से ध्वनि तरंगें एकत्रित करता है।' },
+    { id: 2, name: '2. Canal (श्रवण नलिका)', hi: 'एकत्रित ध्वनि तरंगों को सीधे भीतर कर्ण पटह (Eardrum) तक पहुँचाती है।' },
+    { id: 3, name: '3. Eardrum (कर्ण पटह)', hi: 'पतली तनी हुई झिल्ली — संपीडन व विरलन से कंपन करने लगती है।' },
+    { id: 4, name: '4. Hammer (मुग्दरक)', hi: 'मध्य कान की पहली हड्डी जो कर्ण पटह से सीधे जुड़ी होती है।' },
+    { id: 5, name: '5. Anvil (निहाई)', hi: 'मध्य कान की दूसरी हड्डी जो कंपनों को आगे बढ़ाती है।' },
+    { id: 6, name: '6. Stirrup (वलयक)', hi: 'मानव शरीर की सबसे छोटी हड्डी — कंपनों को कई गुना बढ़ाकर कर्णावर्त को देती है।' },
+    { id: 7, name: '7. Cochlea (कर्णावर्त)', hi: 'आंतरिक कान की सर्पिलाकार नली — दाब परिवर्तनों को विद्युत संकेतों (Electrical Signals) में बदलती है!' },
+    { id: 8, name: '8. Auditory Nerve', hi: 'श्रवण तंत्रिका विद्युत संकेतों को मस्तिष्क (Brain) तक ले जाती है जहाँ हम ध्वनि समझते हैं!' }
+  ];
+  let s6Part = 0, s6Play = true;
+  function buildEarChips() {
+    const row = document.getElementById('earChipsRow'); if (!row) return;
+    row.innerHTML = EAR_PARTS.map(p => `<button class="ear-chip${p.id === s6Part ? ' active' : ''}" onclick="selectEarPart(${p.id})">${p.name}</button>`).join('');
+  }
+  function selectEarPart(id) {
+    s6Part = id;
+    buildEarChips();
+    const p = EAR_PARTS[id];
+    document.getElementById('earInfoBox').innerHTML = `<strong>👂 ${p.name}:</strong> ${p.hi}`;
+    playBeep('sine', 420 + id * 55, 520 + id * 55, 0.08, 0.07);
+    drawSnd6();
+  }
+  function toggleS6Play() { s6Play = !s6Play; document.getElementById('s6PlayBtn').textContent = s6Play ? '⏸ Pause' : '▶ Play'; }
+
+  function drawSnd6() {
+    const p = prepCv('cvSnd6'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#081022'; ctx.fillRect(0, 0, w, h);
+
+    // 3 Zone Dividers
+    const z1 = w * 0.44, z2 = w * 0.65;
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(z1, 28); ctx.lineTo(z1, h - 10); ctx.moveTo(z2, 28); ctx.lineTo(z2, h - 10); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('OUTER EAR (बाहरी)', z1 * 0.5, 20);
+    ctx.fillStyle = '#facc15'; ctx.fillText('MIDDLE (मध्य)', (z1 + z2) * 0.5, 20);
+    ctx.fillStyle = '#c084fc'; ctx.fillText('INNER EAR (आंतरिक)', (z2 + w) * 0.5, 20);
+
+    const cy = h * 0.56;
+    const vib = Math.sin(s1Phase * 12) * 4;
+
+    // 1. Incoming cyan sound waves
+    for (let i = 0; i < 3; i++) {
+      const wx = 18 + ((s1Phase * 42 + i * 28) % 90);
+      ctx.strokeStyle = `rgba(56,189,248,${1 - wx / 120})`; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(wx, cy, 16 + i * 6, -0.7, 0.7); ctx.stroke();
+    }
+
+    // 1. Pinna (Outer Ear curve)
+    const hi = (id) => (s6Part === 0 || s6Part === id);
+    ctx.strokeStyle = hi(1) ? '#f59e0b' : '#475569'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(72, cy, 48, Math.PI * 0.62, Math.PI * 1.38); ctx.stroke();
+
+    // 2. Auditory Canal
+    ctx.fillStyle = hi(2) ? 'rgba(245,158,11,0.26)' : 'rgba(71,85,105,0.2)';
+    ctx.strokeStyle = hi(2) ? '#fbbf24' : '#475569'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(82, cy - 16, z1 - 92, 32, 8); ctx.fill(); ctx.stroke();
+
+    // 3. Eardrum (Vibrating tilted oval)
+    ctx.fillStyle = hi(3) ? '#38bdf8' : '#475569';
+    ctx.beginPath(); ctx.ellipse(z1 - 4 + vib * 0.7, cy, 7, 22, -0.2, 0, Math.PI * 2); ctx.fill();
+
+    // 4-5-6. Three Tiny Bones (Hammer, Anvil, Stirrup)
+    ctx.strokeStyle = (hi(4) || hi(5) || hi(6)) ? '#fde047' : '#64748b'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(z1 + 2 + vib * 0.7, cy);
+    ctx.lineTo(z1 + 28 + vib, cy - 18); // Hammer
+    ctx.lineTo(z1 + 58 + vib * 1.1, cy - 8); // Anvil
+    ctx.lineTo(z2 + 4 + vib * 1.2, cy); // Stirrup
+    ctx.stroke();
+
+    // 7. Spiral Cochlea
+    const cochX = z2 + 48, cochY = cy;
+    ctx.strokeStyle = hi(7) ? '#c084fc' : '#475569'; ctx.lineWidth = 6;
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 4.2; a += 0.25) {
+      const r = 4 + a * 2.5;
+      const px = cochX + Math.cos(a) * r, py = cochY + Math.sin(a) * r;
+      a === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 8. Auditory Nerve + Glowing Golden Electric Pulses to Brain
+    ctx.strokeStyle = hi(8) ? '#facc15' : '#475569'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(cochX + 34, cochY); ctx.lineTo(w - 14, cochY - 12); ctx.stroke();
+    // Travelling electrical impulse dot
+    const impX = cochX + 34 + ((s1Phase * 60) % Math.max(20, w - cochX - 48));
+    ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(impX, cochY - 6, 5, 0, Math.PI * 2); ctx.fill();
+
+    // Clean textbook labels on canvas
+    ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = '#e2e8f0';
+    if (hi(1)) ctx.fillText('Pinna', 56, cy + 62);
+    if (hi(2)) ctx.fillText('Canal', (82 + z1) * 0.5, cy + 32);
+    if (hi(3)) ctx.fillText('Eardrum', z1 - 6, cy + 40);
+    if (hi(4) || hi(5) || hi(6)) ctx.fillText('3 Bones', (z1 + z2) * 0.5, cy - 34);
+    if (hi(7)) ctx.fillText('Cochlea', cochX, cochY + 48);
+    if (hi(8)) ctx.fillText('→ Brain', w - 34, cochY - 26);
+    ctx.textAlign = 'left';
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const sIdx = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+
+    if (s1Play || s2LiveOn || s6Play) s1Phase += dt * s1Spd;
+
+    if (sIdx === 0 && s1Play) drawSnd1();
+    else if (sIdx === 1) drawSnd2();
+    else if (sIdx === 2 && s3Active) {
+      s3Time += dt * 1.1;
+      if (s3Time > 5.2) { s3Time = 0; s3Active = false; }
+      drawSnd3();
+    } else if (sIdx === 3 && s4Active) {
+      s4Prog += dt * 1.25;
+      if (s4Prog >= 1) { s4Prog = 0; s4Active = false; }
+      drawSnd4();
+    } else if (sIdx === 4 && s5Active) {
+      s5Prog += dt * 1.15;
+      if (s5Prog >= 1) { s5Prog = 0; s5Active = false; }
+      drawSnd5();
+    } else if (sIdx === 5 && s6Play) {
+      drawSnd6();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BOARD + NTSE MCQs ====================
+  const soundQuizData = [
+    { q: "ध्वनि तरंगें किस माध्यम में संचरण नहीं कर सकतीं? [Board Most VVI]", opts: ["ठोस (Solid)", "द्रव (Liquid)", "गैस (Gas)", "निर्वात (Vacuum)"], ans: 3, exp: "ध्वनि एक यांत्रिक तरंग है जिसे चलने के लिए भौतिक माध्यम चाहिए — निर्वात में यह नहीं चलती।" },
+    { q: "मानव कान के लिए सामान्य श्रव्यता का परिसर (Audible Range) क्या है? [NCERT VVI]", opts: ["0 Hz से 20 Hz", "20 Hz से 20,000 Hz", "20,000 Hz से अधिक", "100 Hz से 1000 Hz"], ans: 1, exp: "मनुष्य 20 Hz से 20,000 Hz (20 kHz) के बीच की आवृत्ति की ध्वनि सुन सकता है।" },
+    { q: "स्पष्ट प्रतिध्वनि (Echo) सुनने के लिए परावर्तक सतह की न्यूनतम दूरी (22°C पर) कितनी होनी चाहिए? [Board VVI]", opts: ["10 m", "17.2 m", "34.4 m", "50 m"], ans: 1, exp: "2d = 344 × 0.1 = 34.4 m ⇒ d = 17.2 m।" },
+    { q: "ध्वनि का तारत्व (Pitch) किस भौतिक राशि पर निर्भर करता है?", opts: ["आयाम (Amplitude)", "आवृत्ति (Frequency)", "तरंग वेग", "घनत्व"], ans: 1, exp: "अधिक आवृत्ति ⇒ तीखी आवाज़ (उच्च तारत्व); कम आवृत्ति ⇒ भारी आवाज़ (निम्न तारत्व)।" },
+    { q: "ध्वनि की चाल (Speed of Sound) सबसे अधिक किसमें होती है? [Board VVI]", opts: ["वायु (Air)", "जल (Water)", "इस्पात/ठोस (Steel)", "निर्वात (Vacuum)"], ans: 2, exp: "चाल क्रम: ठोस (5960 m/s) > द्रव (1498 m/s) > गैस (344 m/s)।" },
+    { q: "आवृत्ति (Frequency) का SI मात्रक क्या है?", opts: ["सेकंड (s)", "मीटर (m)", "हर्ट्ज़ (Hz)", "डेसीबल (dB)"], ans: 2, exp: "आवृत्ति का SI मात्रक हर्ट्ज़ (Hz = s⁻¹) है।" },
+    { q: "ध्वनि की प्रबलता (Loudness) किस पर निर्भर करती है?", opts: ["आयाम (Amplitude)", "आवृत्ति", "तरंगदैर्घ्य", "आवर्तकाल"], ans: 0, exp: "प्रबलता आयाम के वर्ग (A²) के समानुपाती होती है और डेसीबल (dB) में मापी जाती है।" },
+    { q: "चमगादड़ अँधेरे में उड़ने व शिकार पकड़ने के लिए किस ध्वनि का उपयोग करते हैं?", opts: ["अवश्रव्य (< 20 Hz)", "श्रव्य ध्वनि", "पराध्वनि (Ultrasound > 20 kHz)", "प्रकाश तरंग"], ans: 2, exp: "चमगादड़ व डॉल्फ़िन पराध्वनि (Ultrasound) तरंगों के परावर्तन (इकोलोकेशन) का उपयोग करते हैं।" },
+    { q: "मानव कान का कौन-सा भाग दाब परिवर्तनों को विद्युत संकेतों में बदलकर मस्तिष्क को भेजता है?", opts: ["कर्ण पल्लव (Pinna)", "कर्ण पटह (Eardrum)", "कर्णावर्त (Cochlea)", "मुग्दरक (Hammer)"], ans: 2, exp: "आंतरिक कान का कर्णावर्त (Cochlea) दाब परिवर्तनों को विद्युत संकेतों में बदलता है।" },
+    { q: "समुद्र की गहराई मापने वाले यंत्र SONAR का सूत्र है:", opts: ["d = v × t", "d = (v × t) / 2", "d = 2v / t", "d = v / t"], ans: 1, exp: "SONAR में पराध्वनि जाकर लौटती है (कुल दूरी 2d = v×t), अतः गहराई d = vt/2 होती है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    stopAllAudio();
+    if (idx === 0) setTimeout(drawSnd1, 40);
+    if (idx === 1) setTimeout(drawSnd2, 40);
+    if (idx === 2) setTimeout(drawSnd3, 40);
+    if (idx === 3) setTimeout(drawSnd4, 40);
+    if (idx === 4) setTimeout(drawSnd5, 40);
+    if (idx === 5) setTimeout(drawSnd6, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') {
+      const i = window.currentSlide;
+      if (i === 0) drawSnd1(); if (i === 1) drawSnd2(); if (i === 2) drawSnd3();
+      if (i === 3) drawSnd4(); if (i === 4) drawSnd5(); if (i === 5) drawSnd6();
+    }
+  });
+
+  buildEarChips();
+  drawSnd1();
+  drawSnd2();
+  drawSnd3();
+  drawSnd4();
+  drawSnd5();
+  drawSnd6();
+  buildQuiz('soundQuiz', soundQuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

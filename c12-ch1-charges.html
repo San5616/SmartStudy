@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 1: वैद्युत आवेश तथा क्षेत्र (Electric Charges &amp; Fields) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 60px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(56,189,248,0.12));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #f43f5e; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .drag-hint {
+    font-size: 0.72rem; color: #fb7185; font-weight: 700;
+    background: rgba(244,63,94,0.16); padding: 2px 8px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#fb7185">⚡ वैद्युत आवेश तथा क्षेत्र (Electric Charges &amp; Fields — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: ELECTRIC CHARGE, INDUCTION & QUANTIZATION ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: आवेश व प्रेरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: वैद्युत आवेश, प्रेरण द्वारा आवेशन तथा आवेश का क्वांटमीकरण (Charge, Induction &amp; Quantization)</h2>
+        <div class="en-sub">Two Kinds of Charge • Gold-Leaf Electroscope • Charging by Induction • Additivity, Conservation &amp; Quantization (q = ±ne)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: q = ±ne | e = 1.6 × 10⁻¹⁹ C | 1 C में 6.25 × 10¹⁸ इलेक्ट्रॉन | आवेश अदिश व संरक्षित है!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.1 वैद्युत आवेश के 2 प्रकार (+q, −q), चालक–विद्युतरोधी व स्वर्ण-पत्र विद्युतदर्शी (Electroscope)" data-subtopic-id="c12_1_1">
+            <span class="box-tag">⚡ वैद्युत आवेश व स्वर्ण-पत्र विद्युतदर्शी <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>आवेश के प्रकार:</strong> <strong>धनावेश (+)</strong> (इलेक्ट्रॉनों की कमी, जैसे रेशम से रगड़ी काँच की छड़) और <strong>ऋणावेश (−)</strong> (इलेक्ट्रॉनों की अधिकता, जैसे ऊन से रगड़ी एबोनाइट छड़)। सजातीय आवेश <strong>प्रतिकर्षित</strong> व विजातीय <strong>आकर्षित</strong> होते हैं।</li>
+              <li><strong>स्वर्ण-पत्र विद्युतदर्शी (Gold-Leaf Electroscope):</strong> किसी वस्तु पर आवेश की उपस्थिति व परिमाण का पता लगाने का यंत्र — आवेश बढ़ने पर सोने की पत्तियों का फैलाव बढ़ता है।</li>
+            </ul>
+            <div class="en-block"><strong>Electric Charge &amp; Electroscope:</strong> Like charges repel, unlike attract. Positive charge = electron deficit; Negative charge = electron excess. Gold-leaf electroscope detects charge via leaf divergence.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.2 आवेशन की 3 विधियाँ — घर्षण (Friction), चालन (Conduction) तथा प्रेरण (Charging by Induction)" data-subtopic-id="c12_1_2">
+            <span class="box-tag">🧲 प्रेरण द्वारा आवेशन (Charging by Induction — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>घर्षण (Friction):</strong> दो वस्तुओं को रगड़ने पर इलेक्ट्रॉन स्थानांतरण (समान व विपरीत आवेश)।</li>
+              <li><strong>चालन (Conduction):</strong> स्पर्श कराने पर समान प्रकृति का आवेश साझा होना।</li>
+              <li><strong>प्रेरण (Induction):</strong> बिना स्पर्श कराए किसी आवेशित छड़ को पास लाकर विपरीत आवेश प्रेरित करना — इस विधि में छड़ का आवेश <strong>बिल्कुल कम नहीं होता</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Charging by Induction:</strong> Bringing a charged rod near an insulated conductor induces opposite charge on the nearer side without physical contact or loss of rod charge.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.3 आवेश के 3 मूल गुण — योज्यता, आवेश संरक्षण तथा क्वांटमीकरण (q = ±ne)" data-subtopic-id="c12_1_3">
+            <span class="box-tag">🔢 आवेश के 3 मूल गुण (3-Mark Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">q = ± n·e &nbsp;|&nbsp; e = 1.6 × 10⁻¹⁹ C &nbsp;|&nbsp; 1 C = 6.25 × 10¹⁸ e</div>
+            <ul>
+              <li><strong>1. योज्यता (Additivity):</strong> कुल आवेश सभी आवेशों का बीजगणितीय योग है ($q = q_1 + q_2 + \dots + q_n$)।</li>
+              <li><strong>2. संरक्षण (Conservation):</strong> विलगित निकाय का कुल आवेश सदैव नियत रहता है (न उत्पन्न, न नष्ट)।</li>
+              <li><strong>3. क्वांटमीकरण (Quantization):</strong> किसी वस्तु पर आवेश सदैव मूल आवेश $e$ का <strong>पूर्णांक गुणज</strong> ($n = 1, 2, 3\dots$) होता है (मिलिकन तेल-बूँद प्रयोग द्वारा सिद्ध)।</li>
+            </ul>
+            <div class="tip-pill"><strong>🔥 Board/NEET ट्रिक:</strong> आवेश <strong>वेग से स्वतंत्र (Invariant)</strong> होता है, जबकि द्रव्यमान वेग बढ़ने पर बढ़ता है! साथ ही आवेशन में द्रव्यमान थोड़ा बदलता है ($-\text{ve}$ आवेश ⇒ द्रव्यमान बढ़ा)।</div>
+            <div class="en-block"><strong>Basic Properties:</strong> Charge is additive, conserved, quantized ($q = \pm ne$), and relativistically invariant (independent of speed).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>यदि किसी पिंड से 1 सेकंड में $10^9$ इलेक्ट्रॉन निकलते हैं, तो 1 C आवेश जमा होने में कितना समय लगेगा? (NCERT Ex 1.2)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">1 s में आवेश = $10^9 \times 1.6 \times 10^{-19} = 1.6 \times 10^{-10}\text{ C}$ ⇒ समय = $1 / (1.6 \times 10^{-10}) = 6.25 \times 10^9\text{ s} \approx$ <strong>198 वर्ष!</strong></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>⚡ 3D Electroscope &amp; Charging by Induction Studio</h3>
+              <span class="drag-hint">Interactive Charge Lab</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="e1M0" onclick="setE1Mode(0)">🔔 Gold-Leaf Electroscope</button>
+              <button class="pbtn" id="e1M1" onclick="setE1Mode(1)">🧲 Induction (4-Step Demo)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvE1" height="255"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="e1L1">Rod Charge q (×10¹² e)</span><span id="e1V1">+6</span></label><input type="range" id="e1S1" min="-10" max="10" step="1" value="6" oninput="drawE1()"></div>
+              <div class="slider-item"><label><span id="e1L2">Rod Proximity / Step</span><span id="e1V2">70%</span></label><input type="range" id="e1S2" min="0" max="100" value="70" oninput="drawE1()"></div>
+            </div>
+            <div class="readout-bar" id="e1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: COULOMB'S LAW, VECTOR FORM & DIELECTRIC ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: कूलॉम नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: कूलॉम का नियम, सदिश रूप, परावैद्युतांक (K) तथा अध्यारोपण सिद्धांत (Coulomb's Law)</h2>
+        <div class="en-sub">F = (1/4πε₀)(q₁q₂/r²) • Vector Form F₁₂ = −F₂₁ • Dielectric Constant K = ε/ε₀ • Superposition Principle</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: F = k(q₁q₂)/r² | k = 9×10⁹ N m² C⁻² | ε₀ = 8.854×10⁻¹² C² N⁻¹ m⁻² | F_m = F₀/K</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.4 कूलॉम का नियम, ε₀ का मान (8.854 × 10⁻¹²), मात्रक व विमा [M⁻¹L⁻³T⁴A²] (Board VVI)" data-subtopic-id="c12_2_1">
+            <span class="box-tag">🧲 कूलॉम का नियम (Coulomb's Law — Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>दो स्थिर बिंदु आवेशों ($q_1, q_2$) के बीच लगने वाला आकर्षण या प्रतिकर्षण बल दोनों आवेशों के परिमाणों के गुणनफल के अनुक्रमानुपाती और बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है:</p>
+            <div class="big-formula">F = 1/(4πε₀) · (q₁q₂)/r² &nbsp;&nbsp;|&nbsp;&nbsp; 1/(4πε₀) = 9 × 10⁹ N m² C⁻²</div>
+            <ul>
+              <li><strong>निर्वात की विद्युतशीलता ($\varepsilon_0$):</strong> $8.854 \times 10^{-12}\text{ C}^2\text{ N}^{-1}\text{ m}^{-2}$ (या $\text{F m}^{-1}$)।</li>
+              <li><strong>$\varepsilon_0$ का विमीय सूत्र (Most Asked MCQ!):</strong> <strong>$[M^{-1}L^{-3}T^4A^2]$</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Coulomb's Law:</strong> $F = k q_1 q_2 / r^2$ where $k = 1/(4\pi\varepsilon_0) = 9\times 10^9\text{ N m}^2\text{ C}^{-2}$ and $\varepsilon_0 = 8.854\times 10^{-12}\text{ C}^2\text{ N}^{-1}\text{ m}^{-2}$ with dimensions $[M^{-1}L^{-3}T^4A^2]$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.5 कूलॉम नियम का सदिश रूप (F⃗₁₂ = −F⃗₂₁) — न्यूटन तृतीय नियम व केंद्रीय बल" data-subtopic-id="c12_2_2">
+            <span class="box-tag">➡️ सदिश रूप (Vector Form — 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F⃗₁₂ = 1/(4πε₀) · (q₁q₂)/r² · r̂₂₁ = − F⃗₂₁</div>
+            <p>यहाँ $\hat{r}_{21} = -\hat{r}_{12}$ होने से <strong>$\vec{F}_{12} = -\vec{F}_{21}$</strong> सिद्ध होता है — अर्थात् कूलॉम बल एक <strong>केंद्रीय बल (Central Force)</strong> है और <strong>न्यूटन के तृतीय नियम</strong> का पूर्णतः पालन करता है। ($q_1 q_2 > 0 \Rightarrow$ प्रतिकर्षण, $q_1 q_2 < 0 \Rightarrow$ आकर्षण)।</p>
+            <div class="en-block"><strong>Vector Form:</strong> Shows electrostatic force acts along the line joining the charges (central force) and obeys Newton's 3rd Law ($\vec{F}_{12} = -\vec{F}_{21}$).</div>
+          </div>
+
+          <div class="box" data-subtopic="1.6 परावैद्युतांक (K = ε/ε₀ = F₀/F_m) तथा बहु-आवेशों का अध्यारोपण सिद्धांत (Superposition)" data-subtopic-id="c12_2_3">
+            <span class="box-tag">💧 परावैद्युतांक (Dielectric K) व अध्यारोपण सिद्धांत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परावैद्युतांक / आपेक्षिक विद्युतशीलता ($K$ या $\varepsilon_r$):</strong> $K = \varepsilon/\varepsilon_0 = F_{\text{air}}/F_{\text{medium}}$ ⇒ किसी माध्यम में बल <strong>$F_m = F_0 / K$</strong> घट जाता है! (वायु: $K=1$, जल: $K \approx 80$, धातु: $K = \infty$)।</li>
+              <li><strong>अध्यारोपण सिद्धांत (Superposition):</strong> किसी आवेश पर कुल बल अन्य सभी आवेशों द्वारा अलग-अलग लगाए गए बलों के <strong>सदिश योग</strong> ($\vec{F}_1 = \vec{F}_{12} + \vec{F}_{13} + \dots$) के बराबर होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Dielectric &amp; Superposition:</strong> Medium reduces force by factor $K$ ($F_m = F_0/K$; for water $K=80$, metals $K=\infty$). Net force on a charge equals vector sum of individual forces.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>वायु में रखे दो आवेशों के बीच बल 80 N है। यदि उन्हें पानी ($K = 80$) में उतनी ही दूरी पर डुबो दिया जाए, तो नया बल कितना होगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$F_m = F_0 / K = 80 / 80 =$ <strong>1 N</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🧲💧 3D Coulomb Force &amp; Dielectric Tank Lab</h3>
+              <span class="drag-hint">Live Inverse-Square + K</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="e2K0" onclick="setE2K(0)">🌌 Vacuum (K=1)</button>
+              <button class="pbtn" id="e2K1" onclick="setE2K(1)">🛢️ Oil (K=2.2)</button>
+              <button class="pbtn" id="e2K2" onclick="setE2K(2)">🪟 Glass (K=5)</button>
+              <button class="pbtn" id="e2K3" onclick="setE2K(3)">💧 Water (K=80)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvE2" height="255"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>Charge q₁ (µC)</span><span id="e2Q1V">+4 µC</span></label><input type="range" id="e2Q1" min="-10" max="10" step="1" value="4" oninput="drawE2()"></div>
+              <div class="slider-item"><label><span>Charge q₂ (µC)</span><span id="e2Q2V">−6 µC</span></label><input type="range" id="e2Q2" min="-10" max="10" step="1" value="-6" oninput="drawE2()"></div>
+              <div class="slider-item"><label><span>Distance r (m)</span><span id="e2RV">2.0 m</span></label><input type="range" id="e2R" min="1" max="6" step="0.5" value="2" oninput="drawE2()"></div>
+            </div>
+            <div class="readout-bar" id="e2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ELECTRIC FIELD & FIELD LINES ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: विद्युत क्षेत्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: विद्युत क्षेत्र की तीव्रता (E = F/q₀), क्षेत्र रेखाएँ व सतत आवेश वितरण (Electric Field)</h2>
+        <div class="en-sub">E = kq/r² • SI Unit: N C⁻¹ or V m⁻¹ • 5 Properties of Field Lines • Linear (λ), Surface (σ) &amp; Volume (ρ) Density</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: E⃗ = F⃗/q₀ = kq/r² r̂ | SI: N C⁻¹ या V m⁻¹ | दो क्षेत्र रेखाएँ कभी नहीं काटतीं!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.7 विद्युत क्षेत्र की तीव्रता E⃗ = F⃗/q₀ = kq/r² r̂ — SI मात्रक (N/C, V/m) व विमा [MLT⁻³A⁻¹]" data-subtopic-id="c12_3_1">
+            <span class="box-tag">⚡ विद्युत क्षेत्र की तीव्रता (Electric Field Intensity) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>विद्युत क्षेत्र के किसी बिंदु पर रखे एकांक धन परीक्षण आवेश ($q_0 \to 0$) पर लगने वाले बल को उस बिंदु पर <strong>विद्युत क्षेत्र की तीव्रता ($\vec{E}$)</strong> कहते हैं। यह एक <strong>सदिश राशि</strong> है।</p>
+            <div class="big-formula">E⃗ = F⃗/q₀ = 1/(4πε₀) · q/r² r̂ &nbsp;|&nbsp; SI: N C⁻¹ या V m⁻¹</div>
+            <p><strong>विमीय सूत्र:</strong> $[MLT^{-3}A^{-1}]$। धनावेश से $\vec{E}$ बाहर की ओर और ऋणावेश की ओर अंदर होता है।</p>
+            <div class="en-block"><strong>Electric Field:</strong> Force per unit positive test charge: $E = F/q_0 = kq/r^2$. Vector quantity; SI unit $\text{N C}^{-1}$ or $\text{V m}^{-1}$; dimensions $[MLT^{-3}A^{-1}]$.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.8 विद्युत क्षेत्र रेखाएँ (Electric Field Lines) के 5 मुख्य गुण — कभी क्यों नहीं काटतीं?" data-subtopic-id="c12_3_2">
+            <span class="box-tag">🌐 विद्युत क्षेत्र रेखाओं के 5 गुण (3-Mark Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ol style="padding-left:18px;">
+              <li>ये धनावेश ($+$) से प्रारंभ होकर ऋणावेश ($-$) पर समाप्त होती हैं — <strong>कभी बंद वक्र (Closed Loops) नहीं बनातीं</strong> (चुंबकीय रेखाओं से मुख्य अंतर!)।</li>
+              <li>किसी बिंदु पर खींची गई <strong>स्पर्शरेखा (Tangent)</strong> वहाँ $\vec{E}$ की दिशा बताती है।</li>
+              <li><strong>दो क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काटतीं</strong> — यदि काटतीं तो कटान बिंदु पर 2 स्पर्शरेखाएँ (अर्थात् 2 दिशाएँ) होतीं, जो असंभव है!</li>
+              <li>रेखाओं की सघनता (Closeness) $\vec{E}$ के परिमाण को दर्शाती है; एकसमान क्षेत्र में ये समांतर व समदूरस्थ होती हैं।</li>
+              <li>चालक की सतह पर ये सदैव <strong>लंबवत (90°)</strong> होती हैं और चालक के भीतर <strong>शून्य</strong> होती हैं।</li>
+            </ol>
+            <div class="en-block"><strong>Field Lines:</strong> Start at +q, end at −q, never form closed loops, never intersect (would give two E directions at one point), and meet conductors perpendicularly.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.9 सतत आवेश वितरण (λ = q/L, σ = q/A, ρ = q/V) तथा आवेशित वलय के अक्ष पर E" data-subtopic-id="c12_3_3">
+            <span class="box-tag">📏 सतत आवेश घनत्व (Continuous Charge Density) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>रेखीय आवेश घनत्व ($\lambda = q/L$):</strong> मात्रक $\text{C m}^{-1}$ | <strong>पृष्ठीय ($\sigma = q/A$):</strong> $\text{C m}^{-2}$ | <strong>आयतन ($\rho = q/V$):</strong> $\text{C m}^{-3}$।</li>
+              <li><strong>आवेशित वलय (Ring) के अक्ष पर (NEET Gold!):</strong> $E = \frac{kQx}{(R^2+x^2)^{3/2}}$ (केंद्र $x=0$ पर $E=0$; अधिकतम $x = \pm R/\sqrt{2}$ पर!)।</li>
+            </ul>
+            <div class="en-block"><strong>Charge Densities:</strong> Linear $\lambda = q/L$, Surface $\sigma = q/A$, Volume $\rho = q/V$. Charged ring axial field peaks at $x = \pm R/\sqrt{2}$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>विद्युत क्षेत्र रेखाएँ और चुंबकीय क्षेत्र रेखाओं में 2 प्रमुख अंतर लिखें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">(1) विद्युत रेखाएँ <strong>खुले वक्र</strong> ($+ \to -$) बनाती हैं जबकि चुंबकीय रेखाएँ <strong>बंद वक्र</strong> बनाती हैं; (2) विद्युत रेखाएँ चालक के भीतर <strong>नहीं होतीं</strong> जबकि चुंबकीय रेखाएँ चुंबक के भीतर ($S \to N$) होती हैं।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🌐 3D Electric Field Lines &amp; Drag Test-Probe Lab</h3>
+              <span class="drag-hint">🖱️ Drag Yellow Probe q₀!</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="e3M0" onclick="setE3Mode(0)">➕ Single +q</button>
+              <button class="pbtn" id="e3M1" onclick="setE3Mode(1)">➖ Single −q</button>
+              <button class="pbtn" id="e3M2" onclick="setE3Mode(2)">⚡ Dipole (+ −)</button>
+              <button class="pbtn" id="e3M3" onclick="setE3Mode(3)">⚖️ Like (+ + Null!)</button>
+              <button class="pbtn" id="e3M4" onclick="setE3Mode(4)">🧲 Uniform Plates</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvE3" height="260" style="cursor:crosshair"></canvas></div>
+            <div class="readout-bar" id="e3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: ELECTRIC DIPOLE & TORQUE ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: विद्युत द्विध्रुव">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: विद्युत द्विध्रुव — अक्षीय, निरक्षीय क्षेत्र तथा बल आघूर्ण (Electric Dipole &amp; Torque — 5-Mark!)</h2>
+        <div class="en-sub">Dipole Moment p = q·2a (−q → +q) • E_axial = 2kp/r³ • E_eq = kp/r³ • Torque τ = pE sin θ (5-Mark Proofs!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): p = q·2a (C·m) | E_axial = 2kp/r³ = 2 E_eq | τ⃗ = p⃗ × E⃗ = pE sin θ</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.10 विद्युत द्विध्रुव व द्विध्रुव आघूर्ण (p⃗ = q·2a, दिशा −q से +q, SI: C·m)" data-subtopic-id="c12_4_1">
+            <span class="box-tag">🔋 विद्युत द्विध्रुव व आघूर्ण (Electric Dipole) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>दो बराबर व विपरीत बिंदु आवेशों ($-q$ तथा $+q$) का अत्यंत अल्प दूरी $2a$ पर बना निकाय <strong>विद्युत द्विध्रुव</strong> कहलाता है (उदा: $\text{HCl}, \text{H}_2\text{O}$)। कुल आवेश सदैव <strong>शून्य</strong> होता है।</p>
+            <div class="big-formula">p = q × 2a &nbsp;&nbsp;(दिशा: −q से +q की ओर | SI: C·m, 1 Debye = 3.33×10⁻³⁰ C·m)</div>
+            <div class="en-block"><strong>Electric Dipole:</strong> Pair of equal &amp; opposite charges separated by $2a$. Net charge = 0; dipole moment $\vec{p} = q(2a)$ points from <strong>$-q$ to $+q$</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.11 अक्षीय स्थिति (E_axial = 2kp/r³) व निरक्षीय स्थिति (E_eq = kp/r³) का 5-Mark प्रमाण" data-subtopic-id="c12_4_2">
+            <span class="box-tag">📐 अक्षीय व निरक्षीय स्थिति (5-Mark Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E_axial = (2kp)/r³ (p⃗ के समांतर) &nbsp;|&nbsp; E_eq = (kp)/r³ (p⃗ के विपरीत)</div>
+            <ul>
+              <li><strong>अक्षीय प्रमाण (End-on):</strong> $E = E_+ - E_- = kq\left[\frac{1}{(r-a)^2} - \frac{1}{(r+a)^2}\right] = \frac{2kpr}{(r^2-a^2)^2}$। लघु द्विध्रुव ($r \gg a$) हेतु ⇒ <strong>$E_{\text{axial}} = 2kp/r^3$</strong>।</li>
+              <li><strong>निरक्षीय प्रमाण (Broadside-on):</strong> ऊर्ध्वाधर घटक ($E\sin\theta$) कट जाते हैं, क्षैतिज जुड़कर $E = 2E_+\cos\theta = \frac{kp}{(r^2+a^2)^{3/2}}$। ($r \gg a$) ⇒ <strong>$E_{\text{eq}} = kp/r^3$</strong>।</li>
+              <li><strong>बोर्ड सुपर-संबंध:</strong> समान दूरी पर <strong>$E_{\text{axial}} = 2 E_{\text{eq}}$</strong> तथा द्विध्रुव के लिए $E \propto 1/r^3$ (बिंदु आवेश के लिए $1/r^2$)!</li>
+            </ul>
+            <div class="en-block"><strong>5-Mark Board Proofs:</strong> For short dipole ($r \gg a$), $E_{\text{axial}} = 2kp/r^3$ (along $\vec{p}$) and $E_{\text{eq}} = kp/r^3$ (antiparallel to $\vec{p}$), so $E_{\text{axial}} = 2 E_{\text{eq}}$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.12 एकसमान विद्युत क्षेत्र में द्विध्रुव पर बल आघूर्ण (τ = pE sin θ) व स्थायी/अस्थायी संतुलन" data-subtopic-id="c12_4_3">
+            <span class="box-tag">🔄 बल आघूर्ण व संतुलन (Torque &amp; Equilibrium) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">F_net = 0 &nbsp;|&nbsp; τ⃗ = p⃗ × E⃗ &nbsp;⇒&nbsp; τ = pE sin θ</div>
+            <ul>
+              <li>एकसमान क्षेत्र में $+qE$ व $-qE$ मिलकर <strong>बल-युग्म (Couple)</strong> बनाते हैं: $\tau = qE \times (2a\sin\theta) = pE\sin\theta$।</li>
+              <li><strong>$\theta = 0^\circ$:</strong> $\tau = 0$ (<strong>स्थायी संतुलन</strong>) | <strong>$\theta = 90^\circ$:</strong> $\tau_{\max} = pE$ | <strong>$\theta = 180^\circ$:</strong> $\tau = 0$ (<strong>अस्थायी संतुलन</strong>)।</li>
+              <li><em>नोट:</em> असमान विद्युत क्षेत्र में $F_{\text{net}} \ne 0$ (द्विध्रुव घूमेगा भी और आगे भी खिसकेगा!)।</li>
+            </ul>
+            <div class="en-block"><strong>Torque:</strong> In uniform $\vec{E}$, $F_{\text{net}} = 0$ and $\tau = pE\sin\theta$. Stable equilibrium at $\theta=0^\circ$; maximum torque at $90^\circ$; unstable equilibrium at $180^\circ$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>विद्युत द्विध्रुव की अक्षीय व निरक्षीय स्थिति में विद्युत क्षेत्र का अनुपात तथा दोनों के बीच का कोण कितना होता है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">अनुपात $E_{\text{axial}} : E_{\text{eq}} =$ <strong>$2 : 1$</strong> तथा दोनों की दिशाएँ परस्पर विपरीत होने से कोण <strong>$180^\circ$</strong> होता है!</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🔄 3D Dipole Torque Rotor &amp; Axial/Equatorial Lab</h3>
+              <button class="sbtn amber" id="e4RelBtn" onclick="toggleE4Osc()">▶ Release Dipole!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="e4M0" onclick="setE4Mode(0)">🔄 Torque Rotor (τ = pE sin θ)</button>
+              <button class="pbtn" id="e4M1" onclick="setE4Mode(1)">📐 Axial vs Equatorial (2:1)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvE4" height="255"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="e4L1">Angle θ (deg)</span><span id="e4V1">60°</span></label><input type="range" id="e4S1" min="0" max="180" value="60" oninput="onE4Slide()"></div>
+              <div class="slider-item"><label><span id="e4L2">Field E (×10⁴ N/C)</span><span id="e4V2">5.0</span></label><input type="range" id="e4S2" min="1" max="10" step="0.5" value="5" oninput="drawE4()"></div>
+            </div>
+            <div class="readout-bar" id="e4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: ELECTRIC FLUX & GAUSS'S LAW ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: फ्लक्स व गाउस नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: विद्युत फ्लक्स (Φ = ES cos θ) तथा गाउस का प्रमेय (Gauss's Law — 5-Mark VVI!)</h2>
+        <div class="en-sub">Area Vector dS⃗ • Electric Flux (Scalar, N m² C⁻¹) • Gauss's Theorem Φ = q_in/ε₀ • Cube Center/Face/Corner Tricks</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): Φ = E·S cos θ = ∮E⃗·dS⃗ = q_in/ε₀ | SI: N m² C⁻¹ या V·m (अदिश राशि)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.13 क्षेत्रफल सदिश (dS⃗) तथा विद्युत फ्लक्स Φ = ES cos θ — मात्रक व विमा [ML³T⁻³A⁻¹]" data-subtopic-id="c12_5_1">
+            <span class="box-tag">🌊 विद्युत फ्लक्स (Electric Flux, Φ_E) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>किसी पृष्ठ से <strong>अभिलंबवत गुजरने वाली</strong> कुल विद्युत क्षेत्र रेखाओं की संख्या को विद्युत फ्लक्स कहते हैं। यह एक <strong>अदिश राशि</strong> है।</p>
+            <div class="big-formula">Φ_E = E⃗ · S⃗ = E S cos θ &nbsp;|&nbsp; SI: N m² C⁻¹ या V·m</div>
+            <p>यहाँ $\theta$ विद्युत क्षेत्र $\vec{E}$ तथा <strong>पृष्ठ के अभिलंब (Area Vector $\vec{S}$)</strong> के बीच का कोण है। ($\theta = 0^\circ \Rightarrow \Phi_{\max} = ES$; $\theta = 90^\circ \Rightarrow \Phi = 0$)।</p>
+            <div class="en-block"><strong>Electric Flux:</strong> Scalar measure of field lines piercing a surface: $\Phi_E = ES\cos\theta$, where $\theta$ is angle between $\vec{E}$ and outward normal $\vec{S}$. SI unit: $\text{N m}^2\text{ C}^{-1}$ or $\text{V m}$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.14 गाउस का प्रमेय (कथन व गोलीय पृष्ठ द्वारा 5-Mark प्रमाण: Φ = q_in / ε₀)" data-subtopic-id="c12_5_2">
+            <span class="box-tag">🛡️ गाउस का प्रमेय (Gauss's Law — 5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>कथन:</strong> किसी बंद पृष्ठ (Gaussian Surface) से गुजरने वाला कुल विद्युत फ्लक्स उस पृष्ठ के भीतर परिबद्ध <strong>कुल आवेश ($q_{\text{in}}$) का $1/\varepsilon_0$ गुना</strong> होता है:</p>
+            <div class="big-formula">Φ = ∮ E⃗ · dS⃗ = q_in / ε₀</div>
+            <p><strong>गोलीय प्रमाण:</strong> $r$ त्रिज्या के गोले के केंद्र पर $+q$ रखने पर हर बिंदु पर $\vec{E} \parallel d\vec{S}$ ($\theta = 0^\circ$):<br>
+            $\Phi = \oint E\,dS\cos 0^\circ = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2} \times (4\pi r^2) =$ <strong>$q/\varepsilon_0$</strong> (सिद्ध!)।</p>
+            <div class="en-block"><strong>Gauss's Law Proof:</strong> Total flux through any closed surface equals $q_{\text{in}}/\varepsilon_0$. For sphere of radius $r$: $\Phi = (kq/r^2)(4\pi r^2) = q/\varepsilon_0$.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.15 गाउस नियम के 4 गोल्डन निष्कर्ष — आकार से स्वतंत्रता व घन (Cube) के केंद्र/फलक/कोने ट्रिक्स" data-subtopic-id="c12_5_3">
+            <span class="box-tag">📦 NEET/Board घन (Cube) शॉर्टकट्स <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>आकार से स्वतंत्रता:</strong> बंद पृष्ठ गोला हो, घन हो या टेढ़ा-मेढ़ा — यदि भीतर $q$ है तो फ्लक्स सदैव <strong>$q/\varepsilon_0$</strong> ही रहेगा!</li>
+              <li><strong>बाहरी आवेश / भीतर द्विध्रुव:</strong> यदि आवेश पृष्ठ के बाहर हो या भीतर द्विध्रुव ($+q, -q$) हो, तो $q_{\text{in}} = 0 \Rightarrow \Phi =$ <strong>0</strong>।</li>
+              <li><strong>घन (Cube) गोल्डन ट्रिक्स:</strong> केंद्र पर $q \Rightarrow$ 1 फलक से <strong>$q/(6\varepsilon_0)$</strong> | 1 फलक केंद्र पर $q \Rightarrow$ घन से <strong>$q/(2\varepsilon_0)$</strong> | 1 कोने (Corner) पर $q \Rightarrow$ घन से <strong>$q/(8\varepsilon_0)$</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Cube Tricks:</strong> Center charge → $q/(6\varepsilon_0)$ per face; Face-center → $q/(2\varepsilon_0)$ through cube; Corner → $q/(8\varepsilon_0)$ through cube.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>यदि किसी बंद गोले की त्रिज्या दोगुनी ($2r$) कर दी जाए, तो उसके केंद्र पर रखे $+q$ आवेश के कारण कुल विद्युत फ्लक्स पर क्या प्रभाव पड़ेगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>अपरिवर्तित रहेगा ($q/\varepsilon_0$)!</strong> क्योंकि फ्लक्स केवल भीतर परिबद्ध आवेश पर निर्भर है, गोले की त्रिज्या या आकार पर नहीं।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>📦 3D Flux Tilter &amp; Gauss Cube/Sphere Chamber</h3>
+              <span class="drag-hint">Interactive Gauss Lab</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="e5M0" onclick="setE5Mode(0)">📐 3D Flux Area Tilter</button>
+              <button class="pbtn" id="e5M1" onclick="setE5Mode(1)">📦 Gauss Cube &amp; Dipole</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvE5" height="255"></canvas></div>
+            <div class="ctrl-grid" id="e5CtrlArea">
+              <div class="slider-item"><label><span id="e5L1">Tilt Angle θ (E &amp; Normal)</span><span id="e5V1">30°</span></label><input type="range" id="e5S1" min="0" max="90" value="30" oninput="drawE5()"></div>
+              <div class="slider-item"><label><span id="e5L2">Field Strength E (N/C)</span><span id="e5V2">100</span></label><input type="range" id="e5S2" min="20" max="200" step="10" value="100" oninput="drawE5()"></div>
+            </div>
+            <div class="preset-row" id="e5CubeBtns" style="display:none;margin-top:6px;">
+              <button class="pbtn active" id="e5C0" onclick="setE5Cube(0)">🎯 Center (q/ε₀)</button>
+              <button class="pbtn" id="e5C1" onclick="setE5Cube(1)">⬜ Face (q/2ε₀)</button>
+              <button class="pbtn" id="e5C2" onclick="setE5Cube(2)">📐 Corner (q/8ε₀)</button>
+              <button class="pbtn" id="e5C3" onclick="setE5Cube(3)">⚡ Dipole (0)</button>
+              <button class="pbtn" id="e5C4" onclick="setE5Cube(4)">↗️ Outside (0)</button>
+            </div>
+            <div class="readout-bar" id="e5Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: 3 APPLICATIONS OF GAUSS'S LAW ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: गाउस के 3 अनुप्रयोग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: गाउस के नियम के 3 प्रमुख अनुप्रयोग (Infinite Wire, Infinite Sheet &amp; Spherical Shell — 5-Mark!)</h2>
+        <div class="en-sub">Line Charge E = λ/2πε₀r • Infinite Sheet E = σ/2ε₀ (Independent of r) • Spherical Shell E_in = 0, E_out = kQ/r²</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): तार E = λ/2πε₀r | चादर E = σ/2ε₀ | गोलीय कोश: भीतर E = 0, बाहर E = kQ/r²</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.16 अनुप्रयोग 1: अनंत लंबाई के सीधे आवेशित तार का विद्युत क्षेत्र (E = λ / 2πε₀r — 5-Mark)" data-subtopic-id="c12_6_1">
+            <span class="box-tag">1️⃣ अनंत आवेशित तार (Gaussian Cylinder) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E = λ/(2πε₀r) = (2kλ)/r &nbsp;&nbsp;(E ∝ 1/r)</div>
+            <p><strong>प्रमाण:</strong> $r$ त्रिज्या व $l$ लंबाई के बेलनाकार गाउसीय पृष्ठ पर वृत्ताकार सिरों से फ्लक्स $0$ ($\theta=90^\circ$) और वक्र पृष्ठ से $\Phi = E(2\pi r l) = \lambda l / \varepsilon_0 \Rightarrow$ <strong>$E = \lambda/(2\pi\varepsilon_0 r)$</strong>।</p>
+            <div class="en-block"><strong>Line Charge:</strong> Curved cylindrical area $2\pi rl$ gives $E(2\pi rl) = \lambda l/\varepsilon_0 \Rightarrow E = \lambda/(2\pi\varepsilon_0 r)$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.17 अनुप्रयोग 2: अनंत समतल आवेशित चादर (E = σ / 2ε₀ — r से स्वतंत्र! 5-Mark)" data-subtopic-id="c12_6_2">
+            <span class="box-tag">2️⃣ अनंत आवेशित चादर (Gaussian Pillbox) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E = σ/(2ε₀) &nbsp;&nbsp;(दूरी r पर निर्भर नहीं!)</div>
+            <p><strong>प्रमाण:</strong> दोनों ओर के $A$ क्षेत्रफल वाले सिरों से कुल फ्लक्स $\Phi = EA + EA = 2EA = \sigma A/\varepsilon_0 \Rightarrow$ <strong>$E = \sigma/(2\varepsilon_0)$</strong>।<br>
+            <em>दो विपरीत समांतर प्लेटों ($+\sigma, -\sigma$) के बीच:</em> $E_{\text{between}} = \sigma/\varepsilon_0$, बाहर $E = 0$ (संधारित्र का सिद्धांत!)।</p>
+            <div class="en-block"><strong>Infinite Sheet:</strong> $2EA = \sigma A/\varepsilon_0 \Rightarrow E = \sigma/(2\varepsilon_0)$ (uniform, independent of distance $r$). Between opposite plates: $E = \sigma/\varepsilon_0$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.18 अनुप्रयोग 3: आवेशित गोलीय कोश (भीतर E = 0, सतह पर kQ/R², बाहर kQ/r²) व E–r ग्राफ" data-subtopic-id="c12_6_3">
+            <span class="box-tag">3️⃣ आवेशित गोलीय कोश (Spherical Shell — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>कोश के भीतर ($r < R$):</strong> $q_{\text{in}} = 0 \Rightarrow$ <strong>$E_{\text{in}} = 0$</strong> (स्थिरवैद्युत परिरक्षण / Electrostatic Shielding!)।</li>
+              <li><strong>सतह पर ($r = R$):</strong> $E_{\max} = kQ/R^2 = \sigma/\varepsilon_0$।</li>
+              <li><strong>कोश के बाहर ($r > R$):</strong> $E_{\text{out}} = kQ/r^2$ (सारा आवेश केंद्र पर केंद्रित प्रतीत होता है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Spherical Shell:</strong> Inside ($r < R$): $E = 0$; Surface ($r = R$): $E = kQ/R^2$; Outside ($r > R$): $E = kQ/r^2$.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>बिजली कड़कते (आकाशीय बिजली) समय खुले मैदान के बजाय धातु की बंद कार के अंदर बैठना अधिक सुरक्षित क्यों होता है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>स्थिरवैद्युत परिरक्षण (Electrostatic Shielding):</strong> कार की धातु की बॉडी खोखले चालक कोश की तरह कार्य करती है — इसके भीतर विद्युत क्षेत्र <strong>$E = 0$</strong> रहता है और सारा आवेश बाहरी सतह से होकर ज़मीन में चला जाता है।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🛡️📈 3D Gauss Applications &amp; Live E vs r Graph Studio</h3>
+              <span class="drag-hint">Interactive 3D Surfaces</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="e6A0" onclick="setE6App(0)">1️⃣ Line Wire (1/r)</button>
+              <button class="pbtn" id="e6A1" onclick="setE6App(1)">2️⃣ Infinite Sheet (Const)</button>
+              <button class="pbtn" id="e6A2" onclick="setE6App(2)">3️⃣ Hollow Shell (E_in=0)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvE6" height="255"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>📏 Probe Radius / Dist r</span><span id="e6RV">2.5 m</span></label><input type="range" id="e6R" min="0.2" max="5.0" step="0.1" value="2.5" oninput="drawE6()"></div>
+              <div class="slider-item"><label><span id="e6DLbl">Charge Density (λ/σ/Q)</span><span id="e6DV">5 µ</span></label><input type="range" id="e6D" min="1" max="10" step="1" value="5" oninput="drawE6()"></div>
+            </div>
+            <div class="readout-bar" id="e6Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: त्वरित पुनरावृत्ति शीट (One-Page Board + NEET Formula &amp; Trap Sheet)</h2>
+        <div class="en-sub">All Master Formulas • Golden Constants • Dimensions • Board &amp; NEET Rapid-Fire Recap</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>📐 सभी प्रमुख सूत्र (Master Formulas)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>क्वांटमीकरण:</strong> q = ±ne (e = 1.6×10⁻¹⁹ C)</li>
+            <li><strong>कूलॉम बल:</strong> F = k(q₁q₂)/r² | F_m = F₀/K</li>
+            <li><strong>विद्युत क्षेत्र:</strong> E = F/q₀ = kq/r² (N/C या V/m)</li>
+            <li><strong>द्विध्रुव आघूर्ण:</strong> p = q·2a (−q → +q, C·m)</li>
+            <li><strong>द्विध्रुव क्षेत्र:</strong> E_axial = 2kp/r³ | E_eq = kp/r³</li>
+            <li><strong>बल आघूर्ण:</strong> τ = pE sin θ (τ⃗ = p⃗ × E⃗)</li>
+            <li><strong>गाउस प्रमेय:</strong> Φ = ∮E⃗·dS⃗ = q_in/ε₀</li>
+            <li><strong>अनुप्रयोग:</strong> तार λ/2πε₀r | चादर σ/2ε₀ | कोश E_in = 0</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>💡 बिहार बोर्ड + NEET महा-ट्रिक्स</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>ε₀ का मान व विमा:</strong> 8.854×10⁻¹² C²N⁻¹m⁻² | <strong>[M⁻¹L⁻³T⁴A²]</strong></li>
+            <li><strong>1 C में इलेक्ट्रॉन:</strong> 6.25 × 10¹⁸ इलेक्ट्रॉन</li>
+            <li><strong>अक्षीय : निरक्षीय अनुपात:</strong> सदैव <strong>2 : 1</strong> (दिशा 180° विपरीत)</li>
+            <li><strong>घन के कोने पर q:</strong> पूरे घन से फ्लक्स = <strong>q/(8ε₀)</strong></li>
+            <li><strong>आवेशित चादर का E:</strong> दूरी $r$ से पूरी तरह <strong>स्वतंत्र</strong> ($E = \sigma/2\varepsilon_0$)</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 1-लाइनर रैपिड फायर (Board Viva)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>विद्युत फ्लक्स का SI मात्रक?</strong> N m² C⁻¹ या V·m (अदिश)।</li>
+            <li><strong>धातु का परावैद्युतांक K?</strong> अनंत (∞), पानी का ≈ 80।</li>
+            <li><strong>खोखले चालक गोले के भीतर E?</strong> सदैव शून्य (0)।</li>
+            <li><strong>द्विध्रुव स्थायी संतुलन कोण?</strong> θ = 0° (अस्थायी 180°)।</li>
+            <li><strong>आवेशित वलय का अधिकतम E कहाँ?</strong> x = ±R/√2 पर।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT + NEET PYQ NUMERICALS ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: NCERT + NEET">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: हल किए गए NCERT + NEET/JEE Numericals (6 High-Yield + 3D Null-Point Lab!)</h2>
+        <div class="en-sub">Coulomb's Law • Midpoint Field • Dipole Torque • Square Flux • Cube Gauss Trick &amp; 3-Charge Equilibrium</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('c12Nums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('c12Nums', false)">🙈 सभी छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('c12Nums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <strong style="color:var(--yellow);font-size:0.98rem;">🎯 NEET 3D Null-Point &amp; 3-Charge Equilibrium Explorer</strong>
+          <p style="font-size:0.84rem;color:var(--text-soft);margin:5px 0;">दो सजातीय आवेशों $q_1$ व $q_2$ (दूरी $d$) के बीच शून्य विद्युत क्षेत्र बिंदु: <strong>$x = d / (1 + \sqrt{q_2/q_1})$</strong>। स्लाइडर बदलकर लाइव Null-Point देखें!</p>
+          <div class="slider-item"><label><span>Ratio q₂ / q₁</span><span id="e8RatioV">4× (q, 4q)</span></label><input type="range" id="e8Ratio" min="1" max="16" step="1" value="4" oninput="drawE8()"></div>
+          <div class="readout-bar" id="e8Read" style="margin-top:6px;"></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="cvE8" height="165"></canvas></div>
+      </div>
+
+      <div class="qa-list" id="c12Nums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 1.1</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> वायु में एक-दूसरे से 30 cm दूरी पर रखे दो छोटे आवेशित गोलों पर क्रमशः $2 \times 10^{-7}\text{ C}$ तथा $3 \times 10^{-7}\text{ C}$ आवेश हैं। उनके बीच कितना बल है?<div class="en-block">Find the force between two small charged spheres of $2\times 10^{-7}\text{ C}$ and $3\times 10^{-7}\text{ C}$ placed $30\text{ cm}$ apart in air.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: $q_1 = 2\times 10^{-7}\text{ C}, q_2 = 3\times 10^{-7}\text{ C}, r = 0.3\text{ m}$।<br>$F = \frac{9\times 10^9 \times 2\times 10^{-7} \times 3\times 10^{-7}}{(0.3)^2} = \frac{5.4\times 10^{-4}}{0.09} =$ <strong>$6 \times 10^{-3}\text{ N}$ (प्रतिकर्षण)</strong>।<div class="en-block">F = (9×10⁹ × 6×10⁻¹⁴) / 0.09 = <strong>6 × 10⁻³ N (Repulsive)</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 1.8 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> दो बिंदु आवेश $q_A = +3\,\mu\text{C}$ तथा $q_B = -3\,\mu\text{C}$ निर्वात में एक-दूसरे से 20 cm दूरी पर स्थित हैं। दोनों को मिलाने वाली रेखा के मध्य बिंदु O पर विद्युत क्षेत्र कितना है?<div class="en-block">Two point charges $q_A = +3\,\mu\text{C}$ and $q_B = -3\,\mu\text{C}$ are 20 cm apart in vacuum. Find electric field at midpoint O.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">मध्य दूरी $r = 10\text{ cm} = 0.1\text{ m}$। दोनों क्षेत्रों $\vec{E}_A$ व $\vec{E}_B$ की दिशा <strong>एक ही ($A \to B$)</strong> है, अतः जुड़ जाएँगे:<br>$E_A = E_B = \frac{9\times 10^9 \times 3\times 10^{-6}}{(0.1)^2} = 2.7\times 10^6\text{ N/C}$।<br>कुल क्षेत्र $E = E_A + E_B =$ <strong>$5.4 \times 10^6\text{ N C}^{-1}$ ($A \to B$ की ओर)</strong>।<div class="en-block">Both fields point along AB ⇒ $E = 2 \times 2.7\times 10^6 =$ <strong>5.4 × 10⁶ N C⁻¹</strong> along AB.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 1.10 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> $4 \times 10^{-9}\text{ C}\cdot\text{m}$ द्विध्रुव आघूर्ण का कोई विद्युत द्विध्रुव $5 \times 10^4\text{ N C}^{-1}$ परिमाण के एकसमान विद्युत क्षेत्र की दिशा से $30^\circ$ पर संरेखित है। द्विध्रुव पर कार्यरत बल आघूर्ण का परिमाण ज्ञात करें।<div class="en-block">An electric dipole of moment $4\times 10^{-9}\text{ C m}$ is aligned at $30^\circ$ with a uniform field of $5\times 10^4\text{ N C}^{-1}$. Find torque.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">$\tau = p E \sin\theta = (4\times 10^{-9})(5\times 10^4)\sin 30^\circ = (2\times 10^{-4}) \times \frac{1}{2} =$ <strong>$10^{-4}\text{ N}\cdot\text{m}$</strong>।<div class="en-block">τ = pE sin 30° = 4×10⁻⁹ × 5×10⁴ × 0.5 = <strong>10⁻⁴ N m</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 1.15</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> एकसमान विद्युत क्षेत्र $\vec{E} = 3\times 10^3\,\hat{i}\text{ N C}^{-1}$ पर विचार करें। (a) 10 cm भुजा के वर्ग जिसका तल yz-तल के समांतर है, से गुजरने वाला फ्लक्स कितना होगा? (b) यदि तल का अभिलंब x-अक्ष से $60^\circ$ कोण बनाए तो फ्लक्स कितना होगा?<div class="en-block">For uniform $\vec{E} = 3\times 10^3\hat{i}\text{ N C}^{-1}$, find flux through a 10 cm square parallel to yz-plane (a) normally and (b) when normal makes 60° with x-axis.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">क्षेत्रफल $S = 0.1 \times 0.1 = 0.01\text{ m}^2$।<br>(a) $\theta = 0^\circ \Rightarrow \Phi = ES\cos 0^\circ = 3\times 10^3 \times 0.01 =$ <strong>$30\text{ N m}^2\text{ C}^{-1}$</strong>।<br>(b) $\theta = 60^\circ \Rightarrow \Phi = 30 \times \cos 60^\circ = 30 \times 0.5 =$ <strong>$15\text{ N m}^2\text{ C}^{-1}$</strong>।<div class="en-block">(a) <strong>30 N m² C⁻¹</strong>; (b) 30 cos 60° = <strong>15 N m² C⁻¹</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 1.18 • NEET PYQ!</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> 10 cm भुजा के किसी वर्ग के केंद्र से ठीक 5 cm ऊँचाई पर $+10\,\mu\text{C}$ का आवेश रखा है। इस वर्ग से गुजरने वाले विद्युत फ्लक्स का परिमाण क्या है?<div class="en-block">A $+10\,\mu\text{C}$ charge is placed $5\text{ cm}$ directly above the centre of a $10\text{ cm}$ square. Find the flux through the square.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>गाउस घन ट्रिक:</strong> इस वर्ग को 10 cm भुजा वाले घन का 1 फलक मानें तो $+10\,\mu\text{C}$ ठीक घन के <strong>केंद्र</strong> पर होगा!<br>अतः 1 फलक से फ्लक्स $\Phi = \frac{q}{6\varepsilon_0} = \frac{10\times 10^{-6}}{6 \times 8.854\times 10^{-12}} =$ <strong>$1.88 \times 10^5\text{ N m}^2\text{ C}^{-1}$</strong>।<div class="en-block">Imagine a 10 cm cube enclosing the charge at center ⇒ $\Phi = q/(6\varepsilon_0) =$ <strong>1.88 × 10⁵ N m² C⁻¹</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NEET / JEE Classic PYQ</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> दो बिंदु आवेश $+q$ तथा $+4q$ एक-दूसरे से $d$ दूरी पर स्थित हैं। तीसरे आवेश $Q$ को कहाँ और कितना रखा जाए कि पूरा निकाय संतुलन (Equilibrium) में रहे?<div class="en-block">Two point charges $+q$ and $+4q$ are separated by $d$. Where and what charge $Q$ should be placed so the entire system is in equilibrium?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>स्थिति ($x$):</strong> $x = \frac{d}{1 + \sqrt{4q/q}} = \frac{d}{1+2} =$ <strong>$d/3$ ($+q$ से)</strong>।<br><strong>आवेश ($Q$):</strong> $+q$ पर नेट बल शून्य करने पर: $\frac{kq(4q)}{d^2} + \frac{kqQ}{(d/3)^2} = 0 \Rightarrow 4q + 9Q = 0 \Rightarrow$ <strong>$Q = -4q/9$</strong>।<div class="en-block">Position $x = d/3$ from $+q$, and $Q = \mathbf{-4q/9}$.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BIHAR BOARD & NCERT VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड + NCERT सैद्धांतिक व Viva प्रश्न-उत्तर (6 High-Yield Q&amp;A)</h2>
+        <div class="en-sub">Board 2-Mark, 3-Mark &amp; 5-Mark Proofs • Coulomb from Gauss • Electrostatic Shielding</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('c12Qa', true)">👁️ सभी उत्तर देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('c12Qa', false)">🙈 सभी छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('c12Qa', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Board Viva लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="c12Qa">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 2-Mark Most VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> दो विद्युत क्षेत्र रेखाएँ एक-दूसरे को कभी क्यों नहीं काटतीं?<div class="en-block">Why do two electric field lines never intersect each other?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">यदि दो विद्युत क्षेत्र रेखाएँ किसी बिंदु पर काटतीं, तो कटान बिंदु पर <strong>दो अलग-अलग स्पर्शरेखाएँ</strong> खींची जा सकती थीं — जिसका अर्थ होता कि एक ही बिंदु पर विद्युत क्षेत्र की <strong>दो दिशाएँ</strong> हैं, जो भौतिक रूप से असंभव है।<div class="en-block">If they intersected, two tangents could be drawn at the intersection point indicating two directions of $\vec{E}$ at one point, which is impossible.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 1.4</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> स्थूल (बड़े पैमाने के) आवेशों से व्यवहार करते समय हम आवेश के क्वांटमीकरण की उपेक्षा कैसे कर सकते हैं?<div class="en-block">Why can one ignore quantization of electric charge when dealing with macroscopic charges?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">स्थूल स्तर पर आवेश ($1\,\mu\text{C} \approx 6.25\times 10^{12}e$) मूल आवेश $e$ की तुलना में करोड़ों गुना बड़े होते हैं, इसलिए आवेश असतत (बिंदुवार) न लगकर <strong>सतत (Continuous)</strong> प्रतीत होता है।<div class="en-block">At macroscopic scales, charges are huge multiples of $e$ ($1\,\mu\text{C} \approx 10^{13}e$), making the grainy nature unnoticeable so charge appears continuous.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 5-Mark VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> गाउस के प्रमेय से कूलॉम का नियम व्युत्पन्न कीजिए।<div class="en-block">Deduce Coulomb's Law from Gauss's Theorem.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">$+q_1$ आवेश को केंद्र मानकर $r$ त्रिज्या का गोलीय गाउसीय पृष्ठ खींचें। गाउस नियम से: $\oint E\,dS\cos 0^\circ = q_1/\varepsilon_0 \Rightarrow E(4\pi r^2) = q_1/\varepsilon_0 \Rightarrow E = \frac{1}{4\pi\varepsilon_0}\frac{q_1}{r^2}$।<br>अब इस सतह पर दूसरा आवेश $q_2$ रखने पर बल $F = q_2 E =$ <strong>$\frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}$</strong> (सिद्ध!)।<div class="en-block">Using spherical Gaussian surface of radius $r$ around $q_1$: $E(4\pi r^2) = q_1/\varepsilon_0 \Rightarrow F = q_2 E = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}$.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board Viva VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> विद्युत फ्लक्स कैसी राशि है? इसका SI मात्रक व विमीय सूत्र लिखिए।<div class="en-block">Is electric flux scalar or vector? Write its SI unit and dimensional formula.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">विद्युत फ्लक्स एक <strong>अदिश राशि (Scalar)</strong> है। इसका SI मात्रक <strong>$\text{N m}^2\text{ C}^{-1}$</strong> (या $\text{V}\cdot\text{m}$) तथा विमीय सूत्र <strong>$[ML^3T^{-3}A^{-1}]$</strong> है।<div class="en-block">Scalar quantity; SI unit $\text{N m}^2\text{ C}^{-1}$ or $\text{V m}$; dimensions $[ML^3T^{-3}A^{-1}]$.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Conceptual Trap</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> एकसमान और असमान विद्युत क्षेत्र में रखे विद्युत द्विध्रुव के व्यवहार में क्या अंतर होता है?<div class="en-block">Compare the behaviour of an electric dipole in uniform vs non-uniform electric fields.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">(1) <strong>एकसमान क्षेत्र:</strong> नेट बल $F_{\text{net}} = 0$ (केवल घूर्णन $\tau = pE\sin\theta$, कोई रेखीय गति नहीं)।<br>(2) <strong>असमान क्षेत्र:</strong> नेट बल $F_{\text{net}} \ne 0$ तथा बल आघूर्ण $\tau$ भी लग सकता है (घूर्णन + स्थानांतरण दोनों गतियाँ; जैसे कंघी द्वारा कागज़ के टुकड़े खींचना!)।<div class="en-block">Uniform field: $F_{\text{net}}=0$, only torque. Non-uniform field: both net translational force and torque act (e.g., comb attracting paper bits).</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Bihar Board 5/5 Guide</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> बिहार बोर्ड इंटरमीडिएट (Class 12) में इस अध्याय से कौन से 3 प्रश्न लगभग हर वर्ष 5 अंकों में पूछे जाते हैं?<div class="en-block">Which 3 questions from Ch 1 are repeated almost every year for 5 marks in Class 12 Board exams?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>टॉप 3 गारंटीड 5-Mark प्रश्न:</strong> (1) विद्युत द्विध्रुव के कारण <strong>अक्षीय या निरक्षीय स्थिति</strong> में $E$ का व्यंजक; (2) <strong>गाउस का प्रमेय</strong> लिखकर सिद्ध करें तथा इससे कूलॉम नियम निकालें; (3) गाउस नियम से <strong>अनंत आवेशित तार / चादर / गोलीय कोश</strong> का विद्युत क्षेत्र व्युत्पन्न करें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board 12th + NEET 10 MCQs)</h2>
+        <div class="en-sub">Interactive Smart Class Quiz • Poll Mode • Reveal Answer • Instant Hindi Explanation</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="c12Ch1Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch1_charges_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 255;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 3) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const hl = 8 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function drawSphere3D(ctx, x, y, r, sign, lbl) {
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, 2, x, y, r);
+    if (sign > 0) { g.addColorStop(0, '#fecdd3'); g.addColorStop(0.5, '#f43f5e'); g.addColorStop(1, '#4c0519'); }
+    else if (sign < 0) { g.addColorStop(0, '#bae6fd'); g.addColorStop(0.5, '#0ea5e9'); g.addColorStop(1, '#082f49'); }
+    else { g.addColorStop(0, '#e2e8f0'); g.addColorStop(0.6, '#64748b'); g.addColorStop(1, '#1e293b'); }
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    if (lbl) {
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x, y + 4); ctx.textAlign = 'left';
+    }
+  }
+
+  // ==================== SIM 1: ELECTROSCOPE & CHARGING BY INDUCTION ====================
+  let e1Mode = 0;
+  function setE1Mode(m) {
+    e1Mode = m;
+    [0, 1].forEach(i => document.getElementById('e1M' + i).classList.toggle('active', i === m));
+    document.getElementById('e1L1').textContent = m === 0 ? 'Rod Charge q (×10¹² e)' : 'Inducing Rod Polarity';
+    document.getElementById('e1L2').textContent = m === 0 ? 'Rod Proximity (%)' : 'Induction Step (1→4)';
+    document.getElementById('e1S2').value = m === 0 ? 70 : 40;
+    drawE1();
+  }
+
+  function drawE1() {
+    const p = prepCv('cvE1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const qVal = Number(document.getElementById('e1S1').value);
+    const s2 = Number(document.getElementById('e1S2').value);
+
+    ctx.fillStyle = '#081022'; ctx.fillRect(0, 0, w, h);
+
+    if (e1Mode === 0) {
+      document.getElementById('e1V1').textContent = (qVal >= 0 ? '+' : '') + qVal + ' (×10¹² e)';
+      document.getElementById('e1V2').textContent = s2 + '%';
+      const cx = w * 0.54, jTop = 86, jBot = h - 22;
+      // Glass dome
+      ctx.fillStyle = 'rgba(56,189,248,0.08)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, jTop + 44, 58, Math.PI, 0); ctx.lineTo(cx + 58, jBot); ctx.lineTo(cx - 58, jBot); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Metal stem & knob
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(cx, jTop - 22); ctx.lineTo(cx, jTop + 74); ctx.stroke();
+      drawSphere3D(ctx, cx, jTop - 24, 15, qVal !== 0 && s2 > 20 ? -Math.sign(qVal) : 0, qVal === 0 ? '0' : (qVal > 0 ? '−' : '+'));
+
+      // Gold leaves diverging proportional to |qVal| * proximity
+      const divAng = (Math.abs(qVal) / 10) * (s2 / 100) * 0.92;
+      const leafL = 56;
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, jTop + 74); ctx.lineTo(cx - Math.sin(divAng) * leafL, jTop + 74 + Math.cos(divAng) * leafL);
+      ctx.moveTo(cx, jTop + 74); ctx.lineTo(cx + Math.sin(divAng) * leafL, jTop + 74 + Math.cos(divAng) * leafL);
+      ctx.stroke();
+
+      // Approaching Charged Rod on Left
+      const rodX = 24 + (s2 / 100) * (cx - 122);
+      ctx.fillStyle = qVal >= 0 ? '#f43f5e' : '#0ea5e9';
+      ctx.beginPath(); ctx.roundRect(rodX, jTop - 32, 82, 16, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(qVal === 0 ? 'Neutral' : (qVal > 0 ? '+ + + +' : '− − − −'), rodX + 41, jTop - 20);
+
+      const qMicro = qVal * 0.16; // 10^12 * 1.6e-19 = 0.16 µC
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`🔔 Gold-Leaf Divergence = ${Math.round(divAng * 180 / Math.PI)}°  |  q = ±ne = ${qMicro.toFixed(2)} µC`, w / 2, 24);
+      ctx.textAlign = 'left';
+
+      document.getElementById('e1Read').innerHTML =
+        `<span>⚡ आवेश q: <strong>${qMicro.toFixed(2)} µC</strong></span>` +
+        `<span>🍃 पत्ती फैलाव: <strong>${Math.round(divAng * 180 / Math.PI)}°</strong></span>` +
+        `<span>🔢 इलेक्ट्रॉन n: <strong>${Math.abs(qVal)} × 10¹²</strong></span>`;
+    } else {
+      // 4-Step Charging by Induction on Spheres A & B
+      const step = s2 < 25 ? 1 : (s2 < 50 ? 2 : (s2 < 75 ? 3 : 4));
+      const rodSign = qVal >= 0 ? -1 : 1; // negative ebonite rod by default
+      document.getElementById('e1V1').textContent = rodSign < 0 ? 'Ebonite (−)' : 'Glass (+)';
+      document.getElementById('e1V2').textContent = 'Step ' + step + ' / 4';
+
+      const sep = step >= 3 ? 46 : 0;
+      const ax = w * 0.46 - 26 - sep * 0.5, bx = w * 0.46 + 26 + sep * 0.5, sy = h * 0.46;
+      // Insulating glass stands
+      [ax, bx].forEach(x => {
+        ctx.fillStyle = 'rgba(148,163,184,0.35)'; ctx.fillRect(x - 6, sy + 26, 12, 68);
+        ctx.fillRect(x - 24, sy + 92, 48, 8);
+      });
+      // Spheres A & B
+      drawSphere3D(ctx, ax, sy, 28, step >= 4 ? -rodSign : 0, 'A');
+      drawSphere3D(ctx, bx, sy, 28, step >= 4 ? rodSign : 0, 'B');
+
+      // Show charge separation signs
+      ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+      if (step >= 2) {
+        const sA = rodSign < 0 ? '+' : '−', sB = rodSign < 0 ? '−' : '+';
+        ctx.fillStyle = rodSign < 0 ? '#fb7185' : '#38bdf8';
+        ctx.fillText(sA, ax - 14, sy - 10); ctx.fillText(sA, ax - 14, sy + 14);
+        ctx.fillStyle = rodSign < 0 ? '#38bdf8' : '#fb7185';
+        ctx.fillText(sB, bx + 14, sy - 10); ctx.fillText(sB, bx + 14, sy + 14);
+      }
+      // Show inducing rod in Steps 2 & 3 (removed in Step 4!)
+      if (step === 2 || step === 3) {
+        ctx.fillStyle = rodSign < 0 ? '#0ea5e9' : '#f43f5e';
+        ctx.beginPath(); ctx.roundRect(ax - 122, sy - 10, 76, 20, 6); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(rodSign < 0 ? '− − −' : '+ + +', ax - 84, sy + 4);
+      }
+      const msgs = [
+        'Step 1: दो उदासीन धातु गोले A व B संपर्क में रखें',
+        'Step 2: बिना छुए आवेशित छड़ पास लाएँ ⇒ आवेश पृथक हुए!',
+        'Step 3: छड़ वहीं रखते हुए दोनों गोलों को अलग करें!',
+        'Step 4: छड़ हटाएँ ⇒ A व B पर स्थायी विपरीत आवेश (Induction ✅)!'
+      ];
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(msgs[step - 1], w / 2, 24); ctx.textAlign = 'left';
+      document.getElementById('e1Read').innerHTML = `<span>🧲 चरण: <strong>Step ${step}/4</strong></span><span>✅ परिणाम: <strong>${step === 4 ? 'बिना स्पर्श स्थायी आवेशन!' : 'आगे स्क्रब करें →'}</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 2: 3D COULOMB FORCE & DIELECTRIC TANK ====================
+  const E2_K = [{ n: 'Vacuum', k: 1, bg: '#070e1f' }, { n: 'Oil', k: 2.2, bg: '#1e1909' }, { n: 'Glass', k: 5, bg: '#0b2229' }, { n: 'Water', k: 80, bg: '#06203b' }];
+  let e2KIdx = 0;
+  function setE2K(i) {
+    e2KIdx = i;
+    [0, 1, 2, 3].forEach(k => document.getElementById('e2K' + k).classList.toggle('active', k === i));
+    drawE2();
+  }
+
+  function drawE2() {
+    const p = prepCv('cvE2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const q1 = Number(document.getElementById('e2Q1').value);
+    const q2 = Number(document.getElementById('e2Q2').value);
+    const r = Number(document.getElementById('e2R').value);
+    const med = E2_K[e2KIdx];
+    document.getElementById('e2Q1V').textContent = (q1 >= 0 ? '+' : '') + q1 + ' µC';
+    document.getElementById('e2Q2V').textContent = (q2 >= 0 ? '+' : '') + q2 + ' µC';
+    document.getElementById('e2RV').textContent = r.toFixed(1) + ' m';
+
+    const F0 = (9e9 * Math.abs(q1 * 1e-6 * q2 * 1e-6)) / (r * r);
+    const Fm = F0 / med.k;
+    const prod = q1 * q2;
+    const nature = prod === 0 ? 'No Force (0 N)' : (prod > 0 ? 'Repulsion (प्रतिकर्षण ⬅️ ➡️)' : 'Attraction (आकर्षण ➡️ ⬅️)');
+
+    ctx.fillStyle = med.bg; ctx.fillRect(0, 0, w, h);
+    if (med.k > 1) {
+      ctx.strokeStyle = 'rgba(56,189,248,0.25)'; ctx.lineWidth = 2;
+      ctx.strokeRect(12, 36, w - 24, h - 52);
+    }
+
+    const cy = h * 0.56;
+    const sep = 95 + ((r - 1) / 5) * (w - 250);
+    const x1 = w / 2 - sep / 2, x2 = w / 2 + sep / 2;
+
+    // Distance line
+    ctx.strokeStyle = '#facc15'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x1, cy + 38); ctx.lineTo(x2, cy + 38); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`r = ${r.toFixed(1)} m`, w / 2, cy + 54);
+
+    // Spheres
+    drawSphere3D(ctx, x1, cy, 22, Math.sign(q1), (q1 >= 0 ? '+' : '') + q1);
+    drawSphere3D(ctx, x2, cy, 22, Math.sign(q2), (q2 >= 0 ? '+' : '') + q2);
+
+    // Force Arrows (Repel outward if prod>0, Attract inward if prod<0)
+    if (prod !== 0) {
+      const aLen = Math.max(24, Math.min(72, 18 + Math.log1p(Fm * 200) * 16));
+      if (prod > 0) {
+        drawArrow(ctx, x1 - 24, cy, x1 - 24 - aLen, cy, '#fb7185', 4);
+        drawArrow(ctx, x2 + 24, cy, x2 + 24 + aLen, cy, '#fb7185', 4);
+      } else {
+        drawArrow(ctx, x1 + 24, cy, x1 + 24 + aLen, cy, '#4ade80', 4);
+        drawArrow(ctx, x2 - 24, cy, x2 - 24 - aLen, cy, '#4ade80', 4);
+      }
+    }
+
+    ctx.fillStyle = prod < 0 ? '#4ade80' : '#fb7185'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(`${med.n} (K=${med.k}): F = ${(Fm * 1000).toFixed(2)} mN  |  ${nature}`, w / 2, 24);
+    ctx.textAlign = 'left';
+
+    document.getElementById('e2Read').innerHTML =
+      `<span>🌌 निर्वात बल F₀: <strong>${(F0 * 1000).toFixed(2)} mN</strong></span>` +
+      `<span>💧 माध्यम बल (F₀/K): <strong>${(Fm * 1000).toFixed(2)} mN</strong></span>` +
+      `<span>🧲 प्रकृति: <strong>${nature}</strong></span>`;
+  }
+
+  // ==================== SIM 3: 3D ELECTRIC FIELD LINES & DRAG PROBE ====================
+  let e3Mode = 0, e3Probe = { x: 0.72, y: 0.36 }, e3Drag = false;
+  function setE3Mode(m) {
+    e3Mode = m;
+    [0, 1, 2, 3, 4].forEach(i => document.getElementById('e3M' + i).classList.toggle('active', i === m));
+    drawE3();
+  }
+  (function bindE3() {
+    const cv = document.getElementById('cvE3'); if (!cv) return;
+    const upd = (e) => {
+      const r = cv.getBoundingClientRect();
+      e3Probe.x = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
+      e3Probe.y = Math.max(0.14, Math.min(0.88, (e.clientY - r.top) / r.height));
+      drawE3();
+    };
+    cv.addEventListener('pointerdown', e => { e3Drag = true; upd(e); });
+    window.addEventListener('pointermove', e => { if (e3Drag) upd(e); });
+    window.addEventListener('pointerup', () => { e3Drag = false; });
+  })();
+
+  function getE3Sources(w, h) {
+    if (e3Mode === 0) return [{ x: w * 0.5, y: h * 0.52, q: 1 }];
+    if (e3Mode === 1) return [{ x: w * 0.5, y: h * 0.52, q: -1 }];
+    if (e3Mode === 2) return [{ x: w * 0.34, y: h * 0.52, q: 1 }, { x: w * 0.66, y: h * 0.52, q: -1 }];
+    if (e3Mode === 3) return [{ x: w * 0.34, y: h * 0.52, q: 1 }, { x: w * 0.66, y: h * 0.52, q: 1 }];
+    return [];
+  }
+  function fieldAt(px, py, srcs) {
+    if (e3Mode === 4) return { ex: 1, ey: 0, mag: 1 };
+    let ex = 0, ey = 0;
+    srcs.forEach(s => {
+      const dx = px - s.x, dy = py - s.y;
+      const d2 = dx * dx + dy * dy + 120;
+      const d = Math.sqrt(d2);
+      const f = (s.q * 18000) / d2;
+      ex += f * (dx / d); ey += f * (dy / d);
+    });
+    return { ex, ey, mag: Math.hypot(ex, ey) };
+  }
+
+  function drawE3() {
+    const p = prepCv('cvE3'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#070e1f'; ctx.fillRect(0, 0, w, h);
+
+    const srcs = getE3Sources(w, h);
+    if (e3Mode === 4) {
+      // Uniform Parallel Plates
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(64, 44, 14, h - 76);
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(w - 78, 44, 14, h - 76);
+      for (let y = 62; y <= h - 46; y += 26) {
+        drawArrow(ctx, 84, y, w - 86, y, 'rgba(56,189,248,0.75)', 2);
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Uniform Electric Field: समांतर व समदूरस्थ रेखाएँ (हर बिंदु पर E समान!)', w / 2, 24); ctx.textAlign = 'left';
+    } else {
+      // Vector Grid Arrows showing field pattern cleanly
+      for (let gx = 32; gx <= w - 24; gx += 34) {
+        for (let gy = 44; gy <= h - 18; gy += 28) {
+          if (srcs.some(s => Math.hypot(gx - s.x, gy - s.y) < 26)) continue;
+          const fld = fieldAt(gx, gy, srcs);
+          if (fld.mag < 0.05) continue;
+          const ux = fld.ex / fld.mag, uy = fld.ey / fld.mag;
+          const len = 11;
+          ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(gx - ux * 5, gy - uy * 5); ctx.lineTo(gx + ux * len, gy + uy * len); ctx.stroke();
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(gx + ux * len, gy + uy * len, 2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      srcs.forEach(s => drawSphere3D(ctx, s.x, s.y, 18, s.q, s.q > 0 ? '+q' : '−q'));
+      if (e3Mode === 3) {
+        ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🎯 Null Point (E = 0)', w * 0.5, h * 0.52 + 34); ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('✨ पीले परीक्षण आवेश q₀ को कहीं भी ड्रैग करें — स्पर्शरेखा दिशा में E⃗ देखें!', w / 2, 22); ctx.textAlign = 'left';
+    }
+
+    // Draggable Yellow Test Charge q0
+    const px = e3Probe.x * w, py = e3Probe.y * h;
+    const pf = fieldAt(px, py, srcs);
+    if (pf.mag > 0.04) {
+      const ux = pf.ex / pf.mag, uy = pf.ey / pf.mag;
+      drawArrow(ctx, px, py, px + ux * 46, py + uy * 46, '#facc15', 3.5);
+    }
+    ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    const angDeg = pf.mag > 0.04 ? Math.round((Math.atan2(-pf.ey, pf.ex) * 180) / Math.PI) : 0;
+    document.getElementById('e3Read').innerHTML =
+      `<span>🟡 परीक्षण आवेश q₀: <strong>|E⃗| = ${(pf.mag * 12).toFixed(1)} kN/C</strong></span>` +
+      `<span>🧭 दिशा (Tangent): <strong>${angDeg}°</strong></span>` +
+      `<span>✅ नियम: <strong>रेखाएँ कभी नहीं काटतीं!</strong></span>`;
+  }
+
+  // ==================== SIM 4: DIPOLE TORQUE ROTOR & AXIAL VS EQUATORIAL ====================
+  let e4Mode = 0, e4Osc = false, e4Ang = 60, e4Omega = 0;
+  function setE4Mode(m) {
+    e4Mode = m; e4Osc = false;
+    [0, 1].forEach(i => document.getElementById('e4M' + i).classList.toggle('active', i === m));
+    document.getElementById('e4RelBtn').textContent = m === 0 ? '▶ Release Dipole!' : '⚖️ E_axial = 2 E_eq';
+    document.getElementById('e4L1').textContent = m === 0 ? 'Angle θ (deg)' : 'Distance r (m)';
+    document.getElementById('e4S1').min = m === 0 ? 0 : 2;
+    document.getElementById('e4S1').max = m === 0 ? 180 : 6;
+    document.getElementById('e4S1').value = m === 0 ? 60 : 3;
+    drawE4();
+  }
+  function onE4Slide() { e4Osc = false; e4Omega = 0; e4Ang = Number(document.getElementById('e4S1').value); drawE4(); }
+  function toggleE4Osc() {
+    if (e4Mode !== 0) return;
+    e4Osc = !e4Osc; e4Omega = 0;
+    document.getElementById('e4RelBtn').textContent = e4Osc ? '⏸ Stop Osc' : '▶ Release Dipole!';
+  }
+
+  function drawE4() {
+    const p = prepCv('cvE4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const s2 = Number(document.getElementById('e4S2').value);
+    document.getElementById('e4V2').textContent = s2.toFixed(1);
+
+    ctx.fillStyle = '#070e1f'; ctx.fillRect(0, 0, w, h);
+
+    if (e4Mode === 0) {
+      const th = e4Ang;
+      document.getElementById('e4V1').textContent = Math.round(th) + '°';
+      const pDip = 4; // ×10^-9 C·m
+      const tau = pDip * s2 * Math.sin((th * Math.PI) / 180); // ×10^-5 N·m
+
+      // Uniform E lines
+      for (let y = 52; y <= h - 30; y += 34) drawArrow(ctx, 26, y, w - 26, y, 'rgba(56,189,248,0.35)', 2);
+      const cx = w * 0.5, cy = h * 0.54, L = 62;
+      const rad = (-th * Math.PI) / 180;
+      const xP = cx + Math.cos(rad) * L, yP = cy + Math.sin(rad) * L;
+      const xM = cx - Math.cos(rad) * L, yM = cy - Math.sin(rad) * L;
+
+      // Dipole rod
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(xM, yM); ctx.lineTo(xP, yP); ctx.stroke();
+      drawSphere3D(ctx, xM, yM, 17, -1, '−q');
+      drawSphere3D(ctx, xP, yP, 17, 1, '+q');
+
+      // Couple forces +qE (right) and -qE (left)
+      const fLen = 30 + s2 * 4;
+      drawArrow(ctx, xP + 18, yP, xP + 18 + fLen, yP, '#4ade80', 3.5);
+      drawArrow(ctx, xM - 18, yM, xM - 18 - fLen, yM, '#fb7185', 3.5);
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = '#4ade80'; ctx.fillText('+qE →', xP + 20, yP - 10);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('← −qE', xM - 62, yM - 10);
+
+      const eqTxt = Math.abs(th) < 4 ? '✅ Stable Equilibrium (θ=0°)' : (Math.abs(th - 180) < 4 ? '⚠️ Unstable (θ=180°)' : (Math.abs(th - 90) < 5 ? '🔥 MAX Torque (θ=90°)' : 'Rotating → 0°'));
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`τ = pE sin(${Math.round(th)}°) = ${tau.toFixed(1)} × 10⁻⁵ N·m  |  ${eqTxt}`, w / 2, 24); ctx.textAlign = 'left';
+      document.getElementById('e4Read').innerHTML = `<span>⚖️ नेट बल F: <strong>0 N</strong></span><span>🔄 बल आघूर्ण τ: <strong>${tau.toFixed(1)} × 10⁻⁵ N·m</strong></span><span>📌 स्थिति: <strong>${eqTxt}</strong></span>`;
+    } else {
+      const r = Number(document.getElementById('e4S1').value);
+      document.getElementById('e4V1').textContent = r + ' m';
+      const eEq = (9 * s2) / (r * r * r), eAx = 2 * eEq;
+      const cx = w * 0.44, cy = h * 0.62;
+      // Dipole at center
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx - 26, cy); ctx.lineTo(cx + 26, cy); ctx.stroke();
+      drawSphere3D(ctx, cx - 26, cy, 13, -1, '−q'); drawSphere3D(ctx, cx + 26, cy, 13, 1, '+q');
+      drawArrow(ctx, cx - 16, cy + 24, cx + 16, cy + 24, '#facc15', 3);
+
+      // Axial point (right)
+      const axX = cx + 48 + r * 22;
+      ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(axX, cy, 6, 0, Math.PI * 2); ctx.fill();
+      drawArrow(ctx, axX + 8, cy, axX + 68, cy, '#4ade80', 4);
+      ctx.font = 'bold 11px sans-serif'; ctx.fillText(`Axial E = ${eAx.toFixed(2)}`, axX - 24, cy - 14);
+
+      // Equatorial point (top)
+      const eqY = cy - 42 - r * 16;
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx, eqY, 6, 0, Math.PI * 2); ctx.fill();
+      drawArrow(ctx, cx - 8, eqY, cx - 42, eqY, '#38bdf8', 3.5);
+      ctx.fillText(`Equatorial E = ${eEq.toFixed(2)} (Opposite p⃗)`, cx + 12, eqY + 4);
+
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`समान दूरी r = ${r} m पर:  E_axial / E_eq = 2 : 1  (E ∝ 1/r³!)`, w / 2, 24); ctx.textAlign = 'left';
+      document.getElementById('e4Read').innerHTML = `<span>➡️ E_axial: <strong>${eAx.toFixed(2)} kN/C</strong></span><span>⬅️ E_eq: <strong>${eEq.toFixed(2)} kN/C</strong></span><span>✅ अनुपात: <strong>2 : 1</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 5: 3D FLUX TILTER & GAUSS CUBE ====================
+  let e5Mode = 0, e5Cube = 0;
+  function setE5Mode(m) {
+    e5Mode = m;
+    [0, 1].forEach(i => document.getElementById('e5M' + i).classList.toggle('active', i === m));
+    document.getElementById('e5CtrlArea').style.display = m === 0 ? 'grid' : 'none';
+    document.getElementById('e5CubeBtns').style.display = m === 1 ? 'flex' : 'none';
+    drawE5();
+  }
+  function setE5Cube(k) {
+    e5Cube = k;
+    [0, 1, 2, 3, 4].forEach(i => document.getElementById('e5C' + i).classList.toggle('active', i === k));
+    drawE5();
+  }
+
+  function drawE5() {
+    const p = prepCv('cvE5'); if (!p) return;
+    const { ctx, w, h } = p;
+    ctx.fillStyle = '#070e1f'; ctx.fillRect(0, 0, w, h);
+
+    if (e5Mode === 0) {
+      const th = Number(document.getElementById('e5S1').value);
+      const E = Number(document.getElementById('e5S2').value);
+      const flux = E * 1.0 * Math.cos((th * Math.PI) / 180);
+      document.getElementById('e5V1').textContent = th + '°';
+      document.getElementById('e5V2').textContent = E + ' N/C';
+
+      // Horizontal E lines
+      for (let y = 52; y <= h - 32; y += 26) drawArrow(ctx, 28, y, w - 28, y, 'rgba(56,189,248,0.45)', 2);
+      // Tilted 3D Square Surface
+      const cx = w * 0.5, cy = h * 0.54;
+      const rad = (th * Math.PI) / 180;
+      const tiltW = Math.max(8, Math.sin(rad) * 44), tiltH = Math.max(18, Math.cos(rad) * 66);
+      ctx.fillStyle = 'rgba(244,63,94,0.34)'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, tiltW, tiltH, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Outward Normal Area Vector S
+      drawArrow(ctx, cx, cy, cx + Math.cos(rad) * 68, cy - Math.sin(rad) * 68, '#facc15', 3.5);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('Area Vector S⃗', cx + Math.cos(rad) * 68 + 6, cy - Math.sin(rad) * 68);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Φ = E · S · cos(${th}°) = ${flux.toFixed(1)} N m² C⁻¹  ${th === 90 ? '(ZERO FLUX!)' : ''}`, w / 2, 24); ctx.textAlign = 'left';
+      document.getElementById('e5Read').innerHTML = `<span>📐 कोण θ: <strong>${th}°</strong></span><span>🌊 फ्लक्स Φ: <strong>${flux.toFixed(1)} N m² C⁻¹</strong></span>`;
+    } else {
+      // 3D Isometric Cube with selectable charge position
+      const cx = w * 0.48, cy = h * 0.56, s = 54;
+      const drawCube = () => {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(56,189,248,0.12)';
+        ctx.fillRect(cx - s, cy - s, s * 2, s * 2);
+        ctx.strokeRect(cx - s, cy - s, s * 2, s * 2);
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+        ctx.strokeRect(cx - s + 24, cy - s - 22, s * 2, s * 2);
+        [[-s, -s], [s, -s], [s, s], [-s, s]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.moveTo(cx + dx, cy + dy); ctx.lineTo(cx + dx + 24, cy + dy - 22); ctx.stroke();
+        });
+      };
+      drawCube();
+      const cfgs = [
+        { qx: cx + 10, qy: cy - 10, f: 'q / ε₀ (1 Face = q / 6ε₀)', desc: 'केंद्र पर: पूरा आवेश भीतर परिबद्ध' },
+        { qx: cx + s + 10, qy: cy - 10, f: 'q / 2ε₀', desc: 'फलक पर: 2 घनों में साझा' },
+        { qx: cx + s, qy: cy - s, f: 'q / 8ε₀', desc: 'कोने पर: 8 घनों में साझा!' },
+        { qx: cx + 10, qy: cy - 10, f: '0 (q_in = +q − q = 0)', desc: 'भीतर द्विध्रुव ⇒ कुल आवेश 0' },
+        { qx: cx - s - 56, qy: cy, f: '0 (External Charge)', desc: 'बाहरी आवेश: जितनी रेखाएँ घुसीं उतनी निकलीं!' }
+      ];
+      const cur = cfgs[e5Cube];
+      if (e5Cube === 3) {
+        drawSphere3D(ctx, cur.qx - 16, cur.qy, 11, -1, '−'); drawSphere3D(ctx, cur.qx + 16, cur.qy, 11, 1, '+');
+      } else {
+        drawSphere3D(ctx, cur.qx, cur.qy, 13, 1, '+q');
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`📦 Gauss Cube Flux: Φ = ${cur.f}`, w / 2, 22); ctx.textAlign = 'left';
+      document.getElementById('e5Read').innerHTML = `<span>📦 कुल फ्लक्स: <strong>${cur.f}</strong></span><span>💡 तर्क: <strong>${cur.desc}</strong></span>`;
+    }
+  }
+
+  // ==================== SIM 6: GAUSS'S LAW 3 APPLICATIONS + LIVE E vs r GRAPH ====================
+  let e6App = 0;
+  function setE6App(k) {
+    e6App = k;
+    [0, 1, 2].forEach(i => document.getElementById('e6A' + i).classList.toggle('active', i === k));
+    drawE6();
+  }
+
+  function drawE6() {
+    const p = prepCv('cvE6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const r = Number(document.getElementById('e6R').value);
+    const dens = Number(document.getElementById('e6D').value);
+    const R_shell = 2.0;
+    document.getElementById('e6RV').textContent = r.toFixed(1) + ' m';
+    document.getElementById('e6DV').textContent = dens + ' µ';
+
+    ctx.fillStyle = '#070e1f'; ctx.fillRect(0, 0, w, h);
+
+    // Left 46%: 3D Gaussian Surface, Right 50%: Live E vs r Graph
+    const lx = w * 0.24, ly = h * 0.54;
+    let Enow = 0, formulaTxt = '';
+
+    if (e6App === 0) {
+      // Infinite Line Wire + Gaussian Cylinder
+      Enow = (2 * 9 * dens) / r;
+      formulaTxt = 'E = λ / 2πε₀r (∝ 1/r)';
+      const gr = Math.min(68, 12 + r * 11);
+      ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.fillRect(lx - gr, 52, gr * 2, h - 84); ctx.strokeRect(lx - gr, 52, gr * 2, h - 84);
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(lx - 4, 34, 8, h - 48);
+      drawArrow(ctx, lx + gr, ly, lx + gr + 26, ly, '#facc15', 3);
+      drawArrow(ctx, lx - gr, ly, lx - gr - 26, ly, '#facc15', 3);
+    } else if (e6App === 1) {
+      // Infinite Sheet + Gaussian Pillbox
+      Enow = 5.65 * dens;
+      formulaTxt = 'E = σ / 2ε₀ (Constant!)';
+      ctx.fillStyle = 'rgba(244,63,94,0.45)'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2;
+      ctx.fillRect(lx - 10, 44, 20, h - 72); ctx.strokeRect(lx - 10, 44, 20, h - 72);
+      const pw = Math.min(72, 16 + r * 11);
+      ctx.fillStyle = 'rgba(168,85,247,0.28)'; ctx.strokeStyle = '#c084fc';
+      ctx.fillRect(lx - pw, ly - 24, pw * 2, 48); ctx.strokeRect(lx - pw, ly - 24, pw * 2, 48);
+      drawArrow(ctx, lx + pw, ly, lx + pw + 26, ly, '#facc15', 3);
+      drawArrow(ctx, lx - pw, ly, lx - pw - 26, ly, '#facc15', 3);
+    } else {
+      // Hollow Spherical Shell (Radius R = 2.0 m)
+      Enow = r < R_shell ? 0 : (9 * dens) / (r * r);
+      formulaTxt = r < R_shell ? 'Inside (r < R): E = 0!' : 'Outside: E = kQ / r²';
+      const shR = 44;
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(lx, ly, shR, 0, Math.PI * 2); ctx.stroke();
+      const gR = Math.min(82, (r / R_shell) * shR);
+      ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(lx, ly, gR, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    // Right: Dynamic E vs r Graph
+    const gx = w * 0.54, gy = 48, gw = w * 0.41, gh = h - 82;
+    ctx.fillStyle = '#0f1c36'; ctx.beginPath(); ctx.roundRect(gx - 10, gy - 14, gw + 18, gh + 36, 10); ctx.fill();
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('E', gx - 14, gy + 10); ctx.fillText('r (m)', gx + gw - 24, gy + gh + 14);
+
+    const eMaxGraph = e6App === 0 ? (2 * 9 * dens) / 0.5 : (e6App === 1 ? 10 * dens : (9 * dens) / (R_shell * R_shell) * 1.25);
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 1; i <= 80; i++) {
+      const rr = (i / 80) * 5.0;
+      const ev = e6App === 0 ? (2 * 9 * dens) / Math.max(0.45, rr) : (e6App === 1 ? 5.65 * dens : (rr < R_shell ? 0 : (9 * dens) / (rr * rr)));
+      const px = gx + (rr / 5.0) * gw;
+      const py = gy + gh - Math.min(1, ev / eMaxGraph) * gh;
+      i === 1 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Live Yellow Dot on Graph
+    const dotX = gx + (r / 5.0) * gw, dotY = gy + gh - Math.min(1, Enow / eMaxGraph) * gh;
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${formulaTxt}  |  E(r=${r.toFixed(1)}m) = ${Enow.toFixed(1)} kN/C`, w / 2, 22); ctx.textAlign = 'left';
+    document.getElementById('e6Read').innerHTML = `<span>📐 सूत्र: <strong>${formulaTxt}</strong></span><span>⚡ E(r=${r.toFixed(1)}m): <strong>${Enow.toFixed(1)} kN/C</strong></span>`;
+  }
+
+  // ==================== SIM 8 (SLIDE 8): NEET NULL-POINT EXPLORER ====================
+  function drawE8() {
+    const p = prepCv('cvE8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const ratio = Number(document.getElementById('e8Ratio').value);
+    const frac = 1 / (1 + Math.sqrt(ratio));
+    document.getElementById('e8RatioV').textContent = `${ratio}× (+q, +${ratio}q)`;
+
+    ctx.fillStyle = '#081022'; ctx.fillRect(0, 0, w, h);
+    const x1 = 44, x2 = w - 44, cy = h * 0.56;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke();
+    drawSphere3D(ctx, x1, cy, 16, 1, '+q');
+    drawSphere3D(ctx, x2, cy, 20, 1, `+${ratio}q`);
+
+    const nx = x1 + frac * (x2 - x1);
+    ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(nx, cy, 7, 0, Math.PI * 2); ctx.fill();
+    drawArrow(ctx, nx - 10, cy, nx - 36, cy, '#38bdf8', 2.5);
+    drawArrow(ctx, nx + 10, cy, nx + 36, cy, '#38bdf8', 2.5);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`🎯 Null Point x = ${frac.toFixed(3)} d (E₁ = E₂ ⇒ E_net = 0)`, w / 2, 26);
+    ctx.fillStyle = '#facc15'; ctx.fillText(`x = d / (1 + √${ratio}) = d / ${(1 + Math.sqrt(ratio)).toFixed(2)}`, nx, cy + 34);
+    ctx.textAlign = 'left';
+    document.getElementById('e8Read').innerHTML = `<span>🎯 शून्य बिंदु x: <strong>${frac.toFixed(3)} d</strong></span><span>⚖️ संतुलन आवेश Q: <strong>−${(ratio / Math.pow(1 + Math.sqrt(ratio), 2)).toFixed(3)} q</strong></span>`;
+  }
+
+  // ==================== ANIMATION LOOP (DIPOLE SHM OSCILLATION) ====================
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const sIdx = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (sIdx === 3 && e4Mode === 0 && e4Osc) {
+      const E = Number(document.getElementById('e4S2').value);
+      const alpha = -E * 6 * Math.sin((e4Ang * Math.PI) / 180);
+      e4Omega = (e4Omega + alpha * dt) * 0.992;
+      e4Ang += e4Omega * dt * 28;
+      if (e4Ang < -180) e4Ang = -180;
+      if (e4Ang > 180) e4Ang = 180;
+      document.getElementById('e4S1').value = Math.round(Math.abs(e4Ang));
+      drawE4();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BIHAR BOARD 12th + NEET MCQs ====================
+  const c12Ch1QuizData = [
+    { q: "निर्वात की विद्युतशीलता (ε₀) का SI मात्रक तथा मान होता है: [Bihar Board Most VVI]", opts: ["8.854 × 10⁻¹² N m² C⁻²", "8.854 × 10⁻¹² C² N⁻¹ m⁻² (या F m⁻¹)", "9 × 10⁹ C² N⁻¹ m⁻²", "1.6 × 10⁻¹⁹ C"], ans: 1, exp: "ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² (या फैरड/मीटर, F m⁻¹) और विमा [M⁻¹L⁻³T⁴A²]।" },
+    { q: "विद्युत क्षेत्र की तीव्रता (E) का SI मात्रक है: [Board VVI]", opts: ["N·C", "N C⁻¹ या V m⁻¹", "J C⁻¹", "C m"], ans: 1, exp: "E = F/q₀ = N C⁻¹ तथा E = −dV/dr = V m⁻¹।" },
+    { q: "1 कूलॉम (1 C) आवेश में इलेक्ट्रॉनों की संख्या होती है:", opts: ["1.6 × 10¹⁹", "6.25 × 10¹⁸", "9 × 10⁹", "6.25 × 10¹⁹"], ans: 1, exp: "n = q/e = 1 / (1.6 × 10⁻¹⁹) = 6.25 × 10¹⁸ इलेक्ट्रॉन।" },
+    { q: "लघु विद्युत द्विध्रुव के लिए समान दूरी पर अक्षीय क्षेत्र (E_axial) तथा निरक्षीय क्षेत्र (E_eq) का अनुपात होता है:", opts: ["1 : 1", "1 : 2", "2 : 1", "4 : 1"], ans: 2, exp: "E_axial = 2kp/r³ तथा E_eq = kp/r³ ⇒ अनुपात = 2 : 1।" },
+    { q: "एकसमान विद्युत क्षेत्र E⃗ में रखे विद्युत द्विध्रुव p⃗ पर लगने वाला बल आघूर्ण (Torque) है:", opts: ["p⃗ · E⃗", "p⃗ × E⃗", "pE cos θ", "शून्य"], ans: 1, exp: "τ⃗ = p⃗ × E⃗ ⇒ परिमाण τ = pE sin θ (अधिकतम θ = 90° पर pE)।" },
+    { q: "किसी खोखले आवेशित चालक गोले के भीतर (r < R) विद्युत क्षेत्र की तीव्रता होती है: [Board Most VVI]", opts: ["kQ/R²", "शून्य (0)", "σ/ε₀", "अनंत"], ans: 1, exp: "खोखले चालक के भीतर परिबद्ध आवेश q_in = 0 ⇒ गाउस नियम से E_in = 0।" },
+    { q: "यदि किसी घन के एक कोने (Corner) पर +q आवेश रखा हो, तो पूरे घन से गुजरने वाला विद्युत फ्लक्स होगा: [NEET PYQ]", opts: ["q / ε₀", "q / 2ε₀", "q / 6ε₀", "q / 8ε₀"], ans: 3, exp: "कोने पर रखा आवेश 8 घनों में समान रूप से बँटता है ⇒ एक घन से फ्लक्स = q / (8ε₀)।" },
+    { q: "अनंत विस्तार की एकसमान आवेशित समतल अचालक चादर के निकट विद्युत क्षेत्र (E) का सूत्र है:", opts: ["σ / ε₀", "σ / (2ε₀)", "λ / (2πε₀r)", "kQ / r²"], ans: 1, exp: "गाउस नियम से अनंत चादर का क्षेत्र E = σ / (2ε₀) होता है जो दूरी r पर निर्भर नहीं करता!" },
+    { q: "विद्युत द्विध्रुव आघूर्ण (p⃗) की दिशा होती है:", opts: ["+q से −q की ओर", "−q से +q की ओर", "द्विध्रुव अक्ष के लंबवत", "कोई निश्चित दिशा नहीं"], ans: 1, exp: "भौतिकी में विद्युत द्विध्रुव आघूर्ण p⃗ की दिशा सदैव ऋणावेश (−q) से धनावेश (+q) की ओर ली जाती है।" },
+    { q: "हवा में रखे दो आवेशों के बीच बल F है। यदि उन्हें K परावैद्युतांक के माध्यम में डुबो दें, तो नया बल होगा:", opts: ["KF", "F / K", "K²F", "F / K²"], ans: 1, exp: "माध्यम में विद्युतशीलता ε = Kε₀ होने से बल F_m = F / K गुना घट जाता है।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawE1, 40);
+    if (idx === 1) setTimeout(drawE2, 40);
+    if (idx === 2) setTimeout(drawE3, 40);
+    if (idx === 3) setTimeout(drawE4, 40);
+    if (idx === 4) setTimeout(drawE5, 40);
+    if (idx === 5) setTimeout(drawE6, 40);
+    if (idx === 7) setTimeout(drawE8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawE1();
+  drawE2();
+  drawE3();
+  drawE4();
+  drawE5();
+  drawE6();
+  drawE8();
+  buildQuiz('c12Ch1Quiz', c12Ch1QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

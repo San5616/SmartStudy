@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 6: विद्युत चुंबकीय प्रेरण (Electromagnetic Induction) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 60px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.14));
+    border-left: 4px solid var(--green); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--green);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.cyan { border-top-color: var(--cyan); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #10b981; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: center;
+  }
+  .cmp-table th { background: rgba(16,185,129,0.16); color: var(--green); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#34d399">⚡ विद्युत चुंबकीय प्रेरण (Electromagnetic Induction — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: MAGNETIC FLUX & FARADAY'S LAWS ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: फ्लक्स व फैराडे नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: चुंबकीय फ्लक्स (Φ_B), फैराडे–हेनरी प्रयोग व फैराडे के प्रेरण नियम</h2>
+        <div class="en-sub">Magnetic Flux Φ_B = B·A cosθ (Weber) • Faraday-Henry Experiments • Faraday's Laws of EMI (ε = −N dΦ_B/dt)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Φ_B = BA cosθ (1 Wb = 1 T·m² = 10⁸ Mx) | ε = −N dΦ_B/dt | स्थिर चुंबक ⇒ ε = 0!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.1 चुंबकीय फ्लक्स (Φ_B = B⃗·A⃗ = BA cosθ): अदिश राशि, SI मात्रक वेबर (1 Wb = 10⁸ Maxwell) व विमा [ML²T⁻²A⁻¹]" data-subtopic-id="c12_6_1">
+            <span class="box-tag">🌊 चुंबकीय फ्लक्स (Magnetic Flux Φ_B) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Φ_B = B⃗ · A⃗ = B A cosθ &nbsp;|&nbsp; 1 Wb = 1 T·m² = 10⁸ Maxwell</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी पृष्ठ से लंबवत गुजरने वाली कुल चुंबकीय क्षेत्र रेखाओं की माप। यह एक <strong>अदिश (Scalar)</strong> राशि है, जहाँ $\theta$ क्षेत्र $\vec{B}$ और पृष्ठ के <strong>अभिलंब ($\vec{A}$)</strong> के बीच का कोण है।</li>
+              <li><strong>विशेष स्थितियाँ:</strong> तल $\vec{B}$ के लंबवत ($\theta = 0^\circ$) ⇒ <strong>$\Phi_{\max} = BA$</strong>; तल $\vec{B}$ के समांतर ($\theta = 90^\circ$) ⇒ <strong>$\Phi = 0$</strong>।</li>
+              <li><strong>मात्रक व विमा (Board VVI):</strong> SI मात्रक <strong>वेबर (Wb = T·m² = V·s)</strong>, CGS मात्रक मैक्सवेल ($1\text{ Wb} = 10^8\text{ Mx}$), विमा <strong>$[\text{M L}^2\text{T}^{-2}\text{A}^{-1}]$</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Magnetic Flux:</strong> $\Phi_B = \vec{B}\cdot\vec{A} = BA\cos\theta$ (scalar). SI unit is Weber ($1\text{ Wb} = 1\text{ T}\cdot\text{m}^2 = 10^8\text{ Mx}$); dimension $[\text{ML}^2\text{T}^{-2}\text{A}^{-1}]$.</div>
+          </div>
+
+          <div class="box" data-subtopic="6.2 फैराडे व हेनरी के 3 ऐतिहासिक प्रयोग (1831): कुंडली–चुंबक, कुंडली–कुंडली तथा कुंजी दबाना–छोड़ना" data-subtopic-id="c12_6_2">
+            <span class="box-tag">🔬 फैराडे व हेनरी के 3 प्रयोग (Faraday-Henry Experiments) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रयोग 1 (चुंबक–कुंडली):</strong> चुंबक को कुंडली की ओर लाने या दूर ले जाने पर ही धारामापी में विक्षेप होता है; <strong>सापेक्ष गति रुकते ही विक्षेप शून्य!</strong> तेज़ गति ⇒ बड़ा विक्षेप।</li>
+              <li><strong>प्रयोग 2 (धारावाही कुंडली):</strong> चुंबक के स्थान पर बैटरी से जुड़ी दूसरी कुंडली चलाने पर भी ठीक वही विक्षेप मिलता है।</li>
+              <li><strong>प्रयोग 3 (बिना गति के!):</strong> पास रखी प्राथमिक कुंडली की कुंजी दबाते (ON) व छोड़ते (OFF) समय क्षणिक विक्षेप होता है — क्योंकि <strong>केवल चुंबकीय फ्लक्स में परिवर्तन</strong> आवश्यक है, गति नहीं!</li>
+            </ul>
+            <div class="en-block"><strong>Faraday's Experiments:</strong> Deflection occurs only while magnetic flux linked with the coil changes — via magnet motion, coil motion, or switching current ON/OFF in a nearby coil.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.3 फैराडे के विद्युत चुंबकीय प्रेरण के दोनों नियम (ε = −N dΦ_B/dt — Bihar Board 3-Mark Most VVI!)" data-subtopic-id="c12_6_3">
+            <span class="box-tag">⚡ फैराडे के प्रेरण के दोनों नियम (Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ε = −N · (dΦ_B / dt) &nbsp;|&nbsp; औसत ε_avg = −N · (ΔΦ_B / Δt)</div>
+            <ul>
+              <li><strong>प्रथम नियम (गुणात्मक):</strong> जब किसी बंद परिपथ से बद्ध चुंबकीय फ्लक्स में परिवर्तन होता है, तो परिपथ में एक <strong>प्रेरित वि.वा.ब. (Induced EMF)</strong> उत्पन्न होता है जो तभी तक रहता है जब तक फ्लक्स बदलता रहे।</li>
+              <li><strong>द्वितीय नियम (परिमाणात्मक):</strong> प्रेरित वि.वा.ब. का परिमाण चुंबकीय फ्लक्स में परिवर्तन की समय दर के अनुक्रमानुपाती होता है: <strong>$|\varepsilon| = N \left|\frac{d\Phi_B}{dt}\right|$</strong>।</li>
+              <li><strong>फ्लक्स बदलने के 3 तरीके:</strong> $B$ बदलकर, क्षेत्रफल $A$ बदलकर, या कोण $\theta$ (घूर्णन) बदलकर!</li>
+            </ul>
+            <div class="en-block"><strong>Faraday's Laws:</strong> (1) Changing magnetic flux induces an EMF lasting as long as the change persists. (2) Magnitude of induced EMF equals the time rate of change of magnetic flux: $\varepsilon = -N\,d\Phi_B/dt$.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 1 Notes):</strong> चुंबकीय फ्लक्स की परिभाषा, मात्रक व विमा $[\text{ML}^2\text{T}^{-2}\text{A}^{-1}]$, तथा फैराडे के दोनों नियम ($\varepsilon = -N\,d\Phi_B/dt$)।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            1) $1\text{ Wb}$ में कितने मैक्सवेल होते हैं तथा चुंबकीय फ्लक्स की विमा लिखें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$1\text{ Wb} = 10^8\text{ Maxwell}$ और विमा $[\text{M L}^2\text{T}^{-2}\text{A}^{-1}]$ (Bihar Board 1-Mark VVI!)।</div><br>
+            2) यदि किसी कुंडली के भीतर अत्यंत शक्तिशाली चुंबक को स्थिर रख दें, तो प्रेरित धारा कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>शून्य ($0\text{ A}$)</strong>! क्योंकि फ्लक्स अधिक होने के बावजूद परिवर्तन की दर $d\Phi_B/dt = 0$ है।</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🧲⚡ 3D Faraday Coil–Magnet &amp; Galvanometer Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p1AutoBtn" onclick="toggleP1Auto()">⏸ Pause Auto-Move</button>
+            <button class="sbtn" id="p1SlowBtn" onclick="p1Slow=(p1Slow===1?0.35:1);this.textContent=p1Slow===1?'🐢 1.0x':'🐢 0.35x'">🐢 1.0x</button>
+            <button class="sbtn amber" onclick="p1Flip*=-1;playEmiSfx('tick');drawP1(0)">🔄 Flip Pole (<span id="p1PoleLbl">N→</span>)</button>
+            <button class="sbtn" onclick="p1Auto=false;document.getElementById('p1AutoBtn').textContent='▶ Auto-Move';p1Vel=0;drawP1(0)">✋ Stop (ε=0)</button>
+          </div>
+          <canvas id="c6p1" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>चुंबक स्थिति (Drag / Slide)</label><input type="range" id="p1Pos" min="0" max="100" value="35" oninput="onP1Manual()"><span class="val-pill" id="p1PosV">35%</span></div>
+          <div class="ctrl-row"><label>कुंडली फेरे N</label><input type="range" id="p1N" min="100" max="600" step="50" value="300" oninput="drawP1(0)"><span class="val-pill" id="p1NV">300</span></div>
+          <div class="ctrl-row"><label>गति चाल (Speed)</label><input type="range" id="p1Spd" min="0.5" max="3.0" step="0.5" value="1.5" oninput="document.getElementById('p1SpdV').textContent=this.value+'x'"><span class="val-pill" id="p1SpdV">1.5x</span></div>
+          <div class="readout" id="p1Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>✋ Stop</strong> दबाकर दिखाएँ कि चुंबक कुंडली के अंदर होने पर भी विक्षेप शून्य है; फिर स्लाइडर तेज़ी से आगे-पीछे घुमाकर <strong>$|\varepsilon| \propto |d\Phi/dt|$</strong> लाइव दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: LENZ'S LAW, ENERGY CONSERVATION & INDUCED CHARGE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: लेंज़ नियम व आवेश">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: लेंज़ का नियम, ऊर्जा संरक्षण की पुष्टि तथा प्रेरित आवेश (Lenz's Law &amp; Charge)</h2>
+        <div class="en-sub">Lenz's Law (Negative Sign in ε = −N dΦ/dt) • Energy Conservation Proof • Induced Current I = ε/R • Induced Charge q = NΔΦ/R (Time Independent!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: लेंज़ नियम = ऊर्जा संरक्षण! | q = NΔΦ/R (समय Δt से स्वतंत्र!) | N पास ⇒ N (प्रतिकर्षण), N दूर ⇒ S (आकर्षण)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="6.4 लेंज़ का नियम (Lenz's Law — 3-Mark VVI): प्रेरित धारा की दिशा सदैव उस कारण का विरोध करती है जिससे वह उत्पन्न होती है" data-subtopic-id="c12_6_4">
+            <span class="box-tag">🧭 लेंज़ का नियम (Lenz's Law — Board 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ε = −N · (dΦ_B / dt) &nbsp;(ऋण चिह्न लेंज़ का विरोध दर्शाता है!)</div>
+            <ul>
+              <li><strong>कथन:</strong> किसी परिपथ में प्रेरित वि.वा.ब. या प्रेरित धारा की दिशा सदैव ऐसी होती है कि वह <strong>उस कारण (फ्लक्स परिवर्तन) का विरोध</strong> करती है जिससे वह स्वयं उत्पन्न हुई है।</li>
+              <li><strong>त्वरित नियम (Clock-Face Rule):</strong>
+                • चुंबक का <strong>N-ध्रुव पास</strong> आए (फ्लक्स बढ़े) ⇒ कुंडली का सामने वाला सिरा <strong>N-ध्रुव (वामावर्त धारा)</strong> बनकर प्रतिकर्षित करता है!<br>
+                • चुंबक का <strong>N-ध्रुव दूर</strong> जाए (फ्लक्स घटे) ⇒ कुंडली का सिरा <strong>S-ध्रुव (दक्षिणावर्त धारा)</strong> बनकर आकर्षित करता है!</li>
+            </ul>
+            <div class="en-block"><strong>Lenz's Law:</strong> The polarity of induced EMF opposes the change in magnetic flux that produced it. Pushing N-pole in induces an N-face (anticlockwise current, repulsion); pulling it out induces an S-face (clockwise, attraction).</div>
+          </div>
+
+          <div class="box" data-subtopic="6.5 लेंज़ का नियम ऊर्जा संरक्षण के सिद्धांत के अनुकूल है — 3-Mark बोर्ड प्रमाण (Perpetual Motion असंभव!)" data-subtopic-id="c12_6_5">
+            <span class="box-tag">🔋 लेंज़ का नियम = ऊर्जा संरक्षण की पुष्टि (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>यदि लेंज़ का विरोध न होता:</strong> मान लें N-ध्रुव पास लाने पर S-ध्रुव बनता — तो वह चुंबक को बिना बाह्य कार्य के तेज़ी से अंदर खींच लेता और मुफ्त में असीमित गतिज व विद्युत ऊर्जा बनती, जो <strong>ऊर्जा संरक्षण का घोर उल्लंघन</strong> है!</li>
+              <li><strong>सत्य:</strong> चूंकि प्रतिकर्षण बल के विरुद्ध हमें <strong>यांत्रिक कार्य ($W_{\text{mech}}$)</strong> करना पड़ता है, वही यांत्रिक कार्य कुंडली में <strong>विद्युत ऊर्जा / जूल ऊष्मा ($I^2Rt$)</strong> के रूप में रूपांतरित होता है!</li>
+            </ul>
+            <div class="en-block"><strong>Conservation of Energy:</strong> Pushing the magnet against the opposing magnetic repulsion requires mechanical work, which converts directly into electrical energy (Joule heat) — confirming Lenz's law obeys energy conservation.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.6 प्रेरित धारा (I = (N/R)|dΦ/dt|) व प्रेरित आवेश (q = N ΔΦ / R — समय Δt से पूर्णतः स्वतंत्र! NEET Gold)" data-subtopic-id="c12_6_6">
+            <span class="box-tag">🔥 प्रेरित धारा व प्रेरित आवेश का NEET सुपर-नियम <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = (N / R) · |dΦ / dt| &nbsp;|&nbsp; q = ∫ I dt = N · |ΔΦ_B| / R &nbsp;(Δt से स्वतंत्र!)</div>
+            <ul>
+              <li><strong>महा-ट्रैप (NEET/Board VVI):</strong> यदि आप चुंबक को कुंडली में <strong>धीरे</strong> डालें या <strong>बहुत तेज़ी</strong> से — तो <strong>प्रेरित वि.वा.ब. ($\varepsilon$)</strong> और <strong>प्रेरित धारा ($I$)</strong> तेज़ गति में अधिक होगी, लेकिन <strong>कुल प्रेरित आवेश ($q = N\Delta\Phi/R$) दोनों स्थितियों में ठीक बराबर रहेगा!</strong></li>
+              <li><strong>प्रतिरोध $R$ पर निर्भरता:</strong> $\varepsilon$ प्रतिरोध $R$ से <strong>स्वतंत्र</strong> है (खुले लूप में भी $\varepsilon$ बनता है!), जबकि $I$ व $q$ दोनों $1/R$ के समानुपाती हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Induced Charge Trap:</strong> While $\varepsilon$ and $I$ depend on speed ($d\Phi/dt$), total induced charge $q = N\Delta\Phi/R$ is completely independent of the time taken $\Delta t$! Also, $\varepsilon$ is independent of loop resistance $R$.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 2 Notes):</strong> लेंज़ नियम का कथन, ऊर्जा संरक्षण से उसका संबंध (3-Mark), तथा $q = N\Delta\Phi/R$ (समय से स्वतंत्र)।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            1) लेंज़ का नियम किस भौतिक संरक्षण सिद्धांत पर आधारित है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>ऊर्जा संरक्षण सिद्धांत (Conservation of Energy)</strong> — Bihar Board का सबसे अधिक पूछा जाने वाला 1-Mark प्रश्न!</div><br>
+            2) एक धातु की बंद वलय में ऊपर से छड़ चुंबक गिराया जाए, तो उसका त्वरण $g$ से कम होगा, बराबर या अधिक? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>$g$ से कम ($a &lt; g$)</strong> — लेंज़ के नियम से प्रेरित धारा गिरते चुंबक का विरोध करती है (यदि वलय कटी/खुली हो, तो $I=0 \Rightarrow a = g$)!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🧭 3D Lenz's Law Opposition &amp; Falling-Magnet Ring Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p2m_push" onclick="setP2Scene('in')">➡️ N-Pole IN (Repel)</button>
+            <button class="sbtn" id="p2m_pull" onclick="setP2Scene('out')">⬅️ N-Pole OUT (Attract)</button>
+            <button class="sbtn amber" id="p2m_ring" onclick="setP2Scene('ring')">⬇️ Drop Through Ring</button>
+            <button class="sbtn" id="p2CutBtn" style="display:none" onclick="p2Cut=!p2Cut;p2DropY=30;p2DropV=0;this.textContent=p2Cut?'✂️ Slit Ring (a=g)':'⭕ Closed Ring (a<g)'">⭕ Closed Ring (a&lt;g)</button>
+          </div>
+          <canvas id="c6p2" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>लूप प्रतिरोध R (Ω)</label><input type="range" id="p2R" min="2" max="20" step="2" value="5" oninput="drawP2(0)"><span class="val-pill" id="p2RV">5 Ω</span></div>
+          <div class="ctrl-row"><label>चुंबक वेग v</label><input type="range" id="p2V" min="1" max="4" step="0.5" value="2" oninput="drawP2(0)"><span class="val-pill" id="p2VV">2.0 m/s</span></div>
+          <div class="readout" id="p2Out"></div>
+          <div class="tip-pill"><strong>🎯 NEET लाइव प्रूफ़:</strong> <strong>⬇️ Drop Through Ring</strong> चलाकर देखें — <strong>Closed Ring</strong> में चुंबक धीमा ($a &lt; g$) गिरता है; <strong>✂️ Slit Ring</strong> क्लिक करते ही धारा शून्य और चुंबक ठीक $g$ से गिर पड़ता है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MOTIONAL EMF, ENERGY AUDIT & ROTATING ROD ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: गतिक EMF व छड़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: गतिक विद्युत वाहक बल (Motional EMF), ऊर्जा संतुलन व घूर्णन छड़</h2>
+        <div class="en-sub">Motional EMF ε = Blv (5-Mark Proof) • Fleming's Right-Hand Rule • Mechanical = Electrical Power (B²l²v²/R) • Rotating Rod ε = ½Bωl²</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: ε = Blv | I = Blv/R | F = B²l²v/R | P = B²l²v²/R | Rotating Rod: ε = ½Bωl²</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="6.7 गतिक वि.वा.ब. (Motional EMF: ε = B l v — 5-Mark Proof): फैराडे नियम व लॉरेंज बल दोनों विधियों से निगमन" data-subtopic-id="c12_6_7">
+            <span class="box-tag">🚂 गतिक विद्युत वाहक बल (Motional EMF — 5-Mark Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ε = B l v &nbsp;|&nbsp; सामान्य रूप: ε = (v⃗ × B⃗) · l⃗ = B l v sinθ</div>
+            <ul>
+              <li><strong>विधि 1 (फैराडे नियम से):</strong> U-आकार रेल पर $l$ लंबाई की छड़ $PQ$ को $v$ वेग से एकसमान लंबवत क्षेत्र $B$ में खींचने पर क्षेत्रफल $A = lx \Rightarrow \Phi_B = Blx$। अतः <strong>$\varepsilon = -\frac{d\Phi_B}{dt} = -Bl\frac{dx}{dt} = Blv$</strong>!</li>
+              <li><strong>विधि 2 (लॉरेंज बल से):</strong> छड़ के मुक्त इलेक्ट्रॉनों पर चुंबकीय बल $q v B$ उन्हें एक सिरे पर जमा करता है जिससे विद्युत क्षेत्र $E = \varepsilon/l$ बनता है। साम्यावस्था में $qE = qvB \Rightarrow \mathbf{\varepsilon = Blv}$!</li>
+              <li><strong>दिशा (फ्लेमिंग दक्षिण-हस्त नियम):</strong> दाएँ हाथ का अंगूठा = गति ($v$), तर्जनी = चुंबकीय क्षेत्र ($B$), तो मध्यमा = <strong>प्रेरित धारा ($I$)</strong> की दिशा बताएगी!</li>
+            </ul>
+            <div class="en-block"><strong>Motional EMF:</strong> A conductor of length $l$ moving at speed $v$ perpendicular to field $B$ develops EMF $\varepsilon = Blv$ (by both Faraday's law and Lorentz equilibrium $qE=qvB$). Direction is given by Fleming's Right-Hand Rule.</div>
+          </div>
+
+          <div class="box" data-subtopic="6.8 ऊर्जा संरक्षण प्रमाण: प्रेरित धारा I = Blv/R, विरोधी बल F = B²l²v/R तथा P_mech = P_elec = B²l²v²/R" data-subtopic-id="c12_6_8">
+            <span class="box-tag">⚖️ यांत्रिक शक्ति = विद्युत शक्ति (Energy Conservation Proof) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = Blv / R &nbsp;|&nbsp; F_mag = B²l²v / R &nbsp;|&nbsp; P_mech = F·v = I²R = B²l²v² / R</div>
+            <ul>
+              <li>छड़ को नियत वेग $v$ से खींचने के लिए विरोधी चुंबकीय बल $F = IlB = \left(\frac{Blv}{R}\right)lB = \frac{B^2l^2v}{R}$ के बराबर बाह्य बल लगाना पड़ता है।</li>
+              <li><strong>यांत्रिक शक्ति:</strong> $P_{\text{mech}} = F \cdot v = \frac{B^2l^2v^2}{R}$। &nbsp;<strong>जूल ऊष्मा दर:</strong> $P_{\text{elec}} = I^2 R = \left(\frac{Blv}{R}\right)^2 R = \frac{B^2l^2v^2}{R}$ ⇒ <strong>$P_{\text{mech}} = P_{\text{elec}}$</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Energy Balance:</strong> Pulling the rod at constant $v$ requires force $F = B^2l^2v/R$. Mechanical power $Fv = B^2l^2v^2/R$ equals Joule dissipation $I^2R$ exactly!</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.9 घूर्णन करती चालक छड़ व साइकिल पहिये का प्रेरित वि.वा.ब. (ε = ½ B ω l² = B f π l² — NEET/Board VVI!)" data-subtopic-id="c12_6_9">
+            <span class="box-tag">⚙️ घूर्णन छड़ / स्पोक पहिया व विमान पंख (NEET Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ε = ½ B ω l² = π f B l² &nbsp;|&nbsp; 10 स्पोक हों या 100 — सभी समांतर ⇒ ε वही!</div>
+            <ul>
+              <li><strong>निगमन:</strong> $O$ से $r$ दूरी पर $dr$ अल्पांश की चाल $v = \omega r$ ⇒ $d\varepsilon = B(\omega r)\,dr$। $0$ से $l$ तक समाकलन करने पर <strong>$\varepsilon = \int_0^l B\omega r\,dr = \frac{1}{2}B\omega l^2$</strong>!</li>
+              <li><strong>🔥 महा-ट्रैप (NCERT Ex 6.6):</strong> साइकिल के पहिये में 10 स्पोक हों या 50, सभी केंद्र और रिम के बीच <strong>समांतरक्रम (Parallel)</strong> में जुड़े होते हैं ⇒ केंद्र व रिम के बीच कुल वि.वा.ब. <strong>स्पोक की संख्या से स्वतंत्र ($\frac{1}{2}B\omega R^2$)</strong> रहता है!</li>
+              <li><strong>क्षैतिज उड़ता विमान / ट्रेन धुरी:</strong> पृथ्वी का <strong>ऊर्ध्वाधर घटक ($B_V = B\sin\delta$)</strong> कटता है ⇒ $\varepsilon = B_V l v$ (विषुवत पर $B_V = 0 \Rightarrow \varepsilon = 0$)!</li>
+            </ul>
+            <div class="en-block"><strong>Rotating Rod &amp; Wheel Spokes:</strong> Integrating $d\varepsilon = B(\omega r)dr$ from $0$ to $l$ gives $\varepsilon = \frac{1}{2}B\omega l^2$. All spokes are in parallel between hub and rim, so EMF is independent of the number of spokes!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 3 Notes):</strong> $\varepsilon = Blv$ का दोनों विधियों से प्रमाण, $P_{\text{mech}} = P_{\text{elec}}$ सिद्ध करना, तथा घूर्णन छड़ का $\varepsilon = \frac{1}{2}B\omega l^2$।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            1) यदि एक हवाई जहाज़ चुंबकीय विषुवत वृत्त के ठीक ऊपर क्षैतिज उड़ रहा है, तो इसके पंखों के सिरों पर प्रेरित वि.वा.ब. कितना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>शून्य ($0\text{ V}$)</strong> — क्योंकि विषुवत पर पृथ्वी का ऊर्ध्वाधर घटक $B_V = B\sin 0^\circ = 0$ होता है!</div><br>
+            2) 10 स्पोक वाले पहिये में स्पोक दोगुने (20) कर दें, तो केंद्र व रिम के बीच प्रेरित वि.वा.ब. कितना गुना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>अपरिवर्तित (1 गुना)</strong> — सभी स्पोक समांतरक्रम में जुड़े सेलों की तरह काम करते हैं!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🚂⚙️ 3D Motional EMF Rail &amp; Rotating Spoke Wheel Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p3m_rail" onclick="setP3Mode('rail')">🚂 Sliding U-Rail</button>
+            <button class="sbtn" id="p3m_rot" onclick="setP3Mode('rot')">⚙️ Rotating Wheel (Spokes)</button>
+            <button class="sbtn amber" id="p3PlayBtn" onclick="p3Play=!p3Play;this.textContent=p3Play?'⏸ Pause':'▶ Play'">⏸ Pause</button>
+          </div>
+          <canvas id="c6p3" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>चुंबकीय क्षेत्र B (T)</label><input type="range" id="p3B" min="0.2" max="2.0" step="0.2" value="1.0" oninput="drawP3()"><span class="val-pill" id="p3BV">1.0 T</span></div>
+          <div class="ctrl-row"><label id="p3Vlbl">छड़ का वेग v (m/s)</label><input type="range" id="p3V" min="1" max="10" step="1" value="5" oninput="drawP3()"><span class="val-pill" id="p3VV">5 m/s</span></div>
+          <div class="ctrl-row"><label id="p3Rlbl">प्रतिरोध R (Ω)</label><input type="range" id="p3R" min="2" max="20" step="2" value="5" oninput="drawP3()"><span class="val-pill" id="p3RV">5 Ω</span></div>
+          <div class="readout" id="p3Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🚂 Sliding U-Rail</strong> में वेग बढ़ाने पर बल्ब तेज़ी से चमकता है व विरोधी बल $F_{\text{mag}}$ बढ़ता है; <strong>⚙️ Rotating Wheel</strong> में स्पोक संख्या बदलकर दिखाएँ कि $\varepsilon = \frac{1}{2}B\omega R^2$ बिल्कुल नहीं बदलता!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: EDDY CURRENTS & LAMINATED CORES ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: भँवर धाराएँ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: भँवर धाराएँ (Eddy Currents), पटलित क्रोड व 4 प्रमुख अनुप्रयोग</h2>
+        <div class="en-sub">Foucault / Eddy Currents • Magnetic Damping • Slotted &amp; Laminated Cores • Train Brakes, Induction Furnace, Speedometer, Energy Meter</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: भँवर धाराएँ = ठोस चालक में बंद भँवर लूप | उपाय: पटलित (Laminated) क्रोड | 4 उपयोग (3-Mark VVI)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.10 भँवर धाराएँ (Eddy / Foucault Currents — 1895): ठोस धातु के ब्लॉक में फ्लक्स परिवर्तन से उत्पन्न बंद वृत्ताकार धाराएँ" data-subtopic-id="c12_6_10">
+            <span class="box-tag">🌀 भँवर धाराएँ क्या हैं? (Eddy / Foucault Currents) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परिभाषा:</strong> जब किसी <strong>ठोस चालक (Bulk Metal Piece)</strong> को परिवर्ती चुंबकीय क्षेत्र में रखा जाता है या किसी असमान क्षेत्र में घुमाया जाता है, तो उसके पूरे आयतन में पानी के भँवर जैसी <strong>बंद चक्रीय प्रेरित धाराएँ</strong> उत्पन्न हो जाती हैं — इन्हें ही <strong>भँवर धाराएँ (या फोकाल्ट धाराएँ)</strong> कहते हैं।</li>
+              <li><strong>अवांछित प्रभाव (हानियाँ):</strong> ट्रांसफ़ॉर्मर, डायनेमो व मोटर के ठोस लोहे के क्रोड में ये धाराएँ भारी <strong>जूल ऊष्मा ($I^2Rt$)</strong> पैदा कर ऊर्जा नष्ट करती हैं और कॉइल का इंसुलेशन जला सकती हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Eddy Currents:</strong> Swirling closed loops of induced current produced inside bulk conductors when subjected to changing magnetic flux. In transformer cores they cause undesirable $I^2R$ heating losses.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.11 भँवर धाराओं को कम करने के उपाय: पटलित क्रोड (Laminated Soft Iron Core) व खाँचेदार (Slotted) प्लेटें" data-subtopic-id="c12_6_11">
+            <span class="box-tag">🛡️ भँवर धाराएँ कम कैसे करें? (Laminated Core — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>पटलित क्रोड (Laminated Core):</strong> ठोस लोहे के स्थान पर पतली-पतली लोहे की पत्तियों पर <strong>वार्निश (लाख/इंसुलेशन)</strong> लगाकर एक के ऊपर एक जोड़ा जाता है (तल चुंबकीय क्षेत्र के समांतर)।</li>
+              <li><strong>क्यों काम करता है?</strong> इंसुलेटेड परतों व खाँचों (Slots) से भँवर धाराओं का पथ टूटकर लंबा व संकरा हो जाता है ⇒ <strong>प्रतिरोध $R$ बहुत बढ़ जाता है</strong> ⇒ भँवर धाराएँ व ऊष्मा हानि न्यूनतम हो जाती हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Minimising Eddy Currents:</strong> Cores are built from thin insulated iron sheets (laminations) or slotted plates. Breaking the current path sharply increases electrical resistance, drastically cutting $I^2R$ heat loss.</div>
+          </div>
+
+          <div class="box" data-subtopic="6.12 भँवर धाराओं के 4 उपयोगी अनुप्रयोग: रेलगाड़ी चुंबकीय ब्रेक, प्रेरण भट्टी, रुद्ध-दोल धारामापी व विद्युत शक्ति मीटर" data-subtopic-id="c12_6_12">
+            <span class="box-tag">🏆 भँवर धाराओं के 4 प्रमुख अनुप्रयोग (3-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip">
+              <div class="v-card"><strong>🚄 1. चुंबकीय ब्रेक</strong>इलेक्ट्रिक ट्रेनों में बिना घर्षण व झटके के स्मूथ ब्रेकिंग!</div>
+              <div class="v-card"><strong>🔥 2. प्रेरण भट्टी</strong>उच्च आवृत्ति AC से भारी ऊष्मा पैदा कर धातुएँ पिघलाना (मिश्रधातु)।</div>
+              <div class="v-card"><strong>🧭 3. रुद्ध-दोल धारामापी</strong>ऐल्यूमिनियम फ्रेम पर कुंडली लपेटने से सुई बिना काँपे तुरंत रुकती है!</div>
+            </div>
+            <ul style="margin-top:6px;">
+              <li><strong>4. विद्युत शक्ति मीटर (Energy Meter) व स्पीडोमीटर:</strong> घरेलू बिजली मीटर की चमकदार धातु चकती भँवर धाराओं के बल आघूर्ण से घूमती है; साथ ही <strong>इंडक्शन कुकटॉप (Induction Stove)</strong> व एयरपोर्ट मेटल डिटेक्टर भी इसी सिद्धांत पर चलते हैं!</li>
+            </ul>
+            <div class="en-block"><strong>4 Key Applications:</strong> (1) Smooth electromagnetic brakes in trains, (2) Induction furnace to melt metals, (3) Dead-beat damping in galvanometers, (4) Electric power meters, speedometers &amp; induction cooktops.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 4 Notes):</strong> भँवर धाराओं की परिभाषा, पटलित क्रोड (Laminated Core) का कारण, तथा इसके 4 प्रमुख उपयोग।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            1) ट्रांसफ़ॉर्मर का क्रोड पटलित (Laminated) क्यों बनाया जाता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>भँवर धाराओं (Eddy Currents)</strong> द्वारा होने वाले ऊष्मीय ऊर्जा ह्रास को न्यूनतम करने के लिए (Bihar Board Most VVI!)।</div><br>
+            2) क्या प्लास्टिक की ठोस प्लेट को चुंबक के बीच झुलाने पर भँवर धाराएँ बनेंगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>नहीं!</strong> प्लास्टिक विद्युतरोधी (Insulator) है, अतः इसमें मुक्त इलेक्ट्रॉन न होने से कोई धारा या अवमंदन नहीं होगा।</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🛑🔥 3D Eddy Current Pendulum: Solid vs Slotted Plate Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p4m_solid" onclick="setP4Plate('solid')">🧱 Solid Copper</button>
+            <button class="sbtn" id="p4m_slot" onclick="setP4Plate('slotted')">🪮 Slotted Plate</button>
+            <button class="sbtn" id="p4m_plas" onclick="setP4Plate('plastic')">🧊 Plastic (No Eddy)</button>
+            <button class="sbtn amber" onclick="releaseP4()">↺ Release Pendulum</button>
+          </div>
+          <canvas id="c6p4" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>चुंबक शक्ति B (T)</label><input type="range" id="p4B" min="0" max="2.0" step="0.2" value="1.4" oninput="document.getElementById('p4BV').textContent=this.value+' T'"><span class="val-pill" id="p4BV">1.4 T</span></div>
+          <div class="readout" id="p4Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🧱 Solid Copper</strong> छोड़ें — लाल भँवर लूप चमकते ही प्लेट 1–2 झूलों में ब्रेक लगकर रुक जाएगी! अब <strong>🪮 Slotted Plate</strong> छोड़ें — खाँचों से लूप टूटने पर यह लंबे समय तक झूलती रहेगी!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: SELF-INDUCTANCE, ENERGY & MUTUAL INDUCTANCE ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: स्वप्रेरण व अन्योन्य प्रेरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: स्वप्रेरण ($L$), संचित ऊर्जा ($\frac{1}{2}LI^2$) तथा अन्योन्य प्रेरण ($M$)</h2>
+        <div class="en-sub">Self-Inductance L = μ₀n²Al (Henry) • Magnetic Energy U = ½LI² (u = B²/2μ₀) • Mutual Inductance M = μ₀n₁n₂πr₁²l • Coupling K</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Φ = LI | ε = −L dI/dt | L = μ₀n²Al | U = ½LI² | M = μ₀n₁n₂πr₁²l | M = K√(L₁L₂)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="6.13 स्वप्रेरण (Self-Induction): Φ = LI, ε = −L dI/dt, SI मात्रक हेनरी (H), विमा [ML²T⁻²A⁻²] व विद्युत जड़त्व" data-subtopic-id="c12_6_13">
+            <span class="box-tag">🔄 स्वप्रेरण व स्वप्रेरकत्व L (Self-Inductance — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">N Φ_B = L I &nbsp;|&nbsp; ε = −L · (dI / dt) &nbsp;|&nbsp; SI: हेनरी (H = Wb/A = V·s/A)</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी कुंडली में प्रवाहित धारा के मान में परिवर्तन करने पर <strong>उसी कुंडली में</strong> विरोधी वि.वा.ब. (Back-EMF) उत्पन्न होने की घटना <strong>स्वप्रेरण</strong> कहलाती है।</li>
+              <li><strong>विद्युत जड़त्व (Electrical Inertia):</strong> प्रेरकत्व $L$ ठीक यांत्रिकी के <strong>द्रव्यमान ($m$)</strong> जैसा है — यह धारा को अचानक बढ़ने या घटने से रोकता है! विमा <strong>$[\text{M L}^2\text{T}^{-2}\text{A}^{-2}]$</strong>।</li>
+              <li><strong>गैर-प्रेरक कुंडली (Non-Inductive Coil):</strong> प्रतिरोध बॉक्स में तार को <strong>दोहरा मोड़कर (Doubled Back)</strong> लपेटा जाता है ताकि विपरीत धाराओं का चुंबकीय फ्लक्स कटकर $L = 0$ हो जाए!</li>
+            </ul>
+            <div class="en-block"><strong>Self-Induction:</strong> Changing current in a coil induces a back-EMF in itself ($\varepsilon = -L\,dI/dt$). $L$ (unit Henry, $[\text{ML}^2\text{T}^{-2}\text{A}^{-2}]$) is the electrical analogue of mechanical mass (inertia).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.14 लंबी परिनालिका का स्वप्रेरकत्व (L = μ₀μ_r n²Al = μ₀N²A/l) तथा प्रेरक में संचित ऊर्जा U = ½LI² व ऊर्जा घनत्व u = B²/2μ₀" data-subtopic-id="c12_6_14">
+            <span class="box-tag">⚡ परिनालिका का $L$ व संचित चुंबकीय ऊर्जा (5-Mark Proof!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">L = μ₀ μ_r n² A l = μ₀ μ_r N² A / l &nbsp;|&nbsp; U = ½ L I² &nbsp;|&nbsp; u_B = B² / 2μ₀</div>
+            <ul>
+              <li><strong>परिनालिका का $L$:</strong> भीतर क्षेत्र $B = \mu_0 n I$, कुल फ्लक्स ग्रंथिता $N\Phi = (nl)(BA) = (\mu_0 n^2 A l) I \Rightarrow \mathbf{L = \mu_0 n^2 A l}$! (नर्म लोहे का क्रोड डालने पर $L$, $\mu_r$ गुना बढ़ जाता है!)</li>
+              <li><strong>संचित ऊर्जा ($U$):</strong> धारा $0 \to I$ बढ़ाने में बैक-EMF के विरुद्ध किया कार्य: $W = \int_0^I L i\,di = \mathbf{\frac{1}{2} L I^2}$ (यांत्रिकी में $\frac{1}{2}mv^2$ व संधारित्र में $\frac{1}{2}CV^2$ के समतुल्य!)।</li>
+              <li><strong>चुंबकीय ऊर्जा घनत्व:</strong> प्रति एकांक आयतन ऊर्जा <strong>$u_B = \frac{U}{Al} = \frac{B^2}{2\mu_0}$</strong> (विद्युत ऊर्जा घनत्व $\frac{1}{2}\varepsilon_0 E^2$ के समतुल्य!)।</li>
+            </ul>
+            <div class="en-block"><strong>Solenoid Inductance &amp; Energy:</strong> $L = \mu_0\mu_r n^2 A l = \mu_0\mu_r N^2 A/l$. Work done against back-EMF stores magnetic energy $U = \frac{1}{2}LI^2$, with magnetic energy density $u_B = B^2/(2\mu_0)$.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.15 अन्योन्य प्रेरण (Mutual Inductance): M = μ₀n₁n₂πr₁²l, पारस्परिक प्रमेय (M₁₂ = M₂₁) व युग्मन गुणांक M = K√(L₁L₂)" data-subtopic-id="c12_6_15">
+            <span class="box-tag">🔗 अन्योन्य प्रेरण व समाक्षीय परिनालिकाएँ (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ε₂ = −M · (dI₁/dt) &nbsp;|&nbsp; M = μ₀ μ_r n₁ n₂ π r₁² l &nbsp;|&nbsp; M = K √(L₁ L₂)</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> प्राथमिक कुंडली ($P$) में धारा बदलने से पास रखी द्वितीयक कुंडली ($S$) में प्रेरित वि.वा.ब. उत्पन्न होना (यही <strong>ट्रांसफ़ॉर्मर</strong> का सिद्धांत है!)। मात्रक: <strong>हेनरी (H)</strong>।</li>
+              <li><strong>दो समाक्षीय परिनालिकाएँ (ध्यान दें!):</strong> क्षेत्रफल सदैव <strong>अंदर वाली छोटी परिनालिका ($\pi r_1^2$)</strong> का लिया जाता है: $M_{12} = M_{21} = \mu_0 n_1 n_2 (\pi r_1^2) l$।</li>
+              <li><strong>प्रेरकों का संयोजन (NEET VVI):</strong> श्रेणीक्रम (बिना युग्मन): $L_s = L_1 + L_2$; युग्मन सहित: <strong>$L_s = L_1 + L_2 \pm 2M$</strong>। समांतरक्रम: $1/L_p = 1/L_1 + 1/L_2$।</li>
+            </ul>
+            <div class="en-block"><strong>Mutual Inductance:</strong> Changing current in primary induces $\varepsilon_2 = -M\,dI_1/dt$ in secondary. For coaxial solenoids, $M = \mu_0 n_1 n_2 (\pi r_{\text{inner}}^2) l$. Coupling coefficient $K = M/\sqrt{L_1 L_2}$ ($0 \le K \le 1$).</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 5 Notes):</strong> स्वप्रेरकत्व $L$ व अन्योन्य प्रेरकत्व $M$ की परिभाषा, हेनरी व विमा $[\text{ML}^2\text{T}^{-2}\text{A}^{-2}]$, परिनालिका के दोनों 5-Mark सूत्र तथा $U = \frac{1}{2}LI^2$।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            1) यदि किसी परिनालिका के फेरों की संख्या दोगुनी (समान लंबाई पर) कर दें, तो स्वप्रेरकत्व $L$ कितना गुना हो जाएगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">$L \propto N^2 \Rightarrow L' = 2^2 L = \mathbf{4\text{ गुना}}$ (4 times)!</div><br>
+            2) प्रतिरोध बॉक्स की कुंडलियों के तार को दोहरा मोड़कर क्यों लपेटा जाता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>स्वप्रेरण ($L$) को शून्य करने के लिए</strong> — दोनों समांतर तारों में विपरीत धाराएँ एक-दूसरे के चुंबकीय क्षेत्र को निरस्त कर देती हैं!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔄 3D Self Back-EMF Bulb &amp; Coaxial Mutual Inductance Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p5m_self" onclick="setP5Mode('self')">💡 Self Back-EMF</button>
+            <button class="sbtn" id="p5m_mut" onclick="setP5Mode('mut')">🔗 Coaxial Mutual M</button>
+            <button class="sbtn amber" id="p5SwBtn" onclick="toggleP5Switch()">🔌 Switch: OFF</button>
+            <button class="sbtn" id="p5CoreBtn" onclick="p5Core=!p5Core;this.textContent=p5Core?'🧲 Iron Core: ON':'🌌 Air Core';drawP5(0)">🌌 Air Core</button>
+          </div>
+          <canvas id="c6p5" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>स्वप्रेरकत्व L / युग्मन K</label><input type="range" id="p5L" min="0.5" max="4.0" step="0.5" value="2.0" oninput="drawP5(0)"><span class="val-pill" id="p5LV">2.0 H</span></div>
+          <div class="ctrl-row"><label>लक्ष्य धारा I (A)</label><input type="range" id="p5I" min="1" max="10" step="1" value="5" oninput="drawP5(0)"><span class="val-pill" id="p5IV">5 A</span></div>
+          <div class="readout" id="p5Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🔌 Switch ON</strong> दबाएँ — बिना प्रेरक वाला बल्ब तुरंत जलता है, पर प्रेरक शाखा का बल्ब <strong>Back-EMF</strong> के कारण धीरे जलता है! Switch OFF पर <strong>उच्च बैक-EMF स्पार्क</strong> देखें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: AC GENERATOR (5-MARK MOST VVI) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: AC जनित्र (Dynamo)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: प्रत्यावर्ती धारा जनित्र (AC Generator — 5-Mark Most VVI!)</h2>
+        <div class="en-sub">Principle • Cutaway Construction (Armature, Slip Rings, Brushes) • Derivation ε = NBAω sin(ωt) • 50 Hz Indian AC &amp; Types of Generators</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: Φ = NBA cos(ωt) ⇒ ε = ε₀ sin(ωt) | ε₀ = NBAω = 2πf NBA | भारत: f = 50 Hz!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="6.16 AC जनित्र का सिद्धांत व 4 मुख्य भाग: क्षेत्र चुंबक, आर्मेचर कुंडली (ABCD), सर्पी वलय (Slip Rings) व कार्बन ब्रश" data-subtopic-id="c12_6_16">
+            <span class="box-tag">⚙️ AC जनित्र — सिद्धांत व संरचना (5-Mark Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सिद्धांत:</strong> यह <strong>यांत्रिक ऊर्जा को प्रत्यावर्ती विद्युत ऊर्जा (AC)</strong> में बदलता है और <strong>विद्युत चुंबकीय प्रेरण (फैराडे नियम)</strong> पर आधारित है।</li>
+              <li><strong>4 मुख्य भाग:</strong>
+                (1) <strong>क्षेत्र चुंबक (Field Magnet):</strong> प्रबल अवतल N–S ध्रुव जो शक्तिशाली चुंबकीय क्षेत्र $B$ बनाते हैं।<br>
+                (2) <strong>आर्मेचर कुंडली (Armature ABCD):</strong> पटलित नर्म लोहे के क्रोड पर लपेटी गई ताँबे की बहु-फेरा कुंडली।<br>
+                (3) <strong>सर्पी वलय (Slip Rings $R_1, R_2$):</strong> दो पूर्ण पीतल के छल्ले जो कुंडली के साथ घूमते हैं (यही <strong>AC</strong> देते हैं; जबकि <strong>DC जनित्र</strong> में विभक्त वलय / Split Ring होते हैं!)।<br>
+                (4) <strong>कार्बन ब्रश ($B_1, B_2$):</strong> स्थिर ब्रश जो घूमते छल्लों से धारा लेकर बाहरी लोड तक पहुँचाते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>AC Generator Construction:</strong> Converts mechanical energy into alternating electrical energy via EMI. Key parts: concave N–S field magnet, laminated armature coil, two complete brass slip rings (giving AC), and stationary carbon brushes.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="6.17 प्रेरित वि.वा.ब. का 5-Mark निगमन: Φ = NBA cos(ωt) ⇒ ε = −dΦ/dt = NBAω sin(ωt) = ε₀ sin(2πft)" data-subtopic-id="c12_6_17">
+            <span class="box-tag">📐 प्रेरित वि.वा.ब. का 5-Mark निगमन (Derivation) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Φ_B = N B A cos(ωt) &nbsp;⇒&nbsp; ε = −dΦ_B/dt = N B A ω sin(ωt) = ε₀ sin(ωt)</div>
+            <table class="cmp-table">
+              <tr><th>कोण $\theta = \omega t$</th><th>कुंडली की स्थिति</th><th>फ्लक्स $\Phi_B$</th><th>प्रेरित वि.वा.ब. $\varepsilon$</th></tr>
+              <tr><td>$0^\circ$</td><td>तल $\vec{B}$ के लंबवत</td><td>$+NBA$ (अधिकतम)</td><td><strong>$0$ (शून्य)</strong></td></tr>
+              <tr><td><strong>$90^\circ$</strong></td><td>तल $\vec{B}$ के समांतर</td><td>$0$ (शून्य)</td><td><strong>$+\varepsilon_0$ (+Max!)</strong></td></tr>
+              <tr><td>$180^\circ$</td><td>तल $\vec{B}$ के लंबवत</td><td>$-NBA$</td><td><strong>$0$ (शून्य)</strong></td></tr>
+              <tr><td><strong>$270^\circ$</strong></td><td>तल $\vec{B}$ के समांतर</td><td>$0$ (शून्य)</td><td><strong>$-\varepsilon_0$ (−Max!)</strong></td></tr>
+            </table>
+            <div class="en-block"><strong>Derivation:</strong> As coil rotates with angular speed $\omega = 2\pi f$, $\Phi = NBA\cos(\omega t)$, hence $\varepsilon = -d\Phi/dt = NBA\omega\sin(\omega t) = \varepsilon_0\sin(\omega t)$. Peak EMF $\varepsilon_0 = NBA\omega$ occurs when coil plane is parallel to $\vec{B}$ ($\Phi=0$)!</div>
+          </div>
+
+          <div class="box" data-subtopic="6.18 भारत में AC आवृत्ति (50 Hz — प्रति सेकंड 100 बार दिशा परिवर्तन) तथा जल, तापीय व नाभिकीय जनित्र" data-subtopic-id="c12_6_18">
+            <span class="box-tag">🇮🇳 50 Hz भारतीय AC व व्यावहारिक जनित्र प्रकार <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>भारतीय मानक (50 Hz):</strong> भारत में AC की आवृत्ति <strong>$50\text{ Hz}$</strong> (अमेरिका में $60\text{ Hz}$) है — यानी धारा प्रत्येक चक्र में 2 बार ⇒ प्रति सेकंड <strong>100 बार दिशा बदलती</strong> और 100 बार शून्य होती है!</li>
+              <li><strong>विद्युत उत्पादन के प्रकार:</strong> जलविद्युत जनित्र (गिरते जल से टरबाइन), तापीय जनित्र (कोयला भाप से), नाभिकीय जनित्र (यूरेनियम विखंडन से — 500 MW तक!)।</li>
+            </ul>
+            <div class="en-block"><strong>50 Hz Indian AC:</strong> Commercial generators in India run at $f = 50\text{ Hz}$ (reversing direction 100 times per second), driven by hydro, thermal, wind, or nuclear turbines.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 6 Notes):</strong> AC जनित्र का स्वच्छ नामांकित चित्र (Slip Rings + Brushes), सिद्धांत, $\varepsilon = NBA\omega\sin\omega t$ का निगमन व $0^\circ, 90^\circ, 180^\circ, 270^\circ$ तालिका।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            1) AC जनित्र में प्रेरित वि.वा.ब. कब अधिकतम होता है — जब फ्लक्स अधिकतम हो या जब फ्लक्स शून्य हो? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">जब <strong>फ्लक्स शून्य ($\Phi = 0$, $\theta = 90^\circ$ या $270^\circ$)</strong> होता है, तब फ्लक्स परिवर्तन की दर अधिकतम होती है ⇒ <strong>$\varepsilon = \pm\varepsilon_0$ (अधिकतम)!</strong></div><br>
+            2) AC जनित्र को DC जनित्र में बदलने के लिए कौन-सा एक भाग बदला जाता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">दो पूर्ण <strong>सर्पी वलयों (Slip Rings)</strong> के स्थान पर एक <strong>विभक्त वलय दिक्परिवर्तक (Split-Ring Commutator)</strong> लगा दिया जाता है!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚙️💡 3D AC Generator Rotor &amp; Live Sine Oscilloscope</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p6PlayBtn" onclick="p6Play=!p6Play;this.textContent=p6Play?'⏸ Pause':'▶ Spin Rotor'">⏸ Pause</button>
+            <button class="sbtn" onclick="setP6Deg(0)">0° (ε=0)</button>
+            <button class="sbtn success" onclick="setP6Deg(90)">90° (+Max)</button>
+            <button class="sbtn danger" onclick="setP6Deg(270)">270° (−Max)</button>
+            <button class="sbtn amber" id="p6DcBtn" onclick="p6Dc=!p6Dc;this.textContent=p6Dc?'🔋 DC Split-Ring':'〰️ AC Slip-Rings';drawP6(0)">〰️ AC Slip-Rings</button>
+          </div>
+          <canvas id="c6p6" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>आवृत्ति f (Hz)</label><input type="range" id="p6F" min="10" max="60" step="10" value="50" oninput="drawP6(0)"><span class="val-pill" id="p6FV">50 Hz</span></div>
+          <div class="ctrl-row"><label>चुंबकीय क्षेत्र B (T)</label><input type="range" id="p6B" min="0.1" max="1.0" step="0.1" value="0.5" oninput="drawP6(0)"><span class="val-pill" id="p6BV">0.5 T</span></div>
+          <div class="ctrl-row"><label>आर्मेचर कोण θ</label><input type="range" id="p6Ang" min="0" max="360" value="45" oninput="p6Play=false;document.getElementById('p6PlayBtn').textContent='▶ Spin Rotor';p6Deg=parseFloat(this.value);drawP6(0)"><span class="val-pill" id="p6AngV">45°</span></div>
+          <div class="readout" id="p6Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>〰️ AC Slip-Rings</strong> बनाम <strong>🔋 DC Split-Ring</strong> एक क्लिक में पलटकर दिखाएँ — दाएँ ग्राफ में साइन तरंग तुरंत एकदिशिक (Rectified DC) बन जाती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — विद्युत चुंबकीय प्रेरण (Board + NEET Booster)</h2>
+        <div class="en-sub">Master Formula Matrix • 6 Golden Board/NEET Traps • Rapid-Fire Viva Sheet</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. Master Formula Matrix</h3>
+          <ul>
+            <li><strong>चुंबकीय फ्लक्स:</strong> $\Phi_B = BA\cos\theta$ ($1\text{ Wb} = 10^8\text{ Mx}$)</li>
+            <li><strong>फैराडे–लेंज़ नियम:</strong> $\varepsilon = -N\,d\Phi_B/dt$</li>
+            <li><strong>प्रेरित धारा व आवेश:</strong> $I = \frac{N}{R}\left|\frac{d\Phi}{dt}\right|$, $q = \frac{N\Delta\Phi}{R}$</li>
+            <li><strong>गतिक वि.वा.ब.:</strong> $\varepsilon = Blv$, $F = \frac{B^2l^2v}{R}$, $P = \frac{B^2l^2v^2}{R}$</li>
+            <li><strong>घूर्णन छड़/स्पोक:</strong> $\varepsilon = \frac{1}{2}B\omega l^2 = \pi f B l^2$</li>
+            <li><strong>स्वप्रेरण:</strong> $\Phi = LI$, $\varepsilon = -L\,dI/dt$, $L = \mu_0\mu_r n^2Al$</li>
+            <li><strong>चुंबकीय ऊर्जा:</strong> $U = \frac{1}{2}LI^2$, ऊर्जा घनत्व $u_B = \frac{B^2}{2\mu_0}$</li>
+            <li><strong>अन्योन्य प्रेरण:</strong> $M = \mu_0 n_1 n_2 (\pi r_1^2) l = K\sqrt{L_1 L_2}$</li>
+            <li><strong>श्रेणी संयोजन:</strong> $L_{\text{eq}} = L_1 + L_2 \pm 2M$</li>
+            <li><strong>AC जनित्र:</strong> $\varepsilon = NBA\omega\sin\omega t$ ($\varepsilon_0 = 2\pi f NBA$)</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 2. 6 Golden Board &amp; NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (प्रेरित आवेश $q$):</strong> $q = N\Delta\Phi/R$ <strong>समय ($\Delta t$) या चाल ($v$) से स्वतंत्र</strong> है — पर $\varepsilon$ व $I$ चाल के अनुक्रमानुपाती हैं!</li>
+            <li><strong>Trap 2 (खुला लूप / कटी वलय):</strong> खुले परिपथ में $\varepsilon \ne 0$, लेकिन $I = 0$ और चुंबकीय विरोध बल $F = 0 \Rightarrow a = g$!</li>
+            <li><strong>Trap 3 (स्पोक की संख्या):</strong> घूमते पहिये में 10 स्पोक हों या 100 — सभी समांतर हैं ⇒ $\varepsilon = \frac{1}{2}B\omega R^2$ <strong>वही रहता है!</strong></li>
+            <li><strong>Trap 4 (AC जनित्र मैक्सिमा):</strong> $\varepsilon$ तब <strong>अधिकतम</strong> होता है जब फ्लक्स <strong>शून्य ($\theta = 90^\circ$)</strong> हो!</li>
+            <li><strong>Trap 5 (समाक्षीय $M$):</strong> $M = \mu_0 n_1 n_2 (\pi r_{\text{inner}}^2)l$ में सदैव <strong>छोटी त्रिज्या $r_1$</strong> ली जाती है!</li>
+            <li><strong>Trap 6 (मात्रक व विमा):</strong> $L$ और $M$ दोनों का मात्रक <strong>हेनरी (H)</strong> व विमा $[\text{ML}^2\text{T}^{-2}\text{A}^{-2}]$; $\Phi_B$ की विमा $[\text{ML}^2\text{T}^{-2}\text{A}^{-1}]$!</li>
+          </ul>
+        </div>
+        <div class="rev-card cyan">
+          <h3>⚡ 3. Rapid-Fire Viva &amp; 5-Mark Trio</h3>
+          <ul>
+            <li><strong>लेंज़ नियम किस संरक्षण पर?</strong> ऊर्जा संरक्षण!</li>
+            <li><strong>1 हेनरी = ?</strong> $1\text{ Wb/A} = 1\text{ V}\cdot\text{s/A} = 1\,\Omega\cdot\text{s}$</li>
+            <li><strong>विद्युत जड़त्व कौन है?</strong> स्वप्रेरकत्व ($L$)!</li>
+            <li><strong>भारत में AC आवृत्ति?</strong> $50\text{ Hz}$ (100 बार दिशा परिवर्तन/सेकंड)</li>
+            <li><strong>पटलित क्रोड क्यों?</strong> भँवर धारा (Eddy Current) ऊष्मा हानि घटाने के लिए!</li>
+            <li><strong>नर्म लोहे का क्रोड डालने पर $L$ व $M$?</strong> $\mu_r$ गुना (सैकड़ों गुना) बढ़ जाते हैं!</li>
+          </ul>
+          <div class="tip-pill"><strong>🏆 5-Mark Board Trio:</strong> (1) AC जनित्र सिद्धांत, चित्र व $\varepsilon = NBA\omega\sin\omega t$, (2) परिनालिका का स्वप्रेरकत्व/अन्योन्य प्रेरकत्व, (3) फैराडे–लेंज़ नियम व गतिक EMF $\varepsilon = Blv$!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + 3D INDUCTANCE COMBINATION LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals &amp; 3D Inductance / Flux Derivative Lab</h2>
+        <div class="en-sub">Flux Polynomial dΦ/dt • Train Axle • Jet Wingspan • 10-Spoke Wheel • Self-Inductance • AC Generator Peak EMF</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:#34d399;margin-bottom:6px">🧮 3D Series/Parallel Inductors ($L_{\text{eq}} = L_1 + L_2 \pm 2M$) &amp; Flux $d\Phi/dt$ Lab</h3>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" id="p8m_aid" onclick="setP8Mode('aid')">➕ Series Aiding (+2M)</button>
+            <button class="sbtn" id="p8m_opp" onclick="setP8Mode('opp')">➖ Series Opposing (−2M)</button>
+            <button class="sbtn" id="p8m_par" onclick="setP8Mode('par')">🔀 Parallel (L₁L₂/(L₁+L₂))</button>
+          </div>
+          <div class="ctrl-row"><label>L₁ (H)</label><input type="range" id="p8L1" min="1" max="10" step="1" value="4" oninput="drawP8()"><span class="val-pill" id="p8L1V">4 H</span></div>
+          <div class="ctrl-row"><label>L₂ (H)</label><input type="range" id="p8L2" min="1" max="10" step="1" value="9" oninput="drawP8()"><span class="val-pill" id="p8L2V">9 H</span></div>
+          <div class="ctrl-row"><label>युग्मन गुणांक K (0–1)</label><input type="range" id="p8K" min="0" max="1" step="0.1" value="0.5" oninput="drawP8()"><span class="val-pill" id="p8KV">0.5</span></div>
+          <div class="readout" id="p8Out" style="margin-top:6px"></div>
+        </div>
+        <canvas id="c6p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NEET PYQ</span><br><strong>Q1:</strong> किसी कुंडली से बद्ध चुंबकीय फ्लक्स $\Phi(t) = (5t^2 + 3t + 16)\text{ mWb}$ है। $t = 2\text{ s}$ पर प्रेरित वि.वा.ब. ($\varepsilon$) तथा $R = 2\,\Omega$ होने पर प्रेरित धारा ($I$) ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            $|\varepsilon| = \frac{d\Phi}{dt} = \frac{d}{dt}(5t^2 + 3t + 16)\times 10^{-3} = (10t + 3)\text{ mV}$।<br>
+            $t = 2\text{ s}$ पर: $|\varepsilon| = 10(2) + 3 = \mathbf{23\text{ mV}}$ ✅<br>
+            प्रेरित धारा: $I = \varepsilon/R = 23/2 = \mathbf{11.5\text{ mA}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 6.4</span><br><strong>Q2:</strong> एक जेट विमान पश्चिम की ओर $1800\text{ km/h}$ की चाल से उड़ रहा है। यदि उस स्थान पर $B = 5\times 10^{-4}\text{ T}$, नमन कोण $\delta = 30^\circ$ व पंखों का विस्तार $l = 25\text{ m}$ हो, तो पंखों के सिरों के बीच विभवांतर निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            चाल $v = 1800 \times \frac{5}{18} = 500\text{ m/s}$।<br>
+            ऊर्ध्वाधर घटक $B_V = B\sin 30^\circ = (5\times 10^{-4}) \times 0.5 = 2.5\times 10^{-4}\text{ T}$।<br>
+            $\varepsilon = B_V l v = (2.5\times 10^{-4}) \times 25 \times 500 = \mathbf{3.125\text{ V}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 6.6 — VVI</span><br><strong>Q3:</strong> $0.5\text{ m}$ लंबे 10 धात्विक स्पोक वाला पहिया $120\text{ rev/min}$ की चाल से $B_H = 0.4\text{ G}$ के लंबवत तल में घूम रहा है। धुरी व रिम के बीच प्रेरित वि.वा.ब. ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            आवृत्ति $f = 120/60 = 2\text{ rps} \Rightarrow \omega = 2\pi f = 4\pi\text{ rad/s}$, $B = 0.4\times 10^{-4}\text{ T}$, $R = 0.5\text{ m}$।<br>
+            $\varepsilon = \frac{1}{2} B \omega R^2 = \frac{1}{2}(0.4\times 10^{-4})(4\pi)(0.5)^2 = 2\pi\times 10^{-5} \approx \mathbf{6.28 \times 10^{-5}\text{ V}}$ ✅<br>
+            *(नोट: सभी 10 स्पोक समांतर में हैं, अतः 10 से गुणा नहीं करेंगे!)*
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 6.8 — Board VVI</span><br><strong>Q4:</strong> किसी परिपथ में $0.1\text{ s}$ में धारा $5.0\text{ A}$ से गिरकर $0.0\text{ A}$ हो जाती है। यदि औसत प्रेरित वि.वा.ब. $200\text{ V}$ हो, तो परिपथ का स्वप्रेरकत्व ($L$) ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            $\Delta I = 0 - 5 = -5\text{ A}$, $\Delta t = 0.1\text{ s}$, $\varepsilon = 200\text{ V}$।<br>
+            $|\varepsilon| = L\left|\frac{\Delta I}{\Delta t}\right| \Rightarrow L = \frac{200 \times 0.1}{5} = \mathbf{4\text{ H}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 6.9</span><br><strong>Q5:</strong> पास-पास रखी दो कुंडलियों का अन्योन्य प्रेरकत्व $M = 1.5\text{ H}$ है। यदि एक कुंडली में धारा $0.5\text{ s}$ में $0$ से $20\text{ A}$ बदले, तो दूसरी कुंडली से बद्ध फ्लक्स परिवर्तन ($\Delta\Phi$) व प्रेरित वि.वा.ब. ($\varepsilon$) निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (1) फ्लक्स परिवर्तन: $\Delta\Phi = M \Delta I = 1.5 \times (20 - 0) = \mathbf{30\text{ Wb}}$ ✅<br>
+            (2) प्रेरित वि.वा.ब.: $|\varepsilon| = \frac{\Delta\Phi}{\Delta t} = \frac{30}{0.5} = \mathbf{60\text{ V}}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 6.10 — AC Generator</span><br><strong>Q6:</strong> एक AC जनित्र की वृत्ताकार कुंडली में $N = 100$ फेरे, त्रिज्या $r = 8\text{ cm}$ है और यह $B = 3\times 10^{-2}\text{ T}$ क्षेत्र में $\omega = 50\text{ rad/s}$ से घूम रही है। अधिकतम प्रेरित वि.वा.ब. ($\varepsilon_0$) व $R = 10\,\Omega$ पर अधिकतम धारा निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            क्षेत्रफल $A = \pi r^2 = 3.14 \times (0.08)^2 = 0.0201\text{ m}^2$।<br>
+            $\varepsilon_0 = N B A \omega = 100 \times (3\times 10^{-2}) \times 0.0201 \times 50 = \mathbf{3.015\text{ V}}$ ✅<br>
+            अधिकतम धारा: $I_0 = \varepsilon_0 / R = 3.015 / 10 \approx \mathbf{0.30\text{ A}}$ ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark प्रमाण व महत्वपूर्ण Viva Q&amp;A (EMI)</h2>
+        <div class="en-sub">AC Generator 5-Mark • Self &amp; Mutual Inductance • Faraday-Lenz • Eddy Currents • Switch Spark Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI</span><br><strong>Q1:</strong> प्रत्यावर्ती धारा जनित्र (AC Generator) का सिद्धांत, नामांकित संरचना तथा कार्यविधि लिखें और प्रेरित वि.वा.ब. $\varepsilon = NBA\omega\sin\omega t$ का व्यंजक स्थापित करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>सिद्धांत:</strong> यांत्रिक ऊर्जा को विद्युत चुंबकीय प्रेरण द्वारा AC विद्युत ऊर्जा में बदलता है।<br>
+            <strong>मुख्य भाग:</strong> क्षेत्र चुंबक (N–S), आर्मेचर कुंडली ABCD, दो पूर्ण सर्पी वलय ($R_1, R_2$) व दो कार्बन ब्रश ($B_1, B_2$)।<br>
+            <strong>निगमन:</strong> $t$ समय पर कुंडली का कोण $\theta = \omega t \Rightarrow \Phi = NBA\cos\omega t$। फैराडे नियम से $\varepsilon = -\frac{d\Phi}{dt} = -NBA(-\omega\sin\omega t) = \mathbf{NBA\omega\sin\omega t = \varepsilon_0\sin\omega t}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark VVI</span><br><strong>Q2:</strong> स्वप्रेरण से क्या समझते हैं? एक लंबी परिनालिका के स्वप्रेरकत्व $L = \mu_0 n^2 A l$ का सूत्र व्युत्पन्न करें तथा इसमें संचित चुंबकीय ऊर्जा $U = \frac{1}{2}LI^2$ सिद्ध करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            परिनालिका में $B = \mu_0 n I$, कुल फेरे $N = nl$, एक फेरे का फ्लक्स $\Phi = BA = \mu_0 n I A$।<br>
+            कुल फ्लक्स $N\Phi = (nl)(\mu_0 n I A) = (\mu_0 n^2 A l) I = LI \Rightarrow \mathbf{L = \mu_0 n^2 A l}$।<br>
+            <strong>ऊर्जा:</strong> $dW = |\varepsilon|i\,dt = L i\,di \Rightarrow U = \int_0^I Li\,di = \mathbf{\frac{1}{2}LI^2}$ ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark VVI</span><br><strong>Q3:</strong> अन्योन्य प्रेरण क्या है? दो लंबी समाक्षीय परिनालिकाओं के बीच अन्योन्य प्रेरकत्व $M = \mu_0 n_1 n_2 (\pi r_1^2) l$ का व्यंजक स्थापित करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            बाहरी परिनालिका $S_2$ (त्रिज्या $r_2$) में $I_2$ धारा से भीतर क्षेत्र $B_2 = \mu_0 n_2 I_2$।<br>
+            भीतरी परिनालिका $S_1$ (त्रिज्या $r_1 &lt; r_2$, फेरे $n_1 l$) से बद्ध कुल फ्लक्स: $N_1\Phi_1 = (n_1 l)(B_2 \pi r_1^2) = \mu_0 n_1 n_2 \pi r_1^2 l I_2 = M_{12} I_2$।<br>
+            अतः <strong>$M_{12} = M_{21} = \mu_0 n_1 n_2 \pi r_1^2 l$</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">3-Mark VVI</span><br><strong>Q4:</strong> लेंज़ का नियम लिखें और सिद्ध करें कि यह ऊर्जा संरक्षण के सिद्धांत का पूर्णतः पालन करता है।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            प्रेरित धारा सदैव अपने उत्पत्ति के कारण का विरोध करती है। चुंबक को कुंडली के पास लाने में उत्पन्न प्रतिकर्षण बल के विरुद्ध हमें यांत्रिक कार्य करना पड़ता है — ठीक यही यांत्रिक कार्य कुंडली में विद्युत ऊर्जा ($I^2Rt$) में बदलता है। अतः ऊर्जा बिना कार्य के उत्पन्न नहीं होती ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board Viva VVI</span><br><strong>Q5:</strong> भारी मोटर या हीटर का स्विच बंद (OFF) करते समय स्विच पर तेज़ चिंगारी (Spark) क्यों निकलती है?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            स्विच बंद करते समय धारा अत्यंत अल्प समय ($\Delta t \to 0$) में अधिकतम से शून्य हो जाती है, जिससे $dI/dt$ बहुत विशाल हो जाता है। फलस्वरूप कुंडली में अत्यधिक स्वप्रेरित बैक-EMF ($\varepsilon = -L\,dI/dt$) उत्पन्न होकर स्विच के बीच की हवा का आयनन कर चिंगारी पैदा करता है! ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 3-Mark</span><br><strong>Q6:</strong> भँवर धाराएँ क्या हैं? इन्हें कम करने के 2 उपाय तथा इनके 3 व्यावहारिक उपयोग लिखें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            परिवर्ती फ्लक्स में रखे ठोस चालक में उत्पन्न बंद चक्रीय धाराएँ।<br>
+            <strong>उपाय:</strong> (1) पटलित नर्म लोहा क्रोड (Laminated Core), (2) धातु प्लेट में खाँचे (Slots) बनाना।<br>
+            <strong>उपयोग:</strong> (1) ट्रेन के चुंबकीय ब्रेक, (2) प्रेरण भट्टी, (3) रुद्ध-दोल धारामापी व बिजली मीटर ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ स्मार्ट क्विज़ (Electromagnetic Induction)</h2>
+        <div class="en-sub">Poll Mode + Countdown Timer Supported • Live Stars Ready</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3></div>
+    <div class="slide-body">
+      <div id="c12Ch6Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch6_emi_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  let emiAC = null;
+  function playEmiSfx(type) {
+    try {
+      if (!emiAC) emiAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (emiAC.state === 'suspended') emiAC.resume();
+      const o = emiAC.createOscillator(), g = emiAC.createGain();
+      o.connect(g); g.connect(emiAC.destination);
+      const now = emiAC.currentTime;
+      if (type === 'spark') {
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(920, now); o.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+        g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        o.start(now); o.stop(now + 0.15);
+      } else {
+        o.type = 'triangle'; o.frequency.setValueAtTime(640, now);
+        g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        o.start(now); o.stop(now + 0.07);
+      }
+    } catch (e) {}
+  }
+
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 500, h = parseInt(c.getAttribute('height') || '255', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.3) {
+    if (Math.hypot(x2 - x1, y2 - y1) < 3) return;
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 8;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== SIM 1: FARADAY COIL–MAGNET & GALVANOMETER =====================
+  let p1Auto = true, p1Slow = 1, p1Flip = 1, p1Phase = 0, p1PosVal = 35, p1PrevPos = 35, p1Vel = 0;
+  function toggleP1Auto() {
+    p1Auto = !p1Auto;
+    document.getElementById('p1AutoBtn').textContent = p1Auto ? '⏸ Pause Auto-Move' : '▶ Auto-Move';
+  }
+  function onP1Manual() {
+    p1Auto = false;
+    document.getElementById('p1AutoBtn').textContent = '▶ Auto-Move';
+    const nv = parseFloat(document.getElementById('p1Pos').value);
+    p1Vel = (nv - p1PosVal) * 2.2;
+    p1PosVal = nv;
+    drawP1(0);
+  }
+  function drawP1(dt) {
+    const p = prepCv('c6p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const N = parseFloat(document.getElementById('p1N').value);
+    const spd = parseFloat(document.getElementById('p1Spd').value);
+    document.getElementById('p1NV').textContent = N;
+    document.getElementById('p1PoleLbl').textContent = p1Flip > 0 ? 'N→' : 'S→';
+
+    if (p1Auto && dt > 0) {
+      p1Phase += dt * spd * 1.9 * p1Slow;
+      const nv = 48 + 42 * Math.sin(p1Phase);
+      p1Vel = (nv - p1PosVal) / Math.max(0.016, dt) * 0.08;
+      p1PosVal = nv;
+      document.getElementById('p1Pos').value = Math.round(p1PosVal);
+    } else if (dt > 0) {
+      p1Vel *= 0.86;
+    }
+    document.getElementById('p1PosV').textContent = Math.round(p1PosVal) + '%';
+
+    // Flux peaks when magnet enters coil (near 82%)
+    const dist = (p1PosVal - 78) / 28;
+    const flux = Math.exp(-dist * dist) * 12; // mWb
+    const dFluxSlope = -2 * dist * Math.exp(-dist * dist);
+    const emf = -p1Flip * (N / 300) * dFluxSlope * p1Vel * 0.9;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Copper Solenoid Coil on Right
+    const coilX = w * 0.66, cy = h * 0.44;
+    // Field lines from magnet
+    const magX = 38 + (p1PosVal / 100) * (coilX - 58);
+    [22, 42, 62].forEach((ry, i) => {
+      ctx.strokeStyle = `rgba(56,189,248,${0.65 - i * 0.16})`; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(magX + 35, cy - ry * 0.65, 58 + i * 16, ry * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(magX + 35, cy + ry * 0.65, 58 + i * 16, ry * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+    });
+
+    // Bar Magnet
+    const leftC = p1Flip > 0 ? '#2563eb' : '#dc2626', rightC = p1Flip > 0 ? '#dc2626' : '#2563eb';
+    ctx.fillStyle = leftC; ctx.fillRect(magX - 42, cy - 15, 42, 30);
+    ctx.fillStyle = rightC; ctx.fillRect(magX, cy - 15, 42, 30);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.3; ctx.strokeRect(magX - 42, cy - 15, 84, 30);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(p1Flip > 0 ? 'S' : 'N', magX - 21, cy + 5);
+    ctx.fillText(p1Flip > 0 ? 'N' : 'S', magX + 21, cy + 5);
+
+    // Solenoid Back & Front Coils
+    const glow = Math.min(1, Math.abs(emf) / 6);
+    for (let i = 0; i < 9; i++) {
+      const tx = coilX - 44 + i * 11;
+      ctx.strokeStyle = glow > 0.15 ? '#fbbf24' : '#f59e0b';
+      ctx.lineWidth = 4.2;
+      ctx.beginPath(); ctx.ellipse(tx, cy, 8, 36, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Wires to Galvanometer below
+    const gx = w * 0.50, gy = h - 46;
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(coilX - 44, cy + 36); ctx.lineTo(coilX - 44, gy); ctx.lineTo(gx + 34, gy);
+    ctx.moveTo(coilX + 44, cy + 36); ctx.lineTo(coilX + 44, gy + 18); ctx.lineTo(gx - 34, gy + 18); ctx.lineTo(gx - 34, gy);
+    ctx.stroke();
+
+    // Galvanometer Dial
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(gx, gy, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(gx, gy, 24, -Math.PI * 0.85, -Math.PI * 0.15); ctx.stroke();
+    const defl = Math.max(-1.05, Math.min(1.05, emf * 0.18));
+    ctx.save(); ctx.translate(gx, gy + 8); ctx.rotate(defl);
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -30); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.fillText('G', gx, gy + 22);
+
+    // Bulb glow indicator
+    const bx = w * 0.20, by = h - 46;
+    ctx.fillStyle = `rgba(250,204,21,${0.12 + glow * 0.85})`;
+    ctx.beginPath(); ctx.arc(bx, by, 16 + glow * 8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('💡', bx, by + 4);
+
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>फ्लक्स Φ_B</span><b>${flux.toFixed(1)} mWb</b></div>
+       <div class="readout-item"><span>प्रेरित ε</span><b style="color:${Math.abs(emf)>0.2?'#34d399':'#94a3b8'}">${emf >= 0 ? '+' : ''}${emf.toFixed(2)} V</b></div>
+       <div class="readout-item"><span>स्थिति</span><b>${Math.abs(p1Vel) < 0.08 ? 'स्थिर (ε = 0!)' : (p1Vel > 0 ? 'पास आ रहा है →' : '← दूर जा रहा है')}</b></div>`;
+  }
+
+  // ===================== SIM 2: LENZ'S LAW & FALLING MAGNET THROUGH RING =====================
+  let p2Scene = 'in', p2Cut = false, p2Anim = 0, p2DropY = 30, p2DropV = 0;
+  function setP2Scene(s) {
+    p2Scene = s; p2DropY = 30; p2DropV = 0;
+    ['push', 'pull', 'ring'].forEach(k => document.getElementById('p2m_' + k).classList.remove('primary'));
+    document.getElementById(s === 'in' ? 'p2m_push' : (s === 'out' ? 'p2m_pull' : 'p2m_ring')).classList.add('primary');
+    document.getElementById('p2CutBtn').style.display = s === 'ring' ? '' : 'none';
+    playEmiSfx('tick'); drawP2(0);
+  }
+  function drawP2(dt) {
+    const p = prepCv('c6p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const R = parseFloat(document.getElementById('p2R').value);
+    const v = parseFloat(document.getElementById('p2V').value);
+    document.getElementById('p2RV').textContent = R + ' Ω';
+    document.getElementById('p2VV').textContent = v.toFixed(1) + ' m/s';
+    p2Anim += dt * v;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p2Scene === 'ring') {
+      const cx = w * 0.5, ry = h * 0.56;
+      const nearRing = Math.abs(p2DropY - ry) < 55;
+      const acc = (nearRing && !p2Cut) ? 2.4 : 9.8;
+      if (dt > 0) {
+        p2DropV = Math.min(nearRing && !p2Cut ? 38 : 185, p2DropV + acc * 24 * dt);
+        p2DropY += p2DropV * dt;
+        if (p2DropY > h - 22) { p2DropY = 26; p2DropV = 0; }
+      }
+      // Copper Ring
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 7;
+      ctx.beginPath();
+      if (p2Cut) ctx.ellipse(cx, ry, 58, 16, 0, 0.25, Math.PI * 2 - 0.15);
+      else ctx.ellipse(cx, ry, 58, 16, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      // Falling Magnet
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(cx - 12, p2DropY - 26, 24, 24);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(cx - 12, p2DropY - 2, 24, 24);
+      ctx.strokeStyle = '#fff'; ctx.strokeRect(cx - 12, p2DropY - 26, 24, 48);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('S', cx, p2DropY - 10); ctx.fillText('N', cx, p2DropY + 15);
+      if (nearRing && !p2Cut) {
+        drawArrow(ctx, cx + 28, p2DropY, cx + 28, p2DropY - 34, '#34d399', 3);
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('Lenz Opposing Force ↑', cx + 102, p2DropY - 14);
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(p2Cut ? '✂️ कटी वलय: I = 0 ⇒ कोई विरोध नहीं ⇒ त्वरण a = g (9.8 m/s²)' : '⭕ बंद वलय: प्रेरित धारा विरोध करती है ⇒ त्वरण a < g!', cx, 22);
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>वलय प्रकार</span><b>${p2Cut ? 'कटी (Slit)' : 'बंद (Closed)'}</b></div>
+         <div class="readout-item"><span>प्रेरित धारा</span><b>${p2Cut ? '0 A' : (nearRing ? (4.8 / R).toFixed(2) + ' A' : 'कम')}</b></div>
+         <div class="readout-item"><span>त्वरण a</span><b style="color:${p2Cut?'#facc15':'#34d399'}">${p2Cut ? 'a = g' : 'a < g (धीमा!)'}</b></div>`;
+    } else {
+      const cy = h * 0.52, coilX = w * 0.65;
+      const prog = (p2Anim * 0.45) % 1;
+      const magX = p2Scene === 'in' ? (70 + prog * 115) : (185 - prog * 115);
+      // Magnet
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(magX - 44, cy - 16, 44, 32);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(magX, cy - 16, 44, 32);
+      ctx.strokeStyle = '#fff'; ctx.strokeRect(magX - 44, cy - 16, 88, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('S', magX - 22, cy + 5); ctx.fillText('N', magX + 22, cy + 5);
+      drawArrow(ctx, magX, cy - 28, magX + (p2Scene === 'in' ? 46 : -46), cy - 28, '#fbbf24', 2.6);
+
+      // Coil & Induced Face Pole
+      for (let i = 0; i < 8; i++) {
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(coilX - 28 + i * 11, cy, 8, 38, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      const indPole = p2Scene === 'in' ? 'N' : 'S';
+      const indCol = p2Scene === 'in' ? '#ef4444' : '#38bdf8';
+      ctx.fillStyle = indCol; ctx.beginPath(); ctx.arc(coilX - 36, cy, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Plus Jakarta Sans'; ctx.fillText(indPole, coilX - 36, cy + 6);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(p2Scene === 'in' ? 'N पास ⇒ प्रेरित N-ध्रुव (वामावर्त धारा → प्रतिकर्षण!)' : 'N दूर ⇒ प्रेरित S-ध्रुव (दक्षिणावर्त धारा → आकर्षण!)', w * 0.5, 24);
+
+      const dPhi = 0.08; // 80 mWb
+      const emf = dPhi * v * 25;
+      const I = emf / R;
+      const q = (dPhi * 25) / R; // independent of v!
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>प्रेरित ε (∝ v)</span><b>${emf.toFixed(1)} V</b></div>
+         <div class="readout-item"><span>धारा I = ε/R</span><b>${I.toFixed(2)} A</b></div>
+         <div class="readout-item"><span>आवेश q = ΔΦ/R</span><b style="color:#34d399">${q.toFixed(2)} C (v से स्वतंत्र!)</b></div>`;
+    }
+  }
+
+  // ===================== SIM 3: MOTIONAL EMF U-RAIL & ROTATING WHEEL =====================
+  let p3Mode = 'rail', p3Play = true, p3X = 110, p3Ang = 0;
+  function setP3Mode(m) {
+    p3Mode = m;
+    document.getElementById('p3m_rail').classList.toggle('primary', m === 'rail');
+    document.getElementById('p3m_rot').classList.toggle('primary', m === 'rot');
+    document.getElementById('p3Vlbl').textContent = m === 'rail' ? 'छड़ का वेग v (m/s)' : 'कोणीय चाल ω (rad/s)';
+    document.getElementById('p3Rlbl').textContent = m === 'rail' ? 'प्रतिरोध R (Ω)' : 'स्पोक की संख्या (Parallel!)';
+    playEmiSfx('tick'); drawP3();
+  }
+  function drawP3(dt = 0) {
+    const p = prepCv('c6p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const B = parseFloat(document.getElementById('p3B').value);
+    const V = parseFloat(document.getElementById('p3V').value);
+    const Rval = parseFloat(document.getElementById('p3R').value);
+    document.getElementById('p3BV').textContent = B.toFixed(1) + ' T';
+    document.getElementById('p3VV').textContent = p3Mode === 'rail' ? (V + ' m/s') : (V * 2 + ' rad/s');
+    document.getElementById('p3RV').textContent = p3Mode === 'rail' ? (Rval + ' Ω') : (Rval + ' Spokes');
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    // Uniform ⊗ B field
+    ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 1.2;
+    for (let x = 28; x < w - 16; x += 48) {
+      for (let y = 26; y < h - 16; y += 44) {
+        ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - 3.5, y - 3.5); ctx.lineTo(x + 3.5, y + 3.5);
+        ctx.moveTo(x + 3.5, y - 3.5); ctx.lineTo(x - 3.5, y + 3.5); ctx.stroke();
+      }
+    }
+
+    if (p3Mode === 'rail') {
+      const l = 0.6; // 0.6 m
+      if (p3Play && dt > 0) {
+        p3X += V * 18 * dt;
+        if (p3X > w - 65) p3X = 115;
+      }
+      const yT = h * 0.24, yB = h * 0.76, xL = 55;
+      // U-Rails
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(w - 30, yT); ctx.lineTo(xL, yT); ctx.lineTo(xL, yB); ctx.lineTo(w - 30, yB); ctx.stroke();
+      // Bulb on left rail
+      const emf = B * l * V, I = emf / Rval, P = emf * I, F = B * I * l;
+      const glow = Math.min(1, P / 12);
+      ctx.fillStyle = `rgba(250,204,21,${0.18 + glow * 0.82})`;
+      ctx.beginPath(); ctx.arc(xL, h * 0.5, 16 + glow * 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center'; ctx.fillText('💡', xL, h * 0.5 + 4);
+      // Sliding Copper Rod PQ
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(p3X, yT - 10); ctx.lineTo(p3X, yB + 10); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.fillText('P (+)', p3X, yT - 16); ctx.fillText('Q (−)', p3X, yB + 24);
+      // Velocity & Opposing Force arrows
+      drawArrow(ctx, p3X + 8, h * 0.5, p3X + 46, h * 0.5, '#38bdf8', 2.8);
+      drawArrow(ctx, p3X - 8, h * 0.5, p3X - 44, h * 0.5, '#ef4444', 2.8);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('v⃗', p3X + 52, h * 0.5 + 4);
+      ctx.fillStyle = '#f87171'; ctx.fillText('F_m', p3X - 58, h * 0.5 + 4);
+
+      document.getElementById('p3Out').innerHTML =
+        `<div class="readout-item"><span>ε = Blv</span><b>${emf.toFixed(2)} V</b></div>
+         <div class="readout-item"><span>धारा I = Blv/R</span><b>${I.toFixed(2)} A</b></div>
+         <div class="readout-item"><span>P_mech = P_elec</span><b style="color:#34d399">${P.toFixed(2)} W</b></div>`;
+    } else {
+      const cx = w * 0.5, cy = h * 0.52, Rpx = 86, Rm = 0.5;
+      const omega = V * 2;
+      if (p3Play && dt > 0) p3Ang += omega * 0.14 * dt;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.stroke();
+      const nSpokes = Math.max(2, Math.round(Rval));
+      for (let i = 0; i < nSpokes; i++) {
+        const a = p3Ang + (i / nSpokes) * Math.PI * 2;
+        ctx.strokeStyle = i === 0 ? '#f59e0b' : 'rgba(245,158,11,0.55)';
+        ctx.lineWidth = i === 0 ? 4.5 : 2.2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Rpx * Math.cos(a), cy + Rpx * Math.sin(a)); ctx.stroke();
+      }
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center'; ctx.fillText('O', cx, cy + 4);
+      const emf = 0.5 * B * omega * Rm * Rm;
+      document.getElementById('p3Out').innerHTML =
+        `<div class="readout-item"><span>ε = ½ BωR²</span><b style="color:#34d399">${emf.toFixed(3)} V</b></div>
+         <div class="readout-item"><span>स्पोक संख्या</span><b>${nSpokes} (सभी समांतर!)</b></div>
+         <div class="readout-item"><span>निष्कर्ष</span><b>स्पोक बढ़ाने पर ε अपरिवर्तित ✅</b></div>`;
+    }
+  }
+
+  // ===================== SIM 4: EDDY CURRENT PENDULUM (SOLID vs SLOTTED) =====================
+  let p4Plate = 'solid', p4Th = 0.72, p4W = 0;
+  function setP4Plate(t) {
+    p4Plate = t;
+    ['solid', 'slotted', 'plastic'].forEach(k => document.getElementById('p4m_' + (k === 'slotted' ? 'slot' : (k === 'plastic' ? 'plas' : 'solid'))).classList.remove('primary'));
+    document.getElementById(t === 'solid' ? 'p4m_solid' : (t === 'slotted' ? 'p4m_slot' : 'p4m_plas')).classList.add('primary');
+    releaseP4();
+  }
+  function releaseP4() { p4Th = 0.74; p4W = 0; playEmiSfx('tick'); drawP4(0); }
+  function drawP4(dt = 0) {
+    const p = prepCv('c6p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const B = parseFloat(document.getElementById('p4B').value);
+    const inField = Math.abs(p4Th) < 0.28;
+    const dampCoeff = !inField ? 0.04 : (p4Plate === 'solid' ? 4.8 * B * B : (p4Plate === 'slotted' ? 0.35 * B * B : 0.04));
+    if (dt > 0) {
+      const alpha = -14 * Math.sin(p4Th) - dampCoeff * p4W;
+      p4W += alpha * dt;
+      p4Th += p4W * dt;
+    }
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const px = w * 0.5, py = 22, len = 155;
+    // Magnet Poles at bottom center
+    ctx.fillStyle = 'rgba(220,38,38,0.35)'; ctx.fillRect(px - 68, py + len - 32, 34, 68);
+    ctx.fillStyle = 'rgba(37,99,235,0.35)'; ctx.fillRect(px + 34, py + len - 32, 34, 68);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('N', px - 51, py + len + 6); ctx.fillText('S', px + 51, py + len + 6);
+
+    // Swinging Plate
+    ctx.save(); ctx.translate(px, py); ctx.rotate(p4Th);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, len - 28); ctx.stroke();
+    ctx.fillStyle = p4Plate === 'plastic' ? '#38bdf8' : '#d97706';
+    ctx.fillRect(-30, len - 28, 60, 56);
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.6; ctx.strokeRect(-30, len - 28, 60, 56);
+    if (p4Plate === 'slotted') {
+      ctx.fillStyle = '#071124';
+      for (let sx = -20; sx <= 20; sx += 10) ctx.fillRect(sx - 2, len - 8, 4, 36);
+    }
+    // Glowing Eddy Loops inside plate when moving in field
+    const eddyStrength = inField ? Math.min(1, Math.abs(p4W) * B * (p4Plate === 'solid' ? 0.65 : (p4Plate === 'slotted' ? 0.14 : 0))) : 0;
+    if (eddyStrength > 0.06) {
+      ctx.strokeStyle = `rgba(239,68,68,${eddyStrength})`; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(-12, len, 11, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(12, len, 11, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+    document.getElementById('p4Out').innerHTML =
+      `<div class="readout-item"><span>प्लेट</span><b>${p4Plate === 'solid' ? 'ठोस ताँबा (Heavy Brake!)' : (p4Plate === 'slotted' ? 'खाँचेदार (Minimal Brake)' : 'प्लास्टिक (No Eddy)')}</b></div>
+       <div class="readout-item"><span>भँवर तीव्रता</span><b style="color:#f87171">${Math.round(eddyStrength * 100)}%</b></div>
+       <div class="readout-item"><span>अवमंदन</span><b>${p4Plate === 'solid' ? 'अत्यधिक (रुक गया!)' : 'बहुत कम'}</b></div>`;
+  }
+
+  // ===================== SIM 5: SELF BACK-EMF & COAXIAL MUTUAL INDUCTANCE =====================
+  let p5Mode = 'self', p5Sw = false, p5Core = false, p5CurI = 0, p5Spark = 0;
+  function setP5Mode(m) {
+    p5Mode = m;
+    document.getElementById('p5m_self').classList.toggle('primary', m === 'self');
+    document.getElementById('p5m_mut').classList.toggle('primary', m === 'mut');
+    playEmiSfx('tick'); drawP5(0);
+  }
+  function toggleP5Switch() {
+    p5Sw = !p5Sw;
+    document.getElementById('p5SwBtn').textContent = p5Sw ? '🔌 Switch: ON ✅' : '🔌 Switch: OFF';
+    if (!p5Sw && p5CurI > 1.2) { p5Spark = 1.0; playEmiSfx('spark'); }
+    else playEmiSfx('tick');
+    drawP5(0);
+  }
+  function drawP5(dt = 0) {
+    const p = prepCv('c6p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const L = parseFloat(document.getElementById('p5L').value) * (p5Core ? 3 : 1);
+    const Itarget = parseFloat(document.getElementById('p5I').value);
+    document.getElementById('p5LV').textContent = L.toFixed(1) + ' H';
+    document.getElementById('p5IV').textContent = Itarget + ' A';
+
+    const tau = Math.max(0.35, L * 0.55);
+    const prevI = p5CurI;
+    if (dt > 0) {
+      const target = p5Sw ? Itarget : 0;
+      p5CurI += (target - p5CurI) * Math.min(1, dt * (p5Sw ? (1.4 / tau) : 5.5));
+      p5Spark = Math.max(0, p5Spark - dt * 2.2);
+    }
+    const dIdt = dt > 0 ? (p5CurI - prevI) / dt : 0;
+    const backEmf = -L * dIdt;
+    const U = 0.5 * L * p5CurI * p5CurI;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 'self') {
+      // Twin branch comparison: Top = Pure Resistor Bulb (instant), Bottom = Inductor + Bulb (delayed!)
+      const y1 = h * 0.28, y2 = h * 0.66;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4;
+      ctx.strokeRect(42, y1, w - 84, y2 - y1);
+      // Resistor Bulb (instant)
+      const g1 = p5Sw ? 1 : 0;
+      ctx.fillStyle = `rgba(250,204,21,${0.12 + g1 * 0.85})`;
+      ctx.beginPath(); ctx.arc(w * 0.68, y1, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fde047'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('B₁ (Instant!)', w * 0.68, y1 - 24);
+
+      // Inductor Coil + Bulb B2 (delayed)
+      if (p5Core) { ctx.fillStyle = '#64748b'; ctx.fillRect(w * 0.24, y2 - 12, 92, 24); }
+      for (let i = 0; i < 7; i++) {
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(w * 0.26 + i * 13, y2, 12, Math.PI, 0); ctx.stroke();
+      }
+      const g2 = Math.min(1, p5CurI / Itarget);
+      ctx.fillStyle = `rgba(52,211,153,${0.12 + g2 * 0.85})`;
+      ctx.beginPath(); ctx.arc(w * 0.68, y2, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.fillText('B₂ (Inductor — Delayed by Back-EMF!)', w * 0.68, y2 + 32);
+
+      // Switch Spark on OFF!
+      if (p5Spark > 0.05) {
+        ctx.fillStyle = `rgba(251,191,36,${p5Spark})`;
+        ctx.beginPath(); ctx.arc(42, (y1 + y2) / 2, 18 * p5Spark, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillText('⚡ HIGH BACK-EMF SPARK!', 115, (y1 + y2) / 2 + 4);
+      }
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>धारा I(t)</span><b>${p5CurI.toFixed(2)} A</b></div>
+         <div class="readout-item"><span>बैक-EMF ε</span><b style="color:#f59e0b">${backEmf.toFixed(1)} V</b></div>
+         <div class="readout-item"><span>संचित U = ½LI²</span><b style="color:#34d399">${U.toFixed(1)} J</b></div>`;
+    } else {
+      const cx = w * 0.5, cy = h * 0.46;
+      const M = L * 0.65;
+      if (p5Core) { ctx.fillStyle = '#475569'; ctx.fillRect(cx - 88, cy - 22, 176, 44); }
+      // Outer secondary coil
+      for (let i = 0; i < 10; i++) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx - 72 + i * 16, cy, 8, 44, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      // Inner primary coil
+      for (let i = 0; i < 8; i++) {
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.ellipse(cx - 52 + i * 15, cy, 6, 24, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      const secEmf = -M * dIdt;
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`Coaxial Solenoids: Inner Primary (r₁) + Outer Secondary (r₂) | M = ${M.toFixed(2)} H`, cx, 22);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(Math.abs(secEmf) > 0.3 ? `⚡ Secondary Galvanometer Kick: ${secEmf.toFixed(1)} V!` : 'Switch ON/OFF दबाकर द्वितीयक में प्रेरित वि.वा.ब. देखें', cx, h - 22);
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>अन्योन्य M</span><b>${M.toFixed(2)} H</b></div>
+         <div class="readout-item"><span>प्राथमिक I₁</span><b>${p5CurI.toFixed(2)} A</b></div>
+         <div class="readout-item"><span>द्वितीयक ε₂</span><b style="color:#38bdf8">${secEmf.toFixed(1)} V</b></div>`;
+    }
+  }
+
+  // ===================== SIM 6: 3D AC GENERATOR & LIVE OSCILLOSCOPE =====================
+  let p6Play = true, p6Dc = false, p6Deg = 45;
+  function setP6Deg(d) {
+    p6Play = false; p6Deg = d;
+    document.getElementById('p6PlayBtn').textContent = '▶ Spin Rotor';
+    document.getElementById('p6Ang').value = d;
+    drawP6(0);
+  }
+  function drawP6(dt = 0) {
+    const p = prepCv('c6p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = parseFloat(document.getElementById('p6F').value);
+    const B = parseFloat(document.getElementById('p6B').value);
+    document.getElementById('p6FV').textContent = f + ' Hz';
+    document.getElementById('p6BV').textContent = B.toFixed(1) + ' T';
+
+    if (p6Play && dt > 0) {
+      p6Deg = (p6Deg + dt * f * 2.2) % 360;
+      document.getElementById('p6Ang').value = Math.round(p6Deg);
+    }
+    document.getElementById('p6AngV').textContent = Math.round(p6Deg) + '°';
+
+    const rad = p6Deg * Math.PI / 180;
+    const e0 = 100 * B * 0.02 * (2 * Math.PI * f); // N=100, A=0.02 m^2
+    const rawSin = Math.sin(rad);
+    const curE = e0 * (p6Dc ? Math.abs(rawSin) : rawSin);
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Left Half: 3D Rotating Armature between N and S poles
+    const cx = w * 0.27, cy = h * 0.48;
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(10, cy - 48, 26, 96);
+    ctx.fillStyle = '#2563eb'; ctx.fillRect(w * 0.47, cy - 48, 26, 96);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('N', 23, cy + 5); ctx.fillText('S', w * 0.47 + 13, cy + 5);
+    for (let ly = -32; ly <= 32; ly += 21) drawArrow(ctx, 40, cy + ly, w * 0.46, cy + ly, 'rgba(56,189,248,0.32)', 1.4);
+
+    // Projected Rotating Armature Coil ABCD
+    const cw = 44 * Math.sin(rad), tilt = 12 * Math.cos(rad);
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx - cw, cy - 38 - tilt); ctx.lineTo(cx + cw, cy - 38 + tilt);
+    ctx.lineTo(cx + cw, cy + 38 + tilt); ctx.lineTo(cx - cw, cy + 38 - tilt);
+    ctx.closePath(); ctx.stroke();
+
+    // Slip Rings (or Split Ring for DC) below
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+    if (p6Dc) {
+      ctx.beginPath(); ctx.arc(cx, cy + 68, 13, 0.25, Math.PI - 0.25); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy + 68, 13, Math.PI + 0.25, Math.PI * 2 - 0.25); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.ellipse(cx - 12, cy + 68, 10, 6, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx + 12, cy + 68, 10, 6, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(p6Dc ? 'Split-Ring (DC)' : 'Slip Rings R₁, R₂ (AC)', cx, h - 12);
+
+    // Right Half: Live Oscilloscope Wave
+    const gx = w * 0.56, gw = w * 0.40, gy = h * 0.50, gh = 78;
+    drawArrow(ctx, gx, gy, gx + gw, gy, '#64748b', 1.4);
+    drawArrow(ctx, gx, gy + gh + 10, gx, gy - gh - 12, '#64748b', 1.4);
+    ctx.strokeStyle = p6Dc ? '#34d399' : '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const a = (i / 120) * Math.PI * 2;
+      const sv = p6Dc ? Math.abs(Math.sin(a)) : Math.sin(a);
+      const sx = gx + (i / 120) * gw, sy = gy - sv * gh;
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    const dotX = gx + (p6Deg / 360) * gw, dotY = gy - (p6Dc ? Math.abs(rawSin) : rawSin) * gh;
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(dotX, dotY, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText(p6Dc ? 'DC Output: |ε₀ sin ωt|' : 'AC Wave: ε = ε₀ sin(ωt)', gx + gw * 0.5, 22);
+
+    document.getElementById('p6Out').innerHTML =
+      `<div class="readout-item"><span>शिखर ε₀ = NBAω</span><b>${e0.toFixed(1)} V</b></div>
+       <div class="readout-item"><span>तात्क्षणिक ε</span><b style="color:${curE>=0?'#34d399':'#f87171'}">${curE >= 0 ? '+' : ''}${curE.toFixed(1)} V</b></div>
+       <div class="readout-item"><span>फ्लक्स स्थिति</span><b>${Math.abs(Math.cos(rad)) < 0.15 ? 'Φ = 0 ⇒ |ε| MAX!' : 'Φ = ' + (Math.cos(rad) * 100).toFixed(0) + '%'}</b></div>`;
+  }
+
+  // ===================== SIM 8: INDUCTORS SERIES/PARALLEL COMBINATION LAB =====================
+  let p8Mode = 'aid';
+  function setP8Mode(m) {
+    p8Mode = m;
+    ['aid', 'opp', 'par'].forEach(k => document.getElementById('p8m_' + k).classList.toggle('primary', k === m));
+    drawP8();
+  }
+  function drawP8() {
+    const p = prepCv('c6p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const L1 = parseFloat(document.getElementById('p8L1').value);
+    const L2 = parseFloat(document.getElementById('p8L2').value);
+    const K = parseFloat(document.getElementById('p8K').value);
+    document.getElementById('p8L1V').textContent = L1 + ' H';
+    document.getElementById('p8L2V').textContent = L2 + ' H';
+    document.getElementById('p8KV').textContent = K.toFixed(1);
+    const M = K * Math.sqrt(L1 * L2);
+    const Leq = p8Mode === 'aid' ? (L1 + L2 + 2 * M) : (p8Mode === 'opp' ? (L1 + L2 - 2 * M) : ((L1 * L2) / (L1 + L2)));
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.52;
+    const drawCoil = (x0, y0, col, lbl) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 3.5;
+      for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(x0 + i * 16, y0, 8, Math.PI, 0); ctx.stroke(); }
+      ctx.fillStyle = col; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x0 + 32, y0 - 16);
+    };
+    if (p8Mode === 'par') {
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(100, cy);
+      ctx.moveTo(100, cy - 36); ctx.lineTo(100, cy + 36);
+      ctx.moveTo(w - 100, cy - 36); ctx.lineTo(w - 100, cy + 36);
+      ctx.moveTo(w - 100, cy); ctx.lineTo(w - 30, cy);
+      ctx.moveTo(100, cy - 36); ctx.lineTo(w * 0.5 - 38, cy - 36); ctx.moveTo(w * 0.5 + 38, cy - 36); ctx.lineTo(w - 100, cy - 36);
+      ctx.moveTo(100, cy + 36); ctx.lineTo(w * 0.5 - 38, cy + 36); ctx.moveTo(w * 0.5 + 38, cy + 36); ctx.lineTo(w - 100, cy + 36);
+      ctx.stroke();
+      drawCoil(w * 0.5 - 32, cy - 36, '#38bdf8', `L₁ = ${L1} H`);
+      drawCoil(w * 0.5 - 32, cy + 36, '#f59e0b', `L₂ = ${L2} H`);
+    } else {
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(28, cy); ctx.lineTo(w * 0.25 - 8, cy);
+      ctx.moveTo(w * 0.25 + 72, cy); ctx.lineTo(w * 0.62 - 8, cy);
+      ctx.moveTo(w * 0.62 + 72, cy); ctx.lineTo(w - 28, cy); ctx.stroke();
+      drawCoil(w * 0.25, cy, '#38bdf8', `L₁ = ${L1} H`);
+      drawCoil(w * 0.62, cy, '#f59e0b', `L₂ = ${L2} H`);
+      // Coupling arc
+      if (M > 0.01) {
+        ctx.strokeStyle = p8Mode === 'aid' ? '#34d399' : '#f87171'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(w * 0.34, cy - 26); ctx.quadraticCurveTo(w * 0.5, cy - 68, w * 0.68, cy - 26); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = p8Mode === 'aid' ? '#34d399' : '#f87171'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(`M = ${M.toFixed(2)} H (${p8Mode === 'aid' ? '+2M Aiding' : '−2M Opposing'})`, w * 0.5, 28);
+      }
+    }
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>M = K√(L₁L₂)</span><b>${M.toFixed(2)} H</b></div>
+       <div class="readout-item"><span>तुल्य L_eq</span><b style="color:#34d399">${Leq.toFixed(2)} H</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0) drawP1(dt);
+    if (cs === 1) drawP2(dt);
+    if (cs === 2) drawP3(dt);
+    if (cs === 3) drawP4(dt);
+    if (cs === 4) drawP5(dt);
+    if (cs === 5) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch6QuizData = [
+    { q: "लेंज़ का नियम (Lenz's Law) किस भौतिक राशि के संरक्षण के सिद्धांत का परिणाम है? [Bihar Board Most VVI]", opts: ["आवेश संरक्षण", "संवेग संरक्षण", "ऊर्जा संरक्षण", "द्रव्यमान संरक्षण"], ans: 2, exp: "लेंज़ का नियम ऊर्जा संरक्षण का प्रत्यक्ष परिणाम है — विरोध के विरुद्ध किया गया यांत्रिक कार्य विद्युत ऊर्जा में बदलता है!" },
+    { q: "चुंबकीय फ्लक्स (Magnetic Flux Φ_B) का SI मात्रक है: [Bihar Board VVI]", opts: ["टेस्ला (T)", "वेबर (Wb)", "हेनरी (H)", "गॉस (G)"], ans: 1, exp: "चुंबकीय फ्लक्स Φ_B = BA cosθ का SI मात्रक वेबर (1 Wb = 1 T·m² = 10⁸ Maxwell) है।" },
+    { q: "स्वप्रेरकत्व (L) तथा अन्योन्य प्रेरकत्व (M) का SI मात्रक है: [Bihar Board Most VVI]", opts: ["वेबर (Wb)", "ओम (Ω)", "हेनरी (H)", "फैरड (F)"], ans: 2, exp: "L और M दोनों का SI मात्रक हेनरी (1 H = 1 Wb/A = 1 V·s/A) है।" },
+    { q: "ट्रांसफ़ॉर्मर का क्रोड पटलित (Laminated) बनाया जाता है ताकि कम किया जा सके: [Bihar Board Most VVI]", opts: ["ताम्र हानि", "फ्लक्स क्षरण", "भँवर धारा (Eddy Current) हानि", "प्रतिरोध"], ans: 2, exp: "पटलित क्रोड भँवर धाराओं का पथ तोड़कर प्रतिरोध बढ़ाता है, जिससे ऊष्मा हानि न्यूनतम हो जाती है।" },
+    { q: "किसी बंद परिपथ में फ्लक्स परिवर्तन ΔΦ के कारण प्रवाहित कुल प्रेरित आवेश (q = NΔΦ/R) किस पर निर्भर नहीं करता? [NEET VVI]", opts: ["फेरों की संख्या N पर", "फ्लक्स परिवर्तन ΔΦ पर", "परिपथ के प्रतिरोध R पर", "फ्लक्स परिवर्तन में लगे समय Δt पर"], ans: 3, exp: "q = ∫I dt = NΔΦ/R में समय Δt कट जाता है — अतः प्रेरित आवेश चाल या समय से स्वतंत्र है!" },
+    { q: "एकसमान चुंबकीय क्षेत्र B के लंबवत तल में ω कोणीय वेग से घूमती l लंबाई की चालक छड़ के सिरों के बीच प्रेरित वि.वा.ब. होगा: [NEET/Board VVI]", opts: ["Bωl", "½ Bωl²", "Bωl²", "½ Bω²l"], ans: 1, exp: "समाकलन करने पर घूर्णन छड़ के सिरों के बीच ε = ½ Bωl² आता है।" },
+    { q: "L स्वप्रेरकत्व की कुंडली में I धारा प्रवाहित होने पर संचित चुंबकीय स्थितिज ऊर्जा होती है: [Bihar Board VVI]", opts: ["LI", "LI²", "½ LI²", "½ L²I"], ans: 2, exp: "बैक-EMF के विरुद्ध किया कार्य U = ½ LI² चुंबकीय क्षेत्र में संचित हो जाता है।" },
+    { q: "यदि किसी लंबी परिनालिका के फेरों की संख्या दोगुनी (लंबाई व क्षेत्रफल समान) कर दी जाए, तो उसका स्वप्रेरकत्व L कितना गुना हो जाएगा?", opts: ["आधा", "दोगुना", "4 गुना", "8 गुना"], ans: 2, exp: "L = μ₀N²A/l ⇒ L ∝ N², अतः फेरे दोगुने करने पर L चार गुना (4L) हो जाएगा!" },
+    { q: "प्रत्यावर्ती धारा जनित्र (AC Generator) किस सिद्धांत पर कार्य करता है तथा इसमें अधिकतम वि.वा.ब. ε₀ होता है: [Board VVI]", opts: ["ओम नियम; NBA/ω", "विद्युत चुंबकीय प्रेरण; NBAω", "कूलॉम नियम; NBAω²", "किरचॉफ नियम; N²BA"], ans: 1, exp: "AC जनित्र विद्युत चुंबकीय प्रेरण पर आधारित है और ε = NBAω sin(ωt) ⇒ अधिकतम मान ε₀ = NBAω होता है।" },
+    { q: "ताँबे की एक बंद वलय के ठीक ऊपर से छड़ चुंबक को ऊर्ध्वाधर गिराने पर चुंबक का त्वरण a होगा: [NEET Classic]", opts: ["a = g", "a > g", "a < g", "a = 0"], ans: 2, exp: "बंद वलय में लेंज़ के नियम से प्रेरित धारा गिरते चुंबक का विरोध करती है, जिससे नेट त्वरण a < g हो जाता है!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch6Quiz', c12Ch6QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

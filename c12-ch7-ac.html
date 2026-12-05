@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 7: प्रत्यावर्ती धारा (Alternating Current) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: center;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.16); color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#38bdf8">〰️ प्रत्यावर्ती धारा (Alternating Current — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: AC, MEAN VALUE & RMS VALUE ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: AC, औसत व RMS मान">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: प्रत्यावर्ती धारा (AC), माध्य मान (I_avg) तथा वर्ग-माध्य-मूल मान (I_rms)</h2>
+        <div class="en-sub">AC Wave I = I₀ sin(ωt) • Mean Value (2I₀/π) • RMS Value (I₀/√2 = 0.707 I₀) • 220 V AC = 311 V Peak • Hot-Wire Ammeter</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: I_avg(half) = 2I₀/π = 0.637 I₀ | I_rms = I₀/√2 = 0.707 I₀ | 220V AC ⇒ Peak V₀ = 311 V!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="7.1 प्रत्यावर्ती धारा व वोल्टता (I = I₀ sin ωt, V = V₀ sin ωt): शिखर मान, आवर्तकाल T, भारतीय आवृत्ति 50 Hz व AC बनाम DC" data-subtopic-id="c12_7_1">
+            <span class="box-tag">〰️ प्रत्यावर्ती धारा व वोल्टता (Alternating Current) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = I₀ sin(ωt) &nbsp;|&nbsp; V = V₀ sin(ωt) &nbsp;|&nbsp; ω = 2πf = 2π/T</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> वह विद्युत धारा जिसका परिमाण समय के साथ निरंतर बदलता है तथा दिशा एक निश्चित समय अंतराल (अर्ध-चक्र T/2) के बाद उत्क्रमित होती है।</li>
+              <li><strong>भारतीय मानक (Board 1-Mark):</strong> भारत में घरेलू AC की आवृत्ति <strong>f = 50 Hz</strong> (कोणीय आवृत्ति ω = 100π rad/s) है — धारा प्रति सेकंड <strong>100 बार शून्य</strong> होती है और 100 बार दिशा बदलती है।</li>
+              <li><strong>AC के 3 लाभ:</strong> (1) ट्रांसफ़ॉर्मर से वोल्टता आसानी से बढ़ा/घटा सकते हैं, (2) लंबी दूरी संचरण में ऊष्मा हानि कम, (3) दिष्टकारी (Rectifier) से DC में बदलना सरल।</li>
+            </ul>
+            <div class="en-block"><strong>Alternating Current:</strong> Current whose magnitude varies continuously and polarity reverses periodically: I = I₀ sin(ωt). In India, f = 50 Hz (100 reversals per second).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.2 AC का औसत / माध्य मान (Mean Value): पूर्ण चक्र पर शून्य (0); अर्ध-चक्र पर I_avg = 2I₀/π = 0.637 I₀ (3-Mark)" data-subtopic-id="c12_7_2">
+            <span class="box-tag">📊 AC का औसत / माध्य मान (Mean Value — 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">पूर्ण चक्र: I_avg(full) = 0 &nbsp;|&nbsp; अर्ध-चक्र: I_avg = 2I₀ / π = 0.637 I₀</div>
+            <ul>
+              <li><strong>पूर्ण चक्र पर शून्य क्यों?</strong> धनात्मक अर्ध-चक्र (+ क्षेत्रफल) और ऋणात्मक अर्ध-चक्र (− क्षेत्रफल) ठीक बराबर व विपरीत होने से औसत मान शून्य होता है — इसीलिए सामान्य <strong>चल-कुंडली DC ऐमीटर AC नहीं नाप सकता!</strong></li>
+              <li><strong>अर्ध-चक्र निगमन:</strong> I_avg = (2/T) ∫₀^(T/2) I₀ sin(ωt) dt = <strong>2I₀ / π ≈ 0.637 I₀</strong> (या 63.7% of Peak)।</li>
+            </ul>
+            <div class="en-block"><strong>Mean Value of AC:</strong> Zero over a full cycle (hence ordinary moving-coil DC meters read zero on AC). Over a half-cycle, I_avg = 2I₀/π ≈ 0.637 I₀.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.3 वर्ग-माध्य-मूल मान (RMS Value: I_rms = I₀/√2 = 0.707 I₀ — 5-Mark Most VVI!), 220V ⇒ 311V Peak व हॉट-वायर ऐमीटर" data-subtopic-id="c12_7_3">
+            <span class="box-tag">🔥 वर्ग-माध्य-मूल मान (RMS Value — 5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I_rms = I₀ / √2 = 0.707 I₀ &nbsp;|&nbsp; V_rms = V₀ / √2 &nbsp;|&nbsp; Form Factor = I_rms / I_avg = 1.11</div>
+            <ul>
+              <li><strong>परिभाषा (ऊष्मीय प्रभाव):</strong> AC का RMS (आभासी/प्रभावी) मान उस स्थायी DC के बराबर है जो समान प्रतिरोध में समान समय में <strong>उतनी ही ऊष्मा (I²Rt)</strong> उत्पन्न करे।</li>
+              <li><strong>निगमन:</strong> I_rms² = (1/T) ∫₀ᵀ I₀² sin²(ωt) dt = I₀²/2 ⇒ <strong>I_rms = I₀ / √2 ≈ 0.707 I₀</strong>!</li>
+              <li><strong>🔥 बोर्ड Viva (220V AC ज़्यादा ख़तरनाक क्यों?):</strong> घरों में लिखा <strong>220 V AC</strong> उसका RMS मान है, अतः इसका शिखर मान <strong>V₀ = 220 × √2 = 311 V</strong> (+311 V से −311 V तक!) होता है — इसलिए 220 V AC, 220 V DC से अधिक ख़तरनाक है! AC को <strong>हॉट-वायर ऐमीटर</strong> (ऊष्मीय प्रभाव, ∝ I²) से मापते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>RMS (Virtual) Value:</strong> Equivalent DC producing the same Joule heat in the same resistor: I_rms = I₀/√2 ≈ 0.707 I₀. Domestic 220 V AC peaks at 220√2 ≈ 311 V, making it more dangerous than 220 V DC!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 1 Notes):</strong> I_avg = 2I₀/π तथा I_rms = I₀/√2 का समाकलन द्वारा निगमन (5-Mark), और 220V AC के 311V शिखर मान का कारण।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            1) यदि किसी AC परिपथ में वोल्टमीटर 220 V पढ़ता है, तो उसका शिखर (Peak) मान V₀ कितना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">V₀ = V_rms × √2 = 220 × 1.414 = <strong>311.1 V</strong> (Bihar Board 1-Mark Most VVI!)।</div><br>
+            2) AC के शिखर मान व RMS मान का अनुपात (Peak Factor) तथा RMS व औसत मान का अनुपात (Form Factor) लिखें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">Peak Factor = I₀ / I_rms = <strong>√2 ≈ 1.414</strong>; &nbsp;Form Factor = I_rms / I_avg = π / (2√2) = <strong>1.11</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">〰️🔥 3D AC Oscilloscope: Peak (V₀) vs RMS vs Avg Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p1PlayBtn" onclick="p1Play=!p1Play;this.textContent=p1Play?'⏸ Pause':'▶ Play Wave'">⏸ Pause</button>
+            <button class="sbtn amber" onclick="setP1Preset(220,50)">🇮🇳 220V / 50Hz</button>
+            <button class="sbtn" onclick="setP1Preset(110,60)">🇺🇸 110V / 60Hz</button>
+            <button class="sbtn success" id="p1HeatBtn" onclick="p1ShowLines=!p1ShowLines;drawP1(0)">📊 Lines: ON</button>
+          </div>
+          <canvas id="c7p1" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>RMS वोल्टता V_rms (V)</label><input type="range" id="p1V" min="50" max="300" step="10" value="220" oninput="drawP1(0)"><span class="val-pill" id="p1VV">220 V</span></div>
+          <div class="ctrl-row"><label>आवृत्ति f (Hz)</label><input type="range" id="p1F" min="10" max="100" step="10" value="50" oninput="drawP1(0)"><span class="val-pill" id="p1FV">50 Hz</span></div>
+          <div class="readout" id="p1Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🇮🇳 220V / 50Hz</strong> बटन दबाकर दिखाएँ कि लाल शिखर रेखा <strong>+311 V</strong> और <strong>−311 V</strong> तक जाती है — इसीलिए 220 V AC का झटका 220 V DC से कहीं अधिक तेज़ लगता है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: PURE R, PURE L & PURE C CIRCUITS + PHASORS ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: शुद्ध R, L व C परिपथ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: शुद्ध प्रतिरोध (R), शुद्ध प्रेरक (L) तथा शुद्ध संधारित्र (C) AC परिपथ व फेजर आरेख</h2>
+        <div class="en-sub">Phasor Diagrams • Pure R (φ = 0°) • Pure L (V leads I by 90°, X_L = ωL) • Pure C (I leads V by 90°, X_C = 1/ωC) • DC Behavior</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: R ⇒ φ=0° | L ⇒ V आगे 90°, X_L = ωL (DC: 0) | C ⇒ I आगे 90°, X_C = 1/ωC (DC: ∞ Block!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="7.4 शुद्ध प्रतिरोध (R) युक्त AC परिपथ व फेजर आरेख: V व I समान कला में (φ = 0°), I₀ = V₀/R" data-subtopic-id="c12_7_4">
+            <span class="box-tag">🧱 1. शुद्ध प्रतिरोध (Pure Resistor R) परिपथ <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = V₀ sin(ωt) &nbsp;⇒&nbsp; I = I₀ sin(ωt) &nbsp;|&nbsp; कलांतर φ = 0° &nbsp;|&nbsp; R आवृत्ति f से स्वतंत्र!</div>
+            <ul>
+              <li><strong>फेजर (Phasor):</strong> एक घूर्णी सदिश जो वामावर्त ω कोणीय चाल से घूमता है और जिसका Y-अक्ष प्रक्षेप तात्क्षणिक AC मान देता है।</li>
+              <li>शुद्ध प्रतिरोध में वोल्टता V और धारा I <strong>समान कला (In Phase, φ = 0°)</strong> में होते हैं — दोनों साथ-साथ अधिकतम और साथ-साथ शून्य होते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Pure Resistor (R):</strong> Voltage and current are in the same phase (φ = 0°). Resistance R is completely independent of AC frequency f.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.5 शुद्ध प्रेरक (L) युक्त AC परिपथ (5-Mark): वोल्टता धारा से π/2 अग्रगामी, प्रेरणिक प्रतिघात X_L = ωL = 2πfL" data-subtopic-id="c12_7_5">
+            <span class="box-tag">🌀 2. शुद्ध प्रेरक (Pure Inductor L — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = I₀ sin(ωt − π/2) &nbsp;|&nbsp; X_L = ωL = 2πfL (SI: ओम Ω) &nbsp;|&nbsp; DC (f=0) ⇒ X_L = 0!</div>
+            <ul>
+              <li><strong>निगमन:</strong> V − L(dI/dt) = 0 ⇒ dI = (V₀/L) sin(ωt) dt का समाकलन करने पर <strong>I = (V₀/ωL) sin(ωt − π/2)</strong>।</li>
+              <li><strong>याद रखने की ट्रिक ("ELI"):</strong> L में <strong>E (वोल्टता)</strong>, <strong>I (धारा)</strong> से <strong>90° (π/2) आगे</strong> होती है (या धारा 90° पश्चगामी)।</li>
+              <li><strong>DC बनाम AC:</strong> चूंकि X_L ∝ f, शुद्ध प्रेरक <strong>DC (f = 0) को बिना रुकावट गुज़रने देता है</strong>, पर उच्च आवृत्ति AC को रोकता है!</li>
+            </ul>
+            <div class="en-block"><strong>Pure Inductor (L):</strong> Voltage leads current by π/2 (90°). Inductive reactance X_L = ωL = 2πfL (unit Ω). Passes DC easily (X_L = 0) and blocks high-frequency AC.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.6 शुद्ध संधारित्र (C) युक्त AC परिपथ (5-Mark): धारा वोल्टता से π/2 अग्रगामी, धारितीय प्रतिघात X_C = 1/ωC (DC ब्लॉक!)" data-subtopic-id="c12_7_6">
+            <span class="box-tag">🔋 3. शुद्ध संधारित्र (Pure Capacitor C — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I = I₀ sin(ωt + π/2) &nbsp;|&nbsp; X_C = 1 / (ωC) = 1 / (2πfC) (SI: Ω) &nbsp;|&nbsp; DC ⇒ X_C = ∞!</div>
+            <ul>
+              <li><strong>निगमन:</strong> q = CV = CV₀ sin(ωt) ⇒ I = dq/dt = ωCV₀ cos(ωt) = <strong>(V₀ / X_C) sin(ωt + π/2)</strong>।</li>
+              <li><strong>याद रखने की ट्रिक ("ICE"):</strong> C में <strong>I (धारा)</strong>, <strong>E (वोल्टता)</strong> से <strong>90° (π/2) आगे</strong> होती है!</li>
+              <li><strong>DC बनाम AC (Board Most VVI!):</strong> DC के लिए f = 0 ⇒ <strong>X_C = 1/0 = ∞ (अनंत)</strong> — अतः <strong>संधारित्र DC को पूरी तरह रोक देता (Blocks DC) है</strong>, लेकिन AC को आसानी से गुज़रने देता है!</li>
+            </ul>
+            <div class="en-block"><strong>Pure Capacitor (C):</strong> Current leads voltage by π/2 (90°). Capacitive reactance X_C = 1/(ωC) (unit Ω). Completely blocks DC (X_C = ∞) and passes high-frequency AC easily.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 2 Notes):</strong> शुद्ध R, L व C के लिए कलांतर (0°, −90°, +90°), फेजर चित्र, X_L = ωL व X_C = 1/ωC के मात्रक (ओम Ω) और DC पर व्यवहार।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            1) दिष्ट धारा (DC) के लिए प्रेरणिक प्रतिघात (X_L) तथा धारितीय प्रतिघात (X_C) के मान कितने होते हैं? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">DC के लिए f = 0 ⇒ <strong>X_L = 0</strong> (शून्य — DC आसानी से बहती है) तथा <strong>X_C = ∞</strong> (अनंत — DC रुक जाती है)!</div><br>
+            2) प्रेरणिक प्रतिघात X_L व धारितीय प्रतिघात X_C का SI मात्रक क्या है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">दोनों का SI मात्रक <strong>ओम (Ω)</strong> है (Bihar Board 1-Mark Most VVI!)।</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔄 3D Rotating Phasor &amp; Pure R / L / C Wave Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p2m_R" onclick="setP2Elem('R')">🧱 Pure R (0°)</button>
+            <button class="sbtn" id="p2m_L" onclick="setP2Elem('L')">🌀 Pure L (V +90°)</button>
+            <button class="sbtn" id="p2m_C" onclick="setP2Elem('C')">🔋 Pure C (I +90°)</button>
+            <button class="sbtn amber" id="p2DcBtn" onclick="p2DcTest=!p2DcTest;this.textContent=p2DcTest?'⚡ AC Mode (50Hz)':'🧪 DC Test (f=0)';drawP2(0)">🧪 DC Test (f=0)</button>
+          </div>
+          <canvas id="c7p2" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>आवृत्ति f (Hz)</label><input type="range" id="p2F" min="10" max="100" step="10" value="50" oninput="p2DcTest=false;document.getElementById('p2DcBtn').textContent='🧪 DC Test (f=0)';drawP2(0)"><span class="val-pill" id="p2FV">50 Hz</span></div>
+          <div class="ctrl-row"><label>घूर्णन चाल</label><input type="range" id="p2Spd" min="0" max="2.5" step="0.5" value="1.0" oninput="document.getElementById('p2SpdV').textContent=this.value+'x'"><span class="val-pill" id="p2SpdV">1.0x</span></div>
+          <div class="readout" id="p2Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🔋 Pure C</strong> चुनकर <strong>🧪 DC Test (f=0)</strong> दबाएँ — धारा शून्य और <strong>🚫 DC BLOCKED (X_C = ∞)</strong> लाइव दिखेगा; फिर <strong>🌀 Pure L</strong> पर वही टेस्ट कर <strong>✅ DC PASSES (X_L = 0)</strong> दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: SERIES LCR CIRCUIT & IMPEDANCE TRIANGLE ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: श्रेणी LCR व प्रतिबाधा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: श्रेणीक्रम LCR परिपथ, फेजर विश्लेषण व प्रतिबाधा त्रिभुज (5-Mark Most VVI!)</h2>
+        <div class="en-sub">Series LCR Phasor Proof • Impedance Z = √(R² + (X_L − X_C)²) • Phase Angle tan φ = (X_L − X_C)/R • Voltage Paradox</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: V = √(V_R² + (V_L−V_C)²) | Z = √(R² + (X_L−X_C)²) | tan φ = (X_L − X_C) / R</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="7.7 श्रेणीक्रम LCR परिपथ का फेजर आरेख व परिणामी वोल्टता V = √(V_R² + (V_L − V_C)²) — 5-Mark Most VVI!" data-subtopic-id="c12_7_7">
+            <span class="box-tag">📐 श्रेणी LCR परिपथ — फेजर निगमन (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V = √(V_R² + (V_L − V_C)²) &nbsp;|&nbsp; V_R = IR, V_L = IX_L, V_C = IX_C</div>
+            <ul>
+              <li>श्रेणीक्रम में तीनों अवयवों (R, L, C) में <strong>समान धारा I</strong> बहती है। धारा I को X-अक्ष पर संदर्भ लें तो:</li>
+              <li><strong>V_R</strong> धारा के समान दिशा (0°) में, <strong>V_L</strong> धारा से +90° ऊपर, तथा <strong>V_C</strong> धारा से −90° नीचे होता है।</li>
+              <li>चूंकि V_L और V_C ठीक <strong>180° विपरीत</strong> हैं, उनका परिणामी (V_L − V_C) होता है। पाइथागोरस प्रमेय से: <strong>V = √(V_R² + (V_L − V_C)²)</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Series LCR Voltage:</strong> Since V_L (+90°) and V_C (−90°) oppose each other by 180°, the resultant source voltage is V = √(V_R² + (V_L − V_C)²).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.8 प्रतिबाधा (Impedance: Z = √(R² + (X_L − X_C)²)), प्रतिबाधा त्रिभुज व कलांतर tan φ = (X_L − X_C)/R" data-subtopic-id="c12_7_8">
+            <span class="box-tag">🔺 प्रतिबाधा (Z) व कलांतर कोण φ (Impedance Triangle) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Z = V / I = √(R² + (X_L − X_C)²) = √(R² + (ωL − 1/ωC)²) &nbsp;(SI: Ω)</div>
+            <ul>
+              <li><strong>प्रतिबाधा (Impedance Z):</strong> AC परिपथ द्वारा धारा के प्रवाह में डाली गई कुल प्रभावी रुकावट। मात्रक <strong>ओम (Ω)</strong>।</li>
+              <li><strong>कलांतर कोण (Phase Angle φ):</strong> प्रतिबाधा त्रिभुज (आधार = R, लंब = X_L − X_C, कर्ण = Z) से: <strong>tan φ = (X_L − X_C) / R</strong> तथा <strong>cos φ = R / Z</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Impedance &amp; Phase:</strong> Total opposition Z = √(R² + (X_L − X_C)²) in ohms. From the impedance triangle, tan φ = (X_L − X_C)/R and cos φ = R/Z.</div>
+          </div>
+
+          <div class="box" data-subtopic="7.9 तीन विशेष स्थितियाँ (प्रेरणिक X_L > X_C, धारितीय X_C > X_L, अनुनाद X_L = X_C) व वोल्टता विरोधाभास" data-subtopic-id="c12_7_9">
+            <span class="box-tag">⚡ 3 स्थितियाँ व LCR वोल्टता विरोधाभास (NEET Gold!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>स्थिति</th><th>परिपथ प्रकृति</th><th>कलांतर φ</th><th>स्रोत से संबंध</th></tr>
+              <tr><td>X_L &gt; X_C</td><td>प्रेरणिक (Inductive)</td><td>+ve</td><td>V आगे, I पीछे</td></tr>
+              <tr><td>X_C &gt; X_L</td><td>धारितीय (Capacitive)</td><td>−ve</td><td>I आगे, V पीछे</td></tr>
+              <tr><td><strong>X_L = X_C</strong></td><td><strong>शुद्ध प्रतिरोधी (Resonance!)</strong></td><td><strong>0°</strong></td><td><strong>Z_min = R, I_max!</strong></td></tr>
+            </table>
+            <ul style="margin-top:6px;">
+              <li><strong>🔥 महा-ट्रैप (Voltage Paradox):</strong> चूंकि वोल्टताएँ सदिश (फेजर) रूप से जुड़ती हैं, <strong>V_R + V_L + V_C &gt; V_source</strong> संभव है (यहाँ तक कि अनुनाद पर अकेले V_L या V_C स्रोत वोल्टता से 10 गुना बड़े हो सकते हैं — क्योंकि V_L व V_C आपस में कट जाते हैं!)।</li>
+            </ul>
+            <div class="en-block"><strong>Voltage Paradox:</strong> Because phasor voltages add vectorially, V_R + V_L + V_C can greatly exceed V_source; at resonance V_L and V_C cancel completely, leaving V = V_R!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 3 Notes):</strong> श्रेणी LCR का फेजर चित्र, प्रतिबाधा त्रिभुज, Z = √(R² + (X_L−X_C)²) व tan φ = (X_L−X_C)/R (बिहार बोर्ड 5-Mark Guaranteed!)।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            1) एक श्रेणी LCR परिपथ में V_R = 40 V, V_L = 90 V तथा V_C = 60 V है। स्रोत वोल्टता V का मान निकालें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">V = √(V_R² + (V_L − V_C)²) = √(40² + (90 − 60)²) = √(1600 + 900) = √2500 = <strong>50 V</strong> ✅</div><br>
+            2) यदि R = 30 Ω, X_L = 80 Ω और X_C = 40 Ω हो, तो प्रतिबाधा Z व कलांतर φ निकालें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">Z = √(30² + (80−40)²) = √(900 + 1600) = <strong>50 Ω</strong>; tan φ = 40/30 = 4/3 ⇒ <strong>φ = 53°</strong> ✅</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔺 3D Series LCR Phasor &amp; Impedance Triangle Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" onclick="setP3Preset(30,80,40)">🌀 Inductive (3-4-5)</button>
+            <button class="sbtn amber" onclick="setP3Preset(30,40,80)">🔋 Capacitive</button>
+            <button class="sbtn success" onclick="setP3Preset(40,80,80)">🎯 Resonance (X_L=X_C)</button>
+          </div>
+          <canvas id="c7p3" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>प्रतिरोध R (Ω)</label><input type="range" id="p3R" min="10" max="100" step="10" value="30" oninput="drawP3()"><span class="val-pill" id="p3RV">30 Ω</span></div>
+          <div class="ctrl-row"><label>प्रेरणिक X_L (Ω)</label><input type="range" id="p3XL" min="10" max="120" step="10" value="80" oninput="drawP3()"><span class="val-pill" id="p3XLV">80 Ω</span></div>
+          <div class="ctrl-row"><label>धारितीय X_C (Ω)</label><input type="range" id="p3XC" min="10" max="120" step="10" value="40" oninput="drawP3()"><span class="val-pill" id="p3XCV">40 Ω</span></div>
+          <div class="readout" id="p3Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🎯 Resonance</strong> दबाकर दिखाएँ कि V_L और V_C दोनों बड़े तीर होते हुए भी एक-दूसरे को काटकर <strong>φ = 0°</strong> और <strong>Z = R (न्यूनतम)</strong> बना देते हैं!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: RESONANCE, BANDWIDTH & Q-FACTOR ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: अनुनाद व Q-गुणांक">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: श्रेणी LCR अनुनाद (Resonance), तीक्ष्णता, बैंड-चौड़ाई व विशेषता गुणांक (Q-Factor)</h2>
+        <div class="en-sub">Resonant Frequency f₀ = 1/(2π√LC) • Sharpness of Resonance • Half-Power Frequencies • Quality Factor Q = (1/R)√(L/C) • Radio Tuning</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: अनुनाद पर X_L = X_C ⇒ f₀ = 1/(2π√LC) | Z_min = R, I_max = V/R | Q = (1/R)√(L/C) (विमाहीन!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="7.10 श्रेणी LCR अनुनाद (Resonance — 5-Mark VVI): शर्त X_L = X_C, अनुनादी आवृत्ति f₀ = 1/(2π√LC) व 5 गुण" data-subtopic-id="c12_7_10">
+            <span class="box-tag">🎯 विद्युत अनुनाद (Electrical Resonance — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">X_L = X_C ⇒ ω₀L = 1/(ω₀C) ⇒ ω₀ = 1/√(LC) &nbsp;|&nbsp; f₀ = 1 / (2π√(LC))</div>
+            <ul>
+              <li><strong>अनुनाद पर 5 स्वर्णिम गुण:</strong> (1) <strong>X_L = X_C</strong>, (2) प्रतिबाधा न्यूनतम <strong>Z_min = R</strong>, (3) धारा अधिकतम <strong>I_max = V/R</strong>, (4) कलांतर <strong>φ = 0°</strong> (शक्ति गुणांक cos φ = 1, शुद्ध प्रतिरोधी!), (5) V_L = V_C (परस्पर निरस्त ⇒ V = V_R)।</li>
+              <li><strong>🔥 बोर्ड/NEET ट्रैप:</strong> अनुनादी आवृत्ति f₀ <strong>प्रतिरोध R पर निर्भर नहीं करती</strong> — पर अनुनाद पर अधिकतम धारा (I_max = V/R) और वक्र की तीक्ष्णता R पर निर्भर करती है!</li>
+            </ul>
+            <div class="en-block"><strong>Series LCR Resonance:</strong> Occurs when X_L = X_C, giving f₀ = 1/(2π√(LC)). Impedance drops to minimum Z = R, current peaks at V/R, and power factor becomes unity (cos φ = 1). Note: f₀ is independent of R!</div>
+          </div>
+
+          <div class="box" data-subtopic="7.11 अनुनाद की तीक्ष्णता, अर्ध-शक्ति आवृत्तियाँ (I = I_max/√2) तथा बैंड-चौड़ाई Δω = R/L" data-subtopic-id="c12_7_11">
+            <span class="box-tag">📈 तीक्ष्णता व बैंड-चौड़ाई (Sharpness &amp; Bandwidth) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">अर्ध-शक्ति बिंदु: P = P_max / 2 ⇒ I = I_max / √2 &nbsp;|&nbsp; Bandwidth Δω = ω₂ − ω₁ = R / L</div>
+            <ul>
+              <li>वे दो आवृत्तियाँ (f₁ व f₂) जिन पर परिपथ में व्यय शक्ति अधिकतम शक्ति की <strong>आधी</strong> (अर्थात् धारा I_max/√2 = 0.707 I_max) हो जाती है, <strong>अर्ध-शक्ति आवृत्तियाँ</strong> कहलाती हैं।</li>
+              <li>कम प्रतिरोध R ⇒ संकरी बैंड-चौड़ाई (Δf कम) ⇒ <strong>अत्यंत तीक्ष्ण (Sharp)</strong> अनुनाद शिखर!</li>
+            </ul>
+            <div class="en-block"><strong>Bandwidth:</strong> Half-power frequencies occur where current drops to I_max/√2. Bandwidth Δω = R/L; smaller resistance produces a narrower, sharper resonance peak.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.12 विशेषता गुणांक / Q-Factor (Q = ω₀L/R = (1/R)√(L/C) — विमाहीन!) तथा रेडियो/TV ट्यूनिंग अनुप्रयोग" data-subtopic-id="c12_7_12">
+            <span class="box-tag">📻 विशेषता गुणांक (Q-Factor) व रेडियो ट्यूनिंग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">Q = ω₀ / Δω = ω₀L / R = 1 / (ω₀CR) = (1 / R) √(L / C) &nbsp;(मात्रकहीन व विमाहीन!)</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> अनुनाद पर L (या C) के सिरों पर वोल्टता और R के सिरों पर वोल्टता का अनुपात: <strong>Q = V_L / V_R = V_C / V_R</strong>।</li>
+              <li><strong>रेडियो ट्यूनिंग:</strong> रेडियो की नॉब घुमाकर हम संधारित्र की धारिता C बदलते हैं जिससे परिपथ की f₀ ठीक मनचाहे स्टेशन (जैसे 93.5 MHz FM) से मैच होकर अधिकतम सिग्नल पकड़ती है — <strong>उच्च Q ⇒ बेहतर व साफ़ स्टेशन चयन (High Selectivity)!</strong></li>
+            </ul>
+            <div class="en-block"><strong>Quality Factor (Q):</strong> Dimensionless measure of resonance sharpness: Q = ω₀L/R = (1/R)√(L/C) = V_L/V_R. Higher Q (low R, high L/C) gives sharper radio station selectivity.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 4 Notes):</strong> अनुनाद की शर्त व f₀ = 1/(2π√LC), कम R बनाम अधिक R का अनुनाद ग्राफ, तथा Q = (1/R)√(L/C)।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            1) यदि किसी श्रेणी LCR परिपथ में R आधा कर दें, तो अनुनादी आवृत्ति f₀ व Q-Factor पर क्या प्रभाव पड़ेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>f₀ अपरिवर्तित</strong> रहेगी (क्योंकि f₀, R पर निर्भर नहीं!), जबकि <strong>Q-Factor दोगुना</strong> (Q ∝ 1/R) हो जाएगा!</div><br>
+            2) क्या केवल R–L या केवल R–C परिपथ में अनुनाद संभव है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>नहीं!</strong> अनुनाद के लिए विपरीत कला वाले दोनों प्रतिघातों (L और C दोनों) की उपस्थिति अनिवार्य है!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📻📈 3D Radio Tuner &amp; Live Resonance Curve (I vs f) Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn success" onclick="autoTuneP4()">🎯 Auto-Tune f₀!</button>
+            <button class="sbtn primary" onclick="setP4R(10)">⚡ Low R (Sharp High-Q)</button>
+            <button class="sbtn amber" onclick="setP4R(50)">📉 High R (Broad Low-Q)</button>
+          </div>
+          <canvas id="c7p4" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>स्रोत आवृत्ति f (Hz)</label><input type="range" id="p4F" min="10" max="120" step="1" value="35" oninput="drawP4()"><span class="val-pill" id="p4FV">35 Hz</span></div>
+          <div class="ctrl-row"><label>प्रतिरोध R (Ω)</label><input type="range" id="p4R" min="10" max="80" step="5" value="20" oninput="drawP4()"><span class="val-pill" id="p4RV">20 Ω</span></div>
+          <div class="ctrl-row"><label>धारिता C (μF)</label><input type="range" id="p4C" min="20" max="100" step="10" value="50" oninput="drawP4()"><span class="val-pill" id="p4CV">50 μF</span></div>
+          <div class="readout" id="p4Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>⚡ Low R</strong> व <strong>📉 High R</strong> बदलकर दिखाएँ कि शिखर की आवृत्ति <strong>f₀ वही रहती है</strong>, पर ऊँचाई व तीक्ष्णता (Q-Factor) नाटकीय रूप से बदलती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: POWER IN AC, WATTLESS CURRENT & LC OSCILLATIONS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: AC शक्ति व LC दोलन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: AC परिपथ में शक्ति, शक्ति गुणांक (cos φ), वाटहीन धारा व LC दोलन</h2>
+        <div class="en-sub">Average Power P = V_rms I_rms cos φ (5-Mark) • Power Factor R/Z • Wattless Current &amp; Choke Coil • LC Oscillations</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: P_avg = V_rms I_rms cos φ | cos φ = R/Z | Wattless = I_rms sin φ | LC: ½q²/C ↔ ½LI²</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="7.13 AC परिपथ में औसत शक्ति (P_avg = V_rms I_rms cos φ — 5-Mark Proof!) व शक्ति गुणांक cos φ = R/Z" data-subtopic-id="c12_7_13">
+            <span class="box-tag">⚡ AC परिपथ में औसत शक्ति व शक्ति गुणांक (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P_avg = V_rms · I_rms · cos φ = I_rms² R &nbsp;|&nbsp; शक्ति गुणांक = cos φ = R / Z</div>
+            <ul>
+              <li><strong>निगमन:</strong> तात्क्षणिक शक्ति p(t) = V₀ sin(ωt) · I₀ sin(ωt − φ) = ½ V₀I₀ [cos φ − cos(2ωt − φ)]। एक पूर्ण चक्र पर cos(2ωt − φ) का औसत = 0 ⇒ <strong>P_avg = ½ V₀I₀ cos φ = V_rms I_rms cos φ</strong>!</li>
+              <li><strong>शक्ति गुणांक (Power Factor cos φ = R/Z):</strong>
+                • शुद्ध R या अनुनादी LCR (φ = 0°) ⇒ <strong>cos φ = 1 (अधिकतम शक्ति!)</strong><br>
+                • शुद्ध L या शुद्ध C (φ = ±90°) ⇒ <strong>cos φ = 0 ⇒ P_avg = 0 (कोई ऊर्जा व्यय नहीं!)</strong></li>
+            </ul>
+            <div class="en-block"><strong>AC Average Power:</strong> Integrating instantaneous power over one cycle gives P_avg = V_rms I_rms cos φ, where cos φ = R/Z is the power factor (1 at resonance, 0 for pure L or C).</div>
+          </div>
+
+          <div class="box" data-subtopic="7.14 वाटहीन धारा (Wattless Current: I_rms sin φ) तथा चोक कुंडली (Choke Coil — 3-Mark VVI)" data-subtopic-id="c12_7_14">
+            <span class="box-tag">💡 वाटहीन धारा व चोक कुंडली (Wattless Current — 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">सक्रिय घटक = I_rms cos φ (ऊर्जा व्यय) &nbsp;|&nbsp; वाटहीन धारा = I_rms sin φ (P = 0!)</div>
+            <ul>
+              <li><strong>वाटहीन धारा (Wattless Current):</strong> यदि किसी AC परिपथ में धारा प्रवाहित हो फिर भी औसत शक्ति व्यय <strong>शून्य (P_avg = 0)</strong> हो (जब φ = 90°, शुद्ध L या C), तो ऐसी धारा को वाटहीन धारा कहते हैं।</li>
+              <li><strong>चोक कुंडली (Choke Coil — Board VVI):</strong> पटलित नर्म लोहे के क्रोड पर मोटे ताँबे के तार की उच्च प्रेरकत्व (L उच्च, R ≈ 0) वाली कुंडली। यह ट्यूबलाइट आदि में <strong>बिना ऊष्मा हानि के AC धारा कम</strong> करती है (जबकि साधारण प्रतिरोधक I²Rt ऊष्मा बर्बाद करता है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Wattless Current &amp; Choke Coil:</strong> The component I_rms sin φ orthogonal to V consumes zero average power. A choke coil (high L, negligible R) limits AC current in fluorescent lamps with almost zero heat loss.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.15 LC दोलन (LC Oscillations — f = 1/(2π√LC)): विद्युत ऊर्जा (½q²/C) ↔ चुंबकीय ऊर्जा (½LI²) व यांत्रिक SHM समतुल्यता" data-subtopic-id="c12_7_15">
+            <span class="box-tag">🔄 LC दोलन व ऊर्जा विनिमय (LC Oscillations) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">U_total = ½ (q² / C) + ½ L I² = नियत &nbsp;|&nbsp; d²q/dt² + (1/LC)q = 0 &nbsp;⇒&nbsp; f = 1 / (2π√(LC))</div>
+            <ul>
+              <li>जब एक आवेशित संधारित्र C को आदर्श प्रेरक L से जोड़ा जाता है, तो कुल ऊर्जा लगातार <strong>संधारित्र के विद्युत क्षेत्र (½q²/C)</strong> और <strong>प्रेरक के चुंबकीय क्षेत्र (½LI²)</strong> के बीच दोलन करती है!</li>
+              <li><strong>यांत्रिक SHM समतुल्यता (NEET Gold!):</strong> आवेश q ↔ विस्थापन x; धारा I ↔ वेग v; प्रेरकत्व <strong>L ↔ द्रव्यमान m</strong>; <strong>1/C ↔ स्प्रिंग नियतांक k</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>LC Oscillations:</strong> In an ideal LC circuit, energy oscillates sinusoidally between capacitor electric field (½q²/C) and inductor magnetic field (½LI²) at natural frequency f = 1/(2π√(LC)).</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 5 Notes):</strong> P_avg = V_rms I_rms cos φ का निगमन, वाटहीन धारा व चोक कुंडली का सिद्धांत (3-Mark), तथा LC दोलन ऊर्जा समीकरण।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            1) चोक कुंडली (Choke Coil) का शक्ति गुणांक (cos φ) लगभग कितना होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>लगभग शून्य (cos φ ≈ 0)</strong> — क्योंकि R ≈ 0 व φ ≈ 90° होता है (Bihar Board 1-Mark VVI!)।</div><br>
+            2) किस स्थिति में श्रेणी LCR परिपथ का शक्ति गुणांक अधिकतम (1) होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>अनुनाद (Resonance) की स्थिति में</strong> जब X_L = X_C ⇒ Z = R ⇒ cos φ = R/R = <strong>1</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡🔄 3D Power Factor / Wattless &amp; LC Oscillations Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p5m_pwr" onclick="setP5Mode('pwr')">⚡ Power &amp; Wattless</button>
+            <button class="sbtn" id="p5m_lc" onclick="setP5Mode('lc')">🔄 LC Oscillations Tank</button>
+            <button class="sbtn amber" id="p5PlayBtn" onclick="p5Play=!p5Play;this.textContent=p5Play?'⏸ Pause':'▶ Play'">⏸ Pause</button>
+          </div>
+          <canvas id="c7p5" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label id="p5A_lbl">कलांतर कोण φ (°)</label><input type="range" id="p5A" min="0" max="90" step="5" value="30" oninput="drawP5(0)"><span class="val-pill" id="p5AV">30°</span></div>
+          <div class="ctrl-row"><label id="p5B_lbl">धारा I_rms (A)</label><input type="range" id="p5B" min="1" max="10" step="1" value="5" oninput="drawP5(0)"><span class="val-pill" id="p5BV">5 A</span></div>
+          <div class="readout" id="p5Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>⚡ Power</strong> में φ को <strong>90°</strong> ले जाकर दिखाएँ कि शक्ति तरंग का + व − भाग बराबर होकर <strong>P_avg = 0 W (100% Wattless!)</strong> बन जाता है; फिर <strong>🔄 LC Oscillations</strong> में U_E ↔ U_B का झूला देखें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: TRANSFORMER (5-MARK MOST VVI!) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: ट्रांसफ़ॉर्मर (5-Mark)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: ट्रांसफ़ॉर्मर (Transformer — 5-Mark Most VVI!): सिद्धांत, प्रकार व 4 ऊर्जा हानियाँ</h2>
+        <div class="en-sub">Mutual Induction (AC Only!) • Step-Up vs Step-Down • Transformation Ratio V_s/V_p = N_s/N_p = I_p/I_s • 4 Energy Losses &amp; Remedies</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: V_s/V_p = N_s/N_p = I_p/I_s = k | केवल AC पर! | 4 हानियाँ: ताम्र, भँवर, शैथिल्य, फ्लक्स क्षरण</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="7.16 ट्रांसफ़ॉर्मर का सिद्धांत (अन्योन्य प्रेरण — केवल AC पर!), संरचना व ऊँचाई (Step-Up) बनाम अपचायी (Step-Down)" data-subtopic-id="c12_7_16">
+            <span class="box-tag">🔌 ट्रांसफ़ॉर्मर — सिद्धांत व प्रकार (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>सिद्धांत:</strong> यह <strong>अन्योन्य प्रेरण (Mutual Induction)</strong> के सिद्धांत पर कार्य करता है और <strong>केवल AC वोल्टता</strong> को बिना आवृत्ति (f) बदले बढ़ाता या घटाता है (DC पर फ्लक्स नियत ⇒ dΦ/dt = 0 ⇒ काम नहीं करता व कुंडली जल सकती है!)।</li>
+              <li><strong>दो प्रकार:</strong>
+                • <strong>ऊँचाई (Step-Up):</strong> N_s &gt; N_p ⇒ <strong>V_s &gt; V_p</strong> (और धारा घटती है: I_s &lt; I_p) — पावर स्टेशन से हाई-वोल्टेज भेजने हेतु।<br>
+                • <strong>अपचायी (Step-Down):</strong> N_s &lt; N_p ⇒ <strong>V_s &lt; V_p</strong> (और धारा बढ़ती है: I_s &gt; I_p) — मोहल्ले से घर में 220 V लाने व मोबाइल चार्जर में।</li>
+            </ul>
+            <div class="en-block"><strong>Transformer Principle:</strong> Works on mutual induction (AC only; frequency remains unchanged). Step-Up (N_s &gt; N_p) raises voltage and lowers current; Step-Down (N_s &lt; N_p) lowers voltage and raises current.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="7.17 परिणमन अनुपात (k = N_s/N_p = V_s/V_p = I_p/I_s), दक्षता (η = P_out/P_in) व उच्च-वोल्टता विद्युत संचरण" data-subtopic-id="c12_7_17">
+            <span class="box-tag">📐 परिणमन अनुपात, दक्षता व ऊर्जा संरक्षण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">V_s / V_p = N_s / N_p = I_p / I_s = k &nbsp;|&nbsp; दक्षता η = (V_s I_s) / (V_p I_p) × 100%</div>
+            <ul>
+              <li><strong>आदर्श ट्रांसफ़ॉर्मर (η = 100%):</strong> निर्गत शक्ति = निवेशी शक्ति ⇒ V_s I_s = V_p I_p ⇒ <strong>वोल्टेज बढ़ने पर धारा उसी अनुपात में घटती है</strong> (अतः ट्रांसफ़ॉर्मर ऊर्जा का निर्माण नहीं करता!)।</li>
+              <li><strong>उच्च-वोल्टता संचरण (132 kV / 400 kV):</strong> Step-Up द्वारा V बढ़ाने से तारों में धारा I = P/V बहुत कम हो जाती है ⇒ लाइन ऊष्मा हानि <strong>P_loss = I²R ∝ 1/V²</strong> हज़ारों गुना घट जाती है!</li>
+            </ul>
+            <div class="en-block"><strong>Transformation Ratio &amp; Efficiency:</strong> V_s/V_p = N_s/N_p = k. For an ideal transformer, V_sI_s = V_pI_p; real efficiency η = (V_sI_s)/(V_pI_p) ≈ 95–99%. High-voltage transmission slashes I²R cable losses.</div>
+          </div>
+
+          <div class="box" data-subtopic="7.18 ट्रांसफ़ॉर्मर की 4 प्रमुख ऊर्जा हानियाँ व उपाय: ताम्र, भँवर धारा (पटलित क्रोड), शैथिल्य (नर्म लोहा) व फ्लक्स क्षरण" data-subtopic-id="c12_7_18">
+            <span class="box-tag">🛡️ ट्रांसफ़ॉर्मर की 4 ऊर्जा हानियाँ व उपाय (Board 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>ऊर्जा हानि (Loss)</th><th>कारण</th><th>कम करने का उपाय (Remedy)</th></tr>
+              <tr><td><strong>1. ताम्र हानि (Copper)</strong></td><td>कुंडली प्रतिरोध में I²Rt ऊष्मा</td><td><strong>मोटे ताँबे के तार</strong> का उपयोग</td></tr>
+              <tr><td><strong>2. भँवर धारा (Eddy)</strong></td><td>क्रोड में प्रेरित भँवर धाराएँ</td><td><strong>पटलित क्रोड (Laminated Core)</strong></td></tr>
+              <tr><td><strong>3. शैथिल्य (Hysteresis)</strong></td><td>बार-बार चुंबकन–विचुंबकन</td><td><strong>नर्म लोहा (Soft Iron)</strong> क्रोड</td></tr>
+              <tr><td><strong>4. फ्लक्स क्षरण (Flux)</strong></td><td>प्राथमिक से पूरा फ्लक्स न जुड़ना</td><td>दोनों कुंडलियाँ <strong>एक के ऊपर एक</strong> लपेटना</td></tr>
+            </table>
+            <div class="en-block"><strong>4 Transformer Losses &amp; Remedies:</strong> (1) Copper loss → thick copper wire, (2) Eddy current loss → laminated core, (3) Hysteresis loss → soft iron core, (4) Flux leakage → concentric windings on closed core.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 6 Notes):</strong> ट्रांसफ़ॉर्मर का स्वच्छ चित्र, सिद्धांत, V_s/V_p = N_s/N_p = I_p/I_s की व्युत्पत्ति, तथा चारों ऊर्जा हानियाँ व उनके उपाय (Bihar Board 5-Mark #1 प्रश्न!)।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            1) ट्रांसफ़ॉर्मर में कौन-सी भौतिक राशि नहीं बदलती है — वोल्टता, धारा या आवृत्ति? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>आवृत्ति (Frequency f = 50 Hz)</strong> और आदर्श स्थिति में <strong>शक्ति (Power)</strong> नहीं बदलती!</div><br>
+            2) यदि Step-Up ट्रांसफ़ॉर्मर के प्राथमिक व द्वितीयक फेरों का अनुपात 1 : 10 हो तथा निवेशी 220 V हो, तो निर्गत वोल्टता कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">V_s = V_p × (N_s / N_p) = 220 × 10 = <strong>2200 V</strong> (और धारा 1/10 गुना हो जाएगी) ✅</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔌⚡ 3D Cutaway Step-Up / Step-Down Transformer Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" onclick="setP6Preset(200,800,220)">⬆️ Step-Up (4×)</button>
+            <button class="sbtn success" onclick="setP6Preset(800,200,220)">⬇️ Step-Down (¼×)</button>
+            <button class="sbtn danger" id="p6DcBtn" onclick="p6Dc=!p6Dc;playAcSfx(p6Dc?'buzz':'tick');this.textContent=p6Dc?'〰️ Back to AC':'⚠️ Test DC Supply!';drawP6(0)">⚠️ Test DC Supply!</button>
+          </div>
+          <canvas id="c7p6" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>प्राथमिक फेरे N_p</label><input type="range" id="p6Np" min="100" max="1000" step="100" value="200" oninput="drawP6(0)"><span class="val-pill" id="p6NpV">200</span></div>
+          <div class="ctrl-row"><label>द्वितीयक फेरे N_s</label><input type="range" id="p6Ns" min="100" max="1000" step="100" value="800" oninput="drawP6(0)"><span class="val-pill" id="p6NsV">800</span></div>
+          <div class="ctrl-row"><label>निवेशी V_p (V) / दक्षता η</label><input type="range" id="p6Vp" min="100" max="440" step="20" value="220" oninput="drawP6(0)"><span class="val-pill" id="p6VpV">220 V</span></div>
+          <div class="readout" id="p6Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>⚠️ Test DC Supply!</strong> दबाकर दिखाएँ कि DC जोड़ते ही फ्लक्स रुक जाता है, निर्गत <strong>V_s = 0 V</strong> हो जाता है और बैक-EMF न होने से प्राथमिक कॉइल लाल होकर जलने लगती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — प्रत्यावर्ती धारा (Board + NEET Booster)</h2>
+        <div class="en-sub">Master Formula Matrix • 6 Golden Board/NEET Traps • Rapid-Fire Viva Sheet</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. Master Formula Matrix</h3>
+          <ul>
+            <li><strong>औसत (अर्ध-चक्र):</strong> I_avg = 2I₀/π = 0.637 I₀ (पूर्ण = 0)</li>
+            <li><strong>RMS मान:</strong> I_rms = I₀/√2 = 0.707 I₀ | Form Factor = 1.11</li>
+            <li><strong>प्रतिघात (Ω):</strong> X_L = ωL = 2πfL | X_C = 1/(ωC)</li>
+            <li><strong>श्रेणी LCR प्रतिबाधा:</strong> Z = √(R² + (X_L − X_C)²)</li>
+            <li><strong>कलांतर कोण:</strong> tan φ = (X_L − X_C)/R | cos φ = R/Z</li>
+            <li><strong>अनुनाद आवृत्ति:</strong> ω₀ = 1/√(LC) | f₀ = 1/(2π√(LC))</li>
+            <li><strong>Q-Factor:</strong> Q = ω₀L/R = (1/R)√(L/C) = V_L/V_R</li>
+            <li><strong>औसत शक्ति:</strong> P_avg = V_rms I_rms cos φ = I_rms² R</li>
+            <li><strong>वाटहीन धारा:</strong> I_wattless = I_rms sin φ</li>
+            <li><strong>ट्रांसफ़ॉर्मर:</strong> V_s/V_p = N_s/N_p = I_p/I_s | η = P_out/P_in</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 2. 6 Golden Board &amp; NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (220 V AC ≠ 220 V Peak):</strong> 220 V घरेलू AC का शिखर मान <strong>311 V</strong> होता है!</li>
+            <li><strong>Trap 2 (DC का नियम):</strong> संधारित्र DC को <strong>रोकता</strong> है (X_C = ∞), जबकि प्रेरक DC को <strong>गुज़रने देता</strong> है (X_L = 0)!</li>
+            <li><strong>Trap 3 (LCR वोल्टेज योग):</strong> V_net ≠ V_R + V_L + V_C; सही सूत्र √(V_R² + (V_L − V_C)²) है!</li>
+            <li><strong>Trap 4 (अनुनाद व R):</strong> f₀ प्रतिरोध R से <strong>स्वतंत्र</strong> है, पर I_max व Q-Factor दोनों 1/R के अनुक्रमानुपाती हैं!</li>
+            <li><strong>Trap 5 (चोक कुंडली):</strong> शक्ति गुणांक cos φ ≈ 0 (वाटहीन धारा) ⇒ न्यूनतम ऊष्मा हानि।</li>
+            <li><strong>Trap 6 (ट्रांसफ़ॉर्मर):</strong> केवल AC पर चलता है, <strong>आवृत्ति (f) नहीं बदलता</strong>, और DC पर जल जाता है!</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 3. Rapid-Fire Viva &amp; 5-Mark Trio</h3>
+          <ul>
+            <li><strong>AC मीटर किस सिद्धांत पर?</strong> धारा के ऊष्मीय प्रभाव (Hot-Wire, ∝ I²) पर!</li>
+            <li><strong>X_L, X_C, Z का SI मात्रक?</strong> सभी का <strong>ओम (Ω)</strong>!</li>
+            <li><strong>Q-Factor की विमा?</strong> विमाहीन [M⁰L⁰T⁰]!</li>
+            <li><strong>पटलित क्रोड किस हानि हेतु?</strong> भँवर धारा (Eddy Current) हानि!</li>
+            <li><strong>नर्म लोहा क्रोड किस हानि हेतु?</strong> शैथिल्य (Hysteresis) हानि!</li>
+            <li><strong>1/√(LC) की विमा?</strong> आवृत्ति [T⁻¹] (NEET VVI!)।</li>
+          </ul>
+          <div class="tip-pill"><strong>🏆 5-Mark Board Trio:</strong> (1) ट्रांसफ़ॉर्मर सिद्धांत, चित्र व 4 ऊर्जा हानियाँ, (2) श्रेणी LCR परिपथ का Z, φ व अनुनाद, (3) AC का RMS मान I_rms = I₀/√2 व औसत शक्ति P = V_rms I_rms cos φ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + X_L vs X_C CROSSOVER LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals &amp; 3D X_L vs X_C Crossover Lab</h2>
+        <div class="en-sub">RMS/Peak • Pure L &amp; C Reactance • LCR Resonance &amp; Q-Factor • Voltage Paradox • Practical 90% Efficiency Transformer</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:#38bdf8;margin-bottom:6px">📊 3D Reactance Crossover Lab (X_L = 2πfL vs X_C = 1/2πfC)</h3>
+          <div class="ctrl-row"><label>आवृत्ति f (Hz)</label><input type="range" id="p8F" min="10" max="120" step="2" value="50" oninput="drawP8()"><span class="val-pill" id="p8FV">50 Hz</span></div>
+          <div class="ctrl-row"><label>प्रेरकत्व L (mH)</label><input type="range" id="p8L" min="50" max="400" step="25" value="200" oninput="drawP8()"><span class="val-pill" id="p8LV">200 mH</span></div>
+          <div class="ctrl-row"><label>धारिता C (μF)</label><input type="range" id="p8C" min="20" max="120" step="10" value="50" oninput="drawP8()"><span class="val-pill" id="p8CV">50 μF</span></div>
+          <div class="readout" id="p8Out" style="margin-top:6px"></div>
+        </div>
+        <canvas id="c7p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 7.1</span><br><strong>Q1:</strong> एक 100 Ω का प्रतिरोधक 220 V, 50 Hz AC आपूर्ति से जुड़ा है। (a) परिपथ में धारा का RMS मान तथा (b) एक पूरे चक्र में व्यय नेट शक्ति ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (a) I_rms = V_rms / R = 220 / 100 = <strong>2.20 A</strong> ✅<br>
+            (b) शुद्ध प्रतिरोध के लिए cos φ = 1 ⇒ P = V_rms · I_rms = 220 × 2.20 = <strong>484 W</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 7.2 — Board VVI</span><br><strong>Q2:</strong> (a) किसी AC आपूर्ति का शिखर मान 300 V है — RMS वोल्टता निकालें। (b) किसी AC परिपथ में धारा का RMS मान 10 A है — शिखर धारा I₀ ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (a) V_rms = V₀ / √2 = 300 / 1.414 ≈ <strong>212.1 V</strong> ✅<br>
+            (b) I₀ = I_rms × √2 = 10 × 1.414 = <strong>14.14 A</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 7.3 &amp; 7.4</span><br><strong>Q3:</strong> 220 V, 50 Hz स्रोत से अलग-अलग (a) 44 mH का प्रेरक तथा (b) 60 μF का संधारित्र जोड़ा गया है। दोनों में RMS धारा निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (a) X_L = 2πfL = 2 × 3.14 × 50 × 0.044 = 13.82 Ω ⇒ I_L = 220 / 13.82 = <strong>15.92 A</strong> ✅<br>
+            (b) X_C = 1 / (2π × 50 × 60 × 10⁻⁶) = 53.05 Ω ⇒ I_C = 220 / 53.05 = <strong>4.15 A</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 7.6 — NEET VVI</span><br><strong>Q4:</strong> एक श्रेणी LCR परिपथ में L = 2.0 H, C = 32 μF तथा R = 10 Ω है। अनुनादी कोणीय आवृत्ति (ω₀) तथा विशेषता गुणांक (Q-Factor) ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            ω₀ = 1 / √(LC) = 1 / √(2 × 32 × 10⁻⁶) = 1 / (8 × 10⁻³) = <strong>125 rad/s</strong> ✅<br>
+            Q = ω₀L / R = (125 × 2.0) / 10 = <strong>25</strong> (विमाहीन!) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 7.11 — Voltage Paradox</span><br><strong>Q5:</strong> L = 5.0 H, C = 80 μF, R = 40 Ω का श्रेणी LCR परिपथ 230 V चर-आवृत्ति स्रोत से जुड़ा है। अनुनाद पर ω₀, शिखर धारा I₀ तथा L के सिरों पर RMS वोल्टता V_L निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            ω₀ = 1 / √(5 × 80 × 10⁻⁶) = 1 / 0.02 = <strong>50 rad/s</strong> ✅<br>
+            I_rms = V/R = 230 / 40 = 5.75 A ⇒ I₀ = 5.75√2 = <strong>8.13 A</strong> ✅<br>
+            V_L = I_rms · ω₀L = 5.75 × (50 × 5) = <strong>1437.5 V</strong> (स्रोत 230 V से 6 गुना बड़ा, पर V_C = 1437.5 V इसे काट देता है!) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board + NEET VVI — Transformer</span><br><strong>Q6:</strong> एक अपचायी ट्रांसफ़ॉर्मर में N_p = 4000, N_s = 200 फेरे हैं। यदि निवेशी 2200 V, दक्षता η = 90% और निर्गत शक्ति 4400 W हो, तो निर्गत वोल्टता (V_s), I_s तथा प्राथमिक धारा (I_p) निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            V_s = V_p × (N_s/N_p) = 2200 × (200/4000) = <strong>110 V</strong> ✅<br>
+            I_s = P_out / V_s = 4400 / 110 = <strong>40 A</strong> ✅<br>
+            P_in = P_out / η = 4400 / 0.90 = 4888.9 W ⇒ I_p = 4888.9 / 2200 = <strong>2.22 A</strong> ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark प्रमाण व महत्वपूर्ण Viva Q&amp;A (Alternating Current)</h2>
+        <div class="en-sub">Transformer 5-Mark • Series LCR &amp; Resonance 5-Mark • RMS Derivation • AC Power • 220V AC vs DC Danger • Choke Coil</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI (#1)</span><br><strong>Q1:</strong> ट्रांसफ़ॉर्मर का सिद्धांत, संरचना व कार्यविधि लिखें। परिणमन अनुपात V_s/V_p = N_s/N_p सिद्ध करें तथा इसकी 4 ऊर्जा हानियाँ व कम करने के उपाय बताएँ।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>सिद्धांत:</strong> अन्योन्य प्रेरण (केवल AC पर)। प्राथमिक से बद्ध फ्लक्स Φ बदलने पर e_p = −N_p dΦ/dt तथा द्वितीयक में e_s = −N_s dΦ/dt ⇒ भाग देने पर <strong>V_s / V_p = N_s / N_p</strong>।<br>
+            <strong>4 हानियाँ व उपाय:</strong> (1) ताम्र हानि → मोटा ताँबा तार, (2) भँवर धारा → पटलित क्रोड, (3) शैथिल्य → नर्म लोहा क्रोड, (4) फ्लक्स क्षरण → संकेंद्रित वाइंडिंग ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI</span><br><strong>Q2:</strong> फेजर आरेख की सहायता से श्रेणीक्रम LCR परिपथ की प्रतिबाधा Z = √(R² + (X_L − X_C)²) व कलांतर tan φ का व्यंजक स्थापित करें तथा अनुनादी आवृत्ति f₀ निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            V_R (0°), V_L (+90°) व V_C (−90°) का सदिश योग: V² = V_R² + (V_L − V_C)² = I²[R² + (X_L − X_C)²] ⇒ <strong>Z = V/I = √(R² + (X_L − X_C)²)</strong> तथा <strong>tan φ = (X_L − X_C)/R</strong>।<br>
+            अनुनाद पर X_L = X_C ⇒ 2πf₀L = 1/(2πf₀C) ⇒ <strong>f₀ = 1/(2π√(LC))</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark VVI</span><br><strong>Q3:</strong> प्रत्यावर्ती धारा के वर्ग-माध्य-मूल (RMS) मान को परिभाषित करें तथा सिद्ध करें कि I_rms = I₀ / √2 ≈ 0.707 I₀ होता है।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            एक पूर्ण चक्र T में उत्पन्न ऊष्मा H = ∫₀ᵀ I²R dt = I₀²R ∫₀ᵀ sin²(ωt) dt = I₀²R (T/2)।<br>
+            परिभाषा से H = I_rms² R T ⇒ दोनों को बराबर करने पर I_rms² = I₀² / 2 ⇒ <strong>I_rms = I₀ / √2 ≈ 0.707 I₀</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">3-Mark Viva VVI</span><br><strong>Q4:</strong> समान वोल्टता की 220 V AC, 220 V DC की तुलना में अधिक ख़तरनाक क्यों होती है?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            220 V DC का मान सदैव स्थिर 220 V रहता है, जबकि 220 V AC उसका RMS मान है जिसका शिखर मान <strong>V₀ = 220√2 = ±311 V</strong> (अर्थात् कुल पीक-टू-पीक विभवांतर 622 V!) तक जाता है। साथ ही AC शरीर में संधारितीय प्रभाव से अधिक घातक झटका देती है ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board Viva VVI</span><br><strong>Q5:</strong> यदि किसी ट्रांसफ़ॉर्मर की प्राथमिक कुंडली को गलती से उच्च-वोल्टेज DC बैटरी से जोड़ दिया जाए तो क्या होगा?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            DC के लिए फ्लक्स स्थिर रहता है (dΦ/dt = 0) ⇒ द्वितीयक में <strong>निर्गत वोल्टता V_s = 0</strong> होगी। साथ ही प्राथमिक कुंडली में कोई विरोधी बैक-EMF नहीं बनेगा और मोटे ताँबे के तार का प्रतिरोध बहुत कम होने से अत्यधिक धारा बहकर <strong>प्राथमिक कुंडली जल जाएगी!</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 3-Mark</span><br><strong>Q6:</strong> AC परिपथ में वाटहीन धारा तथा चोक कुंडली से क्या समझते हैं? ट्यूबलाइट में साधारण प्रतिरोधक के स्थान पर चोक कुंडली क्यों लगाते हैं?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            जब φ = 90° (शुद्ध L या C) हो, तो धारा बहने पर भी P_avg = V_rms I_rms cos 90° = 0 होता है — इसे वाटहीन धारा कहते हैं। चोक कुंडली (उच्च L, नगण्य R) का शक्ति गुणांक cos φ ≈ 0 होने से यह बिना बिजली ऊष्मा में बर्बाद किए धारा नियंत्रित करती है ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ स्मार्ट क्विज़ (Alternating Current)</h2>
+        <div class="en-sub">Poll Mode + Countdown Timer Supported • Live Stars Ready</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3></div>
+    <div class="slide-body">
+      <div id="c12Ch7Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch7_ac_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  let acAudio = null;
+  function playAcSfx(type) {
+    try {
+      if (!acAudio) acAudio = new (window.AudioContext || window.webkitAudioContext)();
+      if (acAudio.state === 'suspended') acAudio.resume();
+      const o = acAudio.createOscillator(), g = acAudio.createGain();
+      o.connect(g); g.connect(acAudio.destination);
+      const now = acAudio.currentTime;
+      if (type === 'buzz') {
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(140, now);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        o.start(now); o.stop(now + 0.25);
+      } else if (type === 'chime') {
+        o.type = 'sine'; o.frequency.setValueAtTime(784, now); o.frequency.setValueAtTime(1046, now + 0.08);
+        g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.start(now); o.stop(now + 0.24);
+      } else {
+        o.type = 'triangle'; o.frequency.setValueAtTime(620, now);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        o.start(now); o.stop(now + 0.06);
+      }
+    } catch (e) {}
+  }
+
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 500, h = parseInt(c.getAttribute('height') || '255', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.3) {
+    if (Math.hypot(x2 - x1, y2 - y1) < 3) return;
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 8;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== SIM 1: AC OSCILLOSCOPE (PEAK vs RMS vs AVG) =====================
+  let p1Play = true, p1ShowLines = true, p1Ph = 0;
+  function setP1Preset(v, f) {
+    document.getElementById('p1V').value = v;
+    document.getElementById('p1F').value = f;
+    playAcSfx('tick'); drawP1(0);
+  }
+  function drawP1(dt) {
+    const p = prepCv('c7p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const vrms = parseFloat(document.getElementById('p1V').value);
+    const f = parseFloat(document.getElementById('p1F').value);
+    document.getElementById('p1VV').textContent = vrms + ' V';
+    document.getElementById('p1FV').textContent = f + ' Hz';
+    document.getElementById('p1HeatBtn').textContent = p1ShowLines ? '📊 Lines: ON' : '📊 Lines: OFF';
+    if (p1Play && dt > 0) p1Ph += dt * (f / 25) * 2.2;
+
+    const v0 = vrms * Math.SQRT2, vavg = 2 * v0 / Math.PI;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    const x0 = 42, gw = w - 62, cy = h * 0.52, maxAmp = h * 0.38;
+    const amp = (v0 / 430) * maxAmp;
+
+    // Grid & Axes
+    drawArrow(ctx, x0, cy, x0 + gw, cy, '#64748b', 1.4);
+    drawArrow(ctx, x0, h - 18, x0, 18, '#64748b', 1.4);
+
+    if (p1ShowLines) {
+      const yPeak = cy - amp, yRms = cy - amp * 0.7071, yAvg = cy - amp * 0.6366;
+      const drawRef = (y, col, lbl) => {
+        ctx.save(); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + gw, y); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'right';
+        ctx.fillText(lbl, x0 + gw - 4, y - 3); ctx.restore();
+      };
+      drawRef(yPeak, '#fb7185', `Peak V₀ = +${v0.toFixed(1)} V`);
+      drawRef(yRms, '#34d399', `RMS = ${vrms} V (0.707 V₀)`);
+      drawRef(yAvg, '#fbbf24', `Half-Avg = ${vavg.toFixed(1)} V`);
+      drawRef(cy + amp, '#fb7185', `−V₀ = −${v0.toFixed(1)} V`);
+    }
+
+    // Glowing AC Sine Wave
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+    const cycles = 1.6 + (f / 80);
+    for (let i = 0; i <= 180; i++) {
+      const sx = x0 + (i / 180) * gw;
+      const sy = cy - amp * Math.sin((i / 180) * Math.PI * 2 * cycles - p1Ph);
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'left';
+    ctx.fillText(`V(t) = ${v0.toFixed(0)} sin(${Math.round(2 * f)}πt)  |  ${2 * f} reversals/sec`, x0 + 6, 20);
+
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>शिखर मान V₀</span><b style="color:#fb7185">${v0.toFixed(1)} V</b></div>
+       <div class="readout-item"><span>RMS मान V_rms</span><b style="color:#34d399">${vrms.toFixed(1)} V</b></div>
+       <div class="readout-item"><span>अर्ध-चक्र औसत</span><b style="color:#fbbf24">${vavg.toFixed(1)} V</b></div>`;
+  }
+
+  // ===================== SIM 2: ROTATING PHASOR & PURE R/L/C WAVE STUDIO =====================
+  let p2Elem = 'R', p2DcTest = false, p2Ang = 0.6;
+  function setP2Elem(el) {
+    p2Elem = el;
+    ['R', 'L', 'C'].forEach(k => document.getElementById('p2m_' + k).classList.toggle('primary', k === el));
+    playAcSfx('tick'); drawP2(0);
+  }
+  function drawP2(dt) {
+    const p = prepCv('c7p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = p2DcTest ? 0 : parseFloat(document.getElementById('p2F').value);
+    const spd = parseFloat(document.getElementById('p2Spd').value);
+    document.getElementById('p2FV').textContent = p2DcTest ? '0 Hz (DC)' : (f + ' Hz');
+    if (dt > 0 && !p2DcTest) p2Ang = (p2Ang + dt * 1.9 * spd) % (Math.PI * 2);
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    const R = 50, L = 0.16, C = 64e-6;
+    const wRad = 2 * Math.PI * f;
+    let react = R, phi = 0, label = 'Pure R: V & I In-Phase (φ = 0°)';
+    if (p2Elem === 'L') { react = wRad * L; phi = -Math.PI / 2; label = 'Pure L: V leads I by 90° (ELI)'; }
+    if (p2Elem === 'C') { react = f === 0 ? Infinity : 1 / (wRad * C); phi = Math.PI / 2; label = 'Pure C: I leads V by 90° (ICE)'; }
+    const Irms = react === 0 ? 99 : (isFinite(react) ? 220 / react : 0);
+
+    // Left: Rotating Phasor Circle
+    const cx = w * 0.24, cy = h * 0.54, rad = 64;
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+    drawArrow(ctx, cx - rad - 10, cy, cx + rad + 12, cy, '#475569', 1.2);
+    drawArrow(ctx, cx, cy + rad + 10, cx, cy - rad - 12, '#475569', 1.2);
+
+    const vAng = p2DcTest ? 0 : p2Ang;
+    const iAng = vAng + phi;
+    drawArrow(ctx, cx, cy, cx + rad * Math.cos(vAng), cy - rad * Math.sin(vAng), '#fb7185', 3.2);
+    if (!p2DcTest || p2Elem !== 'C') {
+      const iLen = p2DcTest && p2Elem === 'L' ? rad * 0.95 : rad * 0.72;
+      drawArrow(ctx, cx, cy, cx + iLen * Math.cos(iAng), cy - iLen * Math.sin(iAng), '#38bdf8', 3.2);
+    }
+    ctx.fillStyle = '#fb7185'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('V', cx + (rad + 14) * Math.cos(vAng), cy - (rad + 14) * Math.sin(vAng));
+    if (!p2DcTest || p2Elem !== 'C') {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('I', cx + (rad * 0.85) * Math.cos(iAng), cy - (rad * 0.85) * Math.sin(iAng));
+    }
+
+    // Right: Synced Waveforms (or DC Test Status)
+    const gx = w * 0.48, gw = w * 0.48, gy = cy, gh = 64;
+    drawArrow(ctx, gx, gy, gx + gw, gy, '#64748b', 1.3);
+    drawArrow(ctx, gx, gy + gh + 10, gx, gy - gh - 12, '#64748b', 1.3);
+    if (p2DcTest) {
+      ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(gx, gy - 42); ctx.lineTo(gx + gw, gy - 42); ctx.stroke();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      const yI = p2Elem === 'C' ? gy : (p2Elem === 'L' ? gy - 54 : gy - 26);
+      ctx.beginPath(); ctx.moveTo(gx, yI); ctx.lineTo(gx + gw, yI); ctx.stroke();
+      ctx.fillStyle = p2Elem === 'C' ? '#fb7185' : '#34d399';
+      ctx.font = 'bold 13px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(p2Elem === 'C' ? '🚫 DC BLOCKED! (X_C = ∞, I = 0)' : (p2Elem === 'L' ? '✅ DC PASSES FREELY! (X_L = 0)' : '✅ Steady DC I = V/R'), gx + gw * 0.5, gy + 36);
+    } else {
+      const plotW = (phShift, col, amp) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const a = (i / 120) * Math.PI * 2;
+          const sx = gx + (i / 120) * gw, sy = gy - amp * Math.sin(a + phShift);
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      };
+      plotW(0, '#fb7185', gh);
+      plotW(phi, '#38bdf8', gh * 0.72);
+      const px = gx + (p2Ang / (Math.PI * 2)) * gw;
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(px, gy - gh * Math.sin(p2Ang), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(px, gy - gh * 0.72 * Math.sin(p2Ang + phi), 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(label, w * 0.5, 22);
+
+    document.getElementById('p2Out').innerHTML =
+      `<div class="readout-item"><span>प्रतिघात</span><b>${isFinite(react) ? react.toFixed(1) + ' Ω' : '∞ (Block!)'}</b></div>
+       <div class="readout-item"><span>कलांतर φ</span><b style="color:#fbbf24">${p2Elem === 'R' ? '0°' : (p2Elem === 'L' ? '+90° (V आगे)' : '−90° (I आगे)')}</b></div>
+       <div class="readout-item"><span>धारा I (220V)</span><b style="color:#34d399">${react === 0 ? 'MAX (Short!)' : Irms.toFixed(2) + ' A'}</b></div>`;
+  }
+
+  // ===================== SIM 3: SERIES LCR PHASOR & IMPEDANCE TRIANGLE =====================
+  function setP3Preset(r, xl, xc) {
+    document.getElementById('p3R').value = r;
+    document.getElementById('p3XL').value = xl;
+    document.getElementById('p3XC').value = xc;
+    playAcSfx(xl === xc ? 'chime' : 'tick'); drawP3();
+  }
+  function drawP3() {
+    const p = prepCv('c7p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const R = parseFloat(document.getElementById('p3R').value);
+    const XL = parseFloat(document.getElementById('p3XL').value);
+    const XC = parseFloat(document.getElementById('p3XC').value);
+    document.getElementById('p3RV').textContent = R + ' Ω';
+    document.getElementById('p3XLV').textContent = XL + ' Ω';
+    document.getElementById('p3XCV').textContent = XC + ' Ω';
+
+    const Xnet = XL - XC;
+    const Z = Math.hypot(R, Xnet);
+    const phiDeg = Math.atan2(Xnet, R) * 180 / Math.PI;
+    const Vsrc = 200, I = Vsrc / Z;
+    const VR = I * R, VL = I * XL, VC = I * XC;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Left Half: Voltage Phasor Diagram (V_R, V_L, V_C, V_net)
+    const ox = w * 0.22, oy = h * 0.54, sc = 0.78;
+    drawArrow(ctx, ox, oy, ox + R * sc + 16, oy, '#38bdf8', 3); // V_R
+    drawArrow(ctx, ox, oy, ox, oy - XL * sc, '#fb7185', 2.8); // V_L
+    drawArrow(ctx, ox, oy, ox, oy + XC * sc, '#34d399', 2.8); // V_C
+    drawArrow(ctx, ox, oy, ox + R * sc + 16, oy - Xnet * sc, '#fbbf24', 3.4); // V_net
+
+    ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#38bdf8'; ctx.fillText(`V_R = ${VR.toFixed(0)}V`, ox + R * sc + 20, oy + 4);
+    ctx.fillStyle = '#fb7185'; ctx.fillText(`V_L = ${VL.toFixed(0)}V`, ox + 6, oy - XL * sc + 6);
+    ctx.fillStyle = '#34d399'; ctx.fillText(`V_C = ${VC.toFixed(0)}V`, ox + 6, oy + XC * sc);
+    ctx.fillStyle = '#fbbf24'; ctx.fillText(`V = ${Vsrc}V`, ox + (R * sc + 16) * 0.52, oy - Xnet * sc * 0.55 - 8);
+
+    // Right Half: Impedance Triangle
+    const tx = w * 0.56, ty = h * 0.62, tsc = 1.05;
+    const bx = tx + R * tsc, by = ty - Xnet * tsc;
+    ctx.fillStyle = 'rgba(56,189,248,0.12)';
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, ty); ctx.lineTo(bx, by); ctx.closePath(); ctx.fill();
+    drawArrow(ctx, tx, ty, bx, ty, '#38bdf8', 3);
+    drawArrow(ctx, bx, ty, bx, by, '#c084fc', 3);
+    drawArrow(ctx, tx, ty, bx, by, '#fbbf24', 3.4);
+
+    ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'center';
+    ctx.fillText(`R = ${R} Ω`, (tx + bx) / 2, ty + 16);
+    ctx.fillStyle = '#c084fc'; ctx.fillText(`X_L−X_C = ${Xnet} Ω`, bx + 44, (ty + by) / 2);
+    ctx.fillStyle = '#fbbf24'; ctx.fillText(`Z = ${Z.toFixed(1)} Ω`, (tx + bx) / 2 - 22, (ty + by) / 2 - 10);
+
+    const status = Math.abs(Xnet) < 1 ? '🎯 RESONANCE! (Z = R Min, φ = 0°)' : (Xnet > 0 ? 'Inductive (V leads I)' : 'Capacitive (I leads V)');
+    ctx.fillStyle = Math.abs(Xnet) < 1 ? '#34d399' : '#fde047';
+    ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.fillText(status, w * 0.5, 22);
+
+    document.getElementById('p3Out').innerHTML =
+      `<div class="readout-item"><span>प्रतिबाधा Z</span><b>${Z.toFixed(1)} Ω</b></div>
+       <div class="readout-item"><span>कलांतर φ</span><b style="color:#fbbf24">${phiDeg >= 0 ? '+' : ''}${phiDeg.toFixed(1)}°</b></div>
+       <div class="readout-item"><span>योग V_R+V_L+V_C</span><b style="color:#fb7185">${(VR + VL + VC).toFixed(0)}V &gt; ${Vsrc}V!</b></div>`;
+  }
+
+  // ===================== SIM 4: RADIO TUNER & LIVE RESONANCE CURVE =====================
+  function setP4R(r) { document.getElementById('p4R').value = r; playAcSfx('tick'); drawP4(); }
+  function autoTuneP4() {
+    const C = parseFloat(document.getElementById('p4C').value) * 1e-6, L = 0.2;
+    const f0 = Math.round(1 / (2 * Math.PI * Math.sqrt(L * C)));
+    document.getElementById('p4F').value = Math.max(10, Math.min(120, f0));
+    playAcSfx('chime'); drawP4();
+  }
+  function drawP4() {
+    const p = prepCv('c7p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = parseFloat(document.getElementById('p4F').value);
+    const R = parseFloat(document.getElementById('p4R').value);
+    const Cuf = parseFloat(document.getElementById('p4C').value);
+    document.getElementById('p4FV').textContent = f + ' Hz';
+    document.getElementById('p4RV').textContent = R + ' Ω';
+    document.getElementById('p4CV').textContent = Cuf + ' μF';
+
+    const L = 0.2, C = Cuf * 1e-6, V = 100;
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
+    const Q = (1 / R) * Math.sqrt(L / C);
+    const Iat = (freq) => {
+      const wR = 2 * Math.PI * freq;
+      return V / Math.hypot(R, wR * L - 1 / (wR * C));
+    };
+    const Imax = V / R, Icur = Iat(f);
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const x0 = 44, y0 = h - 32, gw = w - 66, gh = h - 62;
+    drawArrow(ctx, x0, y0, x0 + gw + 8, y0, '#64748b', 1.4);
+    drawArrow(ctx, x0, y0, x0, y0 - gh - 10, '#64748b', 1.4);
+
+    // Reference Broad curve (R=50) vs Active curve
+    const plotCurve = (rVal, col, lw) => {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const ff = 10 + (i / 140) * 110;
+        const wR = 2 * Math.PI * ff;
+        const ii = V / Math.hypot(rVal, wR * L - 1 / (wR * C));
+        const sx = x0 + (i / 140) * gw, sy = y0 - Math.min(1, ii / 10) * gh;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+    };
+    plotCurve(50, 'rgba(251,146,60,0.45)', 1.8);
+    plotCurve(R, '#38bdf8', 3);
+
+    // f0 dashed line
+    const fx0 = x0 + ((f0 - 10) / 110) * gw;
+    ctx.save(); ctx.strokeStyle = '#34d399'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(fx0, y0); ctx.lineTo(fx0, y0 - gh); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(`f₀ = ${f0.toFixed(1)} Hz`, fx0, y0 + 16);
+
+    // Current tuned dot
+    const curX = x0 + ((f - 10) / 110) * gw, curY = y0 - Math.min(1, Icur / 10) * gh;
+    ctx.fillStyle = Math.abs(f - f0) < 2.5 ? '#34d399' : '#fbbf24';
+    ctx.beginPath(); ctx.arc(curX, curY, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillText(Math.abs(f - f0) < 2.5 ? '📻🎯 RESONANCE LOCKED! (Maximum Signal!)' : 'आवृत्ति f को f₀ पर लाकर अनुनाद शिखर देखें', w * 0.52, 20);
+
+    document.getElementById('p4Out').innerHTML =
+      `<div class="readout-item"><span>अनुनादी f₀</span><b style="color:#34d399">${f0.toFixed(1)} Hz</b></div>
+       <div class="readout-item"><span>धारा I(f)</span><b>${Icur.toFixed(2)} A</b></div>
+       <div class="readout-item"><span>Q-Factor</span><b style="color:#fbbf24">${Q.toFixed(2)}</b></div>`;
+  }
+
+  // ===================== SIM 5: POWER FACTOR / WATTLESS & LC OSCILLATIONS =====================
+  let p5Mode = 'pwr', p5Play = true, p5Ph = 0;
+  function setP5Mode(m) {
+    p5Mode = m;
+    document.getElementById('p5m_pwr').classList.toggle('primary', m === 'pwr');
+    document.getElementById('p5m_lc').classList.toggle('primary', m === 'lc');
+    document.getElementById('p5A_lbl').textContent = m === 'pwr' ? 'कलांतर कोण φ (°)' : 'दोलन चाल';
+    document.getElementById('p5B_lbl').textContent = m === 'pwr' ? 'धारा I_rms (A)' : 'कुल ऊर्जा U₀ (J)';
+    playAcSfx('tick'); drawP5(0);
+  }
+  function drawP5(dt = 0) {
+    const p = prepCv('c7p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const valA = parseFloat(document.getElementById('p5A').value);
+    const valB = parseFloat(document.getElementById('p5B').value);
+    if (p5Play && dt > 0) p5Ph += dt * (p5Mode === 'lc' ? (0.8 + valA / 40) : 1.6);
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 'pwr') {
+      document.getElementById('p5AV').textContent = valA + '°';
+      document.getElementById('p5BV').textContent = valB + ' A';
+      const phi = valA * Math.PI / 180, V = 200;
+      const cosP = Math.cos(phi), sinP = Math.sin(phi);
+      const Pavg = V * valB * cosP, Iact = valB * cosP, Iwatt = valB * sinP;
+
+      // Left: Active vs Wattless vector decomposition
+      const ox = 36, oy = h * 0.72, len = 115;
+      drawArrow(ctx, ox, oy, ox + len + 18, oy, '#fb7185', 2.4); // V
+      drawArrow(ctx, ox, oy, ox + len * cosP, oy, '#34d399', 3.4); // I cos φ
+      drawArrow(ctx, ox + len * cosP, oy, ox + len * cosP, oy - len * sinP, '#c084fc', 3); // I sin φ
+      drawArrow(ctx, ox, oy, ox + len * cosP, oy - len * sinP, '#38bdf8', 3); // I
+      ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#34d399'; ctx.fillText(`I cosφ`, ox + 10, oy + 16);
+      ctx.fillStyle = '#c084fc'; ctx.fillText(`Wattless I sinφ`, ox + len * cosP + 6, oy - len * sinP * 0.5);
+
+      // Right: Instantaneous Power Wave p(t) = V₀I₀ sin(ωt) sin(ωt − φ)
+      const gx = w * 0.48, gw = w * 0.48, gy = h * 0.54, gh = 68;
+      drawArrow(ctx, gx, gy, gx + gw, gy, '#64748b', 1.4);
+      for (let i = 0; i < 120; i++) {
+        const t1 = (i / 120) * Math.PI * 2 + p5Ph;
+        const pv = Math.sin(t1) * Math.sin(t1 - phi);
+        const sx = gx + (i / 120) * gw;
+        ctx.fillStyle = pv >= 0 ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.55)';
+        ctx.fillRect(sx, pv >= 0 ? gy - pv * gh : gy, gw / 118, Math.abs(pv) * gh);
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(valA === 90 ? '⚡ φ = 90° ⇒ 100% WATTLESS (P_avg = 0 W!)' : `Instantaneous Power p(t) | cos φ = ${cosP.toFixed(2)}`, gx + gw * 0.5, 22);
+
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>शक्ति गुणांक cos φ</span><b>${cosP.toFixed(2)}</b></div>
+         <div class="readout-item"><span>औसत शक्ति P</span><b style="color:#34d399">${Pavg.toFixed(0)} W</b></div>
+         <div class="readout-item"><span>वाटहीन धारा</span><b style="color:#c084fc">${Iwatt.toFixed(2)} A</b></div>`;
+    } else {
+      document.getElementById('p5AV').textContent = (0.5 + valA / 60).toFixed(1) + 'x';
+      document.getElementById('p5BV').textContent = valB + ' J';
+      const ueFrac = Math.pow(Math.cos(p5Ph), 2), ubFrac = Math.pow(Math.sin(p5Ph), 2);
+      const qSign = Math.cos(p5Ph) >= 0 ? '+' : '−';
+
+      // Circuit Box: Capacitor on Left, Inductor on Right
+      const lx = w * 0.24, rx = w * 0.68, cy = h * 0.48;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      ctx.strokeRect(lx, cy - 42, rx - lx, 84);
+      // Capacitor plates
+      ctx.fillStyle = '#071124'; ctx.fillRect(lx - 18, cy - 16, 36, 32);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(lx - 22, cy - 14); ctx.lineTo(lx + 22, cy - 14);
+      ctx.moveTo(lx - 22, cy + 14); ctx.lineTo(lx + 22, cy + 14); ctx.stroke();
+      // Electric field glow inside C
+      ctx.fillStyle = `rgba(56,189,248,${ueFrac * 0.85})`;
+      ctx.fillRect(lx - 18, cy - 11, 36, 22);
+      // Inductor coil
+      ctx.fillStyle = '#071124'; ctx.fillRect(rx - 14, cy - 30, 28, 60);
+      for (let i = 0; i < 5; i++) {
+        ctx.strokeStyle = `rgba(245,158,11,${0.35 + ubFrac * 0.65})`; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(rx, cy - 22 + i * 11, 11, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      }
+      // Energy Bars below
+      const bx = w * 0.16, bw = w * 0.68, by = h - 38;
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx, by, bw * ueFrac, 16);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(bx + bw * ueFrac, by, bw * ubFrac, 16);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, by, bw, 16);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`LC Oscillations: Electric U_E (${Math.round(ueFrac*100)}%) ⇄ Magnetic U_B (${Math.round(ubFrac*100)}%) | Top Plate: ${qSign}`, w * 0.5, 22);
+
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>विद्युत ऊर्जा U_E</span><b style="color:#38bdf8">${(valB * ueFrac).toFixed(2)} J</b></div>
+         <div class="readout-item"><span>चुंबकीय ऊर्जा U_B</span><b style="color:#f59e0b">${(valB * ubFrac).toFixed(2)} J</b></div>
+         <div class="readout-item"><span>कुल U_E + U_B</span><b style="color:#34d399">${valB.toFixed(1)} J (नियत!)</b></div>`;
+    }
+  }
+
+  // ===================== SIM 6: 3D STEP-UP / STEP-DOWN TRANSFORMER =====================
+  let p6Dc = false, p6Ph = 0;
+  function setP6Preset(np, ns, vp) {
+    p6Dc = false;
+    document.getElementById('p6DcBtn').textContent = '⚠️ Test DC Supply!';
+    document.getElementById('p6Np').value = np;
+    document.getElementById('p6Ns').value = ns;
+    document.getElementById('p6Vp').value = vp;
+    playAcSfx('tick'); drawP6(0);
+  }
+  function drawP6(dt = 0) {
+    const p = prepCv('c7p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const Np = parseFloat(document.getElementById('p6Np').value);
+    const Ns = parseFloat(document.getElementById('p6Ns').value);
+    const Vp = parseFloat(document.getElementById('p6Vp').value);
+    document.getElementById('p6NpV').textContent = Np;
+    document.getElementById('p6NsV').textContent = Ns;
+    document.getElementById('p6VpV').textContent = Vp + ' V';
+
+    if (dt > 0 && !p6Dc) p6Ph += dt * 3.5;
+
+    const k = Ns / Np;
+    const Vs = p6Dc ? 0 : Vp * k;
+    const Ip = p6Dc ? 50 : 4.0;
+    const Is = p6Dc ? 0 : Ip / k;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Laminated Soft-Iron Square Core
+    const cx = w * 0.5, cy = h * 0.52, cw = 180, ch = 128;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 22;
+    ctx.strokeRect(cx - cw / 2, cy - ch / 2, cw, ch);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(cx - cw / 2 - 11, cy - ch / 2 - 11, cw + 22, ch + 22);
+    ctx.strokeRect(cx - cw / 2 + 11, cy - ch / 2 + 11, cw - 22, ch - 22);
+
+    // Glowing Flux Loops inside core (stops on DC!)
+    if (!p6Dc) {
+      ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+      ctx.setLineDash([12, 10]); ctx.lineDashOffset = -p6Ph * 24;
+      ctx.strokeRect(cx - cw / 2, cy - ch / 2, cw, ch); ctx.restore();
+    }
+
+    // Primary Coil (Left Limb)
+    const pTurns = Math.max(4, Math.min(11, Math.round(Np / 90)));
+    for (let i = 0; i < pTurns; i++) {
+      const yy = cy - 42 + (i / Math.max(1, pTurns - 1)) * 84;
+      ctx.strokeStyle = p6Dc ? '#ef4444' : '#f59e0b'; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(cx - cw / 2 - 17, yy); ctx.lineTo(cx - cw / 2 + 17, yy); ctx.stroke();
+    }
+    // Secondary Coil (Right Limb)
+    const sTurns = Math.max(4, Math.min(11, Math.round(Ns / 90)));
+    for (let i = 0; i < sTurns; i++) {
+      const yy = cy - 42 + (i / Math.max(1, sTurns - 1)) * 84;
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(cx + cw / 2 - 17, yy); ctx.lineTo(cx + cw / 2 + 17, yy); ctx.stroke();
+    }
+
+    ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillStyle = p6Dc ? '#ef4444' : '#38bdf8';
+    ctx.fillText(p6Dc ? '🔥 DC OVERHEAT!' : `Input: ${Vp} V AC`, cx - cw / 2 - 68, cy - 8);
+    ctx.fillText(`N_p = ${Np}`, cx - cw / 2 - 68, cy + 12);
+
+    ctx.fillStyle = p6Dc ? '#94a3b8' : '#34d399';
+    ctx.fillText(`Output: ${Vs.toFixed(0)} V`, cx + cw / 2 + 68, cy - 8);
+    ctx.fillText(`N_s = ${Ns}`, cx + cw / 2 + 68, cy + 12);
+
+    const modeTxt = p6Dc ? '⚠️ DC पर dΦ/dt = 0 ⇒ V_s = 0 V (कॉइल जल जाएगी!)' :
+      (Ns > Np ? `⬆️ STEP-UP TRANSFORMER (k = ${k.toFixed(2)} > 1)` : (Ns < Np ? `⬇️ STEP-DOWN TRANSFORMER (k = ${k.toFixed(2)} < 1)` : '⚖️ Isolation Transformer (k = 1)'));
+    ctx.fillStyle = p6Dc ? '#f87171' : '#fde047';
+    ctx.fillText(modeTxt, cx, 24);
+
+    document.getElementById('p6Out').innerHTML =
+      `<div class="readout-item"><span>निर्गत V_s</span><b style="color:${p6Dc?'#f87171':'#34d399'}">${Vs.toFixed(0)} V</b></div>
+       <div class="readout-item"><span>अनुपात k = N_s/N_p</span><b>${k.toFixed(2)}</b></div>
+       <div class="readout-item"><span>धारा I_p → I_s</span><b>${p6Dc ? '🔥 SHORT!' : `${Ip.toFixed(1)}A → ${Is.toFixed(2)}A`}</b></div>`;
+  }
+
+  // ===================== SIM 8: X_L vs X_C CROSSOVER LAB =====================
+  function drawP8() {
+    const p = prepCv('c7p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = parseFloat(document.getElementById('p8F').value);
+    const L = parseFloat(document.getElementById('p8L').value) * 1e-3;
+    const C = parseFloat(document.getElementById('p8C').value) * 1e-6;
+    document.getElementById('p8FV').textContent = f + ' Hz';
+    document.getElementById('p8LV').textContent = Math.round(L * 1000) + ' mH';
+    document.getElementById('p8CV').textContent = Math.round(C * 1e6) + ' μF';
+
+    const XL = 2 * Math.PI * f * L, XC = 1 / (2 * Math.PI * f * C);
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const x0 = 40, y0 = h - 26, gw = w - 60, gh = h - 50, maxY = 180;
+    drawArrow(ctx, x0, y0, x0 + gw, y0, '#64748b', 1.3);
+    drawArrow(ctx, x0, y0, x0, y0 - gh, '#64748b', 1.3);
+
+    // Plot X_L line
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const ff = 10 + (i / 100) * 110;
+      const y = y0 - Math.min(1, (2 * Math.PI * ff * L) / maxY) * gh;
+      if (i === 0) ctx.moveTo(x0 + (i / 100) * gw, y); else ctx.lineTo(x0 + (i / 100) * gw, y);
+    }
+    ctx.stroke();
+
+    // Plot X_C hyperbola
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const ff = 10 + (i / 100) * 110;
+      const y = y0 - Math.min(1, (1 / (2 * Math.PI * ff * C)) / maxY) * gh;
+      if (i === 0) ctx.moveTo(x0 + (i / 100) * gw, y); else ctx.lineTo(x0 + (i / 100) * gw, y);
+    }
+    ctx.stroke();
+
+    // Mark current f
+    const cx = x0 + ((f - 10) / 110) * gw;
+    ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(cx, y0); ctx.lineTo(cx, y0 - gh); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(`Crossover Resonance f₀ = ${f0.toFixed(1)} Hz  |  ${XL > XC ? 'Inductive (X_L > X_C)' : (XC > XL ? 'Capacitive (X_C > X_L)' : 'Resonance!')}`, w * 0.5, 18);
+
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>X_L = 2πfL</span><b style="color:#fb7185">${XL.toFixed(1)} Ω</b></div>
+       <div class="readout-item"><span>X_C = 1/2πfC</span><b style="color:#38bdf8">${XC.toFixed(1)} Ω</b></div>
+       <div class="readout-item"><span>अनुनाद f₀</span><b style="color:#34d399">${f0.toFixed(1)} Hz</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0) drawP1(dt);
+    if (cs === 1) drawP2(dt);
+    if (cs === 4) drawP5(dt);
+    if (cs === 5) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch7QuizData = [
+    { q: "प्रत्यावर्ती धारा के शिखर मान (I₀) तथा वर्ग-माध्य-मूल मान (I_rms) में सही संबंध है: [Bihar Board Most VVI]", opts: ["I_rms = √2 I₀", "I_rms = I₀ / √2", "I_rms = I₀ / 2", "I_rms = 2 I₀ / π"], ans: 1, exp: "I_rms = I₀ / √2 ≈ 0.707 I₀ होता है।" },
+    { q: "घरों में प्रयुक्त 220 V प्रत्यावर्ती धारा (AC) का शिखर (Peak) मान होता है: [Bihar Board Most VVI]", opts: ["220 V", "110 V", "311 V", "440 V"], ans: 2, exp: "V₀ = V_rms × √2 = 220 × 1.414 ≈ 311 V!" },
+    { q: "प्रेरणिक प्रतिघात (X_L) तथा धारितीय प्रतिघात (X_C) का SI मात्रक होता है: [Bihar Board VVI]", opts: ["हेनरी (H)", "फैरड (F)", "ओम (Ω)", "हर्ट्ज़ (Hz)"], ans: 2, exp: "प्रतिघात (X_L, X_C) और प्रतिबाधा (Z) सभी धारा का विरोध करते हैं, अतः मात्रक ओम (Ω) है।" },
+    { q: "एक शुद्ध संधारित्र (Pure Capacitor) दिष्ट धारा (DC) के लिए कैसा व्यवहार करता है? [Board/NEET VVI]", opts: ["शून्य प्रतिरोध (X_C = 0)", "अनंत प्रतिघात (DC को रोक देता है)", "धारा को दोगुना करता है", "अनुनाद उत्पन्न करता है"], ans: 1, exp: "DC के लिए f = 0 ⇒ X_C = 1/(2πfC) = ∞ — संधारित्र DC को पूरी तरह रोक देता है!" },
+    { q: "श्रेणीक्रम LCR परिपथ की प्रतिबाधा (Z) होती है: [Bihar Board Most VVI]", opts: ["R + ωL + 1/ωC", "√(R² + (ωL − 1/ωC)²)", "√(R² + ω²L²)", "R² + (ωL − 1/ωC)²"], ans: 1, exp: "फेजर योग से Z = √(R² + (X_L − X_C)²) = √(R² + (ωL − 1/ωC)²) मिलता है।" },
+    { q: "L–C–R श्रेणी परिपथ में अनुनाद की स्थिति में शक्ति गुणांक (cos φ) का मान होता है: [Bihar Board Most VVI]", opts: ["0", "0.5", "1", "∞"], ans: 2, exp: "अनुनाद पर X_L = X_C ⇒ φ = 0° ⇒ cos 0° = 1 (अधिकतम शक्ति गुणांक)!" },
+    { q: "एक शुद्ध प्रेरकत्व (L) या शुद्ध संधारित्र (C) वाले AC परिपथ में एक पूर्ण चक्र में औसत शक्ति व्यय होता है: [Board VVI]", opts: ["V_rms I_rms", "½ V₀ I₀", "शून्य (0 W)", "I² X_L"], ans: 2, exp: "शुद्ध L या C में φ = 90° ⇒ P_avg = V_rms I_rms cos 90° = 0 (वाटहीन धारा)!" },
+    { q: "राशि 1 / √(LC) की विमा (Dimension) किसके समान होती है? [NEET VVI]", opts: ["समय [T]", "आवृत्ति [T⁻¹]", "प्रतिरोध [ML²T⁻³A⁻²]", "विमाहीन"], ans: 1, exp: "अनुनादी कोणीय आवृत्ति ω₀ = 1/√(LC) ⇒ विमा [T⁻¹] (आवृत्ति के समान)!" },
+    { q: "ऊँचाई (Step-Up) ट्रांसफ़ॉर्मर के लिए प्राथमिक फेरों (N_p) व द्वितीयक फेरों (N_s) में संबंध होता है: [Bihar Board VVI]", opts: ["N_s > N_p", "N_s < N_p", "N_s = N_p", "N_s = 0"], ans: 0, exp: "Step-Up ट्रांसफ़ॉर्मर वोल्टता बढ़ाता है, अतः N_s > N_p (और I_s < I_p) होता है।" },
+    { q: "ट्रांसफ़ॉर्मर किस भौतिक राशि को नहीं बदलता है? [Bihar Board Most VVI]", opts: ["वोल्टता (Voltage)", "धारा (Current)", "आवृत्ति (Frequency)", "प्रतिबाधा"], ans: 2, exp: "ट्रांसफ़ॉर्मर केवल AC वोल्टता व धारा बदलता है; स्रोत की आवृत्ति (50 Hz) अपरिवर्तित रहती है!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(drawP3, 40);
+    if (idx === 3) setTimeout(drawP4, 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3();
+  drawP4();
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch7Quiz', c12Ch7QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

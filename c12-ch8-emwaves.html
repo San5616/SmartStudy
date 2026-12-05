@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 8: विद्युत चुंबकीय तरंगें (Electromagnetic Waves) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.16), rgba(56,189,248,0.14));
+    border-left: 4px solid var(--purple); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--purple); background: rgba(168,85,247,0.14);
+    color: var(--purple); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(168,85,247,0.12); border-left: 3px solid var(--purple);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--purple);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.cyan { border-top-color: var(--cyan); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #a855f7; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 4px 6px; text-align: center;
+  }
+  .cmp-table th { background: rgba(168,85,247,0.16); color: var(--purple); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#c084fc">📡 विद्युत चुंबकीय तरंगें (EM Waves — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: DISPLACEMENT CURRENT & MAXWELL'S EQUATIONS ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: विस्थापन धारा व मैक्सवेल">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: विस्थापन धारा (Displacement Current), ऐम्पियर–मैक्सवेल नियम व मैक्सवेल समीकरण</h2>
+        <div class="en-sub">Inconsistency of Ampere's Law • Displacement Current I_d = ε₀ dΦ_E/dt • Ampere-Maxwell Law • Maxwell's 4 Equations</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: I_d = ε₀ (dΦ_E/dt) | ∮B⃗·dl⃗ = μ₀(I_c + ε₀ dΦ_E/dt) | I_c (तार में) = I_d (प्लेटों के बीच)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="8.1 ऐम्पियर परिपथीय नियम की असंगति (संधारित्र आवेशन विरोधाभास) तथा मैक्सवेल की विस्थापन धारा I_d = ε₀ dΦ_E/dt" data-subtopic-id="c12_8_1">
+            <span class="box-tag">⚡ विस्थापन धारा (Displacement Current — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">I_d = ε₀ · (dΦ_E / dt) &nbsp;|&nbsp; SI मात्रक: ऐम्पियर (A)</div>
+            <ul>
+              <li><strong>ऐम्पियर नियम की असंगति:</strong> आवेशित होते संधारित्र के बाहर तार पर बंद लूप लें तो चालन धारा I_c मिलती है (∮B⃗·dl⃗ = μ₀I_c), पर उसी लूप को फुलाकर प्लेटों के बीच के खाली स्थान से गुज़ारें तो कोई तार/चालन धारा नहीं होती (I_c = 0) — फिर भी वहाँ ठीक वही चुंबकीय क्षेत्र B मौजूद होता है!</li>
+              <li><strong>मैक्सवेल का समाधान (1864):</strong> संधारित्र की प्लेटों के बीच <strong>समय के साथ बदलता हुआ विद्युत फ्लक्स (dΦ_E/dt)</strong> एक समतुल्य धारा उत्पन्न करता है जिसे <strong>विस्थापन धारा (I_d = ε₀ dΦ_E/dt)</strong> कहते हैं!</li>
+              <li><strong>निरंतरता (Continuity):</strong> प्लेटों के बीच Φ_E = EA = q/ε₀ ⇒ I_d = ε₀ d(q/ε₀)/dt = dq/dt = <strong>I_c</strong>! अतः तार के भीतर I_c व प्लेटों के बीच I_d सदैव बराबर होते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Displacement Current:</strong> Changing electric flux between charging capacitor plates acts as a source of magnetic field: I_d = ε₀(dΦ_E/dt), maintaining current continuity I_c = I_d across the gap.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.2 संशोधित ऐम्पियर–मैक्सवेल नियम (∮ B⃗·dl⃗ = μ₀(I_c + ε₀ dΦ_E/dt)) तथा I_c = I_d की निरंतरता" data-subtopic-id="c12_8_2">
+            <span class="box-tag">🧲 ऐम्पियर–मैक्सवेल नियम (Ampere-Maxwell Law — 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">∮ B⃗ · dl⃗ = μ₀ (I_c + I_d) = μ₀ I_c + μ₀ ε₀ (dΦ_E / dt)</div>
+            <ul>
+              <li><strong>भौतिक महत्व:</strong> जैसे बदलता चुंबकीय क्षेत्र विद्युत क्षेत्र पैदा करता है (फैराडे नियम), वैसे ही <strong>बदलता विद्युत क्षेत्र भी चुंबकीय क्षेत्र पैदा करता है</strong> (मैक्सवेल का नियम)!</li>
+              <li><strong>DC बनाम AC:</strong> स्थायी DC में संधारित्र पूर्ण आवेशित होने पर dΦ_E/dt = 0 ⇒ <strong>I_d = 0</strong>; लेकिन AC में प्लेटों के बीच लगातार I_d बहती रहती है!</li>
+            </ul>
+            <div class="en-block"><strong>Ampere-Maxwell Law:</strong> ∮ B⃗·dl⃗ = μ₀(I_c + ε₀ dΦ_E/dt). Just as a changing magnetic field induces an electric field, a changing electric field produces a magnetic field.</div>
+          </div>
+
+          <div class="box" data-subtopic="8.3 मैक्सवेल के चारों समीकरण (Maxwell's 4 Equations — 3-Mark VVI) व विद्युत–चुंबकत्व की सममिति" data-subtopic-id="c12_8_3">
+            <span class="box-tag">📜 मैक्सवेल के 4 मूलभूत समीकरण (Maxwell's 4 Equations) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>#</th><th>नियम का नाम</th><th>समीकरण (निर्वात में)</th></tr>
+              <tr><td>1</td><td>विद्युत का गाउस नियम</td><td>∮ E⃗ · dS⃗ = q / ε₀</td></tr>
+              <tr><td>2</td><td>चुंबकत्व का गाउस नियम</td><td>∮ B⃗ · dS⃗ = 0</td></tr>
+              <tr><td>3</td><td>फैराडे का प्रेरण नियम</td><td>∮ E⃗ · dl⃗ = −dΦ_B / dt</td></tr>
+              <tr><td>4</td><td>ऐम्पियर–मैक्सवेल नियम</td><td>∮ B⃗ · dl⃗ = μ₀ I_c + μ₀ ε₀ (dΦ_E / dt)</td></tr>
+            </table>
+            <div class="en-block"><strong>Maxwell's Equations:</strong> Unify electricity, magnetism, and optics into four symmetrical laws predicting self-sustaining electromagnetic waves!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 1 Notes):</strong> विस्थापन धारा I_d = ε₀ dΦ_E/dt की परिभाषा, I_c = I_d का प्रमाण, तथा मैक्सवेल के चारों समीकरणों की सारणी।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            1) विस्थापन धारा का सूत्र व SI मात्रक लिखें तथा बताएँ कि इसका स्रोत क्या है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">I_d = ε₀(dΦ_E/dt), SI मात्रक <strong>ऐम्पियर (A)</strong>। इसका स्रोत <strong>समय के साथ परिवर्ती विद्युत क्षेत्र / फ्लक्स</strong> है (Bihar Board VVI!)।</div><br>
+            2) यदि किसी आवेशित होते संधारित्र के तार में तात्क्षणिक चालन धारा 0.25 A है, तो प्लेटों के बीच विस्थापन धारा कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">ठीक बराबर — <strong>I_d = I_c = 0.25 A</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">⚡🧲 3D Charging Capacitor &amp; Displacement Current Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p1m_ac" onclick="setP1Mode('ac')">〰️ AC Supply (Continuous I_d)</button>
+            <button class="sbtn" id="p1m_dc" onclick="setP1Mode('dc')">🔋 DC Charge (Decays → 0)</button>
+            <button class="sbtn amber" id="p1PlayBtn" onclick="p1Play=!p1Play;this.textContent=p1Play?'⏸ Pause':'▶ Play'">⏸ Pause</button>
+          </div>
+          <canvas id="c8p1" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>विद्युत क्षेत्र परिवर्तन दर</label><input type="range" id="p1Rate" min="1" max="5" step="0.5" value="2.5" oninput="drawP1(0)"><span class="val-pill" id="p1RateV">2.5×</span></div>
+          <div class="ctrl-row"><label>संधारित्र धारिता C (μF)</label><input type="range" id="p1C" min="1" max="10" step="1" value="4" oninput="drawP1(0)"><span class="val-pill" id="p1CV">4 μF</span></div>
+          <div class="readout" id="p1Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>〰️ AC Supply</strong> में दिखाएँ कि तार में लाल I_c और हवा के गैप में पीली I_d हर क्षण बराबर हैं और दोनों के चारों ओर एक जैसे नीले B-लूप बनते हैं; फिर <strong>🔋 DC Charge</strong> में संधारित्र भरते ही I_d = 0 होते दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: SOURCE, TRANSVERSE NATURE & SPEED OF EM WAVES ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: EM तरंगें, दिशा व चाल c">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: विद्युत चुंबकीय तरंगों का स्रोत, अनुप्रस्थ प्रकृति (E⃗ ⊥ B⃗ ⊥ c⃗) तथा चाल c</h2>
+        <div class="en-sub">Accelerated Charge Source • Hertz Experiment (1887) • Transverse Nature • c = 1/√(μ₀ε₀) = 3×10⁸ m/s • E₀/B₀ = c</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: स्रोत = त्वरित आवेश! | संचरण दिशा = E⃗ × B⃗ | c = 1/√(μ₀ε₀) = E₀/B₀ = 3×10⁸ m/s | v = c/√(μ_r ε_r)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="8.4 विद्युत चुंबकीय तरंगों का स्रोत: त्वरित आवेश (Accelerated Charge) व दोलनी द्विध्रुव (Hertz 1887 प्रयोग)" data-subtopic-id="c12_8_4">
+            <span class="box-tag">⚛️ EM तरंगें कैसे उत्पन्न होती हैं? (Board 1-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>स्थिर आवेश:</strong> केवल स्थिर विद्युत क्षेत्र (E⃗) बनाता है — कोई तरंग नहीं।</li>
+              <li><strong>नियत वेग से गतिमान आवेश:</strong> स्थिर E⃗ व स्थिर B⃗ बनाता है — कोई EM तरंग नहीं।</li>
+              <li><strong>🔥 त्वरित / दोलनशील आवेश (Accelerated / Oscillating Charge):</strong> समय के साथ परिवर्ती E⃗ और B⃗ बनाता है जो परस्पर एक-दूसरे को जन्म देते हुए अंतरिक्ष में <strong>विद्युत चुंबकीय तरंगों</strong> के रूप में फैलते हैं!</li>
+              <li><strong>प्रायोगिक पुष्टि:</strong> <strong>हाइनरिख हर्ट्ज़ (1887)</strong> ने स्फुलिंग-अंतराल (Spark Gap) से पहली बार प्रयोगशाला में EM तरंगें (रेडियो तरंगें) उत्पन्न कीं; भारत में <strong>जगदीश चंद्र बसु (1895)</strong> ने मिलीमीटर सूक्ष्म तरंगें बनाईं!</li>
+            </ul>
+            <div class="en-block"><strong>Source of EM Waves:</strong> Only an accelerating (or oscillating) electric charge radiates electromagnetic waves. Experimentally confirmed by Heinrich Hertz (1887) and J.C. Bose (1895).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.5 EM तरंगों की अनुप्रस्थ प्रकृति (E⃗ ⊥ B⃗ ⊥ c⃗ — 3-Mark VVI), कला संबंध (समान कला) व E⃗ × B⃗ संचरण दिशा" data-subtopic-id="c12_8_5">
+            <span class="box-tag">📐 अनुप्रस्थ प्रकृति व संचरण दिशा (E⃗ × B⃗ — NEET/Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E⃗ ⊥ B⃗ ⊥ c⃗ &nbsp;|&nbsp; संचरण दिशा = E⃗ × B⃗ की दिशा &nbsp;|&nbsp; कलांतर Δφ = 0° (समान कला!)</div>
+            <ul>
+              <li>विद्युत क्षेत्र E⃗ (मान लें Y-अक्ष पर) तथा चुंबकीय क्षेत्र B⃗ (Z-अक्ष पर) एक-दूसरे के तथा तरंग संचरण की दिशा (X-अक्ष) के <strong>परस्पर लंबवत (90°)</strong> कंपन करते हैं — अतः EM तरंगें <strong>अनुप्रस्थ (Transverse)</strong> होती हैं।</li>
+              <li><strong>समान कला (In Phase):</strong> E⃗ और B⃗ एक ही स्थान और एक ही क्षण पर <strong>साथ-साथ अधिकतम</strong> और <strong>साथ-साथ शून्य</strong> होते हैं (कलांतर = 0)!</li>
+              <li><strong>दिशा शॉर्टकट (Board 1-Mark):</strong> संचरण की दिशा सदैव सदिश गुणनफल <strong>E⃗ × B⃗</strong> के अनुदिश होती है (जैसे î × ĵ = k̂, ĵ × k̂ = î)!</li>
+            </ul>
+            <div class="en-block"><strong>Transverse Nature:</strong> E⃗, B⃗, and propagation velocity c⃗ are mutually perpendicular, oscillating in the exact same phase (Δφ = 0). Propagation direction is always along E⃗ × B⃗.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.6 निर्वात में चाल c = 1/√(μ₀ε₀) = 3×10⁸ m/s, माध्यम में v = 1/√(με) = c/n तथा E₀/B₀ = c" data-subtopic-id="c12_8_6">
+            <span class="box-tag">🚀 EM तरंग की चाल c व आयाम अनुपात (E₀/B₀ = c) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">c = 1 / √(μ₀ ε₀) = 3 × 10⁸ m/s &nbsp;|&nbsp; E₀ / B₀ = c &nbsp;|&nbsp; v = c / √(μ_r ε_r) = c / n</div>
+            <ul>
+              <li>मैक्सवेल ने μ₀ = 4π×10⁻⁷ और ε₀ = 8.854×10⁻¹² रखकर <strong>c = 1/√(μ₀ε₀) = 3×10⁸ m/s</strong> निकाला — जो प्रकाश की चाल के ठीक बराबर था! इसी से सिद्ध हुआ कि <strong>प्रकाश स्वयं एक विद्युत चुंबकीय तरंग है!</strong></li>
+              <li><strong>अपवर्तनांक सूत्र:</strong> किसी पारदर्शी माध्यम में चाल v = 1/√(με) ⇒ अपवर्तनांक <strong>n = c/v = √(μ_r ε_r)</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Speed of EM Waves:</strong> In vacuum, c = 1/√(μ₀ε₀) = E₀/B₀ ≈ 3×10⁸ m/s — proving light is an EM wave. In a dielectric medium, v = c/n where n = √(μ_r ε_r).</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 2 Notes):</strong> त्वरित आवेश स्रोत, 3D E⃗ ⊥ B⃗ ⊥ c⃗ का स्वच्छ नामांकित चित्र, संचरण दिशा E⃗ × B⃗ तथा c = 1/√(μ₀ε₀) = E₀/B₀।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            1) विद्युत चुंबकीय तरंग के संचरण की दिशा किस सदिश के समांतर होती है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>E⃗ × B⃗ के समांतर</strong> (बिहार बोर्ड 1-Mark Most VVI — लगभग हर वर्ष पूछा जाता है!)।</div><br>
+            2) यदि किसी EM तरंग में E₀ = 60 V/m हो, तो चुंबकीय क्षेत्र का शिखर मान B₀ कितना होगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">B₀ = E₀ / c = 60 / (3 × 10⁸) = <strong>2 × 10⁻⁷ T (200 nT)</strong> ✅</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌊📐 3D Rotatable E⃗ ⊥ B⃗ ⊥ c⃗ Transverse Wave Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p2PlayBtn" onclick="p2Play=!p2Play;this.textContent=p2Play?'⏸ Pause':'▶ Play Wave'">⏸ Pause</button>
+            <button class="sbtn" id="p2SlowBtn" onclick="p2Slow=(p2Slow===1?0.35:1);this.textContent=p2Slow===1?'🐢 1.0x':'🐢 0.35x'">🐢 1.0x</button>
+            <button class="sbtn amber" onclick="p2Dir*=-1;playEmSfx('tick');drawP2(0)">🔄 Flip Prop (<span id="p2DirLbl">+X</span>)</button>
+          </div>
+          <canvas id="c8p2" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>3D कैमरा कोण (Rotate View)</label><input type="range" id="p2Yaw" min="15" max="75" step="5" value="40" oninput="drawP2(0)"><span class="val-pill" id="p2YawV">40°</span></div>
+          <div class="ctrl-row"><label>विद्युत आयाम E₀ (V/m)</label><input type="range" id="p2E0" min="30" max="300" step="30" value="120" oninput="drawP2(0)"><span class="val-pill" id="p2E0V">120 V/m</span></div>
+          <div class="ctrl-row"><label>तरंग संख्या (Waves)</label><input type="range" id="p2Lam" min="1" max="3" step="0.5" value="2" oninput="drawP2(0)"><span class="val-pill" id="p2LamV">2 λ</span></div>
+          <div class="readout" id="p2Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>3D कैमरा कोण</strong> घुमाकर बच्चों को साफ़ दिखाएँ कि नीली <strong>E⃗ (ऊर्ध्वाधर)</strong> और नारंगी <strong>B⃗ (क्षैतिज)</strong> तरंगें ठीक 90° पर एक साथ शिखर व एक साथ शून्य होती हैं!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: WAVE EQUATION, ENERGY DENSITY & RADIATION PRESSURE ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: ऊर्जा, तीव्रता व दाब">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: तरंग समीकरण, ऊर्जा घनत्व (u_E = u_B), तीव्रता (I) व विकिरण दाब</h2>
+        <div class="en-sub">E_y = E₀ sin(kx−ωt) • Equal Electric &amp; Magnetic Energy Density • Intensity I = u_avg·c • Momentum p = U/c • Radiation Pressure</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board/NEET: u_E = u_B = ¼ε₀E₀² | u_avg = ½ε₀E₀² = B₀²/2μ₀ | I = u_avg·c | P = I/c (अवशोषक) या 2I/c (परावर्तक)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="8.7 EM तरंग का तरंग समीकरण (E_y = E₀ sin(kx − ωt), B_z = B₀ sin(kx − ωt)) तथा k = 2π/λ, ω = 2πf, c = ω/k" data-subtopic-id="c12_8_7">
+            <span class="box-tag">📐 समतल EM तरंग के समीकरण (Wave Equations) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">E_y = E₀ sin(kx − ωt) &nbsp;|&nbsp; B_z = B₀ sin(kx − ωt) &nbsp;|&nbsp; c = ω / k = f λ</div>
+            <ul>
+              <li><strong>संकेत पहचानें:</strong> (kx − ωt) ⇒ तरंग <strong>+X दिशा</strong> में जा रही है; (kx + ωt) ⇒ तरंग <strong>−X दिशा</strong> में जा रही है!</li>
+              <li>संचरण नियतांक <strong>k = 2π / λ</strong> (rad/m) तथा कोणीय आवृत्ति <strong>ω = 2πf</strong> (rad/s)।</li>
+            </ul>
+            <div class="en-block"><strong>Plane EM Wave Equations:</strong> E_y = E₀ sin(kx − ωt) and B_z = B₀ sin(kx − ωt) represent a wave along +X, with k = 2π/λ, ω = 2πf, and c = ω/k = E₀/B₀.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.8 विद्युत व चुंबकीय ऊर्जा घनत्व की समता: u_E = u_B = ¼ε₀E₀² तथा कुल औसत u_avg = ½ε₀E₀² = B₀²/(2μ₀)" data-subtopic-id="c12_8_8">
+            <span class="box-tag">⚖️ विद्युत व चुंबकीय ऊर्जा घनत्व की समता (50%–50% — NEET Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">u_E = ½ ε₀ E_rms² = ¼ ε₀ E₀² &nbsp;=&nbsp; u_B = B_rms² / 2μ₀ = B₀² / 4μ₀</div>
+            <ul>
+              <li><strong>कुल औसत ऊर्जा घनत्व (u_avg):</strong> u_avg = u_E + u_B = <strong>½ ε₀ E₀² = ε₀ E_rms² = B₀² / (2μ₀) = B_rms² / μ₀</strong>!</li>
+              <li><strong>🔥 NEET महा-तथ्य:</strong> किसी EM तरंग में कुल ऊर्जा का ठीक <strong>50% भाग विद्युत क्षेत्र (E⃗)</strong> में और ठीक <strong>50% भाग चुंबकीय क्षेत्र (B⃗)</strong> में होता है (अनुपात <strong>u_E : u_B = 1 : 1</strong>)!</li>
+            </ul>
+            <div class="en-block"><strong>Equal Energy Density:</strong> Electric and magnetic fields share the EM wave energy equally (u_E : u_B = 1 : 1). Total average energy density u_avg = ½ε₀E₀² = B₀²/(2μ₀).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.9 तरंग तीव्रता (I = u_avg·c = ½ε₀cE₀²), संवेग (p = U/c) तथा विकिरण दाब (अवशोषक I/c बनाम परावर्तक 2I/c)" data-subtopic-id="c12_8_9">
+            <span class="box-tag">🚀 तीव्रता (I), संवेग (p) व विकिरण दाब (Radiation Pressure) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">तीव्रता I = u_avg · c = ½ ε₀ c E₀² (W/m²) &nbsp;|&nbsp; संवेग p = U / c (अवशोषण) या 2U / c (परावर्तन)</div>
+            <ul>
+              <li><strong>विकिरण दाब (Radiation Pressure):</strong> EM तरंगें ऊर्जा के साथ-साथ <strong>संवेग (Momentum)</strong> भी ले जाती हैं — जब वे किसी पृष्ठ से टकराती हैं तो उस पर दाब डालती हैं:</li>
+              <li>• <strong>पूर्ण अवशोषक (काला पृष्ठ):</strong> <strong>P_rad = I / c</strong> &nbsp;|&nbsp; बल F = I·A / c<br>
+                  • <strong>पूर्ण परावर्तक (चमकदार दर्पण):</strong> <strong>P_rad = 2I / c</strong> (दोगुना!) &nbsp;|&nbsp; बल F = 2I·A / c (इसी सिद्धांत पर <strong>Solar Sail</strong> अंतरिक्ष यान चलते हैं!)।</li>
+            </ul>
+            <div class="en-block"><strong>Intensity &amp; Radiation Pressure:</strong> Intensity I = u_avg·c = ½ε₀cE₀². Momentum delivered is U/c (complete absorption, P = I/c) and 2U/c (complete reflection, P = 2I/c).</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 3 Notes):</strong> u_E = u_B (1:1 अनुपात), तीव्रता I = ½ε₀cE₀², तथा अवशोषक (I/c) बनाम परावर्तक (2I/c) विकिरण दाब सूत्र।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            1) किसी EM तरंग में औसत विद्युत ऊर्जा घनत्व (u_E) और औसत चुंबकीय ऊर्जा घनत्व (u_B) का अनुपात कितना होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>1 : 1</strong> — दोनों सदैव ठीक बराबर (50%–50%) होते हैं!</div><br>
+            2) पूर्ण परावर्तक दर्पण पर लगने वाला विकिरण दाब, पूर्ण अवशोषक काले पृष्ठ की तुलना में कितना गुना होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>दोगुना (2 गुना)</strong> — अवशोषण में P = I/c और परावर्तन में P = 2I/c!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">☀️🚀 3D Radiation Pressure, u_E = u_B &amp; Solar Sail Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p3m_abs" onclick="setP3Surf('abs')">⬛ Black Absorber (I/c)</button>
+            <button class="sbtn amber" id="p3m_ref" onclick="setP3Surf('ref')">🪞 Shiny Mirror (2I/c)</button>
+            <button class="sbtn success" onclick="p3Disp=0;playEmSfx('tick')">↺ Reset Plate</button>
+          </div>
+          <canvas id="c8p3" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>तीव्रता I (kW/m²)</label><input type="range" id="p3I" min="1" max="10" step="1" value="5" oninput="drawP3(0)"><span class="val-pill" id="p3IV">5 kW/m²</span></div>
+          <div class="ctrl-row"><label>पृष्ठ क्षेत्रफल A (m²)</label><input type="range" id="p3A" min="1" max="20" step="1" value="10" oninput="drawP3(0)"><span class="val-pill" id="p3AV">10 m²</span></div>
+          <div class="readout" id="p3Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🪞 Shiny Mirror</strong> चुनकर दिखाएँ कि परावर्तित तरंग वापस लौटते समय ठीक <strong>दोगुना संवेग (2U/c)</strong> देकर प्लेट/सोलर सेल को दोगुने बल से आगे धकेलती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: RADIO, MICROWAVES & INFRARED ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: रेडियो, माइक्रो व अवरक्त">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: EM स्पेक्ट्रम (भाग-1) — रेडियो तरंगें, सूक्ष्म तरंगें (Microwaves) व अवरक्त (Infrared)</h2>
+        <div class="en-sub">Radio Waves (AM/FM/TV/Mobile) • Microwaves (RADAR, Satellite, Microwave Oven 2.45 GHz) • Infrared (Heat, Remote, Greenhouse)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Radio (>0.1m, LC सर्किट) | Micro (RADAR, ओवन में जल अनुनाद) | IR (ऊष्मा तरंगें, ग्रीनहाउस, रिमोट)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="8.10 रेडियो तरंगें (Radio Waves: > 0.1 m, 500 kHz–1000 MHz): LC दोलित्र स्रोत, AM/FM रेडियो, TV व मोबाइल संचार" data-subtopic-id="c12_8_10">
+            <span class="box-tag">📻 1. रेडियो तरंगें (Radio Waves — सबसे लंबी λ) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>तरंगदैर्घ्य व आवृत्ति:</strong> <strong>λ &gt; 0.1 m</strong> | <strong>500 kHz से 1000 MHz</strong> (AM: 530–1710 kHz, FM: 88–108 MHz, TV: 54–890 MHz, मोबाइल: UHF बैंड)।</li>
+              <li><strong>स्रोत:</strong> चालक तारों में आवेशों की त्वरित गति (LC दोलित्र परिपथ)। <strong>संसूचक:</strong> रिसीवर एरियल।</li>
+              <li><strong>उपयोग:</strong> रेडियो प्रसारण, टेलीविज़न, सेल्यूलर मोबाइल फ़ोन व लंबी दूरी रेडियो खगोलिकी।</li>
+            </ul>
+            <div class="en-block"><strong>Radio Waves:</strong> Longest wavelengths (&gt;0.1 m), produced by accelerated charges in LC circuits. Used in AM/FM radio, TV broadcasting, and cellular mobile networks.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.11 सूक्ष्म तरंगें (Microwaves: 0.1 m–1 mm, क्लाइस्ट्रॉन/मैग्नेट्रॉन): राडार (RADAR), उपग्रह संचार व माइक्रोवेव ओवन (जल अनुनाद)" data-subtopic-id="c12_8_11">
+            <span class="box-tag">📡 2. सूक्ष्म तरंगें (Microwaves — Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परास व स्रोत:</strong> <strong>λ = 0.1 m से 1 mm</strong> (GHz आवृत्ति)। विशेष निर्वात नलिकाएँ — <strong>क्लाइस्ट्रॉन (Klystron), मैग्नेट्रॉन (Magnetron) व गन डायोड</strong>।</li>
+              <li><strong>राडार (RADAR) में क्यों?</strong> छोटी तरंगदैर्घ्य होने के कारण ये बिना मुड़े (कम विवर्तन) सीधी दिशात्मक किरणपुंज बनाती हैं — विमान संचालन व क्रिकेट/ट्रैफ़िक <strong>स्पीड गन</strong> में उपयोग!</li>
+              <li><strong>🔥 माइक्रोवेव ओवन का विज्ञान (Board Viva):</strong> ओवन की सूक्ष्म तरंग आवृत्ति (~2.45 GHz) भोजन में मौजूद <strong>जल के अणुओं (H₂O) की अनुनादी आवृत्ति</strong> से मैच करती है — जिससे जल के अणु तेज़ी से कंपन कर भोजन को अंदर से गरम कर देते हैं (चीनी मिट्टी की प्लेट गरम नहीं होती!)।</li>
+            </ul>
+            <div class="en-block"><strong>Microwaves (0.1 m–1 mm):</strong> Generated by klystron/magnetron tubes. Short wavelengths allow focused beams for RADAR, speed guns, and microwave ovens (resonant heating of water molecules).</div>
+          </div>
+
+          <div class="box" data-subtopic="8.12 अवरक्त तरंगें (Infrared / ऊष्मा तरंगें: 1 mm–700 nm): ग्रीनहाउस प्रभाव, TV रिमोट, फिजियोथेरेपी व कोहरे में फोटोग्राफी" data-subtopic-id="c12_8_12">
+            <span class="box-tag">🌡️ 3. अवरक्त तरंगें / ऊष्मा तरंगें (Infrared Waves) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परास व स्रोत:</strong> <strong>λ = 1 mm से 700 nm</strong>। गरम पिंडों व अणुओं के कंपन से उत्पन्न होती हैं — इन्हें <strong>ऊष्मा तरंगें (Heat Waves)</strong> भी कहते हैं!</li>
+              <li><strong>उपयोग (Board 2-Mark):</strong> (1) <strong>पृथ्वी का ग्रीनहाउस प्रभाव</strong> (CO₂ व जलवाष्प इन्हें रोककर पृथ्वी को गरम रखते हैं), (2) <strong>TV रिमोट कंट्रोल</strong>, (3) <strong>फिजियोथेरेपी (मांसपेशियों की सिकाई)</strong>, (4) कोहरे व धुंध में नाइट-विज़न फ़ोटोग्राफी।</li>
+            </ul>
+            <div class="en-block"><strong>Infrared Waves (1 mm–700 nm):</strong> Known as heat waves; emitted by hot bodies. Key to Earth's greenhouse effect, TV remotes, physiotherapy lamps, and fog/night photography.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 4 Notes):</strong> रेडियो, सूक्ष्म (राडार + माइक्रोवेव ओवन जल अनुनाद) और अवरक्त तरंगों के स्रोत, तरंगदैर्घ्य परास व 2–2 उपयोग।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            1) राडार (RADAR) प्रणाली में किस विद्युत चुंबकीय तरंग का उपयोग होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>सूक्ष्म तरंगें (Microwaves)</strong> — कम तरंगदैर्घ्य के कारण सीधी पुंज बनाती हैं (Bihar Board 1-Mark VVI!)।</div><br>
+            2) किन तरंगों को "ऊष्मा तरंगें" कहा जाता है और TV रिमोट में कौन-सी तरंग होती है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>अवरक्त तरंगें (Infrared Waves)</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">📡🍳 3D Microwave Oven (H₂O Resonance) &amp; RADAR / IR Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p4m_oven" onclick="setP4Mode('oven')">🍳 Microwave Oven (H₂O)</button>
+            <button class="sbtn" id="p4m_radar" onclick="setP4Mode('radar')">📡 RADAR Dish</button>
+            <button class="sbtn amber" id="p4m_ir" onclick="setP4Mode('ir')">🌍 IR Greenhouse</button>
+          </div>
+          <canvas id="c8p4" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label id="p4Slbl">ओवन पावर / आवृत्ति मैच</label><input type="range" id="p4S" min="1" max="10" step="1" value="7" oninput="drawP4(0)"><span class="val-pill" id="p4SV">70%</span></div>
+          <div class="readout" id="p4Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🍳 Microwave Oven</strong> में देखें कि कैसे 2.45 GHz दोलनशील विद्युत क्षेत्र भोजन के <strong>H₂O जल द्विध्रुवों</strong> को तेज़ी से घुमाकर तापमान 25°C → 95°C तक पहुँचा देता है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: VISIBLE, UV, X-RAYS & GAMMA RAYS ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: दृश्य, UV, X व गामा">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: EM स्पेक्ट्रम (भाग-2) — दृश्य प्रकाश, पराबैंगनी (UV), X-किरणें व गामा किरणें</h2>
+        <div class="en-sub">Visible (400–700 nm) • Ultraviolet (Ozone Layer, LASIK, Welders) • X-Rays (Medical Fracture) • Gamma Rays (Nuclear, Radiotherapy)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: Visible (400–700nm) | UV (ओज़ोन परत, LASIK) | X-Ray (हड्डी जाँच) | Gamma (नाभिकीय, सबसे अधिक ν व भेदन!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="8.13 दृश्य प्रकाश (Visible Light: 700–400 nm, 4–7.5×10¹⁴ Hz — VIBGYOR) व पराबैंगनी किरणें (UV: 400–1 nm, ओज़ोन परत सुरक्षा, LASIK)" data-subtopic-id="c12_8_13">
+            <span class="box-tag">🌈 4. दृश्य प्रकाश व 5. पराबैंगनी (UV) किरणें <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>दृश्य प्रकाश (Visible: 700 nm लाल से 400 nm बैंगनी):</strong> पूरे EM स्पेक्ट्रम का केवल यही संकरा भाग मानव आँख देख सकती है (आवृत्ति 4×10¹⁴ से 7.5×10¹⁴ Hz)।</li>
+              <li><strong>पराबैंगनी किरणें (UV: 400 nm से 1 nm):</strong> सूर्य, वेल्डिंग आर्क व विशेष लैंप से निकलती हैं। वायुमंडल की <strong>ओज़ोन परत (O₃, 40–50 km ऊँचाई)</strong> हानिकारक UV किरणों को सोखकर जीवन की रक्षा करती है!</li>
+              <li><strong>UV के उपयोग व सावधानी:</strong> (1) <strong>वाटर प्यूरीफायर (RO+UV)</strong> में जीवाणु मारने हेतु, (2) <strong>LASIK नेत्र शल्य-चिकित्सा</strong> में, (3) सामान्य काँच UV को सोख लेता है — इसलिए <strong>वेल्डर विशेष काँच का चश्मा</strong> पहनते हैं!</li>
+            </ul>
+            <div class="en-block"><strong>Visible (400–700 nm) &amp; UV (400–1 nm):</strong> Human eyes detect only visible light. Ozone layer shields Earth from harmful solar UV; UV is used in water purifiers and LASIK eye surgery.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="8.14 एक्स-किरणें (X-Rays: 1 nm–10⁻³ nm, रॉन्टजेन 1895): धातु लक्ष्य पर तेज़ इलेक्ट्रॉन, हड्डी फ्रैक्चर जाँच व क्रिस्टल संरचना" data-subtopic-id="c12_8_14">
+            <span class="box-tag">🩻 6. एक्स-किरणें (X-Rays — विल्हेम रॉन्टजेन 1895) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परास व स्रोत:</strong> <strong>λ = 1 nm से 10⁻³ nm (10⁻⁸ से 10⁻¹¹ m)</strong>। उच्च ऊर्जा वाले इलेक्ट्रॉनों को भारी धातु लक्ष्य (टंगस्टन/मोलिब्डेनम) पर टकराकर उत्पन्न की जाती हैं।</li>
+              <li><strong>उपयोग:</strong> (1) चिकित्सा में <strong>टूटी हड्डी (Fracture) व अंगों की जाँच</strong> (मांस से गुज़र जाती हैं, कैल्शियम हड्डी रोक लेती है!), (2) क्रिस्टल संरचना अध्ययन (X-ray Diffraction), (3) एयरपोर्ट बैगेज स्कैनर।</li>
+            </ul>
+            <div class="en-block"><strong>X-Rays (1 nm–10⁻³ nm):</strong> Produced by bombarding high-energy electrons onto a heavy metal target. Used in medical fracture imaging, crystal diffraction, and security scanners.</div>
+          </div>
+
+          <div class="box" data-subtopic="8.15 गामा किरणें (Gamma Rays: < 10⁻¹⁰ m, रेडियोधर्मी नाभिक स्रोत): सर्वाधिक आवृत्ति/भेदन क्षमता व कैंसर (रेडियोथेरेपी) उपचार" data-subtopic-id="c12_8_15">
+            <span class="box-tag">☢️ 7. गामा किरणें (Gamma Rays — सर्वाधिक ऊर्जा व भेदन!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परास व स्रोत:</strong> <strong>λ &lt; 10⁻¹⁰ m (&lt; 10⁻¹¹ m तक)</strong> — सबसे छोटी तरंगदैर्घ्य और <strong>सर्वाधिक आवृत्ति / फोटॉन ऊर्जा</strong>! इनका स्रोत <strong>रेडियोधर्मी नाभिकों का क्षय व नाभिकीय अभिक्रियाएँ</strong> हैं।</li>
+              <li><strong>उपयोग:</strong> चिकित्सा में <strong>कैंसर कोशिकाओं को नष्ट करने (Radiotherapy)</strong> व शल्य उपकरणों के विसंक्रमण में। इन्हें रोकने के लिए मोटी <strong>सीसे (Lead) की दीवार</strong> चाहिए।</li>
+            </ul>
+            <div class="en-block"><strong>Gamma Rays (&lt;10⁻¹⁰ m):</strong> Shortest wavelength, highest frequency and penetrating power. Emitted by radioactive nuclei; used in cancer radiotherapy and sterilization.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 5 Notes):</strong> UV (ओज़ोन परत + वेल्डर चश्मा + LASIK), X-किरणें (स्रोत व हड्डी जाँच) तथा गामा किरणें (नाभिकीय स्रोत व कैंसर उपचार)।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            1) ओज़ोन परत सूर्य से आने वाली किस हानिकारक विकिरण को अवशोषित करती है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>पराबैंगनी किरणें (Ultraviolet / UV Rays)</strong> — Bihar Board 1-Mark Most VVI!</div><br>
+            2) किस विद्युत चुंबकीय तरंग की आवृत्ति व भेदन क्षमता सबसे अधिक तथा तरंगदैर्घ्य सबसे कम होती है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>गामा किरणें (Gamma Rays)</strong>!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🩻🛡️ 3D Ozone UV Shield, X-Ray Hand Scanner &amp; Penetration Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p5m_uv" onclick="setP5Mode('uv')">🛡️ UV Ozone Shield</button>
+            <button class="sbtn" id="p5m_xray" onclick="setP5Mode('xray')">🩻 X-Ray Scanner</button>
+            <button class="sbtn amber" id="p5m_pen" onclick="setP5Mode('pen')">🧱 Penetration Wall</button>
+          </div>
+          <canvas id="c8p5" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label id="p5Slbl">ओज़ोन परत मोटाई (%)</label><input type="range" id="p5S" min="0" max="100" step="10" value="85" oninput="drawP5(0)"><span class="val-pill" id="p5SV">85%</span></div>
+          <div class="readout" id="p5Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🛡️ UV Ozone Shield</strong> में ओज़ोन को `0%` (CFC क्षरण!) करके दिखाएँ कि कैसे UV किरणें धरती तक पहुँच जाती हैं; फिर <strong>🧱 Penetration Wall</strong> में देखें कि गामा केवल सीसे (Lead) से रुकती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: COMPLETE EM SPECTRUM, PROPERTIES & ATMOSPHERE ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: संपूर्ण EM स्पेक्ट्रम व गुण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: संपूर्ण EM स्पेक्ट्रम मास्टर सारणी, 6 प्रमुख गुणधर्म व वायुमंडल</h2>
+        <div class="en-sub">All 7 EM Bands Master Table • Mnemonic Trick • 6 Key Properties of EM Waves • Greenhouse Effect &amp; Ionosphere</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: λ घटता क्रम: Radio → Micro → IR → Visible → UV → X → Gamma (ν व E बढ़ता क्रम!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="8.16 संपूर्ण विद्युत चुंबकीय स्पेक्ट्रम (Radio → Micro → IR → Visible → UV → X → Gamma): λ, ν, स्रोत व संसूचक मास्टर तालिका" data-subtopic-id="c12_8_16">
+            <span class="box-tag">🌈 संपूर्ण EM स्पेक्ट्रम मास्टर सारणी (5-Mark Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">ट्रिक (λ घटता, ν बढ़ता): R – M – I – V – U – X – G</div>
+            <table class="cmp-table">
+              <tr><th>तरंग</th><th>तरंगदैर्घ्य (λ)</th><th>प्रमुख स्रोत</th><th>मुख्य उपयोग</th></tr>
+              <tr><td><strong>Radio</strong></td><td>&gt; 0.1 m</td><td>LC दोलित्र</td><td>AM/FM, TV, मोबाइल</td></tr>
+              <tr><td><strong>Micro</strong></td><td>0.1 m–1 mm</td><td>क्लाइस्ट्रॉन/मैग्नेट्रॉन</td><td>RADAR, माइक्रोवेव ओवन</td></tr>
+              <tr><td><strong>IR</strong></td><td>1 mm–700 nm</td><td>गरम पिंड/अणु</td><td>रिमोट, ग्रीनहाउस, सिकाई</td></tr>
+              <tr><td><strong>Visible</strong></td><td>700–400 nm</td><td>परमाणु इलेक्ट्रॉन</td><td>दृष्टि, फोटोग्राफी</td></tr>
+              <tr><td><strong>UV</strong></td><td>400–1 nm</td><td>सूर्य, वेल्डिंग</td><td>जल शुद्धिकरण, LASIK</td></tr>
+              <tr><td><strong>X-Rays</strong></td><td>1–10⁻³ nm</td><td>धातु पर इलेक्ट्रॉन</td><td>हड्डी जाँच, क्रिस्टल</td></tr>
+              <tr><td><strong>Gamma</strong></td><td>&lt; 10⁻¹⁰ m</td><td>नाभिकीय क्षय</td><td>कैंसर रेडियोथेरेपी</td></tr>
+            </table>
+            <div class="en-block"><strong>Full EM Spectrum (Decreasing λ, Increasing ν &amp; Energy):</strong> Radio → Microwave → Infrared → Visible → Ultraviolet → X-Rays → Gamma Rays.</div>
+          </div>
+
+          <div class="box" data-subtopic="8.17 EM तरंगों के 6 प्रमुख गुणधर्म (Board 3-Mark VVI): निर्वात में संचरण, उदासीनता (E/B विक्षेपण नहीं), ध्रुवण व ऊर्जा वाहक" data-subtopic-id="c12_8_17">
+            <span class="box-tag">⭐ EM तरंगों के 6 मुख्य गुणधर्म (Board 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li>1) इन्हें संचरण के लिए किसी भौतिक माध्यम की आवश्यकता नहीं (<strong>निर्वात में भी c = 3×10⁸ m/s से चलती हैं</strong>)।</li>
+              <li>2) ये <strong>अनुप्रस्थ (Transverse)</strong> होती हैं (E⃗ ⊥ B⃗ ⊥ c⃗) — अतः इनमें <strong>ध्रुवण (Polarisation)</strong> होता है!</li>
+              <li>3) ये <strong>विद्युततः उदासीन (Uncharged)</strong> होती हैं — अतः बाह्य E⃗ या B⃗ क्षेत्र से <strong>विक्षेपित नहीं होतीं</strong>!</li>
+              <li>4) ये ऊर्जा (u_E = u_B) व संवेग (p = U/c) ले जाती हैं तथा परावर्तन, अपवर्तन, व्यतिकरण व विवर्तन दर्शाती हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Key Properties:</strong> Travel in vacuum at c, strictly transverse (can be polarised), electrically neutral (undeflected by E or B fields), and carry energy and momentum.</div>
+          </div>
+
+          <div class="box" data-subtopic="8.18 पृथ्वी का वायुमंडल, ग्रीनहाउस प्रभाव (CO₂/H₂O द्वारा अवरक्त रोकना) तथा आयनमंडल (Ionosphere) द्वारा रेडियो परावर्तन" data-subtopic-id="c12_8_18">
+            <span class="box-tag">🌍 वायुमंडल, ग्रीनहाउस प्रभाव व आयनमंडल <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>ग्रीनहाउस प्रभाव:</strong> सूर्य का दृश्य प्रकाश वायुमंडल से गुज़रकर पृथ्वी को गरम करता है, पर पृथ्वी द्वारा उत्सर्जित लंबी <strong>अवरक्त (IR) तरंगें</strong> CO₂ व जलवाष्प द्वारा रोक ली जाती हैं — यदि वायुमंडल न होता तो पृथ्वी का औसत ताप −18°C (बर्फ़ीला!) होता!</li>
+              <li><strong>आयनमंडल (Ionosphere):</strong> लघु-तरंग (Short-Wave, ~3–30 MHz) रेडियो तरंगों को वापस पृथ्वी पर परावर्तित कर लंबी दूरी प्रसारण संभव बनाता है (जबकि TV/उपग्रह की उच्च-आवृत्ति तरंगें इसे पार कर जाती हैं)।</li>
+            </ul>
+            <div class="en-block"><strong>Atmosphere &amp; Ionosphere:</strong> Greenhouse gases trap Earth's outgoing IR radiation keeping it warm; the ionosphere reflects short-wave radio signals for long-distance communication.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 6 Notes):</strong> संपूर्ण EM स्पेक्ट्रम की 7-पंक्ति सारणी (λ घटते क्रम में) और EM तरंगों के 6 मुख्य गुणधर्म।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            1) क्या X-किरणें या गामा किरणें प्रबल चुंबकीय क्षेत्र में विक्षेपित होती हैं? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>नहीं!</strong> सभी EM तरंगें आवेशहीन (उदासीन) होती हैं, अतः विद्युत या चुंबकीय क्षेत्र से कभी विक्षेपित नहीं होतीं!</div><br>
+            2) सभी 7 EM तरंगों को बढ़ती आवृत्ति (Increasing Frequency) के क्रम में लिखें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>Radio &lt; Micro &lt; Infrared &lt; Visible &lt; UV &lt; X-Rays &lt; Gamma Rays</strong> ✅</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🌈🔭 3D Full Interactive EM Spectrum Explorer (Log λ ↔ ν)</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn" onclick="setP6Exp(2)">📻 Radio</button>
+            <button class="sbtn" onclick="setP6Exp(-2)">📡 Micro</button>
+            <button class="sbtn" onclick="setP6Exp(-5)">🌡️ IR</button>
+            <button class="sbtn primary" onclick="setP6Exp(-6.3)">🌈 Visible</button>
+            <button class="sbtn" onclick="setP6Exp(-7.5)">☀️ UV</button>
+            <button class="sbtn" onclick="setP6Exp(-10)">🩻 X-Ray</button>
+            <button class="sbtn amber" onclick="setP6Exp(-13)">☢️ Gamma</button>
+          </div>
+          <canvas id="c8p6" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>तरंगदैर्घ्य घात log₁₀(λ)</label><input type="range" id="p6Log" min="-14" max="3" step="0.1" value="-6.3" oninput="drawP6(0)"><span class="val-pill" id="p6LogV">10⁻⁶·³ m</span></div>
+          <div class="readout" id="p6Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> स्लाइडर को बाएँ से दाएँ सरकाते जाएँ — लाइव तरंग का सिकुड़ना, रंग बदलना, आवृत्ति <strong>ν = c/λ</strong> और फोटॉन ऊर्जा <strong>E = hν</strong> का 10¹⁷ गुना उछाल एक साथ देखें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — विद्युत चुंबकीय तरंगें (Part-1 Finale Booster!)</h2>
+        <div class="en-sub">Master Formula Matrix • 6 Golden Board/NEET Traps • Rapid-Fire Viva Sheet</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. Master Formula Matrix</h3>
+          <ul>
+            <li><strong>विस्थापन धारा:</strong> I_d = ε₀ (dΦ_E / dt) = I_c</li>
+            <li><strong>ऐम्पियर–मैक्सवेल:</strong> ∮ B⃗·dl⃗ = μ₀(I_c + ε₀ dΦ_E/dt)</li>
+            <li><strong>निर्वात में चाल:</strong> c = 1/√(μ₀ε₀) = 3×10⁸ m/s</li>
+            <li><strong>माध्यम में चाल:</strong> v = 1/√(με) = c/√(μ_r ε_r) = c/n</li>
+            <li><strong>आयाम अनुपात:</strong> E₀/B₀ = E/B = c = ω/k = fλ</li>
+            <li><strong>संचरण दिशा:</strong> E⃗ × B⃗ की दिशा (E⃗ ⊥ B⃗ ⊥ c⃗)</li>
+            <li><strong>ऊर्जा घनत्व:</strong> u_E = u_B = ¼ε₀E₀² (1:1!)</li>
+            <li><strong>कुल औसत u:</strong> u_avg = ½ε₀E₀² = B₀²/(2μ₀)</li>
+            <li><strong>तीव्रता (W/m²):</strong> I = u_avg · c = ½ε₀cE₀²</li>
+            <li><strong>संवेग व दाब:</strong> p = U/c; P = I/c (अवशोषक), 2I/c (दर्पण)</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 2. 6 Golden Board &amp; NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (EM तरंग स्रोत):</strong> स्थिर या नियत-वेग आवेश नहीं — केवल <strong>त्वरित आवेश</strong> EM तरंग बनाता है!</li>
+            <li><strong>Trap 2 (कलांतर):</strong> E⃗ व B⃗ स्थान में 90° लंबवत हैं, पर <strong>कला में 0° (समान कला)</strong> में होते हैं!</li>
+            <li><strong>Trap 3 (आवेशहीनता):</strong> सभी EM तरंगें उदासीन हैं ⇒ E⃗ या B⃗ से <strong>कोई विक्षेपण नहीं</strong>!</li>
+            <li><strong>Trap 4 (ऊर्जा अनुपात):</strong> भले E₀ = c B₀ (अंकीय रूप से बड़ा), फिर भी <strong>u_E : u_B = 1 : 1</strong>!</li>
+            <li><strong>Trap 5 (निर्वात में चाल):</strong> रेडियो से गामा तक <strong>सभी 7 EM तरंगों की निर्वात में चाल ठीक c = 3×10⁸ m/s</strong> होती है!</li>
+            <li><strong>Trap 6 (1/√(μ₀ε₀) की विमा):</strong> वेग <strong>[LT⁻¹]</strong> (Bihar Board 1-Mark Most VVI!)।</li>
+          </ul>
+        </div>
+        <div class="rev-card cyan">
+          <h3>⚡ 3. Rapid-Fire Viva &amp; Mnemonic</h3>
+          <ul>
+            <li><strong>याद ट्रिक (λ घटता क्रम):</strong> <em>R-M-I-V-U-X-G</em> (रेडियो → माइक्रो → अवरक्त → दृश्य → UV → X → गामा)</li>
+            <li><strong>सबसे बड़ी λ?</strong> रेडियो तरंगें!</li>
+            <li><strong>सबसे अधिक ν व ऊर्जा?</strong> गामा किरणें!</li>
+            <li><strong>ग्रीनहाउस / ऊष्मा तरंगें?</strong> अवरक्त (Infrared)!</li>
+            <li><strong>राडार / माइक्रोवेव ओवन?</strong> सूक्ष्म तरंगें (Microwaves)!</li>
+            <li><strong>ओज़ोन परत क्या रोकती है?</strong> पराबैंगनी (UV) किरणें!</li>
+          </ul>
+          <div class="tip-pill"><strong>🏆 Class 12 Part-1 (Ch 1–8) 100% Complete!</strong> अब आप Bihar Board Part-1 के सभी 8 अध्यायों के साथ पूरी तरह तैयार हैं!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + WAVE EQUATION DECODER LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals &amp; 3D Wave Equation Decoder Lab</h2>
+        <div class="en-sub">Displacement Current • E⃗→B⃗ Vector • Radio λ Band • Wave Equation Decoder • Radiation Momentum • 100W Bulb E_rms</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:#c084fc;margin-bottom:6px">🧮 3D EM Wave Equation Decoder: E_y = E₀ sin(kx ∓ ωt)</h3>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" id="p8m_pos" onclick="p8Sign=-1;document.getElementById('p8m_pos').classList.add('primary');document.getElementById('p8m_neg').classList.remove('primary');drawP8()">➡️ (kx − ωt) ⇒ +X</button>
+            <button class="sbtn" id="p8m_neg" onclick="p8Sign=1;document.getElementById('p8m_neg').classList.add('primary');document.getElementById('p8m_pos').classList.remove('primary');drawP8()">⬅️ (kx + ωt) ⇒ −X</button>
+          </div>
+          <div class="ctrl-row"><label>E₀ (V/m)</label><input type="range" id="p8E" min="30" max="300" step="30" value="120" oninput="drawP8()"><span class="val-pill" id="p8EV">120 V/m</span></div>
+          <div class="ctrl-row"><label>k (rad/m)</label><input type="range" id="p8K" min="1" max="10" step="1" value="2" oninput="drawP8()"><span class="val-pill" id="p8KV">2 rad/m</span></div>
+          <div class="readout" id="p8Out" style="margin-top:6px"></div>
+        </div>
+        <canvas id="c8p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 8.1</span><br><strong>Q1:</strong> 12 cm त्रिज्या की वृत्ताकार प्लेटों वाले समांतर पट्ट संधारित्र को 0.15 A की नियत धारा से आवेशित किया जा रहा है। यदि C = 53.2 pF हो, तो (a) प्लेटों के बीच विस्थापन धारा I_d तथा (b) विभवांतर परिवर्तन दर dV/dt ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (a) निरंतरता नियम से प्लेटों के बीच विस्थापन धारा: I_d = I_c = <strong>0.15 A</strong> ✅<br>
+            (b) I = C (dV/dt) ⇒ dV/dt = 0.15 / (53.2 × 10⁻¹²) ≈ <strong>2.82 × 10⁹ V/s</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 8.3 — Board Most VVI</span><br><strong>Q2:</strong> निर्वात में +X दिशा में चलती एक समतल EM तरंग के किसी बिंदु पर विद्युत क्षेत्र E⃗ = 6.3 ĵ V/m है। उस बिंदु पर चुंबकीय क्षेत्र B⃗ (परिमाण व दिशा सहित) ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            परिमाण: B = E / c = 6.3 / (3 × 10⁸) = <strong>2.1 × 10⁻⁸ T</strong>।<br>
+            दिशा: E⃗ × B⃗ = +î (संचरण) और E⃗ = +ĵ ⇒ ĵ × k̂ = +î अतः B⃗ = <strong>2.1 × 10⁻⁸ k̂ T</strong> (+Z दिशा में!) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 8.5</span><br><strong>Q3:</strong> एक रेडियो स्टेशन 7.5 MHz से 12 MHz बैंड में किसी भी आवृत्ति पर ट्यून हो सकता है। इसके संगत तरंगदैर्घ्य (λ) बैंड ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            λ₁ = c / f₁ = (3×10⁸) / (7.5×10⁶) = <strong>40 m</strong>।<br>
+            λ₂ = c / f₂ = (3×10⁸) / (12×10⁶) = <strong>25 m</strong> ⇒ तरंगदैर्घ्य बैंड: <strong>25 m से 40 m</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 8.8 — NEET VVI</span><br><strong>Q4:</strong> एक EM तरंग का विद्युत क्षेत्र E = 3.1 cos(1.8 y + 5.4×10⁶ t) î N/C है। (a) संचरण दिशा, (b) तरंगदैर्घ्य λ, (c) आवृत्ति f तथा (d) चुंबकीय आयाम B₀ ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (a) (ky + ωt) में + चिह्न ⇒ संचरण दिशा <strong>−Y अक्ष</strong> के अनुदिश ✅<br>
+            (b) k = 1.8 ⇒ λ = 2π/1.8 ≈ <strong>3.49 m</strong> ✅<br>
+            (c) ω = 5.4×10⁶ ⇒ f = ω/2π ≈ <strong>0.86 MHz</strong> ✅<br>
+            (d) B₀ = E₀/c = 3.1 / (3×10⁸) ≈ <strong>10.3 nT</strong> (k̂ दिशा में) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NEET PYQ — Radiation Pressure</span><br><strong>Q5:</strong> 18 W/cm² तीव्रता का प्रकाश 20 cm² के पूर्ण अवशोषक पृष्ठ पर लंबवत 30 मिनट तक गिरता है। पृष्ठ को दिया गया कुल संवेग (p) व औसत बल (F) ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            कुल ऊर्जा U = I · A · t = 18 × 20 × (30 × 60) = 6.48 × 10⁵ J।<br>
+            संवेग p = U / c = (6.48 × 10⁵) / (3 × 10⁸) = <strong>2.16 × 10⁻³ kg·m/s</strong> ✅<br>
+            औसत बल F = p / t = (2.16 × 10⁻³) / 1800 = <strong>1.2 × 10⁻⁶ N</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 8.9</span><br><strong>Q6:</strong> 100 W विद्युत बल्ब की 2.5% शक्ति दृश्य विकिरण में बदलती है। बल्ब से 3 m दूरी पर विकिरण की औसत तीव्रता (I) तथा E_rms ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            विकिरण शक्ति P = 2.5% of 100 W = 2.5 W।<br>
+            तीव्रता I = P / (4πr²) = 2.5 / (4 × 3.14 × 9) = <strong>0.0221 W/m²</strong> ✅<br>
+            I = ε₀ c E_rms² ⇒ E_rms = √(0.0221 / (8.85×10⁻¹² × 3×10⁸)) ≈ <strong>2.89 V/m</strong> ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark प्रमाण व महत्वपूर्ण Viva Q&amp;A (EM Waves)</h2>
+        <div class="en-sub">Maxwell Displacement Current • 7 EM Spectrum Bands • Properties of EM Waves • Ozone &amp; Welders • Fog IR • Uncharged Proof</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI</span><br><strong>Q1:</strong> मैक्सवेल की विस्थापन धारा (I_d = ε₀ dΦ_E/dt) से क्या समझते हैं? आवेशित होते संधारित्र के लिए सिद्ध करें कि I_d = I_c तथा मैक्सवेल के चारों समीकरण लिखें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            प्लेटों के बीच विद्युत क्षेत्र E = σ/ε₀ = q/(Aε₀) ⇒ विद्युत फ्लक्स Φ_E = E·A = q/ε₀।<br>
+            दोनों ओर t के सापेक्ष अवकलन करने पर: dΦ_E/dt = (1/ε₀)(dq/dt) = I_c / ε₀ ⇒ <strong>I_d = ε₀(dΦ_E/dt) = I_c</strong>! अतः संशोधित ऐम्पियर–मैक्सवेल नियम ∮B⃗·dl⃗ = μ₀(I_c + ε₀ dΦ_E/dt) सभी पृष्ठों पर संगत है ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI</span><br><strong>Q2:</strong> विद्युत चुंबकीय स्पेक्ट्रम के सभी 7 भागों को घटती तरंगदैर्घ्य (या बढ़ती आवृत्ति) के क्रम में लिखें और प्रत्येक का 1 स्रोत व 2 प्रमुख उपयोग बताएँ।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            क्रम: <strong>(1) रेडियो</strong> (LC दोलित्र; AM/FM, TV), <strong>(2) सूक्ष्म</strong> (मैग्नेट्रॉन; राडार, ओवन), <strong>(3) अवरक्त</strong> (गरम पिंड; रिमोट, फिजियोथेरेपी), <strong>(4) दृश्य</strong> (परमाणु; दृष्टि, फ़ोटोग्राफी), <strong>(5) पराबैंगनी</strong> (सूर्य; जल शुद्धिकरण, LASIK), <strong>(6) X-किरणें</strong> (धातु लक्ष्य; हड्डी जाँच, क्रिस्टल), <strong>(7) गामा</strong> (नाभिक; कैंसर उपचार, विसंक्रमण) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">3-Mark VVI</span><br><strong>Q3:</strong> विद्युत चुंबकीय तरंगों के कोई 5 प्रमुख गुणधर्म लिखें तथा स्पष्ट करें कि इनकी प्रकृति अनुप्रस्थ (Transverse) क्यों होती है।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (1) निर्वात में c = 3×10⁸ m/s से चलती हैं, (2) E⃗ ⊥ B⃗ ⊥ c⃗ होने से अनुप्रस्थ होती हैं (ध्रुवण संभव), (3) आवेशहीन होने से E⃗ या B⃗ में विक्षेपित नहीं होतीं, (4) E₀/B₀ = c व u_E = u_B, (5) ऊर्जा व संवेग (p = U/c) ले जाती हैं ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board Viva VVI</span><br><strong>Q4:</strong> वेल्डिंग करने वाले कारीगर विशेष काँच के चश्मे क्यों पहनते हैं तथा ऊपरी वायुमंडल की ओज़ोन परत मानव जीवन के लिए क्यों आवश्यक है?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            वेल्डिंग आर्क से बड़ी मात्रा में हानिकारक <strong>पराबैंगनी (UV)</strong> किरणें निकलती हैं जिन्हें विशेष काँच सोखकर आँखों को बचाता है। इसी प्रकार ओज़ोन परत सूर्य की घातक UV किरणों को रोककर त्वचा कैंसर व मोतियाबिंद से जीवन की रक्षा करती है ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 2-Mark VVI</span><br><strong>Q5:</strong> कोहरे में फ़ोटोग्राफी के लिए अवरक्त (IR) तरंगें तथा लंबी दूरी के विमान संचालन (RADAR) के लिए सूक्ष्म तरंगें क्यों चुनी जाती हैं?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            अवरक्त तरंगों की तरंगदैर्घ्य दृश्य प्रकाश से अधिक होने से कोहरे के कणों द्वारा इनका प्रकीर्णन बहुत कम होता है (साफ़ फ़ोटो मिलती है)। सूक्ष्म तरंगों की λ छोटी होने से ये बिना फैले सीधी संकरी पुंज बनाती हैं — अतः राडार के लिए सर्वश्रेष्ठ हैं ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NEET / Board Proof</span><br><strong>Q6:</strong> सिद्ध करें कि विद्युत चुंबकीय तरंग में विद्युत क्षेत्र और चुंबकीय क्षेत्र का औसत ऊर्जा घनत्व ठीक बराबर (u_E = u_B) होता है।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            u_E = ¼ ε₀ E₀²। हम जानते हैं E₀ = c B₀ तथा c² = 1/(μ₀ε₀)।<br>
+            अतः u_E = ¼ ε₀ (c² B₀²) = ¼ ε₀ (1/μ₀ε₀) B₀² = <strong>B₀² / (4μ₀) = u_B</strong>! (अर्थात् u_E : u_B = 1 : 1) ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ स्मार्ट क्विज़ (Electromagnetic Waves)</h2>
+        <div class="en-sub">Poll Mode + Countdown Timer Supported • Live Stars Ready</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3></div>
+    <div class="slide-body">
+      <div id="c12Ch8Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch8_emwaves_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  let emAC = null;
+  function playEmSfx(type) {
+    try {
+      if (!emAC) emAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (emAC.state === 'suspended') emAC.resume();
+      const o = emAC.createOscillator(), g = emAC.createGain();
+      o.connect(g); g.connect(emAC.destination);
+      const now = emAC.currentTime;
+      if (type === 'ping') {
+        o.type = 'sine'; o.frequency.setValueAtTime(880, now); o.frequency.exponentialRampToValueAtTime(440, now + 0.14);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        o.start(now); o.stop(now + 0.15);
+      } else {
+        o.type = 'triangle'; o.frequency.setValueAtTime(600, now);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        o.start(now); o.stop(now + 0.06);
+      }
+    } catch (e) {}
+  }
+
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 500, h = parseInt(c.getAttribute('height') || '255', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.2) {
+    if (Math.hypot(x2 - x1, y2 - y1) < 3) return;
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 7.5;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== SIM 1: CHARGING CAPACITOR & DISPLACEMENT CURRENT =====================
+  let p1Mode = 'ac', p1Play = true, p1T = 0;
+  function setP1Mode(m) {
+    p1Mode = m; p1T = 0;
+    document.getElementById('p1m_ac').classList.toggle('primary', m === 'ac');
+    document.getElementById('p1m_dc').classList.toggle('primary', m === 'dc');
+    playEmSfx('tick'); drawP1(0);
+  }
+  function drawP1(dt) {
+    const p = prepCv('c8p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const rate = parseFloat(document.getElementById('p1Rate').value);
+    const C = parseFloat(document.getElementById('p1C').value);
+    document.getElementById('p1RateV').textContent = rate.toFixed(1) + '×';
+    document.getElementById('p1CV').textContent = C + ' μF';
+    if (p1Play && dt > 0) p1T += dt * rate;
+
+    const Ival = p1Mode === 'ac' ? (0.4 * C * Math.cos(p1T * 1.4)) : (0.4 * C * Math.exp(-p1T * 0.45));
+    const Elevel = p1Mode === 'ac' ? Math.sin(p1T * 1.4) : (1 - Math.exp(-p1T * 0.45));
+    const magAlpha = Math.min(1, Math.abs(Ival) / 2.2);
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.52, gap = 64;
+
+    // Wires
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(24, cy); ctx.lineTo(cx - gap / 2, cy);
+    ctx.moveTo(cx + gap / 2, cy); ctx.lineTo(w - 24, cy);
+    ctx.stroke();
+
+    // Parallel Circular Plates (3D Ellipse)
+    ctx.fillStyle = '#475569'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx - gap / 2, cy, 12, 56, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx + gap / 2, cy, 12, 56, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Electric field arrows E between plates
+    if (Math.abs(Elevel) > 0.08) {
+      for (let dy = -36; dy <= 36; dy += 18) {
+        const x1 = Elevel > 0 ? cx - gap / 2 + 14 : cx + gap / 2 - 14;
+        const x2 = Elevel > 0 ? cx + gap / 2 - 14 : cx - gap / 2 + 14;
+        drawArrow(ctx, x1, cy + dy, x2, cy + dy, `rgba(250,204,21,${0.25 + Math.abs(Elevel) * 0.75})`, 2.2);
+      }
+    }
+
+    // Identical Cyan Magnetic Field Loops around Wire (I_c) AND Gap (I_d)!
+    if (magAlpha > 0.06) {
+      [cx - gap - 44, cx, cx + gap + 44].forEach((lx) => {
+        ctx.strokeStyle = `rgba(56,189,248,${magAlpha})`; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.ellipse(lx, cy, 14, 48, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+    }
+
+    // Current arrows I_c
+    if (Math.abs(Ival) > 0.08) {
+      const s = Ival >= 0 ? 1 : -1;
+      drawArrow(ctx, 48, cy - 16, 48 + s * 42, cy - 16, '#fb7185', 2.8);
+      drawArrow(ctx, w - 90, cy - 16, w - 90 + s * 42, cy - 16, '#fb7185', 2.8);
+    }
+
+    ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#fb7185'; ctx.fillText(`Conduction I_c = ${Ival.toFixed(2)} A`, 95, cy + 56);
+    ctx.fillStyle = '#fbbf24'; ctx.fillText(`Displacement I_d = ${Ival.toFixed(2)} A`, cx, h - 18);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText(magAlpha > 0.08 ? '🔵 समान चुंबकीय क्षेत्र लूप B (तार और गैप दोनों में!)' : 'DC पूर्ण आवेशित: dΦ_E/dt = 0 ⇒ I_d = 0, B = 0!', cx, 22);
+
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>चालन धारा I_c</span><b style="color:#fb7185">${Ival.toFixed(2)} A</b></div>
+       <div class="readout-item"><span>विस्थापन I_d</span><b style="color:#fbbf24">${Ival.toFixed(2)} A (= I_c!)</b></div>
+       <div class="readout-item"><span>dΦ_E/dt</span><b style="color:#38bdf8">${(Ival / 8.854e-12 / 1e11).toFixed(2)}×10¹¹ V·m/s</b></div>`;
+  }
+
+  // ===================== SIM 2: 3D ROTATABLE E ⊥ B ⊥ c TRANSVERSE WAVE =====================
+  let p2Play = true, p2Slow = 1, p2Dir = 1, p2Ph = 0;
+  function drawP2(dt) {
+    const p = prepCv('c8p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const yaw = parseFloat(document.getElementById('p2Yaw').value) * Math.PI / 180;
+    const E0 = parseFloat(document.getElementById('p2E0').value);
+    const nLam = parseFloat(document.getElementById('p2Lam').value);
+    document.getElementById('p2YawV').textContent = Math.round(yaw * 180 / Math.PI) + '°';
+    document.getElementById('p2E0V').textContent = E0 + ' V/m';
+    document.getElementById('p2LamV').textContent = nLam + ' λ';
+    document.getElementById('p2DirLbl').textContent = p2Dir > 0 ? '+X' : '−X';
+    if (p2Play && dt > 0) p2Ph += dt * 2.8 * p2Slow * p2Dir;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const ox = 54, oy = h * 0.56, lenX = w - 108;
+    const ampE = 30 + (E0 / 300) * 44;
+    const zx = -Math.cos(yaw) * 0.72, zy = Math.sin(yaw) * 0.52;
+
+    // 3D Axes X, Y, Z
+    drawArrow(ctx, ox, oy, ox + lenX + 18, oy, '#94a3b8', 2); // X
+    drawArrow(ctx, ox, oy + 52, ox, oy - 86, '#38bdf8', 2); // Y (E)
+    drawArrow(ctx, ox - zx * 55, oy - zy * 55, ox + zx * 80, oy + zy * 80, '#fb7185', 2); // Z (B)
+    ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillStyle = '#e2e8f0'; ctx.fillText('X (c⃗)', ox + lenX + 20, oy + 4);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('Y (E⃗)', ox - 16, oy - 90);
+    ctx.fillStyle = '#fb7185'; ctx.fillText('Z (B⃗)', ox + zx * 86 - 14, oy + zy * 86 + 10);
+
+    // Draw E (vertical cyan) & B (horizontal orange-red) vectors + envelopes
+    const N = 48;
+    const ePts = [], bPts = [];
+    for (let i = 0; i <= N; i++) {
+      const f = i / N;
+      const sx = ox + f * lenX;
+      const val = Math.sin(f * nLam * Math.PI * 2 - p2Ph);
+      const ey = oy - val * ampE;
+      const bx = sx + val * ampE * zx, by = oy + val * ampE * zy;
+      ePts.push([sx, ey]); bPts.push([bx, by]);
+      if (i % 2 === 0) {
+        drawArrow(ctx, sx, oy, sx, ey, 'rgba(56,189,248,0.65)', 1.6);
+        drawArrow(ctx, sx, oy, bx, by, 'rgba(251,113,133,0.65)', 1.6);
+      }
+    }
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8; ctx.beginPath();
+    ePts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.8; ctx.beginPath();
+    bPts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+
+    // Propagation vector c
+    const cx1 = p2Dir > 0 ? ox + lenX - 75 : ox + lenX - 20;
+    const cx2 = p2Dir > 0 ? ox + lenX - 20 : ox + lenX - 75;
+    drawArrow(ctx, cx1, 28, cx2, 28, '#fde047', 3);
+    ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+    ctx.fillText(`Propagation c⃗ = E⃗ × B⃗ (${p2Dir > 0 ? '+X' : '−X'})  |  Phase Diff Δφ = 0°`, w * 0.45, 22);
+
+    const B0nT = (E0 / 3e8) * 1e9;
+    document.getElementById('p2Out').innerHTML =
+      `<div class="readout-item"><span>E₀ आयाम</span><b style="color:#38bdf8">${E0} V/m</b></div>
+       <div class="readout-item"><span>B₀ = E₀/c</span><b style="color:#fb7185">${B0nT.toFixed(0)} nT</b></div>
+       <div class="readout-item"><span>चाल c</span><b style="color:#34d399">3 × 10⁸ m/s</b></div>`;
+  }
+
+  // ===================== SIM 3: RADIATION PRESSURE & SOLAR SAIL =====================
+  let p3Surf = 'abs', p3Ph = 0, p3Disp = 0;
+  function setP3Surf(s) {
+    p3Surf = s; p3Disp = 0;
+    document.getElementById('p3m_abs').classList.toggle('primary', s === 'abs');
+    document.getElementById('p3m_ref').classList.toggle('primary', s === 'ref');
+    playEmSfx('tick'); drawP3(0);
+  }
+  function drawP3(dt = 0) {
+    const p = prepCv('c8p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const Ikw = parseFloat(document.getElementById('p3I').value);
+    const A = parseFloat(document.getElementById('p3A').value);
+    document.getElementById('p3IV').textContent = Ikw + ' kW/m²';
+    document.getElementById('p3AV').textContent = A + ' m²';
+
+    const I = Ikw * 1000, c = 3e8;
+    const mult = p3Surf === 'ref' ? 2 : 1;
+    const Prad = mult * I / c; // N/m^2
+    const F = Prad * A;
+    const uAvg = I / c;
+
+    if (dt > 0) {
+      p3Ph += dt * 4.5;
+      p3Disp = Math.min(44, p3Disp + dt * mult * Ikw * 1.4);
+    }
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const px = w * 0.66 + p3Disp, cy = h * 0.46;
+
+    // Incident EM Beam Waves
+    for (let row = -1; row <= 1; row++) {
+      const wy = cy + row * 28;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let x = 24; x < px - 6; x += 4) {
+        const y = wy + 7 * Math.sin((x * 0.12) - p3Ph);
+        if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (p3Surf === 'ref') {
+        ctx.strokeStyle = 'rgba(250,204,21,0.65)'; ctx.lineWidth = 1.8; ctx.beginPath();
+        for (let x = px - 8; x > 32; x -= 4) {
+          const y = wy + 12 + 5 * Math.sin((x * 0.12) + p3Ph);
+          if (x === px - 8) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // Target Plate (Black Absorber vs Shiny Mirror)
+    ctx.fillStyle = p3Surf === 'ref' ? '#e2e8f0' : '#1e293b';
+    ctx.strokeStyle = p3Surf === 'ref' ? '#38bdf8' : '#64748b'; ctx.lineWidth = 3;
+    ctx.fillRect(px, cy - 58, 16, 116); ctx.strokeRect(px, cy - 58, 16, 116);
+    drawArrow(ctx, px + 22, cy, px + 22 + 24 * mult, cy, '#34d399', 3.2);
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'left';
+    ctx.fillText(p3Surf === 'ref' ? 'F = 2IA/c (2×!)' : 'F = IA/c', px + 24, cy - 12);
+
+    // Equal Energy Density Bars u_E = u_B (50%-50%) at bottom
+    const bx = 28, bw = w - 56, by = h - 34;
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx, by, bw * 0.5, 16);
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(bx + bw * 0.5, by, bw * 0.5, 16);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, 16);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('u_E = 50% (¼ε₀E₀²)', bx + bw * 0.25, by + 12);
+    ctx.fillText('u_B = 50% (B₀²/4μ₀)', bx + bw * 0.75, by + 12);
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillText(p3Surf === 'ref' ? '🪞 पूर्ण परावर्तक दर्पण: संवेग परिवर्तन = 2U/c ⇒ दोगुना विकिरण दाब!' : '⬛ पूर्ण अवशोषक पृष्ठ: संवेग परिवर्तन = U/c ⇒ विकिरण दाब P = I/c', w * 0.5, 22);
+
+    document.getElementById('p3Out').innerHTML =
+      `<div class="readout-item"><span>ऊर्जा u_avg</span><b>${(uAvg * 1e6).toFixed(2)} μJ/m³</b></div>
+       <div class="readout-item"><span>विकिरण दाब P</span><b style="color:#fbbf24">${(Prad * 1e6).toFixed(1)} μPa</b></div>
+       <div class="readout-item"><span>कुल बल F</span><b style="color:#34d399">${(F * 1e4).toFixed(2)}×10⁻⁴ N</b></div>`;
+  }
+
+  // ===================== SIM 4: MICROWAVE OVEN, RADAR & IR GREENHOUSE =====================
+  let p4Mode = 'oven', p4Ph = 0, p4Temp = 26;
+  function setP4Mode(m) {
+    p4Mode = m; p4Temp = 26;
+    ['oven', 'radar', 'ir'].forEach(k => document.getElementById('p4m_' + k).classList.toggle('primary', k === m));
+    document.getElementById('p4Slbl').textContent = m === 'oven' ? 'ओवन पावर (2.45 GHz)' : (m === 'radar' ? 'राडार दूरी स्कैन' : 'वायुमंडल CO₂ स्तर');
+    playEmSfx('ping'); drawP4(0);
+  }
+  function drawP4(dt = 0) {
+    const p = prepCv('c8p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const s = parseFloat(document.getElementById('p4S').value);
+    document.getElementById('p4SV').textContent = s * 10 + '%';
+    if (dt > 0) p4Ph += dt * (1.5 + s * 0.45);
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p4Mode === 'oven') {
+      if (dt > 0) p4Temp = Math.min(98, p4Temp + dt * s * 0.85);
+      // Oscillating Microwave E-field wave
+      ctx.strokeStyle = 'rgba(251,146,60,0.55)'; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let x = 24; x < w - 24; x += 5) {
+        const y = h * 0.5 + 32 * Math.sin(x * 0.05 - p4Ph);
+        if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      // 8 flipping H2O polar dipoles!
+      for (let i = 0; i < 8; i++) {
+        const mx = 68 + (i % 4) * ((w - 136) / 3), my = i < 4 ? h * 0.34 : h * 0.68;
+        const ang = Math.sin(p4Ph + i * 0.6) * 1.4;
+        ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.arc(11, -8, 5.5, 0, Math.PI * 2); ctx.arc(11, 8, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`🍳 2.45 GHz Microwave → H₂O जल द्विध्रुव अनुनाद कंपन ⇒ भोजन तापमान: ${p4Temp.toFixed(0)}°C!`, w * 0.5, 22);
+      document.getElementById('p4Out').innerHTML =
+        `<div class="readout-item"><span>आवृत्ति</span><b>2.45 GHz</b></div>
+         <div class="readout-item"><span>भोजन ताप</span><b style="color:#fb7185">${p4Temp.toFixed(1)} °C</b></div>
+         <div class="readout-item"><span>सिद्धांत</span><b>H₂O अनुनाद तापन</b></div>`;
+    } else if (p4Mode === 'radar') {
+      const dx = 72, dy = h * 0.66, planeX = w * 0.35 + (s / 10) * (w * 0.52), planeY = h * 0.28;
+      // Radar Dish
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(dx, dy, 26, -1.2, 0.3); ctx.stroke();
+      // Pulsing microwave beam to airplane
+      const pr = (p4Ph * 0.35) % 1;
+      const bx = dx + (planeX - dx) * pr, by = dy + (planeY - dy) * pr;
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(bx, by, 14, -0.9, 0.2); ctx.stroke();
+      ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✈️', planeX, planeY + 8);
+      const distKm = (s * 12).toFixed(0);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`📡 Microwave RADAR: सीधी संकरी पुंज ⇒ विमान दूरी = ${distKm} km`, w * 0.5, 22);
+      document.getElementById('p4Out').innerHTML =
+        `<div class="readout-item"><span>विमान दूरी d</span><b>${distKm} km</b></div>
+         <div class="readout-item"><span>इको समय 2d/c</span><b>${((2 * s * 12000 / 3e8) * 1e6).toFixed(0)} μs</b></div>`;
+    } else {
+      // Greenhouse IR trapping
+      ctx.fillStyle = '#065f46'; ctx.fillRect(0, h - 42, w, 42);
+      ctx.fillStyle = `rgba(148,163,184,${0.12 + s * 0.05})`; ctx.fillRect(0, 44, w, 34);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`CO₂ + H₂O ग्रीनहाउस परत (${s * 10}%)`, w * 0.5, 65);
+      // Visible sun rays coming down
+      for (let i = 0; i < 4; i++) drawArrow(ctx, 80 + i * 95, 16, 110 + i * 95, h - 44, '#fde047', 2.2);
+      // Outgoing IR trapped and reflected back!
+      for (let i = 0; i < 4; i++) {
+        const ix = 120 + i * 95;
+        drawArrow(ctx, ix, h - 44, ix + 18, 78, '#fb7185', 2);
+        if (s >= 3) drawArrow(ctx, ix + 18, 78, ix + 38, h - 44, '#f97316', 2);
+      }
+      const earthT = -18 + s * 3.8;
+      document.getElementById('p4Out').innerHTML =
+        `<div class="readout-item"><span>अवरक्त (IR) रोक</span><b>${s * 10}%</b></div>
+         <div class="readout-item"><span>पृथ्वी औसत ताप</span><b style="color:${earthT>22?'#fb7185':'#34d399'}">${earthT >= 0 ? '+' : ''}${earthT.toFixed(0)} °C</b></div>`;
+    }
+  }
+
+  // ===================== SIM 5: UV OZONE SHIELD, X-RAY SCANNER & PENETRATION =====================
+  let p5Mode = 'uv', p5Ph = 0;
+  function setP5Mode(m) {
+    p5Mode = m;
+    ['uv', 'xray', 'pen'].forEach(k => document.getElementById('p5m_' + k).classList.toggle('primary', k === m));
+    document.getElementById('p5Slbl').textContent = m === 'uv' ? 'ओज़ोन परत मोटाई (%)' : (m === 'xray' ? 'स्कैनर पोज़िशन (%)' : 'विकिरण ऊर्जा स्तर');
+    playEmSfx('tick'); drawP5(0);
+  }
+  function drawP5(dt = 0) {
+    const p = prepCv('c8p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const s = parseFloat(document.getElementById('p5S').value);
+    document.getElementById('p5SV').textContent = s + '%';
+    if (dt > 0) p5Ph += dt * 3;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p5Mode === 'uv') {
+      // Ozone layer shield
+      ctx.fillStyle = '#065f46'; ctx.fillRect(0, h - 36, w, 36);
+      ctx.fillStyle = `rgba(56,189,248,${s / 130})`; ctx.fillRect(0, 68, w, 32);
+      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(`🛡️ ओज़ोन परत (O₃ — 40–50 km ऊँचाई) | सुरक्षा: ${s}%`, w * 0.5, 88);
+      const passed = Math.round((100 - s) / 14);
+      for (let i = 0; i < 7; i++) {
+        const rx = 55 + i * ((w - 110) / 6);
+        const reachGround = i < passed;
+        drawArrow(ctx, rx, 18, rx, reachGround ? h - 38 : 68, '#c084fc', 2.6);
+      }
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>ओज़ोन कवच</span><b>${s}%</b></div>
+         <div class="readout-item"><span>UV खतरा</span><b style="color:${s<40?'#fb7185':'#34d399'}">${s < 40 ? '⚠️ HIGH UV DANGER!' : '✅ सुरक्षित (Protected)'}</b></div>`;
+    } else if (p5Mode === 'xray') {
+      // X-ray beam scanning tissue vs calcium bone
+      const sx = 55 + (s / 100) * (w - 110);
+      ctx.fillStyle = 'rgba(251,146,60,0.22)'; ctx.fillRect(w * 0.25, 76, w * 0.5, 92);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(w * 0.42, 92, w * 0.16, 62); // Dense Bone
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('Soft Tissue (मांस)', w * 0.33, 126);
+      ctx.fillStyle = '#0f172a'; ctx.fillText('Bone (हड्डी)', w * 0.5, 126);
+      const hitBone = sx > w * 0.42 && sx < w * 0.58;
+      drawArrow(ctx, sx, 22, sx, hitBone ? 92 : h - 22, '#38bdf8', 3.4);
+      ctx.fillStyle = hitBone ? '#fbbf24' : '#34d399'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(hitBone ? '🩻 हड्डी (Ca) ने X-Ray रोकी ⇒ फिल्म पर सफ़ेद छाया!' : '🩻 X-Ray मांस से सीधे पार हो गई ⇒ फिल्म पर काला भाग!', w * 0.5, h - 8);
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>क्षेत्र</span><b>${hitBone ? 'हड्डी (Calcium)' : 'मांस (Tissue)'}</b></div>
+         <div class="readout-item"><span>फिल्म छवि</span><b>${hitBone ? 'सफ़ेद (Blocked)' : 'काली (Transmitted)'}</b></div>`;
+    } else {
+      // Penetration wall: Paper, Al, Lead
+      const walls = [[w * 0.36, '#e2e8f0', 'Paper'], [w * 0.56, '#94a3b8', 'Al Sheet'], [w * 0.78, '#475569', 'Thick Lead']];
+      walls.forEach(([wx, col, nm]) => {
+        ctx.fillStyle = col; ctx.fillRect(wx, 42, 16, h - 74);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+        ctx.fillText(nm, wx + 8, h - 14);
+      });
+      drawArrow(ctx, 28, 76, w * 0.36, 76, '#c084fc', 3); // UV stopped at Paper
+      drawArrow(ctx, 28, 126, w * 0.56, 126, '#38bdf8', 3); // X-Ray stopped at Al/Lead
+      drawArrow(ctx, 28, 176, w * 0.78, 176, '#fb7185', 3.5); // Gamma stopped only at thick Lead!
+      ctx.textAlign = 'left'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillStyle = '#c084fc'; ctx.fillText('UV', 34, 68);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('X-Ray', 34, 118);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('Gamma (Max Penetrating!)', 34, 168);
+      document.getElementById('p5Out').innerHTML =
+        `<div class="readout-item"><span>भेदन क्रम</span><b style="color:#fb7185">UV &lt; X-Ray &lt; Gamma (अधिकतम!)</b></div>`;
+    }
+  }
+
+  // ===================== SIM 6: FULL LOGARITHMIC EM SPECTRUM EXPLORER =====================
+  function setP6Exp(v) { document.getElementById('p6Log').value = v; playEmSfx('tick'); drawP6(0); }
+  let p6Ph = 0;
+  function drawP6(dt = 0) {
+    const p = prepCv('c8p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const lg = parseFloat(document.getElementById('p6Log').value);
+    document.getElementById('p6LogV').textContent = `10^(${lg.toFixed(1)}) m`;
+    if (dt > 0) p6Ph += dt * 3.5;
+
+    const lam = Math.pow(10, lg);
+    const freq = 3e8 / lam;
+    const ev = (6.626e-34 * freq) / 1.6e-19;
+
+    let band = 'Radio Waves', col = '#ef4444', src = 'LC दोलित्र', use = 'AM/FM रेडियो, TV, मोबाइल';
+    if (lg < -1 && lg >= -3) { band = 'Microwaves'; col = '#f97316'; src = 'मैग्नेट्रॉन/क्लाइस्ट्रॉन'; use = 'RADAR, माइक्रोवेव ओवन'; }
+    else if (lg < -3 && lg >= -6.15) { band = 'Infrared (IR)'; col = '#fbbf24'; src = 'गरम पिंड/अणु'; use = 'TV रिमोट, ग्रीनहाउस, सिकाई'; }
+    else if (lg < -6.15 && lg >= -6.42) { band = 'Visible Light (VIBGYOR)'; col = '#34d399'; src = 'परमाणु इलेक्ट्रॉन'; use = 'मानव दृष्टि, फोटोग्राफी'; }
+    else if (lg < -6.42 && lg >= -8) { band = 'Ultraviolet (UV)'; col = '#38bdf8'; src = 'सूर्य, वेल्डिंग आर्क'; use = 'ओज़ोन सुरक्षा, RO+UV, LASIK'; }
+    else if (lg < -8 && lg >= -11) { band = 'X-Rays'; col = '#818cf8'; src = 'धातु पर तेज़ e⁻'; use = 'हड्डी फ्रैक्चर, क्रिस्टल जाँच'; }
+    else if (lg < -11) { band = 'Gamma Rays'; col = '#e879f9'; src = 'रेडियोधर्मी नाभिक'; use = 'कैंसर रेडियोथेरेपी (Max ν!)'; }
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Spectrum Ribbon at top
+    const rx = 20, rw = w - 40, ry = 32, rh = 24;
+    const grad = ctx.createLinearGradient(rx, 0, rx + rw, 0);
+    grad.addColorStop(0, '#ef4444'); grad.addColorStop(0.25, '#f97316'); grad.addColorStop(0.45, '#fbbf24');
+    grad.addColorStop(0.55, '#34d399'); grad.addColorStop(0.68, '#38bdf8'); grad.addColorStop(0.84, '#818cf8'); grad.addColorStop(1, '#e879f9');
+    ctx.fillStyle = grad; ctx.fillRect(rx, ry, rw, rh);
+
+    // Marker on ribbon (left=long λ +3, right=short λ -14)
+    const frac = (3 - lg) / 17;
+    const mx = rx + frac * rw;
+    ctx.fillStyle = '#fff'; ctx.fillRect(mx - 2, ry - 6, 4, rh + 12);
+
+    // Dynamic Wave whose visual frequency grows smoothly from left to right!
+    const visFreq = 1.5 + frac * 18;
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const sx = rx + (i / 200) * rw;
+      const sy = h * 0.58 + 38 * Math.sin((i / 200) * Math.PI * 2 * visFreq - p6Ph);
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = col; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(`📡 ${band}  |  स्रोत: ${src}`, w * 0.5, 22);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillText(`उपयोग: ${use}`, w * 0.5, h - 18);
+
+    document.getElementById('p6Out').innerHTML =
+      `<div class="readout-item"><span>आवृत्ति ν</span><b>${freq.toExponential(1)} Hz</b></div>
+       <div class="readout-item"><span>फोटॉन ऊर्जा</span><b style="color:#fbbf24">${ev < 0.01 ? ev.toExponential(1) : (ev > 1000 ? ev.toExponential(1) : ev.toFixed(2))} eV</b></div>
+       <div class="readout-item"><span>चाल (निर्वात)</span><b style="color:#34d399">3×10⁸ m/s</b></div>`;
+  }
+
+  // ===================== SIM 8: WAVE EQUATION DECODER LAB =====================
+  let p8Sign = -1;
+  function drawP8() {
+    const p = prepCv('c8p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const E0 = parseFloat(document.getElementById('p8E').value);
+    const k = parseFloat(document.getElementById('p8K').value);
+    document.getElementById('p8EV').textContent = E0 + ' V/m';
+    document.getElementById('p8KV').textContent = k + ' rad/m';
+
+    const lam = (2 * Math.PI) / k;
+    const omega = k * 3e8;
+    const freqMHz = (omega / (2 * Math.PI)) / 1e6;
+    const B0nT = (E0 / 3e8) * 1e9;
+    const I = 0.5 * 8.854e-12 * 3e8 * E0 * E0;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.58;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const sx = 24 + (i / 140) * (w - 48);
+      const sy = cy - (26 + E0 * 0.14) * Math.sin((i / 140) * Math.PI * 2 * (k * 0.45));
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    drawArrow(ctx, p8Sign < 0 ? w * 0.35 : w * 0.65, 36, p8Sign < 0 ? w * 0.65 : w * 0.35, 36, '#fde047', 3);
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(`E_y = ${E0} sin(${k}x ${p8Sign < 0 ? '−' : '+'} ${(omega / 1e8).toFixed(1)}×10⁸ t)  ⇒  ${p8Sign < 0 ? '+X दिशा' : '−X दिशा'}`, w * 0.5, 20);
+
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>λ = 2π/k</span><b>${lam.toFixed(2)} m</b></div>
+       <div class="readout-item"><span>f = ω/2π</span><b>${freqMHz.toFixed(1)} MHz</b></div>
+       <div class="readout-item"><span>B₀ &amp; I</span><b style="color:#34d399">${B0nT.toFixed(0)} nT | ${I.toFixed(1)} W/m²</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0) drawP1(dt);
+    if (cs === 1) drawP2(dt);
+    if (cs === 2) drawP3(dt);
+    if (cs === 3) drawP4(dt);
+    if (cs === 4) drawP5(dt);
+    if (cs === 5) drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch8QuizData = [
+    { q: "विद्युत चुंबकीय तरंग के संचरण की दिशा होती है: [Bihar Board Most VVI]", opts: ["E⃗ के समांतर", "B⃗ के समांतर", "B⃗ × E⃗ के समांतर", "E⃗ × B⃗ के समांतर"], ans: 3, exp: "संचरण की दिशा सदैव E⃗ × B⃗ के अनुदिश (दाएँ हाथ के नियम से) होती है!" },
+    { q: "राशि 1 / √(μ₀ ε₀) का मान तथा विमा क्रमशः होती है: [Bihar Board Most VVI]", opts: ["3×10⁸ m/s ; [LT⁻¹]", "3×10⁶ m/s ; [LT⁻²]", "9×10⁹ ; [L²T⁻²]", "1 ; विमाहीन"], ans: 0, exp: "निर्वात में EM तरंग की चाल c = 1/√(μ₀ε₀) = 3×10⁸ m/s जिसकी विमा [LT⁻¹] है।" },
+    { q: "विद्युत चुंबकीय तरंगों का मूल स्रोत (Source) क्या है? [Board/NEET VVI]", opts: ["स्थिर आवेश", "नियत वेग से गतिमान आवेश", "त्वरित (Accelerated) आवेश", "उदासीन कण"], ans: 2, exp: "केवल त्वरित या दोलनशील आवेश ही विद्युत चुंबकीय तरंगें विकिरित करता है!" },
+    { q: "विस्थापन धारा (Displacement Current I_d) का सूत्र है: [Bihar Board VVI]", opts: ["ε₀ dΦ_B/dt", "ε₀ dΦ_E/dt", "μ₀ dΦ_E/dt", "μ₀ dΦ_B/dt"], ans: 1, exp: "मैक्सवेल के अनुसार बदलते विद्युत फ्लक्स से उत्पन्न विस्थापन धारा I_d = ε₀ (dΦ_E / dt) होती है।" },
+    { q: "निम्नलिखित में से किस विद्युत चुंबकीय तरंग की तरंगदैर्घ्य सबसे छोटी (और आवृत्ति सबसे अधिक) होती है? [Bihar Board Most VVI]", opts: ["रेडियो तरंगें", "अवरक्त तरंगें", "X-किरणें", "गामा किरणें (Gamma Rays)"], ans: 3, exp: "गामा किरणों की तरंगदैर्घ्य (< 10⁻¹⁰ m) न्यूनतम तथा आवृत्ति व भेदन क्षमता सर्वाधिक होती है।" },
+    { q: "निम्न में से कौन विद्युत चुंबकीय तरंग नहीं है? [Bihar Board Most VVI]", opts: ["प्रकाश तरंगें", "X-किरणें", "ध्वनि तरंगें", "अवरक्त किरणें"], ans: 2, exp: "ध्वनि तरंगें यांत्रिक (अनुदैर्ध्य) तरंगें हैं जिन्हें माध्यम चाहिए — ये EM तरंग नहीं हैं!" },
+    { q: "वायुमंडल की ओज़ोन परत सूर्य से आने वाली किस हानिकारक विकिरण को रोकती है? [Board VVI]", opts: ["अवरक्त (IR)", "पराबैंगनी (UV)", "सूक्ष्म तरंगें", "रेडियो तरंगें"], ans: 1, exp: "ओज़ोन परत (O₃) हानिकारक पराबैंगनी (UV) किरणों को अवशोषित कर पृथ्वी पर जीवन बचाती है।" },
+    { q: "किसी समतल EM तरंग में औसत विद्युत ऊर्जा घनत्व (u_E) व औसत चुंबकीय ऊर्जा घनत्व (u_B) का अनुपात होता है: [NEET VVI]", opts: ["c : 1", "1 : c", "1 : 1", "2 : 1"], ans: 2, exp: "EM तरंग में u_E = ¼ε₀E₀² और u_B = B₀²/4μ₀ सदैव ठीक बराबर (1 : 1) होते हैं!" },
+    { q: "विमान संचालन के राडार (RADAR) तथा माइक्रोवेव ओवन में किस तरंग का उपयोग होता है?", opts: ["सूक्ष्म तरंगें (Microwaves)", "पराबैंगनी किरणें", "गामा किरणें", "दृश्य प्रकाश"], ans: 0, exp: "राडार में सीधी पुंज व ओवन में जल अणुओं के अनुनाद तापन के लिए सूक्ष्म तरंगें उपयोग होती हैं।" },
+    { q: "यदि किसी EM तरंग के विद्युत क्षेत्र व चुंबकीय क्षेत्र के बीच कलांतर पूछा जाए, तो वह होता है: [NEET Trap!]", opts: ["0° (समान कला)", "45°", "90°", "180°"], ans: 0, exp: "ध्यान दें! स्थान में E⃗ ⊥ B⃗ (90°) हैं, पर समय/कला में दोनों साथ अधिकतम व साथ शून्य होते हैं ⇒ कलांतर = 0°!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch8Quiz', c12Ch8QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

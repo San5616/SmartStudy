@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Ch 1: गति (Motion) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  .visual-strip.two { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 64px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(250,204,21,0.14), rgba(56,189,248,0.11));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .speed-row { display: inline-flex; gap: 4px; align-items: center; }
+  .spd-btn {
+    padding: 3px 7px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .spd-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .conv-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 6px 9px; margin-top: 7px; font-size: 0.8rem;
+  }
+  .conv-bar input {
+    width: 68px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--cyan);
+    background: var(--card); color: var(--text); font-weight: 800; text-align: center;
+  }
+
+  .eq-check-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px;
+  }
+  @media (max-width: 640px) { .eq-check-grid { grid-template-columns: 1fr; } }
+  .eq-pill {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 6px 8px; font-size: 0.78rem; color: var(--text-soft);
+  }
+  .eq-pill.hi { border-color: var(--yellow); background: rgba(250,204,21,0.12); }
+  .eq-pill strong { color: var(--cyan); display: block; font-size: 0.82rem; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .drag-hint {
+    font-size: 0.72rem; color: var(--cyan); font-weight: 700;
+    background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:#38bdf8">🚀 गति (Motion — 3D Smart Lab)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: REST, MOTION, DISTANCE & DISPLACEMENT ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: दूरी-विस्थापन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: गति, विराम, अदिश–सदिश तथा दूरी बनाम विस्थापन (Motion, Distance &amp; Displacement)</h2>
+        <div class="en-sub">Rest &amp; Motion Relativity • Reference Point • Scalar vs Vector • Distance ≥ |Displacement|</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: दूरी ≥ |विस्थापन| | पूरा चक्कर ⇒ विस्थापन = 0 | SI मात्रक: मीटर (m)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.1 गति व विराम की सापेक्षता तथा निर्देश बिंदु (Reference Point)" data-subtopic-id="mot_1_1">
+            <span class="box-tag">🚌 विराम व गति (Rest &amp; Motion are Relative) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>विराम (Rest):</strong> यदि समय के साथ किसी निर्देश बिंदु (मूल बिंदु) के सापेक्ष वस्तु की स्थिति न बदले।</li>
+              <li><strong>गति (Motion):</strong> यदि समय के साथ किसी निर्देश बिंदु के सापेक्ष वस्तु की स्थिति लगातार बदले।</li>
+              <li><strong>सापेक्षता (Relativity):</strong> चलती बस में बैठा यात्री अपने सह-यात्री के लिए <strong>विराम</strong> में है, पर बाहर सड़क पर खड़े व्यक्ति के लिए <strong>गति</strong> में है!</li>
+            </ul>
+            <div class="en-block"><strong>Rest &amp; Motion:</strong> Rest and motion are relative terms defined with respect to a fixed <strong>reference point (origin)</strong>. A bus passenger is at rest relative to a co-passenger but in motion relative to trees outside.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.2 अदिश (Scalar) व सदिश (Vector) राशियाँ — परिभाषा व उदाहरण" data-subtopic-id="mot_1_2">
+            <span class="box-tag">🧭 अदिश बनाम सदिश (Scalar vs Vector) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अदिश राशि (Scalar):</strong> केवल <strong>परिमाण (Magnitude)</strong>, दिशा नहीं — जैसे: दूरी, चाल, समय, द्रव्यमान, कार्य।</li>
+              <li><strong>सदिश राशि (Vector):</strong> <strong>परिमाण + निश्चित दिशा</strong> दोनों — जैसे: विस्थापन, वेग, त्वरण, बल, संवेग।</li>
+            </ul>
+            <div class="en-block"><strong>Scalar:</strong> Only magnitude (distance, speed, time, mass). <strong>Vector:</strong> Both magnitude &amp; direction (displacement, velocity, acceleration, force).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.3 दूरी (Distance) बनाम विस्थापन (Displacement) — 4 मुख्य अंतर व वृत्तीय पथ" data-subtopic-id="mot_1_3">
+            <span class="box-tag">📏 दूरी बनाम विस्थापन (4-Mark Board VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>गुण</th><th>दूरी (Distance)</th><th>विस्थापन (Displacement)</th></tr>
+              <tr><td>परिभाषा</td><td>चले गए वास्तविक पथ की कुल लंबाई</td><td>प्रारंभिक व अंतिम बिंदु की न्यूनतम सीधी दूरी</td></tr>
+              <tr><td>राशि</td><td>अदिश (Scalar)</td><td>सदिश (Vector)</td></tr>
+              <tr><td>मान</td><td>सदैव धनात्मक (+) व कभी घटती नहीं</td><td>धनात्मक (+), ऋणात्मक (−) या शून्य (0)</td></tr>
+              <tr><td>संबंध</td><td colspan="2"><strong>दूरी ≥ |विस्थापन|</strong> (सीधी रेखा में एक ही दिशा ⇒ दोनों बराबर)</td></tr>
+            </table>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <rect x="6" y="18" width="44" height="22" rx="5" fill="#0ea5e9"/>
+                  <rect x="13" y="22" width="11" height="8" rx="2" fill="#e0f2fe"/><rect x="29" y="22" width="11" height="8" rx="2" fill="#e0f2fe"/>
+                  <circle cx="16" cy="42" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><circle cx="40" cy="42" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                  <path d="M55 28 L75 28" stroke="#facc15" stroke-width="3" stroke-dasharray="4 2"/>
+                  <circle cx="90" cy="24" r="7" fill="#22c55e"/><rect x="88" y="31" width="4" height="14" fill="#92400e"/>
+                </svg>
+                <strong>गति की सापेक्षता</strong>बस यात्री बनाम पेड़
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <path d="M12 44 Q32 8 54 30 T98 16" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+                  <line x1="12" y1="44" x2="94" y2="17" stroke="#22c55e" stroke-width="3" stroke-dasharray="5 3"/>
+                  <polygon points="98,16 88,14 91,23" fill="#22c55e"/>
+                  <circle cx="12" cy="44" r="4" fill="#facc15"/><circle cx="98" cy="16" r="4" fill="#f97316"/>
+                </svg>
+                <strong>टेढ़ा पथ vs सीधा तीर</strong>दूरी 5 km, विस्थापन 3 km
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <circle cx="55" cy="28" r="20" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                  <circle cx="55" cy="8" r="4.5" fill="#facc15"/>
+                  <text x="55" y="32" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="800">s = 0</text>
+                </svg>
+                <strong>पूरा वृत्तीय चक्कर</strong>दूरी = 2πr, विस्थापन = 0
+              </div>
+            </div>
+            <div class="en-block"><strong>Distance vs Displacement:</strong> Distance is actual path length (scalar, always &gt; 0). Displacement is shortest directed distance from start to finish (vector, can be +, −, or 0). Always: Distance ≥ |Displacement|.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>यदि कोई एथलीट 7 m त्रिज्या वाले वृत्ताकार ट्रैक का एक पूरा चक्कर लगाए, तो दूरी और विस्थापन कितना होगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">दूरी = 2πr = 2 × (22/7) × 7 = <strong>44 m</strong>, पर वापस प्रारंभिक बिंदु पर पहुँचने से विस्थापन = <strong>0 m</strong>।</div>
+              </li>
+              <li>एक लड़का 4 m पूर्व फिर 3 m उत्तर चलता है। उसकी दूरी व विस्थापन निकालें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">दूरी = 4 + 3 = <strong>7 m</strong>; विस्थापन = √(4² + 3²) = √25 = <strong>5 m</strong> (उत्तर-पूर्व)।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🗺️ 3D Rotatable Distance vs Displacement Path Lab</h3>
+              <span class="drag-hint">🖱️ Drag 3D View</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="m1Pre0" onclick="setM1Mode(0)">🏠 Home→School (L-Path)</button>
+              <button class="pbtn" id="m1Pre1" onclick="setM1Mode(1)">⭕ Circular Park (Full Lap)</button>
+              <button class="pbtn" id="m1Pre2" onclick="setM1Mode(2)">↔️ Forward + Reverse</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvMot1" height="255" style="cursor:grab"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="m1PlayBtn" onclick="toggleM1Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="stepM1(-5)">⏮</button>
+              <input type="range" id="m1Scrub" min="0" max="100" value="45" oninput="scrubM1(this.value)" style="flex:1">
+              <button class="sbtn" onclick="stepM1(5)">⏭</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="m1s25" onclick="setM1Spd(0.25)">0.25x</button>
+                <button class="spd-btn" id="m1s50" onclick="setM1Spd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="m1s100" onclick="setM1Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>3D Tilt Angle</span><span id="m1TiltVal">26°</span></label><input type="range" id="m1Tilt" min="5" max="50" value="26" oninput="drawMot1()"></div>
+              <div class="slider-item"><label><span>Track Scale (L/R)</span><span id="m1ScaleVal">40 m</span></label><input type="range" id="m1Scale" min="10" max="100" value="40" oninput="drawMot1()"></div>
+            </div>
+            <div class="readout-bar" id="m1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: UNIFORM/NON-UNIFORM, SPEED & VELOCITY ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: चाल व वेग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: एकसमान व असमान गति, चाल, वेग तथा km/h ↔ m/s रूपांतरण (Speed &amp; Velocity)</h2>
+        <div class="en-sub">Uniform vs Non-Uniform Motion • Average Speed vs Velocity • Speedometer &amp; Odometer</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: चाल = दूरी/समय | वेग = विस्थापन/समय | × 5/18 (km/h→m/s) | SI: m/s</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.4 एकसमान (Uniform) तथा असमान (Non-Uniform) गति उदाहरण सहित" data-subtopic-id="mot_2_1">
+            <span class="box-tag">🚗 एकसमान बनाम असमान गति <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>एकसमान गति (Uniform Motion):</strong> समान समय-अंतरालों में <strong>समान दूरी</strong> तय करना (जैसे खाली हाईवे पर हर 2 s में ठीक 20 m)।</li>
+              <li><strong>असमान गति (Non-Uniform Motion):</strong> समान समय-अंतरालों में <strong>असमान दूरी</strong> तय करना (जैसे भीड़भाड़ वाली सड़क पर कार, गिरती हुई गेंद)।</li>
+            </ul>
+            <div class="en-block"><strong>Uniform Motion:</strong> Equal distances in equal time intervals. <strong>Non-Uniform Motion:</strong> Unequal distances in equal time intervals (e.g., car in traffic, freely falling body).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.5 चाल (Speed), औसत चाल, वेग (Velocity) व औसत वेग के सूत्र" data-subtopic-id="mot_2_2">
+            <span class="box-tag">⚡ चाल बनाम वेग (Speed vs Velocity) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">चाल v = s/t &nbsp;|&nbsp; औसत चाल = (कुल दूरी)/(कुल समय) &nbsp;|&nbsp; औसत वेग (नियत a) = (u + v)/2</div>
+            <table class="mini-tbl">
+              <tr><th>तुलना</th><th>चाल (Speed)</th><th>वेग (Velocity)</th></tr>
+              <tr><td>राशि</td><td>अदिश (केवल मान)</td><td>सदिश (मान + दिशा)</td></tr>
+              <tr><td>दिशा बदलने पर</td><td>अपरिवर्तित रह सकती है</td><td>वेग अवश्य बदल जाता है!</td></tr>
+              <tr><td>मान</td><td>सदैव धनात्मक (+)</td><td>+, − या 0 (वापस आने पर औसत वेग = 0)</td></tr>
+            </table>
+            <div class="tip-pill"><strong>🔥 बोर्ड महा-ट्रिक:</strong> यदि कोई वस्तु समान दूरी जाते समय $v_1$ और लौटते समय $v_2$ चाल से चले, तो औसत चाल = <strong>2v₁v₂/(v₁ + v₂)</strong> होती है (न कि $(v_1+v_2)/2$)!</div>
+            <div class="en-block"><strong>Speed vs Velocity:</strong> Speed = Distance/Time (scalar). Velocity = Displacement/Time (vector). Same-distance round-trip average speed = <strong>2v₁v₂/(v₁ + v₂)</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.6 स्पीडोमीटर, ओडोमीटर तथा km/h ↔ m/s रूपांतरण (5/18 नियम)" data-subtopic-id="mot_2_3">
+            <span class="box-tag">🎛️ यंत्र व मात्रक रूपांतरण (5/18 Golden Rule) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>स्पीडोमीटर (Speedometer):</strong> वाहन की <strong>तात्क्षणिक चाल (Instantaneous Speed)</strong> मापता है।</li>
+              <li><strong>ओडोमीटर (Odometer):</strong> वाहन द्वारा तय <strong>कुल दूरी (Total Distance)</strong> मापता है।</li>
+              <li><strong>गोल्डन रूपांतरण:</strong> 1 km/h = 1000 m / 3600 s = <strong>5/18 m/s</strong>। अतः <strong>km/h → m/s में × 5/18</strong> तथा <strong>m/s → km/h में × 18/5</strong>!</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <path d="M22 44 A33 33 0 1 1 88 44" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="55" y1="42" x2="76" y2="20" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="55" cy="42" r="4" fill="#facc15"/>
+                  <text x="55" y="53" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="800">72 km/h</text>
+                </svg>
+                <strong>स्पीडोमीटर</strong>तात्क्षणिक चाल
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <rect x="10" y="14" width="90" height="28" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+                  <text x="55" y="33" text-anchor="middle" fill="#4ade80" font-size="13" font-family="monospace" font-weight="800">01248 km</text>
+                </svg>
+                <strong>ओडोमीटर</strong>कुल तय दूरी
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <rect x="6" y="10" width="98" height="36" rx="8" fill="rgba(250,204,21,0.14)" stroke="#facc15" stroke-width="1.5"/>
+                  <text x="55" y="25" text-anchor="middle" fill="#facc15" font-size="10" font-weight="800">36 km/h = 10 m/s</text>
+                  <text x="55" y="40" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">72 km/h = 20 m/s</text>
+                </svg>
+                <strong>× 5/18 शॉर्टकट</strong>तुरंत याद रखें!
+              </div>
+            </div>
+            <div class="en-block"><strong>Speedometer</strong> measures instantaneous speed; <strong>Odometer</strong> measures total distance. Multiply km/h by <strong>5/18</strong> to get m/s (36→10, 54→15, 72→20, 90→25 m/s).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>54 km/h और 90 km/h को m/s में बदलें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">54 × 5/18 = <strong>15 m/s</strong> तथा 90 × 5/18 = <strong>25 m/s</strong>।</div>
+              </li>
+              <li>एक कार पहले 16 m को 4 s में तथा अगले 16 m को 2 s में तय करती है। औसत चाल ज्ञात करें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">औसत चाल = (16+16)/(4+2) = 32/6 = <strong>5.33 m/s</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🏎️ 3D Uniform vs Non-Uniform Race &amp; Live Dashboard</h3>
+              <button class="sbtn" id="m2SfxBtn" onclick="toggleM2Sfx()">🔊 Horn</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvMot2" height="255"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="m2PlayBtn" onclick="toggleM2Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="stepM2(-4)">⏮</button>
+              <input type="range" id="m2Scrub" min="0" max="100" value="35" oninput="scrubM2(this.value)" style="flex:1">
+              <button class="sbtn" onclick="stepM2(4)">⏭</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="m2s50" onclick="setM2Spd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="m2s100" onclick="setM2Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>🔵 Uniform Speed (km/h)</span><span id="m2UVal">54 km/h</span></label><input type="range" id="m2U" min="18" max="108" step="9" value="54" oninput="drawMot2()"></div>
+              <div class="slider-item"><label><span>🔴 Non-Uniform Boost</span><span id="m2AVal">4.0 m/s²</span></label><input type="range" id="m2A" min="1" max="8" step="0.5" value="4" oninput="drawMot2()"></div>
+            </div>
+            <div class="conv-bar">
+              <span>⚡ Live Converter:</span>
+              <input type="number" id="convKmh" value="72" oninput="syncConv('kmh')"> <span>km/h</span>
+              <span>⇄</span>
+              <input type="number" id="convMs" value="20" oninput="syncConv('ms')"> <span>m/s</span>
+              <span style="color:var(--yellow);font-weight:800">(× 5/18)</span>
+            </div>
+            <div class="readout-bar" id="m2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: ACCELERATION & RETARDATION ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: त्वरण (a)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: त्वरण, मंदन तथा मुक्त पतन (Acceleration, Retardation &amp; Free Fall)</h2>
+        <div class="en-sub">Rate of Change of Velocity • a = (v − u)/t • Positive (+a), Negative/Retardation (−a) &amp; Zero Acceleration</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: a = (v − u)/t | SI मात्रक: m/s² (m s⁻²) | सदिश राशि | मंदन = ऋणात्मक त्वरण</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.7 त्वरण (Acceleration) की परिभाषा, सूत्र a = (v−u)/t व SI मात्रक" data-subtopic-id="mot_3_1">
+            <span class="box-tag">🚀 त्वरण क्या है? (Acceleration) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>किसी वस्तु के <strong>वेग में परिवर्तन की दर</strong> को <strong>त्वरण (a)</strong> कहते हैं। यह एक <strong>सदिश राशि</strong> है।</p>
+            <div class="big-formula">a = (v − u)/t &nbsp;&nbsp;(SI मात्रक: m s⁻²)</div>
+            <p>जहाँ <strong>u</strong> = प्रारंभिक वेग, <strong>v</strong> = अंतिम वेग, तथा <strong>t</strong> = लगा समय है।</p>
+            <div class="en-block"><strong>Acceleration:</strong> Rate of change of velocity with time: a = (v − u)/t. Vector quantity, SI unit is <strong>m s⁻²</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.8 धनात्मक त्वरण (+a), ऋणात्मक त्वरण / मंदन (−a) तथा शून्य त्वरण" data-subtopic-id="mot_3_2">
+            <span class="box-tag">🚦 त्वरण के तीन प्रकार <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. धनात्मक त्वरण (+a):</strong> वेग बढ़े ($v > u$); त्वरण वेग की <strong>उसी दिशा</strong> में होता है (जैसे एक्सीलरेटर दबाना)।</li>
+              <li><strong>2. ऋणात्मक त्वरण / मंदन (Retardation, −a):</strong> वेग घटे ($v < u$); त्वरण वेग के <strong>विपरीत दिशा</strong> में होता है (जैसे ब्रेक लगाना या ऊपर फेंकी गेंद)।</li>
+              <li><strong>3. शून्य त्वरण (a = 0):</strong> जब वस्तु <strong>एकसमान वेग</strong> से सीधी रेखा में चले ($v = u$) या विराम में हो।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <rect x="18" y="24" width="44" height="16" rx="5" fill="#06b6d4"/>
+                  <circle cx="28" cy="42" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><circle cx="52" cy="42" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="65" y1="26" x2="96" y2="26" stroke="#22c55e" stroke-width="3.5"/><polygon points="100,26 92,21 92,31" fill="#22c55e"/>
+                  <line x1="65" y1="36" x2="92" y2="36" stroke="#facc15" stroke-width="3"/><polygon points="96,36 89,32 89,40" fill="#facc15"/>
+                  <text x="55" y="14" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="800">v →  a → (+a)</text>
+                </svg>
+                <strong>धनात्मक त्वरण</strong>वेग बढ़ रहा है
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <rect x="34" y="24" width="44" height="16" rx="5" fill="#ef4444"/>
+                  <circle cx="44" cy="42" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><circle cx="68" cy="42" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="80" y1="28" x2="100" y2="28" stroke="#38bdf8" stroke-width="3"/><polygon points="104,28 97,24 97,32" fill="#38bdf8"/>
+                  <line x1="30" y1="32" x2="10" y2="32" stroke="#f97316" stroke-width="3.5"/><polygon points="6,32 13,27 13,37" fill="#f97316"/>
+                  <text x="55" y="14" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800">← a   v → (−a)</text>
+                </svg>
+                <strong>मंदन (Braking)</strong>वेग घट रहा है
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 110 56">
+                  <circle cx="55" cy="14" r="7" fill="#f43f5e"/>
+                  <line x1="55" y1="24" x2="55" y2="46" stroke="#facc15" stroke-width="3"/><polygon points="55,50 49,42 61,42" fill="#facc15"/>
+                  <text x="84" y="34" fill="#facc15" font-size="10" font-weight="800">g=9.8</text>
+                </svg>
+                <strong>मुक्त पतन (Free Fall)</strong>एकसमान त्वरण
+              </div>
+            </div>
+            <div class="en-block"><strong>Types:</strong> Positive (+a): velocity increases; Negative/Retardation (−a): velocity decreases (braking); Zero (a = 0): constant velocity.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.9 एकसमान त्वरण (मुक्त पतन g = 9.8 m/s²) तथा असमान त्वरण" data-subtopic-id="mot_3_3">
+            <span class="box-tag">🍎 एकसमान बनाम असमान त्वरण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>एकसमान त्वरण (Uniform Acc.):</strong> समान समय में वेग में <strong>समान परिवर्तन</strong> (जैसे मुक्त रूप से गिरती वस्तु — हर 1 सेकंड में वेग <strong>9.8 m/s</strong> बढ़ता है!)।</li>
+              <li><strong>असमान त्वरण (Non-Uniform Acc.):</strong> वेग असमान दर से बदले (जैसे भीड़भाड़ वाली सड़क पर बार-बार ब्रेक व एक्सीलरेटर)।</li>
+            </ul>
+            <div class="en-block"><strong>Uniform Acceleration:</strong> Equal change in velocity in equal time intervals (e.g., freely falling object gaining 9.8 m/s every second).</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>एक साइकिल चालक विरामावस्था से चलकर 30 s में 6 m/s का वेग प्राप्त करता है। फिर ब्रेक लगाने पर 5 s में वेग 4 m/s हो जाता है। दोनों स्थितियों में त्वरण ज्ञात करें (NCERT)।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">स्थिति 1: a₁ = (6 − 0)/30 = <strong>+0.2 m/s²</strong>; स्थिति 2: a₂ = (4 − 6)/5 = <strong>−0.4 m/s²</strong> (मंदन)।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🚦 3D Acceleration, Braking &amp; Free-Fall Studio</h3>
+              <button class="sbtn" onclick="triggerBrakeSfx()">🔊 Brake Test</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="m3Pre0" onclick="setM3Mode(0)">🚀 Accelerate (+a)</button>
+              <button class="pbtn" id="m3Pre1" onclick="setM3Mode(1)">🛑 Emergency Brake (−a)</button>
+              <button class="pbtn" id="m3Pre2" onclick="setM3Mode(2)">🍎 Free Fall (g = 9.8)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvMot3" height="255"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="m3PlayBtn" onclick="toggleM3Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="stepM3(-4)">⏮</button>
+              <input type="range" id="m3Scrub" min="0" max="100" value="30" oninput="scrubM3(this.value)" style="flex:1">
+              <button class="sbtn" onclick="stepM3(4)">⏭</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="m3s50" onclick="setM3Spd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="m3s100" onclick="setM3Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>Initial Velocity (u)</span><span id="m3UVal">10 m/s</span></label><input type="range" id="m3U" min="0" max="36" value="10" oninput="drawMot3()"></div>
+              <div class="slider-item"><label><span>Acceleration (a)</span><span id="m3AVal">+4.0 m/s²</span></label><input type="range" id="m3A" min="-8" max="10" step="0.5" value="4" oninput="drawMot3()"></div>
+            </div>
+            <div class="readout-bar" id="m3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: MOTION GRAPHS (s-t & v-t) ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: s-t व v-t ग्राफ">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: गति का ग्राफीय प्रदर्शन — दूरी-समय (s–t) व वेग-समय (v–t) ग्राफ (Motion Graphs)</h2>
+        <div class="en-sub">Slope of s–t = Speed • Slope of v–t = Acceleration • Area under v–t Graph = Displacement (s)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: s–t ढाल = चाल | v–t ढाल = त्वरण | v–t क्षेत्रफल = दूरी/विस्थापन (VVI!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.10 दूरी–समय (s–t) ग्राफ — विराम, एकसमान व असमान चाल (ढाल = चाल)" data-subtopic-id="mot_4_1">
+            <span class="box-tag">📊 दूरी–समय ग्राफ (Distance–Time Graph) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>समय अक्ष के समांतर सीधी रेखा:</strong> वस्तु <strong>विराम (Rest)</strong> में है ($v = 0$)।</li>
+              <li><strong>सीधी झुकी हुई रेखा:</strong> <strong>एकसमान चाल</strong>। ढाल (Slope) = <strong>(s₂ − s₁)/(t₂ − t₁) = चाल (v)</strong>।</li>
+              <li><strong>वक्र रेखा (Curved Line):</strong> <strong>असमान गति</strong> (त्वरित या मंदित)।</li>
+            </ul>
+            <div class="en-block"><strong>s–t Graph:</strong> Horizontal line = At rest; Straight sloped line = Uniform speed (Slope = Speed); Curved line = Non-uniform motion.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.11 वेग–समय (v–t) ग्राफ — ढाल = त्वरण व ग्राफ के नीचे का क्षेत्रफल = विस्थापन" data-subtopic-id="mot_4_2">
+            <span class="box-tag">📈 वेग–समय ग्राफ (Velocity–Time Graph — VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>समय अक्ष के समांतर सीधी रेखा:</strong> <strong>एकसमान वेग</strong> ($a = 0$) — ध्यान दें, वस्तु रुकी नहीं बल्कि समान वेग से चल रही है!</li>
+              <li><strong>ऊपर की ओर सीधी झुकी रेखा:</strong> <strong>एकसमान त्वरण (+a)</strong>; ढाल (Slope) = त्वरण $a$।</li>
+              <li><strong>नीचे की ओर सीधी झुकी रेखा:</strong> <strong>एकसमान मंदन (−a)</strong>।</li>
+            </ul>
+            <div class="tip-pill"><strong>⭐ सबसे ज़्यादा पूछा जाने वाला प्रश्न:</strong> वेग–समय (v–t) ग्राफ के नीचे घिरा <strong>क्षेत्रफल (Area)</strong> किस भौतिक राशि को दर्शाता है? उत्तर: <strong>वस्तु का विस्थापन / तय दूरी (s)</strong>!</div>
+            <div class="visual-strip four">
+              <div class="v-card">
+                <svg viewBox="0 0 80 54"><line x1="12" y1="8" x2="12" y2="44" stroke="#94a3b8" stroke-width="2"/><line x1="12" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="2"/><line x1="14" y1="24" x2="68" y2="24" stroke="#facc15" stroke-width="3"/><text x="6" y="14" fill="#94a3b8" font-size="8">s</text><text x="66" y="52" fill="#94a3b8" font-size="8">t</text></svg>
+                <strong>s–t क्षैतिज</strong>विराम (v = 0)
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 80 54"><line x1="12" y1="8" x2="12" y2="44" stroke="#94a3b8" stroke-width="2"/><line x1="12" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="2"/><line x1="12" y1="44" x2="68" y2="12" stroke="#22c55e" stroke-width="3"/><text x="6" y="14" fill="#94a3b8" font-size="8">s</text><text x="66" y="52" fill="#94a3b8" font-size="8">t</text></svg>
+                <strong>s–t सीधी रेखा</strong>एकसमान चाल
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 80 54"><line x1="12" y1="8" x2="12" y2="44" stroke="#94a3b8" stroke-width="2"/><line x1="12" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="2"/><polygon points="12,30 66,12 66,44 12,44" fill="rgba(56,189,248,0.28)"/><line x1="12" y1="30" x2="66" y2="12" stroke="#38bdf8" stroke-width="3"/><text x="6" y="14" fill="#94a3b8" font-size="8">v</text><text x="66" y="52" fill="#94a3b8" font-size="8">t</text></svg>
+                <strong>v–t क्षेत्रफल</strong>विस्थापन (s)
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 80 54"><line x1="12" y1="8" x2="12" y2="44" stroke="#94a3b8" stroke-width="2"/><line x1="12" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="2"/><path d="M12 44 Q42 40 68 10" fill="none" stroke="#c084fc" stroke-width="3"/><text x="6" y="14" fill="#94a3b8" font-size="8">s</text><text x="66" y="52" fill="#94a3b8" font-size="8">t</text></svg>
+                <strong>s–t वक्र रेखा</strong>असमान गति
+              </div>
+            </div>
+            <div class="en-block"><strong>v–t Graph:</strong> Horizontal line = Uniform velocity (a = 0). Upward slope = Uniform acceleration (+a). Downward slope = Retardation (−a). <strong>Area under v–t curve = Displacement (s)</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.12 ग्राफ से तात्क्षणिक मान, ढाल (Slope) व क्षेत्रफल (आयत + त्रिभुज) निकालना" data-subtopic-id="mot_4_3">
+            <span class="box-tag">🧮 ग्राफ से गणना का सरल सूत्र <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>यदि v–t ग्राफ $u$ से बढ़कर समय $t$ में $v$ तक जाए, तो नीचे का क्षेत्रफल = <strong>आयत (u × t) + त्रिभुज (½ × t × (v − u))</strong> होता है। यही क्षेत्रफल सीधे <strong>कुल दूरी s</strong> देता है!</p>
+            <div class="en-block"><strong>Area Trick:</strong> Area under v–t graph = Rectangle (u·t) + Triangle (½·t·(v − u)) = Total Displacement s.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>वेग–समय ग्राफ के नीचे घिरा क्षेत्रफल किस भौतिक राशि को मापता है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>विस्थापन / तय की गई दूरी (s)</strong>, जिसका मात्रक मीटर (m) है।</div>
+              </li>
+              <li>एक कार 10 m/s के नियत वेग से 8 s तक चलती है। v–t ग्राफ के क्षेत्रफल से दूरी निकालें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">आयत का क्षेत्रफल = v × t = 10 × 8 = <strong>80 m</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>📈 3D Synced Car + Dual s–t &amp; v–t Graph Area Lab</h3>
+              <span class="drag-hint">Live Shaded Area = s</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn" id="m4Pre0" onclick="setM4Preset(0)">🛑 Rest</button>
+              <button class="pbtn" id="m4Pre1" onclick="setM4Preset(1)">🚗 Uniform Speed</button>
+              <button class="pbtn active" id="m4Pre2" onclick="setM4Preset(2)">🚀 Uniform Acc.</button>
+              <button class="pbtn" id="m4Pre3" onclick="setM4Preset(3)">🛑 Retardation</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvMot4" height="270"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="m4PlayBtn" onclick="toggleM4Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="stepM4(-5)">⏮</button>
+              <input type="range" id="m4Scrub" min="0" max="100" value="65" oninput="scrubM4(this.value)" style="flex:1">
+              <button class="sbtn" onclick="stepM4(5)">⏭</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="m4s50" onclick="setM4Spd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="m4s100" onclick="setM4Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>u (Initial v)</span><span id="m4UVal">6 m/s</span></label><input type="range" id="m4U" min="0" max="24" value="6" oninput="drawMot4()"></div>
+              <div class="slider-item"><label><span>a (Acceleration)</span><span id="m4AVal">+2.0 m/s²</span></label><input type="range" id="m4A" min="-4" max="6" step="0.5" value="2" oninput="drawMot4()"></div>
+              <div class="slider-item"><label><span>Time Axis Scale</span><span id="m4TVal">6 s</span></label><input type="range" id="m4T" min="4" max="12" value="6" oninput="drawMot4()"></div>
+              <div class="slider-item"><label><span>Y-Axis Zoom</span><span id="m4YVal">Auto</span></label><input type="range" id="m4Y" min="0" max="2" value="0" oninput="drawMot4()"></div>
+            </div>
+            <div class="readout-bar" id="m4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: THREE EQUATIONS OF MOTION (GRAPHICAL DERIVATION) ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: 3 गति समीकरण">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: ग्राफीय विधि से गति के तीनों समीकरण (Graphical Derivation — 5-Mark VVI!)</h2>
+        <div class="en-sub">Three Equations of Uniformly Accelerated Motion • v = u + at • s = ut + ½at² • v² − u² = 2as</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): v = u + at | s = ut + ½at² | v² − u² = 2as (केवल नियत a हेतु!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="1.13 प्रथम समीकरण v = u + at (वेग–समय संबंध का ग्राफीय प्रमाण)" data-subtopic-id="mot_5_1">
+            <span class="box-tag">1️⃣ वेग–समय संबंध (First Equation) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">v = u + at</div>
+            <p><strong>ग्राफीय प्रमाण:</strong> v–t ग्राफ में $OA = u$, $BC = v$, $OC = AD = t$।<br>
+            त्वरण $a = \text{रेखा } AB \text{ का ढाल} = \frac{BD}{AD} = \frac{BC - CD}{OC} = \frac{v - u}{t}$<br>
+            ⇒ $v - u = at$ ⇒ <strong>v = u + at</strong> (सिद्ध)।</p>
+            <div class="en-block"><strong>1st Equation (Velocity–Time):</strong> From v–t graph slope, a = BD/AD = (v − u)/t ⇒ <strong>v = u + at</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.14 द्वितीय समीकरण s = ut + ½at² (स्थिति–समय संबंध का ग्राफीय प्रमाण)" data-subtopic-id="mot_5_2">
+            <span class="box-tag">2️⃣ स्थिति–समय संबंध (Second Equation) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">s = ut + ½at²</div>
+            <p><strong>ग्राफीय प्रमाण:</strong> विस्थापन $s =$ समलंब $OABC$ का क्षेत्रफल<br>
+            $= \text{आयत } OADC \text{ का क्षेत्रफल} + \triangle ABD \text{ का क्षेत्रफल}$<br>
+            $= (OA \times OC) + \frac{1}{2}(AD \times BD) = ut + \frac{1}{2} \cdot t \cdot (at)$<br>
+            ⇒ <strong>s = ut + ½at²</strong> (सिद्ध)।</p>
+            <div class="en-block"><strong>2nd Equation (Position–Time):</strong> s = Area(Rect OADC) + Area(△ABD) = ut + ½·t·(v − u). Putting v − u = at gives <strong>s = ut + ½at²</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.15 तृतीय समीकरण v² − u² = 2as (स्थिति–वेग संबंध + न्यूमेरिकल शॉर्टकट नियम)" data-subtopic-id="mot_5_3">
+            <span class="box-tag">3️⃣ स्थिति–वेग संबंध (Third Equation) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">v² − u² = 2as</div>
+            <p><strong>ग्राफीय प्रमाण:</strong> $s = \text{समलंब } OABC \text{ का क्षेत्रफल} = \frac{1}{2}(OA + BC) \times OC = \frac{(u + v)}{2} \times t$।<br>
+            पहले समीकरण से $t = \frac{v - u}{a}$ रखने पर:<br>
+            $s = \frac{(v + u)(v - u)}{2a} = \frac{v^2 - u^2}{2a}$ ⇒ <strong>v² − u² = 2as</strong> (सिद्ध)।</p>
+            <div class="tip-pill"><strong>🎯 न्यूमेरिकल गोल्डन नियम:</strong> (1) "विरामावस्था से चलती है" ⇒ <strong>u = 0</strong> | (2) "ब्रेक लगाकर रुकती है" ⇒ <strong>v = 0, a = −ve</strong> | (3) "समय t न दिया हो" ⇒ सीधे <strong>3rd Eq (v² − u² = 2as)</strong> लगाएँ!</div>
+            <div class="en-block"><strong>3rd Equation (Position–Velocity):</strong> s = ½(u + v)t; substituting t = (v − u)/a yields <strong>v² − u² = 2as</strong>.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>एक ट्रॉली आनत तल पर 2 m/s² के त्वरण से विरामावस्था से नीचे जा रही है। 3 s बाद उसका वेग व दूरी क्या होगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">u = 0, a = 2 m/s², t = 3 s ⇒ v = 0 + 2×3 = <strong>6 m/s</strong>; s = 0 + ½×2×3² = <strong>9 m</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>📐 3D Interactive Graphical Proof &amp; Equation Verifier</h3>
+              <span class="drag-hint">Click Proof Tabs!</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="m5Tab0" onclick="setM5Tab(0)">1️⃣ v = u + at (Slope)</button>
+              <button class="pbtn" id="m5Tab1" onclick="setM5Tab(1)">2️⃣ s = ut + ½at² (Rect+△)</button>
+              <button class="pbtn" id="m5Tab2" onclick="setM5Tab(2)">3️⃣ v²−u² = 2as (Trapezium)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvMot5" height="250"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="m5PlayBtn" onclick="toggleM5Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="stepM5(-5)">⏮</button>
+              <input type="range" id="m5Scrub" min="0" max="100" value="80" oninput="scrubM5(this.value)" style="flex:1">
+              <button class="sbtn" onclick="stepM5(5)">⏭</button>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>u (m/s)</span><span id="m5UVal">4 m/s</span></label><input type="range" id="m5U" min="0" max="20" value="4" oninput="drawMot5()"></div>
+              <div class="slider-item"><label><span>a (m/s²)</span><span id="m5AVal">3.0 m/s²</span></label><input type="range" id="m5A" min="0.5" max="6" step="0.5" value="3" oninput="drawMot5()"></div>
+              <div class="slider-item"><label><span>Time t (s)</span><span id="m5TVal">5 s</span></label><input type="range" id="m5T" min="1" max="10" value="5" oninput="drawMot5()"></div>
+            </div>
+            <div class="eq-check-grid" id="m5EqGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: UNIFORM CIRCULAR MOTION ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: वृत्तीय गति">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: एकसमान वृत्तीय गति व स्पर्शरेखीय वेग (Uniform Circular Motion)</h2>
+        <div class="en-sub">Constant Speed, Changing Direction • Accelerated Motion • v = 2πr/t • Tangent Release Proof</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: v = 2πr/t | चाल नियत, दिशा बदलती है ⇒ यह एक त्वरित गति (Accelerated Motion) है!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="1.16 एकसमान वृत्तीय गति की परिभाषा तथा यह त्वरित गति क्यों है? (VVI)" data-subtopic-id="mot_6_1">
+            <span class="box-tag">🌀 एकसमान वृत्तीय गति (Uniform Circular Motion) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>जब कोई वस्तु <strong>एकसमान चाल</strong> से किसी <strong>वृत्तीय पथ</strong> पर गति करती है, तो उसे <strong>एकसमान वृत्तीय गति</strong> कहते हैं।</p>
+            <div class="tip-pill"><strong>🔥 बिहार बोर्ड VVI प्रश्न:</strong> एकसमान वृत्तीय गति में चाल नियत रहने के बावजूद यह <strong>त्वरित गति (Accelerated Motion)</strong> क्यों कहलाती है?<br>
+            <strong>उत्तर:</strong> क्योंकि वृत्तीय पथ के <strong>हर बिंदु पर गति की दिशा (स्पर्शरेखा के अनुदिश) लगातार बदलती है</strong>। दिशा बदलने से <strong>वेग बदलता है</strong>, और वेग परिवर्तन ही त्वरण है!</div>
+            <div class="en-block"><strong>Why Accelerated?</strong> Although speed is constant, the <strong>direction of velocity changes continuously</strong> along the tangent at every point — therefore velocity changes and the motion is accelerated!</div>
+          </div>
+
+          <div class="box formula" data-subtopic="1.17 वृत्तीय चाल सूत्र v = 2πr/t तथा स्पर्शरेखीय दिशा का पत्थर-धागा प्रयोग" data-subtopic-id="mot_6_2">
+            <span class="box-tag">📐 सूत्र व धागा-पत्थर प्रयोग <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">v = (2πr)/t</div>
+            <p>जहाँ $2\pi r =$ वृत्त की परिधि (1 चक्कर की दूरी), $r =$ त्रिज्या, तथा $t =$ 1 चक्कर का आवर्तकाल है।</p>
+            <p><strong>धागा छोड़ने पर क्या होता है?</strong> घुमाते समय जिस बिंदु पर धागा छोड़ा जाता है, पत्थर उस बिंदु की <strong>स्पर्शरेखा (Tangent)</strong> के अनुदिश सीधी रेखा में उड़ जाता है — इससे सिद्ध होता है कि हर बिंदु पर वेग स्पर्शरेखीय होता है!</p>
+            <div class="en-block"><strong>Formula:</strong> Speed v = Circumference / Time = <strong>2πr/t</strong>. Releasing the string makes the stone fly off along the straight <strong>tangent</strong> at the point of release.</div>
+          </div>
+
+          <div class="box" data-subtopic="1.18 दैनिक जीवन व अंतरिक्ष में एकसमान वृत्तीय गति के उदाहरण" data-subtopic-id="mot_6_3">
+            <span class="box-tag">🛰️ प्रमुख उदाहरण (Real-Life Examples) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><circle cx="50" cy="27" r="18" fill="none" stroke="#38bdf8" stroke-dasharray="3 2" stroke-width="2"/><circle cx="50" cy="27" r="7" fill="#0ea5e9"/><circle cx="68" cy="27" r="3.5" fill="#facc15"/><line x1="68" y1="27" x2="68" y2="9" stroke="#22c55e" stroke-width="2.5"/><polygon points="68,6 64,12 72,12" fill="#22c55e"/></svg>
+                <strong>कृत्रिम उपग्रह / चंद्रमा</strong>पृथ्वी के चारों ओर
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><circle cx="50" cy="27" r="19" fill="#0f172a" stroke="#facc15" stroke-width="2.5"/><line x1="50" y1="27" x2="50" y2="12" stroke="#f43f5e" stroke-width="2.5"/><line x1="50" y1="27" x2="63" y2="27" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="27" r="2.5" fill="#fff"/></svg>
+                <strong>घड़ी की सुई की नोक</strong>नियत कोणीय चाल
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><circle cx="42" cy="30" r="16" fill="none" stroke="#a855f7" stroke-width="2"/><line x1="42" y1="30" x2="42" y2="14" stroke="#facc15" stroke-width="2"/><circle cx="42" cy="14" r="4" fill="#f97316"/><line x1="46" y1="14" x2="88" y2="14" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4 2"/><polygon points="92,14 85,10 85,18" fill="#22c55e"/></svg>
+                <strong>हैमर थ्रो / धागा पत्थर</strong>स्पर्शरेखा पर उड़ान
+              </div>
+            </div>
+            <div class="en-block"><strong>Examples:</strong> Artificial satellite/Moon orbiting Earth, tip of a clock's second hand, athlete running on a circular track, hammer throw release.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>एक साइकिल सवार 14 m त्रिज्या के वृत्ताकार पथ का 1 चक्कर 11 s में पूरा करता है। उसकी चाल ज्ञात करें।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">v = 2πr/t = (2 × 22/7 × 14)/11 = 88/11 = <strong>8 m/s</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🌀 3D Circular Track &amp; Click-to-Cut-String Lab</h3>
+              <button class="sbtn amber" id="m6CutBtn" onclick="toggleM6Cut()">✂️ Cut String!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="m6Obj0" onclick="setM6Obj(0)">🪨 Stone on String</button>
+              <button class="pbtn" id="m6Obj1" onclick="setM6Obj(1)">🛰️ Earth Satellite</button>
+              <button class="pbtn" id="m6Obj2" onclick="setM6Obj(2)">🏃 Track Athlete</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvMot6" height="255" style="cursor:pointer" title="Click canvas to Cut String / Reset!"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" id="m6PlayBtn" onclick="toggleM6Play()">⏸ Pause</button>
+              <button class="sbtn" onclick="stepM6(-10)">⏮</button>
+              <input type="range" id="m6Scrub" min="0" max="360" value="45" oninput="scrubM6(this.value)" style="flex:1">
+              <button class="sbtn" onclick="stepM6(10)">⏭</button>
+              <div class="speed-row">
+                <button class="spd-btn" id="m6s50" onclick="setM6Spd(0.5)">0.5x</button>
+                <button class="spd-btn active" id="m6s100" onclick="setM6Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>Radius r (m)</span><span id="m6RVal">21 m</span></label><input type="range" id="m6R" min="7" max="70" step="7" value="21" oninput="drawMot6()"></div>
+              <div class="slider-item"><label><span>Time Period t (s)</span><span id="m6TVal">11 s</span></label><input type="range" id="m6T" min="4" max="44" value="11" oninput="drawMot6()"></div>
+            </div>
+            <div class="readout-bar" id="m6Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: त्वरित पुनरावृत्ति शीट (One-Page Quick Revision &amp; Board Cheat-Sheet)</h2>
+        <div class="en-sub">All Master Formulas • Graph Rules • km/h ↔ m/s Table • Board Trap Alerts</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>📐 सभी प्रमुख सूत्र (All Master Formulas)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>औसत चाल:</strong> v_avg = (कुल दूरी)/(कुल समय) | समान दूरी ट्रिक: 2v₁v₂/(v₁ + v₂)</li>
+            <li><strong>औसत वेग (नियत a):</strong> v_avg = (u + v)/2</li>
+            <li><strong>त्वरण (Acceleration):</strong> a = (v − u)/t (SI: m s⁻²)</li>
+            <li><strong>1st Eq (वेग–समय):</strong> v = u + at</li>
+            <li><strong>2nd Eq (स्थिति–समय):</strong> s = ut + ½at²</li>
+            <li><strong>3rd Eq (स्थिति–वेग):</strong> v² − u² = 2as</li>
+            <li><strong>वृत्तीय चाल:</strong> v = (2πr)/t</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>💡 बोर्ड महा-ट्रिक्स व ग्राफ नियम (Exam Traps!)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>दूरी बनाम विस्थापन:</strong> सदैव <strong>दूरी ≥ |विस्थापन|</strong>; पूरा चक्कर लगाने पर विस्थापन = <strong>0</strong>।</li>
+            <li><strong>s–t ग्राफ का ढाल = चाल</strong> | <strong>v–t ग्राफ का ढाल = त्वरण</strong>।</li>
+            <li><strong>v–t ग्राफ के नीचे का क्षेत्रफल = विस्थापन (s)</strong> — सबसे VVI MCQ!</li>
+            <li><strong>km/h → m/s शॉर्टकट:</strong> × 5/18 (18→5, 36→10, 54→15, 72→20, 90→25, 108→30 m/s)।</li>
+            <li><strong>वृत्तीय गति:</strong> चाल नियत पर दिशा लगातार बदलती है ⇒ <strong>त्वरित गति</strong>।</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 1-लाइनर रैपिड फायर (Rapid-Fire Viva)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>ओडोमीटर क्या मापता है?</strong> तय की गई कुल दूरी।</li>
+            <li><strong>स्पीडोमीटर क्या मापता है?</strong> तात्क्षणिक चाल।</li>
+            <li><strong>अदिश राशियाँ:</strong> दूरी, चाल, समय, द्रव्यमान।</li>
+            <li><strong>सदिश राशियाँ:</strong> विस्थापन, वेग, त्वरण, बल।</li>
+            <li><strong>v–t ग्राफ समय अक्ष के समांतर हो तो?</strong> एकसमान वेग (a = 0), न कि विराम!</li>
+            <li><strong>ऊपर फेंकी गेंद के उच्चतम बिंदु पर?</strong> वेग v = 0, पर त्वरण a = −9.8 m/s² (शून्य नहीं!)।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: हल किए गए NCERT संख्यात्मक प्रश्न (6 Bilingual Solved Numericals)</h2>
+        <div class="en-sub">Step-by-Step NCERT Numericals • Square Field, Jogging, Abdul's Trip, Bus Braking, Train &amp; Satellite</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('motNums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('motNums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('motNums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="motNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Intext Q2</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> एक किसान 10 m भुजा वाले वर्गाकार खेत की सीमा पर 40 s में एक चक्कर पूरा करता है। 2 मिनट 20 सेकंड के बाद किसान का विस्थापन का परिमाण क्या होगा?<div class="en-block">A farmer moves along the boundary of a 10 m square field in 40 s. Find the magnitude of displacement after 2 min 20 s.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">कुल समय t = 2 min 20 s = 120 + 20 = <strong>140 s</strong>।<br>चक्करों की संख्या = 140/40 = <strong>3.5 चक्कर</strong>।<br>3 पूरे चक्कर के बाद किसान प्रारंभिक कोने A पर होगा, और अगले 0.5 चक्कर के बाद ठीक विपरीत कोने C पर!<br>अतः विस्थापन = वर्ग का विकर्ण AC = √(10² + 10²) = √200 = <strong>10√2 ≈ 14.14 m</strong>।<div class="en-block">Total time = 140 s ⇒ Rounds = 140/40 = 3.5. Farmer reaches diagonally opposite corner ⇒ Displacement = √(10² + 10²) = <strong>14.14 m</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q2</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> जोसेफ़ सीधे 300 m रास्ते पर A से B तक 2 min 30 s में दौड़ता है, फिर घूमकर 1 min में 100 m पीछे बिंदु C पर आता है। A से C तक औसत चाल और औसत वेग ज्ञात करें।<div class="en-block">Joseph jogs 300 m from A to B in 2 min 30 s and then turns back 100 m to C in 1 min. Find average speed and average velocity from A to C.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">कुल समय = 150 s + 60 s = <strong>210 s</strong>।<br>कुल दूरी = 300 + 100 = <strong>400 m</strong> ⇒ औसत चाल = 400/210 = <strong>1.90 m/s</strong>।<br>विस्थापन (A से C) = 300 − 100 = <strong>200 m</strong> ⇒ औसत वेग = 200/210 = <strong>0.95 m/s</strong>।<div class="en-block">Total time = 210 s. Avg Speed = 400/210 = <strong>1.90 m/s</strong>; Avg Velocity = (300−100)/210 = <strong>0.95 m/s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q3 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> अब्दुल गाड़ी से स्कूल जाने के क्रम में औसत चाल 20 km/h पाता है। उसी रास्ते से लौटने में भीड़ कम होने से औसत चाल 30 km/h है। पूरी यात्रा की औसत चाल ज्ञात करें।<div class="en-block">Abdul drives to school at 20 km/h and returns along the same route at 30 km/h. Find average speed for the entire trip.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">माना स्कूल की दूरी = x km। जाने का समय t₁ = x/20, आने का समय t₂ = x/30।<br>कुल दूरी = 2x, कुल समय = x/20 + x/30 = (3x + 2x)/60 = 5x/60 = x/12।<br>औसत चाल = 2x / (x/12) = <strong>24 km/h</strong> (शॉर्टकट: 2×20×30/(20+30) = 1200/50 = <strong>24 km/h</strong> — ध्यान दें, 25 km/h गलत है!)।<div class="en-block">Using 2v₁v₂/(v₁+v₂) = 2×20×30/50 = <strong>24 km/h</strong> (NOT 25 km/h!).</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Intext Q2</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> एक बस की गति 5 s में 80 km/h से घटकर 60 km/h हो जाती है। बस का त्वरण ज्ञात कीजिए।<div class="en-block">A bus decreases its speed from 80 km/h to 60 km/h in 5 s. Find the acceleration of the bus.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">u = 80 × 5/18 = <strong>22.22 m/s</strong>, v = 60 × 5/18 = <strong>16.67 m/s</strong>, t = 5 s।<br>a = (v − u)/t = (16.67 − 22.22)/5 = −5.55/5 = <strong>−1.11 m/s²</strong> (ऋणात्मक चिह्न मंदन दर्शाता है)।<div class="en-block">u = 22.22 m/s, v = 16.67 m/s ⇒ a = (16.67 − 22.22)/5 = <strong>−1.11 m/s²</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 8.5</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> एक रेलगाड़ी विरामावस्था से चलना प्रारंभ करती है और 5 मिनट में 72 km/h का वेग प्राप्त करती है। एकसमान त्वरण मानते हुए (i) त्वरण तथा (ii) तय की गई दूरी ज्ञात कीजिए।<div class="en-block">A train starting from rest attains 72 km/h in 5 min. Assuming uniform acceleration, find (i) acceleration and (ii) distance travelled.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: u = 0, v = 72 × 5/18 = <strong>20 m/s</strong>, t = 5 × 60 = <strong>300 s</strong>।<br>(i) a = (v − u)/t = (20 − 0)/300 = <strong>1/15 ≈ 0.067 m/s²</strong>।<br>(ii) 2as = v² − u² ⇒ s = (20² − 0)/(2 × 1/15) = 400 × 15/2 = <strong>3000 m = 3 km</strong>।<div class="en-block">u = 0, v = 20 m/s, t = 300 s ⇒ (i) a = 1/15 m/s²; (ii) s = 3000 m = <strong>3 km</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q10</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> एक कृत्रिम उपग्रह 42250 km त्रिज्या की वृत्ताकार कक्षा में घूम रहा है। यदि वह पृथ्वी की परिक्रमा करने में 24 घंटे लेता है, तो उसकी चाल का परिकलन कीजिए।<div class="en-block">An artificial satellite moves in a circular orbit of radius 42250 km. Calculate its speed if it takes 24 hours to revolve around the Earth.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">r = 42250 km, t = 24 h = 24 × 3600 = 86400 s।<br>v = (2πr)/t = (2 × 3.1416 × 42250)/86400 ≈ <strong>3.07 km/s</strong> (या 11061 km/h)।<div class="en-block">v = 2πr/t = (2 × 3.1416 × 42250) / (24 × 3600) ≈ <strong>3.07 km/s</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT Q&A">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बोर्ड Viva प्रश्न-उत्तर (6 High-Yield Q&amp;A)</h2>
+        <div class="en-sub">Conceptual Questions • Board Proofs • Classroom Viva Preparation</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('motQa', true)">👁️ सभी उत्तर देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('motQa', false)">🙈 सभी छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('motQa', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>NCERT Q&amp;A लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="motQa">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> क्या किसी वस्तु द्वारा कुछ दूरी तय करने के बाद भी उसका विस्थापन शून्य हो सकता है? उदाहरण सहित स्पष्ट करें।<div class="en-block">Can an object have zero displacement even after moving through a distance? Support with an example.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>हाँ!</strong> यदि वस्तु अपनी यात्रा के बाद वापस उसी <strong>प्रारंभिक बिंदु</strong> पर लौट आए, तो कुल दूरी शून्य नहीं होती पर विस्थापन <strong>शून्य</strong> हो जाता है। <em>उदाहरण:</em> वृत्ताकार पार्क का एक पूरा चक्कर लगाना या घर से स्कूल जाकर वापस घर लौटना।<div class="en-block"><strong>Yes!</strong> Whenever initial and final positions coincide (e.g., completing one full circle or returning home from school), displacement = 0 while distance &gt; 0.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Intext</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> किस अवस्था में किसी वस्तु के औसत वेग का परिमाण उसकी औसत चाल के बराबर होता है?<div class="en-block">Under what condition is the magnitude of average velocity of an object equal to its average speed?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">जब वस्तु बिना मुड़े एक <strong>सीधी रेखा (Straight Line) में एक ही दिशा</strong> में गति करे — क्योंकि तब कुल दूरी और विस्थापन का परिमाण बिल्कुल बराबर होता है।<div class="en-block">When the object moves along a <strong>straight line in a single fixed direction</strong> without turning back (so Distance = |Displacement|).</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 3-Mark</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> एकसमान वृत्तीय गति को त्वरित गति क्यों माना जाता है, जबकि चाल नियत रहती है?<div class="en-block">Why is uniform circular motion regarded as an accelerated motion even though speed is constant?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">वेग एक सदिश राशि है जो <strong>परिमाण (चाल)</strong> और <strong>दिशा</strong> दोनों पर निर्भर करता है। वृत्तीय पथ पर प्रत्येक बिंदु पर गति की दिशा (स्पर्शरेखा के अनुदिश) बदलती रहती है, जिससे वेग बदलता है। अतः यह <strong>त्वरित गति</strong> है।<div class="en-block">Velocity depends on both speed and direction. In circular motion, direction changes continuously along the tangent, changing velocity ⇒ accelerated motion.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Graph Viva</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> यदि समय अक्ष के समांतर सीधी रेखा (i) s–t ग्राफ में हो और (ii) v–t ग्राफ में हो, तो दोनों का क्या अर्थ है?<div class="en-block">What does a straight line parallel to the time axis represent in (i) s–t graph and (ii) v–t graph?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">(i) <strong>s–t ग्राफ</strong> में क्षैतिज रेखा का अर्थ है कि वस्तु <strong>विराम (Rest)</strong> में है (v = 0)।<br>(ii) <strong>v–t ग्राफ</strong> में क्षैतिज रेखा का अर्थ है कि वस्तु <strong>एकसमान वेग (Uniform Velocity)</strong> से चल रही है (a = 0)।<div class="en-block">(i) In s–t graph: object is <strong>at rest</strong> (v = 0). (ii) In v–t graph: object moves with <strong>uniform velocity</strong> (a = 0).</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NTSE Brain Teaser</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> क्या ऐसी कोई स्थिति संभव है जिसमें किसी क्षण वस्तु का वेग शून्य हो, परंतु उसका त्वरण शून्य न हो?<div class="en-block">Is it possible for an object to have zero velocity at an instant while still having non-zero acceleration?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>हाँ!</strong> जब किसी गेंद को सीधे ऊपर फेंका जाता है, तो उसके <strong>उच्चतम बिंदु (Highest Point)</strong> पर क्षण भर के लिए वेग <strong>v = 0</strong> हो जाता है, पर पृथ्वी का गुरुत्वीय त्वरण <strong>g = 9.8 m/s²</strong> नीचे की ओर तब भी कार्य करता रहता है।<div class="en-block"><strong>Yes!</strong> At the highest point of a ball thrown vertically upward, instantaneous velocity v = 0, while downward gravitational acceleration g = 9.8 m/s² is still non-zero.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Exam Checklist</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> बिहार बोर्ड में गति के समीकरण का ग्राफीय प्रमाण लिखते समय पूरे 5/5 अंक कैसे पाएँ?<div class="en-block">How to score full 5/5 marks in graphical derivation of equations of motion?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>4 ज़रूरी चरण:</strong> (1) साफ नामांकित <strong>v–t समलंब ग्राफ OABC</strong> बनाएँ (जहाँ OA = u, BC = v, OC = t); (2) पहले <strong>ढाल</strong> से v = u + at लिखें; (3) फिर <strong>आयत + त्रिभुज क्षेत्रफल</strong> से s = ut + ½at² निकालें; (4) अंत में <strong>समलंब क्षेत्रफल ½(u+v)t</strong> में t = (v−u)/a रखकर v² − u² = 2as सिद्ध करें।<div class="en-block">Draw a labelled v–t trapezium OABC, prove 1st via slope, 2nd via Rectangle + Triangle area, and 3rd via Trapezium area eliminating t.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NTSE QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NTSE 10 MCQs)</h2>
+        <div class="en-sub">Interactive Smart Class Quiz • Poll Mode • Reveal Answer • Instant Hindi Explanation</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="motionQuiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class9_motion_locks_v3';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 250;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+
+  // WebAudio Sound Effects (Bell, Horn, Brake Screech, Snap)
+  let _sfxAc = null;
+  function getSfxAc() {
+    if (!_sfxAc) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) _sfxAc = new AC();
+    }
+    if (_sfxAc && _sfxAc.state === 'suspended') _sfxAc.resume().catch(() => {});
+    return _sfxAc;
+  }
+  function playTone(type, f1, f2, dur, vol = 0.16) {
+    try {
+      const ac = getSfxAc(); if (!ac) return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, ac.currentTime);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, ac.currentTime + dur);
+      g.gain.setValueAtTime(vol, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 3) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const hl = 9 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function drawCar3D(ctx, x, y, col, w = 52, h = 22, braking = false) {
+    ctx.save(); ctx.translate(x, y);
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.beginPath(); ctx.ellipse(0, h * 0.55, w * 0.56, 5, 0, 0, Math.PI * 2); ctx.fill();
+    // Body gradient
+    const g = ctx.createLinearGradient(0, -h, 0, h * 0.5);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.22, col); g.addColorStop(1, '#0f172a');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h * 0.25, w, h * 0.68, 7); ctx.fill();
+    // Cabin
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.28, -h * 0.25); ctx.lineTo(-w * 0.14, -h * 0.72);
+    ctx.lineTo(w * 0.18, -h * 0.72); ctx.lineTo(w * 0.34, -h * 0.25);
+    ctx.closePath(); ctx.fill();
+    // Windshield
+    ctx.fillStyle = 'rgba(224,242,254,0.85)';
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.22, -h * 0.28); ctx.lineTo(-w * 0.11, -h * 0.62);
+    ctx.lineTo(w * 0.14, -h * 0.62); ctx.lineTo(w * 0.26, -h * 0.28);
+    ctx.closePath(); ctx.fill();
+    // Headlight & Brake glow
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(w / 2 - 4, -h * 0.12, 4, 5);
+    if (braking) {
+      ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 14;
+      ctx.fillStyle = '#ff2222'; ctx.fillRect(-w / 2 - 2, -h * 0.15, 5, 7);
+      ctx.shadowBlur = 0;
+    } else {
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(-w / 2, -h * 0.12, 3, 5);
+    }
+    // Wheels
+    [-w * 0.3, w * 0.3].forEach(wx => {
+      ctx.fillStyle = '#090d16'; ctx.beginPath(); ctx.arc(wx, h * 0.42, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(wx, h * 0.42, 2.7, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  // ==================== SIM 1: 3D ROTATABLE DISTANCE VS DISPLACEMENT ====================
+  let m1Mode = 0, m1Play = true, m1Prog = 45, m1Spd = 1, m1Yaw = 0, m1Drag = false, m1DragX = 0;
+  function setM1Mode(m) {
+    m1Mode = m; m1Prog = 0;
+    [0, 1, 2].forEach(i => document.getElementById('m1Pre' + i).classList.toggle('active', i === m));
+    playTone('sine', 520, 760, 0.12, 0.1);
+    drawMot1();
+  }
+  function toggleM1Play() { m1Play = !m1Play; document.getElementById('m1PlayBtn').textContent = m1Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubM1(v) { m1Play = false; document.getElementById('m1PlayBtn').textContent = '▶ Play'; m1Prog = Number(v); drawMot1(); }
+  function stepM1(d) { m1Play = false; document.getElementById('m1PlayBtn').textContent = '▶ Play'; m1Prog = Math.max(0, Math.min(100, m1Prog + d)); document.getElementById('m1Scrub').value = m1Prog; drawMot1(); }
+  function setM1Spd(s) {
+    m1Spd = s;
+    [['m1s25', 0.25], ['m1s50', 0.5], ['m1s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s));
+  }
+  (function bindM1Drag() {
+    const cv = document.getElementById('cvMot1'); if (!cv) return;
+    cv.addEventListener('pointerdown', e => { m1Drag = true; m1DragX = e.clientX; cv.style.cursor = 'grabbing'; });
+    window.addEventListener('pointermove', e => {
+      if (!m1Drag) return;
+      m1Yaw = Math.max(-0.55, Math.min(0.55, m1Yaw + (e.clientX - m1DragX) * 0.008));
+      m1DragX = e.clientX; drawMot1();
+    });
+    window.addEventListener('pointerup', () => { m1Drag = false; cv.style.cursor = 'grab'; });
+  })();
+
+  function drawMot1() {
+    const p = prepCv('cvMot1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const tilt = Number(document.getElementById('m1Tilt').value);
+    const scaleM = Number(document.getElementById('m1Scale').value);
+    document.getElementById('m1TiltVal').textContent = tilt + '°';
+    document.getElementById('m1ScaleVal').textContent = scaleM + ' m';
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#091124'); bg.addColorStop(1, '#13203d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // 3D projection helper
+    const cosY = Math.cos(m1Yaw), sinY = Math.sin(m1Yaw);
+    const tiltRatio = Math.sin((90 - tilt) * Math.PI / 180);
+    const proj = (gx, gy) => {
+      const rx = gx * cosY - gy * sinY;
+      const ry = (gx * sinY + gy * cosY) * tiltRatio;
+      return [w * 0.5 + rx, h * 0.54 + ry];
+    };
+
+    // Isometric ground slab
+    const corners = [[-190, -105], [190, -105], [190, 105], [-190, 105]].map(([x, y]) => proj(x, y));
+    ctx.fillStyle = '#0f1c36'; ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); corners.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Subtle grid lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.lineWidth = 1;
+    for (let g = -150; g <= 150; g += 50) {
+      const a = proj(g, -100), b = proj(g, 100);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    for (let g = -80; g <= 80; g += 40) {
+      const a = proj(-180, g), b = proj(180, g);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+
+    const f = m1Prog / 100;
+    let dist = 0, disp = 0, startPt, curPt, endPt, dirTxt = '';
+
+    if (m1Mode === 0) {
+      // L-Path: Home A (-130, 55) -> Corner B (110, 55) -> School C (110, -70)
+      const A = [-130, 55], B = [110, 55], C = [110, -70];
+      const leg1 = scaleM * 1.0, leg2 = scaleM * 0.75; // 4:3 ratio -> hypotenuse = 1.25 * scaleM
+      const tot = leg1 + leg2;
+      const dNow = f * tot;
+      dist = dNow;
+      let gx, gy;
+      if (dNow <= leg1) {
+        const k = dNow / leg1;
+        gx = A[0] + (B[0] - A[0]) * k; gy = A[1];
+        disp = dNow; dirTxt = 'East';
+      } else {
+        const k = (dNow - leg1) / leg2;
+        gx = B[0]; gy = B[1] + (C[1] - B[1]) * k;
+        disp = Math.hypot(leg1, k * leg2); dirTxt = 'North-East';
+      }
+      // Full guide road
+      const pA = proj(...A), pB = proj(...B), pC = proj(...C), pCur = proj(gx, gy);
+      ctx.strokeStyle = 'rgba(56,189,248,0.25)'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.lineTo(...pC); ctx.stroke();
+      // Active blue path (Distance)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(...pA);
+      if (dNow <= leg1) ctx.lineTo(...pCur); else { ctx.lineTo(...pB); ctx.lineTo(...pCur); }
+      ctx.stroke();
+      // Glowing green displacement arrow
+      if (disp > 0.5) drawArrow(ctx, pA[0], pA[1], pCur[0], pCur[1], '#22c55e', 3.5);
+      // Markers
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#facc15'; ctx.fillText('🏠 A (Home)', pA[0] - 28, pA[1] + 18);
+      ctx.fillStyle = '#94a3b8'; ctx.fillText('B (Turn)', pB[0] + 6, pB[1] + 14);
+      ctx.fillStyle = '#fb923c'; ctx.fillText('🏫 C (School)', pC[0] - 24, pC[1] - 12);
+      startPt = pA; curPt = pCur;
+    } else if (m1Mode === 1) {
+      // Circular track
+      const R = 80;
+      const theta = f * Math.PI * 2;
+      dist = 2 * Math.PI * scaleM * f;
+      disp = 2 * scaleM * Math.sin(theta / 2);
+      dirTxt = f >= 0.99 ? 'Returned (0!)' : (Math.abs(f - 0.5) < 0.03 ? 'Diameter = 2r' : 'Chord');
+      // Full ring
+      ctx.strokeStyle = 'rgba(56,189,248,0.24)'; ctx.lineWidth = 10;
+      ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const pt = proj(Math.cos(a) * R, Math.sin(a) * R);
+        i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
+      }
+      ctx.stroke();
+      // Active blue arc
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath();
+      const steps = Math.max(2, Math.round(f * 72));
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const pt = proj(Math.cos(a) * R, Math.sin(a) * R);
+        i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
+      }
+      ctx.stroke();
+      const pA = proj(R, 0), pCur = proj(Math.cos(theta) * R, Math.sin(theta) * R), pCen = proj(0, 0);
+      if (disp > 0.6) drawArrow(ctx, pA[0], pA[1], pCur[0], pCur[1], '#22c55e', 3.5);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('🏁 Start/End A', pA[0] + 6, pA[1] + 5);
+      ctx.fillStyle = '#94a3b8'; ctx.fillText('r = ' + scaleM + ' m', pCen[0] - 24, pCen[1] + 4);
+      if (f >= 0.98) {
+        ctx.fillStyle = 'rgba(34,197,94,0.22)'; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(w / 2 - 115, 10, 230, 28, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🎉 Full Circle: Displacement = 0 m!', w / 2, 29); ctx.textAlign = 'left';
+      }
+      startPt = pA; curPt = pCur;
+    } else {
+      // Forward + Reverse: A(-140,0) -> B(+140,0) -> back to C(0,0)
+      const A = [-140, 0], B = [140, 0];
+      const pA = proj(...A), pB = proj(...B);
+      ctx.strokeStyle = 'rgba(56,189,248,0.25)'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.stroke();
+      let gx;
+      if (f <= 0.6) {
+        const k = f / 0.6;
+        gx = A[0] + (B[0] - A[0]) * k;
+        dist = scaleM * k; disp = scaleM * k; dirTxt = '+East';
+      } else {
+        const k = (f - 0.6) / 0.4;
+        gx = B[0] - (B[0] - A[0]) * 0.6 * k;
+        dist = scaleM + scaleM * 0.6 * k;
+        disp = scaleM * (1 - 0.6 * k);
+        dirTxt = 'Turning Back';
+      }
+      const pCur = proj(gx, 0);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...(f <= 0.6 ? pCur : pB)); ctx.stroke();
+      if (f > 0.6) {
+        ctx.strokeStyle = '#f97316'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(pB[0], pB[1] - 7); ctx.lineTo(pCur[0], pCur[1] - 7); ctx.stroke();
+      }
+      if (disp > 0.5) drawArrow(ctx, pA[0], pA[1] + 10, pCur[0], pCur[1] + 10, '#22c55e', 3.5);
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#facc15'; ctx.fillText('A (0 m)', pA[0] - 18, pA[1] + 28);
+      ctx.fillStyle = '#fb923c'; ctx.fillText('B (' + scaleM + ' m)', pB[0] - 22, pB[1] + 28);
+      startPt = pA; curPt = pCur;
+    }
+
+    // Glowing moving actor sphere
+    ctx.save(); ctx.shadowColor = '#facc15'; ctx.shadowBlur = 14;
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(curPt[0], curPt[1] - 5, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    document.getElementById('m1Read').innerHTML =
+      `<span>🔵 दूरी (Distance): <strong>${dist.toFixed(1)} m</strong></span>` +
+      `<span>🟢 विस्थापन (Displacement): <strong>${disp.toFixed(1)} m</strong></span>` +
+      `<span>🧭 स्थिति: <strong>${dirTxt}</strong></span>` +
+      `<span>✅ नियम: <strong>${dist >= disp - 0.05 ? 'दूरी ≥ |विस्थापन|' : ''}</strong></span>`;
+  }
+
+  // ==================== SIM 2: UNIFORM VS NON-UNIFORM + LIVE SPEEDOMETER ====================
+  let m2Play = true, m2Prog = 35, m2Spd = 1;
+  function toggleM2Play() { m2Play = !m2Play; document.getElementById('m2PlayBtn').textContent = m2Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubM2(v) { m2Play = false; document.getElementById('m2PlayBtn').textContent = '▶ Play'; m2Prog = Number(v); drawMot2(); }
+  function stepM2(d) { m2Play = false; document.getElementById('m2PlayBtn').textContent = '▶ Play'; m2Prog = Math.max(0, Math.min(100, m2Prog + d)); document.getElementById('m2Scrub').value = m2Prog; drawMot2(); }
+  function setM2Spd(s) { m2Spd = s; [['m2s50', 0.5], ['m2s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+  function toggleM2Sfx() { playTone('sawtooth', 390, 380, 0.22, 0.11); setTimeout(() => playTone('sawtooth', 490, 480, 0.24, 0.1), 160); }
+  function syncConv(from) {
+    const kEl = document.getElementById('convKmh'), mEl = document.getElementById('convMs');
+    if (from === 'kmh') mEl.value = (Number(kEl.value) * 5 / 18).toFixed(2);
+    else kEl.value = (Number(mEl.value) * 18 / 5).toFixed(2);
+  }
+
+  function drawMot2() {
+    const p = prepCv('cvMot2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const uKmh = Number(document.getElementById('m2U').value);
+    const uMs = uKmh * 5 / 18;
+    const acc = Number(document.getElementById('m2A').value);
+    document.getElementById('m2UVal').textContent = uKmh + ' km/h (' + uMs.toFixed(1) + ' m/s)';
+    document.getElementById('m2AVal').textContent = acc.toFixed(1) + ' m/s²';
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0b132b'); bg.addColorStop(1, '#14213d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const tMax = 6;
+    const t = (m2Prog / 100) * tMax;
+    const roadW = w * 0.65;
+    const x0 = 24, x1 = roadW - 14;
+    const maxDist = Math.max(uMs * tMax, 0.5 * acc * tMax * tMax, 60);
+
+    // Track 1: Uniform Motion
+    const y1 = 68;
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(14, y1 - 22, roadW - 18, 44, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('🔵 UNIFORM MOTION (Equal distance every 2 s)', 18, y1 - 28);
+
+    // 2s equal markers
+    for (let ts = 0; ts <= t; ts += 2) {
+      const mx = x0 + ((uMs * ts) / maxDist) * (x1 - x0 - 20);
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(mx, y1 + 16, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '10px sans-serif'; ctx.fillText(ts + 's', mx - 5, y1 + 31);
+    }
+    const d1 = uMs * t;
+    const cx1 = x0 + (d1 / maxDist) * (x1 - x0 - 20);
+    drawCar3D(ctx, cx1, y1 - 2, '#0ea5e9', 46, 19, false);
+
+    // Track 2: Non-Uniform Motion
+    const y2 = 178;
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(14, y2 - 22, roadW - 18, 44, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, y2); ctx.lineTo(x1, y2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('🔴 NON-UNIFORM MOTION (Expanding gaps every 2 s!)', 18, y2 - 28);
+
+    for (let ts = 0; ts <= t; ts += 2) {
+      const mx = x0 + ((0.5 * acc * ts * ts) / maxDist) * (x1 - x0 - 20);
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(mx, y2 + 16, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '10px sans-serif'; ctx.fillText(ts + 's', mx - 5, y2 + 31);
+    }
+    const d2 = 0.5 * acc * t * t;
+    const v2Ms = acc * t;
+    const v2Kmh = v2Ms * 18 / 5;
+    const cx2 = x0 + (d2 / maxDist) * (x1 - x0 - 20);
+    drawCar3D(ctx, cx2, y2 - 2, '#ef4444', 46, 19, false);
+
+    // Right side: 3D Glowing Dashboard Speedometer + Odometer (tracking Red Non-Uniform Car)
+    const gx = roadW + (w - roadW) * 0.52, gy = h * 0.45, gr = Math.min((w - roadW) * 0.42, 72);
+    ctx.save();
+    ctx.fillStyle = '#090f20'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Arc scale
+    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(gx, gy, gr - 10, Math.PI * 0.78, Math.PI * 2.22); ctx.stroke();
+    const frac = Math.min(1, v2Kmh / 180);
+    const colG = ctx.createLinearGradient(gx - gr, gy, gx + gr, gy);
+    colG.addColorStop(0, '#22c55e'); colG.addColorStop(0.6, '#facc15'); colG.addColorStop(1, '#ef4444');
+    ctx.strokeStyle = colG; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(gx, gy, gr - 10, Math.PI * 0.78, Math.PI * (0.78 + frac * 1.44)); ctx.stroke();
+    // Needle
+    const nAng = Math.PI * (0.78 + frac * 1.44);
+    ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(nAng) * (gr - 16), gy + Math.sin(nAng) * (gr - 16)); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(gx, gy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(Math.round(v2Kmh) + ' km/h', gx, gy + 24);
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('SPEEDOMETER', gx, gy - gr - 7);
+
+    // Odometer digital box
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(gx - gr * 0.9, gy + gr + 10, gr * 1.8, 30, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px monospace';
+    ctx.fillText('ODO: ' + String(Math.round(d2)).padStart(4, '0') + ' m', gx, gy + gr + 30);
+    ctx.restore();
+
+    document.getElementById('m2Read').innerHTML =
+      `<span>⏱️ समय t: <strong>${t.toFixed(1)} s</strong></span>` +
+      `<span>🔵 Uniform दूरी: <strong>${d1.toFixed(1)} m</strong></span>` +
+      `<span>🔴 Non-Uniform दूरी: <strong>${d2.toFixed(1)} m</strong></span>` +
+      `<span>⚡ Red वेग: <strong>${v2Ms.toFixed(1)} m/s (${v2Kmh.toFixed(0)} km/h)</strong></span>`;
+  }
+
+  // ==================== SIM 3: ACCELERATION, BRAKING & FREE FALL ====================
+  let m3Mode = 0, m3Play = true, m3Prog = 30, m3Spd = 1;
+  function setM3Mode(m) {
+    m3Mode = m; m3Prog = 0;
+    [0, 1, 2].forEach(i => document.getElementById('m3Pre' + i).classList.toggle('active', i === m));
+    if (m === 0) { document.getElementById('m3U').value = 8; document.getElementById('m3A').value = 4; }
+    if (m === 1) { document.getElementById('m3U').value = 30; document.getElementById('m3A').value = -6; triggerBrakeSfx(); }
+    if (m === 2) { document.getElementById('m3U').value = 0; document.getElementById('m3A').value = 9.8; }
+    drawMot3();
+  }
+  function triggerBrakeSfx() { playTone('sawtooth', 950, 260, 0.32, 0.09); }
+  function toggleM3Play() { m3Play = !m3Play; document.getElementById('m3PlayBtn').textContent = m3Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubM3(v) { m3Play = false; document.getElementById('m3PlayBtn').textContent = '▶ Play'; m3Prog = Number(v); drawMot3(); }
+  function stepM3(d) { m3Play = false; document.getElementById('m3PlayBtn').textContent = '▶ Play'; m3Prog = Math.max(0, Math.min(100, m3Prog + d)); document.getElementById('m3Scrub').value = m3Prog; drawMot3(); }
+  function setM3Spd(s) { m3Spd = s; [['m3s50', 0.5], ['m3s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawMot3() {
+    const p = prepCv('cvMot3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const u = Number(document.getElementById('m3U').value);
+    const a = m3Mode === 2 ? 9.8 : Number(document.getElementById('m3A').value);
+    document.getElementById('m3UVal').textContent = u + ' m/s';
+    document.getElementById('m3AVal').textContent = (a >= 0 ? '+' : '') + a.toFixed(1) + ' m/s²';
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1124'); bg.addColorStop(1, '#16223a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const tTotal = m3Mode === 2 ? 3.5 : 5;
+    let t = (m3Prog / 100) * tTotal;
+    if (a < 0 && u > 0) {
+      const tStop = -u / a;
+      if (t > tStop) t = tStop;
+    }
+    const v = Math.max(0, u + a * t);
+    const s = u * t + 0.5 * a * t * t;
+
+    if (m3Mode === 2) {
+      // Free Fall Tower
+      ctx.fillStyle = '#334155'; ctx.fillRect(36, 30, 56, h - 54);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, h - 24, w, 24);
+      for (let r = 0; r < 6; r++) {
+        ctx.fillStyle = '#facc15'; ctx.fillRect(46, 44 + r * 28, 14, 14); ctx.fillRect(68, 44 + r * 28, 14, 14);
+      }
+      const maxS = 0.5 * 9.8 * tTotal * tTotal;
+      const yTop = 36, yBot = h - 34;
+      const ay = yTop + (s / maxS) * (yBot - yTop);
+      const ax = w * 0.44;
+      // Ghost snapshots at 1s, 2s, 3s
+      [1, 2, 3].forEach(ts => {
+        if (t >= ts) {
+          const sy = yTop + ((0.5 * 9.8 * ts * ts) / maxS) * (yBot - yTop);
+          ctx.fillStyle = 'rgba(244,63,94,0.35)'; ctx.beginPath(); ctx.arc(ax, sy, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif';
+          ctx.fillText(`t=${ts}s ⇒ v=${(9.8 * ts).toFixed(1)} m/s`, ax + 18, sy + 4);
+        }
+      });
+      // Falling Apple/Ball
+      ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(ax, ay, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(ax - 1, ay - 15, 3, 6);
+      drawArrow(ctx, ax, ay + 12, ax, ay + 12 + Math.min(55, v * 1.6), '#38bdf8', 3.5);
+      drawArrow(ctx, ax - 32, ay - 10, ax - 32, ay + 24, '#facc15', 3);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('g = +9.8 m/s²', ax - 115, ay + 10);
+    } else {
+      // Highway road
+      const roadY = h * 0.65;
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, roadY - 26, w, 64);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.setLineDash([12, 10]); ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, roadY + 6); ctx.lineTo(w, roadY + 6); ctx.stroke(); ctx.setLineDash([]);
+
+      const maxS = Math.max(u * tTotal + 0.5 * Math.abs(a) * tTotal * tTotal, 60);
+      const cx = 56 + Math.min(1, s / maxS) * (w - 130);
+      // Skid marks when braking
+      if (a < 0) {
+        ctx.strokeStyle = 'rgba(15,23,42,0.85)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(42, roadY + 14); ctx.lineTo(cx - 18, roadY + 14); ctx.stroke();
+      }
+      drawCar3D(ctx, cx, roadY - 2, a < 0 ? '#ef4444' : '#06b6d4', 60, 25, a < 0 && v > 0.2);
+
+      // Velocity arrow (Cyan/Green)
+      if (v > 0.3) {
+        const vLen = Math.min(110, 22 + v * 2.2);
+        drawArrow(ctx, cx + 34, roadY - 14, cx + 34 + vLen, roadY - 14, '#22c55e', 4);
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(`v = ${v.toFixed(1)} m/s`, cx + 36, roadY - 24);
+      }
+      // Acceleration arrow
+      if (Math.abs(a) > 0.05) {
+        const aLen = Math.min(85, 22 + Math.abs(a) * 6);
+        const dir = a > 0 ? 1 : -1;
+        const ax1 = dir > 0 ? cx + 34 : cx - 34;
+        drawArrow(ctx, ax1, roadY + 6, ax1 + dir * aLen, roadY + 6, a > 0 ? '#facc15' : '#f87171', 3.5);
+        ctx.fillStyle = a > 0 ? '#facc15' : '#f87171'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(a > 0 ? `a = +${a.toFixed(1)} m/s²` : `Retardation ${a.toFixed(1)} m/s²`, dir > 0 ? ax1 + 6 : Math.max(12, ax1 - aLen - 10), roadY + 28);
+      }
+      // Title badge
+      ctx.fillStyle = a > 0 ? '#4ade80' : (a < 0 ? '#f87171' : '#38bdf8');
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(a > 0 ? '🚀 POSITIVE ACCELERATION (v & a Same Direction)' : (a < 0 ? '🛑 RETARDATION / BRAKING (a Opposite to v)' : '➡️ ZERO ACCELERATION (Uniform Velocity)'), 16, 28);
+    }
+
+    document.getElementById('m3Read').innerHTML =
+      `<span>⏱️ t: <strong>${t.toFixed(2)} s</strong></span>` +
+      `<span>⚡ वेग v: <strong>${v.toFixed(1)} m/s</strong></span>` +
+      `<span>📏 दूरी s: <strong>${s.toFixed(1)} m</strong></span>` +
+      `<span>🚀 त्वरण a: <strong>${a >= 0 ? '+' : ''}${a.toFixed(1)} m/s²</strong></span>`;
+  }
+
+  // ==================== SIM 4: SYNCED 3D CAR + DUAL s-t & v-t GRAPHS ====================
+  let m4Play = true, m4Prog = 65, m4Spd = 1;
+  function setM4Preset(k) {
+    [0, 1, 2, 3].forEach(i => document.getElementById('m4Pre' + i).classList.toggle('active', i === k));
+    if (k === 0) { document.getElementById('m4U').value = 0; document.getElementById('m4A').value = 0; }
+    if (k === 1) { document.getElementById('m4U').value = 12; document.getElementById('m4A').value = 0; }
+    if (k === 2) { document.getElementById('m4U').value = 6; document.getElementById('m4A').value = 2; }
+    if (k === 3) { document.getElementById('m4U').value = 20; document.getElementById('m4A').value = -3; }
+    drawMot4();
+  }
+  function toggleM4Play() { m4Play = !m4Play; document.getElementById('m4PlayBtn').textContent = m4Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubM4(v) { m4Play = false; document.getElementById('m4PlayBtn').textContent = '▶ Play'; m4Prog = Number(v); drawMot4(); }
+  function stepM4(d) { m4Play = false; document.getElementById('m4PlayBtn').textContent = '▶ Play'; m4Prog = Math.max(0, Math.min(100, m4Prog + d)); document.getElementById('m4Scrub').value = m4Prog; drawMot4(); }
+  function setM4Spd(s) { m4Spd = s; [['m4s50', 0.5], ['m4s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+
+  function drawMot4() {
+    const p = prepCv('cvMot4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const u = Number(document.getElementById('m4U').value);
+    const a = Number(document.getElementById('m4A').value);
+    const tMax = Number(document.getElementById('m4T').value);
+    const yZoom = Number(document.getElementById('m4Y').value);
+    document.getElementById('m4UVal').textContent = u + ' m/s';
+    document.getElementById('m4AVal').textContent = (a >= 0 ? '+' : '') + a.toFixed(1) + ' m/s²';
+    document.getElementById('m4TVal').textContent = tMax + ' s';
+    document.getElementById('m4YVal').textContent = yZoom === 0 ? 'Auto' : (yZoom === 1 ? '1× Fixed' : '2× Wide');
+
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+
+    const tNow = (m4Prog / 100) * tMax;
+    const velAt = (tt) => Math.max(0, u + a * tt);
+    const posAt = (tt) => {
+      if (a < 0 && u > 0) {
+        const ts = Math.min(tt, -u / a);
+        return u * ts + 0.5 * a * ts * ts;
+      }
+      return u * tt + 0.5 * a * tt * tt;
+    };
+    const vNow = velAt(tNow), sNow = posAt(tNow);
+    const sMax = Math.max(posAt(tMax), 40) * (yZoom === 2 ? 1.8 : 1.12);
+    const vMax = Math.max(u, velAt(tMax), 20) * (yZoom === 2 ? 1.8 : 1.15);
+
+    // Top Car Road Strip
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(12, 8, w - 24, 46, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(22, 34); ctx.lineTo(w - 22, 34); ctx.stroke(); ctx.setLineDash([]);
+    const carX = 44 + Math.min(1, sNow / Math.max(posAt(tMax), 40)) * (w - 92);
+    drawCar3D(ctx, carX, 31, '#38bdf8', 42, 16, a < 0 && vNow > 0.2);
+
+    // Two side-by-side graphs: Left = s-t, Right = v-t
+    const gy0 = 76, gh = h - 102, gw = (w - 64) / 2;
+    const gx1 = 36, gx2 = gx1 + gw + 28;
+
+    // Helper axes
+    function drawAxes(gx, title, yLbl, col) {
+      ctx.fillStyle = '#0f1c36'; ctx.beginPath(); ctx.roundRect(gx - 8, gy0 - 16, gw + 14, gh + 36, 8); ctx.fill();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy0); ctx.lineTo(gx, gy0 + gh); ctx.lineTo(gx + gw, gy0 + gh); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = 'bold 11px sans-serif'; ctx.fillText(title, gx + 6, gy0 - 4);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif'; ctx.fillText(yLbl, gx - 24, gy0 + 10);
+      ctx.fillText('t (' + tMax + 's)', gx + gw - 34, gy0 + gh + 14);
+    }
+
+    // Left: s-t Graph
+    drawAxes(gx1, 's–t Graph (Slope = Speed)', 's(m)', '#4ade80');
+    ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const tt = (i / 50) * tNow;
+      const px = gx1 + (tt / tMax) * gw;
+      const py = gy0 + gh - Math.min(1, posAt(tt) / sMax) * gh;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+    const sxDot = gx1 + (tNow / tMax) * gw, syDot = gy0 + gh - Math.min(1, sNow / sMax) * gh;
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(sxDot, syDot, 4.5, 0, Math.PI * 2); ctx.fill();
+
+    // Right: v-t Graph with Shaded Area = s
+    drawAxes(gx2, 'v–t Graph (Area = s)', 'v', '#38bdf8');
+    // Shaded Area
+    ctx.fillStyle = 'rgba(56,189,248,0.28)';
+    ctx.beginPath(); ctx.moveTo(gx2, gy0 + gh);
+    for (let i = 0; i <= 40; i++) {
+      const tt = (i / 40) * tNow;
+      const px = gx2 + (tt / tMax) * gw;
+      const py = gy0 + gh - Math.min(1, velAt(tt) / vMax) * gh;
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(gx2 + (tNow / tMax) * gw, gy0 + gh); ctx.closePath(); ctx.fill();
+    // Curve
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const tt = (i / 40) * tNow;
+      const px = gx2 + (tt / tMax) * gw;
+      const py = gy0 + gh - Math.min(1, velAt(tt) / vMax) * gh;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+    const vxDot = gx2 + (tNow / tMax) * gw, vyDot = gy0 + gh - Math.min(1, vNow / vMax) * gh;
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(vxDot, vyDot, 4.5, 0, Math.PI * 2); ctx.fill();
+    if (sNow > 1) {
+      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('Area = ' + sNow.toFixed(1) + ' m', gx2 + 8, gy0 + gh - 10);
+    }
+
+    document.getElementById('m4Read').innerHTML =
+      `<span>⏱️ t: <strong>${tNow.toFixed(1)} s</strong></span>` +
+      `<span>⚡ वेग v: <strong>${vNow.toFixed(1)} m/s</strong></span>` +
+      `<span>📐 v–t Area (दूरी s): <strong>${sNow.toFixed(1)} m</strong></span>` +
+      `<span>📈 v–t ढाल (a): <strong>${a >= 0 ? '+' : ''}${a.toFixed(1)} m/s²</strong></span>`;
+  }
+
+  // ==================== SIM 5: GRAPHICAL PROOF & EQUATION VERIFIER ====================
+  let m5Tab = 0, m5Play = true, m5Prog = 80;
+  function setM5Tab(k) {
+    m5Tab = k;
+    [0, 1, 2].forEach(i => document.getElementById('m5Tab' + i).classList.toggle('active', i === k));
+    playTone('sine', 440 + k * 90, 560 + k * 90, 0.1, 0.08);
+    drawMot5();
+  }
+  function toggleM5Play() { m5Play = !m5Play; document.getElementById('m5PlayBtn').textContent = m5Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubM5(v) { m5Play = false; document.getElementById('m5PlayBtn').textContent = '▶ Play'; m5Prog = Number(v); drawMot5(); }
+  function stepM5(d) { m5Play = false; document.getElementById('m5PlayBtn').textContent = '▶ Play'; m5Prog = Math.max(10, Math.min(100, m5Prog + d)); document.getElementById('m5Scrub').value = m5Prog; drawMot5(); }
+
+  function drawMot5() {
+    const p = prepCv('cvMot5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const u = Number(document.getElementById('m5U').value);
+    const a = Number(document.getElementById('m5A').value);
+    const tFull = Number(document.getElementById('m5T').value);
+    const t = Math.max(0.2, (m5Prog / 100) * tFull);
+    const v = u + a * t;
+    const s = u * t + 0.5 * a * t * t;
+    document.getElementById('m5UVal').textContent = u + ' m/s';
+    document.getElementById('m5AVal').textContent = a.toFixed(1) + ' m/s²';
+    document.getElementById('m5TVal').textContent = tFull + ' s';
+
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+
+    // Draw labelled NCERT Trapezium OABC on left 60%
+    const ox = 56, oy = h - 38, gw = w * 0.52, gh = h - 72;
+    const vScale = Math.max(u + a * tFull, 16) * 1.15;
+    const pxC = ox + (t / tFull) * gw;
+    const pyA = oy - (u / vScale) * gh;
+    const pyB = oy - (v / vScale) * gh;
+
+    // Axes
+    drawArrow(ctx, ox, oy, ox, 18, '#94a3b8', 2);
+    drawArrow(ctx, ox, oy, ox + gw + 22, oy, '#94a3b8', 2);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('Velocity (v)', ox - 42, 22); ctx.fillText('Time (t)', ox + gw - 10, oy + 22);
+
+    // Highlight based on proof tab
+    if (m5Tab === 1) {
+      // Rectangle OADC + Triangle ABD
+      ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fillRect(ox, pyA, pxC - ox, oy - pyA);
+      ctx.fillStyle = 'rgba(250,204,21,0.30)';
+      ctx.beginPath(); ctx.moveTo(ox, pyA); ctx.lineTo(pxC, pyB); ctx.lineTo(pxC, pyA); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('Rect = u·t', ox + (pxC - ox) * 0.28, (oy + pyA) / 2 + 4);
+      ctx.fillStyle = '#facc15'; ctx.fillText('△ = ½at²', ox + (pxC - ox) * 0.52, pyA - 10);
+    } else if (m5Tab === 2) {
+      // Full Trapezium OABC
+      ctx.fillStyle = 'rgba(168,85,247,0.30)';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, pyA); ctx.lineTo(pxC, pyB); ctx.lineTo(pxC, oy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d8b4fe'; ctx.fillText('Trapezium = ½(u+v)t', ox + 12, oy - 14);
+    } else {
+      // Slope BD/AD highlight
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, pyA); ctx.lineTo(pxC, pyA); ctx.lineTo(pxC, pyB); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.fillText('BD = v − u = at', pxC + 6, (pyA + pyB) / 2 + 4);
+    }
+
+    // Dashed helper lines & main line AB
+    ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ox, pyA); ctx.lineTo(pxC, pyA); ctx.moveTo(pxC, pyB); ctx.lineTo(pxC, oy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(ox, pyA); ctx.lineTo(pxC, pyB); ctx.stroke();
+
+    // Vertex labels O, A, B, C, D
+    const pts = [['O', ox - 14, oy + 14], ['A (u)', ox - 36, pyA + 4], ['B (v)', pxC + 6, pyB - 4], ['C (t)', pxC - 8, oy + 16], ['D', pxC + 6, pyA + 4]];
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif';
+    pts.forEach(([lb, x, y]) => ctx.fillText(lb, x, y));
+
+    // Right side Live Proof Card + mini car
+    const rx = ox + gw + 36, rw = w - rx - 12;
+    if (rw > 110) {
+      ctx.fillStyle = '#0f1c36'; ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(rx, 18, rw, h - 40, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif';
+      const heads = ['1st Eq: Slope', '2nd Eq: Area', '3rd Eq: Trapezium'];
+      ctx.fillText(heads[m5Tab], rx + 10, 38);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '11px sans-serif';
+      const lines = m5Tab === 0
+        ? ['a = BD / AD', 'a = (v − u) / t', 'v − u = at', '⇒ v = u + at', `= ${u}+${a}×${t.toFixed(1)}`, `= ${v.toFixed(1)} m/s ✅`]
+        : (m5Tab === 1
+          ? ['s = Rect + △', '= u·t + ½·t·(at)', '⇒ s = ut + ½at²', `Rect = ${(u * t).toFixed(1)} m`, `△ = ${(0.5 * a * t * t).toFixed(1)} m`, `Total = ${s.toFixed(1)} m ✅`]
+          : ['s = ½(u + v)·t', 't = (v − u) / a', '⇒ v² − u² = 2as', `LHS = ${(v * v - u * u).toFixed(1)}`, `RHS = ${(2 * a * s).toFixed(1)}`, 'LHS = RHS ✅']);
+      lines.forEach((ln, i) => ctx.fillText(ln, rx + 10, 62 + i * 22));
+    }
+
+    document.getElementById('m5EqGrid').innerHTML = `
+      <div class="eq-pill ${m5Tab === 0 ? 'hi' : ''}"><strong>1️⃣ v = u + at</strong>${u} + ${a}×${t.toFixed(1)} = <b>${v.toFixed(1)} m/s</b> ✅</div>
+      <div class="eq-pill ${m5Tab === 1 ? 'hi' : ''}"><strong>2️⃣ s = ut + ½at²</strong>${(u * t).toFixed(1)} + ${(0.5 * a * t * t).toFixed(1)} = <b>${s.toFixed(1)} m</b> ✅</div>
+      <div class="eq-pill ${m5Tab === 2 ? 'hi' : ''}"><strong>3️⃣ v² − u² = 2as</strong>${(v * v - u * u).toFixed(1)} = ${(2 * a * s).toFixed(1)} ✅</div>`;
+  }
+
+  // ==================== SIM 6: 3D UNIFORM CIRCULAR MOTION & CUT-STRING LAB ====================
+  let m6Obj = 0, m6Play = true, m6Ang = 45, m6Spd = 1, m6Cut = false, m6FlyDist = 0, m6CutAng = 45;
+  function setM6Obj(k) {
+    m6Obj = k; m6Cut = false; m6FlyDist = 0;
+    [0, 1, 2].forEach(i => document.getElementById('m6Obj' + i).classList.toggle('active', i === k));
+    document.getElementById('m6CutBtn').textContent = '✂️ Cut String!';
+    drawMot6();
+  }
+  function toggleM6Cut() {
+    m6Cut = !m6Cut;
+    if (m6Cut) {
+      m6CutAng = m6Ang; m6FlyDist = 0; m6Play = true;
+      document.getElementById('m6PlayBtn').textContent = '⏸ Pause';
+      document.getElementById('m6CutBtn').textContent = '🔄 Re-Attach String';
+      playTone('triangle', 880, 160, 0.16, 0.16);
+    } else {
+      m6FlyDist = 0;
+      document.getElementById('m6CutBtn').textContent = '✂️ Cut String!';
+    }
+    drawMot6();
+  }
+  function toggleM6Play() { m6Play = !m6Play; document.getElementById('m6PlayBtn').textContent = m6Play ? '⏸ Pause' : '▶ Play'; }
+  function scrubM6(v) { m6Play = false; m6Cut = false; m6FlyDist = 0; document.getElementById('m6CutBtn').textContent = '✂️ Cut String!'; document.getElementById('m6PlayBtn').textContent = '▶ Play'; m6Ang = Number(v); drawMot6(); }
+  function stepM6(d) { m6Play = false; m6Cut = false; m6FlyDist = 0; m6Ang = (m6Ang + d + 360) % 360; document.getElementById('m6Scrub').value = m6Ang; drawMot6(); }
+  function setM6Spd(s) { m6Spd = s; [['m6s50', 0.5], ['m6s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+  (function bindM6Click() {
+    const cv = document.getElementById('cvMot6'); if (!cv) return;
+    cv.addEventListener('click', toggleM6Cut);
+  })();
+
+  function drawMot6() {
+    const p = prepCv('cvMot6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const rM = Number(document.getElementById('m6R').value);
+    const tSec = Number(document.getElementById('m6T').value);
+    const speed = (2 * Math.PI * rM) / tSec;
+    document.getElementById('m6RVal').textContent = rM + ' m';
+    document.getElementById('m6TVal').textContent = tSec + ' s';
+
+    const bg = ctx.createRadialGradient(w * 0.45, h * 0.5, 10, w * 0.45, h * 0.5, w * 0.7);
+    bg.addColorStop(0, '#132245'); bg.addColorStop(1, '#070d1e');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.44, cy = h * 0.52, rx = Math.min(h * 0.38, 86), ry = rx * 0.72;
+
+    // 3D Orbit ellipse
+    ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Center object
+    if (m6Obj === 1) {
+      const eg = ctx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, 20);
+      eg.addColorStop(0, '#38bdf8'); eg.addColorStop(0.65, '#0284c7'); eg.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(cx, cy, 19, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(cx - 5, cy - 3, 6, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+    }
+
+    const rad = ((m6Cut ? m6CutAng : m6Ang) * Math.PI) / 180;
+    const bx0 = cx + Math.cos(rad) * rx, by0 = cy + Math.sin(rad) * ry;
+    // Tangent unit vector on ellipse
+    const tx = -Math.sin(rad) * rx, ty = Math.cos(rad) * ry;
+    const tLen = Math.hypot(tx, ty) || 1;
+    const ux = tx / tLen, uy = ty / tLen;
+
+    const bx = bx0 + ux * m6FlyDist, by = by0 + uy * m6FlyDist;
+
+    if (!m6Cut) {
+      // String / radius line
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
+      // Centripetal arrow toward center
+      const dcx = cx - bx, dcy = cy - by, dcL = Math.hypot(dcx, dcy) || 1;
+      drawArrow(ctx, bx, by, bx + (dcx / dcL) * 44, by + (dcy / dcL) * 44, '#facc15', 3);
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('Fc (केंद्र की ओर)', (cx + bx) / 2 - 22, (cy + by) / 2 - 6);
+    } else {
+      // Dashed tangent flight path
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(bx0, by0); ctx.lineTo(bx0 + ux * 160, by0 + uy * 160); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('✈️ सीधी स्पर्शरेखा (Tangent Line) पर उड़ गया!', 14, 24);
+    }
+
+    // Tangent Velocity Arrow
+    drawArrow(ctx, bx, by, bx + ux * 58, by + uy * 58, '#38bdf8', 3.5);
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('v⃗ (Tangent)', bx + ux * 60 - 20, by + uy * 60 - 6);
+
+    // Moving body icon
+    ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(m6Obj === 0 ? '🪨' : (m6Obj === 1 ? '🛰️' : '🏃'), bx, by);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    // Side Legend
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('Angle θ = ' + Math.round(m6Cut ? m6CutAng : m6Ang) + '°', w - 135, 30);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('v = 2πr / t', w - 135, 50);
+    ctx.fillStyle = '#4ade80'; ctx.fillText('= ' + speed.toFixed(2) + ' m/s', w - 135, 68);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+    ctx.fillText('💡 Tap canvas to', w - 135, h - 28);
+    ctx.fillText('cut/reset string!', w - 135, h - 14);
+
+    document.getElementById('m6Read').innerHTML =
+      `<span>⭕ परिधि (2πr): <strong>${(2 * Math.PI * rM).toFixed(1)} m</strong></span>` +
+      `<span>⚡ चाल v: <strong>${speed.toFixed(2)} m/s</strong></span>` +
+      `<span>🧭 दिशा (θ): <strong>${Math.round(m6Cut ? m6CutAng : m6Ang)}° (हर पल बदलती!)</strong></span>`;
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const sIdx = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+
+    if (sIdx === 0 && m1Play) {
+      m1Prog += dt * 16 * m1Spd;
+      if (m1Prog > 100) { m1Prog = 0; playTone('sine', 660, 880, 0.09, 0.06); }
+      document.getElementById('m1Scrub').value = Math.round(m1Prog);
+      drawMot1();
+    } else if (sIdx === 1 && m2Play) {
+      m2Prog += dt * 18 * m2Spd;
+      if (m2Prog > 100) m2Prog = 0;
+      document.getElementById('m2Scrub').value = Math.round(m2Prog);
+      drawMot2();
+    } else if (sIdx === 2 && m3Play) {
+      m3Prog += dt * 20 * m3Spd;
+      if (m3Prog > 100) m3Prog = 0;
+      document.getElementById('m3Scrub').value = Math.round(m3Prog);
+      drawMot3();
+    } else if (sIdx === 3 && m4Play) {
+      m4Prog += dt * 18 * m4Spd;
+      if (m4Prog > 100) m4Prog = 0;
+      document.getElementById('m4Scrub').value = Math.round(m4Prog);
+      drawMot4();
+    } else if (sIdx === 4 && m5Play) {
+      m5Prog += dt * 16;
+      if (m5Prog > 100) m5Prog = 15;
+      document.getElementById('m5Scrub').value = Math.round(m5Prog);
+      drawMot5();
+    } else if (sIdx === 5 && m6Play) {
+      if (m6Cut) {
+        m6FlyDist += dt * 140 * m6Spd;
+        if (m6FlyDist > 170) m6FlyDist = 0;
+      } else {
+        m6Ang = (m6Ang + dt * 75 * m6Spd) % 360;
+        document.getElementById('m6Scrub').value = Math.round(m6Ang);
+      }
+      drawMot6();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BOARD + NTSE MCQs ====================
+  const motionQuizData = [
+    { q: "निम्न में से कौन-सी भौतिक राशि सदिश (Vector) नहीं है? [Board VVI]", opts: ["विस्थापन (Displacement)", "वेग (Velocity)", "त्वरण (Acceleration)", "चाल (Speed)"], ans: 3, exp: "चाल (Speed) में केवल परिमाण होता है, दिशा नहीं — अतः यह अदिश (Scalar) राशि है।" },
+    { q: "किसी वस्तु द्वारा तय दूरी और विस्थापन के परिमाण का अनुपात सदैव होता है: [NCERT Exemplar]", opts: ["1 से कम", "1 के बराबर या 1 से अधिक (≥ 1)", "सदैव 1", "सदैव शून्य"], ans: 1, exp: "चूँकि दूरी ≥ |विस्थापन|, अतः दूरी / |विस्थापन| ≥ 1 होता है।" },
+    { q: "72 km/h की चाल m/s में कितनी होगी? [Board VVI]", opts: ["10 m/s", "15 m/s", "20 m/s", "25 m/s"], ans: 2, exp: "72 × (5/18) = 4 × 5 = 20 m/s।" },
+    { q: "वाहनों में लगा ओडोमीटर (Odometer) क्या मापता है?", opts: ["तात्क्षणिक चाल", "त्वरण", "तय की गई कुल दूरी", "औसत वेग"], ans: 2, exp: "ओडोमीटर तय की गई दूरी मापता है, जबकि स्पीडोमीटर तात्क्षणिक चाल मापता है।" },
+    { q: "वेग–समय (v–t) ग्राफ के नीचे घिरा क्षेत्रफल किस भौतिक राशि को दर्शाता है? [Most VVI!]", opts: ["त्वरण", "विस्थापन / दूरी", "बल", "संवेग"], ans: 1, exp: "v–t ग्राफ का क्षेत्रफल (वेग × समय) वस्तु के विस्थापन (s) को दर्शाता है, जबकि ढाल त्वरण देता है।" },
+    { q: "यदि कोई एथलीट r त्रिज्या वाले वृत्ताकार पथ का आधा चक्कर (Half Circle) पूरा करे, तो उसका विस्थापन होगा:", opts: ["0", "πr", "2r", "2πr"], ans: 2, exp: "आधे चक्कर में वस्तु ठीक विपरीत बिंदु पर पहुँचती है — सीधी दूरी = व्यास = 2r (जबकि दूरी = πr)।" },
+    { q: "त्वरण (Acceleration) का SI मात्रक क्या है?", opts: ["m/s", "m/s² (m s⁻²)", "m·s", "km/h"], ans: 1, exp: "a = (v − u)/t = (m/s)/s = m/s² या m s⁻²।" },
+    { q: "यदि वेग–समय (v–t) ग्राफ समय अक्ष के समांतर एक सीधी रेखा हो, तो वस्तु की गति कैसी है? [Board Trick!]", opts: ["विराम अवस्था में", "एकसमान वेग (a = 0)", "एकसमान त्वरण", "मंदन"], ans: 1, exp: "v–t ग्राफ क्षैतिज होने का अर्थ है वेग नियत है (a = 0) — विराम केवल s–t ग्राफ में होता है!" },
+    { q: "एकसमान वृत्तीय गति में निम्न में से क्या नियत रहता है और क्या बदलता है?", opts: ["चाल नियत, वेग बदलता है", "वेग नियत, चाल बदलती है", "दोनों नियत रहते हैं", "दोनों बदलते हैं"], ans: 0, exp: "वृत्तीय पथ पर चाल नियत रहती है, पर हर बिंदु पर दिशा बदलने से वेग लगातार बदलता है।" },
+    { q: "एक कार 20 km/h की चाल से जाती है और 30 km/h की चाल से उसी रास्ते से लौटती है। पूरी यात्रा की औसत चाल है:", opts: ["25 km/h", "24 km/h", "22 km/h", "50 km/h"], ans: 1, exp: "समान दूरी ट्रिक: औसत चाल = 2v₁v₂/(v₁+v₂) = 2×20×30/(20+30) = 1200/50 = 24 km/h।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawMot1, 40);
+    if (idx === 1) setTimeout(drawMot2, 40);
+    if (idx === 2) setTimeout(drawMot3, 40);
+    if (idx === 3) setTimeout(drawMot4, 40);
+    if (idx === 4) setTimeout(drawMot5, 40);
+    if (idx === 5) setTimeout(drawMot6, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawMot1();
+  drawMot2();
+  drawMot3();
+  drawMot4();
+  drawMot5();
+  drawMot6();
+  buildQuiz('motionQuiz', motionQuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

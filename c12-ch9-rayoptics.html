@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 9: किरण प्रकाशिकी एवं प्रकाशिक यंत्र (Ray Optics) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(245,158,11,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 4px 6px; text-align: center;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.16); color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#38bdf8">🔭 किरण प्रकाशिकी एवं प्रकाशिक यंत्र (Ray Optics — 3D)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: SPHERICAL MIRRORS & MIRROR FORMULA ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: गोलीय दर्पण व सूत्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: गोलीय दर्पण, चिह्न परिपाटी, R = 2f तथा दर्पण सूत्र (1/v + 1/u = 1/f)</h2>
+        <div class="en-sub">Laws of Reflection • New Cartesian Sign Convention • Proof of R = 2f • Mirror Formula (5-Mark) • Linear Magnification m</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: R = 2f | 1/v + 1/u = 1/f | m = −v/u = f/(f−u) = (f−v)/f | अवतल f (−), उत्तल f (+)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.1 परावर्तन के नियम, नई कार्तीय चिह्न परिपाटी तथा गोलीय दर्पण में f = R/2 (R = 2f) का निगमन (3-Mark)" data-subtopic-id="c12_9_1">
+            <span class="box-tag">🪞 परावर्तन, चिह्न परिपाटी व R = 2f प्रमाण (3-Mark) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">∠i = ∠r &nbsp;|&nbsp; f = R / 2 (अर्थात् R = 2f, उपाक्षीय किरणों के लिए)</div>
+            <ul>
+              <li><strong>नई कार्तीय चिह्न परिपाटी:</strong> सभी दूरियाँ ध्रुव (P) से मापी जाती हैं। आपतित प्रकाश की दिशा में (+), विपरीत दिशा में (−), मुख्य अक्ष के ऊपर (+) और नीचे (−)। अतः <strong>अवतल दर्पण की f ऋणात्मक (−)</strong> और <strong>उत्तल दर्पण की f धनात्मक (+)</strong> होती है!</li>
+              <li><strong>R = 2f निगमन:</strong> छोटे द्वारक के दर्पण में समांतर किरण M पर पड़कर F से जाती है। tan θ ≈ θ = MD/CD (R) और tan 2θ ≈ 2θ = MD/FD (f) ⇒ 2/R = 1/f ⇒ <strong>f = R / 2</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Sign Convention &amp; R = 2f:</strong> Distances along incident light are positive. For paraxial rays, tan θ ≈ θ and tan 2θ ≈ 2θ yield f = R/2. Concave f is negative; convex f is positive.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.2 दर्पण सूत्र (1/v + 1/u = 1/f — 5-Mark निगमन) व रैखिक आवर्धन m = h'/h = −v/u = f/(f − u)" data-subtopic-id="c12_9_2">
+            <span class="box-tag">📐 दर्पण सूत्र व आवर्धन (Mirror Formula — 5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">1/v + 1/u = 1/f &nbsp;|&nbsp; m = h'/h = −v/u = f/(f − u) = (f − v)/f</div>
+            <ul>
+              <li><strong>निगमन सार:</strong> समरूप त्रिभुजों ΔA'B'F ~ ΔMPF तथा ΔA'B'P ~ ΔABP से (B'F/FP) = (B'P/BP) ⇒ (−v+f)/(−f) = (−v)/(−u) ⇒ दोनों पक्षों में uvf से भाग देने पर <strong>1/v + 1/u = 1/f</strong>!</li>
+              <li><strong>आवर्धन संकेत (NEET/Board Gold):</strong> <strong>m ऋणात्मक (−)</strong> ⇒ वास्तविक व उल्टा प्रतिबिंब; <strong>m धनात्मक (+)</strong> ⇒ आभासी व सीधा प्रतिबिंब। |m| &gt; 1 बड़ा, |m| &lt; 1 छोटा।</li>
+            </ul>
+            <div class="en-block"><strong>Mirror Equation &amp; Magnification:</strong> 1/v + 1/u = 1/f and m = −v/u = f/(f−u). Negative m means real/inverted; positive m means virtual/erect.</div>
+          </div>
+
+          <div class="box" data-subtopic="9.3 अवतल व उत्तल दर्पण के उपयोग, पानी में फोकस दूरी (अपरिवर्तित!) तथा अनुदैर्ध्य आवर्धन m_L = −m²" data-subtopic-id="c12_9_3">
+            <span class="box-tag">🔥 दर्पण अनुप्रयोग व 2 बोर्ड/NEET सुपर-ट्रैप <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>ट्रैप 1 (पानी में दर्पण):</strong> गोलीय दर्पण को पानी या तेल में डुबोने पर उसकी फोकस दूरी f = R/2 <strong>बिल्कुल नहीं बदलती</strong> (क्योंकि परावर्तन माध्यम के अपवर्तनांक n पर निर्भर नहीं करता!)।</li>
+              <li><strong>ट्रैप 2 (उत्तल दर्पण का दृश्य क्षेत्र):</strong> वाहनों के साइड मिरर में उत्तल दर्पण लगाते हैं क्योंकि यह सदैव <strong>सीधा, छोटा व अत्यंत विस्तृत दृश्य क्षेत्र</strong> देता है; दाढ़ी बनाने व दंत चिकित्सक <strong>अवतल दर्पण</strong> (P व F के बीच वस्तु) का उपयोग करते हैं।</li>
+            </ul>
+            <div class="en-block"><strong>Mirror in Water Trap:</strong> Focal length of a mirror (f = R/2) is completely unaffected by immersing it in water or any medium!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 1 Notes):</strong> f = R/2 प्रमाण, दर्पण सूत्र 1/v + 1/u = 1/f का 5-Mark निगमन, तथा पानी में दर्पण की f अपरिवर्तित रहने का कारण।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 1):</strong>
+            1) यदि एक अवतल दर्पण (f = −20 cm) को पानी (n = 1.33) में पूरी तरह डुबो दें, तो उसकी नई फोकस दूरी क्या होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>−20 cm (अपरिवर्तित!)</strong> — क्योंकि परावर्तन का नियम माध्यम के अपवर्तनांक पर निर्भर नहीं करता (NEET/Board VVI!)।</div><br>
+            2) किस स्थिति में अवतल दर्पण आभासी, सीधा व बड़ा प्रतिबिंब बनाता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">जब वस्तु <strong>ध्रुव (P) और मुख्य फोकस (F) के बीच</strong> रखी हो!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🪞✨ 3D Spherical Mirror Ray-Diagram Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p1m_cv" onclick="setP1Type('concave')">🌙 Concave (अवतल)</button>
+            <button class="sbtn" id="p1m_cx" onclick="setP1Type('convex')">☀️ Convex (उत्तल)</button>
+            <button class="sbtn amber" onclick="setP1U(25)">🎯 At C (m=−1)</button>
+            <button class="sbtn success" onclick="setP1U(8)">🔍 Between P–F</button>
+          </div>
+          <canvas id="c9p1" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>वस्तु दूरी |u| (cm)</label><input type="range" id="p1U" min="5" max="60" step="1" value="35" oninput="drawP1()"><span class="val-pill" id="p1UV">−35 cm</span></div>
+          <div class="ctrl-row"><label>फोकस दूरी |f| (cm)</label><input type="range" id="p1F" min="8" max="25" step="1" value="12" oninput="drawP1()"><span class="val-pill" id="p1FV">−12 cm</span></div>
+          <div class="readout" id="p1Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🔍 Between P–F</strong> दबाकर दिखाएँ कि कैसे अवतल दर्पण के पीछे बड़ा, सीधा आभासी प्रतिबिंब (दाढ़ी/दंत दर्पण) बनता है; फिर <strong>☀️ Convex</strong> चुनकर हर दूरी पर छोटा-सीधा प्रतिबिंब दिखाएँ!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: REFRACTION, TIR & OPTICAL FIBRE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: अपवर्तन, TIR व तंतु">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: अपवर्तन, आभासी गहराई, पूर्ण आंतरिक परावर्तन (TIR) व प्रकाशिक तंतु</h2>
+        <div class="en-sub">Snell's Law • Apparent Depth h_app = h/n • Total Internal Reflection (sin i_c = 1/n) • Mirage, Diamond &amp; Optical Fibre</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: n₁ sin i = n₂ sin r | h_app = h_real/n | TIR: सघन→विरल व i > i_c | sin i_c = 1/n (हीरा 24.4°)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.4 प्रकाश का अपवर्तन, स्नेल नियम (n₁ sin i = n₂ sin r), चाल/तरंगदैर्घ्य परिवर्तन (आवृत्ति नियत!) व आभासी गहराई h_app = h/n" data-subtopic-id="c12_9_4">
+            <span class="box-tag">💧 अपवर्तन, स्नेल नियम व आभासी गहराई <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">n₁ sin i = n₂ sin r &nbsp;|&nbsp; n = c/v = λ₀/λ &nbsp;|&nbsp; आभासी गहराई h_app = h_real / n</div>
+            <ul>
+              <li><strong>🔥 बोर्ड 1-Mark VVI:</strong> अपवर्तन में प्रकाश की चाल (v) और तरंगदैर्घ्य (λ) बदलते हैं, पर <strong>आवृत्ति (Frequency ν) कभी नहीं बदलती!</strong></li>
+              <li><strong>आभासी गहराई व ऊर्ध्वाधर विस्थापन:</strong> पानी के टैंक की तली ऊपर उठी दिखती है: <strong>Shift = h(1 − 1/n)</strong> (पानी n = 4/3 ⇒ वास्तविक गहराई का 1/4 ऊपर उठती है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Refraction &amp; Apparent Depth:</strong> n₁ sin i = n₂ sin r. Frequency stays constant during refraction while v and λ decrease by factor n. Apparent depth h_app = h_real / n.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.5 पूर्ण आंतरिक परावर्तन (TIR — 3-Mark VVI): दो अनिवार्य शर्तें तथा क्रांतिक कोण sin i_c = 1/n (हीरा 24.4°, काँच 42°, जल 48.8°)" data-subtopic-id="c12_9_5">
+            <span class="box-tag">💎 पूर्ण आंतरिक परावर्तन (TIR) व क्रांतिक कोण (3-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">sin i_c = n_rarer / n_denser = 1 / n &nbsp;|&nbsp; जल: 48.8°, काँच: 42°, हीरा: 24.4°!</div>
+            <ul>
+              <li><strong>TIR की 2 अनिवार्य शर्तें (Board VVI):</strong>
+                (1) प्रकाश किरण सदैव <strong>सघन माध्यम से विरल माध्यम</strong> (Denser → Rarer) में जानी चाहिए।<br>
+                (2) आपतन कोण का मान क्रांतिक कोण से अधिक (<strong>i &gt; i_c</strong>) होना चाहिए।</li>
+              <li><strong>क्रांतिक कोण (i_c):</strong> सघन माध्यम में वह आपतन कोण जिसके लिए विरल माध्यम में अपवर्तन कोण ठीक <strong>r = 90°</strong> हो जाए।</li>
+            </ul>
+            <div class="en-block"><strong>Total Internal Reflection (TIR):</strong> Requires light travelling from denser to rarer medium with incidence angle i &gt; i_c, where sin i_c = 1/n (Water 48.8°, Glass 42°, Diamond 24.4°).</div>
+          </div>
+
+          <div class="box" data-subtopic="9.6 TIR के 4 अनुप्रयोग: रेगिस्तान मरीचिका (Mirage), हीरे की चमक, पूर्ण परावर्तक प्रिज्म (90°/180°) व प्रकाशिक तंतु (Optical Fibre)" data-subtopic-id="c12_9_6">
+            <span class="box-tag">🔦 TIR के 4 प्रमुख अनुप्रयोग (Optical Fibre — 3-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. प्रकाशिक तंतु (Optical Fibre — Board Most VVI):</strong> उच्च अपवर्तनांक के काँच <strong>क्रोड (Core, n₁ ≈ 1.52)</strong> के चारों ओर कम अपवर्तनांक का <strong>आवरण (Cladding, n₂ ≈ 1.48 &lt; n₁)</strong> होता है। इसमें प्रकाश सिग्नल बिना ऊर्जा हानि के बार-बार TIR द्वारा हज़ारों km (5G/JioFiber व चिकित्सा एंडोस्कोपी) भेजा जाता है!</li>
+              <li><strong>2. हीरे की चमक:</strong> उच्च अपवर्तनांक (n = 2.42) ⇒ अत्यंत छोटा क्रांतिक कोण (24.4°) ⇒ भीतर प्रवेश किया प्रकाश बार-बार TIR होकर चमकता है।</li>
+              <li><strong>3. मरीचिका (Mirage) व 4. पूर्ण परावर्तक प्रिज्म:</strong> 45°–90°–45° काँच प्रिज्म से बिना चमक खोए किरण को 90° या 180° मोड़ना (पेरिस्कोप व दूरबीन में)।</li>
+            </ul>
+            <div class="en-block"><strong>Optical Fibre:</strong> High-index core (n₁) surrounded by lower-index cladding (n₂ &lt; n₁) guides light signals over long distances via repeated TIR with negligible loss.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 2 Notes):</strong> TIR की दोनों अनिवार्य शर्तें, sin i_c = 1/n, हीरे की चमक (24.4°) तथा प्रकाशिक तंतु (Core n₁ &gt; Cladding n₂) की संरचना।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 2):</strong>
+            1) हीरे का अपवर्तनांक n = 2.42 होने के कारण इसका क्रांतिक कोण कितना होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">sin i_c = 1 / 2.42 = 0.413 ⇒ <strong>i_c ≈ 24.4°</strong> (Bihar Board 1-Mark Most VVI!)।</div><br>
+            2) प्रकाशिक तंतु (Optical Fibre) किस प्रकाशिक सिद्धांत पर कार्य करता है और इसके क्रोड व क्लैडिंग के अपवर्तनांक में क्या संबंध है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>पूर्ण आंतरिक परावर्तन (TIR)</strong> पर; और सदैव <strong>n_core &gt; n_cladding</strong> (n₁ &gt; n₂)!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">💎🔦 3D TIR Critical Angle Tank &amp; Optical Fibre Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p2m_tank" onclick="setP2Mode('tank')">💧 TIR Tank</button>
+            <button class="sbtn amber" id="p2m_fib" onclick="setP2Mode('fibre')">🔦 Optical Fibre</button>
+            <button class="sbtn" onclick="setP2Mat(1.33)">Water (48.8°)</button>
+            <button class="sbtn" onclick="setP2Mat(1.50)">Glass (41.8°)</button>
+            <button class="sbtn success" onclick="setP2Mat(2.42)">💎 Diamond (24.4°)</button>
+          </div>
+          <canvas id="c9p2" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>आपतन कोण i (°)</label><input type="range" id="p2Ang" min="5" max="75" step="1" value="35" oninput="drawP2(0)"><span class="val-pill" id="p2AngV">35°</span></div>
+          <div class="ctrl-row"><label>सघन माध्यम n</label><input type="range" id="p2N" min="1.20" max="2.45" step="0.05" value="1.50" oninput="drawP2(0)"><span class="val-pill" id="p2NV">1.50</span></div>
+          <div class="readout" id="p2Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> कोण i बढ़ाते हुए ठीक <strong>42° (Glass)</strong> पर किरण को सतह के साथ 90° रेंगते और <strong>43°+ पर 100% TIR</strong> होकर लौटते दिखाएँ; फिर <strong>🔦 Optical Fibre</strong> में मुड़ी केबल के अंदर लेज़र बाउंस देखें!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: SPHERICAL REFRACTION & LENS MAKER'S FORMULA ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: लेंस मेकर सूत्र (5-Mark)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: गोलीय पृष्ठ पर अपवर्तन व लेंस निर्माता सूत्र (Lens Maker's Formula — 5-Mark #1 VVI!)</h2>
+        <div class="en-sub">Refraction at Spherical Surface • Lens Maker's Formula 1/f = (n−1)(1/R₁ − 1/R₂) • Liquid Immersion &amp; Lens Flip Trap</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark #1: n₂/v − n₁/u = (n₂−n₁)/R | 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂) | पानी में f_w ≈ 4 f_a!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="9.7 गोलीय अपवर्तक पृष्ठ पर अपवर्तन सूत्र: n₂/v − n₁/u = (n₂ − n₁)/R (5-Mark Most VVI!)" data-subtopic-id="c12_9_7">
+            <span class="box-tag">🔮 गोलीय पृष्ठ पर अपवर्तन सूत्र (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">n₂ / v − n₁ / u = (n₂ − n₁) / R &nbsp;(जहाँ प्रकाश n₁ से n₂ माध्यम में जाता है)</div>
+            <ul>
+              <li><strong>निगमन चरण:</strong> छोटे कोणों के लिए स्नेल नियम n₁i = n₂r। बाह्य कोण नियम से i = α + γ और γ = r + β ⇒ r = γ − β। मान रखने पर n₁(α + γ) = n₂(γ − β) ⇒ n₁α + n₂β = (n₂ − n₁)γ।</li>
+              <li>अंततः α ≈ h/(−u), β ≈ h/v, γ ≈ h/R रखने पर <strong>n₂/v − n₁/u = (n₂ − n₁)/R</strong> सिद्ध होता है!</li>
+            </ul>
+            <div class="en-block"><strong>Spherical Refracting Surface:</strong> Using paraxial Snell's law n₁i = n₂r with i = α + γ and r = γ − β gives n₂/v − n₁/u = (n₂ − n₁)/R.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.8 लेंस निर्माता सूत्र (Lens Maker's Formula — बिहार बोर्ड 5-Mark #1 Guaranteed!): 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)" data-subtopic-id="c12_9_8">
+            <span class="box-tag">🏆 लेंस निर्माता सूत्र (Lens Maker's Formula — 5-Mark #1!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">1 / f = (n₂ / n₁ − 1) · (1 / R₁ − 1 / R₂) &nbsp;|&nbsp; हवा में: 1/f = (n − 1)(1/R₁ − 1/R₂)</div>
+            <ul>
+              <li><strong>2-चरण निगमन:</strong>
+                • <strong>प्रथम पृष्ठ (R₁) से:</strong> n₂/v₁ − n₁/u = (n₂ − n₁)/R₁ …(1)<br>
+                • <strong>द्वितीय पृष्ठ (R₂) से (v₁ आभासी वस्तु):</strong> n₁/v − n₂/v₁ = (n₁ − n₂)/R₂ …(2)<br>
+                • <strong>(1) + (2) जोड़ने पर:</strong> n₁(1/v − 1/u) = (n₂ − n₁)(1/R₁ − 1/R₂) ⇒ <strong>1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)</strong>!</li>
+              <li><strong>समोत्तल लेंस (R₁ = +R, R₂ = −R, काँच n = 1.5):</strong> 1/f = (1.5 − 1)(2/R) = 1/R ⇒ <strong>f = R</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Lens Maker's Formula:</strong> Adding refraction equations at the two spherical faces cancels intermediate image v₁ and yields 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂).</div>
+          </div>
+
+          <div class="box" data-subtopic="9.9 द्रव में लेंस डुबोने का प्रभाव (n_l > n_m, n_l = n_m अदृश्य, n_l < n_m प्रकृति उलट!) व पानी में f_w = 4 f_a" data-subtopic-id="c12_9_9">
+            <span class="box-tag">🧪 द्रव में लेंस डुबोने के 3 चमत्कारी परिणाम (NEET Gold!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>स्थिति</th><th>फोकस दूरी f पर असर</th><th>लेंस का व्यवहार</th></tr>
+              <tr><td><strong>n_m &lt; n_l</strong> (जैसे पानी 1.33, काँच 1.5)</td><td><strong>f बढ़ जाती है (f_w ≈ 4 f_a!)</strong></td><td>प्रकृति वही (उत्तल → उत्तल)</td></tr>
+              <tr><td><strong>n_m = n_l</strong> (दोनों 1.5)</td><td><strong>f = ∞ (क्षमता P = 0)</strong></td><td>समतल काँच — <strong>लेंस अदृश्य!</strong></td></tr>
+              <tr><td><strong>n_m &gt; n_l</strong> (जैसे CS₂ 1.65, या पानी में हवा बुलबुला!)</td><td><strong>f का चिह्न उलट (−)!</strong></td><td><strong>उत्तल → अवतल (अपसारी!) बन जाता है!</strong></td></tr>
+            </table>
+            <div class="en-block"><strong>Liquid Immersion Rule:</strong> In water (n=4/3), a glass lens (n=1.5) becomes 4× weaker (f_w = 4f_a). When n_m = n_l it vanishes (f=∞); when n_m &gt; n_l (like an air bubble in water) a convex shape behaves as a diverging lens!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 3 Notes):</strong> गोलीय अपवर्तक पृष्ठ व लेंस निर्माता सूत्र के दोनों 5-Mark निगमन, तथा द्रव में लेंस डुबोने की 3-स्थिति तालिका।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 3):</strong>
+            1) पानी के भीतर हवा का गोल बुलबुला (जो दिखने में उत्तल है) किस लेंस की तरह व्यवहार करता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>अवतल (अपसारी) लेंस</strong> की तरह — क्योंकि बाहर के पानी का n (1.33) भीतर की हवा (1.0) से अधिक है! (Bihar Board 1-Mark Most VVI!)</div><br>
+            2) हवा में 15 cm फोकस दूरी वाले काँच (n = 1.5) के उत्तल लेंस को पानी (n = 4/3) में डुबोने पर नई फोकस दूरी कितनी होगी? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">f_w = 4 × f_a = 4 × 15 = <strong>+60 cm</strong> ✅</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔎💧 3D Lens Maker &amp; Liquid Immersion Tank Lab</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" onclick="setP3Med(1.00)">🌬️ Air (1.00)</button>
+            <button class="sbtn" onclick="setP3Med(1.33)">💧 Water (1.33 → 4f)</button>
+            <button class="sbtn amber" onclick="setP3Med(1.50)">👻 Match (1.50 → ∞)</button>
+            <button class="sbtn danger" onclick="setP3Med(1.65)">🔄 CS₂ (1.65 → Flip!)</button>
+          </div>
+          <canvas id="c9p3" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>बाहरी माध्यम n₁</label><input type="range" id="p3Nm" min="1.00" max="1.80" step="0.01" value="1.00" oninput="drawP3()"><span class="val-pill" id="p3NmV">1.00</span></div>
+          <div class="ctrl-row"><label>लेंस काँच n₂</label><input type="range" id="p3Nl" min="1.30" max="1.80" step="0.05" value="1.50" oninput="drawP3()"><span class="val-pill" id="p3NlV">1.50</span></div>
+          <div class="ctrl-row"><label>वक्रता त्रिज्या R (cm)</label><input type="range" id="p3R" min="10" max="40" step="2" value="20" oninput="drawP3()"><span class="val-pill" id="p3RV">20 cm</span></div>
+          <div class="readout" id="p3Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>👻 Match (1.50)</strong> दबाते ही लेंस गायब होकर किरणें सीधी निकलती हैं; <strong>🔄 CS₂ (1.65)</strong> दबाते ही वही उत्तल लेंस किरणों को फैलाकर **अवतल लेंस** बन जाता है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: THIN LENS, POWER & COMBINATION ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: लेंस सूत्र व संयोजन">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: पतला लेंस सूत्र, लेंस की क्षमता (डायोप्टर D) तथा संपर्क में रखे लेंसों का संयोजन</h2>
+        <div class="en-sub">Thin Lens Formula 1/v − 1/u = 1/f • Power P = 1/f (Dioptre) • Lenses in Contact 1/F = 1/f₁ + 1/f₂ (5-Mark) • Separated Lenses</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: 1/v − 1/u = 1/f | m = +v/u | P = 1/f(m) (D) | संपर्क में: 1/F = 1/f₁ + 1/f₂, P = P₁ + P₂</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="9.10 पतले लेंस का सूत्र (1/v − 1/u = 1/f), आवर्धन (m = +v/u = f/(f+u)) तथा न्यूटन का सूत्र x₁x₂ = f²" data-subtopic-id="c12_9_10">
+            <span class="box-tag">🔎 पतला लेंस सूत्र व आवर्धन (Thin Lens Formula) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">1/v − 1/u = 1/f &nbsp;|&nbsp; m = h'/h = +v/u = f/(f + u) = (f − v)/f</div>
+            <ul>
+              <li><strong>चिह्न ध्यान दें:</strong> दर्पण सूत्र में बीच में <strong>(+)</strong> और m = <strong>−v/u</strong> होता है, जबकि लेंस सूत्र में बीच में <strong>(−)</strong> और m = <strong>+v/u</strong> होता है!</li>
+              <li><strong>विस्थापन विधि (Displacement Method — NEET VVI):</strong> पर्दे व वस्तु के बीच दूरी D &gt; 4f हो, तो उत्तल लेंस की 2 स्थितियों (अंतर d) पर तीक्ष्ण प्रतिबिंब बनता है: <strong>f = (D² − d²)/(4D)</strong> तथा वस्तु आकार <strong>O = √(I₁ · I₂)</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Thin Lens Equation:</strong> 1/v − 1/u = 1/f, magnification m = +v/u. For real images on a fixed screen (D &gt; 4f), displacement method gives f = (D² − d²)/(4D) and O = √(I₁I₂).</div>
+          </div>
+
+          <div class="box" data-subtopic="9.11 लेंस की क्षमता (Power P = 1/f(m) = 100/f(cm)): SI मात्रक डायोप्टर (D), उत्तल (+D) व अवतल (−D)" data-subtopic-id="c12_9_11">
+            <span class="box-tag">👓 लेंस की क्षमता (Power of a Lens — Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">P = 1 / f (मीटर में) = 100 / f (cm में) &nbsp;|&nbsp; SI मात्रक: डायोप्टर (1 D = 1 m⁻¹)</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> किसी लेंस द्वारा प्रकाश किरणों को अभिसारित या अपसारित करने की सामर्थ्य। <strong>1 डायोप्टर</strong> उस लेंस की क्षमता है जिसकी फोकस दूरी 1 मीटर (100 cm) हो।</li>
+              <li>उत्तल लेंस की क्षमता <strong>धनात्मक (+D)</strong> तथा अवतल लेंस की क्षमता <strong>ऋणात्मक (−D)</strong> होती है।</li>
+            </ul>
+            <div class="en-block"><strong>Power of Lens:</strong> P = 1/f(m) in Dioptre (D = m⁻¹). Converging lenses have positive power; diverging lenses have negative power.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.12 संपर्क में रखे पतले लेंसों का संयोजन (1/F = 1/f₁ + 1/f₂, P = P₁ + P₂ — 5-Mark Proof!) व दूरी d पर रखे लेंस" data-subtopic-id="c12_9_12">
+            <span class="box-tag">⚖️ संपर्क में रखे लेंसों का संयोजन (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">संपर्क में: 1/F = 1/f₁ + 1/f₂ &nbsp;|&nbsp; P = P₁ + P₂ &nbsp;|&nbsp; m = m₁ × m₂</div>
+            <ul>
+              <li><strong>निगमन:</strong> प्रथम लेंस से 1/v₁ − 1/u = 1/f₁ …(1); द्वितीय लेंस के लिए v₁ आभासी वस्तु है ⇒ 1/v − 1/v₁ = 1/f₂ …(2)। दोनों को जोड़ने पर 1/v − 1/u = 1/f₁ + 1/f₂ = <strong>1/F</strong>!</li>
+              <li><strong>दूरी d पर रखे दो लेंस (NEET VVI):</strong> <strong>1/F = 1/f₁ + 1/f₂ − d/(f₁f₂)</strong> तथा <strong>P = P₁ + P₂ − d P₁ P₂</strong>!</li>
+            </ul>
+            <div class="en-block"><strong>Combination of Lenses:</strong> In contact, 1/F = 1/f₁ + 1/f₂, P = P₁ + P₂, and total magnification m = m₁ × m₂. Separated by distance d: P = P₁ + P₂ − d P₁ P₂.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 4 Notes):</strong> 1 डायोप्टर परिभाषा, संपर्क में रखे दो लेंसों के तुल्य फोकस दूरी 1/F = 1/f₁ + 1/f₂ का निगमन, तथा d दूरी वाला सूत्र।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 4):</strong>
+            1) +4 D तथा −2 D क्षमता के दो पतले लेंस संपर्क में रखे हैं। संयोजन की तुल्य क्षमता (P) व फोकस दूरी (F) ज्ञात करें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">P = +4 + (−2) = <strong>+2 D</strong> (उत्तल लेंस); F = 100 / 2 = <strong>+50 cm</strong> ✅</div><br>
+            2) यदि समान क्षमता (+5 D व −5 D) के उत्तल व अवतल लेंस संपर्क में रख दें, तो संयोजन कैसा व्यवहार करेगा? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">P = 0 D ⇒ F = ∞ — यह <strong>समतल काँच की प्लेट (Plane Glass Plate)</strong> की तरह व्यवहार करेगा!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">👓⚖️ 3D Lens Combination (Contact &amp; Separated) Bench</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" onclick="setP4Preset(4,2,0)">➕ Convex+Convex</button>
+            <button class="sbtn amber" onclick="setP4Preset(4,-2,0)">⚖️ +4D &amp; −2D</button>
+            <button class="sbtn" onclick="setP4Preset(5,-5,0)">🪟 +5D &amp; −5D (Plane!)</button>
+            <button class="sbtn success" onclick="setP4Preset(4,4,15)">📏 Gap d = 15 cm</button>
+          </div>
+          <canvas id="c9p4" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>लेंस 1 क्षमता P₁ (D)</label><input type="range" id="p4P1" min="-8" max="8" step="1" value="4" oninput="drawP4()"><span class="val-pill" id="p4P1V">+4 D</span></div>
+          <div class="ctrl-row"><label>लेंस 2 क्षमता P₂ (D)</label><input type="range" id="p4P2" min="-8" max="8" step="1" value="-2" oninput="drawP4()"><span class="val-pill" id="p4P2V">−2 D</span></div>
+          <div class="ctrl-row"><label>लेंसों के बीच दूरी d (cm)</label><input type="range" id="p4D" min="0" max="40" step="5" value="0" oninput="drawP4()"><span class="val-pill" id="p4DV">0 cm</span></div>
+          <div class="readout" id="p4Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🪟 +5D &amp; −5D</strong> दबाएँ — `P_eq = 0` पर किरणें सीधी समांतर निकलती हैं; अब <strong>दूरी d</strong> बढ़ाते ही देखें कि वही जोड़ा फिर से अभिसारी बन जाता है (`−d P₁P₂ = +ve`)!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: PRISM FORMULA & DISPERSION ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: प्रिज्म सूत्र (5-Mark)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: काँच के प्रिज्म से अपवर्तन, प्रिज्म सूत्र (5-Mark Most VVI!) व वर्ण विक्षेपण</h2>
+        <div class="en-sub">A = r₁ + r₂ • Deviation δ = i + e − A • Minimum Deviation Prism Formula n = sin((A+D_m)/2)/sin(A/2) • Thin Prism &amp; Dispersion</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: A = r₁ + r₂ | δ = i + e − A | n = sin((A+D_m)/2) / sin(A/2) | पतला प्रिज्म: δ = (n−1)A</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.13 काँच के प्रिज्म से अपवर्तन: प्रिज्म कोण A = r₁ + r₂ तथा विचलन कोण δ = i + e − A (3-Mark Proof)" data-subtopic-id="c12_9_13">
+            <span class="box-tag">🔺 प्रिज्म के दो मूलभूत संबंध (A व δ) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">A = r₁ + r₂ &nbsp;|&nbsp; δ = (i − r₁) + (e − r₂) = i + e − A</div>
+            <ul>
+              <li>चतुर्भुज AQNR में ∠A + ∠QNR = 180°, और त्रिभुज QNR में r₁ + r₂ + ∠QNR = 180° ⇒ <strong>r₁ + r₂ = A</strong>।</li>
+              <li>दोनों पृष्ठों पर कुल विचलन δ = (i − r₁) + (e − r₂) = <strong>i + e − A</strong>।</li>
+            </ul>
+            <div class="en-block"><strong>Prism Geometry:</strong> For any ray through a prism of apex angle A, r₁ + r₂ = A and angle of deviation δ = i + e − A.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.14 न्यूनतम विचलन की शर्त (i = e, r₁ = r₂ = A/2) व प्रिज्म का अपवर्तनांक सूत्र n = sin((A + D_m)/2) / sin(A/2) — 5-Mark Most VVI!" data-subtopic-id="c12_9_14">
+            <span class="box-tag">🏆 प्रिज्म सूत्र का 5-Mark निगमन (Bihar Board Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">n = sin((A + D_m) / 2) / sin(A / 2) &nbsp;|&nbsp; न्यूनतम विचलन पर: i = e तथा r₁ = r₂ = A/2</div>
+            <ul>
+              <li><strong>न्यूनतम विचलन (δ = D_m) की स्थिति:</strong> इस अवस्था में किरण प्रिज्म के भीतर <strong>आधार के समांतर</strong> हो जाती है, जिससे <strong>i = e</strong> तथा <strong>r₁ = r₂ = r</strong>।</li>
+              <li>अतः A = 2r ⇒ <strong>r = A / 2</strong> तथा D_m = 2i − A ⇒ <strong>i = (A + D_m) / 2</strong>।</li>
+              <li>स्नेल के नियम n = sin i / sin r में मान रखने पर <strong>n = sin((A + D_m)/2) / sin(A/2)</strong> सिद्ध होता है!</li>
+            </ul>
+            <div class="en-block"><strong>Prism Formula:</strong> At minimum deviation D_m, the ray passes symmetrically (i = e, r₁ = r₂ = A/2), giving n = sin((A + D_m)/2) / sin(A/2).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.15 पतले प्रिज्म का विचलन δ = (n − 1)A, कोणीय विक्षेपण θ = (n_v − n_r)A तथा विक्षेपण क्षमता ω = (n_v − n_r)/(n_y − 1)" data-subtopic-id="c12_9_15">
+            <span class="box-tag">🌈 पतला प्रिज्म व वर्ण विक्षेपण क्षमता (Dispersion) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">पतला प्रिज्म: δ = (n − 1)A &nbsp;|&nbsp; θ = (n_v − n_r)A &nbsp;|&nbsp; ω = (n_v − n_r) / (n_y − 1)</div>
+            <ul>
+              <li><strong>वर्ण विक्षेपण:</strong> कॉशी सूत्र n = a + b/λ² से बैंगनी (कम λ) का n_v सर्वाधिक व लाल (अधिक λ) का n_r न्यूनतम होता है ⇒ <strong>बैंगनी सर्वाधिक मुड़ता</strong> है और <strong>लाल सबसे कम</strong>!</li>
+              <li><strong>विक्षेपण क्षमता (ω):</strong> यह <strong>मात्रकहीन व प्रिज्म कोण A से स्वतंत्र</strong> है (केवल काँच के पदार्थ पर निर्भर करती है!)।</li>
+            </ul>
+            <div class="en-block"><strong>Thin Prism &amp; Dispersive Power:</strong> For small apex angle A, δ = (n−1)A. Angular dispersion θ = (n_v − n_r)A; dispersive power ω = (n_v − n_r)/(n_y − 1) depends only on glass material.</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 5 Notes):</strong> प्रिज्म का स्वच्छ किरण आरेख, δ–i वक्र, तथा n = sin((A+D_m)/2)/sin(A/2) का पूरा 5-Mark निगमन।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 5):</strong>
+            1) यदि एक समबाहु प्रिज्म (A = 60°) के लिए न्यूनतम विचलन कोण D_m = 30° हो, तो प्रिज्म के काँच का अपवर्तनांक n निकालें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">n = sin((60°+30°)/2) / sin(60°/2) = sin 45° / sin 30° = (1/√2) / (1/2) = <strong>√2 ≈ 1.414</strong> ✅</div><br>
+            2) श्वेत प्रकाश के किस रंग के लिए काँच का अपवर्तनांक व विचलन कोण अधिकतम होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>बैंगनी (Violet)</strong> रंग के लिए अधिकतम और <strong>लाल (Red)</strong> के लिए न्यूनतम!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔺🌈 3D Glass Prism &amp; Live δ–i Minimum Deviation Curve</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn success" onclick="autoMinDevP5()">🎯 Snap to D_m (i = e!)</button>
+            <button class="sbtn primary" id="p5DispBtn" onclick="p5Disp=!p5Disp;this.textContent=p5Disp?'🌈 White VIBGYOR':'🔦 Single Laser';drawP5()">🔦 Single Laser</button>
+          </div>
+          <canvas id="c9p5" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label>आपतन कोण i (°)</label><input type="range" id="p5I" min="30" max="80" step="1" value="48" oninput="drawP5()"><span class="val-pill" id="p5IV">48°</span></div>
+          <div class="ctrl-row"><label>अपवर्तनांक n</label><input type="range" id="p5N" min="1.35" max="1.75" step="0.05" value="1.50" oninput="drawP5()"><span class="val-pill" id="p5NV">1.50</span></div>
+          <div class="ctrl-row"><label>प्रिज्म कोण A (°)</label><input type="range" id="p5A" min="45" max="70" step="5" value="60" oninput="drawP5()"><span class="val-pill" id="p5AV">60°</span></div>
+          <div class="readout" id="p5Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🎯 Snap to D_m</strong> दबाकर दिखाएँ कि ठीक न्यूनतम विचलन पर प्रिज्म के भीतर की किरण <strong>आधार के बिल्कुल समांतर (i = e)</strong> हो जाती है और दाएँ U-वक्र के सबसे निचले तल पर पहुँचती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: MICROSCOPE & TELESCOPE (5-MARK MOST VVI!) ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: सूक्ष्मदर्शी व दूरदर्शी">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: प्रकाशिक यंत्र — सरल/संयुक्त सूक्ष्मदर्शी व खगोलीय दूरदर्शी (5-Mark Most VVI!)</h2>
+        <div class="en-sub">Simple Microscope • Compound Microscope (5-Mark) • Refracting Astronomical Telescope • Cassegrain Reflecting Telescope</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board 5-Mark: सरल: 1+D/f | संयुक्त: (L/f_o)(1+D/f_e) | दूरदर्शी: M = −f_o/f_e, L = f_o + f_e (D = 25 cm)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="9.16 सरल सूक्ष्मदर्शी (Simple Microscope): स्पष्ट दृष्टि पर M = 1 + D/f तथा श्रांत नेत्र (∞) पर M = D/f (जहाँ D = 25 cm)" data-subtopic-id="c12_9_16">
+            <span class="box-tag">🔍 1. सरल सूक्ष्मदर्शी (Simple Microscope) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">स्पष्ट दृष्टि (25 cm): M = 1 + D/f &nbsp;|&nbsp; श्रांत नेत्र (∞): M = D/f &nbsp;(D = 25 cm)</div>
+            <ul>
+              <li>यह कम फोकस दूरी का एक उत्तल लेंस है जिसमें वस्तु को प्रकाशिक केंद्र और फोकस F के बीच रखकर सीधा, आभासी व बड़ा प्रतिबिंब देखा जाता है।</li>
+            </ul>
+            <div class="en-block"><strong>Simple Microscope:</strong> Single short-focus convex lens giving M = 1 + D/f (near point D = 25 cm) and M = D/f (relaxed eye at infinity).</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.17 संयुक्त सूक्ष्मदर्शी (Compound Microscope — 5-Mark Most VVI!): छोटा f_o अभिदृश्यक, बड़ा f_e नेत्रिका व M = (v_o/u_o)(1 + D/f_e)" data-subtopic-id="c12_9_17">
+            <span class="box-tag">🔬 2. संयुक्त सूक्ष्मदर्शी (Compound Microscope — 5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">M = m_o × m_e = (v_o / u_o)(1 + D / f_e) ≈ (L / f_o)(1 + D / f_e) &nbsp;|&nbsp; ∞ पर: (L/f_o)(D/f_e)</div>
+            <ul>
+              <li><strong>संरचना:</strong> दो उत्तल लेंस — वस्तु की ओर <strong>छोटे द्वारक व छोटी फोकस दूरी का अभिदृश्यक (Objective, f_o)</strong> और आँख की ओर <strong>अपेक्षाकृत बड़े द्वारक की नेत्रिका (Eyepiece, f_e &gt; f_o)</strong>।</li>
+              <li><strong>प्रतिबिंब:</strong> अभिदृश्यक पहले एक <strong>वास्तविक, उल्टा व बड़ा</strong> मध्यवर्ती प्रतिबिंब बनाता है, जिसे नेत्रिका सरल सूक्ष्मदर्शी की तरह और बड़ा कर <strong>अंतिम आभासी व उल्टा</strong> प्रतिबिंब बनाती है। उच्च आवर्धन हेतु <strong>f_o और f_e दोनों छोटे</strong> होने चाहिए!</li>
+            </ul>
+            <div class="en-block"><strong>Compound Microscope:</strong> Small-f_o objective forms a real magnified image, magnified further by eyepiece f_e: M ≈ (L/f_o)(1 + D/f_e). Both f_o and f_e must be small for high magnification.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="9.18 खगोलीय दूरदर्शी (Astronomical Telescope — 5-Mark VVI): अपवर्ती (M = −f_o/f_e, L = f_o+f_e) बनाम परावर्ती (कैसग्रेन)" data-subtopic-id="c12_9_18">
+            <span class="box-tag">🔭 3. खगोलीय दूरदर्शी — अपवर्ती व परावर्ती (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">सामान्य समायोजन (∞): M = −f_o / f_e, L = f_o + f_e &nbsp;|&nbsp; 25 cm पर: M = −(f_o/f_e)(1 + f_e/D)</div>
+            <ul>
+              <li><strong>अपवर्ती दूरदर्शी:</strong> अभिदृश्यक (f_o) की फोकस दूरी व द्वारक <strong>बहुत बड़ा</strong> (अधिक प्रकाश व उच्च विभेदन हेतु!) तथा नेत्रिका (f_e) <strong>छोटी</strong> होती है।</li>
+              <li><strong>परावर्ती दूरदर्शी (कैसग्रेन / न्यूटोनियन) के 3 लाभ (Board 3-Mark VVI):</strong> (1) दर्पण होने से <strong>वर्ण विपथन (Chromatic Aberration) बिल्कुल नहीं</strong> होता, (2) परवलयाकार दर्पण से गोलीय विपथन नहीं होता, (3) बड़े दर्पण सस्ते, हल्के व पीछे से सहारा देना आसान होता है!</li>
+            </ul>
+            <div class="en-block"><strong>Astronomical Telescope:</strong> Large-f_o objective and small-f_e eyepiece give M = −f_o/f_e and tube length L = f_o + f_e at normal adjustment. Reflecting (Cassegrain) telescopes eliminate chromatic aberration completely!</div>
+          </div>
+
+          <div class="copy-box">
+            <strong>📓 कॉपी में लिखें (Class 6 Notes):</strong> संयुक्त सूक्ष्मदर्शी व खगोलीय दूरदर्शी दोनों के स्वच्छ किरण आरेख, आवर्धन क्षमता सूत्र (5-Mark), तथा परावर्ती दूरदर्शी के 3 लाभ।
+          </div>
+          <div class="hw-box">
+            <strong>🏠 होमवर्क (Class 6):</strong>
+            1) सामान्य समायोजन में एक खगोलीय दूरदर्शी की नली की लंबाई (L) और आवर्धन क्षमता (M) के सूत्र लिखें। <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box"><strong>L = f_o + f_e</strong> तथा <strong>M = −f_o / f_e</strong> (Bihar Board 1-Mark Most VVI!)।</div><br>
+            2) संयुक्त सूक्ष्मदर्शी और खगोलीय दूरदर्शी के अभिदृश्यक लेंस (f_o) के आकार में क्या अंतर होता है? <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+            <div class="hw-ans-box">सूक्ष्मदर्शी में <strong>f_o बहुत छोटा</strong> (व f_e से कम) होता है, जबकि दूरदर्शी में <strong>f_o बहुत बड़ा</strong> (व f_e से बहुत अधिक) होता है!</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <span class="sim-title">🔬🔭 3D Microscope &amp; Astronomical Telescope Ray Studio</span>
+          </div>
+          <div class="btn-row">
+            <button class="sbtn primary" id="p6m_mic" onclick="setP6Inst('mic')">🔬 Compound Microscope</button>
+            <button class="sbtn" id="p6m_tel" onclick="setP6Inst('tel')">🔭 Astronomical Telescope</button>
+            <button class="sbtn amber" id="p6AdjBtn" onclick="p6Near=!p6Near;this.textContent=p6Near?'👁️ Near Point (25cm)':'🌌 Relaxed (∞)';drawP6()">👁️ Near Point (25cm)</button>
+          </div>
+          <canvas id="c9p6" class="sim-canvas" height="255"></canvas>
+          <div class="ctrl-row"><label id="p6FoLbl">अभिदृश्यक f_o (cm)</label><input type="range" id="p6Fo" min="1" max="5" step="0.5" value="2" oninput="drawP6()"><span class="val-pill" id="p6FoV">2.0 cm</span></div>
+          <div class="ctrl-row"><label>नेत्रिका f_e (cm)</label><input type="range" id="p6Fe" min="2" max="10" step="1" value="5" oninput="drawP6()"><span class="val-pill" id="p6FeV">5 cm</span></div>
+          <div class="readout" id="p6Out"></div>
+          <div class="tip-pill"><strong>📺 Smart TV डेमो:</strong> <strong>🔬 Microscope</strong> व <strong>🔭 Telescope</strong> एक क्लिक में बदलकर दिखाएँ कि सूक्ष्मदर्शी में छोटा Objective + बड़ी Eyepiece और दूरदर्शी में ठीक उल्टा — विशाल Objective + छोटी Eyepiece होती है!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — किरण प्रकाशिकी (Board + NEET Booster)</h2>
+        <div class="en-sub">Master Formula Matrix • 6 Golden Board/NEET Traps • Rapid-Fire Viva Sheet</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn primary" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 1. Master Formula Matrix</h3>
+          <ul>
+            <li><strong>दर्पण सूत्र:</strong> 1/v + 1/u = 1/f | R = 2f | m = −v/u</li>
+            <li><strong>स्नेल व गहराई:</strong> n₁ sin i = n₂ sin r | h_app = h / n</li>
+            <li><strong>क्रांतिक कोण (TIR):</strong> sin i_c = 1/n (हीरा 24.4°, काँच 42°)</li>
+            <li><strong>गोलीय अपवर्तन:</strong> n₂/v − n₁/u = (n₂ − n₁)/R</li>
+            <li><strong>लेंस मेकर सूत्र:</strong> 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)</li>
+            <li><strong>पतला लेंस व क्षमता:</strong> 1/v − 1/u = 1/f | P = 1/f(m) (D)</li>
+            <li><strong>लेंस संयोजन:</strong> P = P₁ + P₂ (संपर्क) | P₁+P₂−dP₁P₂</li>
+            <li><strong>प्रिज्म सूत्र:</strong> n = sin((A+D_m)/2) / sin(A/2) | δ=(n−1)A</li>
+            <li><strong>संयुक्त सूक्ष्मदर्शी:</strong> M ≈ (L/f_o)(1 + D/f_e)</li>
+            <li><strong>खगोलीय दूरदर्शी:</strong> M = −f_o/f_e | L = f_o + f_e</li>
+          </ul>
+        </div>
+        <div class="rev-card amber">
+          <h3>⚠️ 2. 6 Golden Board &amp; NEET Traps</h3>
+          <ul>
+            <li><strong>Trap 1 (दर्पण vs लेंस पानी में):</strong> पानी में <strong>दर्पण की f अपरिवर्तित</strong>, पर <strong>काँच लेंस की f_w = 4 f_a</strong> हो जाती है!</li>
+            <li><strong>Trap 2 (हवा का बुलबुला):</strong> पानी में हवा का बुलबुला <strong>अवतल (अपसारी) लेंस</strong> की तरह काम करता है!</li>
+            <li><strong>Trap 3 (लेंस काटना):</strong> अक्ष के अनुदिश (क्षैतिज) काटने पर <strong>f वही रहती है</strong> (चमक आधी); लंबवत (ऊर्ध्वाधर) काटने पर <strong>f दोगुनी (2f)</strong> हो जाती है!</li>
+            <li><strong>Trap 4 (लेंस ढँकना):</strong> लेंस का आधा भाग काले कागज़ से ढँकने पर <strong>पूरा प्रतिबिंब बनता है</strong>, बस तीव्रता आधी हो जाती है!</li>
+            <li><strong>Trap 5 (अपवर्तन आवृत्ति):</strong> v व λ बदलते हैं, पर <strong>आवृत्ति (ν) नहीं बदलती</strong>!</li>
+            <li><strong>Trap 6 (परावर्ती दूरदर्शी):</strong> इसमें <strong>वर्ण विपथन शून्य</strong> होता है।</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 3. Rapid-Fire Viva &amp; 5-Mark Trio</h3>
+          <ul>
+            <li><strong>1 डायोप्टर = ?</strong> 1 m⁻¹ (f = 100 cm)</li>
+            <li><strong>ऑप्टिकल फ़ाइबर सिद्धांत?</strong> पूर्ण आंतरिक परावर्तन (TIR)</li>
+            <li><strong>हीरे का क्रांतिक कोण?</strong> 24.4° (n = 2.42)</li>
+            <li><strong>स्पष्ट दृष्टि न्यूनतम दूरी D?</strong> 25 cm</li>
+            <li><strong>समोत्तल काँच लेंस (n=1.5) की f?</strong> f = R!</li>
+            <li><strong>रजतित (Silvered) लेंस की 1/F?</strong> 2/f_l + 1/f_m (दर्पण बन जाता है!)</li>
+          </ul>
+          <div class="tip-pill"><strong>🏆 5-Mark Board Trio:</strong> (1) लेंस निर्माता सूत्र 1/f = (n−1)(1/R₁−1/R₂), (2) प्रिज्म सूत्र n = sin((A+D_m)/2)/sin(A/2), (3) संयुक्त सूक्ष्मदर्शी / खगोलीय दूरदर्शी किरण आरेख व आवर्धन!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 NCERT + NEET NUMERICALS + LENS-CUTTING & SILVERED LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals &amp; 3D Lens-Cutting / Silvered Lens Lab</h2>
+        <div class="en-sub">Mirror Formula • Apparent Depth • Lens Maker • Prism √2 • Lens Cutting (f vs 2f) • Compound Microscope</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <h3 style="color:#38bdf8;margin-bottom:6px">✂️🪞 3D NEET Lens-Cutting &amp; Silvered Lens Lab (f_orig = 20 cm)</h3>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="sbtn primary" id="p8m_full" onclick="setP8Mode('full')">🔎 Full Lens (f)</button>
+            <button class="sbtn success" id="p8m_horiz" onclick="setP8Mode('horiz')">➖ Horizontal Cut (f वही!)</button>
+            <button class="sbtn amber" id="p8m_vert" onclick="setP8Mode('vert')">✂️ Vertical Cut (2f!)</button>
+            <button class="sbtn" id="p8m_silv" onclick="setP8Mode('silv')">🪞 Silvered Back</button>
+          </div>
+          <div class="ctrl-row"><label>मूल फोकस दूरी f (cm)</label><input type="range" id="p8F" min="10" max="40" step="5" value="20" oninput="drawP8()"><span class="val-pill" id="p8FV">20 cm</span></div>
+          <div class="readout" id="p8Out" style="margin-top:6px"></div>
+        </div>
+        <canvas id="c9p8" class="sim-canvas" height="215"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.1</span><br><strong>Q1:</strong> 36 cm वक्रता त्रिज्या के अवतल दर्पण के सामने 27 cm दूरी पर 2.5 cm ऊँची मोमबत्ती रखी है। तीक्ष्ण प्रतिबिंब के लिए पर्दा कहाँ रखें तथा प्रतिबिंब की ऊँचाई क्या होगी?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            f = −R/2 = −18 cm, u = −27 cm।<br>
+            1/v = 1/f − 1/u = −1/18 − (−1/27) = (−3 + 2)/54 = −1/54 ⇒ <strong>v = −54 cm</strong> (दर्पण के सामने!) ✅<br>
+            h' = −(v/u) × h = −(−54/−27) × 2.5 = <strong>−5.0 cm</strong> (वास्तविक, उल्टा व दोगुना!) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.3</span><br><strong>Q2:</strong> एक टैंक 12.5 cm ऊँचाई तक पानी से भरा है। सूक्ष्मदर्शी से तली पर पड़ी सुई की आभासी गहराई 9.4 cm मापी गई। पानी का अपवर्तनांक ज्ञात करें; यदि पानी के स्थान पर n = 1.63 का द्रव भरें तो सूक्ष्मदर्शी कितना ऊपर खिसकाना होगा?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            n_water = h_real / h_app = 12.5 / 9.4 ≈ <strong>1.33</strong> ✅<br>
+            नए द्रव में आभासी गहराई: h'_app = 12.5 / 1.63 = 7.67 cm ⇒ सूक्ष्मदर्शी खिसकाव = 9.4 − 7.67 = <strong>1.73 cm ऊपर</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.7 — Board Most VVI</span><br><strong>Q3:</strong> 1.55 अपवर्तनांक के काँच से दोनों फलकों की समान वक्रता त्रिज्या के द्विउत्तल लेंस बनाने हैं। यदि f = +20 cm चाहिए, तो आवश्यक वक्रता त्रिज्या R ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            R₁ = +R, R₂ = −R ⇒ 1/f = (n − 1)(2/R) ⇒ 1/20 = (1.55 − 1)(2/R) = 1.10 / R।<br>
+            अतः R = 20 × 1.10 = <strong>22 cm</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.6 — Prism VVI</span><br><strong>Q4:</strong> 60° कोण वाले काँच प्रिज्म के लिए न्यूनतम विचलन कोण 40° मापा गया। प्रिज्म के पदार्थ का अपवर्तनांक n निकालें। (दिया है: sin 50° = 0.766)</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            n = sin((A + D_m)/2) / sin(A/2) = sin((60° + 40°)/2) / sin(60°/2) = sin 50° / sin 30°।<br>
+            n = 0.766 / 0.5 = <strong>1.532</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.10 — Combination</span><br><strong>Q5:</strong> 30 cm फोकस दूरी के उत्तल लेंस के संपर्क में 20 cm फोकस दूरी का अवतल लेंस रखा है। संयोजन की तुल्य फोकस दूरी व प्रकृति ज्ञात करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            f₁ = +30 cm, f₂ = −20 cm ⇒ 1/F = 1/30 + 1/(−20) = (2 − 3)/60 = −1/60।<br>
+            अतः <strong>F = −60 cm</strong> (<strong>अपसारी / अवतल लेंस</strong> की तरह व्यवहार करेगा!) ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 9.11 — Microscope</span><br><strong>Q6:</strong> एक संयुक्त सूक्ष्मदर्शी में f_o = 2.0 cm, f_e = 6.25 cm तथा लेंसों के बीच दूरी 15 cm है। अंतिम प्रतिबिंब 25 cm पर बने तो वस्तु की दूरी u_o व आवर्धन क्षमता निकालें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            नेत्रिका से: 1/u_e = 1/(−25) − 1/6.25 = −5/25 ⇒ u_e = −5 cm। अतः v_o = 15 − 5 = +10 cm।<br>
+            अभिदृश्यक से: 1/u_o = 1/10 − 1/2 = −4/10 ⇒ <strong>u_o = −2.5 cm</strong> ✅<br>
+            आवर्धन M = (v_o/|u_o|)(1 + D/f_e) = (10/2.5)(1 + 25/6.25) = 4 × 5 = <strong>20</strong> ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 6 BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: बिहार बोर्ड 5-Mark प्रमाण व महत्वपूर्ण Viva Q&amp;A (Ray Optics)</h2>
+        <div class="en-sub">Lens Maker's Formula • Prism Formula • Compound Microscope • Spherical Surface • Optical Fibre • Reflecting Telescope</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="sbtn" onclick="toggleAllQa(this, true)">👁️ सभी हल</button>
+        <button class="sbtn" onclick="toggleAllQa(this, false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI (#1)</span><br><strong>Q1:</strong> किसी पतले उत्तल लेंस के लिए लेंस निर्माता सूत्र 1/f = (n − 1)(1/R₁ − 1/R₂) स्थापित करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            प्रथम पृष्ठ (R₁): n/v₁ − 1/u = (n − 1)/R₁ …(1)<br>
+            द्वितीय पृष्ठ (R₂): 1/v − n/v₁ = (1 − n)/R₂ …(2)<br>
+            (1)+(2) जोड़ने पर: 1/v − 1/u = (n − 1)(1/R₁ − 1/R₂)। u = ∞ पर v = f रखने पर <strong>1/f = (n − 1)(1/R₁ − 1/R₂)</strong> सिद्ध! ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI</span><br><strong>Q2:</strong> काँच के प्रिज्म से प्रकाश के अपवर्तन का किरण आरेख खींचकर प्रिज्म सूत्र n = sin((A + D_m)/2) / sin(A/2) सिद्ध करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            चतुर्भुज AQNR से r₁ + r₂ = A तथा कुल विचलन δ = i + e − A।<br>
+            न्यूनतम विचलन (δ = D_m) पर सममिति से i = e व r₁ = r₂ = r ⇒ r = A/2 और i = (A + D_m)/2।<br>
+            स्नेल नियम n = sin i / sin r से <strong>n = sin((A + D_m)/2) / sin(A/2)</strong> सिद्ध! ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">5-Mark Most VVI</span><br><strong>Q3:</strong> संयुक्त सूक्ष्मदर्शी (Compound Microscope) का स्वच्छ किरण आरेख बनाएँ तथा स्पष्ट दृष्टि की न्यूनतम दूरी (D) पर इसकी आवर्धन क्षमता का व्यंजक स्थापित करें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            अभिदृश्यक (f_o छोटा) वस्तु AB का वास्तविक, उल्टा, बड़ा प्रतिबिंब A'B' बनाता है (m_o = v_o/u_o)।<br>
+            नेत्रिका (f_e) इसे सरल सूक्ष्मदर्शी की भाँति D = 25 cm पर बड़ा करती है (m_e = 1 + D/f_e)।<br>
+            अतः कुल आवर्धन <strong>M = m_o × m_e = (v_o/u_o)(1 + D/f_e) ≈ (L/f_o)(1 + D/f_e)</strong> ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">3-Mark VVI</span><br><strong>Q4:</strong> अपवर्ती दूरदर्शी की तुलना में परावर्ती दूरदर्शी (कैसग्रेन) के 3 प्रमुख लाभ लिखें।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            (1) दर्पण में परावर्तन होने से <strong>वर्ण विपथन (Chromatic Aberration) बिल्कुल नहीं</strong> होता,<br>
+            (2) परवलयाकार दर्पण से गोलीय विपथन दूर हो जाता है,<br>
+            (3) बड़े द्वारक के दर्पण बनाना सस्ता, हल्का व पीछे से यांत्रिक सहारा देना आसान होता है ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board Viva VVI</span><br><strong>Q5:</strong> यदि किसी उत्तल लेंस के आधे भाग को काले कागज़ से ढँक दिया जाए, तो क्या पर्दे पर आधा प्रतिबिंब बनेगा?</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>नहीं! पूरा प्रतिबिंब बनेगा!</strong> क्योंकि वस्तु के प्रत्येक बिंदु से आने वाली किरणें लेंस के खुले आधे भाग से भी गुज़रकर प्रतिबिंब बनाती हैं — केवल प्रकाश की मात्रा घटने से प्रतिबिंब की <strong>तीव्रता (चमक) आधी</strong> हो जाएगी! ✅
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">3-Mark VVI</span><br><strong>Q6:</strong> पूर्ण आंतरिक परावर्तन (TIR) की दो आवश्यक शर्तें लिखें तथा प्रकाशिक तंतु (Optical Fibre) के 2 प्रमुख उपयोग बताएँ।</div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">
+            <strong>शर्तें:</strong> (1) किरण सघन से विरल माध्यम में जाए, (2) आपतन कोण क्रांतिक कोण से अधिक (i &gt; i_c) हो।<br>
+            <strong>उपयोग:</strong> (1) हाई-स्पीड इंटरनेट/टेलीकॉम सिग्नल संचरण, (2) चिकित्सा में एंडोस्कोपी द्वारा शरीर के आंतरिक अंगों की जाँच ✅
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: बिहार बोर्ड + NEET 10-MCQ स्मार्ट क्विज़ (Ray Optics &amp; Optical Instruments)</h2>
+        <div class="en-sub">Poll Mode + Countdown Timer Supported • Live Stars Ready</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3></div>
+    <div class="slide-body">
+      <div id="c12Ch9Quiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch9_rayoptics_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  let roAC = null;
+  function playRoSfx(type) {
+    try {
+      if (!roAC) roAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (roAC.state === 'suspended') roAC.resume();
+      const o = roAC.createOscillator(), g = roAC.createGain();
+      o.connect(g); g.connect(roAC.destination);
+      const now = roAC.currentTime;
+      if (type === 'chime') {
+        o.type = 'sine'; o.frequency.setValueAtTime(784, now); o.frequency.setValueAtTime(1046, now + 0.08);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.start(now); o.stop(now + 0.24);
+      } else {
+        o.type = 'triangle'; o.frequency.setValueAtTime(620, now);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        o.start(now); o.stop(now + 0.06);
+      }
+    } catch (e) {}
+  }
+
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 500, h = parseInt(c.getAttribute('height') || '255', 10);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.2) {
+    if (Math.hypot(x2 - x1, y2 - y1) < 3) return;
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 7.5;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ===================== SIM 1: SPHERICAL MIRROR RAY-DIAGRAM STUDIO =====================
+  let p1Type = 'concave';
+  function setP1Type(t) {
+    p1Type = t;
+    document.getElementById('p1m_cv').classList.toggle('primary', t === 'concave');
+    document.getElementById('p1m_cx').classList.toggle('primary', t === 'convex');
+    playRoSfx('tick'); drawP1();
+  }
+  function setP1U(uVal) {
+    document.getElementById('p1U').value = uVal;
+    playRoSfx('chime'); drawP1();
+  }
+  function drawP1() {
+    const p = prepCv('c9p1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const uMag = parseFloat(document.getElementById('p1U').value);
+    const fMag = parseFloat(document.getElementById('p1F').value);
+    const u = -uMag, f = p1Type === 'concave' ? -fMag : fMag;
+    document.getElementById('p1UV').textContent = u + ' cm';
+    document.getElementById('p1FV').textContent = (f > 0 ? '+' : '') + f + ' cm';
+
+    const denom = u - f;
+    const v = Math.abs(denom) < 0.05 ? Infinity : (u * f) / denom;
+    const m = isFinite(v) ? (-v / u) : Infinity;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const px = w * 0.64, cy = h * 0.54, sc = 4.2;
+
+    // Principal Axis
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy); ctx.stroke();
+
+    // Curved Mirror Arc
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    if (p1Type === 'concave') ctx.arc(px - 75, cy, 75, -0.78, 0.78);
+    else ctx.arc(px + 75, cy, 75, Math.PI - 0.78, Math.PI + 0.78);
+    ctx.stroke();
+
+    // Mark P, F, C
+    const fx = px + f * sc, cxPt = px + 2 * f * sc;
+    [[px, 'P'], [fx, 'F'], [cxPt, 'C']].forEach(([x, lbl]) => {
+      if (x > 16 && x < w - 16) {
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(x, cy, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center'; ctx.fillText(lbl, x, cy + 16);
+      }
+    });
+
+    // Object Arrow (Gold)
+    const ox = Math.max(22, px + u * sc), oh = 44;
+    drawArrow(ctx, ox, cy, ox, cy - oh, '#fbbf24', 3.4);
+    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText('O', ox, cy - oh - 6);
+
+    // Rays & Image Arrow
+    if (isFinite(v)) {
+      const ix = Math.max(18, Math.min(w - 18, px + v * sc));
+      const ih = Math.max(-88, Math.min(88, oh * m));
+      // Ray 1: Parallel to axis -> through F (or appears from F)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ox, cy - oh); ctx.lineTo(px, cy - oh); ctx.stroke();
+      if (v < 0) {
+        ctx.beginPath(); ctx.moveTo(px, cy - oh); ctx.lineTo(ix, cy - ih); ctx.stroke();
+      } else {
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = 'rgba(56,189,248,0.65)';
+        ctx.beginPath(); ctx.moveTo(px, cy - oh); ctx.lineTo(ix, cy - ih); ctx.stroke(); ctx.restore();
+        const dx = px - ix, dy = (cy - oh) - (cy - ih), norm = Math.hypot(dx, dy) || 1;
+        drawArrow(ctx, px, cy - oh, px + (dx / norm) * 75, cy - oh + (dy / norm) * 75, '#38bdf8', 2);
+      }
+      // Ray 2: To Pole P -> equal angle reflection
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(ox, cy - oh); ctx.lineTo(px, cy); ctx.stroke();
+      if (v < 0) {
+        ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(ix, cy - ih); ctx.stroke();
+      } else {
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = 'rgba(52,211,153,0.65)';
+        ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(ix, cy - ih); ctx.stroke(); ctx.restore();
+      }
+      // Image Arrow
+      const imgCol = v < 0 ? '#fb7185' : '#34d399';
+      drawArrow(ctx, ix, cy, ix, cy - ih, imgCol, 3.4);
+      ctx.fillStyle = imgCol; ctx.fillText('I', ix, cy - ih + (ih >= 0 ? -8 : 14));
+    } else {
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('🎯 वस्तु फोकस F पर ⇒ प्रतिबिंब अनंत (∞) पर!', w * 0.5, 24);
+    }
+
+    const nat = !isFinite(v) ? 'अनंत (∞)' : (v < 0 ? 'वास्तविक व उल्टा' : 'आभासी व सीधा');
+    document.getElementById('p1Out').innerHTML =
+      `<div class="readout-item"><span>प्रतिबिंब v</span><b>${isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(1) + ' cm' : '∞'}</b></div>
+       <div class="readout-item"><span>आवर्धन m</span><b style="color:#fbbf24">${isFinite(m) ? (m > 0 ? '+' : '') + m.toFixed(2) + '×' : '∞'}</b></div>
+       <div class="readout-item"><span>प्रकृति</span><b style="color:${v>0?'#34d399':'#fb7185'}">${nat}</b></div>`;
+  }
+
+  // ===================== SIM 2: TIR TANK & OPTICAL FIBRE LAB =====================
+  let p2Mode = 'tank', p2Ph = 0;
+  function setP2Mode(m) {
+    p2Mode = m;
+    document.getElementById('p2m_tank').classList.toggle('primary', m === 'tank');
+    document.getElementById('p2m_fib').classList.toggle('primary', m === 'fibre');
+    playRoSfx('tick'); drawP2(0);
+  }
+  function setP2Mat(nVal) {
+    document.getElementById('p2N').value = nVal;
+    setP2Mode('tank');
+  }
+  function drawP2(dt = 0) {
+    const p = prepCv('c9p2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const iDeg = parseFloat(document.getElementById('p2Ang').value);
+    const n = parseFloat(document.getElementById('p2N').value);
+    document.getElementById('p2AngV').textContent = iDeg + '°';
+    document.getElementById('p2NV').textContent = n.toFixed(2);
+    if (dt > 0) p2Ph += dt * 3.5;
+
+    const icDeg = Math.asin(Math.min(1, 1 / n)) * 180 / Math.PI;
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p2Mode === 'tank') {
+      const midY = h * 0.46, cx = w * 0.5;
+      // Denser bottom block
+      ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.fillRect(0, midY, w, h - midY);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+      // Normal
+      ctx.save(); ctx.strokeStyle = '#64748b'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx, 24); ctx.lineTo(cx, h - 18); ctx.stroke(); ctx.restore();
+
+      const iRad = iDeg * Math.PI / 180, len = 105;
+      const sx = cx - len * Math.sin(iRad), sy = midY + len * Math.cos(iRad);
+      drawArrow(ctx, sx, sy, cx, midY, '#38bdf8', 3.4);
+
+      const sinR = n * Math.sin(iRad);
+      let state = '';
+      if (sinR < 0.995) {
+        const rRad = Math.asin(sinR);
+        drawArrow(ctx, cx, midY, cx + len * Math.sin(rRad), midY - len * Math.cos(rRad), '#fbbf24', 3.2);
+        state = `अपवर्तन: r = ${(rRad * 180 / Math.PI).toFixed(1)}°`;
+      } else if (sinR <= 1.02) {
+        drawArrow(ctx, cx, midY, cx + len + 18, midY, '#34d399', 3.6);
+        state = '🎯 क्रांतिक कोण (r = 90° Grazing!)';
+      } else {
+        drawArrow(ctx, cx, midY, cx + len * Math.sin(iRad), midY + len * Math.cos(iRad), '#fb7185', 3.8);
+        state = '⚡ 100% TOTAL INTERNAL REFLECTION (TIR)!';
+      }
+      ctx.fillStyle = sinR > 1.02 ? '#fb7185' : '#fde047';
+      ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(state, w * 0.5, 22);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('विरल माध्यम: हवा (n = 1.0)', 95, midY - 10);
+      ctx.fillText(`सघन माध्यम (n = ${n.toFixed(2)})`, 95, midY + 18);
+
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>क्रांतिक कोण i_c</span><b style="color:#34d399">${icDeg.toFixed(1)}°</b></div>
+         <div class="readout-item"><span>आपतन कोण i</span><b>${iDeg}°</b></div>
+         <div class="readout-item"><span>घटना</span><b style="color:${iDeg>icDeg?'#fb7185':'#fbbf24'}">${iDeg > icDeg ? '⚡ TIR (पूर्ण परावर्तन!)' : 'अपवर्तन'}</b></div>`;
+    } else {
+      // Cutaway 3D Optical Fibre Cable with bouncing pulsing laser
+      const yT = h * 0.34, yB = h * 0.66;
+      ctx.fillStyle = '#334155'; ctx.fillRect(24, yT - 18, w - 48, (yB - yT) + 36); // Cladding
+      ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fillRect(24, yT, w - 48, yB - yT); // Core
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(24, yT, w - 48, yB - yT);
+      // Bouncing laser zigzag inside core
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.2; ctx.beginPath();
+      const segs = 7, dx = (w - 64) / segs;
+      for (let s = 0; s <= segs; s++) {
+        const lx = 32 + s * dx, ly = s % 2 === 0 ? yB - 4 : yT + 4;
+        if (s === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+      }
+      ctx.stroke();
+      // Traveling laser photon dot
+      const tPos = (p2Ph * 0.35) % segs;
+      const segI = Math.floor(tPos), segF = tPos - segI;
+      const px = 32 + (segI + segF) * dx;
+      const py = segI % 2 === 0 ? (yB - 4 - segF * (yB - yT - 8)) : (yT + 4 + segF * (yB - yT - 8));
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('🔦 Optical Fibre: Core (n₁ = 1.52) > Cladding (n₂ = 1.48) ⇒ बार-बार TIR!', w * 0.5, 24);
+      document.getElementById('p2Out').innerHTML =
+        `<div class="readout-item"><span>Core n₁</span><b style="color:#38bdf8">1.52</b></div>
+         <div class="readout-item"><span>Cladding n₂</span><b>1.48 (&lt; n₁)</b></div>
+         <div class="readout-item"><span>ऊर्जा हानि</span><b style="color:#34d399">नगण्य (5G / Endoscopy)</b></div>`;
+    }
+  }
+
+  // ===================== SIM 3: LENS MAKER & LIQUID IMMERSION TANK =====================
+  function setP3Med(nm) {
+    document.getElementById('p3Nm').value = nm;
+    playRoSfx(nm === 1.50 ? 'chime' : 'tick'); drawP3();
+  }
+  function drawP3() {
+    const p = prepCv('c9p3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const nm = parseFloat(document.getElementById('p3Nm').value);
+    const nl = parseFloat(document.getElementById('p3Nl').value);
+    const R = parseFloat(document.getElementById('p3R').value);
+    document.getElementById('p3NmV').textContent = nm.toFixed(2);
+    document.getElementById('p3NlV').textContent = nl.toFixed(2);
+    document.getElementById('p3RV').textContent = R + ' cm';
+
+    const invF = (nl / nm - 1) * (2 / R);
+    const f = Math.abs(invF) < 1e-4 ? Infinity : 1 / invF;
+    const fAir = R / (2 * (nl - 1));
+
+    // Background tinted by liquid refractive index
+    const tint = Math.min(0.45, Math.max(0, (nm - 1) * 0.6));
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    if (tint > 0.01) {
+      ctx.fillStyle = nm > nl ? `rgba(245,158,11,${tint * 0.45})` : `rgba(14,165,233,${tint * 0.55})`;
+      ctx.fillRect(0, 30, w, h - 30);
+    }
+
+    const cx = w * 0.44, cy = h * 0.54;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy); ctx.stroke();
+
+    // Biconvex Lens (fades out when nm == nl!)
+    const vis = Math.min(1, Math.abs(nl - nm) * 5 + 0.08);
+    ctx.save(); ctx.globalAlpha = vis;
+    ctx.fillStyle = 'rgba(56,189,248,0.38)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 16, 70, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    // Parallel rays entering from left and converging/straight/diverging on right
+    [-46, -24, 24, 46].forEach(dy => {
+      drawArrow(ctx, 20, cy + dy, cx, cy + dy, '#38bdf8', 2.2);
+      if (!isFinite(f)) {
+        drawArrow(ctx, cx, cy + dy, w - 20, cy + dy, '#fbbf24', 2.2);
+      } else if (f > 0) {
+        const fx = Math.min(w - 18, cx + Math.min(190, f * 2.6));
+        drawArrow(ctx, cx, cy + dy, fx, cy, '#34d399', 2.2);
+      } else {
+        const spread = Math.min(1.1, 35 / Math.abs(f));
+        drawArrow(ctx, cx, cy + dy, w - 24, cy + dy * (1 + spread), '#fb7185', 2.2);
+      }
+    });
+
+    const beh = !isFinite(f) ? '👻 लेंस अदृश्य! (f = ∞, कोई मुड़ाव नहीं!)' : (f > 0 ? '✅ अभिसारी (Converging Convex)' : '🔄 प्रकृति उलटी ⇒ अपसारी (Diverging Concave!)');
+    ctx.fillStyle = !isFinite(f) ? '#fbbf24' : (f > 0 ? '#34d399' : '#fb7185');
+    ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(beh, w * 0.5, 22);
+
+    document.getElementById('p3Out').innerHTML =
+      `<div class="readout-item"><span>हवा में f_a</span><b>+${fAir.toFixed(1)} cm</b></div>
+       <div class="readout-item"><span>माध्यम में f</span><b style="color:${!isFinite(f)?'#fbbf24':(f>0?'#34d399':'#fb7185')}">${isFinite(f) ? (f > 0 ? '+' : '') + f.toFixed(1) + ' cm' : '∞ (अदृश्य)'}</b></div>
+       <div class="readout-item"><span>अनुपात f/f_a</span><b>${isFinite(f) ? (f / fAir).toFixed(2) + '×' : '∞'}</b></div>`;
+  }
+
+  // ===================== SIM 4: LENS COMBINATION BENCH =====================
+  function setP4Preset(p1, p2, d) {
+    document.getElementById('p4P1').value = p1;
+    document.getElementById('p4P2').value = p2;
+    document.getElementById('p4D').value = d;
+    playRoSfx('tick'); drawP4();
+  }
+  function drawP4() {
+    const p = prepCv('c9p4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const P1 = parseFloat(document.getElementById('p4P1').value);
+    const P2 = parseFloat(document.getElementById('p4P2').value);
+    const dCm = parseFloat(document.getElementById('p4D').value);
+    document.getElementById('p4P1V').textContent = (P1 >= 0 ? '+' : '') + P1 + ' D';
+    document.getElementById('p4P2V').textContent = (P2 >= 0 ? '+' : '') + P2 + ' D';
+    document.getElementById('p4DV').textContent = dCm + ' cm';
+
+    const Peq = P1 + P2 - (dCm / 100) * P1 * P2;
+    const Feq = Math.abs(Peq) < 0.01 ? Infinity : 100 / Peq;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.54, x1 = w * 0.36, x2 = x1 + 20 + dCm * 2.2;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy); ctx.stroke();
+
+    const drawLens = (x, P, col, lbl) => {
+      ctx.fillStyle = col; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      if (P >= 0) {
+        ctx.beginPath(); ctx.ellipse(x, cy, 11, 58, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(x - 10, cy - 58); ctx.lineTo(x + 10, cy - 58);
+        ctx.quadraticCurveTo(x + 2, cy, x + 10, cy + 58); ctx.lineTo(x - 10, cy + 58);
+        ctx.quadraticCurveTo(x - 2, cy, x - 10, cy - 58); ctx.fill(); ctx.stroke();
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x, cy - 66);
+    };
+    drawLens(x1, P1, 'rgba(56,189,248,0.4)', `L₁ (${P1 >= 0 ? '+' : ''}${P1}D)`);
+    drawLens(x2, P2, 'rgba(168,85,247,0.4)', `L₂ (${P2 >= 0 ? '+' : ''}${P2}D)`);
+
+    // Rays
+    [-40, -20, 20, 40].forEach(dy => {
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(18, cy + dy); ctx.lineTo(x1, cy + dy); ctx.stroke();
+      const midDy = dy * (1 - (dCm / 100) * P1 * 0.8);
+      ctx.beginPath(); ctx.moveTo(x1, cy + dy); ctx.lineTo(x2, cy + midDy); ctx.stroke();
+      if (!isFinite(Feq)) {
+        drawArrow(ctx, x2, cy + midDy, w - 20, cy + midDy, '#fbbf24', 2.2);
+      } else if (Feq > 0) {
+        const fx = Math.min(w - 18, x2 + Math.min(180, Feq * 2.2));
+        drawArrow(ctx, x2, cy + midDy, fx, cy, '#34d399', 2.2);
+      } else {
+        drawArrow(ctx, x2, cy + midDy, w - 20, cy + midDy * 1.9, '#fb7185', 2.2);
+      }
+    });
+
+    document.getElementById('p4Out').innerHTML =
+      `<div class="readout-item"><span>तुल्य क्षमता P_eq</span><b style="color:#fbbf24">${Peq >= 0 ? '+' : ''}${Peq.toFixed(2)} D</b></div>
+       <div class="readout-item"><span>तुल्य फोकस F</span><b style="color:#34d399">${isFinite(Feq) ? (Feq > 0 ? '+' : '') + Feq.toFixed(1) + ' cm' : '∞ (Plane!)'}</b></div>
+       <div class="readout-item"><span>प्रकृति</span><b>${!isFinite(Feq) ? 'समतल प्लेट' : (Peq > 0 ? 'अभिसारी (+)' : 'अपसारी (−)')}</b></div>`;
+  }
+
+  // ===================== SIM 5: PRISM MINIMUM DEVIATION & δ-i CURVE =====================
+  let p5Disp = false;
+  function autoMinDevP5() {
+    const n = parseFloat(document.getElementById('p5N').value);
+    const A = parseFloat(document.getElementById('p5A').value) * Math.PI / 180;
+    const iMin = Math.asin(Math.min(0.99, n * Math.sin(A / 2))) * 180 / Math.PI;
+    document.getElementById('p5I').value = Math.round(iMin);
+    playRoSfx('chime'); drawP5();
+  }
+  function drawP5() {
+    const p = prepCv('c9p5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const iDeg = parseFloat(document.getElementById('p5I').value);
+    const n = parseFloat(document.getElementById('p5N').value);
+    const Adeg = parseFloat(document.getElementById('p5A').value);
+    document.getElementById('p5IV').textContent = iDeg + '°';
+    document.getElementById('p5NV').textContent = n.toFixed(2);
+    document.getElementById('p5AV').textContent = Adeg + '°';
+
+    const calcDev = (angDeg, nVal) => {
+      const iR = angDeg * Math.PI / 180, Ar = Adeg * Math.PI / 180;
+      const r1 = Math.asin(Math.sin(iR) / nVal);
+      const r2 = Ar - r1;
+      const sinE = nVal * Math.sin(r2);
+      if (sinE >= 1) return { tir: true };
+      const eDeg = Math.asin(sinE) * 180 / Math.PI;
+      return { tir: false, e: eDeg, d: angDeg + eDeg - Adeg, r1: r1 * 180 / Math.PI, r2: r2 * 180 / Math.PI };
+    };
+    const res = calcDev(iDeg, n);
+    const Dm = 2 * Math.asin(Math.min(0.99, n * Math.sin(Adeg * Math.PI / 360))) * 180 / Math.PI - Adeg;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Left Half: 3D Crystal Prism
+    const cx = w * 0.27, topY = 44, baseY = h - 40, halfB = 72;
+    ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx - halfB, baseY); ctx.lineTo(cx + halfB, baseY); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    const qx = cx - halfB * 0.45, qy = topY + (baseY - topY) * 0.45;
+    const rx = cx + halfB * 0.45, ry = qy + (res.tir ? 0 : (res.r2 - res.r1) * 1.1);
+    drawArrow(ctx, 18, qy + (iDeg - 45) * 0.9, qx, qy, '#fff', 3);
+    if (!res.tir) {
+      if (p5Disp) {
+        const cols = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#818cf8', '#c084fc'];
+        cols.forEach((c, idx) => {
+          ctx.strokeStyle = c; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(rx, ry + (idx - 3) * 2.5);
+          ctx.lineTo(w * 0.52, ry + 18 + (idx - 3) * 8); ctx.stroke();
+        });
+      } else {
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(rx, ry); ctx.stroke();
+        drawArrow(ctx, rx, ry, w * 0.52, ry + (res.e - 35) * 0.9, '#34d399', 3);
+      }
+    }
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(`A = ${Adeg}°`, cx, topY + 28);
+
+    // Right Half: Live δ vs i Curve
+    const gx = w * 0.58, gy = h - 32, gw = w * 0.38, gh = h - 68;
+    drawArrow(ctx, gx, gy, gx + gw, gy, '#64748b', 1.3);
+    drawArrow(ctx, gx, gy, gx, gy - gh, '#64748b', 1.3);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+    let started = false;
+    for (let ang = 30; ang <= 80; ang += 1) {
+      const r = calcDev(ang, n);
+      if (r.tir) continue;
+      const sx = gx + ((ang - 30) / 50) * gw;
+      const sy = gy - Math.min(1, (r.d - 20) / 50) * gh;
+      if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    if (!res.tir) {
+      const dx = gx + ((iDeg - 30) / 50) * gw, dy = gy - Math.min(1, (res.d - 20) / 50) * gh;
+      ctx.fillStyle = Math.abs(res.d - Dm) < 0.6 ? '#34d399' : '#fbbf24';
+      ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('δ vs i Curve (U-Shape)', gx + gw * 0.5, 22);
+
+    document.getElementById('p5Out').innerHTML =
+      `<div class="readout-item"><span>निर्गत कोण e</span><b>${res.tir ? 'TIR!' : res.e.toFixed(1) + '°'}</b></div>
+       <div class="readout-item"><span>विचलन δ</span><b style="color:#fbbf24">${res.tir ? '—' : res.d.toFixed(1) + '°'}</b></div>
+       <div class="readout-item"><span>न्यूनतम D_m</span><b style="color:#34d399">${Dm.toFixed(1)}°</b></div>`;
+  }
+
+  // ===================== SIM 6: MICROSCOPE & TELESCOPE STUDIO =====================
+  let p6Inst = 'mic', p6Near = true;
+  function setP6Inst(inst) {
+    p6Inst = inst;
+    document.getElementById('p6m_mic').classList.toggle('primary', inst === 'mic');
+    document.getElementById('p6m_tel').classList.toggle('primary', inst === 'tel');
+    const fo = document.getElementById('p6Fo');
+    if (inst === 'mic') { fo.min = 1; fo.max = 5; fo.step = 0.5; fo.value = 2; }
+    else { fo.min = 40; fo.max = 150; fo.step = 10; fo.value = 100; }
+    playRoSfx('tick'); drawP6();
+  }
+  function drawP6() {
+    const p = prepCv('c9p6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const fo = parseFloat(document.getElementById('p6Fo').value);
+    const fe = parseFloat(document.getElementById('p6Fe').value);
+    document.getElementById('p6FoV').textContent = fo + ' cm';
+    document.getElementById('p6FeV').textContent = fe + ' cm';
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cy = h * 0.52, D = 25;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.stroke();
+
+    const ox = w * 0.28, ex = w * 0.70;
+    const drawLens = (x, rH, col, lbl) => {
+      ctx.fillStyle = col; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(x, cy, 10, rH, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x, cy - rH - 8);
+    };
+
+    if (p6Inst === 'mic') {
+      const L = 16;
+      const M = (L / fo) * (p6Near ? (1 + D / fe) : (D / fe));
+      drawLens(ox, 34, 'rgba(56,189,248,0.45)', `Objective (Small f_o=${fo}cm)`);
+      drawLens(ex, 62, 'rgba(168,85,247,0.45)', `Eyepiece (Large f_e=${fe}cm)`);
+      // Tiny object -> real inverted intermediate -> huge virtual inverted
+      drawArrow(ctx, ox - 52, cy, ox - 52, cy - 16, '#fbbf24', 3);
+      const midX = ex - 56, midH = 34;
+      drawArrow(ctx, midX, cy, midX, cy + midH, '#34d399', 3);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(ox - 52, cy - 16); ctx.lineTo(ox, cy - 16); ctx.lineTo(midX, cy + midH); ctx.lineTo(ex, cy + midH + 14); ctx.lineTo(w - 22, cy + 56); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox - 52, cy - 16); ctx.lineTo(ox, cy); ctx.lineTo(midX, cy + midH); ctx.lineTo(ex, cy); ctx.lineTo(w - 22, cy + 32); ctx.stroke();
+      drawArrow(ctx, w * 0.44, cy, w * 0.44, cy + 78, '#fb7185', 3.4);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('Final Magnified Virtual Image', w * 0.44, h - 10);
+      document.getElementById('p6Out').innerHTML =
+        `<div class="readout-item"><span>आवर्धन M</span><b style="color:#34d399">${M.toFixed(1)}×</b></div>
+         <div class="readout-item"><span>नली लंबाई L</span><b>~${L} cm</b></div>
+         <div class="readout-item"><span>समायोजन</span><b>${p6Near ? '25 cm (अधिकतम M)' : '∞ (श्रांत नेत्र)'}</b></div>`;
+    } else {
+      const M = (fo / fe) * (p6Near ? (1 + fe / D) : 1);
+      const L = fo + (p6Near ? (fe * D) / (fe + D) : fe);
+      drawLens(ox, 68, 'rgba(56,189,248,0.45)', `Objective (Large f_o=${fo}cm)`);
+      drawLens(ex, 34, 'rgba(168,85,247,0.45)', `Eyepiece (Small f_e=${fe}cm)`);
+      const midX = ex - 44, midH = 22;
+      // Parallel rays from distant star
+      [-38, 0, 38].forEach(dy => {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(16, cy + dy - 18); ctx.lineTo(ox, cy + dy); ctx.lineTo(midX, cy + midH); ctx.lineTo(ex, cy + dy * 0.45 + 14); ctx.lineTo(w - 18, cy + dy * 0.45 + (p6Near ? 34 : 26)); ctx.stroke();
+      });
+      drawArrow(ctx, midX, cy, midX, cy + midH, '#34d399', 3);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.textAlign = 'center';
+      ctx.fillText('⭐ सुदूर तारे से समांतर किरणें → बड़ा Objective → छोटा Eyepiece → आँख', w * 0.5, 22);
+      document.getElementById('p6Out').innerHTML =
+        `<div class="readout-item"><span>आवर्धन |M|</span><b style="color:#34d399">${M.toFixed(1)}×</b></div>
+         <div class="readout-item"><span>नली लंबाई L</span><b>${L.toFixed(1)} cm</b></div>
+         <div class="readout-item"><span>समायोजन</span><b>${p6Near ? '25 cm' : '∞ (L = f_o + f_e)'}</b></div>`;
+    }
+  }
+
+  // ===================== SIM 8: LENS CUTTING & SILVERED LENS LAB =====================
+  let p8Mode = 'full';
+  function setP8Mode(m) {
+    p8Mode = m;
+    ['full', 'horiz', 'vert', 'silv'].forEach(k => document.getElementById('p8m_' + k).classList.toggle('primary', k === m));
+    playRoSfx('tick'); drawP8();
+  }
+  function drawP8() {
+    const p = prepCv('c9p8'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = parseFloat(document.getElementById('p8F').value);
+    document.getElementById('p8FV').textContent = f + ' cm';
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.45, cy = h * 0.54;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.stroke();
+
+    let fNew = f, note = 'पूर्ण लेंस: f वही, पूर्ण चमक (100%)';
+    ctx.fillStyle = 'rgba(56,189,248,0.42)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+    if (p8Mode === 'full') {
+      ctx.beginPath(); ctx.ellipse(cx, cy, 18, 62, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (p8Mode === 'horiz') {
+      fNew = f; note = 'क्षैतिज कट: दोनों वक्रताएँ R₁, R₂ अपरिवर्तित ⇒ f वही (चमक 50%)!';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 18, 62, 0, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (p8Mode === 'vert') {
+      fNew = 2 * f; note = 'ऊर्ध्वाधर कट (समतल-उत्तल): 1/f\' = (n−1)/R ⇒ f\' = 2f (क्षमता आधी!)';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 18, 62, 0, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else {
+      // Equiconvex glass (n=1.5 => R=f), back silvered => fm = R/2 = f/2 => 1/F = 2/f + 2/f = 4/f => F = -f/4 (Concave mirror!)
+      fNew = -f / 4; note = 'पीछे रजतित समोत्तल (n=1.5): 1/F = 2/f + 1/(f/2) ⇒ अवतल दर्पण F = −f/4!';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 18, 62, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 18, 62, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+    }
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11.5px Plus Jakarta Sans'; ctx.textAlign = 'center';
+    ctx.fillText(note, w * 0.5, 22);
+
+    document.getElementById('p8Out').innerHTML =
+      `<div class="readout-item"><span>नई फोकस दूरी</span><b style="color:#34d399">${fNew > 0 ? '+' : ''}${fNew.toFixed(1)} cm</b></div>
+       <div class="readout-item"><span>नई क्षमता P'</span><b style="color:#fbbf24">${(100 / Math.abs(fNew)).toFixed(1)} D</b></div>`;
+  }
+
+  // ===================== MASTER ANIMATION LOOP =====================
+  let lastTs = performance.now();
+  function animLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 1 && p2Mode === 'fibre') drawP2(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch9QuizData = [
+    { q: "प्रकाशिक तंतु (Optical Fibre) किस प्रकाशिक सिद्धांत पर कार्य करता है? [Bihar Board Most VVI]", opts: ["अपवर्तन", "विवर्तन", "पूर्ण आंतरिक परावर्तन (TIR)", "ध्रुवण"], ans: 2, exp: "प्रकाशिक तंतु में क्रोड (n₁) > क्लैडिंग (n₂) होने से प्रकाश बार-बार पूर्ण आंतरिक परावर्तन (TIR) द्वारा संचरित होता है।" },
+    { q: "हीरे (n = 2.42) के लिए हवा के सापेक्ष क्रांतिक कोण का मान लगभग होता है: [Bihar Board Most VVI]", opts: ["48.8°", "42°", "24.4°", "90°"], ans: 2, exp: "sin i_c = 1/2.42 ⇒ i_c ≈ 24.4° (यही हीरे की अत्यधिक चमक का कारण है!)।" },
+    { q: "पानी के भीतर हवा का बुलबुला किस प्रकार के लेंस जैसा व्यवहार करता है? [Bihar Board Most VVI]", opts: ["उत्तल (अभिसारी) लेंस", "अवतल (अपसारी) लेंस", "समतल काँच प्लेट", "बेलनाकार लेंस"], ans: 1, exp: "चूंकि बाहर पानी (1.33) का अपवर्तनांक भीतर हवा (1.0) से अधिक है, अतः उत्तल आकार का बुलबुला अवतल लेंस बन जाता है!" },
+    { q: "यदि +20 cm फोकस दूरी के काँच (n = 1.5) के उत्तल लेंस को पानी (n = 4/3) में डुबो दिया जाए, तो इसकी नई फोकस दूरी होगी: [NEET/Board VVI]", opts: ["+20 cm", "+40 cm", "+80 cm", "−20 cm"], ans: 2, exp: "काँच के लेंस की पानी में फोकस दूरी 4 गुना हो जाती है: f_w = 4 × 20 = +80 cm!" },
+    { q: "प्रकाश की किरण एक माध्यम से दूसरे माध्यम में प्रवेश करती है, तो निम्नलिखित में से कौन-सी राशि अपरिवर्तित रहती है? [Bihar Board Most VVI]", opts: ["वेग (v)", "तरंगदैर्घ्य (λ)", "आवृत्ति (ν)", "दिशा"], ans: 2, exp: "अपवर्तन में वेग व तरंगदैर्घ्य बदलते हैं, पर स्रोत पर निर्भर आवृत्ति (ν) सदैव नियत रहती है।" },
+    { q: "संपर्क में रखे दो पतले लेंसों (क्षमता +4 D तथा −2 D) के संयोजन की तुल्य फोकस दूरी होगी: [Bihar Board VVI]", opts: ["+50 cm", "−50 cm", "+25 cm", "+200 cm"], ans: 0, exp: "P = +4 − 2 = +2 D ⇒ F = 100/2 = +50 cm!" },
+    { q: "सामान्य समायोजन (∞) में एक खगोलीय दूरदर्शी की नली की लंबाई (L) होती है: [Bihar Board Most VVI]", opts: ["f_o − f_e", "f_o + f_e", "f_o / f_e", "f_o × f_e"], ans: 1, exp: "सामान्य समायोजन (श्रांत नेत्र) में दोनों लेंसों के बीच दूरी L = f_o + f_e होती है।" },
+    { q: "यदि f फोकस दूरी के समोत्तल लेंस को मुख्य अक्ष के लंबवत (ऊर्ध्वाधर) दो बराबर भागों में काट दें, तो प्रत्येक आधे भाग की फोकस दूरी होगी: [NEET Classic]", opts: ["f / 2", "f", "2 f", "4 f"], ans: 2, exp: "ऊर्ध्वाधर काटने पर समतल-उत्तल लेंस बनता है (R₂ = ∞) ⇒ फोकस दूरी दोगुनी (2f) हो जाती है!" },
+    { q: "लेंस की क्षमता का SI मात्रक है: [Bihar Board VVI]", opts: ["मीटर", "वाट", "डायोप्टर (D)", "अर्ग"], ans: 2, exp: "लेंस क्षमता P = 1/f(m) का SI मात्रक डायोप्टर (1 D = 1 m⁻¹) है।" },
+    { q: "यदि किसी अवतल दर्पण (f = −15 cm) को पानी में पूरी तरह डुबो दें, तो उसकी फोकस दूरी होगी: [NEET/Board Trap]", opts: ["−60 cm", "−15 cm", "+15 cm", "∞"], ans: 1, exp: "दर्पण परावर्तन पर आधारित है (f = R/2), जो माध्यम पर निर्भर नहीं करता ⇒ f = −15 cm अपरिवर्तित!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawP1, 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(drawP3, 40);
+    if (idx === 3) setTimeout(drawP4, 40);
+    if (idx === 4) setTimeout(drawP5, 40);
+    if (idx === 5) setTimeout(drawP6, 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1();
+  drawP2(0);
+  drawP3();
+  drawP4();
+  drawP5();
+  drawP6();
+  drawP8();
+  buildQuiz('c12Ch9Quiz', c12Ch9QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

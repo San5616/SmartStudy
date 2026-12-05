@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Ch 13: नाभिक (Nuclei) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 720px) { .visual-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card strong { display: block; color: var(--cyan); font-size: 0.78rem; margin-bottom: 2px; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+    border-left: 4px solid var(--cyan); font-size: 0.88rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: rgba(14,165,233,0.14);
+    color: var(--cyan); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(14,165,233,0.12); border-left: 3px solid var(--cyan);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .neet-lab-card {
+    background: var(--panel); border: 1.5px solid #0ea5e9; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .neet-lab-card { grid-template-columns: 1fr; } }
+
+  .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .qa-grid { grid-template-columns: 1fr; } }
+
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: left;
+  }
+  .cmp-table th { background: rgba(14,165,233,0.18); color: var(--yellow); font-weight: 800; }
+
+  .sim-mode-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sim-mode-btn {
+    padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--sub-bg); color: var(--text); font-size: 0.76rem; font-weight: 800;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .sim-mode-btn.active {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border-color: #38bdf8;
+  }
+  .sim-mode-btn.danger.active {
+    background: linear-gradient(135deg, #ef4444, #f97316); border-color: #fb923c;
+  }
+  .sim-mode-btn.gold.active {
+    background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; border-color: #fde047;
+  }
+  .sim-ctrl-strip {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px;
+  }
+  .sim-act-btn {
+    padding: 5px 11px; border-radius: 9px; border: 1.5px solid var(--cyan);
+    background: rgba(14,165,233,0.16); color: var(--text); font-size: 0.78rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .sim-act-btn.fire {
+    background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; border-color: #fb923c;
+  }
+  .sim-act-btn.good {
+    background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; border-color: #34d399;
+  }
+  .sim-badge-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 0.78rem;
+  }
+  .sim-badge {
+    padding: 3px 8px; border-radius: 8px; background: var(--sub-bg);
+    border: 1px solid var(--border); font-weight: 700; color: var(--cyan);
+  }
+  .sim-badge b { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 12</a>
+    <span class="ch-title" style="color:#f97316">☢️ नाभिक (Nuclei — 3D Nuclear Studio)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: NUCLEAR STRUCTURE, ISOTOPES, RADIUS & CONSTANT DENSITY ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: नाभिक संरचना व नियत घनत्व">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: नाभिक की संरचना, समस्थानिक–समभारिक, नाभिकीय त्रिज्या (R = R₀A¹/³) व नियत घनत्व</h2>
+        <div class="en-sub">Atomic Mass Unit (1 u) • Isotopes, Isobars &amp; Isotones • Nuclear Radius R = R₀ A^(1/3) • Constant Nuclear Density ρ ≈ 2.3 × 10¹⁷ kg/m³</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: R = R₀ A¹/³ (R₀ = 1.2 fm) | ρ = नियत (A से स्वतंत्र!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.1 परमाणु द्रव्यमान मात्रक (1 u = 1.66×10⁻²⁷ kg), न्यूक्लियॉन व न्यूट्रॉन की खोज (चैडविक 1932)" data-subtopic-id="c12_13_1">
+            <span class="box-tag">⚛️ नाभिक की संरचना व परमाणु द्रव्यमान मात्रक (1 u) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>परमाणु द्रव्यमान मात्रक (1 u या 1 amu):</strong> कार्बन-12 (¹²C) परमाणु के द्रव्यमान का <strong>1/12वाँ भाग</strong>।<br>
+                <strong>1 u = 1.660539 × 10⁻²⁷ kg ≡ 931.5 MeV/c²</strong></li>
+              <li><strong>न्यूक्लियॉन (Nucleons):</strong> नाभिक में उपस्थित <strong>प्रोटॉन (Z)</strong> तथा <strong>न्यूट्रॉन (N = A − Z)</strong> को सामूहिक रूप से न्यूक्लियॉन कहते हैं। निरूपण: <strong>ᴬ_Z X</strong> (द्रव्यमान संख्या A = Z + N)।</li>
+              <li><strong>न्यूट्रॉन की खोज (जेम्स चैडविक, 1932):</strong> बेरिलियम (⁹Be) पर α-कणों की बमबारी से उदासीन कण न्यूट्रॉन प्राप्त हुआ: <strong>⁴₂He + ⁹₄Be → ¹²₆C + ¹₀n</strong> (मुक्त न्यूट्रॉन अस्थायी होता है, माध्य आयु ≈ 1000 s)।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card"><strong>प्रोटॉन (p⁺)</strong>+1.6×10⁻¹⁹ C<br>1.00727 u</div>
+              <div class="v-card"><strong>न्यूट्रॉन (n⁰)</strong>आवेश = 0<br>1.00866 u (हल्का भारी)</div>
+              <div class="v-card"><strong>1 फर्मी (1 fm)</strong>10⁻¹⁵ m<br>नाभिकीय पैमाना</div>
+            </div>
+            <div class="en-note">1 atomic mass unit (1 u) = 1/12th mass of a ¹²C atom = 1.66 × 10⁻²⁷ kg ≡ 931.5 MeV/c². James Chadwick discovered the neutral neutron in 1932 via α-bombardment on Beryllium.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.2 समस्थानिक (Isotopes), समभारिक (Isobars) तथा समन्यूट्रॉनिक (Isotones) — 3-Mark VVI" data-subtopic-id="c12_13_2">
+            <span class="box-tag">🧩 समस्थानिक, समभारिक व समन्यूट्रॉनिक (3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>प्रकार</th><th>क्या समान?</th><th>क्या भिन्न?</th><th>प्रसिद्ध उदाहरण</th></tr>
+              <tr><td><strong>समस्थानिक (Isotopes)</strong></td><td>परमाणु क्रमांक <strong>Z</strong></td><td>A व N</td><td>¹₁H, ²₁H (ड्यूटीरियम), ³₁H; ³⁵₁₇Cl, ³⁷₁₇Cl</td></tr>
+              <tr><td><strong>समभारिक (Isobars)</strong></td><td>द्रव्यमान संख्या <strong>A</strong></td><td>Z व N</td><td>³₁H व ³₂He; ¹⁴₆C व ¹⁴₇N; ⁴⁰₁₈Ar व ⁴⁰₂₀Ca</td></tr>
+              <tr><td><strong>समन्यूट्रॉनिक (Isotones)</strong></td><td>न्यूट्रॉन संख्या <strong>N = A−Z</strong></td><td>Z व A</td><td>³₁H व ⁴₂He (N=2); ¹⁹⁸₈₀Hg व ¹⁹⁷₇₉Au (N=118)</td></tr>
+            </table>
+            <div class="tip-pill"><strong>💡 NEET ट्रिक (मिरर नाभिक):</strong> ऐसे समभारिक जिनमें Z और N आपस में अदला-बदली हों (जैसे ³₁H व ³₂He), <strong>Mirror Nuclei</strong> कहलाते हैं!</div>
+            <div class="en-note">Isotopes share the same Z (identical chemical properties), Isobars share the same A, and Isotones share the same neutron number N = A − Z.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.3 नाभिकीय त्रिज्या (R = R₀A¹/³) तथा नाभिकीय घनत्व का नियत होना (ρ ≈ 2.3×10¹⁷ kg/m³) — 3-Mark" data-subtopic-id="c12_13_3">
+            <span class="box-tag">📏 नाभिकीय त्रिज्या व नियत घनत्व प्रमाण (3-Mark #1 VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">R = R₀ A^(1/3) &nbsp;&nbsp;(R₀ = 1.2 × 10⁻¹⁵ m = 1.2 fm)</div>
+            <ul>
+              <li><strong>आयतन नियम:</strong> चूँकि प्रत्येक न्यूक्लियॉन का आयतन समान है, अतः V = (4/3)πR³ ∝ A ⇒ <strong>R ∝ A^(1/3)</strong> तथा <strong>R₁/R₂ = (A₁/A₂)^(1/3)</strong>।</li>
+              <li><strong>नियत घनत्व का प्रमाण:</strong> ρ = द्रव्यमान / आयतन = (A·m) / ((4/3)π R₀³ A) = <strong>3m / (4π R₀³)</strong> — यहाँ <strong>A पूरी तरह कट जाता है!</strong></li>
+              <li><strong>मान:</strong> <strong>ρ ≈ 2.3 × 10¹⁷ kg/m³</strong> (पानी से 10¹⁴ गुना अधिक; न्यूट्रॉन तारे के घनत्व के बराबर!) — चाहे ⁴He हो या ²³⁸U, <strong>घनत्व अनुपात सदैव 1 : 1</strong> होता है!</li>
+            </ul>
+            <div class="en-note">Since nuclear volume V = (4/3)πR₀³A is proportional to A and mass M ≈ Am, A cancels in density ρ = M/V = 3m/(4πR₀³) ≈ 2.3 × 10¹⁷ kg/m³ — independent of A!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 1 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>²⁷Al तथा ¹²⁵Te नाभिकों की त्रिज्याओं का अनुपात और उनके घनत्वों का अनुपात ज्ञात कीजिए।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> R₁/R₂ = (27/125)^(1/3) = <strong>3 : 5</strong> | चूँकि नाभिकीय घनत्व A पर निर्भर नहीं करता, अतः <strong>ρ₁ : ρ₂ = 1 : 1</strong>!</div>
+              </li>
+              <li>यदि किसी नाभिक की त्रिज्या 3.6 fm हो, तो उसकी द्रव्यमान संख्या A ज्ञात कीजिए (R₀ = 1.2 fm)।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> A^(1/3) = R/R₀ = 3.6/1.2 = 3 ⇒ A = 3³ = <strong>27 (एल्युमीनियम ²⁷Al)</strong>।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="0"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">⚛️ 3D Nucleus Builder, R = R₀A¹/³ &amp; Constant Density Lab</div>
+            <div class="sim-mode-bar" id="p1Presets">
+              <button class="sim-mode-btn" onclick="setP1Atom(1,1,'¹H (Protium)',this)">¹H</button>
+              <button class="sim-mode-btn" onclick="setP1Atom(2,4,'⁴He (Alpha)',this)">⁴He</button>
+              <button class="sim-mode-btn active" onclick="setP1Atom(6,12,'¹²C (Carbon)',this)">¹²C</button>
+              <button class="sim-mode-btn" onclick="setP1Atom(26,56,'⁵⁶Fe (Iron)',this)">⁵⁶Fe</button>
+              <button class="sim-mode-btn gold" onclick="setP1Atom(92,235,'²³⁵U (Uranium)',this)">²³⁵U</button>
+            </div>
+            <canvas id="cP1" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>द्रव्यमान संख्या A: <span id="p1AVal">12</span></label><input type="range" id="p1A" min="1" max="238" step="1" value="12" oninput="onP1Slider()"></div>
+              <div class="ctrl-row"><label>3D घुमाव गति: <span id="p1SpdVal">1.0×</span></label><input type="range" id="p1Spd" min="0" max="2.5" step="0.25" value="1" oninput="document.getElementById('p1SpdVal').textContent=this.value+'×'"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p1PlayBtn" onclick="toggleP1Play()">⏸ Pause</button>
+              <button class="sim-act-btn" onclick="p1Angle+=0.6;drawP1(0)">🔄 Rotate +35°</button>
+              <button class="sim-act-btn" onclick="setP1Atom(2,4,'⁴He',null);setTimeout(()=>setP1Atom(92,235,'²³⁵U',null),900)">⚖️ Compare He vs U</button>
+            </div>
+            <div class="sim-badge-row" id="p1Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: MASS DEFECT, BINDING ENERGY & E_bn vs A CURVE ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: द्रव्यमान क्षति व E_bn वक्र">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: द्रव्यमान-ऊर्जा तुल्यता (E = mc²), द्रव्यमान क्षति (Δm) व प्रति न्यूक्लियॉन बंधन ऊर्जा वक्र</h2>
+        <div class="en-sub">Einstein E = mc² • Mass Defect Δm • Binding Energy E_b • Binding Energy per Nucleon Curve (5-Mark #1 VVI!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board #1 VVI: ⁵⁶Fe सर्वाधिक स्थायी (8.75 MeV) | Δm = [Zm_p + (A−Z)m_n] − M</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.4 आइंस्टीन द्रव्यमान-ऊर्जा तुल्यता (E = mc²) व 1 u ≡ 931.5 MeV सत्यापन" data-subtopic-id="c12_13_4">
+            <span class="box-tag">⚡ आइंस्टीन द्रव्यमान–ऊर्जा तुल्यता (E = mc²) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">E = Δm · c² &nbsp;&nbsp;|&nbsp;&nbsp; 1 u × c² = 931.5 MeV</div>
+            <ul>
+              <li><strong>सत्यापन:</strong> E = (1.6605 × 10⁻²⁷ kg) × (2.9979 × 10⁸ m/s)² = 1.4924 × 10⁻¹⁰ J। इसे 1.602 × 10⁻¹⁹ J/eV से भाग देने पर <strong>E = 931.5 MeV</strong> प्राप्त होता है।</li>
+              <li><strong>1 ग्राम पदार्थ का पूर्ण रूपांतरण:</strong> E = 10⁻³ × (3 × 10⁸)² = <strong>9 × 10¹³ J = 2.5 × 10⁷ kWh</strong>!</li>
+            </ul>
+            <div class="en-note">Einstein showed mass is a concentrated form of energy: E = mc². 1 atomic mass unit completely converted into energy yields 931.5 MeV.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.5 द्रव्यमान क्षति (Δm), कुल बंधन ऊर्जा (E_b) तथा प्रति न्यूक्लियॉन बंधन ऊर्जा (E_bn)" data-subtopic-id="c12_13_5">
+            <span class="box-tag">⚖️ द्रव्यमान क्षति व बंधन ऊर्जा (3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">Δm = [Z m_p + (A − Z) m_n] − M_nucleus &nbsp;&nbsp;|&nbsp;&nbsp; E_b = Δm × 931.5 MeV</div>
+            <ul>
+              <li><strong>द्रव्यमान क्षति (Mass Defect):</strong> किसी नाभिक का वास्तविक द्रव्यमान सदैव उसके स्वतंत्र प्रोटॉनों व न्यूट्रॉनों के कुल द्रव्यमान से <strong>कम</strong> होता है। यही खोया द्रव्यमान Δm बंधन ऊर्जा बनकर निकलता है।</li>
+              <li><strong>बंधन ऊर्जा (E_b):</strong> किसी नाभिक को उसके सभी न्यूक्लियॉनों में अनंत दूरी तक अलग करने के लिए आवश्यक न्यूनतम ऊर्जा।</li>
+              <li><strong>प्रति न्यूक्लियॉन बंधन ऊर्जा:</strong> <strong>E_bn = E_b / A</strong> — <strong>स्थायित्व की असली माप E_b नहीं बल्कि E_bn होती है!</strong></li>
+            </ul>
+            <div class="en-note">The real nucleus always weighs less than the sum of its free nucleons. The missing mass Δm becomes Binding Energy E_b = Δm c². Stability is measured by E_bn = E_b / A.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.6 प्रति न्यूक्लियॉन बंधन ऊर्जा वक्र (E_bn vs A) के 4 मुख्य निष्कर्ष — 5-Mark Most VVI" data-subtopic-id="c12_13_6">
+            <span class="box-tag">📈 E_bn बनाम A वक्र के 4 गोल्डन निष्कर्ष (5-Mark #1 VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. मध्य भाग (30 &lt; A &lt; 170):</strong> वक्र लगभग सपाट रहता है (E_bn ≈ 8.0–8.75 MeV)। <strong>⁵⁶Fe (लौह)</strong> का शिखर अधिकतम <strong>8.75 MeV</strong> (सर्वाधिक स्थायी!) है। यह नाभिकीय बल की <strong>अल्प-परास व संतृप्तता</strong> सिद्ध करता है।</li>
+              <li><strong>2. हल्के नाभिक (A &lt; 30):</strong> E_bn कम है, पर <strong>⁴He (7.07 MeV), ¹²C, ¹⁶O</strong> पर तीखे शिखर (सम-सम स्थायित्व) दिखते हैं। दो हल्के नाभिक जुड़कर (<strong>संलयन / Fusion</strong>) उच्च E_bn की ओर बढ़ते हैं और भारी ऊर्जा मुक्त करते हैं।</li>
+              <li><strong>3. भारी नाभिक (A &gt; 170):</strong> ²³⁸U पर E_bn घटकर <strong>7.6 MeV</strong> हो जाती है (प्रोटॉन कूलॉम प्रतिकर्षण बढ़ने से)। अतः भारी नाभिक टूटकर (<strong>विखंडन / Fission</strong>) दो मध्यम स्थायी नाभिक (~8.5 MeV) बनाता है और ~200 MeV ऊर्जा मुक्त करता है!</li>
+              <li><strong>4. ऊर्जा उत्सर्जन का सार्वत्रिक नियम:</strong> जब भी उत्पाद की कुल बंधन ऊर्जा अभिकारक से अधिक हो (<strong>Q = ΣE_b(उत्पाद) − ΣE_b(अभिकारक) &gt; 0</strong>), ऊर्जा मुक्त होती है!</li>
+            </ul>
+            <div class="en-note">E_bn peaks at ⁵⁶Fe (8.75 MeV) and stays ~8 MeV for 30 &lt; A &lt; 170 (short-range saturation). Light nuclei (A &lt; 30) fuse and heavy nuclei (A &gt; 170) fission to climb up toward the Fe-56 peak, releasing energy!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 2 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>यदि ²H की प्रति न्यूक्लियॉन बंधन ऊर्जा 1.1 MeV तथा ⁴He की 7.0 MeV हो, तो ²H + ²H → ⁴He में मुक्त ऊर्जा Q ज्ञात कीजिए।
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> E_b(⁴He) = 4×7.0 = 28 MeV; E_b(2×²H) = 2×(2×1.1) = 4.4 MeV ⇒ Q = 28 − 4.4 = <strong>23.6 MeV</strong>!</div>
+              </li>
+              <li>नाभिक का स्थायित्व E_b से तय होता है या E_bn (E_b/A) से? ²³⁸U और ⁵⁶Fe में कौन अधिक स्थायी है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> स्थायित्व <strong>E_bn = E_b/A</strong> से तय होता है। भले ही ²³⁸U की कुल E_b (≈1800 MeV) अधिक हो, पर <strong>⁵⁶Fe (8.75 MeV/न्यूक्लियॉन)</strong> सर्वाधिक स्थायी है।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="1"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">📈 3D Binding Energy Curve (E_bn vs A) &amp; Mass-Defect Balance</div>
+            <div class="sim-mode-bar" id="p2Presets">
+              <button class="sim-mode-btn" onclick="setP2A(2,this)">²H (1.11)</button>
+              <button class="sim-mode-btn" onclick="setP2A(4,this)">⁴He (7.07)</button>
+              <button class="sim-mode-btn" onclick="setP2A(16,this)">¹⁶O (7.98)</button>
+              <button class="sim-mode-btn gold active" onclick="setP2A(56,this)">🏆 ⁵⁶Fe (8.75)</button>
+              <button class="sim-mode-btn danger" onclick="setP2A(235,this)">☢️ ²³⁵U (7.59)</button>
+            </div>
+            <canvas id="cP2" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>नाभिक स्कैन A: <span id="p2AVal">56</span></label><input type="range" id="p2A" min="2" max="238" step="1" value="56" oninput="p2Scan=false;updateP2Btn();drawP2(0)"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn good" id="p2ScanBtn" onclick="toggleP2Scan()">▶ Auto-Scan A</button>
+              <button class="sim-act-btn" onclick="setP2A(56,null);playNucSfx('chime')">🎯 Jump to ⁵⁶Fe Peak</button>
+            </div>
+            <div class="sim-badge-row" id="p2Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: STRONG NUCLEAR FORCE & POTENTIAL V(r) ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: प्रबल नाभिकीय बल व V(r)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: प्रबल नाभिकीय बल के गुणधर्म, स्थितिज ऊर्जा वक्र V(r) तथा संतृप्तता (Saturation)</h2>
+        <div class="en-sub">5 Properties of Strong Nuclear Force • Potential Energy Curve V(r) at r₀ ≈ 0.8 fm • Saturation &amp; Yukawa Meson Exchange</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: r₀ ≈ 0.8 fm (अधिकतम आकर्षण) | r &lt; 0.8 fm (प्रतिकर्षण) | आवेश-अनाश्रित</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.7 प्रबल नाभिकीय बल के 5 मुख्य गुणधर्म (अल्प परास, आवेश-अनाश्रित, संतृप्तता, चक्रण व अ-केंद्रीय)" data-subtopic-id="c12_13_7">
+            <span class="box-tag">💪 प्रबल नाभिकीय बल के 5 गुणधर्म (3-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>1. प्रकृति में सबसे प्रबल बल:</strong> नाभिक के भीतर यह विद्युत प्रतिकर्षण बल से लगभग <strong>100 गुना</strong> तथा गुरुत्वाकर्षण से <strong>10³⁸ गुना</strong> प्रबल होता है — तभी प्रोटॉन एक साथ बँधे रहते हैं!</li>
+              <li><strong>2. अत्यंत अल्प परास (Short Range):</strong> केवल <strong>2–3 fm (2–3 × 10⁻¹⁵ m)</strong> तक ही प्रभावी; इससे अधिक दूरी पर तेज़ी से शून्य हो जाता है (व्युत्क्रम-वर्ग नियम का पालन <strong>नहीं</strong> करता)।</li>
+              <li><strong>3. आवेश-अनाश्रित (Charge Independent):</strong> प्रोटॉन–प्रोटॉन (p–p), न्यूट्रॉन–न्यूट्रॉन (n–n) और प्रोटॉन–न्यूट्रॉन (p–n) के बीच नाभिकीय बल <strong>समान</strong> होता है।</li>
+              <li><strong>4. संतृप्तता गुण (Saturation Property):</strong> अल्प परास के कारण कोई न्यूक्लियॉन केवल अपने <strong>निकटतम पड़ोसियों</strong> से ही आकर्षित होता है।</li>
+              <li><strong>5. चक्रण-आश्रित व अ-केंद्रीय (Spin-Dependent &amp; Non-Central):</strong> समांतर चक्रण (Parallel Spin) में बल अधिक प्रबल होता है और यह केवल दोनों कणों को मिलाने वाली रेखा के अनुदिश नहीं होता।</li>
+            </ul>
+            <div class="en-note">Strong nuclear force is the strongest force in nature (~100× Coulomb), very short-ranged (~2–3 fm), charge-independent (F_pp = F_nn = F_pn), saturated, spin-dependent, and non-central.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.8 नाभिकीय स्थितिज ऊर्जा वक्र V(r): r₀ ≈ 0.8 fm पर न्यूनतम व r < 0.8 fm पर प्रतिकर्षी क्रोड" data-subtopic-id="c12_13_8">
+            <span class="box-tag">📉 नाभिकीय स्थितिज ऊर्जा वक्र V(r) — NCERT Figure 13.2 <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip">
+              <div class="v-card"><strong>r &lt; 0.8 fm</strong>प्रबल प्रतिकर्षण!<br>(नाभिक पिचकता नहीं)</div>
+              <div class="v-card"><strong>r₀ ≈ 0.8 fm</strong>V(r) न्यूनतम (~−100 MeV)<br>संतुलन दूरी (F = 0)</div>
+              <div class="v-card"><strong>r &gt; 3 fm</strong>V(r) → 0<br>बल लगभग शून्य</div>
+            </div>
+            <ul>
+              <li><strong>बल–विभव संबंध:</strong> F = −dV/dr ⇒ <strong>r &gt; 0.8 fm</strong> पर ढाल धनात्मक ⇒ <strong>आकर्षण बल (−)</strong>; जबकि <strong>r &lt; 0.8 fm</strong> पर ढाल तीव्र ऋणात्मक ⇒ <strong>प्रबल प्रतिकर्षण (+)</strong> जो नाभिक को ढहने (Collapse) से बचाता है!</li>
+            </ul>
+            <div class="en-note">From F = −dV/dr: the nuclear force is strongly attractive for r &gt; 0.8 fm, zero at the potential minimum r₀ ≈ 0.8 fm, and fiercely repulsive for r &lt; 0.8 fm (preventing nuclear collapse).</div>
+          </div>
+
+          <div class="box" data-subtopic="13.9 संतृप्तता से E_bn का नियत रहना तथा युकावा का π-मेसॉन विनिमय सिद्धांत" data-subtopic-id="c12_13_9">
+            <span class="box-tag">🔬 संतृप्तता से E_bn नियत क्यों? व युकावा सिद्धांत <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>E_bn ≈ 8 MeV नियत क्यों?</strong> यदि प्रत्येक न्यूक्लियॉन अपने अधिकतम <strong>p निकटतम पड़ोसियों</strong> से जुड़ता है, तो कुल बंधन ऊर्जा E_b ≈ (p·k)·A ∝ A ⇒ <strong>E_bn = E_b/A = नियत!</strong></li>
+              <li><strong>युकावा सिद्धांत (1935):</strong> न्यूक्लियॉनों के बीच <strong>π-मेसॉन (Pions: π⁺, π⁻, π⁰)</strong> के लगातार आदान-प्रदान से प्रबल नाभिकीय बल उत्पन्न होता है।</li>
+            </ul>
+            <div class="en-note">Because of short range, each nucleon interacts only with a fixed number p of nearest neighbours, making E_b ∝ A and hence E_bn = E_b/A ≈ constant. Yukawa explained this via π-meson exchange.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 3 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>यदि नाभिकीय बल r &lt; 0.8 fm पर भी आकर्षक होता, तो नाभिक का क्या होता?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> सभी न्यूक्लियॉन एक-दूसरे में सिमटकर एक बिंदु में ढह (Collapse) जाते और नाभिकीय घनत्व अनंत हो जाता!</div>
+              </li>
+              <li>भारी नाभिकों (Z &gt; 82) में न्यूट्रॉनों की संख्या प्रोटॉनों से अधिक (N &gt; Z) क्यों होती है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> कूलॉम प्रतिकर्षण दीर्घ-परास है (सभी प्रोटॉनों के बीच), जबकि नाभिकीय बल अल्प-परास है। अतिरिक्त उदासीन न्यूट्रॉन प्रतिकर्षण बढ़ाए बिना आकर्षण बढ़ाकर नाभिक को स्थायी रखते हैं।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="2"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">💪📉 3D Two-Nucleon Force &amp; V(r) Potential Well Studio</div>
+            <div class="sim-mode-bar" id="p3PairBar">
+              <button class="sim-mode-btn active" onclick="setP3Pair('pn',this)">🔴🔵 p⁺–n⁰</button>
+              <button class="sim-mode-btn" onclick="setP3Pair('pp',this)">🔴🔴 p⁺–p⁺</button>
+              <button class="sim-mode-btn" onclick="setP3Pair('nn',this)">🔵🔵 n⁰–n⁰</button>
+            </div>
+            <canvas id="cP3" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>न्यूक्लियॉन दूरी r: <span id="p3RVal">0.80 fm</span></label><input type="range" id="p3R" min="0.35" max="3.80" step="0.05" value="0.80" oninput="p3Osc=false;drawP3(0)"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn fire" onclick="setP3Dist(0.45)">💥 Repulsive (0.45 fm)</button>
+              <button class="sim-act-btn good" onclick="setP3Dist(0.80)">🎯 Min r₀ (0.80 fm)</button>
+              <button class="sim-act-btn" onclick="setP3Dist(1.40)">🧲 Attract (1.40 fm)</button>
+              <button class="sim-act-btn" id="p3OscBtn" onclick="toggleP3Osc()">▶ Oscillate</button>
+            </div>
+            <div class="sim-badge-row" id="p3Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: RADIOACTIVITY, ALPHA-BETA-GAMMA DECAY & HALF-LIFE ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: रेडियोधर्मिता व अर्ध-आयु">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: रेडियोधर्मिता, α–β–γ क्षय समीकरण, रदरफोर्ड–सॉडी नियम तथा अर्ध-आयु (T₁/₂)</h2>
+        <div class="en-sub">Alpha, Beta⁻, Beta⁺ &amp; Gamma Decay • Rutherford–Soddy Law N = N₀ e^(−λt) • Activity (Bq, Ci) • Half-Life &amp; Mean Life</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board/NEET VVI: N = N₀ e^(−λt) | T₁/₂ = 0.693 / λ | τ = 1.44 T₁/₂</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.10 α-क्षय (A−4, Z−2), β⁻/β⁺-क्षय (न्यूट्रिनो/एंटीन्यूट्रिनो) तथा γ-क्षय समीकरण — 5-Mark" data-subtopic-id="c12_13_10">
+            <span class="box-tag">☢️ α, β व γ क्षय के नियम (बेकुरल 1896 — 5-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>क्षय</th><th>समीकरण / परिवर्तन</th><th>प्रकृति व भेदन क्षमता</th></tr>
+              <tr><td><strong>α-क्षय</strong></td><td>ᴬ_Z X → ᴬ⁻⁴_{Z−2} Y + ⁴₂He + Q</td><td>He²⁺ नाभिक (+2e); सर्वाधिक आयनन, न्यूनतम भेदन (कागज़ रोक दे)</td></tr>
+              <tr><td><strong>β⁻-क्षय</strong></td><td>n → p + e⁻ + ν̄ &nbsp;(Z → Z+1, A नियत)</td><td>तीव्र इलेक्ट्रॉन + <strong>एंटीन्यूट्रिनो (ν̄)</strong>; मध्यम भेदन (Al शीट)</td></tr>
+              <tr><td><strong>β⁺-क्षय</strong></td><td>p → n + e⁺ + ν &nbsp;(Z → Z−1, A नियत)</td><td>पॉज़िट्रॉन + <strong>न्यूट्रिनो (ν)</strong> (केवल नाभिक के भीतर संभव)</td></tr>
+              <tr><td><strong>γ-क्षय</strong></td><td>ᴬ_Z X* → ᴬ_Z X + γ &nbsp;(Z व A दोनों नियत!)</td><td>उच्च-ऊर्जा EM फोटॉन (उदासीन); <strong>सर्वाधिक भेदन</strong> (मोटी Pb दीवार)</td></tr>
+            </table>
+            <div class="tip-pill"><strong>💡 NEET #1 शॉर्टकट (α व β⁻ संख्या):</strong> <strong>n_α = (A₁ − A₂) / 4</strong> तथा <strong>n_β⁻ = 2 n_α − (Z₁ − Z₂)</strong>!</div>
+            <div class="en-note">Alpha decay reduces A by 4 and Z by 2. Beta⁻ turns a neutron into proton + e⁻ + antineutrino (Z+1, same A). Gamma decay releases pure EM photons from an excited nucleus with zero change in A or Z.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.11 रदरफोर्ड–सॉडी का रेडियोधर्मी क्षय नियम (N = N₀e^−λt) व सक्रियता (Bq, Ci) — 5-Mark" data-subtopic-id="c12_13_11">
+            <span class="box-tag">📉 रदरफोर्ड–सॉडी क्षय नियम व सक्रियता (5-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">dN/dt = −λN &nbsp;⇒&nbsp; N(t) = N₀ e^(−λt) &nbsp;&nbsp;|&nbsp;&nbsp; R = |dN/dt| = λN = R₀ e^(−λt)</div>
+            <ul>
+              <li><strong>नियम:</strong> किसी क्षण अविघटित नाभिकों के क्षय की दर उस क्षण उपस्थित अविघटित नाभिकों की संख्या (N) के अनुक्रमानुपाती होती है। (λ = क्षय नियतांक, मात्रक s⁻¹)।</li>
+              <li><strong>सक्रियता के मात्रक:</strong> SI मात्रक <strong>1 बेकुरल (1 Bq) = 1 क्षय/सेकंड</strong>; <strong>1 क्यूरी (1 Ci) = 3.7 × 10¹⁰ Bq</strong>; 1 रदरफोर्ड (Rd) = 10⁶ Bq।</li>
+              <li><strong>महत्वपूर्ण तथ्य:</strong> रेडियोधर्मिता पूर्णतः <strong>नाभिकीय घटना</strong> है — ताप, दाब या रासायनिक संयोग का λ पर कोई प्रभाव नहीं पड़ता!</li>
+            </ul>
+            <div class="en-note">Rutherford–Soddy Law: decay rate is proportional to undecayed nuclei N ⇒ N = N₀ e^(−λt). Activity R = λN is measured in Becquerel (1 Bq = 1 decay/s) and Curie (1 Ci = 3.7 × 10¹⁰ Bq).</div>
+          </div>
+
+          <div class="box" data-subtopic="13.12 अर्ध-आयु (T₁/₂ = 0.693/λ), माध्य आयु (τ = 1/λ) तथा N/N₀ = (1/2)^n शॉर्टकट" data-subtopic-id="c12_13_12">
+            <span class="box-tag">⏳ अर्ध-आयु व माध्य आयु (Board + NEET सुपर शॉर्टकट) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">T₁/₂ = ln(2)/λ = 0.693/λ &nbsp;&nbsp;|&nbsp;&nbsp; τ = 1/λ = 1.443 T₁/₂ &nbsp;&nbsp;|&nbsp;&nbsp; N/N₀ = (1/2)^(t/T₁/₂)</div>
+            <ul>
+              <li><strong>अर्ध-आयु (T₁/₂):</strong> वह समय जिसमें मूल नाभिक घटकर ठीक आधे (N₀/2) रह जाएँ। <strong>n अर्ध-आयु के बाद शेष अंश = (1/2)ⁿ</strong> (विघटित अंश = 1 − (1/2)ⁿ)।</li>
+              <li><strong>माध्य आयु (τ):</strong> वह समय जिसमें नाभिक घटकर <strong>N₀/e ≈ 37%</strong> रह जाते हैं (63% विघटित)।</li>
+              <li><strong>समांतर क्षय (NEET):</strong> यदि कोई नाभिक दो मार्गों λ₁ व λ₂ से क्षय हो, तो <strong>λ_eff = λ₁ + λ₂</strong> और <strong>1/T = 1/T₁ + 1/T₂</strong>!</li>
+            </ul>
+            <div class="en-note">Half-life T₁/₂ = 0.693/λ leaves 50% undecayed; mean life τ = 1/λ = 1.44 T₁/₂ leaves 37% (1/e). After n half-lives, N = N₀ / 2ⁿ.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 4 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>एक रेडियोधर्मी पदार्थ की अर्ध-आयु 10 दिन है। कितने दिनों में इसका 7/8 भाग विघटित हो जाएगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> शेष भाग = 1 − 7/8 = 1/8 = (1/2)³ ⇒ n = 3 अर्ध-आयु ⇒ t = 3 × 10 = <strong>30 दिन</strong>!</div>
+              </li>
+              <li>क्या β⁻-क्षय में उत्सर्जित इलेक्ट्रॉन पहले से नाभिक के भीतर मौजूद रहता है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> <strong>नहीं!</strong> क्षय के क्षण ही एक न्यूट्रॉन प्रोटॉन में बदलकर तुरंत इलेक्ट्रॉन व एंटीन्यूट्रिनो उत्पन्न करता है (n → p + e⁻ + ν̄)।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="3"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">☢️⏳ 3D α–β–γ Magnetic Splitter &amp; Live Half-Life Decay Grid</div>
+            <div class="sim-mode-bar" id="p4ModeBar">
+              <button class="sim-mode-btn active" onclick="setP4Mode('beams',this)">🧲 α / β / γ Field &amp; Shield</button>
+              <button class="sim-mode-btn gold" onclick="setP4Mode('halflife',this)">⏳ 100-Atom Half-Life Grid</button>
+            </div>
+            <canvas id="cP4" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls" id="p4CtrlBeams">
+              <div class="ctrl-row"><label>चुंबकीय क्षेत्र B (⊗ अंदर): <span id="p4BVal">1.0 T</span></label><input type="range" id="p4B" min="0" max="2.0" step="0.2" value="1.0" oninput="document.getElementById('p4BVal').textContent=parseFloat(this.value).toFixed(1)+' T'"></div>
+              <div class="ctrl-row"><label>अवरोधक (Shield):</label>
+                <select id="p4Shield" style="background:var(--sub-bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:3px 7px;font-family:inherit;font-weight:700;">
+                  <option value="none">None (हवा)</option>
+                  <option value="paper">📄 Paper (α रुकेगी!)</option>
+                  <option value="al">🪙 Aluminium (α, β रुकेंगी)</option>
+                  <option value="lead">🧱 Thick Lead (तीनों रुकेंगी)</option>
+                </select>
+              </div>
+            </div>
+            <div class="sim-controls" id="p4CtrlHalf" style="display:none">
+              <div class="ctrl-row"><label>अर्ध-आयु T₁/₂: <span id="p4TVal">3.0 s</span></label><input type="range" id="p4T" min="1.5" max="6.0" step="0.5" value="3.0" oninput="document.getElementById('p4TVal').textContent=parseFloat(this.value).toFixed(1)+' s'"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn fire" id="p4ActBtn" onclick="p4Action()">☢️ Emit Burst!</button>
+              <button class="sim-act-btn" onclick="resetP4()">🔄 Reset</button>
+            </div>
+            <div class="sim-badge-row" id="p4Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: NUCLEAR FISSION, CHAIN REACTION & NUCLEAR REACTOR ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: विखंडन व नाभिकीय रिएक्टर">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: नाभिकीय विखंडन (²³⁵U), श्रृंखला अभिक्रिया (k) तथा नाभिकीय रिएक्टर की संरचना</h2>
+        <div class="en-sub">Nuclear Fission (~200 MeV) • Thermal Neutrons • Reproduction Factor k &amp; Critical Mass • Nuclear Reactor (5-Mark #1 VVI!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board #1 VVI: ²³⁵U + n → Ba + Kr + 3n + 200 MeV | मंदक: D₂O | नियंत्रक: Cd/B</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.13 नाभिकीय विखंडन (²³⁵U + n → Ba + Kr + 3n + 200 MeV), Q-मान व तापीय न्यूट्रॉन" data-subtopic-id="c12_13_13">
+            <span class="box-tag">💥 नाभिकीय विखंडन (हॉन व स्ट्रासमैन 1938) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">¹₀n (तापीय) + ²³⁵₉₂U → [²³⁶₉₂U]* → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n + ~200 MeV</div>
+            <ul>
+              <li><strong>ऊर्जा का कारण:</strong> ²³⁵U की E_bn ≈ 7.6 MeV से उत्पादों (Ba, Kr) की E_bn ≈ 8.5 MeV होने पर प्रति न्यूक्लियॉन <strong>~0.85 MeV</strong> वृद्धि ⇒ 235 × 0.85 ≈ <strong>200 MeV</strong> ऊर्जा मुक्त (Δm ≈ 0.215 u)!</li>
+              <li><strong>तापीय न्यूट्रॉन (Thermal Neutrons):</strong> ²³⁵U के विखंडन के लिए <strong>धीमे न्यूट्रॉन (~0.025 eV)</strong> आवश्यक हैं (तेज़ न्यूट्रॉन बिना पकड़े निकल जाते हैं)।</li>
+              <li><strong>1 kg ²³⁵U से ऊर्जा:</strong> ≈ <strong>8.2 × 10¹³ J</strong> (जो लगभग 2500 टन कोयला जलाने के बराबर है!)।</li>
+            </ul>
+            <div class="en-note">When a slow thermal neutron (~0.025 eV) hits ²³⁵U, it splits into mid-mass fragments (Ba-141, Kr-92) + 2–3 fast neutrons + ~200 MeV (0.85 MeV per nucleon).</div>
+          </div>
+
+          <div class="box" data-subtopic="13.14 श्रृंखला अभिक्रिया, पुनरुत्पादन गुणांक (k < 1, k = 1, k > 1) तथा क्रांतिक द्रव्यमान" data-subtopic-id="c12_13_14">
+            <span class="box-tag">⛓️ श्रृंखला अभिक्रिया व पुनरुत्पादन गुणांक (k) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="visual-strip">
+              <div class="v-card"><strong>k &lt; 1 (अवक्रांतिक)</strong>अभिक्रिया धीरे-धीरे<br>बुझ जाती है</div>
+              <div class="v-card"><strong>k = 1 (क्रांतिक ✅)</strong>स्थायी नियंत्रित शक्ति<br>(नाभिकीय रिएक्टर!)</div>
+              <div class="v-card"><strong>k &gt; 1 (अतिक्रांतिक ⚠️)</strong>घातीय विस्फोट!<br>(परमाणु बम)</div>
+            </div>
+            <ul>
+              <li><strong>पुनरुत्पादन गुणांक (k):</strong> किसी पीढ़ी में उत्पन्न न्यूट्रॉनों तथा पिछली पीढ़ी में प्रयुक्त न्यूट्रॉनों का अनुपात। एक विखंडन में औसतन <strong>2.5 न्यूट्रॉन</strong> निकलते हैं।</li>
+              <li><strong>क्रांतिक द्रव्यमान (Critical Mass):</strong> सतत श्रृंखला अभिक्रिया (k = 1) बनाए रखने के लिए विखंडनीय ईंधन का आवश्यक न्यूनतम द्रव्यमान।</li>
+            </ul>
+            <div class="en-note">Reproduction factor k controls the chain reaction: k &lt; 1 dies out, k = 1 runs a steady nuclear power reactor, and k &gt; 1 causes an uncontrolled explosion.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.15 नाभिकीय रिएक्टर के 5 प्रमुख भाग (ईंधन, मंदक D₂O, नियंत्रक छड़ें Cd/B, शीतलक, परिरक्षक) — 5-Mark" data-subtopic-id="c12_13_15">
+            <span class="box-tag">🏭 नाभिकीय रिएक्टर के 5 भाग (5-Mark #1 Bihar Board!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>भाग</th><th>उपयोग किया गया पदार्थ</th><th>मुख्य कार्य</th></tr>
+              <tr><td><strong>1. ईंधन (Fuel)</strong></td><td>समृद्ध ²³⁵U, ²³⁹Pu, ²³³U</td><td>विखंडन द्वारा ऊष्मीय ऊर्जा उत्पन्न करना</td></tr>
+              <tr><td><strong>2. मंदक (Moderator)</strong></td><td><strong>भारी जल (D₂O)</strong>, ग्रेफाइट, BeO</td><td>तेज़ न्यूट्रॉनों (~2 MeV) को धीमा (तापीय ~0.025 eV) करना</td></tr>
+              <tr><td><strong>3. नियंत्रक छड़ें</strong></td><td><strong>कैडमियम (Cd)</strong> या <strong>बोरॉन (B)</strong></td><td>अतिरिक्त न्यूट्रॉन अवशोषित कर <strong>k = 1</strong> बनाए रखना</td></tr>
+              <tr><td><strong>4. शीतलक (Coolant)</strong></td><td>जल, द्रव सोडियम (Na), CO₂</td><td>क्रोड से ऊष्मा निकालकर भाप बनाकर टरबाइन चलाना</td></tr>
+              <tr><td><strong>5. परिरक्षक (Shield)</strong></td><td>मोटी कंक्रीट व सीसा (Pb) दीवार</td><td>घातक γ-किरणों व न्यूट्रॉनों से कर्मचारियों की रक्षा</td></tr>
+            </table>
+            <div class="en-note">5 key parts of a nuclear reactor: Fuel (²³⁵U), Moderator (D₂O / Graphite slows fast neutrons), Control Rods (Cd/B absorb excess neutrons to keep k=1), Coolant (water/liquid Na), and Concrete/Lead Shielding.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 5 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>नाभिकीय रिएक्टर में <strong>मंदक (Moderator)</strong> और <strong>नियंत्रक छड़ों (Control Rods)</strong> के कार्यों में क्या अंतर है?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> <strong>मंदक (D₂O/ग्रेफाइट)</strong> तेज़ न्यूट्रॉनों को धीमा (तापीय) करता है (अवशोषित नहीं करता); जबकि <strong>नियंत्रक छड़ें (Cd/B)</strong> अतिरिक्त न्यूट्रॉनों को अवशोषित कर k = 1 रखती हैं।</div>
+              </li>
+              <li>प्राकृतिक यूरेनियम में ²³⁸U (99.3%) होता है, फिर भी रिएक्टर में ²³⁵U (0.7%) समृद्ध ईंधन क्यों उपयोग करते हैं?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> क्योंकि केवल <strong>²³⁵U</strong> ही धीमे (तापीय) न्यूट्रॉनों से आसानी से विखंडित होता है, जबकि ²³⁸U केवल अति-तीव्र न्यूट्रॉन से टूटता है या न्यूट्रॉन सोखकर ²³⁹Pu बना लेता है।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="4"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">🏭☢️ 3D Controlled Nuclear Reactor &amp; Chain Reaction Lab</div>
+            <div class="sim-mode-bar">
+              <button class="sim-mode-btn good active" id="p5ModBtn" onclick="toggleP5Mod()">💧 Moderator D₂O: ON</button>
+              <button class="sim-mode-btn" onclick="setP5Preset('steady')">⚖️ Steady k=1</button>
+              <button class="sim-mode-btn danger" onclick="setP5Preset('super')">🚨 Super k&gt;1</button>
+              <button class="sim-mode-btn" onclick="setP5Preset('scram')">🛑 SCRAM Stop</button>
+            </div>
+            <canvas id="cP5" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>🛡️ कैडमियम (Cd) छड़ें अंदर: <span id="p5RodVal">55%</span></label><input type="range" id="p5Rod" min="0" max="100" step="5" value="55" oninput="document.getElementById('p5RodVal').textContent=this.value+'%'"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn fire" onclick="fireP5Neutron()">🚀 Fire Thermal Neutron!</button>
+              <button class="sim-act-btn" onclick="resetP5()">🔄 Refuel ²³⁵U Core</button>
+            </div>
+            <div class="sim-badge-row" id="p5Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: NUCLEAR FUSION, SUN p-p CYCLE & FISSION vs FUSION ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: संलयन, सूर्य व तुलना">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: नाभिकीय संलयन, सूर्य में प्रोटॉन–प्रोटॉन चक्र (26.7 MeV) तथा विखंडन बनाम संलयन</h2>
+        <div class="en-sub">Thermonuclear Fusion (T ~ 10⁷ K) • Sun's Proton–Proton Cycle (4 ¹H → ⁴He + 26.7 MeV) • Fission vs Fusion (4-Mark VVI)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board VVI: 4 ¹H → ⁴He + 2e⁺ + 2ν + 26.7 MeV | प्रति न्यूक्लियॉन संलयन &gt; विखंडन!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="13.16 नाभिकीय संलयन व ताप-नाभिकीय अभिक्रिया (T ~ 10⁷–10⁸ K कूलॉम प्राचीर पार करने हेतु)" data-subtopic-id="c12_13_16">
+            <span class="box-tag">🔥 नाभिकीय संलयन (Thermonuclear Fusion) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">²₁H (ड्यूटीरियम) + ³₁H (ट्राइटियम) → ⁴₂He + ¹₀n + 17.6 MeV</div>
+            <ul>
+              <li><strong>परिभाषा:</strong> जब दो अत्यंत हल्के धनावेशित नाभिक मिलकर एक अपेक्षाकृत भारी व अधिक स्थायी नाभिक बनाते हैं, तो द्रव्यमान क्षति के कारण विशाल ऊर्जा मुक्त होती है।</li>
+              <li><strong>अत्यधिक ताप (10⁷–10⁸ K) क्यों?</strong> दोनों धनावेशित नाभिकों के बीच प्रबल <strong>विद्युत कूलॉम प्रतिकर्षण प्राचीर (~400 keV)</strong> को पार कर नाभिकीय बल की परास (~2 fm) में आने हेतु उच्च गतिज ऊर्जा चाहिए — इसलिए इसे <strong>ताप-नाभिकीय अभिक्रिया</strong> कहते हैं!</li>
+              <li><strong>नियंत्रित संलयन (Tokamak / ITER):</strong> इतने उच्च ताप पर पदार्थ <strong>प्लाज्मा</strong> अवस्था में होता है, जिसे किसी बर्तन में नहीं बल्कि प्रबल <strong>चुंबकीय बोतल (Magnetic Confinement)</strong> में रखा जाता है।</li>
+            </ul>
+            <div class="en-note">Nuclear fusion requires extreme temperatures (~10⁷–10⁸ K) so positively charged light nuclei have enough thermal kinetic energy to overcome the Coulomb barrier and reach nuclear-force range.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.17 सूर्य व तारों की ऊर्जा: प्रोटॉन–प्रोटॉन (p–p) चक्र (4 ¹H → ⁴He + 2e⁺ + 2ν + 26.7 MeV)" data-subtopic-id="c12_13_17">
+            <span class="box-tag">☀️ सूर्य की ऊर्जा — प्रोटॉन–प्रोटॉन (p–p) चक्र (Hans Bethe) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="formula">4 ¹₁H + 2e⁻ → ⁴₂He + 2ν + 6γ + 26.7 MeV</div>
+            <ul>
+              <li><strong>सूर्य के क्रोड का ताप:</strong> ≈ <strong>1.5 × 10⁷ K</strong>। यहाँ 4 प्रोटॉन चरणबद्ध p–p चक्र से 1 हीलियम नाभिक बनाते हैं और <strong>26.7 MeV</strong> (≈ 6.67 MeV प्रति न्यूक्लियॉन!) ऊर्जा देते हैं।</li>
+              <li><strong>सूर्य की आयु:</strong> सूर्य प्रति सेकंड लगभग <strong>40 लाख टन</strong> द्रव्यमान को ऊर्जा में बदल रहा है, फिर भी उसमें ~<strong>5 अरब वर्ष</strong> तक पर्याप्त हाइड्रोजन बचा है!</li>
+              <li><strong>लाल दानव (Red Giant):</strong> हाइड्रोजन समाप्त होने पर क्रोड सिकुड़कर 10⁸ K पर पहुँचता है और हीलियम संलयित होकर कार्बन (3 ⁴He → ¹²C) बनाता है।</li>
+            </ul>
+            <div class="en-note">In the Sun's core (~1.5 × 10⁷ K), the proton–proton cycle fuses 4 protons into one ⁴He nucleus releasing 26.7 MeV (~6.7 MeV per nucleon) — powering the Sun for another ~5 billion years.</div>
+          </div>
+
+          <div class="box" data-subtopic="13.18 नाभिकीय विखंडन बनाम नाभिकीय संलयन (5 प्रमुख अंतर) — 4-Mark VVI" data-subtopic-id="c12_13_18">
+            <span class="box-tag">🆚 नाभिकीय विखंडन बनाम संलयन (4-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="cmp-table">
+              <tr><th>आधार</th><th>नाभिकीय विखंडन (Fission)</th><th>नाभिकीय संलयन (Fusion)</th></tr>
+              <tr><td><strong>प्रक्रिया</strong></td><td>भारी नाभिक (²³⁵U) दो भागों में टूटता है</td><td>दो हल्के नाभिक (²H, ³H) जुड़ते हैं</td></tr>
+              <tr><td><strong>आवश्यक ताप</strong></td><td>सामान्य ताप पर संभव (तापीय न्यूट्रॉन)</td><td>अति-उच्च ताप (~10⁷–10⁸ K) अनिवार्य</td></tr>
+              <tr><td><strong>प्रति घटना ऊर्जा</strong></td><td>अधिक (~200 MeV प्रति विखंडन)</td><td>कम (~17.6 या 26.7 MeV प्रति घटना)</td></tr>
+              <tr><td><strong>प्रति न्यूक्लियॉन / प्रति kg ऊर्जा</strong></td><td>कम (~0.85 MeV/न्यूक्लियॉन)</td><td><strong>अत्यधिक (~4.4–6.7 MeV/न्यूक्लियॉन — 5–7× अधिक!)</strong></td></tr>
+              <tr><td><strong>रेडियोधर्मी कचरा</strong></td><td>हानिकारक रेडियोधर्मी अपशिष्ट बनता है</td><td>स्वच्छ ऊर्जा (प्रदूषण-मुक्त, असीमित ईंधन)</td></tr>
+            </table>
+            <div class="en-note">Fission releases more energy per event (~200 MeV vs ~26.7 MeV), but Fusion releases 5–7× MORE energy per unit mass (per nucleon) with clean, non-radioactive byproducts!</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📝 Class 6 Homework (उत्तर देखने के लिए 👁️ दबाएँ):</strong>
+            <ol>
+              <li>समान द्रव्यमान (1 kg) के यूरेनियम विखंडन और हाइड्रोजन संलयन में किससे अधिक ऊर्जा मिलेगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> <strong>1 kg हाइड्रोजन संलयन</strong> से लगभग <strong>7 से 8 गुना अधिक</strong> ऊर्जा मिलती है (क्योंकि संलयन में प्रति न्यूक्लियॉन ऊर्जा 6.7 MeV बनाम विखंडन में 0.85 MeV होती है)!</div>
+              </li>
+              <li>क्या सामान्य प्रयोगशाला में कमरे के ताप पर नाभिकीय संलयन कराया जा सकता है? क्यों?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box"><strong>उत्तर:</strong> नहीं, क्योंकि कमरे के ताप पर हल्के नाभिकों में कूलॉम प्रतिकर्षण प्राचीर पार करने के लिए पर्याप्त गतिज ऊर्जा नहीं होती (~10⁷ K आवश्यक है)।</div>
+              </li>
+            </ol>
+          </div>
+          <div class="visual-notes-bar" data-slide-idx="5"></div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-title">☀️🔥 3D Sun Core Fusion &amp; Coulomb Barrier Studio</div>
+            <div class="sim-mode-bar" id="p6ModeBar">
+              <button class="sim-mode-btn gold active" onclick="setP6Mode('dt',this)">🔥 D + T Fusion (17.6 MeV)</button>
+              <button class="sim-mode-btn" onclick="setP6Mode('pp',this)">☀️ Sun 4 ¹H → ⁴He (26.7 MeV)</button>
+            </div>
+            <canvas id="cP6" class="sim-canvas" height="275"></canvas>
+            <div class="sim-controls">
+              <div class="ctrl-row"><label>क्रोड तापमान T: <span id="p6TVal">2.0 × 10⁷ K</span></label><input type="range" id="p6T" min="0.2" max="10.0" step="0.2" value="2.0" oninput="updateP6Labels()"></div>
+            </div>
+            <div class="sim-ctrl-strip">
+              <button class="sim-act-btn fire" onclick="triggerP6Fusion()">🔥 Collide &amp; Test Fusion!</button>
+              <button class="sim-act-btn" onclick="setP6Temp(0.4)">❄️ Low Temp (Bounce)</button>
+              <button class="sim-act-btn good" onclick="setP6Temp(5.0)">☀️ Sun Temp (Fuse!)</button>
+            </div>
+            <div class="sim-badge-row" id="p6Readout"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ONE-PAGE QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: One-Page Quick Revision — नाभिक (Nuclei) मास्टर शीट</h2>
+        <div class="en-sub">Complete Formulas • Golden Constants • 6 Board/NEET Traps • Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="openFormulaSheetModal()">📄 Print Formula Sheet</button>
+        <button class="tbtn" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 7 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card">
+          <h3>📐 संपूर्ण फॉर्मूला मैट्रिक्स</h3>
+          <ul style="font-size:0.86rem;line-height:1.58;">
+            <li><strong>त्रिज्या:</strong> R = R₀ A^(1/3) &nbsp;(R₀ = 1.2 fm)</li>
+            <li><strong>घनत्व:</strong> ρ = 3m/(4πR₀³) ≈ <strong>2.3 × 10¹⁷ kg/m³</strong> (नियत!)</li>
+            <li><strong>1 u तुल्यता:</strong> 1 u = 1.66 × 10⁻²⁷ kg ≡ <strong>931.5 MeV/c²</strong></li>
+            <li><strong>द्रव्यमान क्षति:</strong> Δm = [Zm_p + (A−Z)m_n] − M</li>
+            <li><strong>बंधन ऊर्जा:</strong> E_b = Δm × 931.5 MeV; E_bn = E_b / A</li>
+            <li><strong>Q-मान:</strong> Q = (m_R − m_P)c² = ΣE_b(P) − ΣE_b(R)</li>
+            <li><strong>क्षय नियम:</strong> N = N₀ e^(−λt); R = λN</li>
+            <li><strong>अर्ध-आयु / माध्य आयु:</strong> T₁/₂ = 0.693/λ; τ = 1/λ = 1.44 T₁/₂</li>
+            <li><strong>α, β⁻ संख्या:</strong> n_α = ΔA/4; n_β = 2n_α − ΔZ</li>
+          </ul>
+        </div>
+
+        <div class="rev-card amber">
+          <h3>⚠️ 6 Golden Board &amp; NEET Traps</h3>
+          <ul style="font-size:0.86rem;line-height:1.58;">
+            <li><strong>Trap 1 (घनत्व अनुपात):</strong> ²⁷Al व ¹²⁵Te की त्रिज्या 3:5 है, पर <strong>घनत्व अनुपात सदैव 1:1</strong> होता है!</li>
+            <li><strong>Trap 2 (स्थायित्व):</strong> सर्वाधिक स्थायी नाभिक <strong>⁵⁶Fe (E_bn = 8.75 MeV)</strong> है — ²³⁸U नहीं!</li>
+            <li><strong>Trap 3 (r &lt; 0.8 fm):</strong> 0.8 fm से कम दूरी पर नाभिकीय बल <strong>प्रतिकर्षी</strong> हो जाता है, आकर्षक नहीं!</li>
+            <li><strong>Trap 4 (मंदक vs नियंत्रक):</strong> <strong>D₂O / ग्रेफाइट = मंदक</strong> (धीमा करे); <strong>Cd / B = नियंत्रक</strong> (अवशोषित करे)!</li>
+            <li><strong>Trap 5 (ऊर्जा तुलना):</strong> प्रति घटना <strong>विखंडन (200 MeV) &gt; संलयन</strong>, पर प्रति kg <strong>संलयन &gt;&gt; विखंडन</strong>!</li>
+            <li><strong>Trap 6 (γ-क्षय):</strong> γ-किरण उत्सर्जन से <strong>Z और A दोनों में शून्य परिवर्तन</strong> होता है।</li>
+          </ul>
+        </div>
+
+        <div class="rev-card purple">
+          <h3>⚡ रैपिड-फ़ायर बोर्ड वाइवा (1-Liners)</h3>
+          <ul style="font-size:0.86rem;line-height:1.58;">
+            <li><strong>न्यूट्रॉन के खोजकर्ता?</strong> — जेम्स चैडविक (1932)।</li>
+            <li><strong>1 क्यूरी (1 Ci) = ?</strong> — 3.7 × 10¹⁰ Bq।</li>
+            <li><strong>सक्रियता का SI मात्रक?</strong> — बेकुरल (Bq = 1 क्षय/s)।</li>
+            <li><strong>नाभिकीय बल का परास?</strong> — 2 से 3 fm (अल्प-परास)।</li>
+            <li><strong>रिएक्टर में k का मान?</strong> — ठीक k = 1 (क्रांतिक)।</li>
+            <li><strong>सूर्य की ऊर्जा का कारण?</strong> — नाभिकीय संलयन (p–p चक्र, 26.7 MeV)।</li>
+            <li><strong>β⁻ के साथ कौन-सा कण निकलता है?</strong> — एंटीन्यूट्रिनो (ν̄, ऊर्जा-संवेग संरक्षण हेतु)।</li>
+            <li><strong>परमाणु बनाम नाभिक आकार?</strong> — 10⁻¹⁰ m बनाम 10⁻¹⁵ m (10⁵ गुना छोटा)।</li>
+          </ul>
+        </div>
+      </div>
+      <div class="visual-notes-bar" data-slide-idx="6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT + NEET NUMERICALS + 3D SOLVER LAB ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals + Solver Lab">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: 6 हल किए गए NCERT + NEET Numericals तथा 3D α/β-Chain &amp; Half-Life Solver</h2>
+        <div class="en-sub">Radius &amp; Density Ratios • Mass Defect &amp; E_bn • D–T Q-Value • U-238 → Pb-206 α/β Count • Half-Life • 100 MW Reactor</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल</button>
+        <button class="tbtn" onclick="toggleAllQa(this,false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 8 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="neet-lab-card">
+        <div>
+          <div class="sim-title" style="margin-bottom:6px;">🧮 3D α/β Decay Chain, Radius Ratio &amp; Reactor Power Lab</div>
+          <div class="sim-mode-bar" id="p8ModeBar">
+            <button class="sim-mode-btn active" onclick="setP8Mode('chain',this)">☢️ α/β Chain</button>
+            <button class="sim-mode-btn" onclick="setP8Mode('radius',this)">📏 R₁/R₂ Ratio</button>
+            <button class="sim-mode-btn gold" onclick="setP8Mode('reactor',this)">🏭 MW Reactor</button>
+          </div>
+          <div id="p8CtrlChain">
+            <div class="ctrl-row"><label>जनक A₁: <span id="p8A1Val">238</span> | Z₁: <span id="p8Z1Val">92</span></label><input type="range" id="p8A1" min="210" max="238" step="4" value="238" oninput="drawP8()"></div>
+            <div class="ctrl-row"><label>पुत्री A₂: <span id="p8A2Val">206</span> | Z₂: <span id="p8Z2Val">82</span></label><input type="range" id="p8Z2" min="78" max="90" step="1" value="82" oninput="drawP8()"></div>
+          </div>
+          <div id="p8CtrlRadius" style="display:none">
+            <div class="ctrl-row"><label>A₁: <span id="p8RA1Val">27</span></label><input type="range" id="p8RA1" min="1" max="216" step="1" value="27" oninput="drawP8()"></div>
+            <div class="ctrl-row"><label>A₂: <span id="p8RA2Val">125</span></label><input type="range" id="p8RA2" min="1" max="216" step="1" value="125" oninput="drawP8()"></div>
+          </div>
+          <div id="p8CtrlReactor" style="display:none">
+            <div class="ctrl-row"><label>रिएक्टर शक्ति P: <span id="p8PVal">100 MW</span></label><input type="range" id="p8P" min="10" max="1000" step="10" value="100" oninput="drawP8()"></div>
+          </div>
+          <div class="sim-badge-row" id="p8Readout"></div>
+        </div>
+        <canvas id="cP8" class="sim-canvas" height="190"></canvas>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>1. [NCERT Ex 13.1 / Board VVI]</strong> ²⁷₁₃Al तथा ¹²⁵₅₂Te नाभिकों की त्रिज्याओं का अनुपात ज्ञात कीजिए। यदि Al की त्रिज्या 3.6 fm हो, तो Te की त्रिज्या व दोनों के घनत्व का अनुपात क्या होगा?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>सूत्र:</strong> R = R₀ A^(1/3) ⇒ R_Te / R_Al = (125 / 27)^(1/3) = <strong>5 / 3</strong><br>
+            ⇒ R_Te = (5/3) × 3.6 = <strong>6.0 fm</strong>।<br>
+            तथा चूँकि ρ = 3m/(4πR₀³) जो A से स्वतंत्र है, अतः <strong>ρ_Al : ρ_Te = 1 : 1</strong>!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>2. [NCERT Ex 13.3 / Board 5-Mark]</strong> ऑक्सीजन (¹⁶₈O) नाभिक का द्रव्यमान 15.994915 u है। इसकी द्रव्यमान क्षति, कुल बंधन ऊर्जा व प्रति न्यूक्लियॉन बंधन ऊर्जा ज्ञात कीजिए। (m_p = 1.007825 u, m_n = 1.008665 u)</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            यहाँ Z = 8, N = 16 − 8 = 8।<br>
+            8 m_p + 8 m_n = 8(1.007825 + 1.008665) = 8 × 2.01649 = <strong>16.13192 u</strong><br>
+            Δm = 16.13192 − 15.994915 = <strong>0.137005 u</strong><br>
+            E_b = 0.137005 × 931.5 = <strong>127.62 MeV</strong><br>
+            E_bn = 127.62 / 16 = <strong>7.98 MeV / न्यूक्लियॉन</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>3. [NEET #1 Classic]</strong> रेडियोधर्मी श्रृंखला में ²³⁸₉₂U विघटित होकर स्थायी ²⁰⁶₈₂Pb में बदलता है। इस प्रक्रिया में कुल कितने α-कण तथा कितने β⁻-कण उत्सर्जित होंगे?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>α-कणों की संख्या:</strong> n_α = (A₁ − A₂) / 4 = (238 − 206) / 4 = 32 / 4 = <strong>8 α-कण</strong><br>
+            8 α निकलने पर Z होता = 92 − 16 = 76; पर अंतिम Z = 82 है।<br>
+            <strong>β⁻-कणों की संख्या:</strong> n_β = 82 − 76 = <strong>6 β⁻-कण</strong>!<br>
+            (सत्यापन: 92 − 2(8) + 6 = 82 ✅)
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>4. [NCERT Ex 13.7 / NEET]</strong> एक रेडियोधर्मी समस्थानिक की अर्ध-आयु T वर्ष है। कितने समय में इसकी सक्रियता मूल मान की (a) 3.125% तथा (b) 1/16 भाग रह जाएगी?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            (a) R/R₀ = 3.125 / 100 = 1 / 32 = (1/2)⁵ ⇒ <strong>t = 5 T वर्ष</strong>।<br>
+            (b) R/R₀ = 1 / 16 = (1/2)⁴ ⇒ <strong>t = 4 T वर्ष</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>5. [NCERT Ex 13.10 / Board VVI]</strong> D–T संलयन (²₁H + ³₁H → ⁴₂He + ¹₀n) में मुक्त ऊर्जा Q ज्ञात कीजिए। दिया है: m(²H)=2.014102 u, m(³H)=3.016049 u, m(⁴He)=4.002603 u, m_n=1.008665 u।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            अभिकारक द्रव्यमान = 2.014102 + 3.016049 = <strong>5.030151 u</strong><br>
+            उत्पाद द्रव्यमान = 4.002603 + 1.008665 = <strong>5.011268 u</strong><br>
+            Δm = 5.030151 − 5.011268 = <strong>0.018883 u</strong><br>
+            Q = 0.018883 × 931.5 = <strong>17.59 MeV</strong> (ऊष्माक्षेपी)!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>6. [NEET / Bihar Board VVI]</strong> 100 MW शक्ति उत्पन्न करने वाले एक नाभिकीय रिएक्टर में प्रति सेकंड कितने ²³⁵U नाभिक विखंडित होते हैं? (प्रति विखंडन ऊर्जा = 200 MeV)</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            P = 100 × 10⁶ = 10⁸ J/s<br>
+            1 विखंडन ऊर्जा E = 200 × 10⁶ × 1.6 × 10⁻¹⁹ = <strong>3.2 × 10⁻¹¹ J</strong><br>
+            विखंडन दर (N/t) = P / E = 10⁸ / (3.2 × 10⁻¹¹) = <strong>3.125 × 10¹⁸ विखंडन/सेकंड</strong>!
+          </div>
+        </div>
+      </div>
+      <div class="visual-notes-bar" data-slide-idx="7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: BOARD 5-MARK PROOFS & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: Board 5-Mark & Viva">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: Bihar Board 5-Mark महत्वपूर्ण निगमन (Derivations) व Viva Q&amp;A</h2>
+        <div class="en-sub">Binding Energy Curve 5-Mark • Nuclear Reactor 5-Mark • Rutherford–Soddy Decay Law • Nuclear Force • Constant Density Proof</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="tbtn" onclick="toggleAllQa(this,true)">👁️ सभी हल</button>
+        <button class="tbtn" onclick="toggleAllQa(this,false)">🙈 छिपाएं</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 9 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q1. [Bihar Board 5-Mark #1 VVI]</strong> प्रति न्यूक्लियॉन बंधन ऊर्जा (E_bn) तथा द्रव्यमान संख्या (A) के बीच ग्राफ खींचिए और इसकी सहायता से नाभिकीय विखंडन व संलयन में ऊर्जा उत्सर्जन की व्याख्या कीजिए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>उत्तर संरचना (5/5 अंक चेकलिस्ट):</strong><br>
+            1. स्वच्छ ग्राफ: X-अक्ष पर A (0–240), Y-अक्ष पर E_bn (0–10 MeV); ⁴He (7.07), ¹²C, ¹⁶O शिखर, <strong>⁵⁶Fe (8.75 MeV अधिकतम)</strong> व ²³⁸U (7.6 MeV) चिह्नित करें।<br>
+            2. <strong>30 &lt; A &lt; 170:</strong> लगभग नियत (~8 MeV) — नाभिकीय बल की संतृप्तता।<br>
+            3. <strong>विखंडन (A &gt; 170):</strong> भारी नाभिक टूटकर दो मध्यम स्थायी नाभिक बनाता है ⇒ E_bn बढ़ती है (7.6 → 8.5 MeV) ⇒ ΔE ≈ 200 MeV मुक्त!<br>
+            4. <strong>संलयन (A &lt; 20):</strong> दो हल्के नाभिक जुड़कर अधिक E_bn वाला नाभिक बनाते हैं ⇒ भारी ऊर्जा मुक्त!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q2. [Bihar Board 5-Mark VVI]</strong> नाभिकीय रिएक्टर क्या है? इसके सिद्धांत, नामांकित संरचना तथा 5 प्रमुख अवयवों (ईंधन, मंदक, नियंत्रक छड़ें, शीतलक, परिरक्षक) के कार्य लिखिए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>सिद्धांत:</strong> नियंत्रित श्रृंखला नाभिकीय विखंडन अभिक्रिया (पुनरुत्पादन गुणांक <strong>k = 1</strong>)।<br>
+            <strong>5 अवयव:</strong> (1) <strong>ईंधन:</strong> ²³⁵U/²³⁹Pu; (2) <strong>मंदक:</strong> D₂O/ग्रेफाइट (तेज़ न्यूट्रॉनों को धीमा करना); (3) <strong>नियंत्रक छड़ें:</strong> Cd/B (अतिरिक्त न्यूट्रॉन अवशोषित करना); (4) <strong>शीतलक:</strong> जल/द्रव Na (ऊष्मा बाहर ले जाकर भाप बनाना); (5) <strong>परिरक्षक:</strong> मोटी कंक्रीट व Pb दीवार (विकिरण सुरक्षा)।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q3. [Bihar Board 5-Mark VVI]</strong> रेडियोधर्मी क्षय का रदरफोर्ड–सॉडी नियम लिखकर N = N₀ e^(−λt) सिद्ध कीजिए तथा अर्ध-आयु (T₁/₂) व क्षय नियतांक (λ) में संबंध निकालिए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>नियम:</strong> dN/dt = −λN ⇒ dN/N = −λ dt<br>
+            समाकलन करने पर: ln(N) = −λt + C। t = 0 पर N = N₀ रखने पर C = ln(N₀)<br>
+            ⇒ ln(N/N₀) = −λt ⇒ <strong>N = N₀ e^(−λt)</strong>।<br>
+            <strong>अर्ध-आयु:</strong> t = T₁/₂ पर N = N₀/2 रखने पर: 1/2 = e^(−λT₁/₂) ⇒ e^(λT₁/₂) = 2 ⇒ <strong>T₁/₂ = ln(2)/λ = 0.693/λ</strong>।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q4. [3-Mark Most VVI]</strong> सिद्ध कीजिए कि सभी नाभिकों का घनत्व द्रव्यमान संख्या A से स्वतंत्र लगभग नियत होता है।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            नाभिक की त्रिज्या R = R₀ A^(1/3) ⇒ आयतन V = (4/3)πR³ = (4/3)πR₀³ A।<br>
+            यदि एक न्यूक्लियॉन का औसत द्रव्यमान m हो, तो नाभिक का द्रव्यमान M = A·m।<br>
+            घनत्व ρ = M / V = (A·m) / [(4/3)πR₀³ A] = <strong>3m / (4πR₀³)</strong>।<br>
+            चूँकि इसमें A नहीं है, अतः ρ ≈ <strong>2.3 × 10¹⁷ kg/m³</strong> सभी तत्वों के लिए नियत है!
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q5. [Board 3-Mark / Viva]</strong> प्रबल नाभिकीय बल क्या है? इसके कोई 4 प्रमुख गुणधर्म लिखिए तथा V(r) ग्राफ में r₀ = 0.8 fm का महत्व बताइए।</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            नाभिक के भीतर प्रोटॉनों व न्यूट्रॉनों को बाँधे रखने वाला प्रबल बल।<br>
+            <strong>4 गुण:</strong> (1) सबसे प्रबल (~100× विद्युत बल), (2) अल्प-परास (~2–3 fm), (3) आवेश-अनाश्रित (F_pp = F_nn = F_pn), (4) संतृप्तता व चक्रण-आश्रित।<br>
+            <strong>r₀ ≈ 0.8 fm महत्व:</strong> इस पर V(r) न्यूनतम होता है; r &gt; 0.8 fm पर आकर्षण व r &lt; 0.8 fm पर तीव्र प्रतिकर्षण होकर नाभिक को ढहने से बचाता है।
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q"><strong>Q6. [Viva / 3-Mark]</strong> β⁻-क्षय में पॉली ने न्यूट्रिनो/एंटीन्यूट्रिनो की परिकल्पना क्यों की थी? तथा भारी जल (D₂O) सामान्य जल की तुलना में बेहतर मंदक क्यों है?</div>
+          <button class="sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          <div class="qa-sol">
+            <strong>1. एंटीन्यूट्रिनो:</strong> β⁻-कणों का ऊर्जा स्पेक्ट्रम सतत पाया गया और कोणीय संवेग भी असंतुलित था। <strong>ऊर्जा, रेखीय संवेग व चक्रण (1/2) संरक्षण</strong> की रक्षा हेतु पॉली (1930) ने द्रव्यमानहीन-उदासीन कण ν̄ प्रस्तावित किया।<br>
+            <strong>2. भारी जल (D₂O):</strong> ड्यूटीरियम न्यूट्रॉन को धीमा तो प्रभावी ढंग से करता है, पर सामान्य हाइड्रोजन की तरह न्यूट्रॉन को <strong>अवशोषित बहुत कम</strong> करता है।
+          </div>
+        </div>
+      </div>
+      <div class="visual-notes-bar" data-slide-idx="8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BIHAR BOARD + NEET QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: 10-MCQ क्विज़">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: नाभिक (Nuclei) — 10-MCQ बिहार बोर्ड + NEET महा-क्विज़</h2>
+        <div class="en-sub">Poll Mode • Countdown Timer • Instant Board/NEET Explanations</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 10 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह क्विज़ खुलेगा।</p></div>
+    <div class="slide-body">
+      <div id="c12Ch13Quiz"></div>
+      <div class="visual-notes-bar" data-slide-idx="9"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottombar">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class12_ch13_nuclei_v1';</script>
+<script src="smartclass.js"></script>
+<script>
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const op = box.classList.toggle('open');
+    btn.textContent = op ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+  function toggleAllQa(btn, open) {
+    const sec = btn.closest('section.slide'); if (!sec) return;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const sol = card.querySelector('.qa-sol');
+      const b = card.querySelector('.sol-btn');
+      if (sol) sol.classList.toggle('open', open);
+      if (b) b.textContent = open ? '🙈 हल छिपाएं' : '👁️ हल देखें';
+    });
+  }
+  function openFormulaSheetModal() {
+    if (typeof window.openFormulaSheet === 'function') window.openFormulaSheet();
+    else if (typeof window.openClassMasterFormulas === 'function') window.openClassMasterFormulas();
+  }
+
+  // ===================== WEBAUDIO SFX ENGINE =====================
+  let nucAC = null;
+  function playNucSfx(type) {
+    try {
+      if (!nucAC) nucAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (nucAC.state === 'suspended') nucAC.resume();
+      const o = nucAC.createOscillator(), g = nucAC.createGain();
+      o.connect(g); g.connect(nucAC.destination);
+      const now = nucAC.currentTime;
+      if (type === 'chime') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(587, now); o.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        o.start(now); o.stop(now + 0.26);
+      } else if (type === 'geiger') {
+        o.type = 'square'; o.frequency.setValueAtTime(1400, now);
+        g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+        o.start(now); o.stop(now + 0.035);
+      } else if (type === 'fission') {
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(52, now + 0.26);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        o.start(now); o.stop(now + 0.29);
+      } else if (type === 'fusion') {
+        o.type = 'sine'; o.frequency.setValueAtTime(240, now); o.frequency.exponentialRampToValueAtTime(980, now + 0.28);
+        g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        o.start(now); o.stop(now + 0.35);
+      } else if (type === 'bounce') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(340, now); o.frequency.exponentialRampToValueAtTime(160, now + 0.12);
+        g.gain.setValueAtTime(0.10, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.start(now); o.stop(now + 0.15);
+      }
+    } catch (e) {}
+  }
+
+  function fitCanvas(c) {
+    if (!c) return { ctx: null, w: 0, h: 0 };
+    const rect = c.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width || c.clientWidth || 520));
+    const h = parseInt(c.getAttribute('height') || '275', 10);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    return { ctx: c.getContext('2d'), w, h };
+  }
+
+  function drawSphere3D(ctx, x, y, r, colorLight, colorDark) {
+    const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.1, x, y, r);
+    g.addColorStop(0, colorLight);
+    g.addColorStop(0.65, colorDark);
+    g.addColorStop(1, '#090d1a');
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = g; ctx.fill();
+  }
+
+  // ===================== P1: 3D NUCLEUS BUILDER & CONSTANT DENSITY =====================
+  let p1A = 12, p1Z = 6, p1Name = '¹²C (Carbon)', p1Angle = 0, p1Playing = true;
+  let p1Points = [];
+  function buildP1Points(A, Z) {
+    p1Points = [];
+    const nShow = Math.min(A, 90);
+    const zShow = Math.max(1, Math.round(nShow * (Z / A)));
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < nShow; i++) {
+      const t = (i + 0.5) / nShow;
+      const rad = Math.cbrt(t);
+      const y = 1 - 2 * t;
+      const rr = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = golden * i * 7.3;
+      p1Points.push({
+        x: Math.cos(th) * rr * rad,
+        y: y * rad,
+        z: Math.sin(th) * rr * rad,
+        isP: (i % Math.max(1, Math.round(nShow / zShow)) === 0) && (p1Points.filter(p => p.isP).length < zShow)
+      });
+    }
+    let curP = p1Points.filter(p => p.isP).length;
+    for (let i = 0; i < p1Points.length && curP < zShow; i++) {
+      if (!p1Points[i].isP) { p1Points[i].isP = true; curP++; }
+    }
+  }
+  buildP1Points(12, 6);
+
+  function setP1Atom(Z, A, name, btn) {
+    p1Z = Z; p1A = A; p1Name = name;
+    document.getElementById('p1A').value = A;
+    document.getElementById('p1AVal').textContent = A;
+    if (btn) {
+      document.querySelectorAll('#p1Presets .sim-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    buildP1Points(A, Z);
+    playNucSfx('chime');
+    drawP1(0);
+  }
+  function onP1Slider() {
+    p1A = parseInt(document.getElementById('p1A').value, 10);
+    p1Z = Math.max(1, Math.round(p1A / (2 + 0.0025 * p1A)));
+    p1Name = `A = ${p1A} (Z ≈ ${p1Z})`;
+    document.getElementById('p1AVal').textContent = p1A;
+    document.querySelectorAll('#p1Presets .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    buildP1Points(p1A, p1Z);
+    drawP1(0);
+  }
+  function toggleP1Play() {
+    p1Playing = !p1Playing;
+    document.getElementById('p1PlayBtn').textContent = p1Playing ? '⏸ Pause' : '▶ Play';
+  }
+  function drawP1(dt) {
+    const c = document.getElementById('cP1'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    const spd = parseFloat(document.getElementById('p1Spd').value || '1');
+    if (p1Playing) p1Angle += dt * 0.9 * spd;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.34, cy = h * 0.52;
+    const R_fm = 1.2 * Math.cbrt(p1A);
+    const maxPx = Math.min(w * 0.24, h * 0.36);
+    const drawR = 14 + (R_fm / 7.5) * (maxPx - 14);
+
+    // Outer glow shell
+    const halo = ctx.createRadialGradient(cx, cy, drawR * 0.2, cx, cy, drawR * 1.45);
+    halo.addColorStop(0, 'rgba(56,189,248,0.22)');
+    halo.addColorStop(1, 'rgba(56,189,248,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, drawR * 1.45, 0, Math.PI * 2); ctx.fill();
+
+    // Rotate 3D nucleons
+    const ca = Math.cos(p1Angle), sa = Math.sin(p1Angle);
+    const proj = p1Points.map(p => {
+      const rx = p.x * ca - p.z * sa;
+      const rz = p.x * sa + p.z * ca;
+      return { sx: cx + rx * drawR * 0.85, sy: cy + p.y * drawR * 0.85, rz, isP: p.isP };
+    }).sort((a, b) => a.rz - b.rz);
+
+    const nucR = Math.max(5.5, Math.min(13, 22 / Math.cbrt(p1Points.length + 1)));
+    proj.forEach(p => {
+      const scale = 0.82 + 0.28 * ((p.rz + 1) / 2);
+      if (p.isP) drawSphere3D(ctx, p.sx, p.sy, nucR * scale, '#ff8a8a', '#dc2626');
+      else drawSphere3D(ctx, p.sx, p.sy, nucR * scale, '#7dd3fc', '#0284c7');
+    });
+
+    // Radius arrow
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + drawR, cy - drawR * 0.25); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(`R = ${R_fm.toFixed(2)} fm`, cx - 32, cy + drawR + 22);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(p1Name, 14, 24);
+
+    // Right panel: Constant Density Proof Bars
+    const rx0 = w * 0.63, bw = w * 0.32;
+    ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(rx0 - 10, 18, bw + 20, h - 36, 12); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText('⚖️ CONSTANT DENSITY PROOF', rx0, 38);
+
+    const bars = [
+      { lbl: `Mass M ∝ A (${p1A} u)`, frac: Math.min(1, p1A / 238), col: '#f97316' },
+      { lbl: `Volume V ∝ A (${(p1A * 7.24).toFixed(0)} fm³)`, frac: Math.min(1, p1A / 238), col: '#38bdf8' },
+      { lbl: 'Density ρ = M / V (LOCKED!)', frac: 0.92, col: '#10b981' }
+    ];
+    bars.forEach((b, i) => {
+      const by = 66 + i * 62;
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(b.lbl, rx0, by);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(rx0, by + 8, bw, 16);
+      ctx.fillStyle = b.col; ctx.fillRect(rx0, by + 8, Math.max(8, bw * b.frac), 16);
+    });
+    ctx.fillStyle = '#34d399'; ctx.font = 'bold 11.5px Plus Jakarta Sans, sans-serif';
+    ctx.fillText('ρ ≈ 2.3 × 10¹⁷ kg/m³ (∀ A)', rx0, h - 28);
+
+    const ro = document.getElementById('p1Readout');
+    if (ro) ro.innerHTML = `<span class="sim-badge">Protons Z: <b>${p1Z}</b></span><span class="sim-badge">Neutrons N: <b>${p1A - p1Z}</b></span><span class="sim-badge">Radius R: <b>${R_fm.toFixed(2)} fm</b></span><span class="sim-badge">Density ρ: <b>2.3×10¹⁷ kg/m³</b></span>`;
+  }
+
+  // ===================== P2: BINDING ENERGY PER NUCLEON CURVE =====================
+  const ebnPts = [
+    [2, 1.11, '²H'], [3, 2.83, '³H'], [4, 7.07, '⁴He'], [6, 5.33, '⁶Li'], [7, 5.61, '⁷Li'],
+    [12, 7.68, '¹²C'], [14, 7.48, '¹⁴N'], [16, 7.98, '¹⁶O'], [20, 8.03, '²⁰Ne'],
+    [32, 8.49, '³²S'], [40, 8.55, '⁴⁰Ca'], [56, 8.75, '⁵⁶Fe'], [62, 8.79, '⁶²Ni'],
+    [84, 8.72, '⁸⁴Kr'], [100, 8.61, '¹⁰⁰Mo'], [120, 8.51, '¹²⁰Sn'], [150, 8.27, '¹⁵⁰Nd'],
+    [180, 8.02, '¹⁸⁰Hf'], [208, 7.87, '²⁰⁸Pb'], [235, 7.59, '²³⁵U'], [238, 7.57, '²³⁸U']
+  ];
+  function interpEbn(A) {
+    if (A <= ebnPts[0][0]) return ebnPts[0][1];
+    for (let i = 0; i < ebnPts.length - 1; i++) {
+      const [a0, e0] = ebnPts[i], [a1, e1] = ebnPts[i + 1];
+      if (A >= a0 && A <= a1) return e0 + (e1 - e0) * (A - a0) / (a1 - a0);
+    }
+    return 7.57;
+  }
+  let p2Scan = false;
+  function setP2A(A, btn) {
+    p2Scan = false; updateP2Btn();
+    document.getElementById('p2A').value = A;
+    if (btn) {
+      document.querySelectorAll('#p2Presets .sim-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    drawP2(0);
+  }
+  function updateP2Btn() {
+    const b = document.getElementById('p2ScanBtn');
+    if (b) b.textContent = p2Scan ? '⏸ Stop Scan' : '▶ Auto-Scan A';
+  }
+  function toggleP2Scan() { p2Scan = !p2Scan; updateP2Btn(); }
+
+  function drawP2(dt) {
+    const c = document.getElementById('cP2'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    const sl = document.getElementById('p2A');
+    if (p2Scan) {
+      let nv = parseFloat(sl.value) + dt * 32;
+      if (nv > 238) nv = 2;
+      sl.value = Math.round(nv);
+    }
+    const curA = parseInt(sl.value, 10);
+    document.getElementById('p2AVal').textContent = curA;
+    const curE = interpEbn(curA);
+    const totalEb = curA * curE;
+    const dmU = totalEb / 931.5;
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const padL = 48, padR = 20, padT = 28, padB = 38;
+    const gw = w - padL - padR, gh = h - padT - padB;
+    const toX = a => padL + (a / 245) * gw;
+    const toY = e => padT + gh - (e / 10) * gh;
+
+    // Zone shading
+    ctx.fillStyle = 'rgba(16,185,129,0.11)'; ctx.fillRect(toX(0), padT, toX(32) - toX(0), gh);
+    ctx.fillStyle = 'rgba(250,204,21,0.08)'; ctx.fillRect(toX(32), padT, toX(170) - toX(32), gh);
+    ctx.fillStyle = 'rgba(239,68,68,0.11)'; ctx.fillRect(toX(170), padT, toX(245) - toX(170), gh);
+
+    // Grid & axes
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+    for (let e = 2; e <= 10; e += 2) {
+      ctx.beginPath(); ctx.moveTo(padL, toY(e)); ctx.lineTo(w - padR, toY(e)); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Plus Jakarta Sans'; ctx.fillText(e, padL - 22, toY(e) + 4);
+    }
+    for (let a = 0; a <= 240; a += 40) {
+      ctx.beginPath(); ctx.moveTo(toX(a), padT); ctx.lineTo(toX(a), h - padB); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Plus Jakarta Sans'; ctx.fillText(a, toX(a) - 8, h - padB + 15);
+    }
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+    // Zone labels
+    ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillStyle = '#34d399'; ctx.fillText('🔥 Fusion', toX(3), h - padB - 8);
+    ctx.fillStyle = '#fde047'; ctx.fillText('🏆 Stable Plateau (30 < A < 170)', toX(52), h - padB - 8);
+    ctx.fillStyle = '#f87171'; ctx.fillText('💥 Fission', toX(180), h - padB - 8);
+
+    // Curve
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ebnPts.forEach(([a, e], idx) => {
+      if (idx === 0) ctx.moveTo(toX(a), toY(e)); else ctx.lineTo(toX(a), toY(e));
+    });
+    ctx.stroke();
+
+    // Key points
+    [[4, 7.07, '⁴He'], [16, 7.98, '¹⁶O'], [56, 8.75, '⁵⁶Fe (8.75)'], [235, 7.59, '²³⁵U']].forEach(([a, e, lb]) => {
+      ctx.beginPath(); ctx.arc(toX(a), toY(e), 4, 0, Math.PI * 2);
+      ctx.fillStyle = a === 56 ? '#fde047' : '#a855f7'; ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Plus Jakarta Sans';
+      ctx.fillText(lb, toX(a) - 10, toY(e) - 9);
+    });
+
+    // Active probe
+    const px = toX(curA), py = toY(curE);
+    ctx.strokeStyle = 'rgba(250,204,21,0.7)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(px, h - padB); ctx.lineTo(px, py); ctx.lineTo(padL, py); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#f97316'; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('E_bn (MeV)', 6, 16);
+    ctx.fillText('Mass Number (A)', w * 0.44, h - 6);
+
+    const zone = curA < 30 ? '🔥 Fusion Zone' : (curA <= 170 ? '🏆 Stable Plateau' : '💥 Fission Zone');
+    const ro = document.getElementById('p2Readout');
+    if (ro) ro.innerHTML = `<span class="sim-badge">E_bn: <b>${curE.toFixed(2)} MeV</b></span><span class="sim-badge">Total E_b: <b>${totalEb.toFixed(0)} MeV</b></span><span class="sim-badge">Mass Defect Δm: <b>${dmU.toFixed(3)} u</b></span><span class="sim-badge"><b>${zone}</b></span>`;
+  }
+
+  // ===================== P3: TWO-NUCLEON FORCE & POTENTIAL V(r) =====================
+  let p3Pair = 'pn', p3Osc = false, p3OscT = 0;
+  function nucPot(r) {
+    // Realistic pedagogical shape: minimum -100 MeV near 0.80 fm, strong repulsive core <0.8, ->0 beyond 3 fm
+    const x = r / 0.80;
+    return 100 * (Math.pow(1 / x, 6) - 2 * Math.pow(1 / x, 3)) * Math.exp(-Math.max(0, r - 1.2) * 1.15);
+  }
+  function setP3Pair(pair, btn) {
+    p3Pair = pair;
+    document.querySelectorAll('#p3PairBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    playNucSfx('chime');
+    drawP3(0);
+  }
+  function setP3Dist(r) {
+    p3Osc = false;
+    document.getElementById('p3OscBtn').textContent = '▶ Oscillate';
+    document.getElementById('p3R').value = r;
+    playNucSfx(r < 0.75 ? 'bounce' : 'chime');
+    drawP3(0);
+  }
+  function toggleP3Osc() {
+    p3Osc = !p3Osc;
+    document.getElementById('p3OscBtn').textContent = p3Osc ? '⏸ Stop' : '▶ Oscillate';
+  }
+  function drawP3(dt) {
+    const c = document.getElementById('cP3'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    const sl = document.getElementById('p3R');
+    if (p3Osc) {
+      p3OscT += dt * 2.4;
+      const rv = 1.05 + 0.55 * Math.sin(p3OscT);
+      sl.value = Math.max(0.45, Math.min(3.5, rv)).toFixed(2);
+    }
+    const r = parseFloat(sl.value);
+    document.getElementById('p3RVal').textContent = r.toFixed(2) + ' fm';
+    const V = nucPot(r);
+    const state = r < 0.76 ? '💥 STRONG REPULSION (r < 0.8 fm)' : (r <= 0.86 ? '🎯 EQUILIBRIUM MINIMUM (r₀ ≈ 0.8 fm)' : (r < 2.6 ? '🧲 STRONG ATTRACTION' : '〰️ ZERO FORCE (Short Range!)'));
+
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    // Left Half: 3D Two Nucleons
+    const lx = w * 0.26, ly = h * 0.50;
+    const sepPx = 22 + (r / 3.8) * (w * 0.28);
+    const x1 = lx - sepPx * 0.5, x2 = lx + sepPx * 0.5;
+    const col1 = p3Pair[0] === 'p' ? ['#ff8a8a', '#dc2626', 'p⁺'] : ['#7dd3fc', '#0284c7', 'n⁰'];
+    const col2 = p3Pair[1] === 'p' ? ['#ff8a8a', '#dc2626', 'p⁺'] : ['#7dd3fc', '#0284c7', 'n⁰'];
+
+    // Force arrows
+    if (r < 2.7 && Math.abs(r - 0.80) > 0.05) {
+      const rep = r < 0.80;
+      ctx.strokeStyle = rep ? '#ef4444' : '#10b981'; ctx.lineWidth = 3.2;
+      const dir = rep ? -1 : 1;
+      const len = rep ? 28 : Math.min(32, 42 / r);
+      ctx.beginPath(); ctx.moveTo(x1, ly); ctx.lineTo(x1 + dir * len, ly); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2, ly); ctx.lineTo(x2 - dir * len, ly); ctx.stroke();
+      ctx.fillStyle = rep ? '#f87171' : '#34d399'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(rep ? '← REPEL →' : '→ ATTRACT ←', lx - 36, ly - 32);
+    }
+
+    drawSphere3D(ctx, x1, ly, 20, col1[0], col1[1]);
+    drawSphere3D(ctx, x2, ly, 20, col2[0], col2[1]);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+    ctx.fillText(col1[2], x1 - 7, ly + 4); ctx.fillText(col2[2], x2 - 7, ly + 4);
+
+    // Distance ruler
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x1, ly + 36); ctx.lineTo(x2, ly + 36); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+    ctx.fillText(`r = ${r.toFixed(2)} fm`, lx - 30, ly + 54);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('Charge-Independent: F(pp)=F(nn)=F(pn)', 12, 22);
+    ctx.fillStyle = r < 0.76 ? '#f87171' : (r < 2.6 ? '#34d399' : '#94a3b8');
+    ctx.fillText(state, 12, h - 16);
+
+    // Right Half: V(r) Graph
+    const gx = w * 0.54, gy = 26, gw = w * 0.42, gh = h - 56;
+    const zeroY = gy + gh * 0.46;
+    const toX = rv => gx + ((rv - 0.3) / 3.6) * gw;
+    const toY = vv => Math.max(gy, Math.min(gy + gh, zeroY - (vv / 140) * (gh * 0.52)));
+
+    ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(gx, gy, gw, gh);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx, zeroY); ctx.lineTo(gx + gw, zeroY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.stroke();
+
+    ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    let started = false;
+    for (let rv = 0.48; rv <= 3.85; rv += 0.04) {
+      const vv = nucPot(rv);
+      if (vv > 135) continue;
+      if (!started) { ctx.moveTo(toX(rv), toY(vv)); started = true; }
+      else ctx.lineTo(toX(rv), toY(vv));
+    }
+    ctx.stroke();
+
+    // Marker on V(r)
+    const mx = toX(r), my = toY(Math.min(130, V));
+    ctx.beginPath(); ctx.arc(mx, my, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde047'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10.5px Plus Jakarta Sans';
+    ctx.fillText('V(r) MeV', gx + 5, gy + 14);
+    ctx.fillText('r₀=0.8fm', toX(0.80) - 18, gy + gh - 6);
+
+    const ro = document.getElementById('p3Readout');
+    if (ro) ro.innerHTML = `<span class="sim-badge">Pair: <b>${p3Pair.toUpperCase()}</b></span><span class="sim-badge">V(r): <b>${V > 120 ? '>+120' : V.toFixed(1)} MeV</b></span><span class="sim-badge">Force: <b>${r < 0.76 ? 'Repulsive' : (r < 2.6 ? 'Attractive (~100× Coulomb)' : 'Zero')}</b></span>`;
+  }
+
+  // ===================== P4: RADIOACTIVE DECAY (MAGNETIC BEAMS & HALF-LIFE GRID) =====================
+  let p4Mode = 'beams', p4Particles = [], p4Atoms = [], p4Elapsed = 0, p4Running = false;
+  function initP4Atoms() {
+    p4Atoms = [];
+    for (let i = 0; i < 100; i++) p4Atoms.push({ alive: true, decayT: -Math.log(Math.max(0.001, Math.random())) });
+    p4Elapsed = 0;
+  }
+  initP4Atoms();
+
+  function setP4Mode(m, btn) {
+    p4Mode = m;
+    document.querySelectorAll('#p4ModeBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p4CtrlBeams').style.display = m === 'beams' ? '' : 'none';
+    document.getElementById('p4CtrlHalf').style.display = m === 'halflife' ? '' : 'none';
+    document.getElementById('p4ActBtn').textContent = m === 'beams' ? '☢️ Emit Burst!' : (p4Running ? '⏸ Pause Decay' : '▶ Start Decay');
+    drawP4(0);
+  }
+  function p4Action() {
+    if (p4Mode === 'beams') {
+      playNucSfx('geiger');
+      for (let i = 0; i < 4; i++) {
+        p4Particles.push({ type: 'a', x: 0, y: 0, t: i * 0.08 });
+        p4Particles.push({ type: 'b', x: 0, y: 0, t: i * 0.08 });
+        p4Particles.push({ type: 'g', x: 0, y: 0, t: i * 0.08 });
+      }
+    } else {
+      p4Running = !p4Running;
+      document.getElementById('p4ActBtn').textContent = p4Running ? '⏸ Pause Decay' : '▶ Start Decay';
+    }
+  }
+  function resetP4() {
+    p4Particles = []; p4Running = false; initP4Atoms();
+    if (p4Mode === 'halflife') document.getElementById('p4ActBtn').textContent = '▶ Start Decay';
+    drawP4(0);
+  }
+  function drawP4(dt) {
+    const c = document.getElementById('cP4'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+
+    if (p4Mode === 'beams') {
+      const B = parseFloat(document.getElementById('p4B').value || '1');
+      const shield = document.getElementById('p4Shield').value || 'none';
+      // Magnetic field crosses
+      ctx.fillStyle = 'rgba(148,163,184,0.22)'; ctx.font = '14px sans-serif';
+      for (let gx = 40; gx < w - 20; gx += 48) for (let gy = 26; gy < h - 46; gy += 44) ctx.fillText('⊗', gx, gy);
+
+      // Lead source block
+      const sx = w * 0.5, sy = h - 38;
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx - 28, sy - 10, 56, 36);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx - 9, sy - 10, 18, 20);
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(sx, sy + 2, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans'; ctx.fillText('Pb', sx - 25, sy + 20);
+
+      // Shield bar
+      const shY = h * 0.45;
+      if (shield !== 'none') {
+        const sc = shield === 'paper' ? '#e2e8f0' : (shield === 'al' ? '#94a3b8' : '#334155');
+        const shH = shield === 'paper' ? 5 : (shield === 'al' ? 11 : 22);
+        ctx.fillStyle = sc; ctx.fillRect(24, shY, w - 48, shH);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(shield.toUpperCase() + ' SHIELD', 30, shY - 6);
+      }
+
+      // Continuous guide trajectories
+      const drawRay = (col, curv, stopAtShield, lbl) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(sx, sy - 10);
+        let lx = sx, ly = sy - 10;
+        for (let s = 1; s <= 40; s++) {
+          const frac = s / 40;
+          const yy = sy - 10 - frac * (h - 68);
+          if (stopAtShield && yy <= shY + 6) break;
+          const xx = sx + curv * B * frac * frac * 155;
+          ctx.lineTo(xx, yy); lx = xx; ly = yy;
+        }
+        ctx.stroke();
+        ctx.fillStyle = col; ctx.font = 'bold 12px Plus Jakarta Sans';
+        ctx.fillText(lbl, lx - 24, Math.max(18, ly - 8));
+      };
+      drawRay('#f87171', -0.45, shield !== 'none', 'α²⁺ (Left)');
+      drawRay('#38bdf8', 1.15, shield === 'al' || shield === 'lead', 'β⁻ (Sharp Right)');
+      drawRay('#34d399', 0, shield === 'lead', 'γ (Straight)');
+
+      // Animated bursts
+      p4Particles.forEach(p => { p.t += dt * 1.4; });
+      p4Particles = p4Particles.filter(p => p.t < 1.2);
+      p4Particles.forEach(p => {
+        if (p.t < 0) return;
+        const f = Math.min(1, p.t);
+        const stop = (p.type === 'a' && shield !== 'none') || (p.type === 'b' && (shield === 'al' || shield === 'lead')) || (p.type === 'g' && shield === 'lead');
+        const yy = sy - 10 - f * (h - 68);
+        if (stop && yy < shY + 6) return;
+        const curv = p.type === 'a' ? -0.45 : (p.type === 'b' ? 1.15 : 0);
+        const xx = sx + curv * B * f * f * 155;
+        ctx.beginPath(); ctx.arc(xx, yy, p.type === 'a' ? 5.5 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = p.type === 'a' ? '#fca5a5' : (p.type === 'b' ? '#7dd3fc' : '#6ee7b7'); ctx.fill();
+      });
+
+      const ro = document.getElementById('p4Readout');
+      if (ro) ro.innerHTML = `<span class="sim-badge">α²⁺: <b>Heavy (+2e), Small Bend</b></span><span class="sim-badge">β⁻: <b>Light (−e), Sharp Bend</b></span><span class="sim-badge">γ: <b>Uncharged EM, Max Penetration</b></span>`;
+    } else {
+      const T12 = parseFloat(document.getElementById('p4T').value || '3');
+      const lam = 0.69315 / T12;
+      if (p4Running) {
+        const prevAlive = p4Atoms.filter(a => a.alive).length;
+        p4Elapsed += dt;
+        p4Atoms.forEach(a => { if (a.alive && p4Elapsed * lam >= a.decayT) a.alive = false; });
+        if (p4Atoms.filter(a => a.alive).length < prevAlive) playNucSfx('geiger');
+      }
+      const alive = p4Atoms.filter(a => a.alive).length;
+      const nHalf = p4Elapsed / T12;
+
+      // Left 10x10 Atom Grid
+      const cell = Math.min((w * 0.44) / 10, (h - 40) / 10);
+      const ox = 16, oy = 24;
+      p4Atoms.forEach((a, idx) => {
+        const col = idx % 10, row = Math.floor(idx / 10);
+        const ax = ox + col * cell + cell * 0.5, ay = oy + row * cell + cell * 0.5;
+        ctx.beginPath(); ctx.arc(ax, ay, cell * 0.36, 0, Math.PI * 2);
+        ctx.fillStyle = a.alive ? '#f59e0b' : '#334155'; ctx.fill();
+      });
+
+      // Right Decay Curve
+      const gx = w * 0.52, gy = 26, gw = w * 0.44, gh = h - 58;
+      ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillRect(gx, gy, gw, gh);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const nh = (i / 50) * 4;
+        const xx = gx + (nh / 4) * gw;
+        const yy = gy + gh - Math.pow(0.5, nh) * gh;
+        if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+
+      // Current marker
+      const cxm = gx + Math.min(1, nHalf / 4) * gw;
+      const cym = gy + gh - (alive / 100) * gh;
+      ctx.beginPath(); ctx.arc(cxm, cym, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#ef4444'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText('N = N₀ e^(−λt)', gx + gw - 96, gy + 16);
+      ctx.fillText('0     1T    2T    3T    4T', gx + 4, gy + gh + 16);
+
+      const ro = document.getElementById('p4Readout');
+      if (ro) ro.innerHTML = `<span class="sim-badge">Undecayed N: <b>${alive}/100</b></span><span class="sim-badge">Half-Lives n: <b>${nHalf.toFixed(2)} T₁/₂</b></span><span class="sim-badge">Theory: <b>${(100 * Math.pow(0.5, nHalf)).toFixed(1)}%</b></span>`;
+    }
+  }
+
+  // ===================== P5: 3D NUCLEAR REACTOR & CHAIN REACTION =====================
+  let p5Mod = true, p5U = [], p5Neutrons = [], p5Sparks = [], p5Fissions = 0, p5PowerMW = 0;
+  function initP5Core() {
+    p5U = []; p5Neutrons = []; p5Sparks = []; p5Fissions = 0; p5PowerMW = 0;
+    const cols = 6, rows = 4;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      p5U.push({ fx: 0.14 + c * 0.14, fy: 0.24 + r * 0.19, intact: true, flash: 0 });
+    }
+  }
+  initP5Core();
+
+  function toggleP5Mod() {
+    p5Mod = !p5Mod;
+    const b = document.getElementById('p5ModBtn');
+    b.textContent = p5Mod ? '💧 Moderator D₂O: ON' : '💧 Moderator D₂O: OFF (Fast n)';
+    b.classList.toggle('active', p5Mod);
+  }
+  function setP5Preset(kind) {
+    const sl = document.getElementById('p5Rod');
+    if (kind === 'steady') { sl.value = 55; p5Mod = true; }
+    else if (kind === 'super') { sl.value = 5; p5Mod = true; }
+    else { sl.value = 100; }
+    document.getElementById('p5RodVal').textContent = sl.value + '%';
+    document.getElementById('p5ModBtn').textContent = p5Mod ? '💧 Moderator D₂O: ON' : '💧 Moderator D₂O: OFF';
+    document.getElementById('p5ModBtn').classList.toggle('active', p5Mod);
+    if (kind !== 'scram') fireP5Neutron();
+  }
+  function resetP5() { initP5Core(); drawP5(0); }
+  function fireP5Neutron() {
+    playNucSfx('chime');
+    p5Neutrons.push({ x: 0.03, y: 0.50, vx: 0.26, vy: (Math.random() - 0.5) * 0.08, thermal: true });
+  }
+  function drawP5(dt) {
+    const c = document.getElementById('cP5'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    const rodPct = parseInt(document.getElementById('p5Rod').value || '55', 10);
+    const kVal = p5Mod ? Math.max(0.1, (2.5 * (1 - rodPct / 108))).toFixed(2) : '0.35';
+
+    // Update neutrons
+    const rodX = [0.21, 0.35, 0.49, 0.63, 0.77];
+    const rodBottom = 0.08 + (rodPct / 100) * 0.84;
+    let newN = [];
+    p5Neutrons.forEach(n => {
+      n.x += n.vx * dt; n.y += n.vy * dt;
+      if (p5Mod && !n.thermal && Math.random() < dt * 2.2) { n.thermal = true; n.vx *= 0.68; n.vy *= 0.68; }
+      // Check Cd rod absorption
+      for (let rx of rodX) {
+        if (Math.abs(n.x - rx) < 0.018 && n.y < rodBottom) { n.dead = true; break; }
+      }
+      if (n.dead) return;
+      // Check U-235 collision
+      for (let u of p5U) {
+        if (u.intact && Math.hypot(n.x - u.fx, n.y - u.fy) < 0.055) {
+          if (n.thermal || Math.random() < 0.12) {
+            u.intact = false; u.flash = 1.0; n.dead = true;
+            p5Fissions++; p5PowerMW = Math.min(1200, p5PowerMW + 85);
+            playNucSfx('fission');
+            p5Sparks.push({ x: u.fx, y: u.fy, t: 0 });
+            for (let j = 0; j < 3; j++) {
+              const ang = Math.random() * Math.PI * 2;
+              const spd = p5Mod ? 0.25 : 0.48;
+              newN.push({ x: u.fx, y: u.fy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, thermal: false });
+            }
+          }
+          break;
+        }
+      }
+    });
+    p5Neutrons = p5Neutrons.filter(n => !n.dead && n.x >= 0 && n.x <= 1 && n.y >= 0 && n.y <= 1).concat(newN).slice(0, 75);
+    p5PowerMW = Math.max(0, p5PowerMW - dt * 55);
+    p5Sparks.forEach(s => s.t += dt * 1.8);
+    p5Sparks = p5Sparks.filter(s => s.t < 1);
+
+    // Draw Reactor Chamber
+    ctx.fillStyle = p5Mod ? '#061a33' : '#130d1e'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6; ctx.strokeRect(6, 6, w - 12, h - 12);
+
+    // Control rods (Cd/B)
+    rodX.forEach(rx => {
+      const px = rx * w, bh = rodBottom * h;
+      ctx.fillStyle = '#334155'; ctx.fillRect(px - 4, 8, 8, bh - 8);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(px - 2, 8, 2, bh - 8);
+    });
+
+    // U-235 nuclei
+    p5U.forEach(u => {
+      const ux = u.fx * w, uy = u.fy * h;
+      if (u.intact) {
+        drawSphere3D(ctx, ux, uy, 12, '#fde047', '#ca8a04');
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 8.5px Plus Jakarta Sans'; ctx.fillText('235', ux - 8, uy + 3);
+      } else {
+        drawSphere3D(ctx, ux - 9, uy - 4, 7, '#fb923c', '#c2410c');
+        drawSphere3D(ctx, ux + 9, uy + 5, 6, '#f472b6', '#be185d');
+      }
+    });
+
+    // Fission bursts
+    p5Sparks.forEach(s => {
+      ctx.beginPath(); ctx.arc(s.x * w, s.y * h, 10 + s.t * 32, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(250,204,21,${1 - s.t})`; ctx.lineWidth = 3; ctx.stroke();
+    });
+
+    // Neutrons
+    p5Neutrons.forEach(n => {
+      ctx.beginPath(); ctx.arc(n.x * w, n.y * h, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = n.thermal ? '#38bdf8' : '#f43f5e'; ctx.fill();
+    });
+
+    const stTxt = parseFloat(kVal) < 0.85 ? 'Sub-Critical (k < 1)' : (parseFloat(kVal) <= 1.25 ? '✅ Steady Reactor (k ≈ 1)' : '🚨 SUPER-CRITICAL (k > 1)!');
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11.5px Plus Jakarta Sans';
+    ctx.fillText(`D₂O Moderator: ${p5Mod ? 'ON' : 'OFF'} | ${stTxt}`, 16, h - 16);
+
+    const ro = document.getElementById('p5Readout');
+    if (ro) ro.innerHTML = `<span class="sim-badge">Factor k: <b>${kVal}</b></span><span class="sim-badge">Fissions: <b>${p5Fissions}</b></span><span class="sim-badge">Energy: <b>${p5Fissions * 200} MeV</b></span><span class="sim-badge">Power: <b>${p5PowerMW.toFixed(0)} MW</b></span>`;
+  }
+
+  // ===================== P6: SUN CORE FUSION & COULOMB BARRIER =====================
+  let p6Mode = 'dt', p6Anim = { phase: 'idle', t: 0, fused: false };
+  function setP6Mode(m, btn) {
+    p6Mode = m; p6Anim = { phase: 'idle', t: 0, fused: false };
+    document.querySelectorAll('#p6ModeBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    drawP6(0);
+  }
+  function updateP6Labels() {
+    const tv = parseFloat(document.getElementById('p6T').value);
+    document.getElementById('p6TVal').textContent = tv.toFixed(1) + ' × 10⁷ K';
+    drawP6(0);
+  }
+  function setP6Temp(t) {
+    document.getElementById('p6T').value = t;
+    updateP6Labels();
+    triggerP6Fusion();
+  }
+  function triggerP6Fusion() {
+    const T = parseFloat(document.getElementById('p6T').value);
+    p6Anim = { phase: 'approach', t: 0, fused: T >= 1.5 };
+  }
+  function drawP6(dt) {
+    const c = document.getElementById('cP6'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    const T = parseFloat(document.getElementById('p6T').value || '2');
+    const canFuse = T >= 1.5;
+
+    if (p6Anim.phase === 'approach') {
+      p6Anim.t += dt * 1.45;
+      if (p6Anim.t >= 1) {
+        p6Anim.phase = p6Anim.fused ? 'fused' : 'bounce';
+        p6Anim.t = 0;
+        playNucSfx(p6Anim.fused ? 'fusion' : 'bounce');
+      }
+    } else if (p6Anim.phase === 'fused' || p6Anim.phase === 'bounce') {
+      p6Anim.t = Math.min(1.5, p6Anim.t + dt * 1.1);
+    }
+
+    // Solar plasma bg
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.65);
+    bg.addColorStop(0, canFuse ? 'rgba(249,115,22,0.30)' : 'rgba(30,58,138,0.35)');
+    bg.addColorStop(1, '#071124');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.52;
+    const gap = p6Anim.phase === 'idle' ? 115 :
+                p6Anim.phase === 'approach' ? 115 * (1 - p6Anim.t * (p6Anim.fused ? 0.96 : 0.72)) :
+                p6Anim.phase === 'bounce' ? 32 + p6Anim.t * 85 : 0;
+
+    if (p6Anim.phase !== 'fused') {
+      // Left nucleus
+      drawSphere3D(ctx, cx - gap, cy, 18, '#ff8a8a', '#dc2626');
+      if (p6Mode === 'dt') drawSphere3D(ctx, cx - gap - 10, cy + 10, 13, '#7dd3fc', '#0284c7');
+      // Right nucleus
+      drawSphere3D(ctx, cx + gap, cy, 18, '#ff8a8a', '#dc2626');
+      if (p6Mode === 'dt') {
+        drawSphere3D(ctx, cx + gap + 10, cy + 10, 13, '#7dd3fc', '#0284c7');
+        drawSphere3D(ctx, cx + gap + 10, cy - 10, 13, '#7dd3fc', '#0284c7');
+      }
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(p6Mode === 'dt' ? '²H (D)' : '2 ¹H', cx - gap - 22, cy - 26);
+      ctx.fillText(p6Mode === 'dt' ? '³H (T)' : '2 ¹H', cx + gap - 20, cy - 26);
+
+      if (p6Anim.phase === 'bounce') {
+        ctx.fillStyle = '#f87171'; ctx.font = 'bold 13px Plus Jakarta Sans';
+        ctx.fillText('❌ COULOMB REPULSION! T < 1.5×10⁷ K', cx - 125, 34);
+      }
+    } else {
+      // Golden Fusion Flash + He-4 + neutron/photons
+      const br = 22 + p6Anim.t * 78;
+      const fg = ctx.createRadialGradient(cx, cy, 5, cx, cy, br);
+      fg.addColorStop(0, `rgba(254,240,138,${Math.max(0, 0.9 - p6Anim.t * 0.55)})`);
+      fg.addColorStop(1, 'rgba(249,115,22,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cy, br, 0, Math.PI * 2); ctx.fill();
+
+      // He-4 nucleus moving gently left
+      const hx = cx - p6Anim.t * 48;
+      drawSphere3D(ctx, hx - 7, cy - 6, 13, '#ff8a8a', '#dc2626');
+      drawSphere3D(ctx, hx + 7, cy + 6, 13, '#ff8a8a', '#dc2626');
+      drawSphere3D(ctx, hx + 7, cy - 6, 13, '#7dd3fc', '#0284c7');
+      drawSphere3D(ctx, hx - 7, cy + 6, 13, '#7dd3fc', '#0284c7');
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans'; ctx.fillText('⁴He', hx - 12, cy - 24);
+
+      // Fast neutron / positrons flying right
+      const nx = cx + p6Anim.t * 115;
+      drawSphere3D(ctx, nx, cy - p6Anim.t * 20, 9, '#7dd3fc', '#0284c7');
+      ctx.fillStyle = '#7dd3fc'; ctx.fillText(p6Mode === 'dt' ? 'n⁰ (14.1 MeV)' : '2e⁺ + 2ν + γ', nx - 28, cy - p6Anim.t * 20 - 15);
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px Plus Jakarta Sans';
+      ctx.fillText(p6Mode === 'dt' ? '☀️ FUSION SUCCESS! +17.6 MeV' : '☀️ SUN p–p CYCLE! +26.7 MeV', cx - 110, 32);
+    }
+
+    // Bottom energy-per-nucleon comparison bar
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Plus Jakarta Sans';
+    ctx.fillText('Energy/Nucleon: Fusion (~6.7 MeV) vs Fission (~0.85 MeV) ⇒ 7× Higher!', 14, h - 14);
+
+    const ro = document.getElementById('p6Readout');
+    if (ro) ro.innerHTML = `<span class="sim-badge">Temp T: <b>${T.toFixed(1)}×10⁷ K</b></span><span class="sim-badge">Barrier Status: <b>${canFuse ? '✅ Overcome (Fuses!)' : '❌ Blocked (Bounces)'}</b></span><span class="sim-badge">Release Q: <b>${p6Mode === 'dt' ? '17.6 MeV' : '26.7 MeV'}</b></span>`;
+  }
+
+  // ===================== P8: NUMERICALS SOLVER LAB (Slide 8) =====================
+  let p8Mode = 'chain';
+  function setP8Mode(m, btn) {
+    p8Mode = m;
+    document.querySelectorAll('#p8ModeBar .sim-mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p8CtrlChain').style.display = m === 'chain' ? '' : 'none';
+    document.getElementById('p8CtrlRadius').style.display = m === 'radius' ? '' : 'none';
+    document.getElementById('p8CtrlReactor').style.display = m === 'reactor' ? '' : 'none';
+    drawP8();
+  }
+  function drawP8() {
+    const c = document.getElementById('cP8'); if (!c) return;
+    const { ctx, w, h } = fitCanvas(c);
+    ctx.fillStyle = '#071124'; ctx.fillRect(0, 0, w, h);
+    const ro = document.getElementById('p8Readout');
+
+    if (p8Mode === 'chain') {
+      const A1 = parseInt(document.getElementById('p8A1').value, 10);
+      const A2 = 206, Z1 = 92;
+      const Z2 = parseInt(document.getElementById('p8Z2').value, 10);
+      document.getElementById('p8A1Val').textContent = A1;
+      document.getElementById('p8Z2Val').textContent = Z2;
+      const nA = Math.max(0, Math.round((A1 - A2) / 4));
+      const nB = Math.max(0, 2 * nA - (Z1 - Z2));
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px Plus Jakarta Sans';
+      ctx.fillText(`Parent: ᴬ=${A1}, Z=${Z1}  ──▶  Daughter: ᴬ=${A2}, Z=${Z2}`, 16, 36);
+      ctx.fillStyle = '#f87171'; ctx.font = 'bold 16px Plus Jakarta Sans';
+      ctx.fillText(`α-particles = (${A1} − ${A2}) / 4 = ${nA} α`, 16, 82);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`β⁻-particles = 2(${nA}) − (${Z1} − ${Z2}) = ${nB} β⁻`, 16, 120);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`Check Z: ${Z1} − 2(${nA}) + ${nB} = ${Z1 - 2 * nA + nB} ✅`, 16, 158);
+      if (ro) ro.innerHTML = `<span class="sim-badge">n_α: <b>${nA}</b></span><span class="sim-badge">n_β⁻: <b>${nB}</b></span>`;
+    } else if (p8Mode === 'radius') {
+      const A1 = parseInt(document.getElementById('p8RA1').value, 10);
+      const A2 = parseInt(document.getElementById('p8RA2').value, 10);
+      document.getElementById('p8RA1Val').textContent = A1;
+      document.getElementById('p8RA2Val').textContent = A2;
+      const r1 = 1.2 * Math.cbrt(A1), r2 = 1.2 * Math.cbrt(A2);
+      drawSphere3D(ctx, w * 0.28, h * 0.52, 10 + r1 * 5.2, '#fb923c', '#c2410c');
+      drawSphere3D(ctx, w * 0.72, h * 0.52, 10 + r2 * 5.2, '#38bdf8', '#0284c7');
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(`R₁ = ${r1.toFixed(2)} fm`, w * 0.20, h - 14);
+      ctx.fillText(`R₂ = ${r2.toFixed(2)} fm`, w * 0.64, h - 14);
+      ctx.fillStyle = '#34d399'; ctx.fillText(`R₁/R₂ = ${(r1 / r2).toFixed(2)} | ρ₁/ρ₂ = 1 : 1`, w * 0.24, 24);
+      if (ro) ro.innerHTML = `<span class="sim-badge">R₁/R₂: <b>${(r1 / r2).toFixed(3)}</b></span><span class="sim-badge">ρ₁/ρ₂: <b>1 : 1</b></span>`;
+    } else {
+      const P = parseInt(document.getElementById('p8P').value, 10);
+      document.getElementById('p8PVal').textContent = P + ' MW';
+      const rate = (P * 1e6) / 3.2e-11;
+      const gPerDay = (rate * 86400 / 6.022e23) * 235;
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px Plus Jakarta Sans';
+      ctx.fillText(`Reactor Output: ${P} MW (200 MeV/fission)`, 16, 38);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 15px Plus Jakarta Sans';
+      ctx.fillText(`Fission Rate = ${(rate / 1e18).toFixed(2)} × 10¹⁸ /s`, 16, 86);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText(`²³⁵U Consumed / Day ≈ ${gPerDay.toFixed(1)} grams`, 16, 128);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '12px Plus Jakarta Sans';
+      ctx.fillText(`Equivalent Coal ≈ ${(gPerDay * 2.5).toFixed(0)} Tonnes / Day!`, 16, 162);
+      if (ro) ro.innerHTML = `<span class="sim-badge">Rate: <b>${(rate / 1e18).toFixed(2)}×10¹⁸ /s</b></span><span class="sim-badge">Fuel/Day: <b>${gPerDay.toFixed(1)} g</b></span>`;
+    }
+  }
+
+  // ===================== ANIMATION LOOP =====================
+  let lastT = performance.now();
+  function animLoop(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    const cs = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    if (cs === 0) drawP1(dt);
+    else if (cs === 1 && p2Scan) drawP2(dt);
+    else if (cs === 2 && p3Osc) drawP3(dt);
+    else if (cs === 3 && (p4Mode === 'beams' || p4Running)) drawP4(dt);
+    else if (cs === 4) drawP5(dt);
+    else if (cs === 5 && p6Anim.phase !== 'idle') drawP6(dt);
+    requestAnimationFrame(animLoop);
+  }
+
+  // ===================== 10-MCQ BIHAR BOARD + NEET QUIZ =====================
+  const c12Ch13QuizData = [
+    { q: "दो नाभिकों की द्रव्यमान संख्याओं का अनुपात 1 : 27 है। उनकी नाभिकीय त्रिज्याओं का अनुपात होगा: [Bihar Board #1 VVI]", opts: ["1 : 27", "1 : 9", "1 : 3", "1 : 1"], ans: 2, exp: "R = R₀ A^(1/3) ⇒ R₁/R₂ = (1/27)^(1/3) = 1 : 3!" },
+    { q: "दो नाभिकों ²⁷Al तथा ¹²⁵Te के नाभिकीय घनत्वों (Nuclear Densities) का अनुपात होता है: [NEET Favorite Trap]", opts: ["3 : 5", "27 : 125", "1 : 1", "5 : 3"], ans: 2, exp: "नाभिकीय घनत्व ρ = 3m/(4πR₀³) ≈ 2.3 × 10¹⁷ kg/m³ द्रव्यमान संख्या A से स्वतंत्र नियत है ⇒ अनुपात सदैव 1 : 1!" },
+    { q: "1 परमाणु द्रव्यमान मात्रक (1 u) के तुल्य ऊर्जा का मान होता है: [Bihar Board VVI]", opts: ["931.5 eV", "931.5 keV", "931.5 MeV", "931.5 J"], ans: 2, exp: "E = Δm c² से 1 u = 1.66 × 10⁻²⁷ kg ≡ 931.5 MeV!" },
+    { q: "प्रति न्यूक्लियॉन बंधन ऊर्जा (E_bn) किस नाभिक के लिए सर्वाधिक होती है? [Bihar Board VVI]", opts: ["⁴He", "¹⁶O", "⁵⁶Fe", "²³⁸U"], ans: 2, exp: "लौह (⁵⁶Fe) के लिए E_bn अधिकतम 8.75 MeV है, अतः यह सर्वाधिक स्थायी नाभिक है।" },
+    { q: "प्रबल नाभिकीय बल (Strong Nuclear Force) के संबंध में कौन-सा कथन सत्य है? [NCERT / NEET]", opts: ["यह दीर्घ-परास बल है", "यह आवेश-अनाश्रित व अल्प-परास है", "यह केवल प्रोटॉनों के बीच लगता है", "यह व्युत्क्रम-वर्ग नियम मानता है"], ans: 1, exp: "नाभिकीय बल अत्यंत अल्प-परास (~2–3 fm) तथा आवेश-अनाश्रित (F_pp = F_nn = F_pn) होता है।" },
+    { q: "नाभिकीय रिएक्टर में भारी जल (D₂O) का उपयोग किस रूप में किया जाता है? [Bihar Board #1 VVI]", opts: ["ईंधन (Fuel)", "मंदक (Moderator)", "नियंत्रक छड़ (Control Rod)", "परिरक्षक (Shield)"], ans: 1, exp: "भारी जल (D₂O) व ग्रेफाइट तेज़ न्यूट्रॉनों को धीमा करने वाले मंदक (Moderator) हैं; नियंत्रक छड़ें Cd/B की होती हैं।" },
+    { q: "जब ²³⁸₉₂U विघटित होकर ²⁰⁶₈₂Pb बनाता है, तो उत्सर्जित α तथा β⁻ कणों की संख्या क्रमशः होती है: [NEET VVI]", opts: ["8 α व 6 β⁻", "6 α व 8 β⁻", "8 α व 8 β⁻", "4 α व 6 β⁻"], ans: 0, exp: "n_α = (238−206)/4 = 8; n_β = 2(8) − (92−82) = 16 − 10 = 6 β⁻!" },
+    { q: "किसी रेडियोधर्मी तत्व की अर्ध-आयु (T₁/₂) तथा क्षय नियतांक (λ) में सही संबंध है: [Bihar Board VVI]", opts: ["T₁/₂ = 0.693 λ", "T₁/₂ = 0.693 / λ", "T₁/₂ = λ / 0.693", "T₁/₂ = 1 / λ"], ans: 1, exp: "T₁/₂ = ln(2)/λ = 0.693 / λ तथा माध्य आयु τ = 1/λ = 1.443 T₁/₂।" },
+    { q: "γ-किरणों के उत्सर्जन के पश्चात् नाभिक के परमाणु क्रमांक (Z) तथा द्रव्यमान संख्या (A) में क्या परिवर्तन होता है? [Board VVI]", opts: ["Z घटता है, A नियत", "Z बढ़ता है, A नियत", "Z व A दोनों घटते हैं", "Z व A दोनों अपरिवर्तित रहते हैं"], ans: 3, exp: "γ-किरणें उदासीन उच्च-ऊर्जा फोटॉन हैं, अतः उत्सर्जन से Z और A दोनों में कोई परिवर्तन नहीं होता!" },
+    { q: "सूर्य तथा तारों की अपार ऊर्जा का मुख्य स्रोत है: [Bihar Board VVI]", opts: ["नाभिकीय विखंडन", "रासायनिक दहन", "नाभिकीय संलयन (p–p चक्र)", "रेडियोधर्मी α-क्षय"], ans: 2, exp: "सूर्य के क्रोड (~1.5×10⁷ K) में 4 प्रोटॉन संलयित होकर ⁴He बनाते हैं और 26.7 MeV ऊर्जा मुक्त करते हैं।" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(() => drawP1(0), 40);
+    if (idx === 1) setTimeout(() => drawP2(0), 40);
+    if (idx === 2) setTimeout(() => drawP3(0), 40);
+    if (idx === 3) setTimeout(() => drawP4(0), 40);
+    if (idx === 4) setTimeout(() => drawP5(0), 40);
+    if (idx === 5) setTimeout(() => drawP6(0), 40);
+    if (idx === 7) setTimeout(drawP8, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawP1(0);
+  drawP2(0);
+  drawP3(0);
+  drawP4(0);
+  drawP5(0);
+  drawP6(0);
+  drawP8();
+  buildQuiz('c12Ch13Quiz', c12Ch13QuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

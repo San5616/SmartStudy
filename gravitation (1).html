@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Ch 3: गुरुत्वाकर्षण (Gravitation) — 3D Smart Physics</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="smartclass.css">
+<style>
+  .visual-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px;
+  }
+  .visual-strip.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .visual-strip, .visual-strip.four { grid-template-columns: repeat(2, 1fr); } }
+  .v-card {
+    background: var(--sub-bg); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 7px 6px; text-align: center; font-size: 0.76rem; color: var(--text-soft);
+  }
+  .v-card svg { width: 100%; height: 62px; display: block; margin: 0 auto 3px; }
+  .v-card strong { display: block; color: var(--yellow); font-size: 0.78rem; }
+
+  .tip-pill {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.12));
+    border-left: 4px solid var(--yellow); font-size: 0.9rem; color: var(--text);
+  }
+  .tip-pill strong { color: var(--yellow); }
+
+  .speed-row { display: inline-flex; gap: 4px; align-items: center; }
+  .spd-btn {
+    padding: 3px 7px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-soft); font-size: 0.72rem;
+    font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .spd-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+
+  .hw-ans-btn {
+    margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(16,185,129,0.14);
+    color: var(--green); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .hw-ans-box {
+    display: none; margin-top: 4px; padding: 6px 9px; border-radius: 8px;
+    background: rgba(16,185,129,0.12); border-left: 3px solid var(--green);
+    color: var(--text); font-size: 0.88rem;
+  }
+  .hw-ans-box.open { display: block; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; border-top: 4px solid var(--cyan);
+  }
+  .rev-card.amber { border-top-color: var(--yellow); }
+  .rev-card.green { border-top-color: var(--green); }
+  .rev-card.purple { border-top-color: var(--purple); }
+  .rev-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--yellow); }
+
+  .drag-hint {
+    font-size: 0.72rem; color: var(--green); font-weight: 700;
+    background: rgba(16,185,129,0.14); padding: 2px 8px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas"></canvas>
+<div class="pen-bar" id="penBar"></div>
+
+<div class="topbar">
+  <div class="top-left">
+    <a href="index.html" class="home-btn">🏠 Class 9</a>
+    <span class="ch-title" style="color:#10b981">🪐 गुरुत्वाकर्षण (Gravitation — 3D Lab)</span>
+    <span class="admin-badge">👑 ADMIN</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Day</button>
+    <div class="font-ctrl" title="Font Size %">
+      <button onclick="changeFontPct(-10)">−</button>
+      <span id="fontPctLbl" onclick="resetFontPct()" style="cursor:pointer">100%</span>
+      <button onclick="changeFontPct(10)">+</button>
+    </div>
+    <button class="tbtn" id="penBtn" onclick="togglePen()">✏️ Pen</button>
+    <button class="tbtn" id="inlineEditBtn" style="display:none" onclick="toggleInlineEdit()">✏️ Edit Text</button>
+    <button class="tbtn" id="teacherBtn" onclick="openTeacherModal()">🔐 Admin</button>
+    <button class="tbtn" onclick="toggleFS()">⛶ TV</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== SLIDE 1: UNIVERSAL LAW OF GRAVITATION ==================== -->
+  <section class="slide active" data-slide="0" data-label="C1: गुरुत्वाकर्षण नियम">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 1: न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम व महत्व (Universal Law of Gravitation)</h2>
+        <div class="en-sub">Centripetal Force • F = G(m₁m₂)/d² • Inverse-Square Law • Value &amp; SI Unit of G</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): F = G(m₁m₂)/d² | G = 6.67 × 10⁻¹¹ N m² kg⁻² (सर्वत्र नियत!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(0)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 1 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.1 गुरुत्वाकर्षण का सार्वत्रिक नियम (कथन, सूत्र F = G m₁m₂/d² व व्युत्क्रम-वर्ग नियम)" data-subtopic-id="grv_1_1">
+            <span class="box-tag">🪐 न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम (5-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>कथन:</strong> विश्व का प्रत्येक पिंड हर दूसरे पिंड को एक आकर्षण बल से आकर्षित करता है, जो दोनों पिंडों के <strong>द्रव्यमानों के गुणनफल के अनुक्रमानुपाती</strong> ($F \propto m_1 m_2$) तथा उनके बीच की <strong>दूरी के वर्ग के व्युत्क्रमानुपाती</strong> ($F \propto 1/d^2$) होता है।</p>
+            <div class="big-formula">F = G (m₁ × m₂)/d²</div>
+            <p>इसे <strong>व्युत्क्रम-वर्ग नियम (Inverse-Square Law)</strong> भी कहते हैं। यदि दूरी दोगुनी ($2d$) करें तो बल <strong>एक-चौथाई ($F/4$)</strong> हो जाता है, और दूरी आधी ($d/2$) करें तो बल <strong>4 गुना ($4F$)</strong> हो जाता है!</p>
+            <div class="en-block"><strong>Universal Law:</strong> Every object in the universe attracts every other object with a force F = G(m₁m₂)/d². Doubling distance makes force F/4; halving distance makes force 4F.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.2 सार्वत्रिक गुरुत्वीय स्थिरांक G का मान (6.67 × 10⁻¹¹), SI मात्रक व हेनरी कैवेंडिश प्रयोग" data-subtopic-id="grv_1_2">
+            <span class="box-tag">🔢 गुरुत्वीय स्थिरांक (G) की विशेषताएँ <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>मान:</strong> $G = 6.673 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}$ (हेनरी कैवेंडिश ने सुग्राही तुला से मापा)।</li>
+              <li><strong>सार्वत्रिक क्यों?</strong> $G$ का मान पूरे ब्रह्मांड में — पृथ्वी, चंद्रमा, जल या अंतरिक्ष — <strong>हर जगह एकसमान</strong> रहता है और माध्यम पर निर्भर नहीं करता।</li>
+              <li><strong>कमजोर बल:</strong> $G$ का मान अत्यंत छोटा होने के कारण दो साधारण वस्तुओं (जैसे 2 छात्रों) के बीच यह बल महसूस नहीं होता, पर पृथ्वी जैसे विशाल द्रव्यमान पर बहुत प्रबल होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Universal Constant G:</strong> G = 6.673 × 10⁻¹¹ N m² kg⁻² (measured by Henry Cavendish). It is constant everywhere in the universe and independent of medium.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.3 सार्वत्रिक गुरुत्वाकर्षण नियम के 4 मुख्य महत्व (पृथ्वी से जुड़ाव, चंद्रमा, ग्रह व ज्वार-भाटा)" data-subtopic-id="grv_1_3">
+            <span class="box-tag">🌍 इस नियम के 4 प्रमुख महत्व (Board 3-Mark VVI) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ol style="padding-left:18px;">
+              <li>हमें <strong>पृथ्वी से बाँधे</strong> रखने वाला बल।</li>
+              <li>पृथ्वी के चारों ओर <strong>चंद्रमा की गति</strong> (अभिकेंद्र बल प्रदान करता है)।</li>
+              <li>सूर्य के चारों ओर <strong>सभी ग्रहों की गति</strong>।</li>
+              <li>चंद्रमा तथा सूर्य के आकर्षण के कारण समुद्र में <strong>ज्वार तथा भाटा (Tides)</strong> आना।</li>
+            </ol>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><circle cx="24" cy="27" r="12" fill="#0ea5e9"/><circle cx="76" cy="27" r="15" fill="#f97316"/><line x1="39" y1="27" x2="58" y2="27" stroke="#facc15" stroke-width="2.5" stroke-dasharray="3 2"/><text x="50" y="14" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="800">d → F</text></svg>
+                <strong>मूल दूरी (d)</strong>बल = F
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><circle cx="14" cy="27" r="9" fill="#0ea5e9"/><circle cx="86" cy="27" r="11" fill="#f97316"/><line x1="25" y1="27" x2="73" y2="27" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="14" text-anchor="middle" fill="#f87171" font-size="9" font-weight="800">2d → F/4</text></svg>
+                <strong>दोगुनी दूरी (2d)</strong>बल = 1/4 गुना!
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><circle cx="38" cy="27" r="12" fill="#0ea5e9"/><circle cx="66" cy="27" r="14" fill="#f97316"/><text x="50" y="12" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="800">d/2 → 4F</text></svg>
+                <strong>आधी दूरी (d/2)</strong>बल = 4 गुना!
+              </div>
+            </div>
+            <div class="en-block"><strong>Importance:</strong> Binds us to Earth, keeps Moon orbiting Earth, keeps planets orbiting the Sun, and causes ocean tides due to Moon and Sun.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C1):</strong>
+            <ol>
+              <li>यदि दो वस्तुओं के बीच की दूरी को तिगुना (3d) कर दिया जाए, तो गुरुत्वाकर्षण बल कितना हो जाएगा?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">चूँकि $F \propto 1/d^2$, दूरी 3 गुना करने पर बल $1/3^2 = $ <strong>1/9 गुना ($F/9$)</strong> हो जाएगा।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🪐 3D Universal Gravity &amp; Inverse-Square Lab</h3>
+              <span class="drag-hint">Interactive Space Field</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="g1Pre0" onclick="setG1Pre(0)">🔵 Base (d = 2 m)</button>
+              <button class="pbtn" id="g1Pre1" onclick="setG1Pre(1)">📏 Double (2d → F/4)</button>
+              <button class="pbtn" id="g1Pre2" onclick="setG1Pre(2)">🧲 Half (d/2 → 4F)</button>
+              <button class="pbtn" id="g1Pre3" onclick="setG1Pre(3)">⚖️ Double Both m (4F)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvGrv1" height="255"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>🔵 Mass m₁ (×10⁵ kg)</span><span id="g1M1Val">2.0</span></label><input type="range" id="g1M1" min="1" max="10" step="0.5" value="2" oninput="drawGrv1()"></div>
+              <div class="slider-item"><label><span>🟠 Mass m₂ (×10⁵ kg)</span><span id="g1M2Val">3.0</span></label><input type="range" id="g1M2" min="1" max="10" step="0.5" value="3" oninput="drawGrv1()"></div>
+              <div class="slider-item"><label><span>📏 Distance d (m)</span><span id="g1DVal">2.0 m</span></label><input type="range" id="g1D" min="1" max="6" step="0.5" value="2" oninput="drawGrv1()"></div>
+            </div>
+            <div class="readout-bar" id="g1Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: FREE FALL & ACCELERATION DUE TO GRAVITY (g) ==================== -->
+  <section class="slide" data-slide="1" data-label="C2: मुक्त पतन व g">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 2: मुक्त पतन, गुरुत्वीय त्वरण (g = GM/R²) तथा ध्रुव बनाम विषुवत वृत्त (Free Fall &amp; g)</h2>
+        <div class="en-sub">g = 9.8 m/s² • Independent of Mass m • Vacuum Feather-Coin Proof • Poles vs Equator &amp; G vs g</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: g = GM/R² = 9.8 m s⁻² | m से स्वतंत्र! | ध्रुव पर g अधिकतम, विषुवत पर न्यूनतम</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(1)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 2 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.4 मुक्त पतन (Free Fall) तथा g = GM/R² की व्युत्पत्ति व मान (9.8 m s⁻²)" data-subtopic-id="grv_2_1">
+            <span class="box-tag">🍎 मुक्त पतन व g = GM/R² प्रमाण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>जब कोई वस्तु केवल पृथ्वी के गुरुत्व बल के अधीन गिरती है, तो उसे <strong>मुक्त पतन (Free Fall)</strong> कहते हैं।<br>
+            न्यूटन द्वितीय नियम से $F = mg$ और गुरुत्वाकर्षण नियम से $F = \frac{GMm}{R^2}$:<br>
+            $mg = \frac{GMm}{R^2}$ (दोनों ओर $m$ कटने पर) ⇒</p>
+            <div class="big-formula">g = GM/R² ≈ 9.8 m s⁻²</div>
+            <p><strong>महा-तथ्य:</strong> सूत्र में गिरने वाली वस्तु का द्रव्यमान <strong>$m$ नहीं है!</strong> अतः निर्वात (Vacuum) में भारी पत्थर और हल्का पंख/कागज़ <strong>बिल्कुल एक साथ</strong> ज़मीन पर गिरते हैं।</p>
+            <div class="en-block"><strong>Free Fall:</strong> mg = GMm/R² ⇒ <strong>g = GM/R² ≈ 9.8 m s⁻²</strong>. Since mass m cancels out, all objects (heavy or light) fall at the exact same rate in vacuum!</div>
+          </div>
+
+          <div class="box" data-subtopic="3.5 पृथ्वी के आकार का g पर प्रभाव — ध्रुवों पर g अधिक व विषुवत वृत्त (Equator) पर कम क्यों?" data-subtopic-id="grv_2_2">
+            <span class="box-tag">🌍 ध्रुव बनाम विषुवत वृत्त (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>पृथ्वी पूर्ण गोला न होकर ध्रुवों (Poles) पर थोड़ी चपटी और विषुवत वृत्त (Equator) पर उभरी हुई है ⇒ <strong>$R_{\text{equator}} > R_{\text{pole}}$</strong> (लगभग 21 km अधिक)।<br>
+            चूँकि $g \propto 1/R^2$, अतः <strong>ध्रुवों पर $g$ का मान अधिकतम</strong> और <strong>विषुवत वृत्त पर न्यूनतम</strong> होता है!</p>
+            <div class="en-block"><strong>Shape of Earth:</strong> Earth bulges at the equator ($R_e > R_p$). Since $g \propto 1/R^2$, $g$ is <strong>maximum at the Poles</strong> and <strong>minimum at the Equator</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.6 G तथा g में 4 मुख्य अंतर एवं गुरुत्व के अधीन गति के तीनों समीकरण" data-subtopic-id="grv_2_3">
+            <span class="box-tag">⚖️ G बनाम g अंतर (4-Mark VVI) व गुरुत्वीय गति समीकरण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>तुलना</th><th>सार्वत्रिक स्थिरांक (G)</th><th>गुरुत्वीय त्वरण (g)</th></tr>
+              <tr><td>मान</td><td>$6.67 \times 10^{-11}$ (सर्वत्र नियत)</td><td>$9.8\text{ m s}^{-2}$ (स्थान अनुसार बदलता है)</td></tr>
+              <tr><td>मात्रक</td><td>N m² kg⁻²</td><td>m s⁻²</td></tr>
+              <tr><td>राशि</td><td>अदिश (Scalar)</td><td>सदिश (Vector — केंद्र की ओर)</td></tr>
+            </table>
+            <div class="tip-pill"><strong>📐 मुक्त पतन के 3 समीकरण:</strong> $v = u + gt$ | $h = ut + \frac{1}{2}gt^2$ | $v^2 - u^2 = 2gh$ (<strong>नीचे गिरने पर $+g$</strong>, <strong>ऊपर फेंकने पर $-g$</strong> और उच्चतम बिंदु पर $v = 0$ लें!)।</div>
+            <div class="en-block"><strong>Equations under Gravity:</strong> Replace a with +g (falling down) or −g (thrown upward) in the three equations of motion.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C2):</strong>
+            <ol>
+              <li>यदि कोई गेंद 45 m ऊँची छत से गिराई जाए ($g = 10\text{ m/s}^2$), तो वह कितने समय में ज़मीन पर पहुँचेगी?
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">$h = \frac{1}{2}gt^2 \Rightarrow 45 = 5t^2 \Rightarrow t^2 = 9 \Rightarrow$ <strong>t = 3 s</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🪶🪙 3D Vacuum Tube Free Fall &amp; Poles vs Equator Lab</h3>
+              <button class="sbtn amber" id="g2DropBtn" onclick="triggerG2Drop()">⬇ Drop Both!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="g2Mode0" onclick="setG2Mode(0)">💨 With Air (हवा में)</button>
+              <button class="pbtn" id="g2Mode1" onclick="setG2Mode(1)">✨ Vacuum Tube (निर्वात)</button>
+              <button class="pbtn" id="g2Mode2" onclick="setG2Mode(2)">🌍 Poles vs Equator</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvGrv2" height="260" style="cursor:pointer" title="Tap canvas to Drop!"></canvas></div>
+            <div class="ctrl-row">
+              <button class="sbtn primary" onclick="triggerG2Drop()">⬇ Drop Again</button>
+              <input type="range" id="g2Scrub" min="0" max="100" value="0" oninput="scrubG2(this.value)" style="flex:1">
+              <div class="speed-row">
+                <button class="spd-btn" id="g2s50" onclick="setG2Spd(0.4)">Slow</button>
+                <button class="spd-btn active" id="g2s100" onclick="setG2Spd(1)">1x</button>
+              </div>
+            </div>
+            <div class="readout-bar" id="g2Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MASS VS WEIGHT (EARTH VS MOON) ==================== -->
+  <section class="slide" data-slide="2" data-label="C3: द्रव्यमान व भार">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 3: द्रव्यमान बनाम भार तथा चंद्रमा पर वस्तु का भार (Mass vs Weight — Earth &amp; Moon)</h2>
+        <div class="en-sub">W = m × g • Mass Constant Everywhere • Weight Varies • W_moon = (1/6) W_earth (5-Mark Proof!)</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): W = m·g (SI: न्यूटन N) | W_moon = (1/6) W_earth | चंद्रमा पर द्रव्यमान नहीं बदलता!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(2)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 3 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.7 द्रव्यमान (Mass) तथा भार (Weight W = mg) में 5 मुख्य अंतर (Board VVI)" data-subtopic-id="grv_3_1">
+            <span class="box-tag">⚖️ द्रव्यमान बनाम भार (4-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <table class="mini-tbl">
+              <tr><th>गुण</th><th>द्रव्यमान (Mass, m)</th><th>भार (Weight, W = mg)</th></tr>
+              <tr><td>परिभाषा</td><td>वस्तु में निहित पदार्थ की मात्रा (जड़त्व की माप)</td><td>पृथ्वी द्वारा वस्तु पर लगाया गया गुरुत्वीय आकर्षण बल</td></tr>
+              <tr><td>SI मात्रक</td><td><strong>किलोग्राम (kg)</strong></td><td><strong>न्यूटन (N)</strong></td></tr>
+              <tr><td>राशि</td><td>अदिश (Scalar)</td><td>सदिश (Vector — नीचे की ओर)</td></tr>
+              <tr><td>परिवर्तन</td><td>सर्वत्र <strong>नियत (कभी 0 नहीं)</strong></td><td>स्थान अनुसार बदलता है (अंतरिक्ष/पृथ्वी केंद्र पर <strong>0</strong>)</td></tr>
+              <tr><td>मापक यंत्र</td><td>दंड तुला (Beam Balance)</td><td>कमानीदार तुला (Spring Balance)</td></tr>
+            </table>
+            <div class="en-block"><strong>Mass vs Weight:</strong> Mass (kg, scalar) is constant everywhere. Weight W = mg (Newton, vector) changes with g and becomes zero at Earth's center or in deep space.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.8 चंद्रमा पर वस्तु का भार पृथ्वी पर भार का 1/6 होता है — गणितीय प्रमाण (5-Mark VVI)" data-subtopic-id="grv_3_2">
+            <span class="box-tag">🌙 सिद्ध करें: W_moon = (1/6) W_earth (5-Mark VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">W_moon = (1/6) × W_earth &nbsp;|&nbsp; g_moon ≈ 1.63 m s⁻²</div>
+            <p><strong>प्रमाण:</strong> पृथ्वी का द्रव्यमान $M_e = 5.98 \times 10^{24}\text{ kg}$, त्रिज्या $R_e = 6.37 \times 10^6\text{ m}$ तथा चंद्रमा का $M_m = 7.36 \times 10^{22}\text{ kg}$, $R_m = 1.74 \times 10^6\text{ m}$।<br>
+            अनुपात: $\frac{W_m}{W_e} = \frac{M_m}{M_e} \times \left(\frac{R_e}{R_m}\right)^2 = \frac{7.36 \times 10^{22}}{5.98 \times 10^{24}} \times \left(\frac{6.37}{1.74}\right)^2 \approx 0.165 \approx$ <strong>1/6</strong> (सिद्ध!)।</p>
+            <div class="tip-pill"><strong>🔥 बोर्ड ट्रैप अलर्ट:</strong> यदि पृथ्वी पर किसी का द्रव्यमान <strong>60 kg</strong> है, तो चंद्रमा पर उसका <strong>द्रव्यमान 60 kg ही रहेगा</strong> (10 kg नहीं!), जबकि उसका <strong>भार 588 N से घटकर 98 N (1/6)</strong> हो जाएगा!</div>
+            <div class="en-block"><strong>Moon Proof:</strong> W_m / W_e = (M_m/M_e)(R_e/R_m)² ≈ 0.165 ≈ <strong>1/6</strong>. Mass stays 60 kg on both Earth and Moon!</div>
+          </div>
+
+          <div class="box" data-subtopic="3.9 विभिन्न ग्रहों व अंतरिक्ष (भारहीनता) में भार तथा 1 kg वस्तु का भार (9.8 N)" data-subtopic-id="grv_3_3">
+            <span class="box-tag">🚀 अन्य ग्रहों पर भार व 1 kg = 9.8 N <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>पृथ्वी पर 1 kg द्रव्यमान का भार = $1 \times 9.8 =$ <strong>9.8 N</strong> होता है। बृहस्पति (Jupiter) पर गुरुत्व $24.8\text{ m/s}^2$ होने से भार पृथ्वी से <strong>2.5 गुना अधिक</strong> हो जाता है, जबकि अंतरिक्ष में भार <strong>0 N</strong> होता है।</p>
+            <div class="en-block">On Earth, 1 kg weighs 9.8 N. On Jupiter (g = 24.8 m/s²), weight is ~2.5× Earth weight; in deep space, weight = 0 N.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C3):</strong>
+            <ol>
+              <li>एक वस्तु का द्रव्यमान 10 kg है। पृथ्वी तथा चंद्रमा पर इसका भार (N में) कितना होगा? ($g = 9.8\text{ m/s}^2$)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">पृथ्वी पर भार = 10 × 9.8 = <strong>98 N</strong>; चंद्रमा पर भार = 98/6 = <strong>16.33 N</strong> (द्रव्यमान दोनों जगह 10 kg)।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>👨‍🚀🌙 3D Planetary Weight &amp; Jump Lab</h3>
+              <button class="sbtn amber" onclick="triggerG3Jump()">🦘 Test Jump!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="g3P0" onclick="setG3Planet(0)">🌍 Earth (9.8)</button>
+              <button class="pbtn" id="g3P1" onclick="setG3Planet(1)">🌙 Moon (1.63)</button>
+              <button class="pbtn" id="g3P2" onclick="setG3Planet(2)">🔴 Mars (3.7)</button>
+              <button class="pbtn" id="g3P3" onclick="setG3Planet(3)">🪐 Jupiter (24.8)</button>
+              <button class="pbtn" id="g3P4" onclick="setG3Planet(4)">🌌 Space (0)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvGrv3" height="255" style="cursor:pointer" title="Tap canvas to Jump!"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>👨‍🚀 Astronaut Mass m (Constant!)</span><span id="g3MVal">60 kg</span></label><input type="range" id="g3M" min="10" max="120" step="5" value="60" oninput="drawGrv3()"></div>
+            </div>
+            <div class="readout-bar" id="g3Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: THRUST & PRESSURE ==================== -->
+  <section class="slide" data-slide="3" data-label="C4: प्रणोद व दाब">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 4: प्रणोद तथा दाब (Thrust &amp; Pressure: P = F/A) व दैनिक अनुप्रयोग</h2>
+        <div class="en-sub">Thrust (Perpendicular Force, N) • Pressure = Thrust/Area • SI Unit: Pascal (1 Pa = 1 N/m²) • Fluids Pressure</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: दाब (P) = प्रणोद/क्षेत्रफल = F/A | SI: पास्कल (1 Pa = 1 N m⁻²) | कम क्षेत्रफल ⇒ अधिक दाब!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(3)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 4 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.10 प्रणोद (Thrust) तथा दाब (Pressure = F/A) की परिभाषा व SI मात्रक पास्कल (Pa)" data-subtopic-id="grv_4_1">
+            <span class="box-tag">🧱 प्रणोद (Thrust) व दाब (Pressure) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>प्रणोद (Thrust):</strong> किसी वस्तु की सतह के <strong>लंबवत (Perpendicular)</strong> लगने वाले बल को प्रणोद कहते हैं। SI मात्रक = <strong>न्यूटन (N)</strong>।</li>
+              <li><strong>दाब (Pressure):</strong> प्रति एकांक क्षेत्रफल पर लगने वाले प्रणोद को दाब कहते हैं। SI मात्रक = <strong>N m⁻² या पास्कल (Pa)</strong> (ब्लेज़ पास्कल के सम्मान में)।</li>
+            </ul>
+            <div class="big-formula">दाब P = प्रणोद (F)/क्षेत्रफल (A) &nbsp;&nbsp;(1 Pa = 1 N m⁻²)</div>
+            <div class="en-block"><strong>Thrust:</strong> Net force acting perpendicular to a surface (unit: N). <strong>Pressure:</strong> Thrust per unit area, P = F/A (SI unit: Pascal, 1 Pa = 1 N m⁻²).</div>
+          </div>
+
+          <div class="box" data-subtopic="3.11 कम क्षेत्रफल ⇒ अधिक दाब तथा अधिक क्षेत्रफल ⇒ कम दाब के 6 दैनिक उदाहरण (Board VVI)" data-subtopic-id="grv_4_2">
+            <span class="box-tag">🐪 दैनिक जीवन में दाब के 6 VVI उदाहरण <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>अधिक दाब (छोटा क्षेत्रफल A):</strong> (1) चाकू की धार पतली होती है ताकि कम बल से फल आसानी से कटे; (2) कील/सुई की नोक नुकीली होती है ताकि लकड़ी में आसानी से धँस जाए।</li>
+              <li><strong>कम दाब (बड़ा क्षेत्रफल A):</strong> (3) स्कूल बैग की पट्टियाँ चौड़ी होती हैं ताकि कंधों पर दाब कम पड़े; (4) ऊँट के चौड़े गद्दीदार पैर रेत में नहीं धँसते; (5) भारी ट्रक/ट्रैक्टर के टायर चौड़े और दोहरे होते हैं; (6) भवनों की नींव चौड़ी बनाई जाती है।</li>
+            </ul>
+            <div class="visual-strip">
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><rect x="16" y="24" width="68" height="18" rx="3" fill="#dc2626"/><rect x="6" y="42" width="88" height="8" rx="2" fill="#eab308"/><text x="50" y="16" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="800">बड़ा A → कम दाब</text></svg>
+                <strong>लेटी हुई ईंट</strong>रेत में कम धँसती है
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><rect x="38" y="8" width="24" height="38" rx="3" fill="#dc2626"/><path d="M6 42 Q34 42 38 48 L62 48 Q66 42 94 42 L94 52 L6 52 Z" fill="#eab308"/><text x="78" y="22" fill="#f87171" font-size="9" font-weight="800">उच्च दाब!</text></svg>
+                <strong>खड़ी ईंट</strong>रेत में गहरा धँसती है
+              </div>
+              <div class="v-card">
+                <svg viewBox="0 0 100 54"><path d="M12 36 L68 20 L88 22 L68 30 L12 36 Z" fill="#cbd5e1"/><rect x="6" y="32" width="24" height="8" rx="2" fill="#92400e"/><text x="54" y="47" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="800">तेज़ धार = कम A</text></svg>
+                <strong>चाकू / कील</strong>आसानी से काटता है
+              </div>
+            </div>
+            <div class="en-block"><strong>Inverse Area Rule ($P \propto 1/A$):</strong> Sharp knives &amp; nails reduce area for high pressure; wide school-bag straps, camel feet, wide foundations &amp; double tyres increase area for low pressure.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.12 तरलों (द्रव व गैस) में दाब — सभी दिशाओं में समान संचरण" data-subtopic-id="grv_4_3">
+            <span class="box-tag">💧 तरलों में दाब (Pressure in Fluids) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>सभी द्रव व गैसें <strong>तरल (Fluids)</strong> कहलाती हैं। ठोस केवल नीचे की ओर दाब लगाते हैं, जबकि तरल अपने भार के कारण बर्तन की तली तथा दीवारों पर <strong>सभी दिशाओं में</strong> समान रूप से दाब डालते हैं।</p>
+            <div class="en-block"><strong>Fluid Pressure:</strong> Fluids (liquids &amp; gases) exert pressure in <strong>all directions</strong> on the base and walls of the container, and transmit applied pressure undiminished.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C4):</strong>
+            <ol>
+              <li>एक पतली तथा मजबूत डोरी से बने पट्टे की सहायता से स्कूल बैग को उठाना कठिन क्यों होता है? (NCERT VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">पतली डोरी का <strong>क्षेत्रफल $A$ बहुत कम</strong> होता है; $P = F/A$ के कारण कंधे पर बहुत <strong>अधिक दाब</strong> पड़ता है और दर्द होता है।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🧱 3D Brick-on-Sand Pressure &amp; Area Lab</h3>
+              <button class="sbtn amber" onclick="triggerG4Drop()">⬇ Drop Brick!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="g4Ori0" onclick="setG4Ori(0)">🛏️ Flat (40×20 cm)</button>
+              <button class="pbtn" id="g4Ori1" onclick="setG4Ori(1)">📏 Side (40×10 cm)</button>
+              <button class="pbtn" id="g4Ori2" onclick="setG4Ori(2)">🗼 Upright (20×10 cm)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvGrv4" height="255" style="cursor:pointer" title="Tap canvas to Drop Brick on Sand!"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>🧱 Brick Mass (kg)</span><span id="g4MVal">5.0 kg</span></label><input type="range" id="g4M" min="1" max="15" step="1" value="5" oninput="drawGrv4()"></div>
+            </div>
+            <div class="readout-bar" id="g4Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: BUOYANCY & ARCHIMEDES' PRINCIPLE ==================== -->
+  <section class="slide" data-slide="4" data-label="C5: उत्प्लावन व आर्किमिडीज">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 5: उत्प्लावकता, तैरने–डूबने की शर्त तथा आर्किमिडीज का सिद्धांत (Buoyancy &amp; Archimedes)</h2>
+        <div class="en-sub">Upthrust (Buoyant Force) • Float vs Sink Density Rule • Archimedes' Principle &amp; Eureka Overflow Lab</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board (5-Mark): उत्प्लावन बल = विस्थापित तरल का भार | ρ_वस्तु &lt; ρ_द्रव ⇒ तैरेगी, &gt; ⇒ डूबेगी!</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(4)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 5 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box" data-subtopic="3.13 उत्प्लावन बल (Buoyant Force / Upthrust) तथा पानी में वस्तु हल्की क्यों लगती है?" data-subtopic-id="grv_5_1">
+            <span class="box-tag">💧 उत्प्लावकता (Buoyancy / Upthrust) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>जब किसी वस्तु को किसी तरल (जैसे पानी) में डुबोया जाता है, तो तरल वस्तु पर <strong>ऊपर की ओर एक बल</strong> लगाता है जिसे <strong>उत्प्लावन बल (Buoyant Force / Upthrust)</strong> कहते हैं। इसी कारण कुएँ से पानी से भरी बाल्टी पानी के अंदर हल्की लगती है।</p>
+            <div class="en-block"><strong>Buoyancy:</strong> The upward force exerted by a fluid on an immersed object is called <strong>Buoyant Force (Upthrust)</strong>. Its magnitude depends on the fluid's density and the immersed volume.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.14 वस्तु पानी पर क्यों तैरती या डूबती है? (घनत्व तुलना नियम — Board VVI)" data-subtopic-id="grv_5_2">
+            <span class="box-tag">⚖️ तैरने व डूबने का गोल्डन नियम <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>तैरना (Float):</strong> यदि वस्तु का घनत्व पानी के घनत्व ($1000\text{ kg/m}^3$ या $1\text{ g/cm}^3$) से <strong>कम</strong> हो (जैसे कॉर्क, लकड़ी, बर्फ) ⇒ उत्प्लावन बल ≥ भार।</li>
+              <li><strong>डूबना (Sink):</strong> यदि वस्तु का घनत्व पानी के घनत्व से <strong>अधिक</strong> हो (जैसे लोहे की कील, पत्थर, सोना) ⇒ भार &gt; उत्प्लावन बल।</li>
+            </ul>
+            <div class="en-block"><strong>Floating vs Sinking:</strong> Objects of density less than liquid ($\rho < \rho_L$) <strong>float</strong>; objects of density greater than liquid ($\rho > \rho_L$) <strong>sink</strong>.</div>
+          </div>
+
+          <div class="box formula" data-subtopic="3.15 आर्किमिडीज का सिद्धांत (कथन, यूरेका प्रयोग व 4 प्रमुख अनुप्रयोग — 5-Mark VVI)" data-subtopic-id="grv_5_3">
+            <span class="box-tag">👑 आर्किमिडीज का सिद्धांत (5-Mark Most VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p><strong>सिद्धांत:</strong> जब किसी वस्तु को किसी तरल में <strong>पूर्ण या आंशिक रूप से डुबोया</strong> जाता है, तो वह ऊपर की दिशा में एक बल (उत्प्लावन बल) का अनुभव करती है, जो <strong>वस्तु द्वारा हटाए गए (विस्थापित) तरल के भार के बराबर</strong> होता है।</p>
+            <div class="big-formula">उत्प्लावन बल (भार में कमी) = विस्थापित तरल का भार</div>
+            <p><strong>4 अनुप्रयोग:</strong> (1) जलयानों व पनडुब्बियों का डिज़ाइन; (2) <strong>दुग्धमापी (Lactometer)</strong> — दूध की शुद्धता जाँचने; (3) <strong>हाइड्रोमीटर (Hydrometer)</strong> — द्रवों का घनत्व मापने; (4) सोने के मुकुट की शुद्धता।</p>
+            <div class="en-block"><strong>Archimedes' Principle:</strong> When a body is immersed fully or partially in a fluid, it experiences an upward force equal to the weight of the fluid displaced by it. Used in ships, submarines, lactometers &amp; hydrometers.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C5):</strong>
+            <ol>
+              <li>आर्किमिडीज का सिद्धांत लिखिए और इसके 2 प्रमुख अनुप्रयोग बताइए। (NCERT VVI)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">किसी तरल में डुबोई वस्तु पर ऊपर लगने वाला उत्प्लावन बल हटाए गए तरल के भार के बराबर होता है। उपयोग: (1) जहाज व पनडुब्बी निर्माण, (2) दुग्धमापी (Lactometer)।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>💧⚖️ 3D Buoyancy Tank &amp; Eureka Overflow Lab</h3>
+              <button class="sbtn amber" onclick="dropG5Block()">💦 Dip Block!</button>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="g5Mat0" onclick="setG5Mat(0)">🪵 Wood (0.6)</button>
+              <button class="pbtn" id="g5Mat1" onclick="setG5Mat(1)">🧊 Ice (0.9)</button>
+              <button class="pbtn" id="g5Mat2" onclick="setG5Mat(2)">🔩 Iron (7.8)</button>
+              <button class="pbtn" id="g5Mat3" onclick="setG5Mat(3)">👑 Gold (19.3)</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvGrv5" height="255" style="cursor:pointer"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span>🧪 Liquid Density (g/cm³)</span><span id="g5LiqVal">1.00 (Water)</span></label><input type="range" id="g5Liq" min="0.8" max="13.6" step="0.2" value="1.0" oninput="drawGrv5()"></div>
+              <div class="slider-item"><label><span>📦 Block Volume (cm³)</span><span id="g5VolVal">500 cm³</span></label><input type="range" id="g5Vol" min="200" max="1000" step="100" value="500" oninput="drawGrv5()"></div>
+            </div>
+            <div class="readout-bar" id="g5Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: RELATIVE DENSITY, SHIPS & SUBMARINE ==================== -->
+  <section class="slide" data-slide="5" data-label="C6: घनत्व व अनुप्रयोग">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 6: घनत्व, आपेक्षिक घनत्व (Relative Density) तथा लोहे का जहाज व पनडुब्बी</h2>
+        <div class="en-sub">Density ρ = m/V • Relative Density (Unitless!) • Why Steel Ship Floats &amp; Submarine Dives</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="wb-badge">✍️ Board: घनत्व ρ = m/V (kg m⁻³) | आपेक्षिक घनत्व = ρ_पदार्थ / ρ_जल (कोई मात्रक नहीं!)</div>
+        <button class="lock-toggle" onclick="toggleSlideLock(5)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Class 6 लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="tv-grid">
+        <div class="notes-col">
+          <div class="box formula" data-subtopic="3.16 घनत्व (Density = m/V) तथा आपेक्षिक घनत्व (Relative Density — मात्रकहीन राशि)" data-subtopic-id="grv_6_1">
+            <span class="box-tag">🧪 घनत्व व आपेक्षिक घनत्व (Board VVI!) <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <div class="big-formula">घनत्व ρ = m/V &nbsp;|&nbsp; आपेक्षिक घनत्व (RD) = ρ_पदार्थ / ρ_जल</div>
+            <ul>
+              <li><strong>घनत्व SI मात्रक:</strong> <strong>kg m⁻³</strong> (CGS मात्रक: g cm⁻³; जल का घनत्व = <strong>1000 kg m⁻³ = 1 g cm⁻³</strong>)।</li>
+              <li><strong>आपेक्षिक घनत्व (RD):</strong> समान राशियों का अनुपात होने के कारण इसका <strong>कोई मात्रक नहीं होता (Unitless)</strong>!</li>
+              <li><strong>RD नियम:</strong> यदि $RD < 1$ ⇒ वस्तु जल पर तैरेगी; यदि $RD > 1$ ⇒ डूब जाएगी!</li>
+            </ul>
+            <div class="en-block"><strong>Relative Density:</strong> Ratio of density of a substance to density of water ($10^3\text{ kg/m}^3$). Being a ratio of identical quantities, RD has <strong>no unit</strong>.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.17 लोहे की कील डूब जाती है पर लोहे का भारी जहाज क्यों तैरता है? (Board VVI)" data-subtopic-id="grv_6_2">
+            <span class="box-tag">🚢 लोहे की कील बनाम लोहे का जहाज <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <p>लोहे की कील ठोस होने के कारण बहुत कम पानी विस्थापित करती है और उसका घनत्व ($7.8\text{ g/cm}^3$) पानी से अधिक है, अतः डूब जाती है। जबकि <strong>जहाज को भीतर से खोखला व कटोरे जैसा</strong> बनाया जाता है — जिससे उसमें भरी हवा सहित जहाज का <strong>औसत घनत्व पानी से कम</strong> हो जाता है और विशाल उत्प्लावन बल उसे तैरा देता है!</p>
+            <div class="en-block"><strong>Iron Nail vs Ship:</strong> A hollow steel ship encloses a huge volume of air, making its <strong>average density less than water</strong> so displaced water weight balances the ship's weight.</div>
+          </div>
+
+          <div class="box" data-subtopic="3.18 पनडुब्बी (Submarine Ballast Tanks), मृत सागर (Dead Sea) तथा दुग्धमापी (Lactometer)" data-subtopic-id="grv_6_3">
+            <span class="box-tag">🛥️ पनडुब्बी व दुग्धमापी का विज्ञान <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button></span>
+            <ul>
+              <li><strong>पनडुब्बी (Submarine):</strong> इसमें <strong>बैलास्ट टैंक (Ballast Tanks)</strong> होते हैं — उनमें पानी भरने पर औसत घनत्व बढ़ता है और पनडुब्बी नीचे गोता लगाती है; हवा भरकर पानी निकालने पर घनत्व घटता है और वह ऊपर सतह पर आ जाती है।</li>
+              <li><strong>खारा समुद्र जल:</strong> नमक घुले समुद्र के पानी का घनत्व नदी के मीठे पानी से अधिक होता है, इसलिए समुद्र में तैरना आसान होता है।</li>
+            </ul>
+            <div class="en-block"><strong>Submarine:</strong> Controls average density via Ballast Tanks (flood with water to dive; blow air to surface). Saltwater has higher density, giving extra buoyancy.</div>
+          </div>
+
+          <div class="hw-box">
+            <strong>📚 गृहकार्य (Homework — C6):</strong>
+            <ol>
+              <li>चाँदी का आपेक्षिक घनत्व 10.8 है। पानी का घनत्व $10^3\text{ kg m}^{-3}$ है। SI मात्रक में चाँदी का घनत्व क्या होगा? (NCERT)
+                <button class="hw-ans-btn" onclick="toggleHwAns(this)">👁️ उत्तर देखें</button>
+                <div class="hw-ans-box">चाँदी का घनत्व = $RD \times \rho_{\text{जल}} = 10.8 \times 10^3 =$ <strong>10,800 kg m⁻³</strong>।</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim-col">
+          <div class="sim-card">
+            <div class="sim-head">
+              <h3>🛥️🚢 3D Submarine Ballast, Ship Hull &amp; Lactometer Lab</h3>
+              <span class="drag-hint">Interactive Density Control</span>
+            </div>
+            <div class="preset-row">
+              <button class="pbtn active" id="g6M0" onclick="setG6Mode(0)">🛥️ Submarine Ballast</button>
+              <button class="pbtn" id="g6M1" onclick="setG6Mode(1)">🚢 Iron Ball vs Ship</button>
+              <button class="pbtn" id="g6M2" onclick="setG6Mode(2)">🥛 Milk Lactometer</button>
+            </div>
+            <div class="canvas-wrap"><canvas id="cvGrv6" height="255"></canvas></div>
+            <div class="ctrl-grid">
+              <div class="slider-item"><label><span id="g6SLbl">💧 Ballast Water Fill (%)</span><span id="g6SVal">35%</span></label><input type="range" id="g6Slider" min="0" max="100" value="35" oninput="drawGrv6()"></div>
+            </div>
+            <div class="readout-bar" id="g6Read"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: QUICK REVISION SHEET ==================== -->
+  <section class="slide" data-slide="6" data-label="C7: Quick Revision">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 7: त्वरित पुनरावृत्ति शीट (One-Page Quick Revision &amp; Board Cheat-Sheet)</h2>
+        <div class="en-sub">All Master Formulas • Golden Constants • Exam Traps • Rapid-Fire Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <button type="button" class="sbtn primary" onclick="openFormulaSheet()">📄 Print Formula Sheet</button>
+        <button type="button" class="sbtn amber" onclick="goSlide(9)">🎯 Direct Quiz ▶</button>
+        <button class="lock-toggle" onclick="toggleSlideLock(6)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quick Revision लॉक है</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="rev-grid">
+        <div class="rev-card amber">
+          <h3>📐 सभी प्रमुख सूत्र (All Master Formulas)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>गुरुत्वाकर्षण बल:</strong> F = G(m₁m₂)/d²</li>
+            <li><strong>G का मान:</strong> 6.67 × 10⁻¹¹ N m² kg⁻²</li>
+            <li><strong>गुरुत्वीय त्वरण:</strong> g = GM/R² = 9.8 m s⁻²</li>
+            <li><strong>भार (Weight):</strong> W = m × g (SI: न्यूटन N)</li>
+            <li><strong>चंद्रमा पर भार:</strong> W_moon = (1/6) W_earth</li>
+            <li><strong>दाब (Pressure):</strong> P = F/A (SI: Pa = N m⁻²)</li>
+            <li><strong>घनत्व व RD:</strong> ρ = m/V | RD = ρ_sub / ρ_water</li>
+          </ul>
+        </div>
+        <div class="rev-card green">
+          <h3>💡 बोर्ड महा-ट्रिक्स (Exam Traps!)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>दूरी 2× करने पर:</strong> बल <strong>1/4 गुना</strong>; दूरी आधी ⇒ <strong>4 गुना</strong>!</li>
+            <li><strong>चंद्रमा पर द्रव्यमान:</strong> 60 kg का आदमी चंद्रमा पर भी <strong>60 kg</strong> ही रहेगा (केवल भार 1/6 होता है!)।</li>
+            <li><strong>ध्रुव बनाम विषुवत:</strong> ध्रुवों पर $R$ कम ⇒ <strong>$g$ अधिकतम</strong> (सोना ध्रुव पर भारी, विषुवत पर हल्का!)।</li>
+            <li><strong>आपेक्षिक घनत्व का मात्रक?</strong> <strong>कोई मात्रक नहीं (Unitless)</strong>!</li>
+            <li><strong>निर्वात में मुक्त पतन:</strong> पत्थर व पंख <strong>एक साथ</strong> गिरते हैं ($g$ द्रव्यमान से स्वतंत्र)।</li>
+          </ul>
+        </div>
+        <div class="rev-card purple">
+          <h3>⚡ 1-लाइनर रैपिड फायर (Rapid-Fire Viva)</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>G की खोज/मापन किसने किया?</strong> हेनरी कैवेंडिश (Henry Cavendish)।</li>
+            <li><strong>दूध की शुद्धता मापने का यंत्र?</strong> दुग्धमापी (Lactometer — आर्किमिडीज सिद्धांत)।</li>
+            <li><strong>1 kg द्रव्यमान का पृथ्वी पर भार?</strong> 9.8 N।</li>
+            <li><strong>जल का घनत्व SI व CGS में?</strong> 1000 kg m⁻³ या 1 g cm⁻³।</li>
+            <li><strong>पृथ्वी के केंद्र पर किसी वस्तु का भार?</strong> शून्य (0 N), पर द्रव्यमान शून्य नहीं।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 6 SOLVED NCERT NUMERICALS ==================== -->
+  <section class="slide" data-slide="7" data-label="C8: Numericals">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 8: हल किए गए NCERT संख्यात्मक प्रश्न (6 Bilingual Solved Numericals)</h2>
+        <div class="en-sub">Step-by-Step Board Numericals • Earth–Moon Force, Free Fall, Throw Up, Moon Weight, Brick Pressure &amp; Packet Density</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('grvNums', true)">👁️ सभी हल देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('grvNums', false)">🙈 सभी हल छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('grvNums', true)">➕ नया Numerical</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(7)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Numericals लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="grvNums">
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 10.1</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> पृथ्वी का द्रव्यमान $6 \times 10^{24}\text{ kg}$ तथा चंद्रमा का $7.4 \times 10^{22}\text{ kg}$ है। यदि बीच की दूरी $3.84 \times 10^5\text{ km}$ है, तो पृथ्वी द्वारा चंद्रमा पर लगाए गए बल का परिकलन कीजिए ($G = 6.7 \times 10^{-11}$)।<div class="en-block">Mass of Earth = 6×10²⁴ kg, Moon = 7.4×10²² kg, distance = 3.84×10⁵ km. Find gravitational force exerted by Earth on Moon.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दूरी $d = 3.84 \times 10^5\text{ km} = 3.84 \times 10^8\text{ m}$।<br>$F = \frac{G M m}{d^2} = \frac{6.7 \times 10^{-11} \times 6 \times 10^{24} \times 7.4 \times 10^{22}}{(3.84 \times 10^8)^2}$ = <strong>2.02 × 10²⁰ N</strong>।<div class="en-block">d = 3.84×10⁸ m ⇒ F = <strong>2.02 × 10²⁰ N</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 10.2</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> एक कार किसी कगार से गिरकर 0.5 s में धरती पर आ गिरती है ($g = 10\text{ m/s}^2$)। (i) धरती पर टकराते समय चाल, (ii) औसत चाल, तथा (iii) कगार की ऊँचाई ज्ञात करें।<div class="en-block">A car falls off a ledge and drops to the ground in 0.5 s (g = 10 m/s²). Find (i) speed on striking ground, (ii) average speed, (iii) height of ledge.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: $u = 0, t = 0.5\text{ s}, g = 10\text{ m/s}^2$।<br>(i) $v = u + gt = 0 + 10 \times 0.5 =$ <strong>5 m/s</strong>।<br>(ii) औसत चाल = $(0 + 5)/2 =$ <strong>2.5 m/s</strong>।<br>(iii) ऊँचाई $h = \frac{1}{2}gt^2 = \frac{1}{2} \times 10 \times (0.5)^2 =$ <strong>1.25 m</strong>।<div class="en-block">(i) v = <strong>5 m/s</strong>; (ii) Avg speed = <strong>2.5 m/s</strong>; (iii) h = <strong>1.25 m</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 10.3 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> एक वस्तु को ऊर्ध्वाधर दिशा में ऊपर की ओर फेंका जाता है और यह 10 m की ऊँचाई तक पहुँचती है। (i) वस्तु कितने वेग से ऊपर फेंकी गई? (ii) उच्चतम बिंदु तक पहुँचने में कितना समय लगा? ($g = 9.8\text{ m/s}^2$)<div class="en-block">An object is thrown vertically upwards and rises to a height of 10 m. Find (i) initial velocity and (ii) time taken to reach highest point.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दिया है: $h = 10\text{ m}, v = 0, a = -9.8\text{ m/s}^2$।<br>(i) $v^2 - u^2 = 2ah \Rightarrow 0 - u^2 = 2(-9.8)(10) = -196 \Rightarrow u = \sqrt{196} =$ <strong>14 m/s</strong>।<br>(ii) $v = u + at \Rightarrow 0 = 14 - 9.8t \Rightarrow t = 14/9.8 =$ <strong>1.43 s</strong>।<div class="en-block">(i) u = √196 = <strong>14 m/s</strong>; (ii) t = 14/9.8 = <strong>1.43 s</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 10.5</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> एक वस्तु का भार पृथ्वी की सतह पर मापने पर 10 N आता है। इसका भार चंद्रमा की सतह पर मापने पर कितना होगा?<div class="en-block">An object weighs 10 N when measured on Earth's surface. What would be its weight when measured on the Moon?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">$W_{\text{moon}} = \frac{1}{6} \times W_{\text{earth}} = \frac{10}{6} =$ <strong>1.67 N</strong>।<div class="en-block">W_moon = 10/6 = <strong>1.67 N</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex 10.6 • Board VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> एक लकड़ी के गुटके का द्रव्यमान 5 kg तथा विमाएँ $40\text{ cm} \times 20\text{ cm} \times 10\text{ cm}$ हैं। मेज़ पर (a) $20\text{ cm} \times 10\text{ cm}$ तथा (b) $40\text{ cm} \times 20\text{ cm}$ फलक रखने पर दाब ज्ञात करें ($g = 9.8\text{ m/s}^2$)।<div class="en-block">A 5 kg wooden block of dimensions 40×20×10 cm rests on a table. Find pressure for base (a) 20×10 cm and (b) 40×20 cm.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">प्रणोद $F = mg = 5 \times 9.8 =$ <strong>49 N</strong>।<br>(a) $A_1 = 0.20 \times 0.10 = 0.02\text{ m}^2 \Rightarrow P_1 = 49/0.02 =$ <strong>2450 Pa (N m⁻²)</strong>।<br>(b) $A_2 = 0.40 \times 0.20 = 0.08\text{ m}^2 \Rightarrow P_2 = 49/0.08 =$ <strong>612.5 Pa (N m⁻²)</strong>।<div class="en-block">Thrust = 49 N ⇒ (a) P₁ = 49/0.02 = <strong>2450 Pa</strong>; (b) P₂ = 49/0.08 = <strong>612.5 Pa</strong>.</div></div>
+        </div>
+
+        <div class="qa-card num-type">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Exercise Q21 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> 50 g के किसी पदार्थ का आयतन 20 cm³ है। यदि पानी का घनत्व 1 g/cm³ हो, तो पदार्थ तैरेगा या डूबेगा? तथा इस पैकेट द्वारा विस्थापित पानी का द्रव्यमान कितना होगा?<div class="en-block">The volume of 50 g of a substance is 20 cm³. If water density is 1 g/cm³, will the substance float or sink? Find mass of water displaced.</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">पदार्थ का घनत्व $\rho = m/V = 50/20 =$ <strong>2.5 g/cm³</strong>।<br>चूँकि $2.5\text{ g/cm}^3 > 1\text{ g/cm}^3$ (पानी), अतः पदार्थ पानी में <strong>डूब जाएगा (Sink)</strong>!<br>विस्थापित पानी का द्रव्यमान = $V \times \rho_{\text{जल}} = 20 \times 1 =$ <strong>20 g</strong>।<div class="en-block">Density = 50/20 = 2.5 g/cm³ &gt; 1 g/cm³ ⇒ <strong>Sinks</strong>. Mass of water displaced = 20 × 1 = <strong>20 g</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: NCERT CONCEPTUAL & VIVA Q&A ==================== -->
+  <section class="slide" data-slide="8" data-label="C9: NCERT Q&A">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 9: NCERT अभ्यास व बोर्ड Viva प्रश्न-उत्तर (6 High-Yield Q&amp;A)</h2>
+        <div class="en-sub">Conceptual Questions • Poles vs Equator Gold Puzzle • Archimedes Ship Viva</div>
+      </div>
+      <div class="header-right-tools">
+        <div class="btn-row">
+          <button class="sbtn" onclick="toggleAllSols('grvQa', true)">👁️ सभी उत्तर देखें</button>
+          <button class="sbtn" onclick="toggleAllSols('grvQa', false)">🙈 सभी छिपाएं</button>
+          <button class="sbtn global-en-btn" onclick="toggleAllEnglish()">🌐 हिंदी + English</button>
+          <button class="sbtn amber admin-only" onclick="openAddQaModal('grvQa', false)">➕ नया Q&amp;A</button>
+        </div>
+        <button class="lock-toggle" onclick="toggleSlideLock(8)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>NCERT Q&amp;A लॉक हैं</h3><p>जब सर पढ़ाएंगे तब यह टॉपिक खुल जाएगा।</p></div>
+    <div class="slide-body">
+      <div class="qa-list" id="grvQa">
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q4 • VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q1.</strong> पृथ्वी तथा चंद्रमा एक-दूसरे को गुरुत्वीय बल से आकर्षित करते हैं। क्या पृथ्वी जिस बल से चंद्रमा को आकर्षित करती है वह बल, उस बल से बड़ा है या छोटा जिससे चंद्रमा पृथ्वी को आकर्षित करता है? बताइए क्यों।<div class="en-block">Earth and Moon attract each other by gravitational force. Is Earth's force on Moon greater, smaller or equal to Moon's force on Earth? Why?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">दोनों बल <strong>बिल्कुल बराबर व विपरीत दिशा में</strong> होते हैं — न्यूटन के तृतीय नियम व सार्वत्रिक गुरुत्वाकर्षण नियम ($F = G M_e M_m/d^2$) के अनुसार आकर्षण बल दोनों द्रव्यमानों पर समान लगता है।<div class="en-block">Both forces are <strong>equal in magnitude and opposite in direction</strong> by Newton's 3rd Law and the Universal Law of Gravitation.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q10 • Famous Trap!</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q2.</strong> अमित अपने एक मित्र के निर्देश पर ध्रुवों (Poles) पर कुछ ग्राम सोना खरीदता है। वह इसे विषुवत वृत्त (Equator) पर अपने मित्र को देता है। क्या उसका मित्र खरीदे हुए सोने के भार से संतुष्ट होगा?<div class="en-block">Amit buys gold at the poles and hands it to his friend at the equator. Will the friend agree with the weight of gold bought?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>नहीं!</strong> ध्रुवों पर पृथ्वी की त्रिज्या कम होने से $g$ अधिक होता है, जबकि विषुवत वृत्त पर $g$ कम होता है। इसलिए विषुवत वृत्त पर सोने का <strong>भार ($W = mg$) कम तौलेगा</strong> और मित्र असंतुष्ट हो जाएगा! (हालांकि द्रव्यमान वही है)।<div class="en-block"><strong>No!</strong> Since $g$ is less at the equator than at the poles, the gold will <strong>weigh less</strong> at the equator!</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q11</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q3.</strong> एक कागज़ की शीट, उसी प्रकार की शीट को मरोड़ कर बनाई गई गेंद से धीमी क्यों गिरती है?<div class="en-block">Why will a sheet of paper fall slower than one that is crumpled into a ball?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">खुली शीट का <strong>पृष्ठीय क्षेत्रफल अधिक</strong> होने से उस पर <strong>वायु का प्रतिरोध (Air Resistance)</strong> अधिक लगता है। मरोड़ी गई गेंद का क्षेत्रफल कम होने से वायु प्रतिरोध कम होता है, इसलिए वह तेज़ गिरती है। (निर्वात में दोनों एक साथ गिरेंगे!)।<div class="en-block">A flat sheet has larger surface area and faces more <strong>air resistance</strong> than a crumpled ball. In vacuum, both fall together.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">Board 3-Mark VVI</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q4.</strong> सभी वस्तुओं पर लगने वाला गुरुत्वीय बल उनके द्रव्यमान के समानुपाती होता है। फिर एक भारी वस्तु हल्की वस्तु के मुकाबले तेज़ी से क्यों नहीं गिरती?<div class="en-block">Gravitational force is proportional to mass. Why then does a heavy object not fall faster than a light object?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">हालांकि भारी वस्तु पर बल ($F = GMm/R^2$) अधिक लगता है, पर उसका जड़त्व (द्रव्यमान $m$) भी ठीक उसी अनुपात में अधिक होता है। त्वरण $g = F/m = GM/R^2$ में $m$ कट जाता है — अतः सभी वस्तुओं का त्वरण <strong>समान ($9.8\text{ m/s}^2$)</strong> होता है।<div class="en-block">Because acceleration $g = F/m = GM/R^2$ is independent of the falling object's mass $m$ — larger force is exactly offset by larger inertia!</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Ex Q19</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q5.</strong> पानी के भीतर किसी प्लास्टिक के गुटके को छोड़ने पर यह पानी की सतह पर क्यों आ जाता है?<div class="en-block">Why does a block of plastic released under water come up to the surface of water?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol">प्लास्टिक का घनत्व पानी से कम होने के कारण उस पर ऊपर की ओर लगने वाला <strong>उत्प्लावन बल (Upthrust)</strong> उसके भार ($mg$) से अधिक होता है — इसी परिणामी ऊपर बल के कारण वह सतह पर आ जाता है।<div class="en-block">The upward buoyant force exerted by water on the plastic block is greater than its downward weight, pushing it up to the surface.</div></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q"><span class="qa-tag">NCERT Intext</span> <button class="en-pill-btn" onclick="toggleCardEnglish(this)">🌐 EN</button><br><strong>Q6.</strong> एक तुला (Weighing Machine) पर आपका द्रव्यमान 42 kg है। क्या आपका वास्तविक द्रव्यमान 42 kg से कुछ अधिक है या कम?<div class="en-block">Your mass on a weighing machine reads 42 kg. Is your actual mass slightly more or less than 42 kg?</div></div>
+            <button class="sbtn primary sol-btn" onclick="toggleSol(this)">👁️ हल देखें</button>
+          </div>
+          <div class="qa-sol"><strong>42 kg से थोड़ा अधिक!</strong> क्योंकि हमारे चारों ओर मौजूद <strong>हवा</strong> भी हम पर ऊपर की ओर हल्का-सा <strong>उत्प्लावन बल</strong> लगाती है, जिससे तुला पर रीडिंग वास्तविक द्रव्यमान से मामूली कम दिखती है।<div class="en-block"><strong>Slightly more than 42 kg!</strong> Air also exerts a tiny upward buoyant force on our body, making the scale read slightly less than our true mass.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: 10-MCQ BOARD + NTSE QUIZ ==================== -->
+  <section class="slide" data-slide="9" data-label="C10: Quiz (10)">
+    <div class="slide-header">
+      <div class="slide-heading">
+        <h2>Class 10: त्वरित अभ्यास क्विज़ (Bihar Board + NTSE 10 MCQs)</h2>
+        <div class="en-sub">Interactive Smart Class Quiz • Poll Mode • Reveal Answer • Instant Hindi Explanation</div>
+      </div>
+      <div class="header-right-tools">
+        <button class="lock-toggle" onclick="toggleSlideLock(9)"></button>
+      </div>
+    </div>
+    <div class="locked-card" style="display:none"><div class="lock-ico">🔒</div><h3>Quiz लॉक है</h3><p>जब सर टेस्ट लेंगे तब यह खुलेगा।</p></div>
+    <div class="slide-body">
+      <div class="quiz-box" id="gravQuiz"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="goSlide(currentSlide-1)">◀ पिछला</button>
+  <div class="slide-pills" id="slidePills"></div>
+  <button class="nav-btn" id="nextBtn" onclick="goSlide(currentSlide+1)">अगला ▶</button>
+</div>
+
+<script>const STORAGE_KEY = 'class9_grav_locks_v3';</script>
+<script src="smartclass.js"></script>
+<script>
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function prepCv(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const w = c.clientWidth || 520, h = c.clientHeight || 255;
+    if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) {
+      c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+    }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { c, ctx, w, h };
+  }
+  function toggleHwAns(btn) {
+    const box = btn.nextElementSibling;
+    if (!box) return;
+    const on = box.classList.toggle('open');
+    btn.textContent = on ? '🙈 छिपाएं' : '👁️ उत्तर देखें';
+  }
+
+  let _sfxAc = null;
+  function getSfxAc() {
+    if (!_sfxAc) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) _sfxAc = new AC();
+    }
+    if (_sfxAc && _sfxAc.state === 'suspended') _sfxAc.resume().catch(() => {});
+    return _sfxAc;
+  }
+  function playTone(type, f1, f2, dur, vol = 0.15) {
+    try {
+      const ac = getSfxAc(); if (!ac) return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, ac.currentTime);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, ac.currentTime + dur);
+      g.gain.setValueAtTime(vol, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, col, lw = 3.5) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const hl = 9 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // ==================== SIM 1: 3D UNIVERSAL GRAVITY EXPLORER ====================
+  let g1Pulse = 0;
+  function setG1Pre(k) {
+    [0, 1, 2, 3].forEach(i => document.getElementById('g1Pre' + i).classList.toggle('active', i === k));
+    if (k === 0) { document.getElementById('g1M1').value = 2; document.getElementById('g1M2').value = 3; document.getElementById('g1D').value = 2; }
+    if (k === 1) { document.getElementById('g1M1').value = 2; document.getElementById('g1M2').value = 3; document.getElementById('g1D').value = 4; }
+    if (k === 2) { document.getElementById('g1M1').value = 2; document.getElementById('g1M2').value = 3; document.getElementById('g1D').value = 1; }
+    if (k === 3) { document.getElementById('g1M1').value = 4; document.getElementById('g1M2').value = 6; document.getElementById('g1D').value = 2; }
+    playTone('sine', 420, 620, 0.1, 0.08);
+    drawGrv1();
+  }
+
+  function drawGrv1() {
+    const p = prepCv('cvGrv1'); if (!p) return;
+    const { ctx, w, h } = p;
+    const m1 = Number(document.getElementById('g1M1').value);
+    const m2 = Number(document.getElementById('g1M2').value);
+    const d = Number(document.getElementById('g1D').value);
+    document.getElementById('g1M1Val').textContent = m1.toFixed(1) + '×10⁵ kg';
+    document.getElementById('g1M2Val').textContent = m2.toFixed(1) + '×10⁵ kg';
+    document.getElementById('g1DVal').textContent = d.toFixed(1) + ' m';
+
+    // Real force in N: G * (m1*1e5) * (m2*1e5) / d^2 = 0.667 * m1 * m2 / d^2
+    const F = (0.6673 * m1 * m2) / (d * d);
+    const baseF = (0.6673 * 2 * 3) / 4;
+    const ratio = F / baseF;
+
+    const bg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.7);
+    bg.addColorStop(0, '#0f1f3f'); bg.addColorStop(1, '#060a16');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Subtle cosmic space-time grid
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)'; ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 20; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    const cy = h * 0.54;
+    const sep = 86 + (d - 1) * ((w - 220) / 5);
+    const x1 = w / 2 - sep / 2, x2 = w / 2 + sep / 2;
+    const r1 = 18 + m1 * 2.2, r2 = 18 + m2 * 2.2;
+
+    // Animated attraction pulse rings
+    const pulse = (Math.sin(g1Pulse * 4) + 1) * 0.5;
+    ctx.strokeStyle = `rgba(56,189,248,${0.18 + pulse * 0.25})`; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x1, cy, r1 + 8 + pulse * 8, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = `rgba(249,115,22,${0.18 + pulse * 0.25})`;
+    ctx.beginPath(); ctx.arc(x2, cy, r2 + 8 + pulse * 8, 0, Math.PI * 2); ctx.stroke();
+
+    // Dashed distance line
+    ctx.strokeStyle = '#facc15'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x1, cy + Math.max(r1, r2) + 18); ctx.lineTo(x2, cy + Math.max(r1, r2) + 18); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`d = ${d.toFixed(1)} m`, w / 2, cy + Math.max(r1, r2) + 34);
+
+    // 3D Sphere 1 (Blue)
+    const sg1 = ctx.createRadialGradient(x1 - r1 * 0.35, cy - r1 * 0.35, 3, x1, cy, r1);
+    sg1.addColorStop(0, '#bae6fd'); sg1.addColorStop(0.5, '#0284c7'); sg1.addColorStop(1, '#082f49');
+    ctx.fillStyle = sg1; ctx.beginPath(); ctx.arc(x1, cy, r1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(`m₁=${m1}`, x1, cy + 4);
+
+    // 3D Sphere 2 (Orange)
+    const sg2 = ctx.createRadialGradient(x2 - r2 * 0.35, cy - r2 * 0.35, 3, x2, cy, r2);
+    sg2.addColorStop(0, '#fed7aa'); sg2.addColorStop(0.5, '#ea580c'); sg2.addColorStop(1, '#431407');
+    ctx.fillStyle = sg2; ctx.beginPath(); ctx.arc(x2, cy, r2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(`m₂=${m2}`, x2, cy + 4);
+
+    // Equal & Opposite Inward Force Arrows
+    const arrLen = Math.max(22, Math.min((sep - r1 - r2) * 0.44, 18 + Math.log1p(F * 3) * 26));
+    drawArrow(ctx, x1 + r1 + 4, cy, x1 + r1 + 4 + arrLen, cy, '#38bdf8', 4);
+    drawArrow(ctx, x2 - r2 - 4, cy, x2 - r2 - 4 - arrLen, cy, '#38bdf8', 4);
+
+    // Top formula badge
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText(`F = G m₁m₂ / d² = ${F.toFixed(2)} N  (${ratio.toFixed(2)}× Base Force)`, w / 2, 26);
+    ctx.textAlign = 'left';
+
+    document.getElementById('g1Read').innerHTML =
+      `<span>🧲 गुरुत्वाकर्षण बल F: <strong>${F.toFixed(2)} N</strong></span>` +
+      `<span>📉 अनुपात (vs Base): <strong>${ratio.toFixed(2)}×</strong></span>` +
+      `<span>✅ नियम: <strong>दोनों पर बराबर व विपरीत आकर्षण!</strong></span>`;
+  }
+
+  // ==================== SIM 2: VACUUM TUBE FREE FALL & POLES VS EQUATOR ====================
+  let g2Mode = 0, g2Active = false, g2Prog = 0, g2Spd = 1;
+  function setG2Mode(m) {
+    g2Mode = m; g2Active = false; g2Prog = 0;
+    [0, 1, 2].forEach(i => document.getElementById('g2Mode' + i).classList.toggle('active', i === m));
+    document.getElementById('g2DropBtn').textContent = m === 2 ? '🌍 Compare g!' : '⬇ Drop Both!';
+    document.getElementById('g2Scrub').value = 0;
+    drawGrv2();
+  }
+  function triggerG2Drop() {
+    if (g2Mode === 2) { playTone('sine', 520, 740, 0.12, 0.08); return; }
+    g2Prog = 0; g2Active = true; playTone('triangle', 480, 180, 0.14, 0.1); drawGrv2();
+  }
+  function scrubG2(v) { g2Active = false; g2Prog = Number(v); drawGrv2(); }
+  function setG2Spd(s) { g2Spd = s; [['g2s50', 0.4], ['g2s100', 1]].forEach(([id, v]) => document.getElementById(id).classList.toggle('active', v === s)); }
+  (function bindG2() { const c = document.getElementById('cvGrv2'); if (c) c.addEventListener('click', triggerG2Drop); })();
+
+  function drawGrv2() {
+    const p = prepCv('cvGrv2'); if (!p) return;
+    const { ctx, w, h } = p;
+    const f = g2Prog / 100;
+
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1226'); bg.addColorStop(1, '#14223d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    if (g2Mode === 2) {
+      // 3D Oblate Earth Poles vs Equator
+      const cx = w * 0.46, cy = h * 0.54, rx = 104, ry = 82;
+      const eg = ctx.createRadialGradient(cx - 24, cy - 20, 10, cx, cy, rx);
+      eg.addColorStop(0, '#38bdf8'); eg.addColorStop(0.65, '#0284c7'); eg.addColorStop(1, '#172554');
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      // Axis lines
+      ctx.strokeStyle = '#facc15'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy - ry); ctx.lineTo(cx, cy + ry); ctx.stroke();
+      ctx.strokeStyle = '#f87171';
+      ctx.beginPath(); ctx.moveTo(cx - rx, cy); ctx.lineTo(cx + rx, cy); ctx.stroke(); ctx.setLineDash([]);
+      // Labels
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⬆️ North Pole: R_p = 6357 km (कम) ⇒ g = 9.83 m/s² (अधिकतम!)', w / 2, 24);
+      ctx.fillStyle = '#f87171'; ctx.textAlign = 'left';
+      ctx.fillText('Equator: R_e = 6378 km', cx + rx + 8, cy - 4);
+      ctx.fillText('g = 9.78 m/s² (न्यूनतम!)', cx + rx + 8, cy + 14);
+      ctx.fillStyle = '#facc15'; ctx.textAlign = 'center';
+      ctx.fillText('g = GM / R²  ⇒  R कम तो g ज़्यादा!', w / 2, h - 12); ctx.textAlign = 'left';
+      document.getElementById('g2Read').innerHTML = `<span>❄️ ध्रुव (Poles): <strong>g = 9.83 m/s² (Max)</strong></span><span>☀️ विषुवत (Equator): <strong>g = 9.78 m/s² (Min)</strong></span>`;
+      return;
+    }
+
+    // Tall Glass Vacuum Tube
+    const tx = w * 0.48, tw = 140, yTop = 44, yBot = h - 28;
+    ctx.fillStyle = g2Mode === 1 ? 'rgba(15,23,42,0.75)' : 'rgba(56,189,248,0.14)';
+    ctx.strokeStyle = g2Mode === 1 ? '#4ade80' : '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(tx - tw / 2, yTop, tw, yBot - yTop, 28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.fillRect(tx - tw / 2 - 12, yBot - 6, tw + 24, 14);
+
+    // Coin falls as f^2 (g = 9.8)
+    const fallSpan = yBot - yTop - 44;
+    const coinY = yTop + 24 + Math.min(1, f * f * 1.35) * fallSpan;
+    // Feather: in Vacuum falls identically! In Air falls slowly & flutters
+    const feathY = g2Mode === 1 ? coinY : (yTop + 24 + Math.min(1, f * 0.55) * fallSpan);
+    const feathX = tx + 30 + (g2Mode === 0 ? Math.sin(f * 14) * 14 : 0);
+
+    // Draw Coin (Left)
+    ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(tx - 30, coinY, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#78350f'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('₹5', tx - 30, coinY + 4);
+
+    // Draw Feather (Right)
+    ctx.font = '26px sans-serif'; ctx.fillText('🪶', feathX, feathY + 8);
+
+    // Labels
+    ctx.fillStyle = g2Mode === 1 ? '#4ade80' : '#facc15'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(g2Mode === 1 ? '✨ निर्वात (VACUUM): सिक्का और पंख बिल्कुल एक साथ गिरे (g = 9.8)!' : '💨 हवा में (AIR): वायु प्रतिरोध के कारण पंख धीरे गिरा!', w / 2, 24);
+    ctx.textAlign = 'left';
+
+    const tSec = f * 1.4;
+    const vCoin = Math.min(13.7, 9.8 * tSec);
+    document.getElementById('g2Read').innerHTML =
+      `<span>🧪 माध्यम: <strong>${g2Mode === 1 ? 'निर्वात (No Air)' : 'हवा (Air Drag)'}</strong></span>` +
+      `<span>🪙 सिक्का वेग: <strong>${vCoin.toFixed(1)} m/s</strong></span>` +
+      `<span>🪶 पंख स्थिति: <strong>${g2Mode === 1 ? 'सिक्के के साथ बराबर ✅' : 'हवा से पिछड़ा 💨'}</strong></span>`;
+  }
+
+  // ==================== SIM 3: 3D PLANETARY WEIGHT & JUMP LAB ====================
+  const G3_PLANETS = [
+    { name: 'Earth (पृथ्वी)', g: 9.8, col: '#0284c7', gnd: '#15803d', sky: '#0b1936' },
+    { name: 'Moon (चंद्रमा)', g: 1.63, col: '#94a3b8', gnd: '#475569', sky: '#050812' },
+    { name: 'Mars (मंगल)', g: 3.7, col: '#ea580c', gnd: '#9a3412', sky: '#1f0e0a' },
+    { name: 'Jupiter (बृहस्पति)', g: 24.8, col: '#d97706', gnd: '#92400e', sky: '#1a1106' },
+    { name: 'Deep Space (अंतरिक्ष)', g: 0, col: '#8b5cf6', gnd: '#090d1a', sky: '#03050a' }
+  ];
+  let g3Idx = 0, g3JumpP = 0, g3Jumping = false;
+  function setG3Planet(i) {
+    g3Idx = i; g3JumpP = 0; g3Jumping = false;
+    [0, 1, 2, 3, 4].forEach(k => document.getElementById('g3P' + k).classList.toggle('active', k === i));
+    playTone('sine', 340 + i * 70, 500 + i * 70, 0.1, 0.08);
+    drawGrv3();
+  }
+  function triggerG3Jump() { g3JumpP = 0; g3Jumping = true; playTone('triangle', 260, 560, 0.16, 0.12); drawGrv3(); }
+  (function bindG3() { const c = document.getElementById('cvGrv3'); if (c) c.addEventListener('click', triggerG3Jump); })();
+
+  function drawGrv3() {
+    const p = prepCv('cvGrv3'); if (!p) return;
+    const { ctx, w, h } = p;
+    const pl = G3_PLANETS[g3Idx];
+    const m = Number(document.getElementById('g3M').value);
+    const W = m * pl.g;
+    const W_earth = m * 9.8;
+    document.getElementById('g3MVal').textContent = m + ' kg';
+
+    ctx.fillStyle = pl.sky; ctx.fillRect(0, 0, w, h);
+    // Stars
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    for (let i = 0; i < 24; i++) ctx.fillRect((i * 73) % w, (i * 37) % (h * 0.65), 2, 2);
+
+    // Planet ground
+    const gY = h * 0.78;
+    if (pl.g > 0) {
+      ctx.fillStyle = pl.gnd; ctx.beginPath(); ctx.ellipse(w / 2, gY + 60, w * 0.72, 84, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Digital Scale on Left
+    const ax = w * 0.34;
+    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(ax - 54, gY - 22, 108, 24, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(ax - 38, gY - 17, 76, 15);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(W.toFixed(1) + ' N', ax, gY - 6);
+
+    // Astronaut jumping height scales inversely with g!
+    const jumpMax = pl.g === 0 ? 105 : Math.min(110, (9.8 / pl.g) * 26);
+    const lift = g3Jumping ? Math.sin(g3JumpP * Math.PI) * jumpMax : (pl.g === 0 ? 30 + Math.sin(g1Pulse * 3) * 10 : 0);
+    ctx.font = '54px sans-serif'; ctx.fillText('👨‍🚀', ax, gY - 28 - lift);
+    if (pl.g > 0) drawArrow(ctx, ax + 44, gY - 68 - lift, ax + 44, gY - 28 - lift, '#f87171', 3.5);
+
+    // Right Comparison Card
+    const rx = w * 0.56, rw = w * 0.40;
+    ctx.fillStyle = 'rgba(15,28,54,0.88)'; ctx.strokeStyle = pl.col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(rx, 36, rw, h - 66, 12); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(pl.name, rx + 12, 60);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+    ctx.fillText(`द्रव्यमान (Mass): ${m} kg (नियत!)`, rx + 12, 86);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText(`गुरुत्वीय त्वरण g: ${pl.g} m/s²`, rx + 12, 110);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText(`भार W = ${W.toFixed(1)} N`, rx + 12, 138);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '11px sans-serif';
+    ctx.fillText(`पृथ्वी पर भार: ${W_earth.toFixed(1)} N`, rx + 12, 164);
+    ctx.fillStyle = '#f97316';
+    ctx.fillText(`तुलना: ${pl.g === 0 ? 'भारहीनता (0 N)' : (pl.g / 9.8).toFixed(2) + '× पृथ्वी'}`, rx + 12, 186);
+
+    document.getElementById('g3Read').innerHTML =
+      `<span>⚖️ द्रव्यमान m: <strong>${m} kg (नियत!)</strong></span>` +
+      `<span>⬇️ भार W (${pl.name.split(' ')[0]}): <strong>${W.toFixed(1)} N</strong></span>` +
+      `<span>🌙 चंद्रमा पर भार: <strong>${(W_earth / 6).toFixed(1)} N (1/6)</strong></span>`;
+  }
+
+  // ==================== SIM 4: 3D BRICK ON SAND PRESSURE LAB ====================
+  const G4_ORIS = [
+    { name: 'Flat (40×20 cm)', A: 0.08, bw: 136, bh: 42 },
+    { name: 'Side (40×10 cm)', A: 0.04, bw: 136, bh: 74 },
+    { name: 'Upright (20×10 cm)', A: 0.02, bw: 56, bh: 126 }
+  ];
+  let g4Ori = 0, g4DropP = 1, g4Dropping = false;
+  function setG4Ori(k) {
+    g4Ori = k;
+    [0, 1, 2].forEach(i => document.getElementById('g4Ori' + i).classList.toggle('active', i === k));
+    triggerG4Drop();
+  }
+  function triggerG4Drop() { g4DropP = 0; g4Dropping = true; playTone('sine', 150, 55, 0.16, 0.2); drawGrv4(); }
+  (function bindG4() { const c = document.getElementById('cvGrv4'); if (c) c.addEventListener('click', triggerG4Drop); })();
+
+  function drawGrv4() {
+    const p = prepCv('cvGrv4'); if (!p) return;
+    const { ctx, w, h } = p;
+    const m = Number(document.getElementById('g4M').value);
+    const ori = G4_ORIS[g4Ori];
+    const F = m * 9.8;
+    const P = F / ori.A;
+    document.getElementById('g4MVal').textContent = m.toFixed(1) + ' kg (Thrust = ' + F.toFixed(1) + ' N)';
+
+    ctx.fillStyle = '#091124'; ctx.fillRect(0, 0, w, h);
+
+    const sandTop = h * 0.66;
+    const sinkPx = Math.min(54, (P / 3500) * 32) * g4DropP;
+    const bx = w * 0.44;
+
+    // Sand Bed with depression under brick
+    ctx.fillStyle = '#ca8a04';
+    ctx.beginPath();
+    ctx.moveTo(16, sandTop);
+    ctx.lineTo(bx - ori.bw / 2 - 12, sandTop);
+    ctx.lineTo(bx - ori.bw / 2, sandTop + sinkPx);
+    ctx.lineTo(bx + ori.bw / 2, sandTop + sinkPx);
+    ctx.lineTo(bx + ori.bw / 2 + 12, sandTop);
+    ctx.lineTo(w - 16, sandTop);
+    ctx.lineTo(w - 16, h - 12); ctx.lineTo(16, h - 12); ctx.closePath(); ctx.fill();
+
+    // 3D Red Brick
+    const startY = 24;
+    const finalY = sandTop + sinkPx - ori.bh;
+    const by = startY + g4DropP * (finalY - startY);
+    const bg = ctx.createLinearGradient(bx - ori.bw / 2, by, bx + ori.bw / 2, by + ori.bh);
+    bg.addColorStop(0, '#ef4444'); bg.addColorStop(1, '#991b1b');
+    ctx.fillStyle = bg; ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx - ori.bw / 2, by, ori.bw, ori.bh, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(m + ' kg', bx, by + ori.bh / 2 + 4);
+
+    // Thrust arrow
+    drawArrow(ctx, bx, Math.max(8, by - 36), bx, by - 4, '#facc15', 4);
+
+    // Right Pressure Meter
+    const mx = w - 115;
+    ctx.fillStyle = '#0f1c36'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(mx, 36, 98, 130, 10); ctx.fill(); ctx.stroke();
+    const frac = Math.min(1, P / 7000);
+    ctx.fillStyle = P > 2200 ? '#ef4444' : (P > 1000 ? '#facc15' : '#22c55e');
+    ctx.beginPath(); ctx.roundRect(mx + 26, 146 - frac * 80, 46, frac * 80, 6); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('PRESSURE', mx + 49, 54);
+    ctx.fillStyle = '#4ade80'; ctx.fillText(Math.round(P) + ' Pa', mx + 49, 160);
+
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(`${ori.name}: Area = ${ori.A} m² ⇒ Pressure = ${P.toFixed(1)} Pa`, w * 0.44, 22);
+    ctx.textAlign = 'left';
+
+    document.getElementById('g4Read').innerHTML =
+      `<span>⬇️ प्रणोद F: <strong>${F.toFixed(1)} N</strong></span>` +
+      `<span>📐 संपर्क क्षेत्रफल A: <strong>${ori.A} m²</strong></span>` +
+      `<span>💥 दाब P = F/A: <strong>${P.toFixed(1)} Pa (N/m²)</strong></span>`;
+  }
+
+  // ==================== SIM 5: 3D BUOYANCY TANK & EUREKA OVERFLOW LAB ====================
+  const G5_MATS = [
+    { name: 'Wood (लकड़ी)', rho: 0.6, col: '#b45309' },
+    { name: 'Ice (बर्फ)', rho: 0.9, col: '#bae6fd' },
+    { name: 'Iron (लोहा)', rho: 7.8, col: '#64748b' },
+    { name: 'Gold (सोना)', rho: 19.3, col: '#eab308' }
+  ];
+  let g5Mat = 0, g5DipP = 1, g5Dipping = false;
+  function setG5Mat(k) {
+    g5Mat = k;
+    [0, 1, 2, 3].forEach(i => document.getElementById('g5Mat' + i).classList.toggle('active', i === k));
+    dropG5Block();
+  }
+  function dropG5Block() { g5DipP = 0; g5Dipping = true; playTone('sine', 300, 140, 0.2, 0.14); drawGrv5(); }
+  (function bindG5() { const c = document.getElementById('cvGrv5'); if (c) c.addEventListener('click', dropG5Block); })();
+
+  function drawGrv5() {
+    const p = prepCv('cvGrv5'); if (!p) return;
+    const { ctx, w, h } = p;
+    const mat = G5_MATS[g5Mat];
+    const rhoL = Number(document.getElementById('g5Liq').value);
+    const vol = Number(document.getElementById('g5Vol').value);
+    const liqName = rhoL <= 0.9 ? 'Oil' : (rhoL <= 1.05 ? 'Water' : (rhoL <= 1.3 ? 'Salt Water' : 'Heavy Fluid/Hg'));
+    document.getElementById('g5LiqVal').textContent = rhoL.toFixed(1) + ' (' + liqName + ')';
+    document.getElementById('g5VolVal').textContent = vol + ' cm³';
+
+    const floats = mat.rho <= rhoL;
+    const subFrac = floats ? (mat.rho / rhoL) : 1.0;
+    const blockMassG = mat.rho * vol;
+    const dispVol = vol * subFrac;
+    const upthrustN = (dispVol * rhoL / 1000) * 9.8;
+    const weightN = (blockMassG / 1000) * 9.8;
+
+    ctx.fillStyle = '#081022'; ctx.fillRect(0, 0, w, h);
+
+    // Eureka Tank (Left)
+    const tx = 36, tw = w * 0.48, tTop = 58, tBot = h - 22, watY = 104;
+    ctx.fillStyle = rhoL > 5 ? 'rgba(148,163,184,0.45)' : 'rgba(14,165,233,0.34)';
+    ctx.fillRect(tx, watY, tw, tBot - watY);
+    ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(tx, tTop, tw, tBot - tTop);
+    // Overflow spout
+    ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(tx + tw, watY + 4); ctx.lineTo(tx + tw + 46, watY + 26); ctx.stroke();
+
+    // Block position
+    const bSize = 44 + (vol / 1000) * 20;
+    const bx = tx + tw * 0.5;
+    const targetY = floats ? (watY - bSize * (1 - subFrac)) : (tBot - bSize - 2);
+    const by = 18 + g5DipP * (targetY - 18);
+
+    ctx.fillStyle = mat.col; ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx - bSize / 2, by, bSize, bSize, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = g5Mat === 1 ? '#0f172a' : '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`ρ=${mat.rho}`, bx, by + bSize / 2 + 4);
+
+    // Upthrust & Weight arrows
+    drawArrow(ctx, bx - 14, by + bSize / 2, bx - 14, by + bSize / 2 - 42, '#4ade80', 3.5);
+    drawArrow(ctx, bx + 14, by + bSize / 2, bx + 14, by + bSize / 2 + 42, '#f87171', 3.5);
+
+    // Displaced Water Beaker on Scale (Right)
+    const cx2 = tx + tw + 92, bBot = h - 38;
+    const fillH = Math.min(68, (dispVol / 1000) * 68) * g5DipP;
+    if (g5DipP > 0.35 && g5DipP < 0.95) {
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(tx + tw + 46, watY + 26); ctx.lineTo(cx2, bBot - fillH); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.fillRect(cx2 - 30, bBot - fillH, 60, fillH);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.strokeRect(cx2 - 30, bBot - 76, 60, 76);
+    ctx.fillStyle = '#334155'; ctx.fillRect(cx2 - 44, bBot, 88, 22);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px monospace';
+    ctx.fillText(`Displ: ${upthrustN.toFixed(1)}N`, cx2, bBot + 15);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('हटाया गया द्रव', cx2, bBot - 84);
+
+    // Status header
+    ctx.fillStyle = floats ? '#4ade80' : '#f87171'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(floats ? `🚢 FLOATS! (${Math.round(subFrac * 100)}% डूबा • ρ_वस्तु ≤ ρ_द्रव)` : `⚓ SINKS! (Weight ${weightN.toFixed(1)}N > Upthrust ${upthrustN.toFixed(1)}N)`, w / 2, 24);
+    ctx.textAlign = 'left';
+
+    document.getElementById('g5Read').innerHTML =
+      `<span>⬇️ भार W: <strong>${weightN.toFixed(1)} N</strong></span>` +
+      `<span>⬆️ उत्प्लावन बल: <strong>${upthrustN.toFixed(1)} N</strong></span>` +
+      `<span>📌 परिणाम: <strong>${floats ? 'तैरेगी (Floats ✅)' : 'डूबेगी (Sinks ⚓)'}</strong></span>`;
+  }
+
+  // ==================== SIM 6: SUBMARINE BALLAST, SHIP HULL & LACTOMETER ====================
+  let g6Mode = 0;
+  function setG6Mode(m) {
+    g6Mode = m;
+    [0, 1, 2].forEach(i => document.getElementById('g6M' + i).classList.toggle('active', i === m));
+    const lbls = ['💧 Ballast Water Fill (%)', '🚢 Hollow Hull Volume (%)', '💧 Water Added to Milk (%)'];
+    document.getElementById('g6SLbl').textContent = lbls[m];
+    document.getElementById('g6Slider').value = m === 1 ? 80 : 30;
+    drawGrv6();
+  }
+
+  function drawGrv6() {
+    const p = prepCv('cvGrv6'); if (!p) return;
+    const { ctx, w, h } = p;
+    const val = Number(document.getElementById('g6Slider').value);
+    document.getElementById('g6SVal').textContent = val + '%';
+
+    ctx.fillStyle = '#071022'; ctx.fillRect(0, 0, w, h);
+    const watY = 66;
+    ctx.fillStyle = 'rgba(2,132,199,0.34)'; ctx.fillRect(0, watY, w, h - watY);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, watY); ctx.lineTo(w, watY); ctx.stroke();
+
+    if (g6Mode === 0) {
+      // Submarine Ballast
+      const avgRho = 0.72 + (val / 100) * 0.65;
+      const subY = avgRho <= 1.0 ? (watY + 8) : (watY + 14 + Math.min(1, (avgRho - 1) / 0.35) * (h - watY - 72));
+      const sx = w * 0.48;
+      // Sub hull
+      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, subY, 74, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.fillRect(sx - 12, subY - 40, 24, 20); // conning tower
+      // Internal Ballast water level
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(sx - 44, subY + 14 - (val / 100) * 26, 88, (val / 100) * 26);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(avgRho <= 1.0 ? `🛥️ सतह पर तैर रही है (औसत ρ = ${avgRho.toFixed(2)} g/cm³ ≤ 1)` : `🌊 गहराई में गोता! (औसत ρ = ${avgRho.toFixed(2)} g/cm³ > 1)`, w / 2, 28); ctx.textAlign = 'left';
+      document.getElementById('g6Read').innerHTML = `<span>💧 बैलास्ट जल: <strong>${val}%</strong></span><span>⚖️ औसत घनत्व: <strong>${avgRho.toFixed(2)} g/cm³</strong></span><span>📌 स्थिति: <strong>${avgRho <= 1 ? 'Surface Float' : 'Deep Dive'}</strong></span>`;
+    } else if (g6Mode === 1) {
+      // Solid Iron Ball vs Hollow Steel Ship
+      const avgRho = 7.8 - (val / 100) * 7.25;
+      const floats = avgRho < 1.0;
+      const sx = w * 0.5;
+      const sy = floats ? (watY + 4) : (h - 46);
+      ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      if (val < 20) {
+        ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(sx - 68, sy - 16); ctx.lineTo(sx + 68, sy - 16); ctx.lineTo(sx + 48, sy + 18); ctx.lineTo(sx - 48, sy + 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.fillRect(sx - 16, sy - 36, 32, 20);
+      }
+      ctx.fillStyle = floats ? '#4ade80' : '#f87171'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(floats ? `🚢 खोखले जहाज का औसत घनत्व = ${avgRho.toFixed(2)} g/cm³ < 1 ⇒ तैर गया!` : `⚓ ठोस लोहे का घनत्व = ${avgRho.toFixed(2)} g/cm³ > 1 ⇒ डूब गया!`, w / 2, 28); ctx.textAlign = 'left';
+      document.getElementById('g6Read').innerHTML = `<span>🚢 खोखलापन: <strong>${val}%</strong></span><span>⚖️ औसत घनत्व: <strong>${avgRho.toFixed(2)} g/cm³</strong></span><span>📌 परिणाम: <strong>${floats ? 'तैरेगा ✅' : 'डूबेगा ⚓'}</strong></span>`;
+    } else {
+      // Milk Lactometer
+      const milkRho = 1.032 - (val / 100) * 0.032;
+      const lx = w * 0.5, sink = (val / 100) * 44;
+      // Milk beaker
+      ctx.fillStyle = 'rgba(248,250,252,0.85)'; ctx.fillRect(lx - 70, watY + 12, 140, h - watY - 26);
+      // Floating Lactometer stem
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(lx - 7, watY - 30 + sink, 14, 95);
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(lx, watY + 72 + sink, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = val === 0 ? '#4ade80' : '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(val === 0 ? '🥛 शुद्ध दूध (RD = 1.032) — दुग्धमापी ऊपर तैरता है!' : `💧 ${val}% पानी मिला दूध (RD = ${milkRho.toFixed(3)}) — दुग्धमापी नीचे डूब गया!`, w / 2, 28); ctx.textAlign = 'left';
+      document.getElementById('g6Read').innerHTML = `<span>🥛 दूध RD: <strong>${milkRho.toFixed(3)}</strong></span><span>📌 जाँच: <strong>${val < 10 ? 'शुद्ध दूध ✅' : 'मिलावटी दूध ⚠️'}</strong></span>`;
+    }
+  }
+
+  // ==================== MASTER ANIMATION LOOP ====================
+  let lastTs = 0;
+  function animLoop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const sIdx = typeof window.currentSlide === 'number' ? window.currentSlide : 0;
+    g1Pulse += dt;
+
+    if (sIdx === 0) {
+      drawGrv1();
+    } else if (sIdx === 1 && g2Active) {
+      g2Prog += dt * 45 * g2Spd;
+      if (g2Prog >= 100) { g2Prog = 100; g2Active = false; playTone('sine', 780, 980, 0.1, 0.08); }
+      document.getElementById('g2Scrub').value = Math.round(g2Prog);
+      drawGrv2();
+    } else if (sIdx === 2 && (g3Jumping || g3Idx === 4)) {
+      if (g3Jumping) {
+        g3JumpP += dt * 1.4;
+        if (g3JumpP >= 1) { g3JumpP = 0; g3Jumping = false; }
+      }
+      drawGrv3();
+    } else if (sIdx === 3 && g4Dropping) {
+      g4DropP += dt * 2.8;
+      if (g4DropP >= 1) { g4DropP = 1; g4Dropping = false; }
+      drawGrv4();
+    } else if (sIdx === 4 && g5Dipping) {
+      g5DipP += dt * 1.9;
+      if (g5DipP >= 1) { g5DipP = 1; g5Dipping = false; }
+      drawGrv5();
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  // ==================== 10 BOARD + NTSE MCQs ====================
+  const gravQuizData = [
+    { q: "सार्वत्रिक गुरुत्वीय स्थिरांक (G) का SI मात्रक क्या है? [Board Most VVI]", opts: ["N m/kg", "N m² kg⁻²", "m s⁻²", "N/m²"], ans: 1, exp: "F = Gm₁m₂/d² ⇒ G = Fd²/(m₁m₂) का मात्रक N m² kg⁻² होता है।" },
+    { q: "यदि दो वस्तुओं के बीच की दूरी को आधा (d/2) कर दिया जाए, तो उनके बीच गुरुत्वाकर्षण बल हो जाएगा: [NCERT VVI]", opts: ["आधा (F/2)", "दोगुना (2F)", "चार गुना (4F)", "एक-चौथाई (F/4)"], ans: 2, exp: "F ∝ 1/d² ⇒ दूरी आधी करने पर बल 1/(1/2)² = 4 गुना हो जाता है।" },
+    { q: "पृथ्वी की सतह पर गुरुत्वीय त्वरण (g) का मान अधिकतम कहाँ होता है? [Board VVI]", opts: ["विषुवत वृत्त (Equator) पर", "ध्रुवों (Poles) पर", "पृथ्वी के केंद्र पर", "चंद्रमा पर"], ans: 1, exp: "ध्रुवों पर पृथ्वी की त्रिज्या R न्यूनतम होती है, और g ∝ 1/R², अतः ध्रुवों पर g अधिकतम होता है।" },
+    { q: "किसी व्यक्ति का द्रव्यमान पृथ्वी पर 60 kg है। चंद्रमा पर उसका द्रव्यमान कितना होगा? [Board Trick!]", opts: ["10 kg", "60 kg", "100 kg", "0 kg"], ans: 1, exp: "द्रव्यमान सर्वत्र नियत रहता है (60 kg ही रहेगा); केवल भार 1/6 होता है!" },
+    { q: "दाब (Pressure) का SI मात्रक क्या है?", opts: ["न्यूटन (N)", "जूल (J)", "पास्कल (Pa = N/m²)", "वाट (W)"], ans: 2, exp: "दाब = प्रणोद/क्षेत्रफल ⇒ N/m² जिसे पास्कल (Pa) कहते हैं।" },
+    { q: "दूध की शुद्धता जाँचने वाला यंत्र 'दुग्धमापी (Lactometer)' किस सिद्धांत पर कार्य करता है?", opts: ["न्यूटन का तृतीय नियम", "आर्किमिडीज का सिद्धांत", "ओम का नियम", "ऊर्जा संरक्षण"], ans: 1, exp: "दुग्धमापी और हाइड्रोमीटर दोनों आर्किमिडीज के उत्प्लावन सिद्धांत पर आधारित हैं।" },
+    { q: "आपेक्षिक घनत्व (Relative Density) का SI मात्रक क्या होता है? [Board VVI]", opts: ["kg m⁻³", "g cm⁻³", "N m⁻²", "कोई मात्रक नहीं (Unitless)"], ans: 3, exp: "आपेक्षिक घनत्व दो घनत्वों का अनुपात है, इसलिए इसका कोई मात्रक नहीं होता।" },
+    { q: "निर्वात (Vacuum) में एक भारी पत्थर और एक हल्का पंख एक ही ऊँचाई से छोड़े जाएँ, तो:", opts: ["पत्थर पहले गिरेगा", "पंख पहले गिरेगा", "दोनों एक साथ ज़मीन पर गिरेंगे", "दोनों हवा में तैरेंगे"], ans: 2, exp: "g = GM/R² गिरने वाली वस्तु के द्रव्यमान m से स्वतंत्र है — निर्वात में दोनों एक साथ गिरेंगे।" },
+    { q: "1 kg द्रव्यमान की वस्तु का पृथ्वी पर भार लगभग कितना होता है?", opts: ["1 N", "9.8 N", "98 N", "0.98 N"], ans: 1, exp: "W = m × g = 1 kg × 9.8 m/s² = 9.8 N।" },
+    { q: "यदि किसी वस्तु का घनत्व 0.8 g/cm³ है, तो पानी (1 g/cm³) में डालने पर वह:", opts: ["तुरंत डूब जाएगी", "सतह पर तैरेगी", "आधी हवा में उड़ेगी", "घुल जाएगी"], ans: 1, exp: "चूँकि वस्तु का घनत्व (0.8) पानी के घनत्व (1.0) से कम है, अतः वह तैरेगी!" }
+  ];
+
+  window.onSlideChange = function (idx) {
+    if (idx === 0) setTimeout(drawGrv1, 40);
+    if (idx === 1) setTimeout(drawGrv2, 40);
+    if (idx === 2) setTimeout(drawGrv3, 40);
+    if (idx === 3) setTimeout(drawGrv4, 40);
+    if (idx === 4) setTimeout(drawGrv5, 40);
+    if (idx === 5) setTimeout(drawGrv6, 40);
+  };
+  window.addEventListener('resize', () => {
+    if (typeof window.currentSlide === 'number') window.onSlideChange(window.currentSlide);
+  });
+
+  drawGrv1();
+  drawGrv2();
+  drawGrv3();
+  drawGrv4();
+  drawGrv5();
+  drawGrv6();
+  buildQuiz('gravQuiz', gravQuizData);
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>
