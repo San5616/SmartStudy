@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Practical 3: Potentiometer EMF Comparison — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --red:#f43f5e; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .pot-grid { display:grid; grid-template-columns:1.25fr 0.9fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .pot-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.83rem; font-weight:700; margin-bottom:6px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 130px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .b-purple { background:linear-gradient(135deg,#8b5cf6,#6d28d9); }
+    .b-slate { background:#334155; }
+    .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:9px; text-align:center; }
+    .stat-val { font-size:1.2rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.74rem; color:var(--muted); }
+    .tip { margin-top:8px; font-size:.78rem; color:#fbbf24; background:rgba(245,158,11,.1); border:1px dashed rgba(245,158,11,.45); border-radius:8px; padding:7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-badge.offline{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid #f59e0b}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root');
+          const key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 12 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c12-prac3-potentiometer',
+      titleHi: 'प्रयोग 3: विभवमापी द्वारा दो सेलों के वि.वा.ब. की तुलना',
+      titleEn: 'Practical 3: Potentiometer (Compare EMF of Two Cells)',
+      aimHi: 'विभवमापी (Potentiometer) द्वारा लेक्लांशे सेल (E₁) तथा डेनियल सेल (E₂) के विद्युत वाहक बलों की तुलना करना।',
+      aimEn: 'To compare the EMF of two given primary cells (Leclanché cell E₁ and Daniell cell E₂) using a 4-wire Potentiometer.',
+      apparatus: ['4-Wire Potentiometer (400 cm)', 'Driver Battery (4V)', 'Rheostat', 'Leclanché Cell (E₁ ≈ 1.45 V)', 'Daniell Cell (E₂ ≈ 1.08 V)', 'Two-Way Key', 'Galvanometer & Jockey'],
+      columns: ['S.No.', 'Rheostat Rh (Ω)', 'l₁ for E₁ (cm)', 'l₂ for E₂ (cm)', 'Ratio E₁ / E₂ = l₁ / l₂'],
+      viva: [
+        { qHi: 'विभवमापी, वोल्टमीटर की तुलना में बेहतर क्यों है?', qEn: 'Why is a potentiometer preferred over a voltmeter for measuring EMF?', options: ['Draws zero current at null point (शून्य विक्षेप पर कोई धारा नहीं लेता)', 'It is smaller', 'It is cheaper', 'It has low resistance'], answer: 0 },
+        { qHi: 'विभव प्रवणता (Potential Gradient k = V/L) कम करने से क्या लाभ होता है?', qEn: 'What happens when potential gradient (k = V/L) is decreased?', options: ['Sensitivity increases (सुग्राहिता बढ़ जाती है)', 'Sensitivity decreases', 'No change', 'Wire melts'], answer: 0 },
+        { qHi: 'ड्राइवर बैटरी का वि.वा.ब. प्रायोगिक सेलों से अधिक क्यों होना चाहिए?', qEn: 'Why must the driver battery EMF be greater than E₁ and E₂?', options: ['Otherwise null point will not lie on the wire (अन्यथा शून्य बिंदु तार पर नहीं मिलेगा)', 'To increase heat', 'To decrease wire length', 'Optional'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="pot-grid">
+        <div class="sim-box">
+          <h3><span>📏 4-Wire Potentiometer (0–400 cm)</span><span id="cellTag" style="color:#fbbf24;">Active: E₁ (Leclanché)</span></h3>
+          <canvas id="potCanvas" width="560" height="295"></canvas>
+          <div class="ctrl-box">
+            <label><span>Jockey Position / जॉकी (0–400 cm)</span><span id="jLbl" style="color:var(--cyan);">200.0 cm</span></label>
+            <input type="range" id="jSlider" min="10" max="395" step="1" value="200" />
+          </div>
+          <div class="tip" id="potTip">💡 पहले <strong>Cell E₁</strong> के लिए शून्य बिंदु (l₁) ढूँढकर लॉक करें, फिर <strong>Cell E₂</strong> के लिए l₂ ढूँढकर दोनों का अनुपात दर्ज करें।</div>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Two-Way Key & Driver Circuit</span><span id="kGradLbl" style="font-size:.76rem;color:var(--muted);">k = 0.0067 V/cm</span></h3>
+          <div class="act-row" style="margin-top:0;">
+            <button id="e1Btn" class="act-btn b-blue">🔋 Select Cell E₁ (1.45 V)</button>
+            <button id="e2Btn" class="act-btn b-slate">🔋 Select Cell E₂ (1.08 V)</button>
+          </div>
+          <div class="ctrl-box">
+            <label><span>Driver Rheostat (Rh) — नई सेटिंग के लिए बदलें</span><span id="rhLbl" style="color:var(--cyan);">4.0 Ω</span></label>
+            <input type="range" id="rhSlider" min="1" max="10" step="1" value="4" />
+          </div>
+          <div class="stat-row">
+            <div class="stat-card"><div class="stat-lbl">Galvanometer (G)</div><div class="stat-val" id="gVal">0.0 div</div></div>
+            <div class="stat-card"><div class="stat-lbl">Locked l₁ / l₂</div><div class="stat-val" id="lockVal" style="font-size:1rem;color:var(--green);">— / —</div></div>
+          </div>
+          <div class="act-row">
+            <button id="lockBtn" class="act-btn b-purple">📌 Lock Current Null (l₁ / l₂)</button>
+            <button id="recBtn" class="act-btn b-green">➕ Record Ratio (E₁/E₂)</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const V_DRIVER = 4.0, R_WIRE = 8.0, E1 = 1.45, E2 = 1.08;
+    let activeCell = 1, rh = 4.0, jockey = 200, l1Locked = null, l2Locked = null;
+
+    const canvas = document.getElementById('potCanvas'), ctx = canvas.getContext('2d');
+    const jSlider = document.getElementById('jSlider'), rhSlider = document.getElementById('rhSlider');
+    const jLbl = document.getElementById('jLbl'), rhLbl = document.getElementById('rhLbl');
+    const gVal = document.getElementById('gVal'), lockVal = document.getElementById('lockVal');
+    const cellTag = document.getElementById('cellTag'), kGradLbl = document.getElementById('kGradLbl'), tip = document.getElementById('potTip');
+
+    function getGrad() {
+      const vWire = V_DRIVER * (R_WIRE / (R_WIRE + rh));
+      return vWire / 400.0; // V/cm
+    }
+
+    function draw() {
+      const k = getGrad();
+      kGradLbl.textContent = `k = ${k.toFixed(4)} V/cm`;
+      const targetE = activeCell === 1 ? E1 : E2;
+      const lBal = targetE / k;
+      const diff = jockey - lBal;
+      const isNull = Math.abs(diff) <= 1.5;
+      const defl = Math.max(-30, Math.min(30, diff * 0.45));
+
+      gVal.textContent = isNull ? '0.0 (NULL ✅)' : `${defl > 0 ? '+' : ''}${defl.toFixed(1)} div`;
+      gVal.style.color = isNull ? '#10b981' : '#f43f5e';
+      lockVal.textContent = `${l1Locked ? l1Locked + ' cm' : '—'} / ${l2Locked ? l2Locked + ' cm' : '—'}`;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Board
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(24, 24, 512, 246);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.strokeRect(24, 24, 512, 246);
+
+      // 4 folded wires (0-100, 100-200, 200-300, 300-400)
+      const ys = [70, 115, 160, 205];
+      ys.forEach((y, idx) => {
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(500, y); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+        ctx.fillText(idx % 2 === 0 ? `${idx * 100} cm →` : `← ${(idx + 1) * 100} cm`, 64, y - 8);
+      });
+      // Copper turn strips
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(496, 66, 12, 53);
+      ctx.fillRect(52, 111, 12, 53);
+      ctx.fillRect(496, 156, 12, 53);
+
+      // Jockey marker on active wire segment
+      const seg = Math.min(3, Math.floor(jockey / 100));
+      const inSeg = jockey - seg * 100;
+      const frac = seg % 2 === 0 ? inSeg / 100 : 1 - inSeg / 100;
+      const jx = 60 + frac * 440;
+      const jy = ys[seg];
+
+      ctx.fillStyle = isNull ? '#10b981' : '#fbbf24';
+      ctx.beginPath(); ctx.arc(jx, jy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`J: ${jockey} cm`, Math.min(445, Math.max(60, jx - 24)), jy - 12);
+
+      // Mini Galvanometer bottom bar
+      ctx.fillStyle = '#0b1220'; ctx.fillRect(180, 224, 200, 34);
+      ctx.strokeStyle = isNull ? '#10b981' : '#38bdf8'; ctx.strokeRect(180, 224, 200, 34);
+      ctx.fillStyle = isNull ? '#10b981' : '#f8fafc'; ctx.textAlign = 'center'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(isNull ? 'Galvanometer: 0.0 (Balanced!)' : `Galvanometer: ${defl.toFixed(1)} div`, 280, 245);
+      ctx.textAlign = 'left';
+    }
+
+    jSlider.oninput = () => { jockey = parseFloat(jSlider.value); jLbl.textContent = `${jockey.toFixed(1)} cm`; draw(); };
+    rhSlider.oninput = () => {
+      rh = parseFloat(rhSlider.value); rhLbl.textContent = `${rh.toFixed(1)} Ω`;
+      l1Locked = null; l2Locked = null;
+      tip.innerHTML = '🔄 Driver Rheostat बदला गया — अब इस नई सेटिंग के लिए l₁ और l₂ दोनों फिर से लॉक करें।';
+      draw();
+    };
+    const e1Btn = document.getElementById('e1Btn'), e2Btn = document.getElementById('e2Btn');
+    e1Btn.onclick = () => { activeCell = 1; e1Btn.className = 'act-btn b-blue'; e2Btn.className = 'act-btn b-slate'; cellTag.textContent = 'Active: E₁ (Leclanché)'; draw(); };
+    e2Btn.onclick = () => { activeCell = 2; e2Btn.className = 'act-btn b-blue'; e1Btn.className = 'act-btn b-slate'; cellTag.textContent = 'Active: E₂ (Daniell)'; draw(); };
+
+    document.getElementById('lockBtn').onclick = () => {
+      const k = getGrad();
+      const lBal = (activeCell === 1 ? E1 : E2) / k;
+      if (Math.abs(jockey - lBal) > 1.5) {
+        tip.innerHTML = '⚠️ पहले जॉकी खिसकाकर गैल्वेनोमीटर में <strong>0.0 (NULL)</strong> लाएं!';
+        return;
+      }
+      if (activeCell === 1) { l1Locked = jockey; tip.innerHTML = `✅ l₁ = ${jockey} cm लॉक हुआ! अब <strong>Cell E₂</strong> चुनकर l₂ ढूँढें।`; }
+      else { l2Locked = jockey; tip.innerHTML = `✅ l₂ = ${jockey} cm लॉक हुआ! अब <strong>Record Ratio</strong> दबाएं।`; }
+      draw();
+    };
+
+    document.getElementById('recBtn').onclick = () => {
+      if (!l1Locked || !l2Locked) { tip.innerHTML = '⚠️ पहले E₁ और E₂ दोनों के शून्य बिंदु लॉक करें।'; return; }
+      const ratio = (l1Locked / l2Locked).toFixed(3);
+      shell.pushReading([rh.toFixed(1), String(l1Locked), String(l2Locked), ratio]);
+      tip.innerHTML = `✅ अनुपात दर्ज हुआ: E₁/E₂ = ${ratio} (सैद्धांतिक मान ≈ ${(E1/E2).toFixed(3)})। अब Rh बदलकर अगली रीडिंग लें।`;
+    };
+
+    draw();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

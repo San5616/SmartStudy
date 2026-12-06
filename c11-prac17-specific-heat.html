@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 17: Specific Heat Capacity — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .sh-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .sh-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .ctrl-box select { width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:700; font-family:inherit; margin-bottom:8px; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 120px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-amber { background:linear-gradient(135deg,#f59e0b,#d97706); }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac17-specific-heat',
+      titleHi: 'प्रयोग 17: मिश्रण विधि द्वारा ठोस की विशिष्ट ऊष्मा धारिता',
+      titleEn: 'Practical 17: Specific Heat Capacity of a Solid (Method of Mixtures)',
+      aimHi: 'कैलोरीमिति के सिद्धांत (दी गई ऊष्मा = ली गई ऊष्मा) से मिश्रण विधि द्वारा किसी ठोस की विशिष्ट ऊष्मा धारिता (c) ज्ञात करना।',
+      aimEn: 'To determine the specific heat capacity of a given solid by the method of mixtures using a Copper Calorimeter.',
+      apparatus: ['Copper Calorimeter (50 g, c = 385 J/kg·K)', 'Cold Water (150 g, 25°C)', 'Hot Solid (100°C)', 'Thermometer (0–110°C)'],
+      columns: ['S.No.', 'Solid', 'Mass m_s (g)', 'Final Temp T_eq (°C)', 'Specific Heat c (J/kg·K)'],
+      viva: [
+        { qHi: 'कैलोरीमिति का मूल सिद्धांत क्या है?', qEn: 'What is the fundamental principle of calorimetry?', options: ['Heat lost by hot body = Heat gained by cold body (दी गई ऊष्मा = ली गई ऊष्मा)', 'Mass is destroyed', 'Temperature stays 0°C', 'Pressure is constant'], answer: 0 },
+        { qHi: 'कैलोरीमीटर प्रायः ताँबे (Copper) का क्यों बनाया जाता है?', qEn: 'Why is a calorimeter usually made of copper?', options: ['Low specific heat & high thermal conductivity (कम विशिष्ट ऊष्मा व उच्च चालकता)', 'High specific heat', 'It is an insulator', 'It is heavy'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="sh-grid">
+        <div class="sim-box">
+          <h3><span>🔥 Calorimeter Mixing Chamber</span><span id="mixStat" style="color:#fbbf24;">Drop Hot Solid (100°C)</span></h3>
+          <canvas id="shCanvas" width="380" height="255"></canvas>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Solid Sample & Mass</span><span style="font-size:.76rem;color:var(--muted);">Water: 150g @ 25°C</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <select id="solSel">
+              <option value="copper">Copper Block (ताँबा • c ≈ 385 J/kg·K)</option>
+              <option value="alu">Aluminium Block (एल्युमीनियम • c ≈ 900 J/kg·K)</option>
+              <option value="iron">Iron Block (लोहा • c ≈ 450 J/kg·K)</option>
+            </select>
+            <label><span>Mass of Hot Solid m_s (100°C)</span><span id="msLbl" style="color:var(--cyan);">100 g</span></label>
+            <input type="range" id="msSlider" min="50" max="200" step="25" value="100" />
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-lbl">Equilibrium Temp (T_eq)</div><div class="stat-val" id="teqVal">25.0 °C</div></div>
+            <div class="stat-card"><div class="stat-lbl">Calculated c (J/kg·K)</div><div class="stat-val" id="cOut" style="color:var(--green);">—</div></div>
+          </div>
+          <div class="act-row">
+            <button id="dropBtn" class="act-btn b-amber">🔥 Drop Hot Solid in Water</button>
+            <button id="recBtn" class="act-btn b-blue">➕ Record Reading</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const C_W = 4186, C_CAL = 385, M_W = 0.150, M_CAL = 0.050, T_W = 25.0, T_S = 100.0;
+    const SOLS = {
+      copper: { name: 'Copper', c: 385, col: '#f97316' },
+      alu: { name: 'Aluminium', c: 900, col: '#94a3b8' },
+      iron: { name: 'Iron', c: 450, col: '#64748b' }
+    };
+    let solKey = 'copper', msG = 100, dropped = false, curT = T_W, targetT = T_W, solidY = 38;
+    const canvas = document.getElementById('shCanvas'), ctx = canvas.getContext('2d');
+    const msSlider = document.getElementById('msSlider'), msLbl = document.getElementById('msLbl');
+    const teqVal = document.getElementById('teqVal'), cOut = document.getElementById('cOut'), mixStat = document.getElementById('mixStat');
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Calorimeter + Water
+      ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.fillRect(110, 125, 160, 100);
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.strokeRect(110, 100, 160, 125);
+
+      // Solid block
+      ctx.fillStyle = SOLS[solKey].col;
+      ctx.fillRect(168, solidY, 44, 34);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(dropped ? `${curT.toFixed(1)}°C` : '100°C', 190, solidY + 21);
+
+      // Thermometer
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(240, 26, 10, 165);
+      const mh = 20 + (curT / 100) * 130;
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(243, 186 - mh, 4, mh);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`T = ${curT.toFixed(1)} °C`, 298, 120);
+    }
+
+    function animate() {
+      if (!dropped) return;
+      if (solidY < 182) solidY += 5;
+      if (Math.abs(curT - targetT) > 0.08) {
+        curT += (targetT - curT) * 0.12;
+        teqVal.textContent = `${curT.toFixed(1)} °C`;
+        draw();
+        requestAnimationFrame(animate);
+      } else {
+        curT = targetT;
+        teqVal.textContent = `${curT.toFixed(1)} °C`;
+        const msKg = msG / 1000;
+        const calcC = ((M_W * C_W + M_CAL * C_CAL) * (curT - T_W)) / (msKg * (T_S - curT));
+        cOut.textContent = `${calcC.toFixed(0)} J/kg·K`;
+        mixStat.textContent = 'Thermal Equilibrium Reached ✅'; mixStat.style.color = '#10b981';
+        draw();
+      }
+    }
+
+    msSlider.oninput = () => { msG = parseInt(msSlider.value, 10); msLbl.textContent = `${msG} g`; dropped = false; solidY = 38; curT = T_W; teqVal.textContent = '25.0 °C'; cOut.textContent = '—'; draw(); };
+    document.getElementById('solSel').onchange = (e) => { solKey = e.target.value; dropped = false; solidY = 38; curT = T_W; teqVal.textContent = '25.0 °C'; cOut.textContent = '—'; draw(); };
+    document.getElementById('dropBtn').onclick = () => {
+      const msKg = msG / 1000, cs = SOLS[solKey].c;
+      targetT = (msKg * cs * T_S + (M_W * C_W + M_CAL * C_CAL) * T_W) / (msKg * cs + M_W * C_W + M_CAL * C_CAL);
+      dropped = true; solidY = 38; curT = T_W;
+      mixStat.textContent = 'Mixing Heat...'; mixStat.style.color = '#fbbf24';
+      requestAnimationFrame(animate);
+    };
+    document.getElementById('recBtn').onclick = () => {
+      if (!dropped || Math.abs(curT - targetT) > 0.2) { mixStat.textContent = '⚠️ पहले Drop Hot Solid दबाएं!'; return; }
+      const msKg = msG / 1000;
+      const calcC = ((M_W * C_W + M_CAL * C_CAL) * (curT - T_W)) / (msKg * (T_S - curT));
+      shell.pushReading([SOLS[solKey].name, String(msG), curT.toFixed(1), calcC.toFixed(0)]);
+    };
+
+    draw();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

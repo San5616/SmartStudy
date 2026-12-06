@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 2: Screw Gauge — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .sg-grid { display:grid; grid-template-columns:1.25fr 0.85fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .sg-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .ctrl-box select { width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:700; font-family:inherit; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 130px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .b-amber { background:linear-gradient(135deg,#f59e0b,#d97706); }
+    .tip { margin-top:8px; font-size:.78rem; color:#fbbf24; background:rgba(245,158,11,.1); border:1px dashed rgba(245,158,11,.45); border-radius:8px; padding:7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac2-screw-gauge',
+      titleHi: 'प्रयोग 2: स्क्रू गेज (माइक्रोमीटर) द्वारा तार का व्यास मापन',
+      titleEn: 'Practical 2: Screw Gauge (Diameter of Wire & Thickness of Sheet)',
+      aimHi: 'स्क्रू गेज (पिच = 1 mm, अल्पतमांक = 0.01 mm) द्वारा दिए गए पतले तार का व्यास तथा शीट की मोटाई ज्ञात करना।',
+      aimEn: 'To measure the diameter of a given wire and thickness of a given sheet using a Screw Gauge.',
+      apparatus: ['Micrometer Screw Gauge (LC = 0.01 mm)', 'Copper Wire', 'Nichrome Wire', 'Aluminium Sheet'],
+      columns: ['S.No.', 'Sample', 'PSR (mm)', 'CSR (n)', 'Observed (mm)', 'Corrected (mm)'],
+      viva: [
+        { qHi: 'स्क्रू गेज का पिच (Pitch) किसे कहते हैं?', qEn: 'What is the Pitch of a Screw Gauge?', options: ['Distance moved in 1 full rotation (एक पूर्ण चक्कर में तय दूरी)', 'Total length of screw', 'Thickness of wire', 'Number of divisions'], answer: 0 },
+        { qHi: 'यदि पिच 1 mm और वृत्तीय पैमाने पर 100 भाग हों, तो अल्पतमांक क्या होगा?', qEn: 'If Pitch = 1 mm and Circular Scale has 100 divisions, what is the Least Count?', options: ['0.01 mm', '0.1 mm', '0.001 mm', '1 mm'], answer: 0 },
+        { qHi: 'रैचेट (Ratchet) का उपयोग क्यों किया जाता है?', qEn: 'Why is the Ratchet used while tightening the screw?', options: ['To avoid excess pressure & backlash error (अधिक दबाव व पिच्छट त्रुटि से बचने हेतु)', 'To speed up rotation', 'To measure length', 'For grip only'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="sg-grid">
+        <div class="sim-box">
+          <h3><span>🔩 Micrometer Screw Gauge (LC = 0.01 mm)</span><span id="fitStat" style="color:#fbbf24;">Rotate Thimble</span></h3>
+          <canvas id="sgCanvas" width="560" height="275"></canvas>
+          <div class="ctrl-box">
+            <label><span>Rotate Thimble / स्क्रू घुमाएं (mm)</span><span id="posLbl" style="color:var(--cyan);">2.50 mm</span></label>
+            <input type="range" id="sgSlider" min="0" max="6" step="0.01" value="2.50" />
+          </div>
+          <div class="tip" id="sgTip">💡 सैंपल चुनें, स्क्रू घुमाकर रैचेट क्लिक (Clamped ✅) तक लाएं और फिर रीडिंग दर्ज करें।</div>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Sample & Zero Error</span><span id="zeLbl" style="color:#fbbf24;">Zero Error: 0.00 mm</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <label><span>Select Sample / नमूना चुनें:</span></label>
+            <select id="smpSelect">
+              <option value="copper">Copper Wire (ताँबे का तार • d ≈ 0.72 mm)</option>
+              <option value="nichrome">Nichrome Wire (नाइक्रोम तार • d ≈ 0.46 mm)</option>
+              <option value="sheet">Metal Sheet (धातु शीट • t ≈ 1.84 mm)</option>
+              <option value="glass">Glass Slide (काँच स्लाइड • t ≈ 1.28 mm)</option>
+            </select>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-lbl">Pitch Scale (PSR)</div><div class="stat-val" id="psrVal">2 mm</div></div>
+            <div class="stat-card"><div class="stat-lbl">Circular Scale (CSR)</div><div class="stat-val" id="csrVal">50</div></div>
+            <div class="stat-card"><div class="stat-lbl">Observed Reading</div><div class="stat-val" id="obsVal">2.50 mm</div></div>
+            <div class="stat-card"><div class="stat-lbl">Corrected Reading</div><div class="stat-val" id="corVal" style="color:var(--green);">2.50 mm</div></div>
+          </div>
+          <div class="act-row">
+            <button id="clampBtn" class="act-btn b-green">🎯 Ratchet Clamp</button>
+            <button id="recBtn" class="act-btn b-blue">➕ Record Reading</button>
+            <button id="zeBtn" class="act-btn b-amber">⚠️ Toggle Zero Error</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const SAMPLES = {
+      copper: { name: 'Copper Wire', val: 0.72, color: '#f97316' },
+      nichrome: { name: 'Nichrome Wire', val: 0.46, color: '#94a3b8' },
+      sheet: { name: 'Metal Sheet', val: 1.84, color: '#38bdf8' },
+      glass: { name: 'Glass Slide', val: 1.28, color: '#10b981' }
+    };
+    const ZE = [0.00, 0.04, -0.03];
+    let zeIdx = 0, smpKey = 'copper', pos = 2.50;
+
+    const canvas = document.getElementById('sgCanvas'), ctx = canvas.getContext('2d');
+    const slider = document.getElementById('sgSlider'), posLbl = document.getElementById('posLbl');
+    const smpSel = document.getElementById('smpSelect'), zeLbl = document.getElementById('zeLbl');
+    const psrEl = document.getElementById('psrVal'), csrEl = document.getElementById('csrVal'), obsEl = document.getElementById('obsVal'), corEl = document.getElementById('corVal');
+    const fitStat = document.getElementById('fitStat'), tip = document.getElementById('sgTip');
+
+    function draw() {
+      const smp = SAMPLES[smpKey], ze = ZE[zeIdx];
+      const obs = +(pos + ze).toFixed(2);
+      const psr = Math.floor(Math.max(0, obs));
+      const csr = Math.round((Math.max(0, obs) - psr) * 100) % 100;
+      const cor = +(obs - ze).toFixed(2);
+      const clamped = Math.abs(pos - smp.val) <= 0.015;
+
+      psrEl.textContent = `${psr} mm`;
+      csrEl.textContent = `${csr} (×0.01)`;
+      obsEl.textContent = `${obs.toFixed(2)} mm`;
+      corEl.textContent = `${cor.toFixed(2)} mm`;
+      posLbl.textContent = `${pos.toFixed(2)} mm`;
+      zeLbl.textContent = `Zero Error: ${ze > 0 ? '+' : ''}${ze.toFixed(2)} mm`;
+      fitStat.textContent = clamped ? 'Ratchet Clicked ✅' : 'Tighten onto sample';
+      fitStat.style.color = clamped ? '#10b981' : '#f59e0b';
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // U-Frame
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 14;
+      ctx.beginPath(); ctx.arc(135, 130, 68, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      // Fixed Anvil
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(72, 114, 24, 30);
+
+      // Sample between Anvil and Spindle
+      const pxPerMm = 14;
+      const sampleW = smp.val * pxPerMm;
+      ctx.fillStyle = smp.color;
+      ctx.fillRect(96, 110, Math.max(5, sampleW), 38);
+
+      // Movable Spindle
+      const spX = 96 + pos * pxPerMm;
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(spX, 119, 130, 20);
+
+      // Pitch Scale Sleeve
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.fillRect(226, 102, 135, 54); ctx.strokeRect(226, 102, 135, 54);
+      // Reference line
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(236, 129); ctx.lineTo(355, 129); ctx.stroke();
+      for (let m = 0; m <= 6; m++) {
+        const mx = 236 + m * pxPerMm;
+        ctx.strokeStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(mx, 129); ctx.lineTo(mx, 115); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(m), mx, 112);
+      }
+
+      // Thimble (Circular Scale)
+      const thX = 236 + Math.max(0, obs) * pxPerMm;
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2;
+      ctx.fillRect(thX, 88, 95, 82); ctx.strokeRect(thX, 88, 95, 82);
+      // Circular scale divisions around current CSR
+      for (let d = -3; d <= 3; d++) {
+        const val = (csr + d * 5 + 100) % 100;
+        const dy = 129 - d * 11;
+        ctx.fillStyle = d === 0 ? '#10b981' : '#94a3b8';
+        ctx.font = d === 0 ? 'bold 12px sans-serif' : '10px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`— ${val}`, thX + 4, dy + 4);
+      }
+
+      // Summary bar
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(24, 210, 512, 48);
+      ctx.strokeStyle = clamped ? '#10b981' : '#334155'; ctx.strokeRect(24, 210, 512, 48);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`PSR = ${psr} mm  |  CSR = ${csr} × 0.01 mm  |  Corrected = ${cor.toFixed(2)} mm`, 280, 239);
+    }
+
+    slider.oninput = () => {
+      const smp = SAMPLES[smpKey];
+      pos = Math.max(smp.val, parseFloat(slider.value));
+      slider.value = pos; draw();
+    };
+    smpSel.onchange = () => { smpKey = smpSel.value; pos = +(SAMPLES[smpKey].val + 1.0).toFixed(2); slider.value = pos; draw(); };
+    document.getElementById('clampBtn').onclick = () => { pos = SAMPLES[smpKey].val; slider.value = pos; draw(); };
+    document.getElementById('zeBtn').onclick = () => { zeIdx = (zeIdx + 1) % ZE.length; draw(); };
+    document.getElementById('recBtn').onclick = () => {
+      const smp = SAMPLES[smpKey], ze = ZE[zeIdx];
+      if (Math.abs(pos - smp.val) > 0.02) { tip.innerHTML = '⚠️ पहले स्क्रू को सैंपल पर स्पर्श कराएं (Ratchet Clamp दबाएं)।'; return; }
+      const obs = +(pos + ze).toFixed(2), psr = Math.floor(obs), csr = Math.round((obs - psr) * 100) % 100, cor = +(obs - ze).toFixed(2);
+      shell.pushReading([smp.name, String(psr), String(csr), obs.toFixed(2), cor.toFixed(2)]);
+      const area = (Math.PI * Math.pow(cor / 2, 2)).toFixed(3);
+      tip.innerHTML = `✅ रीडिंग दर्ज हुई! Corrected = ${cor.toFixed(2)} mm (Area ≈ ${area} mm²)`;
+    };
+
+    draw();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Practical 1: Ohm's Law & Resistivity — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      line-height: 1.5;
+    }
+    .sim-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    .sim-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .sim-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #0b1220;
+      border: 1px solid #1e293b;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .ctrl-group {
+      flex: 1 1 200px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .ctrl-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .ctrl-group select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .meter-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .meter-card {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .meter-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .meter-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .act-btn {
+      flex: 1 1 150px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+    .act-btn:active { transform: scale(0.98); }
+    .btn-key-off { background: linear-gradient(135deg, #64748b, #475569); }
+    .btn-key-on  { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-rec     { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .btn-zero    { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .result-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tip-pill {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+
+  <!-- Connects automatically to your GitHub repo's shared practical-shell.js -->
+  <script src="practical-shell.js"></script>
+
+  <!-- Standalone fallback so this file ALSO works immediately in Canvas or offline preview -->
+  <script>
+    if (!window.SmartPracticalShell) {
+      (function () {
+        const s = document.createElement('style');
+        s.textContent = `
+          .sp-shell { max-width: 1120px; margin: 0 auto; padding: 14px; }
+          .sp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; }
+          .sp-header h1 { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.55rem); color: var(--cyan); }
+          .sp-header p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+          .sp-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+          .sp-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer; text-decoration: none; }
+          .sp-btn.primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: transparent; color: #fff; }
+          .sp-btn.success { background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: #fff; }
+          .sp-badge { padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+          .sp-badge.online { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid #10b981; }
+          .sp-badge.offline { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid #f59e0b; }
+          .sp-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+          .sp-card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--cyan); }
+          .sp-sim-slot { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--card); }
+          .sp-table-wrap { overflow-x: auto; }
+          .sp-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+          .sp-table th, .sp-table td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+          .sp-table th { background: rgba(14,165,233,0.14); }
+          .sp-table input { width: 92%; background: transparent; border: none; color: inherit; text-align: center; font-weight: 700; font-family: inherit; outline: none; }
+          .sp-viva-q { padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--card); }
+          .sp-viva-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+          .sp-viva-opt { padding: 6px 12px; border-radius: 8px; border: 1px solid #475569; background: transparent; color: var(--text); cursor: pointer; font-size: 0.84rem; }
+          .sp-viva-opt.correct { background: #059669; border-color: #10b981; color: #fff; }
+          .sp-viva-opt.wrong { background: #be123c; border-color: #f43f5e; color: #fff; }
+          .sp-lang-hi .only-en { display: none; }
+          .sp-lang-en .only-hi { display: none; }
+          @media print { .no-print { display: none !important; } body, .sp-card, .sp-header { background: #fff !important; color: #000 !important; } }
+        `;
+        document.head.appendChild(s);
+
+        window.SmartPracticalShell = {
+          init(config) {
+            const root = document.getElementById(config.mountId || 'practical-root');
+            const key = 'sp_obs_' + config.id;
+            const cols = config.columns;
+            let rows = [];
+            try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+            if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cols.slice(1).map(() => '')]);
+            let langMode = 'both';
+
+            root.innerHTML = `
+              <div class="sp-shell" id="spShellWrap">
+                <div class="sp-header">
+                  <div>
+                    <h1><span class="only-hi">${config.titleHi}</span> <span class="only-en">${config.titleEn}</span></h1>
+                    <p>Mano Baijnath +2 High School, Kulharia • Class 12 Virtual Practical</p>
+                  </div>
+                  <div class="sp-controls no-print">
+                    <span id="spNetBadge" class="sp-badge online">🟢 Online</span>
+                    <button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button>
+                    <button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button>
+                    <a class="sp-btn primary" href="index.html">🏠 Portal Home</a>
+                  </div>
+                </div>
+                <div class="sp-card">
+                  <h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2>
+                  <p class="only-hi" style="margin:0 0 4px;">${config.aimHi}</p>
+                  <p class="only-en" style="margin:0;color:var(--muted);">${config.aimEn}</p>
+                  <div style="margin-top:8px;font-size:0.84rem;"><strong>Apparatus / उपकरण:</strong> ${config.apparatus.join(' • ')}</div>
+                </div>
+                <div class="sp-card">
+                  <h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2>
+                  <div id="sp-sim-container" class="sp-sim-slot"></div>
+                </div>
+                <div class="sp-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                    <h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2>
+                    <div class="sp-controls no-print">
+                      <button class="sp-btn" id="spAddRowBtn">+ Add Row</button>
+                      <button class="sp-btn" id="spClearRowsBtn">Reset</button>
+                    </div>
+                  </div>
+                  <div class="sp-table-wrap">
+                    <table class="sp-table">
+                      <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+                      <tbody id="spObsBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="sp-card no-print">
+                  <h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2>
+                  <div id="spVivaBox"></div>
+                </div>
+              </div>
+            `;
+
+            const badge = document.getElementById('spNetBadge');
+            const setNet = () => {
+              badge.className = navigator.onLine ? 'sp-badge online' : 'sp-badge offline';
+              badge.textContent = navigator.onLine ? '🟢 Online' : '📴 Offline Ready';
+            };
+            window.addEventListener('online', setNet);
+            window.addEventListener('offline', setNet);
+            setNet();
+
+            const wrap = document.getElementById('spShellWrap');
+            const langBtn = document.getElementById('spLangBtn');
+            langBtn.onclick = () => {
+              langMode = langMode === 'both' ? 'hi' : langMode === 'hi' ? 'en' : 'both';
+              wrap.classList.remove('sp-lang-hi', 'sp-lang-en');
+              if (langMode === 'hi') { wrap.classList.add('sp-lang-hi'); langBtn.textContent = '🌐 केवल हिन्दी'; }
+              else if (langMode === 'en') { wrap.classList.add('sp-lang-en'); langBtn.textContent = '🌐 English Only'; }
+              else langBtn.textContent = '🌐 दोनों (Hi + En)';
+            };
+            document.getElementById('spPrintBtn').onclick = () => window.print();
+
+            const tbody = document.getElementById('spObsBody');
+            const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+            const render = () => {
+              tbody.innerHTML = rows.map((r, ri) => `<tr>${r.map((v, ci) => `<td><input type="text" data-r="${ri}" data-c="${ci}" value="${String(v || '')}" ${ci === 0 ? 'readonly' : ''}/></td>`).join('')}</tr>`).join('');
+            };
+            tbody.oninput = (e) => {
+              if (e.target.tagName !== 'INPUT') return;
+              rows[+e.target.dataset.r][+e.target.dataset.c] = e.target.value;
+              save();
+            };
+            document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length + 1), ...cols.slice(1).map(() => '')]); save(); render(); };
+            document.getElementById('spClearRowsBtn').onclick = () => {
+              rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cols.slice(1).map(() => '')]);
+              save(); render();
+              window.dispatchEvent(new CustomEvent('sp-obs-reset'));
+            };
+            render();
+
+            const vivaBox = document.getElementById('spVivaBox');
+            vivaBox.innerHTML = config.viva.map((q, qi) => `
+              <div class="sp-viva-q">
+                <div class="only-hi"><strong>Q${qi + 1}.</strong> ${q.qHi}</div>
+                <div class="only-en" style="color:var(--muted);font-size:0.86rem;">${q.qEn}</div>
+                <div class="sp-viva-opts">${q.options.map((o, oi) => `<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div>
+              </div>
+            `).join('');
+            vivaBox.onclick = (e) => {
+              const b = e.target.closest('.sp-viva-opt');
+              if (!b) return;
+              const ok = +b.dataset.o === config.viva[+b.dataset.q].answer;
+              b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x => x.classList.remove('correct', 'wrong'));
+              b.classList.add(ok ? 'correct' : 'wrong');
+            };
+
+            return {
+              pushReading(values) {
+                const idx = rows.findIndex(r => r.slice(1).every(v => !String(v).trim()));
+                if (idx !== -1) rows[idx] = [String(idx + 1), ...values];
+                else rows.push([String(rows.length + 1), ...values]);
+                save(); render();
+              }
+            };
+          }
+        };
+      })();
+    }
+  </script>
+
+  <!-- Main Ohm's Law Simulation Logic -->
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c12-prac1-ohms-law',
+      titleHi: 'प्रयोग 1: ओम का नियम एवं तार की प्रतिरोधकता',
+      titleEn: "Practical 1: Ohm's Law & Resistivity of a Wire",
+      aimHi: 'दिए गए तार के सिरों पर विभवांतर (V) तथा प्रवाहित धारा (I) के बीच ग्राफ खींचकर तार का प्रतिरोध (R) एवं प्रतिरोधकता (ρ) ज्ञात करना।',
+      aimEn: 'To determine the resistivity of a given wire by plotting a graph between potential difference (V) and current (I).',
+      apparatus: [
+        'Battery Eliminator (3V)',
+        'Plug Key (K)',
+        'Rheostat (0–20 Ω)',
+        'Ammeter (0–1 A, LC = 0.02 A)',
+        'Voltmeter (0–3 V, LC = 0.05 V)',
+        'Unknown Resistance Wire (L = 50 cm, d = 0.40 mm)'
+      ],
+      columns: ['S.No.', 'Ammeter I (A)', 'Voltmeter V (V)', 'R = V / I (Ω)'],
+      viva: [
+        {
+          qHi: 'ओम का नियम किस भौतिक अवस्था के नियत रहने पर सत्य होता है?',
+          qEn: 'Ohm’s law holds true only when which physical condition remains constant?',
+          options: ['Temperature / ताप', 'Voltage / विभव', 'Current / धारा', 'Time / समय'],
+          answer: 0
+        },
+        {
+          qHi: 'परिपथ में अमीटर (Ammeter) और वोल्टमीटर (Voltmeter) कैसे जोड़े जाते हैं?',
+          qEn: 'How are an ammeter and a voltmeter connected in the circuit?',
+          options: [
+            'Ammeter Series, Voltmeter Parallel (अमीटर श्रेणीक्रम, वोल्टमीटर समांतरक्रम)',
+            'Both in Series (दोनों श्रेणीक्रम)',
+            'Both in Parallel (दोनों समांतरक्रम)',
+            'Ammeter Parallel, Voltmeter Series'
+          ],
+          answer: 0
+        },
+        {
+          qHi: 'V–I ग्राफ की ढाल (Slope = ΔV/ΔI) क्या दर्शाती है?',
+          qEn: 'What does the slope (ΔV/ΔI) of the V–I graph represent?',
+          options: ['Conductance (चालकता)', 'Resistance R (प्रतिरोध R)', 'Power (शक्ति)', 'Charge (आवेश)'],
+          answer: 1
+        },
+        {
+          qHi: 'प्रयोग में नाइक्रोम या कॉन्स्टेंटन तार का उपयोग क्यों किया जाता है?',
+          qEn: 'Why is Nichrome or Constantan wire preferred in this experiment?',
+          options: [
+            'Low temperature coefficient of resistance (प्रतिरोध ताप गुणांक कम होता है)',
+            'Zero resistance (शून्य प्रतिरोध)',
+            'It melts easily (जल्दी पिघलता है)',
+            'It is magnetic (चुंबकीय होता है)'
+          ],
+          answer: 0
+        },
+        {
+          qHi: 'यदि तार की लंबाई दोगुनी कर दी जाए, तो प्रतिरोधकता (ρ) पर क्या प्रभाव पड़ेगा?',
+          qEn: 'If the length of the wire is doubled, how does its resistivity (ρ) change?',
+          options: [
+            'Becomes double (दोगुनी)',
+            'Becomes half (आधी)',
+            'Remains unchanged (अपरिवर्तित रहती है)',
+            'Becomes four times (चार गुनी)'
+          ],
+          answer: 2
+        }
+      ]
+    });
+
+    // Build Interactive Simulation UI inside #sp-sim-container
+    const simRoot = document.getElementById('sp-sim-container');
+    simRoot.style.display = 'block';
+    simRoot.innerHTML = `
+      <div class="sim-grid">
+        <div class="sim-box">
+          <h3>
+            <span>⚡ Live Circuit & Analog Meters</span>
+            <span id="wireSpecs" style="font-size:0.76rem;color:var(--muted);">L = 50 cm, d = 0.40 mm</span>
+          </h3>
+          <canvas id="circuitCanvas" width="540" height="310"></canvas>
+          <div class="meter-strip">
+            <div class="meter-card">
+              <div class="meter-sub">Ammeter Reading (I) • LC = 0.02 A</div>
+              <div class="meter-val" id="ammeterReadout">0.00 A</div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-sub">Voltmeter Reading (V) • LC = 0.05 V</div>
+              <div class="meter-val" id="voltmeterReadout">0.00 V</div>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-group">
+              <label><span>Wire Material / तार चुनें</span></label>
+              <select id="wireSelect">
+                <option value="nichrome">Nichrome (R ≈ 4.38 Ω, ρ = 1.10×10⁻⁶ Ω·m)</option>
+                <option value="constantan">Constantan (R ≈ 1.95 Ω, ρ = 4.90×10⁻⁷ Ω·m)</option>
+                <option value="manganin">Manganin (R ≈ 1.75 Ω, ρ = 4.40×10⁻⁷ Ω·m)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label>
+                <span>Rheostat / धारा नियंत्रक (Rh)</span>
+                <span id="rhValLbl" style="color:var(--cyan);">10.0 Ω</span>
+              </label>
+              <input type="range" id="rhSlider" min="0.5" max="20" step="0.5" value="10" />
+            </div>
+          </div>
+          <div class="action-bar">
+            <button id="keyBtn" class="act-btn btn-key-off">🔌 Plug Key: OFF (कुंजी लगाएं)</button>
+            <button id="recBtn" class="act-btn btn-rec">➕ Record Reading (रीडिंग दर्ज करें)</button>
+            <button id="zeroErrBtn" class="act-btn btn-zero">⚠️ Zero Error: OFF</button>
+          </div>
+          <div class="tip-pill" id="labTip">
+            💡 पहले <strong>Plug Key (कुंजी)</strong> ON करें, फिर Rheostat स्लाइडर बदलकर 5 अलग-अलग रीडिंग दर्ज करें।
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <h3>
+            <span>📈 Live V–I Graph (Slope = R)</span>
+            <span id="ptCountLbl" style="font-size:0.76rem;color:var(--muted);">0 Points Plotted</span>
+          </h3>
+          <canvas id="graphCanvas" width="460" height="330"></canvas>
+          <div class="result-banner">
+            <div><strong>Mean R (Slope):</strong> <span id="calcR" style="color:var(--green);">—</span></div>
+            <div><strong>Resistivity (ρ):</strong> <span id="calcRho" style="color:var(--cyan);">—</span></div>
+          </div>
+          <div style="margin-top:8px;font-size:0.78rem;color:var(--muted);">
+            Formula: R = ΔV / ΔI &nbsp;|&nbsp; ρ = (R × π × r²) / L &nbsp;(जहाँ L = 0.50 m, r = 0.20 mm)
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Physics Model Constants
+    const EMF = 3.0; // 3V Battery Eliminator
+    const WIRE_L = 0.50; // 50 cm = 0.50 m
+    const WIRE_D = 0.0004; // 0.40 mm = 4e-4 m
+    const WIRE_AREA = Math.PI * Math.pow(WIRE_D / 2, 2);
+
+    const WIRES = {
+      nichrome:   { rho: 1.10e-6, name: 'Nichrome' },
+      constantan: { rho: 4.90e-7, name: 'Constantan' },
+      manganin:   { rho: 4.40e-7, name: 'Manganin' }
+    };
+
+    let keyClosed = false;
+    let zeroErrorOn = false;
+    let rh = 10.0;
+    let wireKey = 'nichrome';
+    let points = [];
+    let animPhase = 0;
+
+    const cCanvas = document.getElementById('circuitCanvas');
+    const cCtx = cCanvas.getContext('2d');
+    const gCanvas = document.getElementById('graphCanvas');
+    const gCtx = gCanvas.getContext('2d');
+
+    const rhSlider = document.getElementById('rhSlider');
+    const rhValLbl = document.getElementById('rhValLbl');
+    const wireSelect = document.getElementById('wireSelect');
+    const keyBtn = document.getElementById('keyBtn');
+    const recBtn = document.getElementById('recBtn');
+    const zeroErrBtn = document.getElementById('zeroErrBtn');
+    const ammeterEl = document.getElementById('ammeterReadout');
+    const voltmeterEl = document.getElementById('voltmeterReadout');
+    const calcREl = document.getElementById('calcR');
+    const calcRhoEl = document.getElementById('calcRho');
+    const ptCountLbl = document.getElementById('ptCountLbl');
+    const labTip = document.getElementById('labTip');
+
+    function getReadings() {
+      const trueR = (WIRES[wireKey].rho * WIRE_L) / WIRE_AREA;
+      const errA = zeroErrorOn ? 0.02 : 0.0;
+      if (!keyClosed) {
+        return { I: errA, V: 0, trueI: 0, trueR };
+      }
+      const trueI = EMF / (trueR + rh);
+      const trueV = trueI * trueR;
+      // Snap to realistic instrument Least Counts (LC: 0.02A & 0.05V)
+      const measuredI = Math.round((trueI + errA) / 0.02) * 0.02;
+      const measuredV = Math.round(trueV / 0.05) * 0.05;
+      return {
+        I: Math.min(1.0, Math.max(0, measuredI)),
+        V: Math.min(3.0, Math.max(0, measuredV)),
+        trueI,
+        trueR
+      };
+    }
+
+    function updateReadouts() {
+      const { I, V } = getReadings();
+      ammeterEl.textContent = `${I.toFixed(2)} A`;
+      voltmeterEl.textContent = `${V.toFixed(2)} V`;
+    }
+
+    function drawGauge(ctx, cx, cy, r, value, maxVal, label, unit, color) {
+      ctx.save();
+      // Dial background
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+
+      // Ticks
+      for (let i = 0; i <= 10; i++) {
+        const ang = Math.PI + (i / 10) * Math.PI;
+        const x1 = cx + (r - 8) * Math.cos(ang);
+        const y1 = cy + (r - 8) * Math.sin(ang);
+        const x2 = cx + (r - 2) * Math.cos(ang);
+        const y2 = cy + (r - 2) * Math.sin(ang);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = i % 2 === 0 ? '#e2e8f0' : '#64748b';
+        ctx.lineWidth = i % 2 === 0 ? 1.8 : 1;
+        ctx.stroke();
+      }
+
+      // Needle
+      const frac = Math.min(1, Math.max(0, value / maxVal));
+      const nAng = Math.PI + frac * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + (r - 11) * Math.cos(nAng), cy + (r - 11) * Math.sin(nAng));
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, 2 * Math.PI);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${label} (${value.toFixed(2)} ${unit})`, cx, cy + 16);
+      ctx.restore();
+    }
+
+    function drawCircuit() {
+      const ctx = cCtx;
+      const w = cCanvas.width;
+      const h = cCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const { I, V, trueI } = getReadings();
+
+      // Main circuit loop coordinates
+      ctx.strokeStyle = keyClosed ? '#38bdf8' : '#475569';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.rect(55, 50, 430, 145);
+      ctx.stroke();
+
+      // Animated current dots when key is ON
+      if (keyClosed && trueI > 0.01) {
+        animPhase = (animPhase + trueI * 3.5) % 40;
+        ctx.fillStyle = '#fbbf24';
+        for (let x = 55 + animPhase; x < 485; x += 40) {
+          ctx.beginPath(); ctx.arc(x, 50, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let x = 485 - animPhase; x > 55; x -= 40) {
+          ctx.beginPath(); ctx.arc(x, 195, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Battery on left
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(42, 95, 26, 52);
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(40, 112); ctx.lineTo(70, 112); ctx.stroke(); // + long
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(48, 128); ctx.lineTo(62, 128); ctx.stroke(); // - short
+      ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('3V', 16, 124);
+
+      // Unknown Resistance Wire (Top center)
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(210, 36, 120, 28);
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(210, 50);
+      for (let i = 0; i < 6; i++) {
+        ctx.lineTo(220 + i * 20, i % 2 === 0 ? 40 : 60);
+      }
+      ctx.lineTo(330, 50);
+      ctx.stroke();
+      ctx.fillStyle = '#fdba74';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Wire R (${WIRES[wireKey].name})`, 270, 28);
+
+      // Parallel Voltmeter branch across R
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(195, 50); ctx.lineTo(195, 115); ctx.lineTo(345, 115); ctx.lineTo(345, 50);
+      ctx.stroke();
+      ctx.fillStyle = '#1e1b4b';
+      ctx.beginPath(); ctx.arc(270, 115, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#c084fc'; ctx.stroke();
+      ctx.fillStyle = '#e9d5ff';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('V', 270, 120);
+
+      // Series Ammeter on top-left
+      ctx.fillStyle = '#0c4a6e';
+      ctx.beginPath(); ctx.arc(125, 50, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillText('A', 125, 55);
+
+      // Plug Key on bottom-left
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(120, 183, 60, 24);
+      ctx.fillStyle = keyClosed ? '#10b981' : '#f43f5e';
+      ctx.beginPath(); ctx.arc(150, 195, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(keyClosed ? 'K ON' : 'OFF', 150, 199);
+
+      // Rheostat on bottom-right
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(280, 181, 140, 28);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(280, 181, 140, 28);
+      const knobX = 288 + ((rh - 0.5) / 19.5) * 124;
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(knobX - 6, 175, 12, 40);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`Rheostat: ${rh.toFixed(1)} Ω`, 350, 224);
+
+      // Analog Gauges at bottom of canvas
+      drawGauge(ctx, 155, 282, 46, I, 1.0, 'Ammeter', 'A', '#38bdf8');
+      drawGauge(ctx, 385, 282, 46, V, 3.0, 'Voltmeter', 'V', '#c084fc');
+
+      requestAnimationFrame(drawCircuit);
+    }
+
+    function drawGraph() {
+      const ctx = gCtx;
+      const w = gCanvas.width;
+      const h = gCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 54, padR = 20, padT = 20, padB = 44;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxI = 1.0;
+      const maxV = 3.0;
+
+      // Grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const x = padL + (i / 5) * plotW;
+        const y = padT + (i / 5) * plotH;
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 5; i++) {
+        const iv = (i * 0.2).toFixed(1);
+        ctx.fillText(iv, padL + (i / 5) * plotW, padT + plotH + 16);
+      }
+      ctx.fillText('Current I (Ampere) →', padL + plotW / 2, h - 8);
+
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 6; i++) {
+        const vv = (i * 0.5).toFixed(1);
+        const y = padT + plotH - (i / 6) * plotH;
+        ctx.fillText(vv, padL - 8, y + 4);
+      }
+      ctx.save();
+      ctx.translate(15, padT + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Potential Difference V (Volt) →', 0, 0);
+      ctx.restore();
+
+      // Best-fit line through origin if >= 2 points
+      if (points.length >= 2) {
+        let sumIV = 0, sumI2 = 0;
+        points.forEach(p => { sumIV += p.I * p.V; sumI2 += p.I * p.I; });
+        const slopeR = sumI2 > 0 ? sumIV / sumI2 : 0;
+        const endI = Math.min(maxI, slopeR > 0 ? maxV / slopeR : maxI);
+        const endV = slopeR * endI;
+
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + plotH);
+        ctx.lineTo(padL + (endI / maxI) * plotW, padT + plotH - (endV / maxV) * plotH);
+        ctx.stroke();
+
+        const rho = (slopeR * WIRE_AREA) / WIRE_L;
+        calcREl.textContent = `${slopeR.toFixed(2)} Ω`;
+        calcRhoEl.textContent = `${rho.toExponential(2)} Ω·m`;
+      } else if (points.length === 1) {
+        const r1 = points[0].I > 0 ? points[0].V / points[0].I : 0;
+        calcREl.textContent = `${r1.toFixed(2)} Ω (1 pt)`;
+        calcRhoEl.textContent = 'Add 2+ readings';
+      } else {
+        calcREl.textContent = '—';
+        calcRhoEl.textContent = '—';
+      }
+
+      // Plot points
+      points.forEach((p, idx) => {
+        const px = padL + (p.I / maxI) * plotW;
+        const py = padT + plotH - (p.V / maxV) * plotH;
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      ptCountLbl.textContent = `${points.length} Points Plotted`;
+    }
+
+    // Event Listeners
+    rhSlider.addEventListener('input', () => {
+      rh = parseFloat(rhSlider.value);
+      rhValLbl.textContent = `${rh.toFixed(1)} Ω`;
+      updateReadouts();
+    });
+
+    wireSelect.addEventListener('change', () => {
+      wireKey = wireSelect.value;
+      points = [];
+      updateReadouts();
+      drawGraph();
+      labTip.innerHTML = `🔄 नया तार चुना गया: <strong>${WIRES[wireKey].name}</strong>। अब नई रीडिंग दर्ज करें।`;
+    });
+
+    keyBtn.addEventListener('click', () => {
+      keyClosed = !keyClosed;
+      keyBtn.className = keyClosed ? 'act-btn btn-key-on' : 'act-btn btn-key-off';
+      keyBtn.textContent = keyClosed ? '✅ Plug Key: ON (परिपथ चालू)' : '🔌 Plug Key: OFF (कुंजी लगाएं)';
+      updateReadouts();
+    });
+
+    zeroErrBtn.addEventListener('click', () => {
+      zeroErrorOn = !zeroErrorOn;
+      zeroErrBtn.textContent = zeroErrorOn ? '⚠️ Zero Error: +0.02 A' : '⚠️ Zero Error: OFF';
+      labTip.innerHTML = zeroErrorOn
+        ? '⚠️ <strong>Zero Error सक्रिय (+0.02 A):</strong> छात्रों से पूछें कि कुंजी OFF होने पर भी अमीटर 0.02 A क्यों दिखा रहा है!'
+        : '✅ Zero Error बंद है। अब शुद्ध रीडिंग लें।';
+      updateReadouts();
+    });
+
+    recBtn.addEventListener('click', () => {
+      if (!keyClosed) {
+        labTip.innerHTML = '⚠️ पहले <strong>Plug Key (कुंजी)</strong> को ON करें, फिर रीडिंग दर्ज करें!';
+        return;
+      }
+      const { I, V } = getReadings();
+      if (I <= 0) return;
+      const R = V / I;
+      points.push({ I, V });
+      shell.pushReading([I.toFixed(2), V.toFixed(2), R.toFixed(2)]);
+      drawGraph();
+      labTip.innerHTML = `✅ रीडिंग #${points.length} दर्ज हुई (I = ${I.toFixed(2)} A, V = ${V.toFixed(2)} V)। अब Rheostat थोड़ा और खिसकाएं।`;
+    });
+
+    window.addEventListener('sp-obs-reset', () => {
+      points = [];
+      drawGraph();
+    });
+
+    // Init
+    updateReadouts();
+    drawGraph();
+    drawCircuit();
+
+    // Register Offline Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

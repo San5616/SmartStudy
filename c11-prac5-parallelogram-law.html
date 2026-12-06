@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 5: Parallelogram Law of Vectors — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .pl-grid { display:grid; grid-template-columns:1.25fr 0.85fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .pl-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-btn { width:100%; margin-top:10px; padding:10px 14px; border-radius:10px; border:none; font-weight:800; font-size:.86rem; color:#fff; cursor:pointer; background:linear-gradient(135deg,#0ea5e9,#2563eb); font-family:inherit; }
+    .tip { margin-top:8px; font-size:.78rem; color:#fbbf24; background:rgba(245,158,11,.1); border:1px dashed rgba(245,158,11,.45); border-radius:8px; padding:7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac5-parallelogram-law',
+      titleHi: 'प्रयोग 5: सदिशों का समांतर चतुर्भुज नियम (Gravesand’s Apparatus)',
+      titleEn: 'Practical 5: Parallelogram Law of Vectors (Unknown Weight)',
+      aimHi: 'सदिशों के समांतर चतुर्भुज नियम (ग्रेवसैंड उपकरण) द्वारा किसी अज्ञात पिंड का भार (W) ज्ञात करना।',
+      aimEn: 'To find the weight of a given body using the Parallelogram Law of Vectors (Gravesand’s Apparatus).',
+      apparatus: ['Gravesand’s Apparatus (Vertical Board + 2 Pulleys)', 'Slotted Weights (P, Q)', 'Unknown Body (W)', 'Mirror Strip & Drawing Sheet'],
+      columns: ['S.No.', 'P (gwt)', 'Q (gwt)', 'Angle θ (°)', 'Diagonal OC (cm)', 'Unknown W = R (gwt)'],
+      viva: [
+        { qHi: 'दो सदिशों P और Q के परिणामी (R) का सूत्र क्या है?', qEn: 'What is the resultant (R) of two vectors P and Q at angle θ?', options: ['R = √(P² + Q² + 2PQ cos θ)', 'R = P + Q', 'R = P × Q sin θ', 'R = √(P² − Q²)'], answer: 0 },
+        { qHi: 'संतुलन के लिए तीनों बलों P, Q और W में क्या शर्त होनी चाहिए?', qEn: 'What condition must P, Q, and W satisfy for equilibrium?', options: ['P + Q > W (दो बलों का योग तीसरे से बड़ा हो)', 'P + Q < W', 'P = 0', 'W = 0'], answer: 0 },
+        { qHi: 'घिरनियाँ (Pulleys) घर्षणरहित क्यों होनी चाहिए?', qEn: 'Why should the pulleys be frictionless?', options: ['So tension equals suspended weight (ताकि डोरी में तनाव भार के बराबर रहे)', 'To spin faster', 'For sound', 'No effect'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="pl-grid">
+        <div class="sim-box">
+          <h3><span>📐 Gravesand's Board (Scale: 1 cm = 50 gwt)</span><span id="eqLbl" style="color:var(--green);">Equilibrium ✅</span></h3>
+          <canvas id="plCanvas" width="540" height="310"></canvas>
+          <div class="tip">💡 P और Q के भार बदलें — संतुलन में विकर्ण OC की लंबाई × 50 gwt हमेशा अज्ञात भार W के बराबर आएगी!</div>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Slotted Weights P & Q</span><span style="font-size:.76rem;color:var(--muted);">Scale: 50 gwt/cm</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <label><span>Left Weight P (बायाँ भार)</span><span id="pLbl" style="color:var(--cyan);">150 gwt</span></label>
+            <input type="range" id="pSlider" min="150" max="300" step="50" value="150" />
+            <label style="margin-top:8px;"><span>Right Weight Q (दायाँ भार)</span><span id="qLbl" style="color:#c084fc;">200 gwt</span></label>
+            <input type="range" id="qSlider" min="150" max="300" step="50" value="200" />
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-lbl">Angle θ between P & Q</div><div class="stat-val" id="thVal">90.0°</div></div>
+            <div class="stat-card"><div class="stat-lbl">Diagonal OC (cm)</div><div class="stat-val" id="ocVal">5.00 cm</div></div>
+            <div class="stat-card" style="grid-column:span 2;"><div class="stat-lbl">Resultant R = Unknown Weight W</div><div class="stat-val" id="wVal" style="color:var(--green);">250 gwt</div></div>
+          </div>
+          <button id="recBtn" class="act-btn">➕ Record Vector Reading</button>
+        </div>
+      </div>
+    `;
+
+    const TRUE_W = 250; // gwt
+    let P = 150, Q = 200;
+    const canvas = document.getElementById('plCanvas'), ctx = canvas.getContext('2d');
+    const pSlider = document.getElementById('pSlider'), qSlider = document.getElementById('qSlider');
+    const pLbl = document.getElementById('pLbl'), qLbl = document.getElementById('qLbl');
+    const thVal = document.getElementById('thVal'), ocVal = document.getElementById('ocVal'), wVal = document.getElementById('wVal');
+
+    function computeAngles() {
+      // Law of cosines: W^2 = P^2 + Q^2 + 2PQ cos(theta) -> cos(theta) = (W^2 - P^2 - Q^2)/(2PQ)
+      const cosT = Math.max(-0.98, Math.min(0.98, (TRUE_W * TRUE_W - P * P - Q * Q) / (2 * P * Q)));
+      const theta = Math.acos(cosT);
+      // Angle of P from vertical upward: sin(alpha)/Q = sin(theta)/W
+      const sinA = Math.min(1, (Q * Math.sin(theta)) / TRUE_W);
+      const alpha = Math.asin(sinA);
+      const beta = theta - alpha;
+      return { thetaDeg: (theta * 180) / Math.PI, alpha, beta };
+    }
+
+    function draw() {
+      const { thetaDeg, alpha, beta } = computeAngles();
+      const ocCm = TRUE_W / 50;
+      pLbl.textContent = `${P} gwt`; qLbl.textContent = `${Q} gwt`;
+      thVal.textContent = `${thetaDeg.toFixed(1)}°`;
+      ocVal.textContent = `${ocCm.toFixed(2)} cm`;
+      wVal.textContent = `${TRUE_W} gwt`;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const ox = 270, oy = 175, pxPerCm = 24;
+
+      // Board pulleys
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.arc(85, 45, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(455, 45, 16, 0, Math.PI * 2); ctx.fill();
+
+      // Vector endpoints OA (P) and OB (Q)
+      const lenP = (P / 50) * pxPerCm, lenQ = (Q / 50) * pxPerCm;
+      const ax = ox - lenP * Math.sin(alpha), ay = oy - lenP * Math.cos(alpha);
+      const bx = ox + lenQ * Math.sin(beta),  by = oy - lenQ * Math.cos(beta);
+      const cx = ax + (bx - ox), cy = ay + (by - oy);
+
+      // Strings to pulleys & hanging weights
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(85, 45); ctx.lineTo(69, 250); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(455, 45); ctx.lineTo(471, 250); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, 275); ctx.stroke();
+
+      // Parallelogram dashed completion
+      ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Solid Vectors OA, OB, and Diagonal OC
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ax, ay); ctx.stroke();
+      ctx.strokeStyle = '#c084fc';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, cy); ctx.stroke();
+
+      // Hanging weight boxes
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(54, 245, 30, 26);
+      ctx.fillStyle = '#a855f7'; ctx.fillRect(456, 245, 30, 26);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(ox - 18, 268, 36, 28);
+
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('P', 69, 262); ctx.fillText('Q', 471, 262); ctx.fillText('W', ox, 286);
+      ctx.fillStyle = '#10b981'; ctx.fillText(`R = OC = ${ocCm.toFixed(1)} cm`, cx, cy - 8);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText(`θ = ${thetaDeg.toFixed(1)}°`, ox, oy - 22);
+    }
+
+    pSlider.oninput = () => { P = parseInt(pSlider.value, 10); draw(); };
+    qSlider.oninput = () => { Q = parseInt(qSlider.value, 10); draw(); };
+    document.getElementById('recBtn').onclick = () => {
+      const { thetaDeg } = computeAngles();
+      shell.pushReading([String(P), String(Q), `${thetaDeg.toFixed(1)}°`, (TRUE_W / 50).toFixed(2), `${TRUE_W}`]);
+    };
+
+    draw();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

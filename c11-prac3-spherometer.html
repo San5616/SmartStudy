@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 3: Spherometer — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .sp-grid { display:grid; grid-template-columns:1.2fr 0.9fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .sp-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .ctrl-box select { width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:700; font-family:inherit; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 130px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .tip { margin-top:8px; font-size:.78rem; color:#fbbf24; background:rgba(245,158,11,.1); border:1px dashed rgba(245,158,11,.45); border-radius:8px; padding:7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac3-spherometer',
+      titleHi: 'प्रयोग 3: स्फेरोमीटर द्वारा गोलीय सतह की वक्रता त्रिज्या',
+      titleEn: 'Practical 3: Spherometer (Radius of Curvature R)',
+      aimHi: 'स्फेरोमीटर की सहायता से दी गई उत्तल/अवतल गोलीय सतह की वक्रता त्रिज्या R = l²/(6h) + h/2 ज्ञात करना।',
+      aimEn: 'To determine the radius of curvature of a given spherical surface using a Spherometer.',
+      apparatus: ['Spherometer (LC = 0.01 mm, Mean leg distance l = 4.0 cm)', 'Convex Watch Glass', 'Plane Glass Plate'],
+      columns: ['S.No.', 'Surface', 'Mean Leg l (cm)', 'Sagitta h (cm)', 'Radius R = l²/(6h)+h/2 (cm)'],
+      viva: [
+        { qHi: 'स्फेरोमीटर से वक्रता त्रिज्या (R) ज्ञात करने का सूत्र क्या है?', qEn: 'What is the formula for Radius of Curvature (R) using a Spherometer?', options: ['R = l²/(6h) + h/2', 'R = l²/(2h)', 'R = 6h/l²', 'R = 2πh'], answer: 0 },
+        { qHi: 'स्फेरोमीटर की तीनों टाँगों के बीच की दूरी l कैसे मापी जाती है?', qEn: 'How is the mean distance (l) between the three legs measured?', options: ['Press legs on paper & measure triangle sides (कागज पर निशान लगाकर त्रिभुज की भुजाएँ मापते हैं)', 'With a protractor', 'By guessing', 'Using a stopwatch'], answer: 0 },
+        { qHi: 'समतल काँच की प्लेट (Plane Glass Plate) का उपयोग क्यों होता है?', qEn: 'Why is a plane glass plate used in this experiment?', options: ['To take the zero/reference reading (संदर्भ/शून्य पाठ्यांक लेने हेतु)', 'To polish the screw', 'To refract light', 'Optional'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="sp-grid">
+        <div class="sim-box">
+          <h3><span>📐 Spherometer Side View (l = 4.0 cm)</span><span id="touchLbl" style="color:#fbbf24;">Lower Screw to Touch</span></h3>
+          <canvas id="sphCanvas" width="520" height="270"></canvas>
+          <div class="ctrl-box">
+            <label><span>Central Screw Height (h in mm)</span><span id="hLbl" style="color:var(--cyan);">3.50 mm</span></label>
+            <input type="range" id="hSlider" min="0" max="5" step="0.02" value="3.50" />
+          </div>
+          <div class="tip" id="sphTip">💡 गोलीय सतह चुनें, बीच वाले स्क्रू को नीचे लाकर सतह के ठीक शीर्ष से स्पर्श कराएं (Touch ✅), फिर रीडिंग दर्ज करें।</div>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Spherical Surface & Result</span><span style="font-size:.76rem;color:var(--muted);">LC = 0.01 mm</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <label><span>Select Surface / सतह चुनें:</span></label>
+            <select id="surfSel">
+              <option value="watch1">Convex Watch Glass A (R ≈ 15.0 cm)</option>
+              <option value="watch2">Convex Lens Surface B (R ≈ 22.0 cm)</option>
+              <option value="watch3">Deep Curved Dish C (R ≈ 10.0 cm)</option>
+            </select>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-lbl">Measured h (cm)</div><div class="stat-val" id="hCmVal">0.350 cm</div></div>
+            <div class="stat-card"><div class="stat-lbl">Calculated R (cm)</div><div class="stat-val" id="rCalcVal" style="color:var(--green);">—</div></div>
+          </div>
+          <div class="act-row">
+            <button id="touchBtn" class="act-btn b-green">🎯 Auto-Touch Apex</button>
+            <button id="recBtn" class="act-btn b-blue">➕ Record Reading</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const LEG_L = 4.0; // cm
+    const SURFACES = {
+      watch1: { name: 'Watch Glass A', trueR: 15.0 },
+      watch2: { name: 'Convex Lens B', trueR: 22.0 },
+      watch3: { name: 'Curved Dish C', trueR: 10.0 }
+    };
+    let surfKey = 'watch1';
+    function trueHmm(R) {
+      // h ≈ l²/(6R) in cm -> *10 for mm
+      const hCm = R - Math.sqrt(R * R - (LEG_L * LEG_L) / 3);
+      return +(hCm * 10).toFixed(2);
+    }
+    let screwMm = 3.50;
+
+    const canvas = document.getElementById('sphCanvas'), ctx = canvas.getContext('2d');
+    const hSlider = document.getElementById('hSlider'), hLbl = document.getElementById('hLbl');
+    const surfSel = document.getElementById('surfSel'), touchLbl = document.getElementById('touchLbl');
+    const hCmVal = document.getElementById('hCmVal'), rCalcVal = document.getElementById('rCalcVal'), tip = document.getElementById('sphTip');
+
+    function draw() {
+      const s = SURFACES[surfKey];
+      const targetH = trueHmm(s.trueR);
+      const touched = Math.abs(screwMm - targetH) <= 0.03;
+      const hCm = screwMm / 10;
+      const estR = hCm > 0 ? (LEG_L * LEG_L) / (6 * hCm) + hCm / 2 : 0;
+
+      hLbl.textContent = `${screwMm.toFixed(2)} mm`;
+      hCmVal.textContent = `${hCm.toFixed(3)} cm`;
+      rCalcVal.textContent = touched ? `${estR.toFixed(2)} cm` : 'Touch Apex';
+      touchLbl.textContent = touched ? 'Apex Touched ✅' : 'Rotate screw down to apex';
+      touchLbl.style.color = touched ? '#10b981' : '#f59e0b';
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const baseY = 215, cx = 260, pxPerMm = 16;
+
+      // Plane base line
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(40, baseY); ctx.lineTo(480, baseY); ctx.stroke();
+
+      // Convex curved surface dome rising by targetH
+      const domeH = targetH * pxPerMm;
+      ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(110, baseY);
+      ctx.quadraticCurveTo(cx, baseY - domeH * 2, 410, baseY);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Outer tripod legs resting on dome edges
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(130, 110); ctx.lineTo(130, baseY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(390, 110); ctx.lineTo(390, baseY); ctx.stroke();
+      // Frame bar
+      ctx.fillStyle = '#334155'; ctx.fillRect(115, 96, 290, 16);
+
+      // Central screw tip
+      const tipY = baseY - screwMm * pxPerMm;
+      ctx.strokeStyle = touched ? '#10b981' : '#fbbf24'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, 45); ctx.lineTo(cx, tipY); ctx.stroke();
+      // Circular disc head
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(cx - 42, 48, 84, 14);
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Sagitta h = ${screwMm.toFixed(2)} mm  |  Target Apex = ${targetH.toFixed(2)} mm`, cx, 248);
+    }
+
+    hSlider.oninput = () => {
+      const targetH = trueHmm(SURFACES[surfKey].trueR);
+      screwMm = Math.max(targetH, parseFloat(hSlider.value));
+      hSlider.value = screwMm; draw();
+    };
+    surfSel.onchange = () => { surfKey = surfSel.value; screwMm = 4.2; hSlider.value = screwMm; draw(); };
+    document.getElementById('touchBtn').onclick = () => { screwMm = trueHmm(SURFACES[surfKey].trueR); hSlider.value = screwMm; draw(); };
+    document.getElementById('recBtn').onclick = () => {
+      const s = SURFACES[surfKey], targetH = trueHmm(s.trueR);
+      if (Math.abs(screwMm - targetH) > 0.04) { tip.innerHTML = '⚠️ पहले स्क्रू को सतह के शीर्ष से स्पर्श कराएं (Auto-Touch Apex दबाएं)।'; return; }
+      const hCm = screwMm / 10;
+      const R = (LEG_L * LEG_L) / (6 * hCm) + hCm / 2;
+      shell.pushReading([s.name, LEG_L.toFixed(1), hCm.toFixed(3), R.toFixed(2)]);
+      tip.innerHTML = `✅ रीडिंग दर्ज हुई! वक्रता त्रिज्या R = ${R.toFixed(2)} cm।`;
+    };
+
+    draw();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

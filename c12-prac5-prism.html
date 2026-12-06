@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Practical 5: Glass Prism Minimum Deviation — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .pr-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .pr-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.83rem; font-weight:700; margin-bottom:6px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .act-btn { width:100%; margin-top:10px; padding:10px 14px; border-radius:10px; border:none; font-weight:800; font-size:.88rem; color:#fff; cursor:pointer; background:linear-gradient(135deg,#0ea5e9,#2563eb); font-family:inherit; }
+    .res-box { margin-top:10px; padding:10px; border-radius:10px; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.4); display:flex; justify-content:space-between; font-size:.86rem; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-badge.offline{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid #f59e0b}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root');
+          const key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 12 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c12-prac5-prism',
+      titleHi: 'प्रयोग 5: काँच के प्रिज्म द्वारा न्यूनतम विचलन कोण (i–δ वक्र)',
+      titleEn: 'Practical 5: Glass Prism (Angle of Minimum Deviation)',
+      aimHi: 'आपतन कोण (i) तथा विचलन कोण (δ) के बीच ग्राफ खींचकर प्रिज्म का न्यूनतम विचलन कोण (δₘ) एवं अपवर्तनांक (μ) ज्ञात करना।',
+      aimEn: 'To determine the angle of minimum deviation (δₘ) for a given glass prism by plotting a graph between angle of incidence (i) and angle of deviation (δ).',
+      apparatus: ['Equilateral Glass Prism (A = 60°, μ = 1.52)', 'Drawing Board', 'Optical Pins', 'Protractor & Scale'],
+      columns: ['S.No.', 'Angle of Incidence i (°)', 'Emergence e (°)', 'Deviation δ = i + e − A (°)'],
+      viva: [
+        { qHi: 'न्यूनतम विचलन (δₘ) की स्थिति में i और e में क्या संबंध होता है?', qEn: 'At minimum deviation (δₘ), how are incidence angle (i) and emergence angle (e) related?', options: ['i = e (दोनों बराबर होते हैं)', 'i > e', 'i < e', 'i + e = 90°'], answer: 0 },
+        { qHi: 'प्रिज्म का अपवर्तनांक सूत्र क्या है?', qEn: 'What is the prism refractive index formula?', options: ['μ = sin[(A + δₘ)/2] / sin(A/2)', 'μ = sin(A) / sin(δₘ)', 'μ = A + δₘ', 'μ = cos(A/2)'], answer: 0 },
+        { qHi: 'किस रंग के प्रकाश का विचलन प्रिज्म में सबसे अधिक होता है?', qEn: 'Which colour of visible light deviates the most in a glass prism?', options: ['Violet (बैंगनी)', 'Red (लाल)', 'Yellow (पीला)', 'Green (हरा)'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="pr-grid">
+        <div class="sim-box">
+          <h3><span>🔺 Live Ray Refraction (A = 60°)</span><span id="angleRead" style="color:#fbbf24;">i = 45° | δ = 39.2°</span></h3>
+          <canvas id="prismCanvas" width="480" height="275"></canvas>
+          <div class="ctrl-box">
+            <label><span>Angle of Incidence / आपतन कोण (i)</span><span id="iLbl" style="color:var(--cyan);">45°</span></label>
+            <input type="range" id="iSlider" min="32" max="68" step="1" value="45" />
+          </div>
+          <button id="recBtn" class="act-btn">➕ Plot & Record (i, δ) Reading</button>
+        </div>
+        <div class="sim-box">
+          <h3><span>📈 Live i–δ Curve</span><span id="ptLbl" style="font-size:.76rem;color:var(--muted);">0 Points</span></h3>
+          <canvas id="curveCanvas" width="430" height="285"></canvas>
+          <div class="res-box">
+            <div><strong>Min Deviation (δₘ):</strong> <span id="dmVal" style="color:var(--green);">—</span></div>
+            <div><strong>Refractive Index (μ):</strong> <span id="muVal" style="color:var(--cyan);">—</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const A = 60, MU = 1.52;
+    let inc = 45, pts = [];
+    const pCanvas = document.getElementById('prismCanvas'), pCtx = pCanvas.getContext('2d');
+    const cCanvas = document.getElementById('curveCanvas'), cCtx = cCanvas.getContext('2d');
+    const iSlider = document.getElementById('iSlider'), iLbl = document.getElementById('iLbl');
+    const angleRead = document.getElementById('angleRead'), dmVal = document.getElementById('dmVal'), muVal = document.getElementById('muVal'), ptLbl = document.getElementById('ptLbl');
+
+    function calcRay(iDeg) {
+      const iRad = (iDeg * Math.PI) / 180;
+      const r1 = Math.asin(Math.sin(iRad) / MU);
+      const r2 = (A * Math.PI) / 180 - r1;
+      const sinE = Math.min(0.999, MU * Math.sin(r2));
+      const eDeg = (Math.asin(sinE) * 180) / Math.PI;
+      const delta = iDeg + eDeg - A;
+      return { r1Deg: (r1 * 180) / Math.PI, r2Deg: (r2 * 180) / Math.PI, eDeg, delta };
+    }
+
+    function drawPrism() {
+      const ctx = pCtx, w = pCanvas.width, h = pCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const { eDeg, delta } = calcRay(inc);
+      angleRead.textContent = `i = ${inc}° | e = ${eDeg.toFixed(1)}° | δ = ${delta.toFixed(1)}°`;
+
+      // Equilateral prism vertices
+      const top = { x: 240, y: 40 }, left = { x: 135, y: 222 }, right = { x: 345, y: 222 };
+      ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(top.x, top.y); ctx.lineTo(right.x, right.y); ctx.lineTo(left.x, left.y); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Incidence point on left face (midpoint)
+      const p1 = { x: 187, y: 131 };
+      const p2 = { x: 293, y: 131 + (inc - 49.5) * 0.55 };
+
+      // Normal on left face (angle -30 deg from horizontal)
+      const n1Ang = -Math.PI / 6;
+      const inAng = Math.PI + n1Ang - ((inc * Math.PI) / 180);
+      const startX = p1.x + 115 * Math.cos(inAng), startY = p1.y + 115 * Math.sin(inAng);
+
+      // Emergent ray on right face
+      const n2Ang = Math.PI / 6;
+      const outAng = -n2Ang + ((eDeg * Math.PI) / 180);
+      const endX = p2.x + 115 * Math.cos(outAng), endY = p2.y + 115 * Math.sin(outAng);
+
+      // Draw rays
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(endX, endY); ctx.stroke();
+
+      // Dotted extension of incident ray
+      ctx.strokeStyle = 'rgba(244,63,94,0.65)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p1.x - 150 * Math.cos(inAng), p1.y - 150 * Math.sin(inAng)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('A = 60°', 218, 30);
+      ctx.fillStyle = '#fbbf24'; ctx.fillText(`δ = ${delta.toFixed(1)}°`, 212, 248);
+    }
+
+    function drawCurve() {
+      const ctx = cCtx, w = cCanvas.width, h = cCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 46, padB = 38, padT = 18, padR = 16, pw = w - padL - padR, ph = h - padT - padB;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+      // Faint theoretical curve
+      ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (let i = 32; i <= 68; i++) {
+        const d = calcRay(i).delta;
+        const x = padL + ((i - 30) / 40) * pw, y = padT + ph - ((d - 35) / 20) * ph;
+        if (i === 32) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      pts.forEach(p => {
+        const x = padL + ((p.i - 30) / 40) * pw, y = padT + ph - ((p.d - 35) / 20) * ph;
+        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Angle of Incidence i (°) →', padL + pw / 2, h - 8);
+      ctx.fillText('δ (°)', 22, padT + 12);
+      ptLbl.textContent = `${pts.length} Points`;
+
+      if (pts.length >= 3) {
+        const minD = Math.min(...pts.map(p => p.d));
+        const muEst = Math.sin(((A + minD) / 2) * Math.PI / 180) / Math.sin((A / 2) * Math.PI / 180);
+        dmVal.textContent = `${minD.toFixed(1)}°`;
+        muVal.textContent = muEst.toFixed(2);
+      }
+    }
+
+    iSlider.oninput = () => { inc = parseInt(iSlider.value, 10); iLbl.textContent = `${inc}°`; drawPrism(); };
+    document.getElementById('recBtn').onclick = () => {
+      const { eDeg, delta } = calcRay(inc);
+      pts.push({ i: inc, d: delta });
+      shell.pushReading([`${inc}°`, `${eDeg.toFixed(1)}°`, `${delta.toFixed(1)}°`]);
+      drawCurve();
+    };
+
+    drawPrism(); drawCurve();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

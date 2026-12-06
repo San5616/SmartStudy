@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Practical 6: Galvanometer Figure of Merit — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --red:#f43f5e; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .gal-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .gal-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 130px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .b-slate { background:#475569; }
+    .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:9px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.74rem; color:var(--muted); }
+    .tip { margin-top:8px; font-size:.78rem; color:#fbbf24; background:rgba(245,158,11,.1); border:1px dashed rgba(245,158,11,.45); border-radius:8px; padding:7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-badge.offline{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid #f59e0b}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root');
+          const key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 12 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c12-prac6-galvanometer',
+      titleHi: 'प्रयोग 6: धारामापी का प्रतिरोध (अर्ध-विक्षेप विधि) एवं दक्षतांक',
+      titleEn: 'Practical 6: Galvanometer Resistance (Half-Deflection) & Figure of Merit',
+      aimHi: 'अर्ध-विक्षेप विधि द्वारा धारामापी का प्रतिरोध (G) और दक्षतांक (k) ज्ञात करना तथा अमीटर/वोल्टमीटर रूपांतरण गणना सीखना।',
+      aimEn: 'To determine the resistance (G) of a galvanometer by the half-deflection method and find its figure of merit (k).',
+      apparatus: ['Weston Galvanometer (30 div)', 'Battery (2V)', 'High Resistance Box R (0–10,000 Ω)', 'Shunt Resistance Box S (0–200 Ω)', 'Two Keys (K₁, K₂)'],
+      columns: ['S.No.', 'High R (Ω)', 'Deflection θ (div)', 'Shunt S (Ω)', 'G = RS/(R−S) (Ω)', 'k (A/div)'],
+      viva: [
+        { qHi: 'अर्ध-विक्षेप विधि में उच्च प्रतिरोध R बहुत बड़ा (R ≫ S) क्यों रखा जाता है?', qEn: 'Why must high resistance R be much larger than shunt S in the half-deflection method?', options: ['So that G ≈ S accurately (ताकि G ≈ S सही प्राप्त हो)', 'To decrease voltage', 'To burn coil', 'No reason'], answer: 0 },
+        { qHi: 'धारामापी को अमीटर (Ammeter) में कैसे बदला जाता है?', qEn: 'How is a galvanometer converted into an Ammeter?', options: ['Small shunt resistance in Parallel (समांतरक्रम में छोटा शंट जोड़कर)', 'High resistance in Series', 'Capacitor in Series', 'Battery in Parallel'], answer: 0 },
+        { qHi: 'धारामापी को वोल्टमीटर (Voltmeter) में कैसे बदला जाता है?', qEn: 'How is a galvanometer converted into a Voltmeter?', options: ['High resistance in Series (श्रेणीक्रम में उच्च प्रतिरोध जोड़कर)', 'Low resistance in Parallel', 'Short circuit', 'Adding another cell'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="gal-grid">
+        <div class="sim-box">
+          <h3><span>🧭 Weston Galvanometer Dial (0–30 div)</span><span id="halfStatus" style="color:#fbbf24;">Step 1: Close K₁</span></h3>
+          <canvas id="galCanvas" width="460" height="250"></canvas>
+          <div class="act-row">
+            <button id="k1Btn" class="act-btn b-slate">🔌 Key K₁: OFF</button>
+            <button id="k2Btn" class="act-btn b-slate">🔌 Shunt Key K₂: OFF</button>
+          </div>
+          <div class="tip" id="galTip">💡 Step 1: <strong>K₁ ON</strong> करें (K₂ OFF रखें) और High R से सम संख्या विक्षेप (जैसे θ = 24 div) लाएं। Step 2: <strong>K₂ ON</strong> करें और Shunt S से विक्षेप ठीक आधा (θ/2 = 12 div) करें!</div>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Resistance Boxes & Conversion</span><span style="font-size:.76rem;color:var(--muted);">E = 2.0 V</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <label><span>High Resistance Box (R)</span><span id="rLbl" style="color:var(--cyan);">4000 Ω</span></label>
+            <input type="range" id="rSlider" min="2500" max="9000" step="100" value="4000" />
+            <label style="margin-top:8px;"><span>Shunt Resistance Box (S)</span><span id="sLbl" style="color:#fbbf24;">100 Ω</span></label>
+            <input type="range" id="sSlider" min="20" max="200" step="5" value="100" />
+          </div>
+          <div class="stat-row">
+            <div class="stat-card"><div class="stat-lbl">Current Deflection (θ)</div><div class="stat-val" id="thetaVal">0.0 div</div></div>
+            <div class="stat-card"><div class="stat-lbl">Target Half (θ₁ / 2)</div><div class="stat-val" id="halfVal" style="color:var(--green);">—</div></div>
+          </div>
+          <div class="act-row">
+            <button id="recBtn" class="act-btn b-blue">➕ Record Half-Deflection</button>
+          </div>
+          <div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:#0b1220;border:1px solid var(--border);font-size:.78rem;">
+            <strong>Conversion Preview (I_g = 30k ≈ 0.6 mA, G ≈ 100 Ω):</strong><br/>
+            • For 0–1 A Ammeter → Shunt S ≈ <strong>0.06 Ω</strong> (Parallel)<br/>
+            • For 0–3 V Voltmeter → Series R ≈ <strong>4900 Ω</strong> (Series)
+          </div>
+        </div>
+      </div>
+    `;
+
+    const E_CELL = 2.0, TRUE_G = 100.0, TRUE_K = 2.0e-5; // 20 microA per div
+    let k1 = false, k2 = false, R = 4000, S = 100, lockedTheta1 = null;
+
+    const canvas = document.getElementById('galCanvas'), ctx = canvas.getContext('2d');
+    const rSlider = document.getElementById('rSlider'), sSlider = document.getElementById('sSlider');
+    const rLbl = document.getElementById('rLbl'), sLbl = document.getElementById('sLbl');
+    const k1Btn = document.getElementById('k1Btn'), k2Btn = document.getElementById('k2Btn');
+    const thetaVal = document.getElementById('thetaVal'), halfVal = document.getElementById('halfVal');
+    const halfStatus = document.getElementById('halfStatus'), tip = document.getElementById('galTip');
+
+    function getDeflection() {
+      if (!k1) return 0;
+      if (!k2) {
+        const I = E_CELL / (R + TRUE_G);
+        return Math.min(30, I / TRUE_K);
+      }
+      const rPar = (TRUE_G * S) / (TRUE_G + S);
+      const iTot = E_CELL / (R + rPar);
+      const iG = iTot * (S / (TRUE_G + S));
+      return Math.min(30, iG / TRUE_K);
+    }
+
+    function draw() {
+      const th = getDeflection();
+      if (k1 && !k2) lockedTheta1 = th;
+      const targetHalf = lockedTheta1 ? lockedTheta1 / 2 : null;
+      const isHalf = k1 && k2 && targetHalf && Math.abs(th - targetHalf) <= 0.35;
+
+      thetaVal.textContent = `${th.toFixed(1)} div`;
+      halfVal.textContent = targetHalf ? `${targetHalf.toFixed(1)} div` : '—';
+      if (!k1) { halfStatus.textContent = 'Step 1: Close K₁'; halfStatus.style.color = '#94a3b8'; }
+      else if (!k2) { halfStatus.textContent = `θ₁ = ${th.toFixed(1)} div → Now Close K₂`; halfStatus.style.color = '#38bdf8'; }
+      else if (isHalf) { halfStatus.textContent = 'Half-Deflection Achieved ✅'; halfStatus.style.color = '#10b981'; }
+      else { halfStatus.textContent = 'Adjust Shunt S to reach θ₁/2'; halfStatus.style.color = '#f59e0b'; }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = 230, cy = 205, rad = 145;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, Math.PI, 2 * Math.PI);
+      ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.strokeStyle = isHalf ? '#10b981' : '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+      for (let d = 0; d <= 30; d += 2) {
+        const ang = Math.PI + (d / 30) * Math.PI;
+        const x1 = cx + (rad - (d % 10 === 0 ? 18 : 10)) * Math.cos(ang);
+        const y1 = cy + (rad - (d % 10 === 0 ? 18 : 10)) * Math.sin(ang);
+        const x2 = cx + (rad - 2) * Math.cos(ang);
+        const y2 = cy + (rad - 2) * Math.sin(ang);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+        ctx.strokeStyle = d % 10 === 0 ? '#f8fafc' : '#64748b'; ctx.lineWidth = d % 10 === 0 ? 2 : 1; ctx.stroke();
+        if (d % 10 === 0) {
+          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(String(d), cx + (rad - 32) * Math.cos(ang), cy + (rad - 32) * Math.sin(ang) + 4);
+        }
+      }
+
+      // Target half marker
+      if (targetHalf) {
+        const tAng = Math.PI + (targetHalf / 30) * Math.PI;
+        ctx.beginPath(); ctx.arc(cx + (rad - 8) * Math.cos(tAng), cy + (rad - 8) * Math.sin(tAng), 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981'; ctx.fill();
+      }
+
+      // Needle
+      const nAng = Math.PI + (th / 30) * Math.PI;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (rad - 16) * Math.cos(nAng), cy + (rad - 16) * Math.sin(nAng));
+      ctx.strokeStyle = isHalf ? '#10b981' : '#f43f5e'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fillStyle = '#f8fafc'; ctx.fill();
+    }
+
+    rSlider.oninput = () => { R = parseInt(rSlider.value, 10); rLbl.textContent = `${R} Ω`; draw(); };
+    sSlider.oninput = () => { S = parseInt(sSlider.value, 10); sLbl.textContent = `${S} Ω`; draw(); };
+    k1Btn.onclick = () => { k1 = !k1; k1Btn.className = k1 ? 'act-btn b-green' : 'act-btn b-slate'; k1Btn.textContent = k1 ? '✅ Key K₁: ON' : '🔌 Key K₁: OFF'; draw(); };
+    k2Btn.onclick = () => { k2 = !k2; k2Btn.className = k2 ? 'act-btn b-green' : 'act-btn b-slate'; k2Btn.textContent = k2 ? '✅ Shunt Key K₂: ON' : '🔌 Shunt Key K₂: OFF'; draw(); };
+
+    document.getElementById('recBtn').onclick = () => {
+      const th = getDeflection();
+      if (!k1 || !k2 || !lockedTheta1 || Math.abs(th - lockedTheta1 / 2) > 0.35) {
+        tip.innerHTML = '⚠️ पहले K₁ ON करके θ₁ सेट करें, फिर K₂ ON करके Shunt S से विक्षेप ठीक आधा (θ₁/2) करें!';
+        return;
+      }
+      const G = (R * S) / (R - S);
+      const kVal = E_CELL / ((R + G) * lockedTheta1);
+      shell.pushReading([String(R), lockedTheta1.toFixed(1), String(S), G.toFixed(1), kVal.toExponential(2)]);
+      tip.innerHTML = `✅ रीडिंग दर्ज हुई! G = ${G.toFixed(1)} Ω, k = ${kVal.toExponential(2)} A/div। अब K₂ OFF कर R बदलें।`;
+    };
+
+    draw();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

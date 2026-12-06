@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 11: Boyle's Law — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .bl-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .bl-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 120px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-purple { background:linear-gradient(135deg,#8b5cf6,#6d28d9); }
+    .res-box { margin-top:10px; padding:10px; border-radius:10px; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.4); display:flex; justify-content:space-between; font-size:.84rem; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac11-boyles-law',
+      titleHi: 'प्रयोग 11: बॉयल का नियम (P–V तथा P बनाम 1/V ग्राफ)',
+      titleEn: "Practical 11: Boyle's Law (P–V & P vs 1/V Graph)",
+      aimHi: 'नियत ताप पर किसी गैस के दाब (P) तथा आयतन (V) के बीच संबंध का अध्ययन करना और P·V = नियतांक सत्यापित करना।',
+      aimEn: "To verify Boyle's Law by plotting P vs V and P vs 1/V graphs for a fixed mass of air at constant temperature.",
+      apparatus: ["Boyle's Law J-Tube / Piston Chamber", 'Mercury Manometer (cm Hg)', 'Vertical Scale', 'Barometer (H = 76 cm Hg)'],
+      columns: ['S.No.', 'Pressure P (cm Hg)', 'Volume V (cm³)', '1 / V (cm⁻³)', 'P × V (cm Hg·cm³)'],
+      viva: [
+        { qHi: 'बॉयल का नियम किस भौतिक राशि के नियत रहने पर लागू होता है?', qEn: "Boyle's law is valid at constant:", options: ['Temperature & Mass (ताप व द्रव्यमान)', 'Pressure', 'Volume', 'Density'], answer: 0 },
+        { qHi: 'P बनाम 1/V ग्राफ की आकृति कैसी होती है?', qEn: 'What is the shape of the P vs 1/V graph?', options: ['Straight line through origin (मूल बिंदु से गुजरती सरल रेखा)', 'Hyperbola', 'Circle', 'Parabola'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="bl-grid">
+        <div class="sim-box">
+          <h3><span>🧪 Isothermal Air Chamber (T = 300 K)</span><span id="pvStat" style="color:var(--green);">PV = 1520</span></h3>
+          <canvas id="blCanvas" width="440" height="260"></canvas>
+          <div class="ctrl-box">
+            <label><span>Total Pressure P (cm Hg)</span><span id="pLbl" style="color:var(--cyan);">76 cm Hg</span></label>
+            <input type="range" id="pSlider" min="50" max="150" step="5" value="76" />
+          </div>
+          <div class="act-row">
+            <button id="recBtn" class="act-btn b-blue">➕ Record (P, V) Reading</button>
+            <button id="modeBtn" class="act-btn b-purple">🔄 Switch Graph: P vs V</button>
+          </div>
+        </div>
+        <div class="sim-box">
+          <h3><span id="gTitle">📈 Live P vs V Graph (Hyperbola)</span><span id="ptLbl" style="font-size:.76rem;color:var(--muted);">0 Points</span></h3>
+          <canvas id="blGraph" width="430" height="295"></canvas>
+          <div class="res-box">
+            <div><strong>Current Volume V:</strong> <span id="vOut" style="color:var(--cyan);">20.0 cm³</span></div>
+            <div><strong>Product P × V:</strong> <span id="pvOut" style="color:var(--green);">1520</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const CONST_PV = 1520; // 76 cm Hg * 20 cm³
+    let P = 76, pts = [], graphMode = 'PV';
+    const c1 = document.getElementById('blCanvas'), ctx1 = c1.getContext('2d');
+    const c2 = document.getElementById('blGraph'), ctx2 = c2.getContext('2d');
+    const pSlider = document.getElementById('pSlider'), pLbl = document.getElementById('pLbl');
+    const vOut = document.getElementById('vOut'), pvOut = document.getElementById('pvOut'), gTitle = document.getElementById('gTitle'), ptLbl = document.getElementById('ptLbl');
+
+    function drawChamber() {
+      const V = CONST_PV / P;
+      pLbl.textContent = `${P} cm Hg`;
+      vOut.textContent = `${V.toFixed(2)} cm³`;
+      pvOut.textContent = `${(P * V).toFixed(0)} cm Hg·cm³`;
+
+      const ctx = ctx1; ctx.clearRect(0, 0, c1.width, c1.height);
+      const cx = 220, botY = 230, maxH = 175;
+      const gasH = Math.min(maxH, (V / 32) * maxH);
+      const pistY = botY - gasH;
+
+      // Cylinder walls
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx - 58, 40); ctx.lineTo(cx - 58, botY); ctx.lineTo(cx + 58, botY); ctx.lineTo(cx + 58, 40); ctx.stroke();
+
+      // Trapped air fill
+      ctx.fillStyle = 'rgba(56,189,248,0.22)';
+      ctx.fillRect(cx - 56, pistY, 112, gasH);
+
+      // Gas molecules dots
+      ctx.fillStyle = '#38bdf8';
+      for (let i = 0; i < 18; i++) {
+        const mx = cx - 44 + ((i * 37) % 88);
+        const my = pistY + 8 + ((i * 53) % Math.max(12, gasH - 14));
+        ctx.beginPath(); ctx.arc(mx, my, 3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Movable Piston + Weight
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(cx - 55, pistY - 14, 110, 14);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(cx - 6, pistY - 46, 12, 32);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`P = ${P} cm Hg`, cx, pistY - 52);
+      ctx.fillStyle = '#10b981'; ctx.fillText(`V = ${V.toFixed(1)} cm³`, cx, botY - gasH / 2 + 4);
+    }
+
+    function drawGraph() {
+      const ctx = ctx2, w = c2.width, h = c2.height;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 48, padB = 38, padT = 18, padR = 16, pw = w - padL - padR, ph = h - padT - padB;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+      if (graphMode === 'PV') {
+        // Theoretical hyperbola
+        ctx.strokeStyle = 'rgba(16,185,129,0.45)'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let v = 10; v <= 32; v += 0.5) {
+          const p = CONST_PV / v;
+          const x = padL + (v / 35) * pw, y = padT + ph - (p / 160) * ph;
+          if (v === 10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        pts.forEach(pt => {
+          const x = padL + (pt.V / 35) * pw, y = padT + ph - (pt.P / 160) * ph;
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Volume V (cm³) →', padL + pw / 2, h - 8);
+      } else {
+        // Straight line P vs 1/V
+        ctx.strokeStyle = 'rgba(16,185,129,0.5)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padL, padT + ph); ctx.lineTo(padL + (0.10 / 0.11) * pw, padT + ph - ((0.10 * CONST_PV) / 160) * ph); ctx.stroke();
+        pts.forEach(pt => {
+          const invV = 1 / pt.V;
+          const x = padL + (invV / 0.11) * pw, y = padT + ph - (pt.P / 160) * ph;
+          ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('1 / V (cm⁻³) →', padL + pw / 2, h - 8);
+      }
+      ctx.fillText('P (cm Hg)', 26, padT + 12);
+      ptLbl.textContent = `${pts.length} Points`;
+    }
+
+    pSlider.oninput = () => { P = parseInt(pSlider.value, 10); drawChamber(); };
+    document.getElementById('modeBtn').onclick = (e) => {
+      graphMode = graphMode === 'PV' ? 'PinvV' : 'PV';
+      e.target.textContent = graphMode === 'PV' ? '🔄 Switch Graph: P vs 1/V' : '🔄 Switch Graph: P vs V';
+      gTitle.textContent = graphMode === 'PV' ? '📈 Live P vs V Graph (Hyperbola)' : '📈 Live P vs 1/V Graph (Straight Line)';
+      drawGraph();
+    };
+    document.getElementById('recBtn').onclick = () => {
+      const V = CONST_PV / P;
+      pts.push({ P, V });
+      shell.pushReading([String(P), V.toFixed(2), (1 / V).toFixed(4), (P * V).toFixed(0)]);
+      drawGraph();
+    };
+
+    drawChamber(); drawGraph();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

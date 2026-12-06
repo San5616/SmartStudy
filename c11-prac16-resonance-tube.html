@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 16: Resonance Tube — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .rt-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .rt-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .ctrl-box select { width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:700; font-family:inherit; margin-bottom:8px; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 120px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-purple { background:linear-gradient(135deg,#8b5cf6,#6d28d9); }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .meter-bar { width:100%; height:14px; background:#0b1220; border-radius:999px; overflow:hidden; border:1px solid var(--border); margin-top:8px; }
+    .meter-fill { height:100%; width:10%; background:linear-gradient(90deg,#38bdf8,#10b981); transition:width .1s; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac16-resonance-tube',
+      titleHi: 'प्रयोग 16: अनुनाद नली द्वारा वायु में ध्वनि का वेग',
+      titleEn: 'Practical 16: Resonance Tube (Speed of Sound in Air)',
+      aimHi: 'अनुनाद नली में प्रथम (l₁) तथा द्वितीय (l₂) अनुनाद की स्थितियाँ ज्ञात कर सूत्र v = 2f(l₂ − l₁) से कमरे के ताप पर ध्वनि का वेग ज्ञात करना।',
+      aimEn: 'To find the speed of sound in air at room temperature using a resonance tube by two resonance positions (l₁ and l₂).',
+      apparatus: ['Resonance Tube with Water Reservoir', 'Tuning Forks (480 Hz, 512 Hz)', 'Rubber Pad', 'Thermometer (25°C)'],
+      columns: ['S.No.', 'Fork f (Hz)', '1st Res l₁ (cm)', '2nd Res l₂ (cm)', 'End Corr e (cm)', 'Speed v = 2f(l₂−l₁) (m/s)'],
+      viva: [
+        { qHi: 'अंत्य संशोधन (End Correction e) को समाप्त करने के लिए दो अनुनाद स्थितियाँ क्यों ली जाती हैं?', qEn: 'Why are two resonance positions (l₁ and l₂) measured?', options: ['Subtracting l₂ − l₁ eliminates end correction e (l₂ − l₁ में e कट जाता है)', 'To increase loudness', 'To save water', 'Optional'], answer: 0 },
+        { qHi: 'अंत्य संशोधन (e) और नली के व्यास (D) में क्या संबंध है?', qEn: 'How is end correction (e) related to internal tube diameter (D)?', options: ['e = 0.3 D', 'e = D', 'e = 2 D', 'e = 0'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="rt-grid">
+        <div class="sim-box">
+          <h3><span>🔊 Resonance Air Column</span><span id="loudStat" style="color:#fbbf24;">Lower Water Level</span></h3>
+          <canvas id="rtCanvas" width="380" height="280"></canvas>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Tuning Fork & Water Column</span><span style="font-size:.76rem;color:var(--muted);">v_true = 346 m/s (25°C)</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <select id="forkSel">
+              <option value="512">Tuning Fork: 512 Hz</option>
+              <option value="480">Tuning Fork: 480 Hz</option>
+            </select>
+            <label><span>Air Column Length l (वायु स्तंभ लंबाई)</span><span id="lLbl" style="color:var(--cyan);">10.0 cm</span></label>
+            <input type="range" id="lSlider" min="5" max="65" step="0.5" value="10" />
+            <div style="font-size:.78rem;margin-top:6px;">Sound Intensity / ध्वनि तीव्रता:</div>
+            <div class="meter-bar"><div class="meter-fill" id="loudBar"></div></div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-lbl">Locked 1st (l₁)</div><div class="stat-val" id="l1Out">—</div></div>
+            <div class="stat-card"><div class="stat-lbl">Locked 2nd (l₂)</div><div class="stat-val" id="l2Out">—</div></div>
+            <div class="stat-card" style="grid-column:span 2;"><div class="stat-lbl">Calculated Speed v = 2f(l₂−l₁)</div><div class="stat-val" id="vOut" style="color:var(--green);">—</div></div>
+          </div>
+          <div class="act-row">
+            <button id="lockBtn" class="act-btn b-purple">📌 Lock Resonance (l₁ / l₂)</button>
+            <button id="recBtn" class="act-btn b-blue">➕ Record Speed v</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const V_SOUND = 346.0, END_E = 1.0; // cm
+    let freq = 512, airL = 10.0, l1 = null, l2 = null, phase = 0;
+    const canvas = document.getElementById('rtCanvas'), ctx = canvas.getContext('2d');
+    const lSlider = document.getElementById('lSlider'), lLbl = document.getElementById('lLbl');
+    const loudBar = document.getElementById('loudBar'), loudStat = document.getElementById('loudStat');
+    const l1Out = document.getElementById('l1Out'), l2Out = document.getElementById('l2Out'), vOut = document.getElementById('vOut');
+
+    function targets() {
+      const lamCm = (V_SOUND / freq) * 100;
+      return { t1: lamCm / 4 - END_E, t2: (3 * lamCm) / 4 - END_E };
+    }
+
+    function draw() {
+      const { t1, t2 } = targets();
+      const d1 = Math.abs(airL - t1), d2 = Math.abs(airL - t2);
+      const near1 = d1 <= 0.6, near2 = d2 <= 0.6;
+      const intensity = Math.max(8, Math.min(100, 100 / (1 + Math.min(d1, d2) * 1.4)));
+
+      loudBar.style.width = `${intensity}%`;
+      lLbl.textContent = `${airL.toFixed(1)} cm`;
+      loudStat.textContent = near1 ? '1st Resonance Peak! 🔊' : near2 ? '2nd Resonance Peak! 🔊' : 'Slide water level';
+      loudStat.style.color = (near1 || near2) ? '#10b981' : '#fbbf24';
+
+      phase += 0.25;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Tuning fork at top
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(190, 42); ctx.lineTo(190, 26); ctx.moveTo(174, 10); ctx.lineTo(174, 26); ctx.lineTo(206, 26); ctx.lineTo(206, 10); ctx.stroke();
+
+      // Vertical resonance tube (y=50 to y=260 -> 210px = 70cm)
+      const topY = 50, tubeH = 210, airH = (airL / 70) * tubeH, waterY = topY + airH;
+      ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.fillRect(160, waterY, 60, tubeH - airH);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(160, topY, 60, tubeH);
+
+      // Standing wave inside air column
+      if (near1 || near2) {
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.beginPath();
+        const k = near1 ? Math.PI / (2 * airH) : (3 * Math.PI) / (2 * airH);
+        for (let dy = 0; dy <= airH; dy += 3) {
+          const x = 190 + 22 * Math.cos(k * dy) * Math.sin(phase);
+          if (dy === 0) ctx.moveTo(x, topY + dy); else ctx.lineTo(x, topY + dy);
+        }
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`Air l = ${airL.toFixed(1)} cm`, 232, waterY);
+
+      requestAnimationFrame(draw);
+    }
+
+    lSlider.oninput = () => { airL = parseFloat(lSlider.value); };
+    document.getElementById('forkSel').onchange = (e) => { freq = parseInt(e.target.value, 10); l1 = null; l2 = null; l1Out.textContent = '—'; l2Out.textContent = '—'; vOut.textContent = '—'; };
+    document.getElementById('lockBtn').onclick = () => {
+      const { t1, t2 } = targets();
+      if (Math.abs(airL - t1) <= 0.7) { l1 = airL; l1Out.textContent = `${l1.toFixed(1)} cm`; }
+      else if (Math.abs(airL - t2) <= 0.7) { l2 = airL; l2Out.textContent = `${l2.toFixed(1)} cm`; }
+      else { loudStat.textContent = '⚠️ तीव्र ध्वनि (Peak) पर लॉक करें!'; return; }
+      if (l1 && l2) {
+        const v = (2 * freq * (l2 - l1)) / 100;
+        vOut.textContent = `${v.toFixed(1)} m/s`;
+      }
+    };
+    document.getElementById('recBtn').onclick = () => {
+      if (!l1 || !l2) { loudStat.textContent = '⚠️ पहले l₁ और l₂ दोनों लॉक करें!'; return; }
+      const v = (2 * freq * (l2 - l1)) / 100;
+      const e = (l2 - 3 * l1) / 2;
+      shell.pushReading([String(freq), l1.toFixed(1), l2.toFixed(1), e.toFixed(2), v.toFixed(1)]);
+    };
+
+    requestAnimationFrame(draw);
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

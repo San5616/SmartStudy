@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 13: Viscosity (Stokes' Law) — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .vs-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .vs-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box select { width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:700; font-family:inherit; margin-bottom:8px; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.15rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 120px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac13-viscosity',
+      titleHi: 'प्रयोग 13: स्टोक के नियम द्वारा द्रव का श्यानता गुणांक (η)',
+      titleEn: "Practical 13: Coefficient of Viscosity (Stokes' Law)",
+      aimHi: 'ग्लिसरीन/द्रव में गिरती हुई स्टील की गोली का सीमांत वेग (v) मापकर श्यानता गुणांक η = 2r²(ρ−σ)g / (9v) ज्ञात करना।',
+      aimEn: "To determine the coefficient of viscosity of a given viscous liquid by measuring the terminal velocity of a spherical steel ball.",
+      apparatus: ['Tall Glass Jar (50 cm fall zone)', 'Glycerine / Castor Oil', 'Steel Balls (r = 1.5–3.0 mm)', 'Digital Stopwatch'],
+      columns: ['S.No.', 'Liquid', 'Radius r (mm)', 'Time for 50 cm (s)', 'Terminal v (m/s)', 'Viscosity η (Pa·s)'],
+      viva: [
+        { qHi: 'सीमांत वेग (Terminal Velocity) गोली की त्रिज्या (r) पर कैसे निर्भर करता है?', qEn: 'How does terminal velocity (v) depend on ball radius (r)?', options: ['v ∝ r²', 'v ∝ r', 'v ∝ 1/r', 'Independent of r'], answer: 0 },
+        { qHi: 'ताप बढ़ाने पर द्रवों की श्यानता (Viscosity) पर क्या प्रभाव पड़ता है?', qEn: 'How does viscosity of a liquid change with increase in temperature?', options: ['Decreases (घटती है)', 'Increases', 'Remains constant', 'Becomes zero'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="vs-grid">
+        <div class="sim-box">
+          <h3><span>🍯 Viscous Liquid Jar (A → B = 50 cm)</span><span id="fallStat" style="color:#fbbf24;">Ready to Drop</span></h3>
+          <canvas id="vsCanvas" width="400" height="285"></canvas>
+        </div>
+        <div class="sim-box">
+          <h3><span>🎛️ Liquid & Steel Ball Controls</span><span style="font-size:.76rem;color:var(--muted);">ρ_steel = 7800 kg/m³</span></h3>
+          <div class="ctrl-box" style="margin-top:0;">
+            <select id="liqSel">
+              <option value="glyc">Glycerine (η = 0.95 Pa·s, σ = 1260 kg/m³)</option>
+              <option value="castor">Castor Oil (η = 0.65 Pa·s, σ = 960 kg/m³)</option>
+            </select>
+            <select id="radSel">
+              <option value="1.5">Steel Ball r = 1.5 mm</option>
+              <option value="2.0" selected>Steel Ball r = 2.0 mm</option>
+              <option value="2.5">Steel Ball r = 2.5 mm</option>
+              <option value="3.0">Steel Ball r = 3.0 mm</option>
+            </select>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-lbl">Fall Time (A → B: 50 cm)</div><div class="stat-val" id="timeVal">0.00 s</div></div>
+            <div class="stat-card"><div class="stat-lbl">Terminal Velocity (v)</div><div class="stat-val" id="velVal">—</div></div>
+            <div class="stat-card" style="grid-column:span 2;"><div class="stat-lbl">Calculated Viscosity η (Pa·s)</div><div class="stat-val" id="etaVal" style="color:var(--green);">—</div></div>
+          </div>
+          <div class="act-row">
+            <button id="dropBtn" class="act-btn b-green">⬇️ Drop Steel Ball</button>
+            <button id="recBtn" class="act-btn b-blue">➕ Record Reading</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const RHO_S = 7800;
+    const LIQS = {
+      glyc: { name: 'Glycerine', eta: 0.95, sigma: 1260, col: 'rgba(245,158,11,0.35)' },
+      castor: { name: 'Castor Oil', eta: 0.65, sigma: 960, col: 'rgba(234,179,8,0.30)' }
+    };
+    let liqKey = 'glyc', rMm = 2.0, dropping = false, ballY = 30, lastTime = 0, lastV = 0, lastEta = 0;
+    const canvas = document.getElementById('vsCanvas'), ctx = canvas.getContext('2d');
+    const timeVal = document.getElementById('timeVal'), velVal = document.getElementById('velVal'), etaVal = document.getElementById('etaVal'), fallStat = document.getElementById('fallStat');
+
+    function trueVt() {
+      const l = LIQS[liqKey], r = rMm / 1000;
+      return (2 * r * r * (RHO_S - l.sigma) * 9.8) / (9 * l.eta);
+    }
+
+    function drawJar() {
+      const l = LIQS[liqKey];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Jar body
+      ctx.fillStyle = l.col; ctx.fillRect(140, 40, 120, 225);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(140, 30, 120, 235);
+
+      // Mark A (y=90) and Mark B (y=240) -> 150 px = 50 cm
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(120, 90); ctx.lineTo(280, 90); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(120, 240); ctx.lineTo(280, 240); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#10b981'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('Mark A (0 cm)', 285, 94);
+      ctx.fillText('Mark B (50 cm)', 285, 244);
+
+      // Steel ball
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(200, ballY, 4 + rMm * 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+
+    function step() {
+      if (!dropping) return;
+      const vt = trueVt(); // m/s
+      const pxPerFrame = Math.max(0.8, Math.min(4.5, vt * 18));
+      ballY += pxPerFrame;
+      if (ballY >= 90 && ballY <= 240) {
+        const frac = (ballY - 90) / 150;
+        const totalT = 0.5 / vt;
+        timeVal.textContent = `${(frac * totalT).toFixed(2)} s`;
+      }
+      drawJar();
+      if (ballY >= 245) {
+        dropping = false;
+        const vtExact = trueVt();
+        lastTime = +(0.5 / vtExact).toFixed(2);
+        lastV = +(0.5 / lastTime).toFixed(4);
+        const l = LIQS[liqKey], r = rMm / 1000;
+        lastEta = +((2 * r * r * (RHO_S - l.sigma) * 9.8) / (9 * lastV)).toFixed(3);
+        timeVal.textContent = `${lastTime.toFixed(2)} s`;
+        velVal.textContent = `${lastV.toFixed(3)} m/s`;
+        etaVal.textContent = `${lastEta.toFixed(2)} Pa·s`;
+        fallStat.textContent = 'Reached Mark B ✅'; fallStat.style.color = '#10b981';
+        return;
+      }
+      requestAnimationFrame(step);
+    }
+
+    document.getElementById('liqSel').onchange = (e) => { liqKey = e.target.value; ballY = 30; dropping = false; drawJar(); };
+    document.getElementById('radSel').onchange = (e) => { rMm = parseFloat(e.target.value); ballY = 30; dropping = false; drawJar(); };
+    document.getElementById('dropBtn').onclick = () => {
+      ballY = 35; dropping = true; fallStat.textContent = 'Falling at Terminal Speed...'; fallStat.style.color = '#fbbf24';
+      requestAnimationFrame(step);
+    };
+    document.getElementById('recBtn').onclick = () => {
+      if (!lastTime) { fallStat.textContent = '⚠️ पहले Drop Steel Ball दबाएं!'; return; }
+      shell.pushReading([LIQS[liqKey].name, rMm.toFixed(1), lastTime.toFixed(2), lastV.toFixed(3), lastEta.toFixed(2)]);
+    };
+
+    drawJar();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

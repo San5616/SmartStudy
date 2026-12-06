@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Practical 4: Convex Lens Focal Length — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --red:#f43f5e; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .opt-grid { display:grid; grid-template-columns:1.25fr 0.95fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .opt-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 130px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .tip { margin-top:8px; font-size:.78rem; color:#fbbf24; background:rgba(245,158,11,.1); border:1px dashed rgba(245,158,11,.45); border-radius:8px; padding:7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-badge.offline{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid #f59e0b}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root');
+          const key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 12 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c12-prac4-convex-lens',
+      titleHi: 'प्रयोग 4: उत्तल लेंस की फोकस दूरी (u–v एवं 1/u–1/v ग्राफ)',
+      titleEn: 'Practical 4: Focal Length of Convex Lens (Optical Bench)',
+      aimHi: 'प्रकाशिक बेंच पर उत्तल लेंस के लिए u और v के मान ज्ञात कर 1/u बनाम 1/v ग्राफ द्वारा फोकस दूरी (f) निकालना।',
+      aimEn: 'To find the focal length of a convex lens by plotting graphs between u and v or between 1/u and 1/v.',
+      apparatus: ['Optical Bench (100 cm)', 'Convex Lens (f ≈ 15 cm)', 'Object Pin (O)', 'Image Pin (I)', 'Index Needle'],
+      columns: ['S.No.', 'u (cm)', 'v (cm)', '1/u (cm⁻¹)', '1/v (cm⁻¹)', 'f = uv/(u+v) (cm)'],
+      viva: [
+        { qHi: 'उत्तल लेंस से वास्तविक प्रतिबिंब (Real Image) कब बनता है?', qEn: 'When does a convex lens form a real image?', options: ['When object distance u > f (जब u > f हो)', 'When u < f', 'Always', 'Never'], answer: 0 },
+        { qHi: 'लंबन (Parallax) दूर होने का क्या अर्थ है?', qEn: 'What does "no parallax" between the image and image pin mean?', options: ['Both move together when eye shifts (आँख हिलाने पर दोनों साथ चलें)', 'Image disappears', 'Pin is at focus', 'Lens is removed'], answer: 0 },
+        { qHi: '1/v बनाम 1/u ग्राफ की आकृति कैसी होती है?', qEn: 'What is the shape of the 1/v vs 1/u graph for a convex lens?', options: ['Straight line with slope −1 (ढाल −1 वाली सरल रेखा)', 'Parabola', 'Circle', 'Hyperbola'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="opt-grid">
+        <div class="sim-box">
+          <h3><span>🔦 Optical Bench & Ray Diagram</span><span id="parallaxStatus" style="color:#fbbf24;">Adjust Image Pin</span></h3>
+          <canvas id="benchCanvas" width="560" height="260"></canvas>
+          <div class="ctrl-box">
+            <label><span>Object Distance |u| (वस्तु दूरी, f = 15 cm)</span><span id="uLbl" style="color:var(--cyan);">30.0 cm</span></label>
+            <input type="range" id="uSlider" min="20" max="50" step="1" value="30" />
+            <label style="margin-top:8px;"><span>Image Pin Position v (प्रतिबिंब पिन की दूरी)</span><span id="vPinLbl" style="color:#c084fc;">25.0 cm</span></label>
+            <input type="range" id="vSlider" min="18" max="65" step="0.5" value="25" />
+          </div>
+          <div class="act-row">
+            <button id="recBtn" class="act-btn b-blue">➕ Record No-Parallax Reading</button>
+            <button id="snapBtn" class="act-btn b-green">🎯 Auto-Align Parallax</button>
+          </div>
+          <div class="tip" id="optTip">💡 वस्तु पिन (u) सेट करें, फिर प्रतिबिंब पिन (v) को तब तक खिसकाएं जब तक दोनों टिप मिल न जाएं (No Parallax ✅)।</div>
+        </div>
+        <div class="sim-box">
+          <h3><span>📈 Live u–v & Focal Length</span><span id="meanFLbl" style="color:var(--green);">Mean f: —</span></h3>
+          <canvas id="uvCanvas" width="420" height="295"></canvas>
+          <div style="margin-top:8px;font-size:.78rem;color:var(--muted);">
+            Lens Formula: 1/f = 1/v − 1/u (Sign convention: u negative, v positive → f = |u|v / (|u| + v))
+          </div>
+        </div>
+      </div>
+    `;
+
+    const TRUE_F = 15.0;
+    let uDist = 30.0, vPin = 25.0, pts = [];
+    const bCanvas = document.getElementById('benchCanvas'), bCtx = bCanvas.getContext('2d');
+    const gCanvas = document.getElementById('uvCanvas'), gCtx = gCanvas.getContext('2d');
+    const uSlider = document.getElementById('uSlider'), vSlider = document.getElementById('vSlider');
+    const uLbl = document.getElementById('uLbl'), vPinLbl = document.getElementById('vPinLbl');
+    const pStat = document.getElementById('parallaxStatus'), meanFLbl = document.getElementById('meanFLbl'), tip = document.getElementById('optTip');
+
+    function getTrueV() { return (uDist * TRUE_F) / (uDist - TRUE_F); }
+
+    function drawBench() {
+      const ctx = bCtx, w = bCanvas.width, h = bCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const midY = 135, lensX = 260, scale = 4.2;
+      const trueV = getTrueV();
+      const noParallax = Math.abs(vPin - trueV) <= 0.6;
+
+      pStat.textContent = noParallax ? 'No Parallax ✅' : `Parallax Error (${(vPin - trueV).toFixed(1)} cm)`;
+      pStat.style.color = noParallax ? '#10b981' : '#f59e0b';
+
+      // Principal axis
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(20, midY); ctx.lineTo(w - 20, midY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Convex Lens
+      ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(lensX, midY - 75);
+      ctx.quadraticCurveTo(lensX + 18, midY, lensX, midY + 75);
+      ctx.quadraticCurveTo(lensX - 18, midY, lensX, midY - 75);
+      ctx.fill(); ctx.stroke();
+
+      // F and 2F markers
+      [-2, -1, 1, 2].forEach(m => {
+        const fx = lensX + m * TRUE_F * scale;
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(fx, midY, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(Math.abs(m) === 1 ? 'F' : '2F', fx, midY + 14);
+      });
+
+      // Object pin
+      const ox = lensX - uDist * scale, oh = 46;
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, midY); ctx.lineTo(ox, midY - oh); ctx.stroke();
+      ctx.fillStyle = '#10b981'; ctx.fillText(`O (-${uDist}cm)`, ox, midY + 26);
+
+      // Real Inverted Image
+      const ix = lensX + trueV * scale;
+      const ih = oh * (trueV / uDist);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ix, midY); ctx.lineTo(ix, midY + ih); ctx.stroke();
+
+      // Rays (parallel -> F, and optical center)
+      ctx.strokeStyle = 'rgba(251,191,36,0.75)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(ox, midY - oh); ctx.lineTo(lensX, midY - oh); ctx.lineTo(ix, midY + ih); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, midY - oh); ctx.lineTo(ix, midY + ih); ctx.stroke();
+
+      // Movable Image Pin (purple)
+      const px = lensX + vPin * scale;
+      ctx.strokeStyle = noParallax ? '#10b981' : '#c084fc'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(px, midY + 85); ctx.lineTo(px, midY + ih); ctx.stroke();
+      ctx.fillStyle = noParallax ? '#10b981' : '#c084fc';
+      ctx.fillText(`Pin (${vPin.toFixed(1)}cm)`, px, midY + 102);
+    }
+
+    function drawUV() {
+      const ctx = gCtx, w = gCanvas.width, h = gCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 46, padB = 38, padT = 18, padR = 16, pw = w - padL - padR, ph = h - padT - padB;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+      // Theoretical curve (f = 15)
+      ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (let u = 20; u <= 60; u += 1) {
+        const v = (u * TRUE_F) / (u - TRUE_F);
+        if (v > 70) continue;
+        const x = padL + (u / 65) * pw, y = padT + ph - (v / 70) * ph;
+        if (u === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Plotted points
+      pts.forEach(p => {
+        const x = padL + (p.u / 65) * pw, y = padT + ph - (p.v / 70) * ph;
+        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('|u| (cm) →', padL + pw / 2, h - 8);
+      ctx.fillText('v (cm)', 22, padT + 12);
+
+      if (pts.length) {
+        const avgF = pts.reduce((s, p) => s + p.f, 0) / pts.length;
+        meanFLbl.textContent = `Mean f = ${avgF.toFixed(2)} cm`;
+      }
+    }
+
+    uSlider.oninput = () => { uDist = parseFloat(uSlider.value); uLbl.textContent = `${uDist.toFixed(1)} cm`; drawBench(); };
+    vSlider.oninput = () => { vPin = parseFloat(vSlider.value); vPinLbl.textContent = `${vPin.toFixed(1)} cm`; drawBench(); };
+    document.getElementById('snapBtn').onclick = () => {
+      vPin = +(getTrueV().toFixed(1));
+      vSlider.value = vPin; vPinLbl.textContent = `${vPin.toFixed(1)} cm`;
+      drawBench();
+    };
+    document.getElementById('recBtn').onclick = () => {
+      const trueV = getTrueV();
+      if (Math.abs(vPin - trueV) > 0.6) { tip.innerHTML = '⚠️ पहले प्रतिबिंब पिन को खिसकाकर <strong>No Parallax ✅</strong> प्राप्त करें!'; return; }
+      const f = (uDist * vPin) / (uDist + vPin);
+      pts.push({ u: uDist, v: vPin, f });
+      shell.pushReading([`-${uDist.toFixed(1)}`, `+${vPin.toFixed(1)}`, (1 / uDist).toFixed(3), (1 / vPin).toFixed(3), f.toFixed(2)]);
+      drawUV();
+      tip.innerHTML = `✅ रीडिंग दर्ज हुई (f = ${f.toFixed(2)} cm)। अब वस्तु दूरी (u) बदलकर अगली रीडिंग लें।`;
+    };
+
+    drawBench(); drawUV();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

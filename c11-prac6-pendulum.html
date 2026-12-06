@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Practical 6: Simple Pendulum — Smart Physics Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="smartclass.css" />
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#1e293b; --border:#334155; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif; line-height:1.5; }
+    .p-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:14px; width:100%; }
+    @media (max-width:860px) { .p-grid { grid-template-columns:1fr; } }
+    .sim-box { background:rgba(15,23,42,.92); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .sim-box h3 { margin:0 0 8px; font-size:.92rem; color:var(--cyan); display:flex; justify-content:space-between; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b1220; border:1px solid #1e293b; }
+    .ctrl-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+    .ctrl-box label { display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; margin-bottom:5px; }
+    .ctrl-box input[type="range"] { width:100%; accent-color:#38bdf8; cursor:pointer; }
+    .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .stat-card { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+    .stat-val { font-size:1.2rem; font-weight:800; color:var(--cyan); }
+    .stat-lbl { font-size:.73rem; color:var(--muted); }
+    .act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .act-btn { flex:1 1 120px; padding:10px 12px; border-radius:10px; border:none; font-weight:800; font-size:.84rem; color:#fff; cursor:pointer; font-family:inherit; }
+    .b-blue { background:linear-gradient(135deg,#0ea5e9,#2563eb); }
+    .b-green { background:linear-gradient(135deg,#10b981,#059669); }
+    .b-amber { background:linear-gradient(135deg,#f59e0b,#d97706); }
+    .res-box { margin-top:10px; padding:10px; border-radius:10px; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.4); display:flex; justify-content:space-between; font-size:.84rem; }
+  </style>
+</head>
+<body>
+  <div id="practical-root"></div>
+  <script src="practical-shell.js"></script>
+  <script>
+    if (!window.SmartPracticalShell) {
+      const s = document.createElement('style');
+      s.textContent = `.sp-shell{max-width:1120px;margin:0 auto;padding:14px}.sp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:14px}.sp-header h1{margin:0;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--cyan)}.sp-header p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}.sp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none}.sp-btn.primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}.sp-btn.success{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}.sp-badge{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.sp-badge.online{background:rgba(16,185,129,.16);color:#34d399;border:1px solid #10b981}.sp-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}.sp-card h2{margin:0 0 10px;font-size:1.05rem;color:var(--cyan)}.sp-sim-slot{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}.sp-table-wrap{overflow-x:auto}.sp-table{width:100%;border-collapse:collapse;font-size:.86rem}.sp-table th,.sp-table td{border:1px solid var(--border);padding:8px;text-align:center}.sp-table th{background:rgba(14,165,233,.14)}.sp-table input{width:92%;background:transparent;border:none;color:inherit;text-align:center;font-weight:700;font-family:inherit;outline:none}.sp-viva-q{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card)}.sp-viva-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sp-viva-opt{padding:6px 12px;border-radius:8px;border:1px solid #475569;background:transparent;color:var(--text);cursor:pointer;font-size:.84rem}.sp-viva-opt.correct{background:#059669;border-color:#10b981;color:#fff}.sp-viva-opt.wrong{background:#be123c;border-color:#f43f5e;color:#fff}.sp-lang-hi .only-en{display:none}.sp-lang-en .only-hi{display:none}@media print{.no-print{display:none!important}body,.sp-card,.sp-header{background:#fff!important;color:#000!important}}`;
+      document.head.appendChild(s);
+      window.SmartPracticalShell = {
+        init(cfg) {
+          const root = document.getElementById('practical-root'), key = 'sp_obs_' + cfg.id;
+          let rows = []; try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+          if (!rows.length) rows = Array.from({ length: 5 }, (_, i) => [String(i + 1), ...cfg.columns.slice(1).map(() => '')]);
+          let lang = 'both';
+          root.innerHTML = `<div class="sp-shell" id="spShellWrap"><div class="sp-header"><div><h1><span class="only-hi">${cfg.titleHi}</span> <span class="only-en">${cfg.titleEn}</span></h1><p>Mano Baijnath +2 High School, Kulharia • Class 11 Virtual Practical</p></div><div class="sp-controls no-print"><span id="spNetBadge" class="sp-badge online">🟢 Online</span><button class="sp-btn" id="spLangBtn">🌐 दोनों (Hi + En)</button><button class="sp-btn success" id="spPrintBtn">🖨️ Print / PDF</button><a class="sp-btn primary" href="index.html">🏠 Portal Home</a></div></div><div class="sp-card"><h2>🎯 <span class="only-hi">उद्देश्य</span> <span class="only-en">Aim</span></h2><p class="only-hi" style="margin:0 0 4px;">${cfg.aimHi}</p><p class="only-en" style="margin:0;color:var(--muted);">${cfg.aimEn}</p><div style="margin-top:8px;font-size:.84rem;"><strong>Apparatus:</strong> ${cfg.apparatus.join(' • ')}</div></div><div class="sp-card"><h2>🔬 <span class="only-hi">इंटरैक्टिव प्रयोगशाला</span> <span class="only-en">Interactive Simulation</span></h2><div id="sp-sim-container" class="sp-sim-slot"></div></div><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="margin:0;">📋 <span class="only-hi">प्रेक्षण सारणी</span> <span class="only-en">Observation Table</span></h2><div class="sp-controls no-print"><button class="sp-btn" id="spAddRowBtn">+ Add Row</button><button class="sp-btn" id="spClearRowsBtn">Reset</button></div></div><div class="sp-table-wrap"><table class="sp-table"><thead><tr>${cfg.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="spObsBody"></tbody></table></div></div><div class="sp-card no-print"><h2>💬 <span class="only-hi">मौखिक परीक्षा प्रश्न</span> <span class="only-en">Viva-Voce Check</span></h2><div id="spVivaBox"></div></div></div>`;
+          const wrap = document.getElementById('spShellWrap'), lb = document.getElementById('spLangBtn');
+          lb.onclick = () => { lang = lang==='both'?'hi':lang==='hi'?'en':'both'; wrap.classList.remove('sp-lang-hi','sp-lang-en'); if(lang==='hi'){wrap.classList.add('sp-lang-hi');lb.textContent='🌐 केवल हिन्दी';} else if(lang==='en'){wrap.classList.add('sp-lang-en');lb.textContent='🌐 English Only';} else lb.textContent='🌐 दोनों (Hi + En)'; };
+          document.getElementById('spPrintBtn').onclick = () => window.print();
+          const tbody = document.getElementById('spObsBody');
+          const save = () => { try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {} };
+          const render = () => { tbody.innerHTML = rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td><input type="text" data-r="${ri}" data-c="${ci}" value="${v||''}" ${ci===0?'readonly':''}/></td>`).join('')}</tr>`).join(''); };
+          tbody.oninput = e => { if(e.target.tagName==='INPUT'){ rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value; save(); }};
+          document.getElementById('spAddRowBtn').onclick = () => { rows.push([String(rows.length+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          document.getElementById('spClearRowsBtn').onclick = () => { rows = Array.from({length:5},(_,i)=>[String(i+1),...cfg.columns.slice(1).map(()=>'')]); save(); render(); };
+          render();
+          const vb = document.getElementById('spVivaBox');
+          vb.innerHTML = cfg.viva.map((q,qi)=>`<div class="sp-viva-q"><div class="only-hi"><strong>Q${qi+1}.</strong> ${q.qHi}</div><div class="only-en" style="color:var(--muted);font-size:.86rem;">${q.qEn}</div><div class="sp-viva-opts">${q.options.map((o,oi)=>`<button class="sp-viva-opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div></div>`).join('');
+          vb.onclick = e => { const b=e.target.closest('.sp-viva-opt'); if(!b)return; b.parentElement.querySelectorAll('.sp-viva-opt').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(+b.dataset.o===cfg.viva[+b.dataset.q].answer?'correct':'wrong'); };
+          return { pushReading(vals){ const idx=rows.findIndex(r=>r.slice(1).every(v=>!String(v).trim())); if(idx!==-1) rows[idx]=[String(idx+1),...vals]; else rows.push([String(rows.length+1),...vals]); save(); render(); }};
+        }
+      };
+    }
+  </script>
+  <script>
+    const shell = SmartPracticalShell.init({
+      id: 'c11-prac6-pendulum',
+      titleHi: 'प्रयोग 6: सरल लोलक (L–T² ग्राफ द्वारा g एवं सेकंड लोलक)',
+      titleEn: 'Practical 6: Simple Pendulum (L–T² Graph & Acceleration g)',
+      aimHi: 'सरल लोलक की प्रभावी लंबाई (L) और आवर्तकाल के वर्ग (T²) के बीच ग्राफ खींचकर g का मान तथा सेकंड लोलक की लंबाई ज्ञात करना।',
+      aimEn: 'To plot the L–T² graph using a simple pendulum and find the effective length of a seconds pendulum and value of g.',
+      apparatus: ['Clamp Stand', 'Metallic Bob + Cotton Thread', 'Digital Stopwatch (0.01 s)', 'Meter Scale'],
+      columns: ['S.No.', 'Length L (cm)', 'Time for 10 Osc (s)', 'Time Period T (s)', 'T² (s²)', 'L / T² (cm/s²)'],
+      viva: [
+        { qHi: 'सेकंड लोलक (Seconds Pendulum) का आवर्तकाल कितना होता है?', qEn: 'What is the time period of a Seconds Pendulum?', options: ['2 seconds', '1 second', '4 seconds', '0.5 seconds'], answer: 0 },
+        { qHi: 'क्या सरल लोलक का आवर्तकाल गोलक के द्रव्यमान (m) पर निर्भर करता है?', qEn: 'Does the time period of a simple pendulum depend on the mass of the bob?', options: ['No, independent of mass (नहीं, द्रव्यमान से स्वतंत्र)', 'Yes, proportional to m', 'Inversely proportional', 'Depends on color'], answer: 0 },
+        { qHi: 'दोलन का आयाम (Amplitude) छोटा (< 5°) क्यों रखा जाता है?', qEn: 'Why is the oscillation amplitude kept small?', options: ['So sin θ ≈ θ and motion stays SHM (ताकि गति सरल आवर्त बनी रहे)', 'To save string', 'To reduce air', 'No reason'], answer: 0 }
+      ]
+    });
+
+    const sim = document.getElementById('sp-sim-container');
+    sim.style.display = 'block';
+    sim.innerHTML = `
+      <div class="p-grid">
+        <div class="sim-box">
+          <h3><span>🕰️ Swinging Simple Pendulum</span><span id="oscLbl" style="color:#fbbf24;">Oscillations: 0</span></h3>
+          <canvas id="pendCanvas" width="460" height="270"></canvas>
+          <div class="ctrl-box">
+            <label><span>Effective Length L (प्रभावी लंबाई)</span><span id="lLbl" style="color:var(--cyan);">100 cm</span></label>
+            <input type="range" id="lSlider" min="50" max="130" step="10" value="100" />
+          </div>
+          <div class="stat-row">
+            <div class="stat-card"><div class="stat-lbl">Stopwatch (Time)</div><div class="stat-val" id="swVal">0.00 s</div></div>
+            <div class="stat-card"><div class="stat-lbl">True Period T = 2π√(L/g)</div><div class="stat-val" id="tVal" style="color:var(--green);">2.01 s</div></div>
+          </div>
+          <div class="act-row">
+            <button id="swBtn" class="act-btn b-green">▶ Start / Stop Stopwatch</button>
+            <button id="recBtn" class="act-btn b-blue">➕ Record 10-Osc Reading</button>
+          </div>
+        </div>
+        <div class="sim-box">
+          <h3><span>📈 Live L–T² Graph</span><span id="ptLbl" style="font-size:.76rem;color:var(--muted);">0 Points</span></h3>
+          <canvas id="ltCanvas" width="430" height="295"></canvas>
+          <div class="res-box">
+            <div><strong>Calculated g:</strong> <span id="gCalc" style="color:var(--green);">—</span></div>
+            <div><strong>Seconds Pendulum L (T²=4):</strong> <span id="secL" style="color:var(--cyan);">—</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const TRUE_G = 9.81;
+    let Lcm = 100, pts = [], swRunning = false, swStart = 0, swElapsed = 0, simStart = performance.now();
+    const pCanvas = document.getElementById('pendCanvas'), pCtx = pCanvas.getContext('2d');
+    const gCanvas = document.getElementById('ltCanvas'), gCtx = gCanvas.getContext('2d');
+    const lSlider = document.getElementById('lSlider'), lLbl = document.getElementById('lLbl');
+    const swVal = document.getElementById('swVal'), tVal = document.getElementById('tVal'), oscLbl = document.getElementById('oscLbl');
+    const swBtn = document.getElementById('swBtn'), gCalc = document.getElementById('gCalc'), secL = document.getElementById('secL'), ptLbl = document.getElementById('ptLbl');
+
+    function getT() { return 2 * Math.PI * Math.sqrt((Lcm / 100) / TRUE_G); }
+
+    function drawPend(now) {
+      const T = getT();
+      const tSec = (now - simStart) / 1000;
+      const theta = 0.24 * Math.cos((2 * Math.PI * tSec) / T);
+      if (swRunning) {
+        swElapsed = (now - swStart) / 1000;
+        swVal.textContent = `${swElapsed.toFixed(2)} s`;
+        oscLbl.textContent = `Oscillations: ${(swElapsed / T).toFixed(1)}`;
+      }
+      tVal.textContent = `${T.toFixed(2)} s`;
+
+      const ctx = pCtx, w = pCanvas.width, h = pCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const px = w / 2, py = 26, lenPx = 75 + ((Lcm - 50) / 80) * 125;
+      const bx = px + lenPx * Math.sin(theta), by = py + lenPx * Math.cos(theta);
+
+      // Stand support
+      ctx.fillStyle = '#475569'; ctx.fillRect(px - 60, 14, 120, 12);
+      // Mean line
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + lenPx + 20); ctx.stroke(); ctx.setLineDash([]);
+      // String
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+      // Bob
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(bx, by, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`L = ${Lcm} cm`, px, h - 10);
+
+      requestAnimationFrame(drawPend);
+    }
+
+    function drawGraph() {
+      const ctx = gCtx, w = gCanvas.width, h = gCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 48, padB = 38, padT = 18, padR = 16, pw = w - padL - padR, ph = h - padT - padB;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+      if (pts.length >= 2) {
+        const slope = pts.reduce((s, p) => s + p.L / p.T2, 0) / pts.length; // cm/s^2
+        const gEst = (4 * Math.PI * Math.PI * slope) / 100;
+        gCalc.textContent = `${gEst.toFixed(2)} m/s²`;
+        secL.textContent = `${(slope * 4).toFixed(1)} cm`;
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + ph);
+        ctx.lineTo(padL + (140 / 140) * pw, padT + ph - ((140 / slope) / 6) * ph);
+        ctx.stroke();
+      }
+      pts.forEach(p => {
+        const x = padL + (p.L / 140) * pw, y = padT + ph - (p.T2 / 6) * ph;
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Effective Length L (cm) →', padL + pw / 2, h - 8);
+      ctx.fillText('T² (s²)', 22, padT + 12);
+      ptLbl.textContent = `${pts.length} Points`;
+    }
+
+    lSlider.oninput = () => { Lcm = parseInt(lSlider.value, 10); lLbl.textContent = `${Lcm} cm`; swRunning = false; swElapsed = 0; swVal.textContent = '0.00 s'; oscLbl.textContent = 'Oscillations: 0'; };
+    swBtn.onclick = () => {
+      if (!swRunning) { swRunning = true; swStart = performance.now(); swBtn.className = 'act-btn b-amber'; swBtn.textContent = '⏹ Stop Stopwatch'; }
+      else { swRunning = false; swBtn.className = 'act-btn b-green'; swBtn.textContent = '▶ Restart Stopwatch'; }
+    };
+    document.getElementById('recBtn').onclick = () => {
+      const T = getT();
+      const t10 = +(10 * T + (Math.random() - 0.5) * 0.08).toFixed(2);
+      const tMean = +(t10 / 10).toFixed(2);
+      const t2 = +(tMean * tMean).toFixed(2);
+      pts.push({ L: Lcm, T2: t2 });
+      shell.pushReading([String(Lcm), t10.toFixed(2), tMean.toFixed(2), t2.toFixed(2), (Lcm / t2).toFixed(2)]);
+      drawGraph();
+    };
+
+    drawGraph();
+    requestAnimationFrame(drawPend);
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>
