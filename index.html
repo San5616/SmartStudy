@@ -1077,5 +1077,15 @@
   }
 </script>
 <script src="smartclass.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Smart Physics Portal: Offline Ready'))
+        .catch((err) => console.warn('SW Error:', err));
+    });
+  }
+</script>
+
 </body>
 </html>
